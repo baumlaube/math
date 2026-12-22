@@ -290,7 +290,7 @@ beimZeigen.ueben = einmal(ueben);
 for (const i of ["e1", "e2"]) dreieck($(i), { a: 7, b: 24, text: ["7 m", "?", "25 m"], hoehe: 460 });
 erwisch([["Die Feuerwehrleiter ist 25 m lang. Das Quadrat daran ist 625 m² groß.", "Diese Zeile stimmt. 25 · 25 = 625."], ["Unten sind es 7 m bis zur Wand. Das Quadrat daran ist 49 m² groß.", "Diese Zeile stimmt. 7 · 7 = 49."], ["Das Quadrat an der Wand ist 625 + 49 = 674 m² groß.", null], ["Die Leiter reicht rund 26 m hoch.", "Falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
   { tipp: "Welche Seite ist die Hypotenuse?", ok: "Die Leiter ist die Hypotenuse. Ihr Quadrat ist das größte. Und eine 25 m lange Leiter kann nicht 26 m hoch reichen." });
-aufgabe($("a-erwisch"), { frage: "Wie hoch reicht die Leiter an der Wand wirklich?", wert: 24,
+aufgabe($("a-erwisch"), { frage: "So hoch reicht die Leiter an der Wand:", wert: 24,
   ok: "625 − 49 = 576. Und √576 = 24.",
   fehler: [{ wert: 26, tol: .06, text: "Das ist sein Ergebnis. Die Höhe muss kleiner sein als die Länge der Leiter." }, { wert: 18, text: "Du hast 25 − 7 gerechnet. Rechne mit den Quadraten." }, { wert: 576, text: "Das ist das Quadrat an der Wand. Jetzt fehlt noch die Wurzel." }],
   sonst: "625 gehört zur Leiter, 49 zum Boden. Wie viel bleibt für die Wand?", hilfen: ["Das Quadrat an der Leiter ist das größte. Die anderen beiden sind zusammen so groß.", "625 − 49 = 576.", "√576 = 24. Den Taschenrechner darfst du nehmen."] });

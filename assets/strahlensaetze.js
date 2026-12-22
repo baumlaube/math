@@ -368,14 +368,14 @@ const ZEILEN = [["Der Schatten vom Stab ist 3 : 2 = 1,5-mal so lang wie der Stab
   ["Der ganze Schatten von der Tanne ist 3 + 12 = 15 m lang.", "Diese Zeile stimmt."],
   ["Also rechne ich für die Tanne 15 · 1,5.", null],
   ["Die Tanne ist 22,5 m hoch.", "Falsch, ja. Aber der Fehler passiert schon vorher."]];
-figur($("e0"), { za: 3, zc: 15, zb: Math.hypot(3, 2), ab: 2, baum: true, namen: false, text: { ZA: "3 m", AC: "12 m", AB: "\u00a0\u00a02 m", CD: "?" }, hoehe: 440 });
+for (const i of ["e0", "e00"]) figur($(i), { za: 3, zc: 15, zb: Math.hypot(3, 2), ab: 2, baum: true, namen: false, text: { ZA: "3 m", AC: "12 m", AB: "\u00a0\u00a02 m", CD: "?" }, hoehe: 440 });
 erwisch(ZEILEN, { tipp: "Ist der Stab kürzer oder länger als sein Schatten?", ok: "Mal 1,5 geht von der Höhe zum Schatten. Er sucht die Höhe. Also muss er teilen." });
 aufgabe($("a-erwisch"), {
-  frage: "Wie hoch ist die Tanne?", wert: 10,
+  frage: "Die Tanne ist so hoch:", wert: 10,
   ok: "15 : 1,5 = 10. Probe: Der Stab ist kürzer als sein Schatten, die Tanne mit 10 m auch.",
   fehler: [{ wert: 22.5, text: "Das ist sein Ergebnis. Teile durch 1,5 statt malzunehmen." }, { wert: 8, text: "Du hast mit 12 m gerechnet. Der ganze Schatten ist 15 m lang." }],
   sonst: "Der Schatten ist 15 m lang. Er ist 1,5-mal so lang wie die Tanne hoch ist.",
-  hilfen: ["Der Schatten ist 15 m lang.", "Der Schatten ist immer 1,5-mal so lang wie die Höhe. Von der Höhe zum Schatten: mal 1,5. Zurück: geteilt durch 1,5.", "15 : 1,5 = 10."],
+  hilfen: ["Der ganze Schatten der Tanne ist 3 + 12 = 15 m lang.", "Beim Stab ist der Schatten 3 : 2 = 1,5-mal so lang wie der Stab.", "Es ist dieselbe Sonne. Also ist auch der Schatten der Tanne 1,5-mal so lang wie die Tanne. Von der Höhe zum Schatten: mal 1,5. Zurück: geteilt durch 1,5.", "15 : 1,5 = 10."],
   
 });
 

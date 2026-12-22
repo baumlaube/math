@@ -177,7 +177,7 @@ for (const i of ["e1", "e2"]) xfigur($(i), { za: 2, zb: 2.5, ab: 3, k: 4, text: 
 erwisch([["ZA ist 2 cm lang. AC ist 10 cm lang.", "Diese Zeile stimmt."], ["10 : 2 = 5. Also ist CD 5-mal so lang wie AB.", null], ["Also ist CD 5 · 3 = 15 cm lang.", "Falsch, ja. Aber der Fehler passiert schon vorher."]],
   { tipp: "Wo beginnt die Strecke, mit der er rechnet?", ok: "AC geht durch Z hindurch. Er muss ab Z messen." });
 aufgabe($("a-erwisch"), {
-  frage: "Wie lang ist CD wirklich?", einheit: "cm", wert: 12,
+  frage: "CD ist so lang:", einheit: "cm", wert: 12,
   ok: "ZC = 10 − 2 = 8. Und 8 : 2 = 4. Also 4 · 3 = 12.",
   fehler: [{ wert: 15, text: "Das ist sein Ergebnis. Wie lang ist nur ZC?" }, { wert: 18, text: "Du hast 2 dazugezählt. ZA steckt aber schon in den 10 cm." }, { wert: 8, text: "8 ist ZC. Guter Zwischenschritt. Wie viel Mal so lang wie ZA ist das?" }, { wert: 4, text: "4-mal so lang, das stimmt. Wie lang ist dann CD?" }],
   sonst: "Zieh zuerst ZA von der ganzen Linie ab.",
