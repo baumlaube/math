@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strahlensätze einfach erklärt: Wie hoch ist der Baum?</title>
+<meta name="description" content="Strahlensätze verstehen: Miss einen Baum mit Stab und Schatten. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/strahlensaetze/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Strahlensätze: Wie hoch ist der Baum?">
+<meta property="og:description" content="Strahlensätze verstehen: Miss einen Baum mit Stab und Schatten. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/strahlensaetze/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=b0295fc0d6">
+</head>
+<body>
+<header class="kopf">
+  <p class="thema"><a href="../">Mathe</a> › Strahlensätze</p>
+  <h1>Wie hoch ist der Baum?</h1>
+  <p>Du misst einen Baum, ohne hinaufzuklettern. Du brauchst dafür nur einen Stab und die Sonne.</p>
+</header>
+
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+
+<main>
+<figure class="buehne" id="buehne-anfang">
+  <div class="bild" id="szene-teich"></div>
+  <figcaption class="blase" id="blase-teich" hidden></figcaption>
+  <div class="knoepfe klein">
+    <button type="button" id="teich-nochmal">Noch mal ansehen</button>
+    <button type="button" id="prof-aus" aria-pressed="false">Professor ausschalten</button>
+  </div>
+</figure>
+<p class="prof-text">Das ist Professor Daumen. Er wollte den Baum messen und ist dabei rückwärts gegangen. Rechne die Höhe aus, dann kann er wieder herauskommen.</p>
+<p>Die Schritte 1 bis 6 dauern ungefähr 30 Minuten. Du kannst jederzeit aufhören oder springen. <span class="wort-tipp">Gepunktete Wörter kannst du antippen.</span></p>
+
+<section data-titel="Schatten">
+  <h2>Zwei Schatten, eine Spitze</h2>
+  <p>Die Sonne scheint von rechts. Der Baum wirft einen langen Schatten auf den Boden. Davor steht ein Stab.</p>
+  <p><strong>Schieb den Stab so weit, bis beide Schatten am selben Punkt enden.</strong></p>
+  <div class="zeichnung"><svg id="s1" role="img" aria-label="Ein Baum und ein Stab werfen Schatten nach links."></svg></div>
+  <label class="regler">Stab verschieben
+    <input type="range" id="stab" min="1.5" max="11" step="0.5" value="2"></label>
+  <p class="meldung" id="stab-text" role="status"></p>
+  <div id="nach-stab" hidden>
+    <p>Dieser Punkt heißt <button type="button" class="wort" data-wort="Schattenspitze">Schattenspitze</button>.</p>
+    <p>Jetzt gehen wir um den Baum herum und schauen <strong>von der Seite</strong>.</p>
+    <div class="knoepfe"><button type="button" class="haupt" id="drehen">Zur Seite drehen</button></div>
+    <label class="regler">Oder langsam mit dem Regler
+      <input type="range" id="winkel" min="0" max="100" value="0"></label>
+    <p id="nach-drehen" class="meldung gut" hidden>Jetzt siehst du zwei Dreiecke: ein kleines mit dem Stab und ein großes mit dem Baum. Beide beginnen an der Schattenspitze.</p>
+  </div>
+  <details class="tipp"><summary>Das geht auch auf deinem Tisch</summary>
+    <p>Mach das Zimmer dunkel. Stell eine Lampe auf ein Tischende und eine Flasche davor. Stell einen Radiergummi in den Schatten der Flasche. Schieb ihn langsam von der Lampe weg, bis gerade seine Oberkante Licht bekommt. Dann enden beide Schatten am selben Punkt.</p></details>
+</section>
+
+<section data-titel="Der Baum">
+  <h2>Jetzt messen wir den Baum</h2>
+  <div class="zeichnung"><svg id="s2" role="img" aria-label="Von links nach rechts am Boden: Schattenspitze, nach 5 Metern der Stab mit 2 Metern Höhe, nach weiteren 15 Metern der Baum. Eine gerade Linie geht von der Schattenspitze über die Spitze vom Stab zur Spitze vom Baum."></svg></div>
+  <ul>
+    <li>Der Stab ist <strong>2 m</strong> hoch.</li>
+    <li>Sein Schatten ist <strong>5 m</strong> lang.</li>
+    <li>Vom Stab bis zum Baum sind es <strong>15 m</strong>.</li>
+  </ul>
+  <div id="a-schatten"></div>
+  <div id="a-zehn" hidden></div>
+  <div id="a-baum" hidden></div>
+  <figure class="buehne" id="buehne-rettung" hidden>
+    <div class="bild" id="szene-rettung"></div>
+    <figcaption class="blase links" id="blase-rettung" hidden></figcaption>
+  </figure>
+  <div id="warum" hidden>
+    <h3>Warum nicht mit 15 m rechnen?</h3>
+    <div class="zeichnung"><svg id="s2b" role="img" aria-label="15 Meter ab der Schattenspitze ist der Sonnenstrahl 6 Meter hoch. Beim Baum, 20 Meter ab der Schattenspitze, ist er 8 Meter hoch."></svg></div>
+    <div id="a-warum"></div>
+  </div>
+</section>
+
+<section data-titel="Zwei Wege">
+  <h2>Zwei Wege und eine Probe</h2>
+  <p>Du kannst den Baum auf zwei Arten ausrechnen. Nimm die, die dir lieber ist.</p>
+  <div class="zwei">
+    <div class="karte"><h3>Weg 1: Wie oft?</h3>
+      <p>Wie oft passt der kleine Schatten in den großen?</p>
+      <p class="rechnung">20 : 5 = 4</p>
+      <p>Der große Schatten ist 4-mal so lang. Also ist der Baum 4-mal so hoch wie der Stab.</p>
+      <p class="rechnung">4 · 2 m = <strong>8 m</strong></p></div>
+    <div class="karte"><h3>Weg 2: Pro Meter</h3>
+      <p>Wie viel Höhe kommt pro Meter Schatten dazu?</p>
+      <p class="rechnung">2 : 5 = 0,4</p>
+      <p>Pro Meter Schatten sind es 0,4 m Höhe. Der Baum hat 20 m Schatten.</p>
+      <p class="rechnung">20 · 0,4 m = <strong>8 m</strong></p></div>
+  </div>
+  <div class="karte hinzurueck"><h3>Mal oder geteilt?</h3>
+    <p>Auch dieser Faktor geht: Der Schatten ist 5 : 2 = 2,5-mal so lang wie der Stab.</p>
+    <p class="rechnung">Höhe 2 m <span aria-hidden="true">→</span> <strong>· 2,5</strong> <span aria-hidden="true">→</span> Schatten 5 m</p>
+    <p class="rechnung">Schatten 20 m <span aria-hidden="true">→</span> <strong>: 2,5</strong> <span aria-hidden="true">→</span> Höhe 8 m</p>
+    <p>In die eine Richtung rechnest du <strong>mal</strong>. Zurück rechnest du <strong>geteilt</strong>.</p></div>
+  <div class="merke"><h3>Zwei Fragen zur Probe</h3>
+    <ol><li><strong>Habe ich ab der Schattenspitze gemessen?</strong></li>
+    <li><strong>Passt die Größe?</strong> Der Stab ist kürzer als sein Schatten. Dann muss auch der Baum kürzer sein als sein Schatten.</li></ol>
+    <p>Du brauchst beide Fragen. Mit 15 m statt 20 m kommen 6 m heraus. Das ist auch kürzer als der Schatten, aber trotzdem falsch.</p></div>
+  <h3>Jetzt du</h3>
+  <p>Ein Stab ist 1,5 m hoch. Sein Schatten ist 2 m lang. Vom Stab bis zu einem Fahnenmast sind es 8 m. Beide Schatten enden am selben Punkt. <strong>Mach zuerst eine Skizze auf Papier.</strong></p>
+  <div id="a-mast"></div>
+</section>
+
+<section data-titel="Buchstaben">
+  <h2>Vom Baum zu den Buchstaben</h2>
+  <p>In Schulbüchern steht meistens kein Baum. Da stehen Buchstaben. Es ist aber dasselbe Bild.</p>
+  <div class="zeichnung"><svg id="s5" role="img" aria-label="Dieselbe Figur mit Buchstaben: Z links, A und C auf der unteren Linie, B und D auf der oberen Linie. Der Stab ist AB, der Baum ist CD."></svg></div>
+  <div class="knoepfe"><button type="button" id="baum-weg" aria-pressed="false">Baum und Stab ausblenden</button></div>
+  <div id="a-buch1"></div>
+  <div id="a-buch2" hidden></div>
+  <div id="a-buch3" hidden></div>
+  <div id="nach-buch" hidden>
+    <div class="merke"><h3>Die eine Regel</h3>
+      <p>Das große Dreieck ist das kleine Dreieck, nur vergrößert.</p>
+      <p><strong>Miss ab Z. Dann ist alles gleich viel Mal so groß.</strong></p>
+      <p>Wie viel Mal? <span class="rechnung">ZC : ZA = 20 : 5 = 4</span></p>
+      <p>Das gilt, wenn AB und CD <button type="button" class="wort" data-wort="parallel">parallel</button> sind. In der Aufgabe steht dann: AB ∥ CD.</p></div>
+    <h3>Eine Figur, zwei Fragen</h3>
+    <p>Hier ist AB ∥ CD. Gesucht sind x und y.</p>
+    <div class="zeichnung"><svg id="s5b" role="img" aria-label="Figur mit Z, A, B, C, D. ZA ist 4, AC ist 8, AB ist 3, ZB ist 5. Gesucht sind x für CD und y für BD."></svg></div>
+    <div id="a-k"></div><div id="a-x" hidden></div><div id="a-y" hidden></div>
+    <div id="nach-xy" hidden>
+      <h3>So steht es im Heft</h3>
+      <p>Bau die Gleichung für x selbst. Tipp die passenden Strecken an.</p>
+      <div id="a-bruch"></div>
+      <div id="nach-bruch" hidden>
+        <p>Mit Zahlen, und dann nach x aufgelöst:</p>
+        <div class="formel" id="aufloesen"></div>
+        <p><button type="button" class="wort" data-wort="Striche">Was bedeuten die Striche?</button></p>
+        <details class="tipp"><summary>Was ist der 1. und was der 2. Strahlensatz?</summary>
+          <p><strong>1. Strahlensatz:</strong> Es geht nur um Strecken auf den beiden Linien durch Z. Zum Beispiel ZC : ZA = ZD : ZB. Das hast du für y benutzt.</p>
+          <p><strong>2. Strahlensatz:</strong> Eine von den parallelen Strecken kommt vor. Zum Beispiel CD : AB = ZC : ZA. Das hast du für x und für den Baum benutzt.</p>
+          <p>Die beiden Linien durch Z heißen auch Strahlen. Darum der Name.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-titel="Üben">
+  <h2>Üben, bis es sitzt</h2>
+  <p>Die Figur liegt jedes Mal anders. Such zuerst Z. Dann such das kleine und das große Dreieck. Miss nicht am Bildschirm, sondern rechne.</p>
+  <div class="zeichnung"><svg id="s7" role="img"></svg></div>
+  <p id="ueb-gegeben"></p>
+  <div id="a-ueben"></div>
+  <p class="stand" id="ueb-stand" role="status"></p>
+  <div class="knoepfe"><button type="button" id="ueb-neu">Neue Aufgabe</button></div>
+</section>
+
+<section data-titel="Erwisch ihn!">
+  <h2>Erwisch ihn!</h2>
+  <div class="erwisch">
+    <p><strong>Achtung: Diese Rechnung ist falsch.</strong> Professor Daumen hat ohne dich weitergerechnet. Finde die Zeile, in der er den Fehler macht.</p>
+    <p>Ein Stab ist 2 m hoch, sein Schatten 3 m lang. Vom Stab bis zur Tanne sind es 12 m. Beide Schatten enden am selben Punkt.</p>
+    <ol id="zeilen"></ol>
+    <p class="meldung" id="zeilen-text" role="status"></p>
+    <div id="a-erwisch" hidden></div>
+  </div>
+  <div id="ende" hidden>
+    <figure class="buehne"><div class="bild" id="szene-ende"></div><figcaption class="blase links" id="blase-ende"></figcaption></figure>
+    <h3>Der Kern ist geschafft</h3>
+    <p>Du kannst jetzt:</p>
+    <ul><li>die Höhe von etwas ausrechnen, das zu hoch zum Messen ist</li>
+      <li>in einer Figur mit Buchstaben Z, Stab und Baum wiederfinden</li>
+      <li>mit der Probe merken, ob ein Ergebnis überhaupt stimmen kann</li></ul>
+    <p>In deinem Buch gibt es noch eine zweite Figur. Da liegt Z in der Mitte, und die Linien bilden ein X. Dafür kommt eine eigene Lektion. Die Regel bleibt gleich: Miss ab Z.</p>
+    <p>Wenn du magst: Zeichne die Figur selbst (Schritt 7) oder kipp den Baum um (Schritt 8).</p>
+  </div>
+</section>
+
+<section data-titel="Selbst zeichnen">
+  <h2>Zeichne es selbst</h2>
+  <p>Du brauchst Papier, Bleistift und Lineal. Am besten auch ein <button type="button" class="wort" data-wort="Geodreieck">Geodreieck</button>.</p>
+  <fieldset class="wahl"><legend>Was hast du da?</legend>
+    <label><input type="radio" name="papier" value="geo" checked> ein Geodreieck</label>
+    <label><input type="radio" name="papier" value="karo"> nur Lineal und kariertes Papier</label></fieldset>
+  <div class="zeichnung papier"><svg id="s6" role="img" aria-labelledby="bau-text"></svg></div>
+  <p class="bauschritt" id="bau-text" role="status"></p>
+  <div class="knoepfe"><button type="button" id="bau-zurueck">Zurück</button><button type="button" class="haupt" id="bau-weiter">Nächster Schritt</button></div>
+  <div id="a-papier" hidden></div>
+</section>
+
+<section data-titel="Schiefer Baum">
+  <h2>Muss der Baum gerade stehen?</h2>
+  <p>Stell dir vor, der Stab steckt schief im Boden. Stimmt die Rechnung dann noch? Probier es aus. Der Baum reicht hier immer genau bis zum Sonnenstrahl. Gemessen wird die Länge vom Stamm.</p>
+  <div class="zeichnung"><svg id="s4" role="img" aria-label="Kleines und großes Dreieck. Stab und Baum lassen sich kippen."></svg></div>
+  <label class="regler">Kippen <input type="range" id="kippen" min="60" max="120" value="90"></label>
+  <fieldset class="wahl"><legend>Was kippt?</legend>
+    <label><input type="radio" name="was" value="beide" checked> beide gleich</label>
+    <label><input type="radio" name="was" value="baum"> nur der Baum</label></fieldset>
+  <div class="messwerte" id="kipp-werte" role="status"></div>
+  <div id="a-schief"></div>
+</section>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/figuren.js?v=5547a212a4"></script>
+<script src="../assets/professor.js?v=24072f3976"></script>
+<script src="../assets/strahlensaetze.js?v=01c9d9394d"></script>
+</body>
+</html>
