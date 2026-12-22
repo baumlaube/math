@@ -49,7 +49,7 @@ aufgabe($("a-schatten"), {
     frage: "Der Schatten ist 20 m lang. Und der Baum?", wert: 8,
     ok: "In 20 m stecken vier Stücke mit 5 m. Also 4 · 2 m.",
     fehler: [{ wert: 6, text: "6 m gehören zu 15 m Schatten. Der Baum steht aber 20 m von der Schattenspitze weg." },
-      { wert: 50, text: "50 m ist zu hoch. Der Stab ist kürzer als sein Schatten, der Baum auch." },
+      { wert: 50, text: "Dann wäre der Baum höher, als sein Schatten lang ist. Der Stab ist aber kürzer als sein Schatten. Also muss es beim Baum auch so sein." },
       { wert: 17, text: "Du hast 15 dazugezählt. Die Höhe wächst aber langsamer: 2 m auf 5 m Schatten." }],
     sonst: "Wie viele Stücke mit 5 m stecken in 20 m? So oft kommen 2 m Höhe.",
     hilfen: ["Teil den Schatten in Stücke zu 5 m. Wie viele Stücke sind es?", "Zu jedem Stück gehören 2 m Höhe. Wie viel ist das zusammen?", "Es sind 4 Stücke: 4 · 2 = 8."],
@@ -78,7 +78,7 @@ aufgabe($("a-zwanzig"), {
 });
 mitFrage("s3-3", { bis: 20, lang: "20 m", baum: "?", kurz: true });
 auswahl($("a-mal"), { frage: "Der Schatten vom Baum ist 20 m lang. Wie rechnest du die Höhe aus?", dann: () => mitFrage("s3-3", { bis: 20, lang: "20 m", baum: "8 m", kurz: true }), antworten: [
-  ["20 · 2,5 = 50", false, "50 m wäre höher, als der Schatten lang ist. Der Stab ist aber kürzer als sein Schatten. Der Baum auch."],
+  ["20 · 2,5 = 50", false, "Dann wäre der Baum höher, als sein Schatten lang ist. Der Stab ist aber kürzer als sein Schatten. Also muss es beim Baum auch so sein."],
   ["20 : 2,5 = 8", true, "Die Höhe ist kürzer als der Schatten. Also geteilt. Zum Schatten hin wäre es mal."]] });
 dachbild($("s3-d"), "?");
 aufgabe($("a-dach"), {
