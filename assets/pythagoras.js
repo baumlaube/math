@@ -137,7 +137,7 @@ async function szeneLeiter(ziel, blase, fertig = () => {}) {
 function szeneBeet() {
   const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Die 5 Meter lange Leiter reicht bis zur Dachrinne. Professor Daumen ist heruntergeklettert und steht mitten im Blumenbeet." }));
   haus(svg, { fuss: 3, laenge: 5, text: { leiter: "5 m" } }); const p = profAnLeiter(svg); p.style.transform = ort(385, 390);
-  $("blase-ende").textContent = "„Die Leiter war richtig. Der Ausstieg nicht.“"; $("blase-ende").hidden = false;
+  $("blase-ende").textContent = "„Die Leiter war richtig. Nur das Beet habe ich vergessen.“"; $("blase-ende").hidden = false;
 }
 
 /* ---------- 1 Die Leiter ---------- */
@@ -163,7 +163,7 @@ aufgabe($("a-q1"), { frage: "Das orange Quadrat am Boden hat 9 Kästchen. Wie vi
   ok: "4 · 4 = 16. Man sagt auch: 4 hoch 2, geschrieben 4².", dann: () => quadrate($("q1"), { zeig: ["9", "16", null], seiten: KATH }),
   fehler: [{ wert: 8, text: "Du hast 4 + 4 oder 4 · 2 gerechnet. Es sind aber 4 Reihen mit je 4 Kästchen." }, { wert: 12, text: "Du hast 3 · 4 gerechnet. Das lila Quadrat ist aber 4 breit und 4 hoch." }],
   sonst: "Zähl die Reihen und die Kästchen in einer Reihe.", hilfen: ["Wie viele Kästchen liegen in einer Reihe?", "Es sind 4 Reihen mit je 4 Kästchen.", "4 · 4 = 16."] });
-aufgabe($("a-q2"), { frage: "Die Leiter ist 5 lang. Das blaue Quadrat liegt schräg daran. Wie viele Kästchen hat es?", einheit: "Kästchen", wert: 25,
+aufgabe($("a-q2"), { frage: "Die schräge Seite ist die Leiter. Sie ist 5 Kästchen lang. An ihr liegt das blaue Quadrat. Wie viele Kästchen hat es?", einheit: "Kästchen", wert: 25,
   ok: "5 · 5 = 25. Schau dir jetzt die anderen beiden an: 9 + 16 = 25. Die zwei kleinen Quadrate sind zusammen genau so groß wie das blaue.", dann: () => quadrate($("q2"), { zeig: ["9", "16", "25"], seiten: LEITER }),
   fehler: [{ wert: 10, text: "Du hast 5 + 5 gerechnet. Es sind aber 5 Reihen mit je 5 Kästchen." }, { wert: 20, text: "20 ist der Weg einmal außen herum. Gefragt sind die Kästchen darin." }],
   sonst: "Es sind 5 Reihen. Wie viele Kästchen hat jede?", hilfen: ["Wie viele Kästchen liegen in einer Reihe?", "Es sind 5 Reihen mit je 5 Kästchen.", "5 · 5 = 25."] });

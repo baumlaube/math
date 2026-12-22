@@ -46,7 +46,7 @@ aufgabe($("a-schatten"), {
     hilfen: ["Der Stab hat 5 m Schatten. Die Laterne hat 10 m Schatten.", "10 m sind zweimal 5 m. Der Schatten ist doppelt so lang. Und die Laterne?", "Doppelt so hoch wie der Stab: 2 · 2 = 4."]
   });
   aufgabe($("a-baum"), {
-    frage: "Der Schatten ist 20 m lang. Und der Baum?", wert: 8,
+    frage: "Der Schatten vom Baum ist 20 m lang. Der Baum ist so hoch:", wert: 8,
     ok: "In 20 m stecken vier Stücke mit 5 m. Also 4 · 2 m.",
     fehler: [{ wert: 6, text: "6 m gehören zu 15 m Schatten. Der Baum steht aber 20 m von der Schattenspitze weg." },
       { wert: 50, text: "Dann wäre der Baum höher, als sein Schatten lang ist. Der Stab ist aber kürzer als sein Schatten. Also muss es beim Baum auch so sein." },
@@ -66,7 +66,7 @@ aufgabe($("a-oft"), {
   hilfen: ["Der Schatten vom Stab ist 5 m lang, der vom Baum 20 m.", "Zähl in 5er-Schritten bis 20: 5, 10, 15, 20.", "Das sind 4 Schritte: 20 : 5 = 4."]
 });
 mitFrage("s3-1b", { bis: 20, lang: "20 m", baum: "?", kurz: true });
-auswahl($("a-hoch"), { frage: "Und der Baum?", dann: () => mitFrage("s3-1b", { bis: 20, lang: "20 m", baum: "8 m", kurz: true, stapel: 4 }), antworten: [
+auswahl($("a-hoch"), { frage: "Was gilt dann für die Höhe vom Baum?", dann: () => mitFrage("s3-1b", { bis: 20, lang: "20 m", baum: "8 m", kurz: true, stapel: 4 }), antworten: [
   ["Er ist 4 m höher als der Stab.", false, "Dann wäre er 6 m hoch. Der Schatten ist aber nicht 4 m länger, sondern 4-mal so lang."],
   ["Er ist 4-mal so hoch wie der Stab.", true, "Schatten 4-mal so lang, Höhe 4-mal so hoch. Du nimmst die Höhe vom Stab einfach mal 4: 4 · 2 m = 8 m."],
   ["Er ist 4-mal so hoch wie sein Schatten.", false, "Dann wäre er 80 m hoch. Vergleiche den Baum mit dem Stab, nicht mit seinem Schatten."]] });
@@ -94,7 +94,7 @@ auswahl($("a-mal"), { frage: "Der Schatten vom Baum ist 20 m lang. Wie rechnest 
   ["20 : 2,5 = 8", true, "Die Höhe ist kürzer als der Schatten. Also geteilt. Zum Schatten hin wäre es mal."]] });
 dachbild($("s3-d"), "?");
 aufgabe($("a-dach"), {
-  frage: "Wie hoch ist die Dachschräge nach 1 m?", wert: .2, tol: .001,
+  frage: "Wie hoch ist die Dachschräge 1 m von der linken Dachkante entfernt?", wert: .2, tol: .001,
   ok: "1 m Höhe verteilt sich auf 5 Stücke: 1 : 5 = 0,2. Das sind 20 cm. Es geht also mit jeder geraden Schräge.",
   dann: () => dachbild($("s3-d"), "0,2 m"),
   fehler: [{ wert: 20, text: "20 cm stimmt. Schreib es in Metern: 100 cm sind 1 m." }, { wert: 5, text: "Du hast 5 : 1 gerechnet. Dann wäre das Dach am Anfang höher als am Giebel." }, { wert: .4, text: "0,4 m war es beim Stab. Das Dach ist flacher: nur 1 m Höhe auf 5 m." }, { wert: 1, text: "1 m hoch ist das Dach erst am Giebel, nach 5 m." }, { wert: 2, text: "Das Komma fehlt. 2 m wäre höher als der Giebel." }],
@@ -146,18 +146,18 @@ auswahl($("a-schief"), {
 /* ---------- 5 Buchstaben ---------- */
 const s5 = (id, baum, gross = false) => figur($(id), { gross, za: 5, zc: 20, zb: Math.sqrt(29), ab: 2, baum, text: { ZA: "5", AC: "15", AB: "2", CD: "8" } });
 s5("s5-1", true); s5("s5-2", true); s5("s5-3", false); s5("s5-4", false, true);
-auswahl($("a-buch1"), { frage: "Welcher Buchstabe ist die Schattenspitze?",
+auswahl($("a-buch1"), { frage: "Welcher Buchstabe steht an der Schattenspitze?",
   antworten: [["A", false, "Bei A steht der Stab auf dem Boden."], ["Z", true, "Z steht für Zentrum. Dort beginnen beide Linien."], ["D", false, "D ist ganz oben, an der Spitze vom Baum."]] });
 auswahl($("a-buch2"), { frage: "Welche Strecke ist der Baum?",
   antworten: [["AB", false, "AB ist kurz und steht näher bei Z. Das ist der Stab."], ["ZD", false, "ZD ist die lange schräge Linie, der Sonnenstrahl."], ["CD", true, "C ist unten am Boden, D ist die Spitze."]] });
-auswahl($("a-buch3"), { frage: "Jetzt ohne Baum. Welche Strecke ist der ganze Schatten?",
+auswahl($("a-buch3"), { frage: "CD ist der Baum. Welche Strecke ist sein ganzer Schatten?",
   antworten: [["AC", false, "AC geht nur vom Stab bis zum Baum. Der Schatten reicht bis zur Schattenspitze."], ["ZC", true, "Von der Schattenspitze Z bis zum Fuß vom Baum. Also 5 + 15 = 20."], ["ZA", false, "ZA ist der Schatten vom Stab."]] });
 
 const eine = id => figur($(id), { za: 4, zc: 12, zb: 5, ab: 2, text: { ZA: "4", AC: "8", ZB: "5", BD: "y", AB: "2", CD: "x" } });
 const bild = (id, text, gross = false) => figur($(id), { za: 4, zc: 12, zb: 5, ab: 2, text, gross, hoehe: text.ZC ? 480 : 380 });
 bild("s6-0", { ZA: "4", AC: "8", ZC: "?" }, true); bild("s6-1", { ZA: "4", ZC: "12" }, true);
 bild("s6-2", { AB: "2", CD: "x" }); bild("s6-3", { ZB: "5", BD: "y" }); eine("s6-4");
-aufgabe($("a-zc"), { frage: "Wie lang ist seine untere Seite, also ZC?", einheit: "cm", wert: 12,
+aufgabe($("a-zc"), { frage: "Wie lang ist die untere Seite vom großen Dreieck, also ZC?", einheit: "cm", wert: 12,
     ok: "Sie geht von Z bis C: 4 + 8 = 12.", dann: () => bild("s6-0", { ZA: "4", AC: "8", ZC: "12" }, true),
     fehler: [{ wert: 8, text: "8 ist nur das Stück von A bis C. Das große Dreieck beginnt aber schon bei Z." }, { wert: 4, text: "4 ist ZA, die untere Seite vom kleinen Dreieck. Das große geht bis C." }, { wert: 32, text: "Du hast malgenommen. Die beiden Stücke liegen hintereinander." }],
     sonst: "Fahr mit dem Finger von Z bis C. An welchen zwei Zahlen kommst du vorbei?",
@@ -182,7 +182,7 @@ function bruchBauen() {
   ziel.innerHTML = `<div class="aufgabe"><div class="bau"><span class="bruch"><i><span class="platz"></span></i><i>${L("AB")}</i></span> = <span class="bruch"><i><span class="platz"></span></i><i>${L("ZA")}</i></span></div><div class="knoepfe"></div><div class="antwort" role="status"></div></div>`;
   const plaetze = ziel.querySelectorAll(".platz"), aus = ziel.querySelector(".antwort"), soll = ["CD", "ZC"];
   let i = 0;
-  aus.textContent = "Links oben: Welche Strecke gehört zu AB?";
+  aus.textContent = "Links oben: Welche Strecke im großen Dreieck passt zu AB?";
   for (const n of ["AC", "CD", "ZC"]) {
     const b = document.createElement("button"); b.type = "button"; b.innerHTML = L(n);
     b.onclick = () => {
@@ -193,7 +193,7 @@ function bruchBauen() {
         return;
       }
       plaetze[i].innerHTML = L(n); plaetze[i].style.borderStyle = "solid"; b.disabled = true; i++;
-      aus.className = "antwort ok"; aus.textContent = i === 1 ? "Genau, groß durch klein. Jetzt rechts oben: Welche Strecke gehört zu ZA?" : "Fertig. Links groß durch klein, rechts groß durch klein.";
+      aus.className = "antwort ok"; aus.textContent = i === 1 ? "Genau, groß durch klein. Jetzt rechts oben: Welche Strecke im großen Dreieck passt zu ZA?" : "Fertig. Links groß durch klein, rechts groß durch klein.";
       if (i === 2) {
         geloest(ziel, aus);
       }
@@ -205,9 +205,9 @@ function bruchBauen() {
 bruchBauen();
 figur($("s6-5"), { za: 4, zc: 12, zb: 5, ab: 2, text: { ZA: "4", AC: "8", AB: "2", CD: "x" } }); figur($("s6-6"), { za: 4, zc: 12, zb: 5, ab: 2, text: { ZA: "4", AC: "8", ZB: "5", BD: "y" } });
 /* Die beiden Sätze: verglichene Strecken dick hinterlegt */
-const satzbild = (id, paare) => { const s = $(id), p = figur(s, { za: 4, zc: 12, zb: 5, ab: 2, hoehe: 330 });
+const satzbild = (id, paare, text) => { const s = $(id), p = figur(s, { za: 4, zc: 12, zb: 5, ab: 2, text, hoehe: 330 });
   for (const [a, b] of paare) s.children[1].after(linie(p[a], p[b], { stroke: "var(--z)", "stroke-width": 20, opacity: .3 })); };
-satzbild("s6-7", ["ZC", "ZD"]); satzbild("s6-8", ["AB", "CD", "ZC"]);
+satzbild("s6-7", ["ZC", "ZD"], { BD: "y" }); satzbild("s6-8", ["AB", "CD", "ZC"], { CD: "x" });
 $("satz-1").innerHTML = `${bruch(L("ZD"), L("ZB"))} = ${bruch(L("ZC"), L("ZA"))}`; $("satz-2").innerHTML = `${bruch(L("CD"), L("AB"))} = ${bruch(L("ZC"), L("ZA"))}`;
 figur($("s6-9"), { za: 3, zc: 9, zb: 5, ab: 4, text: { ZA: "3", AC: "6", CD: "12", AB: "?" } });
 auswahl($("a-satz"), { frage: "Du suchst AB. Gegeben sind ZA, AC und CD. Welchen Strahlensatz nimmst du?", antworten: [
@@ -390,7 +390,7 @@ woerterAntippen({
 beimZeigen["schatten-1"] = einmal(filmBuehne($("schatten-1"), szeneTeich));
 beimZeigen["schatten-2"] = einmal(drehStart);
 beimZeigen["baum-4"] = einmal(() => szeneRettung($("szene-rettung"), $("blase-rettung"), "„Acht Meter. Und du bist trocken geblieben.“"));
-beimZeigen["ende"] = einmal(() => szeneEnde($("szene-ende"), $("blase-ende"), "„Zehn Meter. Das wusste ich. Ich wollte nur sehen, ob du es auch weißt.“"));
+beimZeigen["ende"] = einmal(() => szeneEnde($("szene-ende"), $("blase-ende"), "„Die Tanne ist zehn Meter hoch. Das wusste ich. Ich wollte nur sehen, ob du es auch weißt.“"));
 beimZeigen["ueben"] = einmal(() => ueben()); // erst sichtbar lassen sich Beschriftungen messen
 $("stab").oninput(); drehen(0); kipp(); bauen();
 starten();

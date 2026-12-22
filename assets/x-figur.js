@@ -45,7 +45,7 @@ auswahl($("a-um2"), { frage: "Das kleine Dreieck macht eine halbe Drehung um Z. 
   ["ZD", false, "Schau auf die Linie, auf der A liegt. Sie geht durch Z hindurch und weiter. Wo kommt sie an?"],
   ["ZC", true, "A, Z und C liegen auf einer Linie. ZA und ZC nennen wir Partner."],
   ["CD", false, "CD beginnt nicht bei Z. ZA dreht sich um Z, also beginnt auch der Partner bei Z."]] });
-auswahl($("a-um3"), { frage: "Auf welcher Strecke liegt ZB nach der halben Drehung?", dann: () => xfigur($("u3"), { ...F1, geist: true, hell: ["ZB", "ZD"] }), antworten: [
+auswahl($("a-um3"), { frage: "Auf welcher Strecke liegt ZB nach der halben Drehung um Z?", dann: () => xfigur($("u3"), { ...F1, geist: true, hell: ["ZB", "ZD"] }), antworten: [
   ["ZC", false, "Auf ZC liegt schon ZA. Geh von B aus durch Z hindurch geradeaus weiter."],
   ["CD", false, "Auf CD liegt AB. ZB beginnt bei Z, also beginnt auch die gedrehte Strecke bei Z."],
   ["ZD", true, "B, Z und D liegen auf einer Linie."]] });
@@ -97,7 +97,7 @@ const TEICH = { za: 4, zb: 5, ab: 6, k: 3, teich: true, hoehe: 520 }, LAND = { Z
 xfigur($("t1"), { ...TEICH, text: LAND }); xfigur($("t2"), { ...TEICH, text: { ...LAND, AB: "6 m", CD: "?" } });
 auswahl($("a-par"), { frage: "Sind AB und CD hier parallel?", antworten: [
   ["Nein, 12 m und 15 m sind verschieden.", false, "Vergleiche nicht 12 mit 15. Vergleiche jede Strecke mit ihrem Partner: 12 mit 4 und 15 mit 5."],
-  ["Ja, beide Male kommt 3 heraus.", true, "12 : 4 = 3 und 15 : 5 = 3."],
+  ["Ja, beide Male kommt dasselbe heraus.", true, "12 : 4 = 3 und 15 : 5 = 3."],
   ["Nein, es kommt nicht dasselbe heraus.", false, "Rechne nach: ZC : ZA ist 12 : 4. Und ZD : ZB ist 15 : 5."]] });
 aufgabe($("a-breit"), {
   frage: "Von C bis D sind es:", wert: 18,

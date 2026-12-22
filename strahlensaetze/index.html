@@ -44,7 +44,7 @@
 <p class="meldung nur-stab" id="stab-text" role="status"></p>
 </article>
 <article class="seite" id="schatten-2" data-aufgabe>
-<h2>Schau dir das von der Seite an.</h2>
+<h2>Schau dir Stab, Baum und Schatten von der Seite an.</h2>
 <div class="rahmen mit-ecke"><svg id="s1b" role="img" aria-label="Baum, Stab und ihre Schatten. Das Bild dreht sich zur Seitenansicht."></svg><div class="ecke"><button type="button" class="rund" id="drehen" data-symbol="arrow-clockwise" aria-label="Noch mal drehen" title="Noch mal drehen"></button></div></div>
 <p id="nach-drehen" class="kern" role="status" hidden>Zwei Dreiecke, ein kleines und ein großes. Das kleine steckt im großen. Beide beginnen an der Schattenspitze.</p>
 </article>
@@ -78,6 +78,7 @@
 <section data-titel="Rechnen" hidden>
 <article class="seite" id="rechnen-1" data-aufgabe>
 <h2>Weg 1: Vergleiche die Schatten.</h2>
+<p>Der Baum ist 8 m hoch. Das kannst du auf zwei Wegen ausrechnen.</p>
 <div class="rahmen"><svg id="s3-1" role="img" aria-label="Der Stab ist 2 Meter hoch, sein Schatten ist 5 Meter lang. Der Schatten vom Baum ist 20 Meter lang."></svg></div>
 <div id="a-oft"></div>
 </article>
@@ -89,6 +90,7 @@
 </article>
 <article class="seite" id="rechnen-2" data-aufgabe>
 <h2>Weg 2: Erst nur 1 m Schatten</h2>
+<p>So kommst du auch auf die Höhe vom Baum.</p>
 <div class="rahmen"><svg id="s3-m" role="img" aria-label="Nur das kleine Dreieck: Der Schatten vom Stab ist 5 Meter lang und in fünf Stücke mit je 1 Meter geteilt. Am Ende steht der Stab, 2 Meter hoch. Gesucht ist die Höhe, die zu 1 Meter Schatten gehört."></svg></div>
 <p class="kern">Zu 5 m Schatten gehören 2 m Höhe. Das ist der Stab.</p>
 <div id="a-meter"></div>
@@ -96,7 +98,7 @@
 <article class="seite" id="rechnen-2b" data-aufgabe>
 <h2>Jetzt den ganzen Schatten</h2>
 <div class="rahmen"><svg id="s3-2" role="img" aria-label="Am Boden von links nach rechts: Schattenspitze, nach 5 Metern der Stab mit 2 Metern Höhe, nach weiteren 15 Metern der Baum. Der ganze Schatten ist 20 Meter lang. Die Höhe vom Baum ist gesucht."></svg></div>
-<p class="kern">Zu jedem Meter Schatten gehören 0,4 m Höhe.</p>
+<p class="kern">Gerade ausgerechnet: Zu jedem Meter Schatten gehören 0,4 m Höhe.</p>
 <div id="a-zwanzig"></div>
 </article>
 <article class="seite" id="rechnen-3" data-aufgabe>
@@ -108,7 +110,7 @@
 </article>
 <article class="seite" id="rechnen-4">
 <h2>Kontrolliere dich!</h2>
-<p>Bei diesen Aufgaben macht man schnell einen Fehler.</p>
+<p>Wenn du Höhen aus Schatten ausrechnest, passiert schnell ein Fehler. Stell dir am Ende zwei Fragen:</p>
 <div class="rahmen"><ol class="tafel fragen"><li>Habe ich die gesamte Länge ab der Schattenspitze gemessen?<small>Der Abstand zwischen Baum und Stab reicht nicht.</small></li><li>Gehen beide Veränderungen in die gleiche Richtung?<small>Wenn der Stab kürzer ist als sein Schatten, dann muss auch der Baum kürzer sein als sein Schatten.</small></li></ol></div>
 </article>
 <article class="seite" id="rechnen-5" data-aufgabe>
@@ -121,14 +123,14 @@
 <article class="seite" id="rechnen-dach" data-aufgabe>
 <h2>Geht das auch ohne Schatten?</h2>
 <div class="rahmen"><svg id="s3-d" role="img" aria-label="Ein Hausdach von vorne. Es beginnt links am Rand auf Höhe null und steigt gleichmäßig. Nach 5 Metern ist der Giebel 1 Meter hoch. Gesucht ist die Höhe der Dachschräge nach 1 Meter."></svg></div>
-<p class="kern">Nach 5 m ist der Giebel 1 m hoch.</p>
+<p class="kern">5 m von der linken Dachkante entfernt ist der Giebel 1 m hoch.</p>
 <div id="a-dach"></div>
 </article>
 <article class="seite" id="rechnen-6" data-aufgabe>
 <h2>Muss der Baum gerade stehen?</h2>
 <div class="rahmen"><svg id="s4" role="img" aria-label="Kleines und großes Dreieck. Stab und Baum lassen sich kippen."></svg></div>
 <label class="regler"><span class="neben">Kippen</span><input type="range" id="kippen" min="60" max="120" value="90"></label>
-<fieldset class="wahl"><legend class="nur-vorlesen">Was kippt?</legend><label><input type="radio" name="was" value="beide" checked> beide</label><label><input type="radio" name="was" value="baum"> nur der Baum</label></fieldset>
+<fieldset class="wahl"><legend>Was soll kippen?</legend><label><input type="radio" name="was" value="beide" checked> beide</label><label><input type="radio" name="was" value="baum"> nur der Baum</label></fieldset>
 <div class="messwerte" id="kipp-werte"></div>
 <div id="a-schief"></div>
 </article>
@@ -136,7 +138,8 @@
 
 <section data-titel="Buchstaben" hidden>
 <article class="seite" id="buchstaben-1" data-aufgabe>
-<h2>Im Buch stehen Buchstaben</h2>
+<h2>Im Schulbuch stehen Buchstaben</h2>
+<p>Das ist wieder das Bild mit Stab, Baum und Schatten.</p>
 <div class="rahmen"><svg id="s5-1" role="img" aria-label="Figur mit Buchstaben: Z links, A und C unten, B und D oben. AB ist der Stab, CD ist der Baum."></svg></div>
 <div id="a-buch1"></div>
 </article>
@@ -165,29 +168,35 @@
 <h2>Welches Dreieck ist das große?</h2>
 <div class="rahmen"><svg id="s6-0" role="img" aria-label="Das große Dreieck ZCD ist blau umrandet. Das kleine Dreieck ZAB steckt darin. ZA ist 4, AC ist 8. ZC ist gesucht."></svg></div>
 <p class="kern">Das ganze blau umrandete: Es geht von Z bis C bis D. Das kleine steckt darin.</p>
+<p class="neben">AB und CD sind parallel.</p>
 <div id="a-zc"></div>
 </article>
 <article class="seite" id="xy-1" data-aufgabe>
 <h2>Wie viel Mal so lang?</h2>
 <div class="rahmen"><svg id="s6-1" role="img" aria-label="Das große Dreieck ZCD ist blau umrandet. ZA ist 4, ZC ist 12."></svg></div>
 <p class="kern">Vergleiche die unteren Seiten der beiden Dreiecke.</p>
+<p class="neben">AB und CD sind parallel.</p>
 <div id="a-k"></div>
 </article>
 <article class="seite" id="xy-2" data-aufgabe>
 <h2>Jetzt x</h2>
 <div class="rahmen"><svg id="s6-2" role="img" aria-label="AB ist 2. CD heißt x und ist gesucht."></svg></div>
 <p class="kern">ZC ist 3‑mal so lang wie ZA.</p>
+<p class="neben">AB und CD sind parallel.</p>
 <div id="a-x"></div>
 </article>
 <article class="seite" id="xy-3" data-aufgabe>
 <h2>Jetzt y</h2>
 <div class="rahmen"><svg id="s6-3" role="img" aria-label="ZB ist 5. Das Stück von B bis D heißt y und ist gesucht."></svg></div>
 <p class="kern">ZC ist 3‑mal so lang wie ZA.</p>
+<p class="neben">AB und CD sind parallel.</p>
 <div id="a-y"></div>
 </article>
 <article class="seite" id="xy-4" data-aufgabe>
 <h2>Bau die Gleichung für x.</h2>
 <div class="rahmen"><svg id="s6-4" role="img" aria-label="ZA ist 4, AC ist 8, AB ist 2, ZB ist 5. Gesucht sind x für CD und y für BD."></svg></div>
+<p class="neben">AB und CD sind parallel.</p>
+<p>Teile lang durch kurz. Links und rechts muss dasselbe herauskommen.</p>
 <div id="a-bruch"></div>
 <p class="neben"><button type="button" class="wort" data-wort="Striche">Was bedeuten die Striche?</button></p>
 </article>
@@ -207,13 +216,14 @@
 <div class="rahmen"><svg id="s6-7" role="img" aria-label="Die beiden Strahlen durch Z sind hervorgehoben."></svg></div>
 <p class="kern">Der 1. Strahlensatz vergleicht nur Strecken auf den beiden Strahlen.</p>
 <p>Strahlen heißen die zwei Linien, die bei Z beginnen.</p>
+<p>Teilst du lang durch kurz, kommt auf beiden Strahlen dasselbe heraus:</p>
 <p class="rechnung" id="satz-1"></p>
 <p class="neben">So hast du y ausgerechnet.</p>
 </article>
 <article class="seite" id="xy-8">
 <h2>Der 2. Strahlensatz</h2>
 <div class="rahmen"><svg id="s6-8" role="img" aria-label="Die parallelen Strecken AB und CD und ein Strahl sind hervorgehoben."></svg></div>
-<p class="kern">Der Unterschied: Beim 2. Strahlensatz kommen auch die Parallelen AB und CD vor.</p>
+<p class="kern">Der 1. vergleicht nur Strecken auf den Strahlen. Beim 2. kommen auch die Parallelen AB und CD vor.</p>
 <p class="rechnung" id="satz-2"></p>
 <p class="neben">So hast du x ausgerechnet.</p>
 <p>Beide Sätze gelten nur, wenn AB und CD parallel sind.</p>
@@ -221,13 +231,14 @@
 <article class="seite" id="xy-9" data-aufgabe>
 <h2>Welcher Strahlensatz passt?</h2>
 <div class="rahmen"><svg id="s6-9" role="img" aria-label="ZA ist 3, AC ist 6, CD ist 12. AB ist gesucht."></svg></div>
+<p class="neben">AB und CD sind parallel.</p>
 <div id="a-satz"></div>
 </article>
 </section>
 
 <section data-titel="Üben" hidden>
 <article class="seite" id="ueben" data-aufgabe>
-<h2>Such zuerst Z.</h2>
+<h2>Jetzt übst du.</h2>
 <div class="rahmen"><svg id="s7" role="img"></svg></div>
 <p id="ueb-gegeben"></p>
 <div id="a-ueben"></div>
@@ -241,7 +252,7 @@
 <h2>Finde den Fehler vom Professor.</h2>
 <p>Der Professor rechnet aus, wie hoch eine Tanne ist. Ihr Schatten und der Schatten vom Stab enden am selben Punkt.</p>
 <div class="rahmen"><svg id="e0" role="img" aria-label="Der Stab ist 2 Meter hoch, sein Schatten 3 Meter lang. Vom Stab bis zur Tanne sind es 12 Meter. Beide Schatten enden am selben Punkt. Die Höhe der Tanne ist gesucht."></svg></div>
-<p class="kern">Tipp die erste falsche Zeile an.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
 <ol id="zeilen"></ol>
 <p class="meldung" id="zeilen-text" role="status"></p>
 </article>
@@ -256,14 +267,14 @@
 <div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
 <p class="blase links" id="blase-ende" role="status" hidden></p>
 <p class="kern">Du kannst jetzt messen, wo du nicht hinkommst.</p>
-<p>Auch der Daumen-Trick ist ein Strahlensatz. Z ist das Auge.</p>
-<p class="neben">Hinter dem Pfeil wartet noch ein Extra zum Zeichnen. Das ist freiwillig. Im Buch gibt es auch eine <a href="../x-figur/">Figur, die wie ein X aussieht</a>.</p>
+<p>Auch wenn der Professor über den Daumen peilt, steckt ein Strahlensatz darin. Z ist sein Auge.</p>
+<p class="neben">Hinter dem Pfeil wartet noch ein Extra zum Zeichnen. Das ist freiwillig. Im Schulbuch gibt es auch eine <a href="../x-figur/">Figur, die wie ein X aussieht</a>.</p>
 </article>
 </section>
 
 <section data-titel="Extra" hidden>
 <article class="seite" id="extra-1" data-aufgabe>
-<h2>Zeichne die Figur selbst.</h2>
+<h2>Zeichne die Strahlensatz-Figur selbst.</h2>
 <div class="rahmen papier"><svg id="s6" role="img" aria-labelledby="bau-text"></svg></div>
 <p class="kern" id="bau-text" role="status"></p>
 <div class="knoepfe"><button type="button" id="bau-zurueck">Schritt zurück</button><button type="button" class="haupt" id="bau-weiter">Nächster Schritt</button></div>
@@ -278,6 +289,6 @@
 <script src="../assets/kurs.js?v=9d59f65652"></script>
 <script src="../assets/figuren.js?v=b357c52ff3"></script>
 <script src="../assets/professor.js?v=4ee5199321"></script>
-<script src="../assets/strahlensaetze.js?v=d2dd194875"></script>
+<script src="../assets/strahlensaetze.js?v=d548094921"></script>
 </body>
 </html>
