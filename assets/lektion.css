@@ -3,23 +3,11 @@
 @media (prefers-color-scheme:dark){:root{--bg:#1c1b1a;--text:#f0ece4;--leise:#b9b2a6;--linie:#4a463f;--karo:#2c3640;--papier:#22262b;
 --klein:#ff9d57;--gross:#86bdff;--z:#ff9bd2;--gut:#8fdca5;--gutbg:#1d3324;--tipp:#3a3020;--akzent:#86bdff;--schatten:#70758a}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:1.125rem/1.6 system-ui,sans-serif}
-.kopf,main{max-width:46rem;margin:auto;padding:1rem}
-.kopf{padding-top:2rem;padding-bottom:0}
-.thema{margin:0;color:var(--leise)}
-h1{font-size:clamp(2rem,7vw,3rem);line-height:1.1;margin:.1em 0 .4em}
-h2{font-size:1.65rem;line-height:1.2;margin:0 0 .5em}
 h3{font-size:1.2rem;margin:1.4em 0 .4em}
-section{border-top:3px solid var(--linie);margin-top:2.5rem;padding-top:1.5rem;scroll-margin-top:4rem}
+main{max-width:46rem;margin:auto;padding:.6rem 1rem 1rem}
 [hidden]{display:none!important}
-.schritte{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--linie)}
-.schritte ol{max-width:46rem;margin:auto;padding:.4rem 1rem;display:flex;gap:.35rem;list-style:none;overflow-x:auto}
-.schritte button{min-width:2.75rem;padding:.35rem .7rem;white-space:nowrap}
-.schritte .name{display:none}
-.schritte [aria-current] .name{display:inline}
-.schritte [aria-current]{border-color:var(--akzent);font-weight:700}
-.schritte .fertig{background:var(--gutbg)}
+.ohne-prof .bild,.ohne-prof .blase,.ohne-prof #teich-nochmal{display:none}
 button,input[type=text]{font:inherit;color:inherit}
 button{min-height:2.75rem;padding:.45rem 1rem;border:2px solid var(--linie);border-radius:.6rem;background:var(--papier);cursor:pointer}
 button:hover{border-color:var(--akzent)}
@@ -31,12 +19,7 @@ button.haupt{background:var(--akzent);border-color:var(--akzent);color:var(--bg)
 .bild svg{display:block;width:100%;height:auto;border-radius:.8rem}
 .blase{position:relative;width:fit-content;max-width:100%;margin:.9rem 0 .5rem auto;padding:.6rem 1rem;border:2px solid var(--text);border-radius:1.2rem;background:var(--papier);font-weight:600}
 .blase:before{content:"";position:absolute;top:-.6rem;right:20%;width:1rem;height:1rem;background:inherit;border:solid var(--text);border-width:2px 0 0 2px;transform:rotate(45deg)}
-.ohne-prof .buehne .bild,.ohne-prof .blase,.ohne-prof .prof-text,.ohne-prof #teich-nochmal{display:none}
-.zeichnung{border:1px solid var(--linie);border-radius:.8rem;overflow:hidden;background:var(--papier);margin:1rem 0}
-.zeichnung svg{display:block;width:100%;height:auto}
-.zeichnung.papier{background-image:linear-gradient(var(--karo) 1px,transparent 1px),linear-gradient(90deg,var(--karo) 1px,transparent 1px);background-size:20px 20px}
 svg text{font:600 20px system-ui,sans-serif;fill:var(--text);paint-order:stroke;stroke:var(--papier);stroke-width:5px;stroke-linejoin:round}
-@media (max-width:560px){svg text{font-size:30px}}
 .t-klein{fill:var(--klein)!important}.t-gross{fill:var(--gross)!important}.t-z{fill:var(--z)!important}
 .regler{display:block;font-weight:600;margin:.8rem 0}
 .regler input{display:block;width:100%;height:2.5rem;accent-color:var(--akzent)}
@@ -53,30 +36,17 @@ svg text{font:600 20px system-ui,sans-serif;fill:var(--text);paint-order:stroke;
 .antwort p{margin:.3rem 0}
 .auswahl{display:grid;gap:.5rem}
 .auswahl button{text-align:left}
-.zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
-.karte,.merke{padding:1rem;border-radius:.8rem}
-.karte{border:2px solid var(--linie)}
-.karte h3,.merke h3{margin-top:0}
 .merke{background:var(--tipp);margin:1.2rem 0}
-.rechnung{font-variant-numeric:tabular-nums;font-size:1.15em;white-space:nowrap}
-.tipp{margin:1rem 0}.tipp summary{cursor:pointer;font-weight:600;min-height:2.5rem}
 .wahl{border:0;padding:0;margin:.8rem 0;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
 .wahl legend{font-weight:600}.wahl label{min-height:2.5rem;display:flex;align-items:center;gap:.4rem}
 .wahl input{width:1.3rem;height:1.3rem}
 .messwerte{display:grid;gap:.3rem;padding:.8rem 1rem;border:2px solid var(--linie);border-radius:.8rem;font-variant-numeric:tabular-nums}
-.formel{padding:.8rem 0;font-size:1.3rem}
 .bruch{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center}
 .bruch i,.f{font-style:normal;padding:0 .3em}.bruch i:first-child{border-bottom:2px solid}
-.worte{display:block;font-size:1.05rem;color:var(--leise);margin-top:.4rem}
-.bauschritt{font-weight:600;min-height:3.2em}
-.erwisch{border:4px dashed var(--z);border-radius:.8rem;padding:1rem}
 #zeilen{list-style:none;padding:0;display:grid;gap:.5rem}
 #zeilen button{width:100%;text-align:left}
 #zeilen .falsch{border-color:var(--z);border-width:4px}
-.weiter{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
-.weiter .leise{border:0;background:none;text-decoration:underline;color:var(--leise)}
 button.wort{min-height:0;padding:0;border:0;border-bottom:3px dotted var(--akzent);border-radius:0;background:none;color:inherit;font-weight:600}
-.wort-tipp{border-bottom:3px dotted var(--akzent)}
 .erklaerung{display:flex;gap:1rem;align-items:center;margin:.6rem 0;padding:.7rem 1rem;border-left:5px solid var(--akzent);background:var(--papier)}
 .erklaerung svg{width:7rem;flex:none}
 .blase.links{margin-left:0;margin-right:auto}.blase.links:before{right:auto;left:min(33vw,15rem)}
@@ -84,7 +54,82 @@ button.wort{min-height:0;padding:0;border:0;border-bottom:3px dotted var(--akzen
 .bau{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;font-size:1.3rem;margin:.6rem 0}
 .platz{display:inline-block;min-width:4rem;min-height:2em;border:2px dashed var(--leise);border-radius:.4rem}
 .zeile{margin:.5rem 0}
-.hinzurueck{margin-top:1rem}.hinzurueck .rechnung{white-space:normal}
+/* ---- Schriftstufen: .kern/h2 = muss man lesen, normal = hilft, .neben = darf man überlesen ---- */
+h1{font-size:clamp(1.9rem,7vw,2.8rem);line-height:1.1;margin:.3em 0 .5em}
+h2{font-size:clamp(1.45rem,5.2vw,1.9rem);line-height:1.2;margin:.3em 0 .6em}
+h1:focus,h2:focus{outline:none}
+.kern{font-size:1.35rem;line-height:1.35;font-weight:700;margin:.7em 0}
+.neben{font-size:1rem;color:var(--leise)}
+.z{color:var(--z)}
+/* ---- Brotkrumen, Register, Punkte ---- */
+.kopf{max-width:54rem;margin:auto;padding:.6rem 1rem 0}
+.pfad{font-size:1rem}
+.pfad ol{display:flex;flex-wrap:wrap;gap:0 .45rem;list-style:none;margin:0;padding:0}
+.pfad li:not(:last-child):after{content:"›";color:var(--leise);margin-left:.45rem}
+.pfad a{display:inline-block;padding:.35rem 0}
+.pfad [aria-current]{padding:.35rem 0;font-weight:700}
+.schritte ol{display:flex;gap:.3rem;list-style:none;margin:.3rem 0 0;padding:0}
+.schritte li{flex:1}
+.schritte button{width:100%;min-width:0;padding:.3rem .2rem;white-space:nowrap;font-size:1rem}
+.schritte b{font-weight:600}
+.schritte .name{display:none}
+.schritte [aria-current]{border-color:var(--akzent);background:var(--akzent);color:var(--bg)}
+.schritte .fertig:not([aria-current]){background:var(--gutbg)}
+@media (min-width:52rem){.schritte .name{display:inline}.schritte li{flex:auto}.schritte button{padding:.3rem .5rem}}
+.punkte{display:flex;gap:.4rem;justify-content:center;min-height:.6rem;margin:.6rem 0 0}
+.punkte i{width:.6rem;height:.6rem;border-radius:50%;border:2px solid var(--leise)}
+.punkte .war{background:var(--leise)}.punkte .hier{background:var(--akzent);border-color:var(--akzent);width:1.5rem;border-radius:.4rem}
+/* ---- Bild mit Pfeil ---- */
+.rahmen{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border:2px solid var(--linie);border-radius:.8rem;background:var(--papier);overflow:hidden;margin:.6rem 0 1rem}
+.rahmen svg:not(.symbol){display:block;width:100%;height:auto}
+.rahmen.papier{background-image:linear-gradient(var(--karo) 1px,transparent 1px),linear-gradient(90deg,var(--karo) 1px,transparent 1px);background-size:20px 20px}
+button.pfeil{display:grid;place-items:center;width:3rem;height:3rem;min-height:0;padding:.55rem;margin:0 .4rem;border-radius:50%;border:2px solid var(--linie);background:var(--papier);color:var(--leise)}
+button.pfeil.bereit{background:var(--text);border-color:var(--text);color:var(--bg)}
+.szene{position:relative;display:block}
+.szene .pfeil{position:absolute;right:.3rem;top:42%;background:#ffffffb0;border-color:#625d55;color:#625d55}
+.szene .pfeil.bereit{background:#24221f;border-color:#24221f;color:#fff}
+.ohne-prof .szene{display:grid;min-height:4rem}.ohne-prof .szene .pfeil{top:.5rem}
+.symbol{width:1.25em;height:1.25em;flex:none;fill:currentColor}
+button[data-symbol],.eingabe button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem}
+.pfad .symbol{width:1.1em;height:1.1em;vertical-align:-.15em;margin-right:.25em}
+.pfeil .symbol{width:100%;height:100%}
+.rund{width:2.75rem;height:2.75rem;padding:.5rem;border-radius:50%;background:#ffffffc0;border-color:#625d55;color:#24221f}
+.rund .symbol{width:100%;height:100%}
+.ecke{position:absolute;top:.3rem;right:.3rem;display:flex;gap:.3rem}
+.ohne-prof .ecke{position:static;padding:.4rem}
+.antwort.mit-pfeil{display:grid;grid-template-columns:1fr auto;align-items:center}
+@media (prefers-reduced-motion:no-preference){.pfeil.bereit{animation:da .45s ease-out}@keyframes da{0%{transform:scale(.6)}60%{transform:scale(1.18)}}}
+.tafel{margin:0;padding:1rem 1.1rem;font-size:1.25rem}.tafel p{margin:.5rem 0}
+.werte{list-style:none}.werte li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .8rem;padding:.25rem 0}.werte b{white-space:nowrap}
+.hinher{display:grid;grid-template-columns:auto 1fr auto;gap:.5rem .6rem;align-items:center;font-size:1.35rem}.hinher span{text-align:center}.hinher .neben{text-align:left}
+.fragen{padding-left:2.4rem;font-weight:700}.fragen li+li{margin-top:.6rem}
+.hin{color:var(--klein);font-weight:700}.rueck{color:var(--gross);font-weight:700}
+.rechnung{font-size:1.35rem;margin:.5rem 0;white-space:normal}
+.merke p{margin:.2rem 0}
+.merke{font-size:1.35rem;line-height:1.35;font-weight:700;padding:.8rem 1rem;margin:.8rem 0}
+.zurueck{margin:2rem 0 0}.zurueck button{border:0;background:none;padding-left:0;color:var(--leise)}
+.nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.aufgabe>p:first-child{font-size:1.2rem}
+.eingabe input{font-size:1.25rem}
+@media (max-width:560px){main{padding:.4rem .75rem 1rem}.kopf{padding-inline:.75rem}svg text{font-size:33px}.aufgabe{padding:.8rem}button.pfeil{width:2.75rem;height:2.75rem;margin:0 .25rem}}
 a{color:var(--akzent)}
 .fuss{max-width:46rem;margin:3rem auto 0;padding:1.2rem 1rem;border-top:1px solid var(--linie);color:var(--leise);font-size:1rem}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+summary{cursor:pointer;min-height:2.75rem;padding:.5rem 0}
+.seite{scroll-margin-top:15rem}
+
+/* Erste Seite: Film und Stab-Szene teilen sich die Bühne, dazwischen eine Texttafel */
+.film .nur-stab,.seite:not(.film) .nur-film,.film .pfeil:not(.nur-film),.seite:not(.film) .zwischen{display:none!important}
+.wechsel{position:relative;display:block}
+.wechsel .pfeil{position:absolute;right:.3rem;top:42%}
+.wechsel .pfeil.nur-film{background:#ffffffb0;border-color:#625d55;color:#625d55}
+.seite:not(.film) .ecke{right:auto;left:.3rem;padding:0;position:absolute}
+.zwischen{position:absolute;inset:0;padding:.75rem;display:grid;place-content:center;gap:.8rem;text-align:center;background:#1c1a17e6;color:#fff}
+.zwischen[hidden]{display:none}
+.zwischen p{margin:0;font-size:1.1rem;font-weight:600}.zwischen strong{display:block;font-size:1.5rem;line-height:1.2}
+.wahl{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.wahl button{background:transparent;border:2px solid #fff;color:#fff}
+.wahl #film-weiter{background:#fff;color:#1c1a17;flex-direction:row-reverse}
+.film .zwischen:not([hidden])~*{display:none}
+.wahl{flex-wrap:nowrap}.wahl button{margin:0}

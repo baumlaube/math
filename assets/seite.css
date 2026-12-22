@@ -1,19 +1,120 @@
-:root{--bg:#fffdf8;--text:#24221f;--leise:#625d55;--linie:#d9d2c5;--papier:#fff;--akzent:#1259a8;--gut:#1d6b34;--gutbg:#e7f4ea;--tipp:#fff1d6}
-@media (prefers-color-scheme:dark){:root{--bg:#1c1b1a;--text:#f0ece4;--leise:#b9b2a6;--linie:#4a463f;--papier:#22262b;--akzent:#86bdff;--gut:#8fdca5;--gutbg:#1d3324;--tipp:#3a3020}}
+/* Kursrahmen: Startseite, Länder, Impressum, Datenschutz. Konzept: docs/design.md
+   Idee: Erst die Skizze, dann die Farbe. Geplant = Bleistift auf Karopapier, fertig = bemalt. */
+:root{color-scheme:light dark;
+--bg:#fffdf8;--text:#24221f;--leise:#625d55;--linie:#d9d2c5;--karo:#dfe8f1;--papier:#fff;--akzent:#1259a8;--fokus:#8a1660;--gut:#1d6b34;--gutbg:#e7f4ea;--tipp:#fff1d6;
+--a:#1f5aa6;--b:#b5440f;--c:#7a3f98;--d:#0b6868;--e:#2c6b2f;--f:#a82255;--hell:22%;
+--himmel:#cdeafc;--wiese:#8cc36c;--sonne:#ffd23f;--nadeln:#2f7d46;--stamm:#7a4b2a;--stab:#b84a00;--strahl:#8a1660;--schatten:#4f6b3f;--zeichen:#24221f}
+@media (prefers-color-scheme:dark){:root{
+--bg:#1c1b1a;--text:#f0ece4;--leise:#b9b2a6;--linie:#4a463f;--karo:#2c3640;--papier:#22262b;--akzent:#86bdff;--fokus:#ff9bd2;--gut:#8fdca5;--gutbg:#1d3324;--tipp:#3a3020;
+--a:#86bdff;--b:#ff9d57;--c:#d3a4ee;--d:#6fd0cc;--e:#93d08c;--f:#ff9cbc;--hell:28%;
+--himmel:#263b4c;--wiese:#3d5f35;--sonne:#e8bd3a;--nadeln:#5cab72;--stamm:#a8744c;--stab:#ff9d57;--strahl:#ff9bd2;--schatten:#22371f;--zeichen:#f0ece4}}
+.land-A{--land:var(--a)}.land-B{--land:var(--b)}.land-C{--land:var(--c)}.land-D{--land:var(--d)}.land-E{--land:var(--e)}.land-F{--land:var(--f)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:1.125rem/1.6 system-ui,sans-serif}
-main,footer{max-width:46rem;margin:auto;padding:1.5rem 1rem}
-h1{font-size:clamp(2rem,7vw,3rem);line-height:1.1;margin:.4em 0}
-h2{font-size:1.5rem;line-height:1.2;margin:1.8em 0 .5em}
+body{margin:0;background:var(--bg);color:var(--text);font:1.125rem/1.6 system-ui,sans-serif;overflow-wrap:break-word}
+main,footer,.pfad{max-width:46rem;margin:auto;padding:1rem}
+.start main,.start footer{max-width:62rem}
+.symbol{width:1.25em;height:1.25em;flex:none;fill:currentColor;vertical-align:-.25em}
 a{color:var(--akzent)}
-.hinweis{background:var(--tipp);border-radius:.8rem;padding:.8rem 1rem}
-.lektion{display:block;padding:1.1rem 1.2rem;border:2px solid var(--akzent);border-radius:.8rem;background:var(--papier);color:var(--text);text-decoration:none}
-.lektion:hover,.lektion:focus-visible{background:var(--gutbg)}
-.lektion strong{display:block;font-size:1.35rem;line-height:1.3;color:var(--akzent)}
-.lektion span{display:block}
-.fertig{color:var(--gut);font-weight:700}
-.geplant{list-style:none;padding:0;margin:0}
-.geplant li{padding:.55rem 0;border-top:1px solid var(--linie)}
-.geplant b{display:inline-block;min-width:1.6rem}
-.geplant span{color:var(--leise)}
-footer{color:var(--leise);font-size:1rem;border-top:1px solid var(--linie);margin-top:2rem}
+/* größere Tippfläche, ohne die Zeilen auseinanderzuziehen */
+main p a,footer a{padding-block:.8rem}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:3px}
+.nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Schriftstufen: h1, h2, .kern = muss man lesen · normal = hilft · .neben = darf man überlesen */
+h1{font-size:clamp(1.9rem,7vw,2.8rem);line-height:1.1;margin:.3em 0 .4em;text-wrap:balance}
+h2{font-size:clamp(1.45rem,5.2vw,1.9rem);line-height:1.2;margin:1.8em 0 .5em;text-wrap:balance}
+.kern{font-size:1.35rem;line-height:1.35;font-weight:700;margin:.5em 0}
+.neben{font-size:1rem;color:var(--leise);margin:.2em 0}
+.aufbau{margin:.2em 0 1.2em}
+
+/* Brotkrumen */
+.pfad{padding-block:.4rem 0;font-size:1rem}
+.pfad ol{display:flex;flex-wrap:wrap;gap:0 .45rem;list-style:none;margin:0;padding:0}
+.pfad li{display:flex;align-items:center;min-height:2.75rem}
+.pfad li+li:before{content:"›";color:var(--leise);margin-right:.45rem}
+.pfad a{display:flex;align-items:center;min-width:2.75rem;min-height:2.75rem}
+.pfad .symbol{width:1.1em;height:1.1em;margin-right:.25em}
+.pfad [aria-current]{font-weight:700}
+
+/* Fertige Lektion: ganze Karte anklickbar */
+.lektion{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;margin:1rem 0;border:3px solid var(--land);border-radius:.8rem;background:var(--papier);overflow:hidden}
+.lektion .motiv{grid-column:1/-1}
+.motiv svg,.motiv img{display:block;width:100%;height:auto}
+.motiv img{aspect-ratio:16/9;object-fit:cover}
+.lektion .text{padding:.9rem 1rem 1rem}
+.lektion h2,.lektion h3{font-size:clamp(1.45rem,5.2vw,1.9rem);line-height:1.2;margin:.15em 0}
+.lektion h3{font-size:1.35rem}
+.lektion h2 a,.lektion h3 a{color:var(--text);text-decoration:none}
+.lektion a:after{content:"";position:absolute;inset:0;border-radius:.6rem}
+.lektion:hover a{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.15em}
+.lektion a:focus-visible{outline:none}
+.lektion:focus-within:has(:focus-visible){outline:3px solid var(--fokus);outline-offset:3px}
+.lektion p{margin:.1em 0}
+.lektion .thema{font-weight:600}
+.marke{color:var(--land);font-weight:700}
+.pfeil{display:grid;place-items:center;width:3.5rem;height:3.5rem;margin-right:1rem;border-radius:50%;background:var(--text);color:var(--bg)}
+.pfeil .symbol{width:1.9rem;height:1.9rem}
+.himmel{fill:var(--himmel)}.wiese{fill:var(--wiese)}.sonne{fill:var(--sonne)}.nadeln{fill:var(--nadeln)}.stamm{fill:var(--stamm)}.schatten{fill:var(--schatten)}.spitze{fill:var(--strahl)}
+.strahl{stroke:var(--strahl);stroke-width:4;stroke-dasharray:12 9}
+.stab{stroke:var(--stab);stroke-width:9}
+.mass{fill:none;stroke:var(--zeichen);stroke-width:4}
+.motiv text{font:800 56px system-ui,sans-serif;fill:var(--zeichen)}
+
+/* Zeichnungen: Skizze oder bemalt */
+.zeichnung{display:block;width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round;stroke-width:3;fill:none;stroke:var(--leise)}
+.zeichnung .h{stroke-width:2;stroke-dasharray:4 6}
+.skizze .p,.skizze .q{stroke-width:2}
+.bemalt{stroke:var(--land)}
+.bemalt .a{fill:var(--land)}
+.bemalt .b{fill:color-mix(in srgb,var(--land) var(--hell),var(--papier))}
+.bemalt .p{fill:var(--land);stroke:none}.bemalt .q{fill:var(--papier);stroke:none}
+
+/* Die sechs Länder */
+.stand .symbol,.aufbau .symbol,.neben .symbol{margin-right:.15em}
+.legende{margin-bottom:1rem}
+.kacheln{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;list-style:none;margin:0;padding:0}
+.kachel{display:flex;flex-direction:column;height:100%;padding-bottom:.7rem;border:2px dashed var(--leise);border-radius:.8rem;background:var(--papier);color:var(--text);text-decoration:none;overflow:hidden}
+.kachel.hat{border:3px solid var(--land)}
+.kachel .zeichnung{padding:.5rem;margin-bottom:.6rem;background-image:linear-gradient(var(--karo) 1px,transparent 1px),linear-gradient(90deg,var(--karo) 1px,transparent 1px);background-size:16px 16px;border-bottom:1px solid var(--linie)}
+.kachel.hat .zeichnung{background:color-mix(in srgb,var(--land) 10%,var(--papier))}
+.kachel strong,.kachel .stand{padding:0 .7rem}
+.kachel strong{font-size:1.2rem;line-height:1.25;hyphens:auto}
+.kachel:hover strong{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.15em}
+.stand{font-size:1rem;color:var(--leise);white-space:nowrap}
+.stand.da{color:var(--land);font-weight:700}
+
+/* Länderseite */
+.landkopf{display:grid;grid-template-columns:1fr minmax(7rem,38%);align-items:center;gap:1rem}
+.landkopf h1{hyphens:auto}
+.landkopf.mit-bild{display:block}
+.landkopf img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:.8rem}
+.wege details{border-top:2px solid var(--linie)}
+.wege details:last-child{border-bottom:2px solid var(--linie)}
+summary{display:flex;flex-wrap:wrap;align-items:center;gap:0 .7rem;min-height:3.5rem;padding:.4rem 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary>.symbol{margin-right:-.1rem}
+[open]>summary>.symbol{transform:rotate(90deg)}
+.weg{flex:1;font-size:1.2rem;font-weight:700;line-height:1.25}
+summary:hover .weg{text-decoration:underline;text-underline-offset:.15em}
+.wege ul{list-style:none;margin:0 0 .8rem;padding:0}
+.wege li{display:grid;grid-template-columns:1.4rem 1fr auto;align-items:center;gap:0 .7rem;min-height:2.75rem;padding:.3rem 0;line-height:1.35}
+.wege li:not(.da):before{content:"";justify-self:center;width:.7rem;height:.7rem;border:2px solid var(--leise);border-radius:50%}
+.wege li.da>.symbol{width:1.4rem;height:1.4rem;padding:.2rem;border-radius:50%;background:var(--land);fill:var(--bg)}
+.wege li a{display:flex;align-items:center;min-height:2.75rem;font-weight:700}
+.wege small{display:block;font-size:1rem;color:var(--leise)}
+.zurueck a,.links a{display:inline-flex;align-items:center;min-height:2.75rem;gap:.35rem;padding-block:0}
+.zurueck{margin-top:1.5rem}
+
+footer{margin-top:2rem;border-top:1px solid var(--linie);color:var(--leise);font-size:1rem}
+footer p{margin:.4rem 0}
+.links{display:flex;flex-wrap:wrap;gap:0 1.4rem}
+
+@media (min-width:46rem){
+.kacheln{grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.start .lektion:has(.motiv){grid-template-columns:3fr 2fr}
+.start .lektion:has(.motiv) .motiv{grid-column:1;grid-row:1/3}
+.start .lektion:has(.motiv) .text{padding:1.5rem 1.5rem 0;align-self:end}
+.start .lektion:has(.motiv) .pfeil{margin:1rem 1.5rem 1.5rem;align-self:start}
+}
+@media (prefers-reduced-motion:no-preference){.pfeil{transition:transform .15s}.lektion:hover .pfeil{transform:translateX(.3rem)}}
+@media (prefers-contrast:more){:root{--linie:var(--leise)}}

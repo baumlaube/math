@@ -65,7 +65,7 @@ function schattenszene(svg, { stab = 5, seite = 0, masse = false, stufen = 0, ho
     for (const x of marke ? [0, 20] : [0, 5, 20]) add(linie([P(x, 0)[0], y - 9], [P(x, 0)[0], y + 9], { stroke: "var(--text)", "stroke-width": 2 }));
     add(linie([P(0, 0)[0], y], [P(20, 0)[0], y], { stroke: "var(--text)", "stroke-width": 2 }));
     if (!marke) add(schrift([P(2.5, 0)[0], y + 24], "5 m", "t-klein"));
-    add(schrift([P(12.5, 0)[0], y + 24], marke ? "20 m ab der Spitze" : "15 m"));
+    add(schrift([P(12.5, 0)[0], y + 24], marke ? "20 m ab der Schattenspitze" : "15 m"));
     add(schrift([P(5, 0)[0] - 12, P(0, 2.7)[1]], "2 m", "t-klein"));
     add(schrift([P(20, 0)[0] + 52, P(0, 4)[1]], hoehe ? hoehe + " m" : "?", "t-gross", "start"));
   }
@@ -108,6 +108,7 @@ function figur(svg, { za, zc, zb, ab, dreh = 0, spiegel = false, text = {}, baum
     let nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l;
     const bezug = innen ? p.Z : mitte;
     if ((q[0] - bezug[0]) * nx + (q[1] - bezug[1]) * ny < 0) { nx = -nx; ny = -ny; }
+    ab2 += Math.abs(nx) * Math.max(0, String(t).length - 2) * 9; // lange Beschriftung braucht seitlich mehr Platz
     add(schrift([q[0] + nx * ab2, q[1] + ny * ab2], t, kl));
   };
   if (text.ZA) neben(p.Z, p.A, text.ZA, "");
