@@ -136,7 +136,9 @@ summary{cursor:pointer;min-height:2.75rem;padding:.5rem 0}
 /* X-Figur: Rechts im Bild steht der Baum, der Pfeil kommt in den freien Himmel */
 #huette-1 .pfeil{right:42%;top:.4rem}
 .tafel hr{border:0;border-top:2px solid var(--linie);margin:.8rem 0}
-.pfeil.weg{visibility:hidden}
+/* Aufgabe offen: kein Pfeil, sonst klickt man aus Versehen vorbei. Animationen und Üben behalten den Platz, dort erscheint er später im Bild. */
+.pfeil.weg,.pfeil:not(.bereit):not(.nur-film){display:none}
+.mit-ecke .pfeil:not(.bereit),#ueben .rahmen>.pfeil:not(.bereit){display:grid;visibility:hidden}
 .himmel{background:linear-gradient(#cdeafc 74.3%,#8cc36c 74.3%)}
 /* Rechnung mit Bedeutung: unter jeder Zahl steht, was sie ist; Farben wie im Bild */
 .teile{display:flex;flex-wrap:wrap;gap:.2rem .7rem;align-items:flex-start;margin:.8rem 0;font-size:1.5rem;line-height:1.2}
