@@ -147,3 +147,4 @@ summary{cursor:pointer;min-height:2.75rem;padding:.5rem 0}
 .wechsel .pfeil.nur-film:not(.bereit){display:flex;align-items:center;gap:.4rem;width:auto;border-radius:1.5rem;padding:.3rem .8rem;font-size:1rem;background:#fff;color:#24221f;top:auto;bottom:.4rem;right:.4rem}
 .wechsel .pfeil.nur-film:not(.bereit) .symbol{width:1.4rem;height:1.4rem}
 #huette-1 .pfeil.nur-film:not(.bereit){top:auto;right:.4rem}
+.fragen small{display:block;font-size:1rem;font-weight:400;margin:.15rem 0 .6rem}
