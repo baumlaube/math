@@ -18,7 +18,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/lektion.css?v=9ab35841c5">
+<link rel="stylesheet" href="../assets/lektion.css?v=03fc5eca71">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Formen und Räume","item":"https://mathe.herrseibert.de/formen/"},{"@type":"ListItem","position":3,"name":"X-Figur","item":"https://mathe.herrseibert.de/x-figur/"}]}</script>
 </head>
 <body class="anfang">
@@ -31,7 +31,7 @@
 <main>
 <section data-titel="Die Hütte" hidden>
 <article class="seite film" id="huette-1" data-aufgabe>
-<h1>Warum steht der Baum auf dem Kopf?</h1>
+<h1>Warum steht das Bild vom Baum auf dem Kopf?</h1>
 <div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
 <svg id="h1" class="nur-stab" role="img" aria-label="Links eine dunkle Hütte mit einem kleinen Loch, rechts ein Baum. Vom Baum geht ein Strahl durch das Loch bis zur Rückwand."></svg>
 <div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Der Kopfstand hilft nicht.<strong>Finde den Grund!</strong></p>
@@ -39,14 +39,14 @@
 <div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
 <p class="blase links nur-film" id="film-blase" role="status" hidden></p>
 <p class="kern nur-film">Die Hütte ist dunkel. Licht kommt nur durch ein kleines Loch.</p>
-<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Schieb den roten Punkt am Baum bis ganz nach oben.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Der rote Punkt sitzt unten am Baum. Schieb ihn mit dem Regler bis zur Spitze. Wohin wandert der Punkt in der Hütte?</p>
 <label class="regler nur-stab"><span class="neben">Punkt am Baum</span><input type="range" id="punkt" min="0" max="6" step="0.25" value="0"></label>
 <p class="meldung nur-stab" id="punkt-text" role="status"></p>
 </article>
 <article class="seite" id="huette-2" data-aufgabe>
 <h2>Wie hoch ist das Bild an der Wand?</h2>
 <div class="rahmen himmel"><svg id="h2" role="img" aria-label="Zwei Dreiecke treffen sich im Loch. Das Loch heißt Z. Links, in der Hütte, ist das kleine Dreieck, 5 Meter bis zur Wand. Rechts ist das große, 15 Meter bis zum Baum. Der Baum ist 6 Meter hoch."></svg></div>
-<p class="kern">Zwei Dreiecke treffen sich im Loch.</p>
+<p class="kern">Zwei Dreiecke treffen sich im Loch Z.</p>
 <div id="a-bild"></div>
 </article>
 </section>
@@ -56,25 +56,25 @@
 <h2>Das kleine Dreieck dreht sich um Z.</h2>
 <div class="rahmen mit-ecke"><svg id="u1" role="img" aria-label="X-Figur: Zwei Linien kreuzen sich in Z. A und B liegen auf der einen Seite, C und D auf der anderen. AB und CD sind parallel. Das kleine Dreieck dreht sich um Z und liegt dann im großen."></svg><div class="ecke"><button type="button" class="rund" id="um-noch" data-symbol="arrow-clockwise" aria-label="Noch mal drehen" title="Noch mal drehen"></button></div></div>
 <p id="nach-um" class="kern" role="status" hidden>Jetzt liegt es im großen Dreieck, wie der Stab beim Baum.</p>
-<p>AB ist das Bild an der Wand. CD ist der Baum.</p>
+<p>AB war das Bild an der Wand. CD ist der Baum.</p>
 <p class="neben">Das mit dem Stab kennst du nicht? <a href="../strahlensaetze/">Hier geht es los.</a></p>
 </article>
 <article class="seite" id="um-2" data-aufgabe>
-<h2>Welche Strecken gehören zusammen?</h2>
+<h2>Wo liegt ZA nach der Drehung?</h2>
 <div class="rahmen"><svg id="u2" role="img" aria-label="X-Figur: Zwei Linien kreuzen sich in Z. A und B liegen auf der einen Seite, C und D auf der anderen. AB und CD sind parallel."></svg></div>
 <div id="a-um2"></div>
 </article>
 <article class="seite" id="um-3" data-aufgabe>
-<h2>Und ZB?</h2>
+<h2>Und wo liegt ZB?</h2>
 <div class="rahmen"><svg id="u3" role="img" aria-label="X-Figur: Zwei Linien kreuzen sich in Z. A und B liegen auf der einen Seite, C und D auf der anderen. AB und CD sind parallel."></svg></div>
 <div id="a-um3"></div>
 </article>
 <article class="seite" id="um-4">
-<h2>Die Regel bleibt.</h2>
+<h2>Vergleiche immer Partner.</h2>
 <div class="rahmen"><svg id="u4" role="img" aria-label="X-Figur: Zwei Linien kreuzen sich in Z. A und B liegen auf der einen Seite, C und D auf der anderen. AB und CD sind parallel."></svg></div>
-<div class="merke"><p>Miss immer ab Z.</p><p>Geh vom Punkt geradeaus durch Z: Dort ist der Partner.</p></div>
-<p class="rechnung">ZA → ZC &nbsp; ZB → ZD &nbsp; AB → CD</p>
-<p class="kern">Das gilt nur, wenn AB und CD <button type="button" class="wort" data-wort="parallel">parallel</button> sind.</p>
+<div class="merke"><p>ZA und ZC sind Partner. ZB und ZD auch. Sie liegen auf derselben Linie und beginnen bei Z.</p><p>AB und CD sind Partner, weil sie parallel sind.</p></div>
+<p class="kern">Ist ZC 2‑mal so lang wie ZA, dann sind auch ZD und CD 2‑mal so lang wie ihre Partner.</p>
+<p>Das gilt nur, wenn AB und CD <button type="button" class="wort" data-wort="parallel">parallel</button> sind.</p>
 </article>
 </section>
 
@@ -87,75 +87,81 @@
 <article class="seite" id="xy-2" data-aufgabe>
 <h2>Jetzt x</h2>
 <div class="rahmen"><svg id="x2" role="img" aria-label="X-Figur: Zwei Linien kreuzen sich in Z. A und B liegen auf der einen Seite, C und D auf der anderen. AB und CD sind parallel. ZA ist 4, ZC ist 8, AB ist 3, ZB ist 5. Gesucht sind x für CD und y für ZD."></svg></div>
-<p class="kern">Im großen Dreieck ist jede Seite 2‑mal so lang.</p>
+<p class="kern">ZC ist 2‑mal so lang wie ZA. Genauso ist CD 2‑mal so lang wie AB.</p>
 <div id="a-x"></div>
 </article>
 <article class="seite" id="xy-3" data-aufgabe>
 <h2>Jetzt y</h2>
 <div class="rahmen"><svg id="x3" role="img" aria-label="X-Figur: Zwei Linien kreuzen sich in Z. A und B liegen auf der einen Seite, C und D auf der anderen. AB und CD sind parallel. ZA ist 4, ZC ist 8, AB ist 3, ZB ist 5. Gesucht sind x für CD und y für ZD."></svg></div>
-<p class="kern">Im großen Dreieck ist jede Seite 2‑mal so lang.</p>
+<p class="kern">ZC ist 2‑mal so lang wie ZA. Genauso ist ZD 2‑mal so lang wie ZB.</p>
 <div id="a-y"></div>
 </article>
 <article class="seite" id="xy-4">
 <h2>So steht es im Heft</h2>
-<div class="rahmen"><div class="tafel" id="heft"></div></div>
+<p>Rechne immer: Strecke im großen Dreieck durch Partner im kleinen Dreieck.</p>
+<div class="rahmen"><div class="tafel"><svg id="x4" role="img" aria-label="X-Figur. ZA ist 4, ZC ist 8, AB ist 3, ZB ist 5. Gesucht sind x für CD und y für ZD."></svg><div id="heft"></div></div></div>
 <p class="neben"><button type="button" class="wort" data-wort="Striche">Was bedeuten die Striche?</button></p>
 </article>
 <article class="seite" id="xy-5" data-aufgabe>
 <h2>Vorsicht: AC geht durch Z hindurch.</h2>
 <div class="rahmen"><svg id="x5" role="img" aria-label="X-Figur. ZA ist 3. Die ganze Strecke von A bis C ist 12."></svg></div>
+<p class="kern">Zum Rechnen brauchst du nur ZC.</p>
 <div id="a-ac"></div>
 </article>
 </section>
 
 <section data-titel="Der Teich" hidden>
 <article class="seite" id="teich-1" data-aufgabe>
-<h2>Wie weit ist es über den Teich?</h2>
-<div class="rahmen"><svg id="t1" role="img" aria-label="X-Figur am Teich, von oben gesehen. C und D liegen an den beiden Ufern. ZA ist 4 Meter, ZC 12 Meter, ZB 5 Meter, ZD 15 Meter und AB 6 Meter."></svg></div>
-<p class="kern">Du misst nur an Land. Den Teich siehst du von oben.</p>
+<h2>Darfst du hier rechnen?</h2>
+<div class="rahmen"><svg id="t1" role="img" aria-label="X-Figur am Teich, von oben gesehen. C und D liegen an den beiden Ufern. ZA ist 4 Meter, ZC 12 Meter, ZB 5 Meter und ZD 15 Meter."></svg></div>
+<p>Du willst wissen, wie weit es über den Teich ist, von C bis D. Messen kannst du nur an Land.</p>
+<p class="kern">Rechnen darfst du nur, wenn AB und CD parallel sind. Das ist so, wenn ZC : ZA und ZD : ZB gleich sind.</p>
 <div id="a-par"></div>
 </article>
 <article class="seite" id="teich-2" data-aufgabe>
-<h2>Jetzt von C bis D</h2>
+<h2>Wie weit ist es über den Teich?</h2>
 <div class="rahmen"><svg id="t2" role="img" aria-label="X-Figur am Teich, von oben gesehen. C und D liegen an den beiden Ufern. ZA ist 4 Meter, ZC 12 Meter, ZB 5 Meter, ZD 15 Meter und AB 6 Meter."></svg></div>
+<p class="kern">AB und CD sind parallel. Also darfst du rechnen.</p>
 <div id="a-breit"></div>
 </article>
 <article class="seite" id="teich-3">
 <h2>18 m, und du bist trocken.</h2>
 <div class="rahmen szene"><div class="bild" id="szene-teich"></div></div>
 <p class="blase" id="blase-teich" role="status" hidden></p>
-<p class="kern">So misst du quer über einen Teich.</p>
+<p class="kern">Mit zwei Dreiecken misst du quer über den Teich, ohne nass zu werden.</p>
 </article>
 </section>
 
 <section data-titel="Üben" hidden>
 <article class="seite" id="ueben" data-aufgabe>
-<h2>Such zuerst Z.</h2>
+<h2>Jetzt übst du.</h2>
 <div class="rahmen"><svg id="s7" role="img"></svg></div>
 <p id="ueb-gegeben"></p>
 <div id="a-ueben"></div>
-<p class="neben" id="ueb-stand" role="status">0 von 3 richtig.</p>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
 <div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
 </article>
 </section>
 
 <section data-titel="Erwisch ihn!" hidden>
 <article class="seite" id="erwisch-1" data-aufgabe>
-<h2>In einer Zeile steckt ein Fehler. Finde ihn.</h2>
+<h2>Wo macht der Professor den ersten Fehler?</h2>
 <div class="rahmen"><svg id="e1" role="img" aria-label="X-Figur. ZA ist 2. Die ganze Strecke von A bis C ist 10. AB ist 3. Gesucht ist CD."></svg></div>
-<p>Der Professor rechnet CD aus.</p>
+<p>Der Professor rechnet CD aus. AB und CD sind parallel.</p>
+<p class="kern">Tipp die Zeile an.</p>
 <ol id="zeilen"></ol>
 <p class="meldung" id="zeilen-text" role="status"></p>
 </article>
 <article class="seite" id="erwisch-2" data-aufgabe>
 <h2>Rechne es richtig.</h2>
 <div class="rahmen"><svg id="e2" role="img" aria-label="X-Figur. ZA ist 2. Die ganze Strecke von A bis C ist 10. AB ist 3. Gesucht ist CD."></svg></div>
+<p>AB und CD sind parallel.</p>
 <div id="a-erwisch"></div>
 </article>
 <article class="seite" id="ende">
 <h2>Geschafft.</h2>
 <div class="rahmen himmel"><svg id="e3" role="img" aria-label="Hütte, Loch und Baum mit den beiden Dreiecken."></svg></div>
-<p class="kern">So arbeitet jede Kamera: Das Bild kommt auf dem Kopf an.</p>
+<p class="kern">Auch in jeder Kamera kommt das Bild auf dem Kopf an.</p>
 <p>In deinem Auge ist es genauso. Trotzdem siehst du alles richtig herum.</p>
 <p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
 </article>
@@ -166,8 +172,8 @@
 </main>
 <footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
 <script src="../assets/kurs.js?v=0291ea888e"></script>
-<script src="../assets/figuren.js?v=badaa4448b"></script>
+<script src="../assets/figuren.js?v=b01b9fcb38"></script>
 <script src="../assets/professor.js?v=4ee5199321"></script>
-<script src="../assets/x-figur.js?v=3bfed664cb"></script>
+<script src="../assets/x-figur.js?v=2fc9aafa3e"></script>
 </body>
 </html>

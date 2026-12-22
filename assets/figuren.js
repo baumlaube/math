@@ -202,14 +202,14 @@ const DREHUNGEN = [20, 90, 150, 180, 200, 270, 330];
 
 /* Dunkle Hütte mit Loch: 5 m bis zur Rückwand, 15 m bis zum Baum (6 m hoch). Loch in 1,5 m Höhe, darum passt das Bild (2 m) genau an die Wand.
    punkte: Höhen am Baum, von denen ein Strahl durchs Loch geht. bild: Deckkraft vom Bild. dreiecke, masse: für die Rechenseite. */
-function huette(svg, { punkte: hoehen = [], bild = .25, dreiecke = false, masse = false, wand = "?" }) {
+function huette(svg, { punkte: hoehen = [], bild = .25, dreiecke = false, masse = false, loch = false, wand = "?" }) {
   const m = 31, W = 60, Z = 215, B = 680, boden = 320, y = h => boden - h * m, an = h => 1.5 - (h - 1.5) / 3, lz = [Z, y(1.5)];
-  svg.setAttribute("viewBox", masse ? "0 60 720 350" : "0 0 720 360"); svg.replaceChildren();
+  svg.setAttribute("viewBox", masse ? "-26 60 746 350" : "0 0 720 360"); svg.replaceChildren();
   const add = e => svg.append(e), fest = { "vector-effect": "non-scaling-stroke" };
-  add(el("rect", { x: 0, y: 0, width: 720, height: boden, fill: "#cdeafc" })); add(el("rect", { x: 0, y: boden, width: 720, height: 90, fill: "#8cc36c" }));
+  add(el("rect", { x: -30, y: 0, width: 760, height: boden, fill: "#cdeafc" })); add(el("rect", { x: -30, y: boden, width: 760, height: 90, fill: "#8cc36c" }));
   add(el("rect", { x: W, y: y(2.75), width: Z - W, height: 2.75 * m, fill: "#34323f" }));
   add(el("path", { d: `M${W - 14} ${y(2.75)}L${(W + Z) / 2} ${y(4)}L${Z + 14} ${y(2.75)}Z`, fill: "#8a4b2a" }));
-  add(el("path", { d: `M${W - 3} ${y(2.75)}V${boden}M${Z} ${y(2.75)}V${y(1.58)}M${Z} ${y(1.42)}V${boden}`, stroke: "#7a4b2a", "stroke-width": 6, fill: "none" }));
+  add(el("path", { d: `M${W - 3} ${y(2.75)}V${boden}M${Z} ${y(2.75)}V${y(1.72)}M${Z} ${y(1.28)}V${boden}`, stroke: "#7a4b2a", "stroke-width": 6, fill: "none" }));
   const tanne = (x, u, o, op) => { // u = Fuß, o = Spitze, darf auch umgekehrt sein
     const g = el("g", { opacity: op }), h = u - o, b = Math.abs(h) * .2;
     g.append(el("polygon", { points: punkte([[x - b * .16, u], [x + b * .16, u], [x + b * .16, u - h * .2], [x - b * .16, u - h * .2]]), fill: "#a8683a" }));
@@ -225,10 +225,11 @@ function huette(svg, { punkte: hoehen = [], bild = .25, dreiecke = false, masse 
   for (const h of hoehen) add(linie([B, y(h)], [W, y(an(h))], { stroke: "#b8730a", "stroke-width": 2.5, ...fest }));
   if (hoehen.length === 1) for (const q of [[B, y(hoehen[0])], [W, y(an(hoehen[0]))]]) add(el("circle", { cx: q[0], cy: q[1], r: 10, fill: "#d6402b", stroke: "#fff", "stroke-width": 3 }));
   if (dreiecke) { add(el("circle", { cx: lz[0], cy: lz[1], r: 8, fill: "#8a1660" })); add(linie([W, y(0)], [W, y(2)], { stroke: "#b84a00", "stroke-width": 7 })); add(linie([B, y(0)], [B, y(6)], { stroke: "#1259a8", "stroke-width": 7 })); }
+  if (loch) { const e = schrift([Z + 52, y(2.7)], "Loch"); e.style.fill = "#24221f"; e.style.stroke = "#fff"; add(e); }
   if (masse) {
     const l = { stroke: "#24221f", "stroke-width": 2 }, t = (x, yy, s, f = "#24221f") => { const e = schrift([x, yy], s); e.style.fill = f; e.style.stroke = "#fff"; add(e); };
     for (const x of [W, Z, B]) add(linie([x, 338], [x, 356], l));
-    add(linie([W, 347], [B, 347], l)); t((W + Z) / 2, 382, "5 m"); t((Z + B) / 2, 382, "15 m"); t(B - 52, y(2.6), "6 m", "#1259a8"); t(28, y(1), wand, "#b84a00"); t(Z + 34, y(2.5), "Z", "#8a1660");
+    add(linie([W, 347], [B, 347], l)); t((W + Z) / 2, 382, "5 m"); t((Z + B) / 2, 382, "15 m"); t(B - 52, y(2.6), "6 m", "#1259a8"); t(18, y(1), wand, "#b84a00"); t(Z + 34, y(2.5), "Z", "#8a1660");
   }
 }
 
@@ -270,7 +271,7 @@ function xfigur(svg, { za, zb, ab, k, dreh = 0, spiegel = false, um = 0, text = 
   if (text.AB) neben(p.A, p.B, text.AB, mk, "t-klein");
   if (text.ZC) neben(p.Z, p.C, text.ZC, mg);
   if (text.ZD) neben(p.Z, p.D, text.ZD, mg);
-  if (text.CD) neben(p.C, p.D, text.CD, mg, "t-gross", teich ? 100 : 34);
+  if (text.CD) neben(p.C, p.D, text.CD, mg, "t-gross", teich ? 32 : 34);
   if (text.AC) {
     const l = Math.hypot(p.C[0] - p.A[0], p.C[1] - p.A[1]); let n = [-(p.C[1] - p.A[1]) / l, (p.C[0] - p.A[0]) / l];
     if ((p.B[0] - p.Z[0]) * n[0] + (p.B[1] - p.Z[1]) * n[1] < 0) n = n.map(v => -v); // auf die Seite vom kleinen Dreieck

@@ -150,3 +150,5 @@ summary{cursor:pointer;min-height:2.75rem;padding:.5rem 0}
 .wechsel .pfeil.nur-film:not(.bereit) .symbol{width:1.4rem;height:1.4rem}
 #huette-1 .pfeil.nur-film:not(.bereit){top:auto;right:.4rem}
 .fragen small{display:block;font-size:1rem;font-weight:400;margin:.15rem 0 .6rem}
+.bruch i:last-child{padding-top:.22em}
+.tafel>svg{max-width:26rem;margin:0 auto .6rem}
