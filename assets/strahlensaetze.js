@@ -29,7 +29,7 @@ $("drehen").onclick = drehStart;
 /* ---------- 2 Baum ---------- */
 const s2 = (id, stufen, hoehe) => schattenszene($(id), { seite: 1, masse: true, stufen, hoehe });
 const mitFrage = (id, frage, stufen = 0) => schattenszene($(id), { seite: 1, masse: true, stufen, frage });
-mitFrage("s2-1", { bis: 20, lang: "?" }); mitFrage("s2-2", { bis: 10, lang: "10 m", hoch: "?" }); s2("s2-3", 2); s2("s3-1", 4, 8); s2("s3-2", 0, 8);
+mitFrage("s2-1", { bis: 20, lang: "?" }); mitFrage("s2-2", { bis: 10, lang: "10 m", hoch: "?" }); s2("s2-3", 2);
 aufgabe($("a-schatten"), {
   frage: "Von der Schattenspitze bis zum Baum sind es", wert: 20,
   ok: "5 + 15 = 20. Gemessen wird ab der Schattenspitze.",
@@ -66,6 +66,25 @@ aufgabe($("a-warum"), {
 });
 
 /* ---------- 3 Zwei Wege ---------- */
+mitFrage("s3-1", { bis: 20, lang: "20 m", baum: "8 m" }, 4);
+mitFrage("s3-2", { bis: 20, lang: "20 m", baum: "?", kurz: true });
+meterbild($("s3-m"), "?");
+aufgabe($("a-meter"), {
+  frage: "Wie hoch ist er nach 1 m Schatten?", wert: .4, tol: .001,
+  ok: "Die 2 m verteilen sich gleichmäßig auf 5 Stücke: 2 : 5 = 0,4.",
+  dann: () => meterbild($("s3-m"), "0,4 m"),
+  fehler: [{ wert: 2.5, text: "Du hast 5 : 2 gerechnet. 2,5 m wäre höher als der Stab. Verteil die 2 m Höhe auf 5 Stücke." }, { wert: 2, text: "2 m hoch ist er erst am Stab, nach 5 m." }, { wert: 1, text: "Dann wäre er nach 5 m schon 5 m hoch. Der Stab ist aber nur 2 m hoch." }, { wert: .5, text: "Fast. Dann wäre er nach 5 m schon 2,5 m hoch. Teile genau: 2 : 5." }, { wert: 4, text: "Das Komma fehlt: 4 m wäre höher als der Stab." }],
+  sonst: "Im Bild sind es 5 gleiche Stücke. Zusammen steigt der Sonnenstrahl um 2 m.",
+  hilfen: ["Der Schatten ist in 5 gleiche Stücke geteilt. In jedem Stück steigt der Sonnenstrahl gleich viel.", "Zusammen sind es 2 m Höhe. Verteil sie auf 5 Stücke.", "2 m sind 200 cm. 200 : 5 = 40 cm. Das sind 0,4 m."]
+});
+aufgabe($("a-zwanzig"), {
+  frage: "Der Baum steht nach 20 m Schatten. Wie hoch ist er?", wert: 8,
+  ok: "20-mal kommen 0,4 m dazu: 20 · 0,4 = 8. Dasselbe wie bei Weg 1. Nimm den Weg, der dir leichter fällt.",
+  dann: () => mitFrage("s3-2", { bis: 20, lang: "20 m", baum: "8 m", kurz: true }),
+  fehler: [{ wert: 6, text: "Du hast mit 15 m gerechnet. Bis zur Schattenspitze sind es 20 m." }, { wert: 80, text: "Das Komma ist verrutscht. 0,4 ist weniger als 1, also kommt weniger als 20 heraus." }, { wert: .8, text: "Das Komma ist verrutscht. Nach 2 m wären es 0,8 m. Der Schatten ist aber 20 m lang." }, { wert: 50, text: "Du hast geteilt. Es kommen aber 20-mal 0,4 m dazu." }, { wert: 20.4, text: "Du hast dazugezählt. Die 0,4 m kommen aber bei jedem Meter dazu, also 20-mal." }],
+  sonst: "Bei jedem Meter kommen 0,4 m dazu. Wie viele Meter Schatten sind es?",
+  hilfen: ["Nach 1 m sind es 0,4 m. Nach 2 m sind es 0,8 m.", "Nach 10 m sind es 4 m. Und nach 20 m?", "20 · 0,4 = 8."]
+});
 aufgabe($("a-mast"), {
   frage: "Wie hoch ist der Fahnenmast?", wert: 7.5,
   ok: "Schatten: 2 + 8 = 10 m. Das ist 5-mal so lang wie beim Stab. Und 5 · 1,5 = 7,5.",
@@ -286,11 +305,11 @@ function ueben(versuch = 0) {
   }[art];
   const rundHinweis = gl === "≈" ? " Runde auf eine Stelle nach dem Komma." : "";
   const lang = () => aufgabe($("a-ueben"), { ...S, offen: true, frage: S.frage + rundHinweis, einheit: "cm", wert: gl === "≈" ? r1 : l, auch: l, tol: .02, fehler: irrwege(art, a).map(f => ({ ...f, tol: .055 })),
-    dann: () => {
+    dann: (versuche, stufe) => {
+      if (stufe >= S.hilfen.length) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 richtig.`; return; }
       richtig++;
       $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, kommen jetzt schwerere.` : `${richtig} von 3 richtig.`;
-      if (richtig >= 3) fertigMit(seite("ueben"));
-      $("ueb-neu").classList.add("haupt");
+      if (richtig >= 3) fertigMit(seite("ueben")); else $("ueb-neu").classList.add("haupt");
     } });
   if (!gefuehrt || gleich) return lang();
   aufgabe($("a-ueben"), { offen: true, frage: "Zuerst: Wie viel Mal so groß ist das große Dreieck?", einheit: "mal", wert: a.k,

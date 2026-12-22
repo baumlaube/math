@@ -14,6 +14,9 @@ const linie = (a, b, attr) => el("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1
 const schrift = (p, t, kl = "", anker = "middle") =>
   el("text", { x: p[0], y: p[1], class: kl, "text-anchor": anker, "dominant-baseline": "middle" }, t);
 
+/* Zahl auf einer Maßlinie: ein Stück Papier darunter, damit die Linie nicht durch die Zahl läuft */
+const aufLinie = (p, t, kl = "") => { const g = el("g"), b = String(t).length * 18 + 14; g.append(el("rect", { x: p[0] - b / 2, y: p[1] - 16, width: b, height: 32, fill: "var(--papier)" }), schrift(p, t, kl)); return g; };
+
 /* Welt: X am Boden (0 = Schattenspitze vom Baum), Y nach oben, T in die Tiefe. Alles in Metern.
    Die Sonne steht rechts, je 5 m Schatten gehören zu 2 m Höhe. seite: 0 = räumlich, 1 = genau von der Seite. */
 function schattenszene(svg, { stab = 5, seite = 0, masse = false, stufen = 0, hoehe = null, frage = null }) {
@@ -65,12 +68,31 @@ function schattenszene(svg, { stab = 5, seite = 0, masse = false, stufen = 0, ho
     add(schrift([P(5, 0)[0] - 12, P(0, 2.7)[1]], "2 m", "t-klein"));
     // frage: { bis, lang, hoch } zeichnet das Gesuchte genau dort ein, wo gefragt wird: Länge ab der Schattenspitze, Höhe an dieser Stelle
     if (frage) {
-      const { bis, lang, hoch } = frage, x = P(bis, 0)[0], f = { stroke: "var(--z)", "stroke-width": 4 };
+      const { bis, lang, hoch, baum } = frage, x = P(bis, 0)[0], f = { stroke: "var(--z)", "stroke-width": 4 };
       add(linie([P(0, 0)[0], 376], [x, 376], f)); for (const q of [P(0, 0)[0], x]) add(linie([q, 366], [q, 386], f));
-      add(schrift([(P(0, 0)[0] + x) / 2, 376], lang, "t-z"));
+      add(aufLinie([(P(0, 0)[0] + x) / 2, 376], lang, "t-z"));
+      if (baum) add(schrift([P(20, 0)[0] + 52, P(0, 4)[1]], baum, "t-gross", "start"));
       if (hoch) { add(linie(P(bis, 0), P(bis, bis * .4), { ...f, "stroke-dasharray": hoch === "?" ? "4 10" : "none", "stroke-width": 6 })); add(el("circle", { cx: x, cy: P(0, bis * .4)[1], r: 8, fill: "var(--z)" })); add(schrift([x + 34, P(0, bis * .2)[1]], hoch, "t-z")); }
     } else add(schrift([P(20, 0)[0] + 52, P(0, 4)[1]], hoehe ? hoehe + " m" : "?", "t-gross", "start"));
   }
+}
+
+/* Nur das kleine Dreieck, groß gezeichnet: 5 m Schatten in 1-m-Stücken, am Ende der Stab mit 2 m. antwort: Text an der Höhe nach 1 m. */
+function meterbild(svg, antwort) {
+  const m = 108, P = (x, y) => [70 + x * m, 250 - y * m], gestrichelt = { stroke: "var(--klein)", "stroke-width": 3, "stroke-dasharray": "5 6" }, text = { stroke: "var(--text)", "stroke-width": 2 };
+  svg.setAttribute("viewBox", "0 0 720 370"); svg.replaceChildren();
+  const add = e => svg.append(e), fertig = antwort !== "?";
+  add(el("polygon", { points: punkte([P(0, 0), P(5, 0), P(5, 2)]), fill: "var(--klein)", opacity: .2 }));
+  add(linie(P(0, 0), P(5, 0), { stroke: "var(--klein)", "stroke-width": 6 })); add(linie(P(0, 0), P(5, 2), { stroke: "#d99a00", "stroke-width": 4 }));
+  for (let i = 2; i < 5; i++) add(linie(P(i, 0), P(i, i * .4), gestrichelt));
+  if (fertig) for (let i = 1; i < 5; i++) add(linie(P(i, i * .4), P(i + 1, i * .4), gestrichelt));
+  add(linie(P(5, 0), P(5, 2), { stroke: "var(--klein)", "stroke-width": 10 })); add(schrift([P(5, 0)[0] + 42, P(0, 1)[1]], "2 m", "t-klein"));
+  add(linie(P(1, 0), P(1, .4), { stroke: "var(--z)", "stroke-width": 7 })); add(schrift([P(1, 0)[0] - 14, P(0, .4)[1] - 32], antwort, "t-z"));
+  add(el("circle", { cx: P(0, 0)[0], cy: P(0, 0)[1], r: 8, fill: "var(--z)" }));
+  add(linie([P(0, 0)[0], 274], [P(5, 0)[0], 274], text)); for (let i = 0; i <= 5; i++) add(linie([P(i, 0)[0], 265], [P(i, 0)[0], 283], text));
+  for (let i = 0; i < 5; i++) add(schrift([P(i + .5, 0)[0], 304], "1 m", i ? "" : "t-z"));
+  const k = { stroke: "var(--klein)", "stroke-width": 4 };
+  add(linie([P(0, 0)[0], 345], [P(5, 0)[0], 345], k)); for (const i of [0, 5]) add(linie([P(i, 0)[0], 335], [P(i, 0)[0], 355], k)); add(aufLinie([P(2.5, 0)[0], 345], "5 m", "t-klein"));
 }
 
 /* Strahlensatz-Figur. Längen in cm, der Winkel bei Z ergibt sich aus za, zb, ab.
@@ -126,7 +148,7 @@ function figur(svg, { za, zc, zb, ab, dreh = 0, spiegel = false, text = {}, baum
     const v = (q, u) => [q[0] + n[0] * u, q[1] + n[1] * u];
     add(linie(v(p.Z, 84), v(p.C, 84), { stroke: "var(--text)", "stroke-width": 2 }));
     for (const q of [p.Z, p.C]) add(linie(v(q, 76), v(q, 92), { stroke: "var(--text)", "stroke-width": 2 }));
-    add(schrift(v([(p.Z[0] + p.C[0]) / 2, (p.Z[1] + p.C[1]) / 2], 84), text.ZC, ""));
+    add(aufLinie(v([(p.Z[0] + p.C[0]) / 2, (p.Z[1] + p.C[1]) / 2], 84), text.ZC));
   }
   if (namen) for (const n in p) {
     add(el("circle", { cx: p[n][0], cy: p[n][1], r: 5, fill: n === "Z" ? "var(--z)" : "var(--text)" }));
@@ -151,16 +173,16 @@ function zuEng(svg) {
 }
 const DREHUNGEN = [20, 90, 150, 180, 200, 270, 330];
 
-/* Dunkle Hütte mit Loch: 5 m bis zur Rückwand, 20 m bis zum Baum (8 m hoch). Loch in 1,6 m Höhe, darum passt das Bild (2 m) genau an die Wand.
+/* Dunkle Hütte mit Loch: 5 m bis zur Rückwand, 15 m bis zum Baum (6 m hoch). Loch in 1,5 m Höhe, darum passt das Bild (2 m) genau an die Wand.
    punkte: Höhen am Baum, von denen ein Strahl durchs Loch geht. bild: Deckkraft vom Bild. dreiecke, masse: für die Rechenseite. */
 function huette(svg, { punkte: hoehen = [], bild = .25, dreiecke = false, masse = false, wand = "?" }) {
-  const m = 25, W = 60, Z = 185, B = 685, boden = 320, y = h => boden - h * m, an = h => 1.6 - (h - 1.6) / 4, lz = [Z, y(1.6)];
+  const m = 31, W = 60, Z = 215, B = 680, boden = 320, y = h => boden - h * m, an = h => 1.5 - (h - 1.5) / 3, lz = [Z, y(1.5)];
   svg.setAttribute("viewBox", masse ? "0 60 720 350" : "0 0 720 360"); svg.replaceChildren();
   const add = e => svg.append(e), fest = { "vector-effect": "non-scaling-stroke" };
   add(el("rect", { x: 0, y: 0, width: 720, height: boden, fill: "#cdeafc" })); add(el("rect", { x: 0, y: boden, width: 720, height: 90, fill: "#8cc36c" }));
   add(el("rect", { x: W, y: y(2.75), width: Z - W, height: 2.75 * m, fill: "#34323f" }));
   add(el("path", { d: `M${W - 14} ${y(2.75)}L${(W + Z) / 2} ${y(4)}L${Z + 14} ${y(2.75)}Z`, fill: "#8a4b2a" }));
-  add(el("path", { d: `M${W - 3} ${y(2.75)}V${boden}M${Z} ${y(2.75)}V${y(1.7)}M${Z} ${y(1.5)}V${boden}`, stroke: "#7a4b2a", "stroke-width": 6, fill: "none" }));
+  add(el("path", { d: `M${W - 3} ${y(2.75)}V${boden}M${Z} ${y(2.75)}V${y(1.58)}M${Z} ${y(1.42)}V${boden}`, stroke: "#7a4b2a", "stroke-width": 6, fill: "none" }));
   const tanne = (x, u, o, op) => { // u = Fuß, o = Spitze, darf auch umgekehrt sein
     const g = el("g", { opacity: op }), h = u - o, b = Math.abs(h) * .2;
     g.append(el("polygon", { points: punkte([[x - b * .16, u], [x + b * .16, u], [x + b * .16, u - h * .2], [x - b * .16, u - h * .2]]), fill: "#a8683a" }));
@@ -168,24 +190,24 @@ function huette(svg, { punkte: hoehen = [], bild = .25, dreiecke = false, masse 
     add(g);
   };
   if (dreiecke) {
-    add(el("polygon", { points: punkte([lz, [B, y(0)], [B, y(8)]]), fill: "#1259a8", opacity: .22 }));
+    add(el("polygon", { points: punkte([lz, [B, y(0)], [B, y(6)]]), fill: "#1259a8", opacity: .22 }));
     add(el("polygon", { points: punkte([lz, [W, y(2)], [W, y(0)]]), fill: "#ff9d57", opacity: .55 }));
   }
-  tanne(B, y(0), y(8), 1);
-  if (bild) tanne(W + 11, y(2), y(0), bild === 1 ? .999 : bild);
+  tanne(B, y(0), y(6), 1);
+  if (bild) tanne(W + 14, y(2), y(0), bild === 1 ? .999 : bild);
   for (const h of hoehen) add(linie([B, y(h)], [W, y(an(h))], { stroke: "#b8730a", "stroke-width": 2.5, ...fest }));
   if (hoehen.length === 1) for (const q of [[B, y(hoehen[0])], [W, y(an(hoehen[0]))]]) add(el("circle", { cx: q[0], cy: q[1], r: 10, fill: "#d6402b", stroke: "#fff", "stroke-width": 3 }));
-  if (dreiecke) { add(el("circle", { cx: lz[0], cy: lz[1], r: 8, fill: "#8a1660" })); add(linie([W, y(0)], [W, y(2)], { stroke: "#b84a00", "stroke-width": 7 })); add(linie([B, y(0)], [B, y(8)], { stroke: "#1259a8", "stroke-width": 7 })); }
+  if (dreiecke) { add(el("circle", { cx: lz[0], cy: lz[1], r: 8, fill: "#8a1660" })); add(linie([W, y(0)], [W, y(2)], { stroke: "#b84a00", "stroke-width": 7 })); add(linie([B, y(0)], [B, y(6)], { stroke: "#1259a8", "stroke-width": 7 })); }
   if (masse) {
     const l = { stroke: "#24221f", "stroke-width": 2 }, t = (x, yy, s, f = "#24221f") => { const e = schrift([x, yy], s); e.style.fill = f; e.style.stroke = "#fff"; add(e); };
     for (const x of [W, Z, B]) add(linie([x, 338], [x, 356], l));
-    add(linie([W, 347], [B, 347], l)); t((W + Z) / 2, 382, "5 m"); t((Z + B) / 2, 382, "20 m"); t(B - 52, y(3.4), "8 m", "#1259a8"); t(28, y(1), wand, "#b84a00"); t(Z + 34, y(3), "Z", "#8a1660");
+    add(linie([W, 347], [B, 347], l)); t((W + Z) / 2, 382, "5 m"); t((Z + B) / 2, 382, "15 m"); t(B - 52, y(2.6), "6 m", "#1259a8"); t(28, y(1), wand, "#b84a00"); t(Z + 34, y(2.5), "Z", "#8a1660");
   }
 }
 
 /* X-Figur: Z liegt zwischen den Parallelen. k = wie viel Mal so groß das Dreieck ZCD ist. um: 0 = X, 1 = kleines Dreieck um Z herumgeklappt.
    text: { ZA, ZB, AB, ZC, ZD, CD, AC }, AC als Maßlinie über die ganze Strecke. teich: Wasser zwischen C und D. */
-function xfigur(svg, { za, zb, ab, k, dreh = 0, spiegel = false, um = 0, text = {}, hell = "", teich = false, breite = 720, hoehe = 380 }) {
+function xfigur(svg, { za, zb, ab, k, dreh = 0, spiegel = false, um = 0, text = {}, hell = [], teich = false, breite = 720, hoehe = 380 }) {
   const w = Math.acos((za * za + zb * zb - ab * ab) / (2 * za * zb)), g = dreh * Math.PI / 180, halb = Math.PI * (1 - um);
   const R = (r, a) => { const x = r * Math.cos(a), y = (spiegel ? 1 : -1) * r * Math.sin(a); return [x * Math.cos(g) - y * Math.sin(g), x * Math.sin(g) + y * Math.cos(g)]; };
   const rest = { Z: [0, 0], A: R(za, Math.PI), B: R(zb, Math.PI + w), C: R(za * k, 0), D: R(zb * k, w) };
@@ -200,12 +222,12 @@ function xfigur(svg, { za, zb, ab, k, dreh = 0, spiegel = false, um = 0, text = 
   const add = e => svg.append(e), mitte = (...q) => [0, 1].map(i => q.reduce((s, v) => s + v[i], 0) / q.length);
   const mk = mitte(p.Z, p.A, p.B), mg = mitte(p.Z, p.C, p.D), str = { stroke: "var(--text)", "stroke-width": 3 };
   if (teich) {
-    const c = mitte(p.C, p.D), l = Math.hypot(p.D[0] - p.C[0], p.D[1] - p.C[1]), a = Math.atan2(p.D[1] - p.C[1], p.D[0] - p.C[0]) * 180 / Math.PI;
-    add(el("ellipse", { cx: c[0], cy: c[1], rx: l / 2 - 4, ry: 46, fill: "#4a9ad0", opacity: .55, transform: `rotate(${a} ${c[0]} ${c[1]})` }));
+    const l = Math.hypot(p.D[0] - p.C[0], p.D[1] - p.C[1]), u = mitte(p.C, p.D), r = [u[0] - p.Z[0], u[1] - p.Z[1]], lr = Math.hypot(...r), c = [u[0] + r[0] / lr * 30, u[1] + r[1] / lr * 30], a = Math.atan2(p.D[1] - p.C[1], p.D[0] - p.C[0]) * 180 / Math.PI;
+    add(el("ellipse", { cx: c[0], cy: c[1], rx: l / 2 - 6, ry: 42, fill: "#4a9ad0", opacity: .55, transform: `rotate(${a} ${c[0]} ${c[1]})` }));
   }
   add(el("polygon", { points: punkte([p.Z, p.C, p.D]), fill: "var(--gross)", opacity: .1 }));
   add(el("polygon", { points: punkte([p.Z, p.A, p.B]), fill: "var(--klein)", opacity: .25 }));
-  for (const n of "ABCD") add(linie(p.Z, p[n], hell === "Z" + n ? { stroke: "var(--z)", "stroke-width": 9 } : str));
+  for (const n of "ABCD") add(linie(p.Z, p[n], hell.includes("Z" + n) ? { stroke: "var(--z)", "stroke-width": 9 } : str));
   add(linie(p.C, p.D, { stroke: "var(--gross)", "stroke-width": 6, "stroke-dasharray": teich ? "14 12" : "none" })); add(linie(p.A, p.B, { stroke: "var(--klein)", "stroke-width": 6 }));
   // Text neben eine Strecke, vom eigenen Dreieck weg
   const neben = (a, b, t, von, kl = "", ab2 = 32) => {
@@ -219,14 +241,14 @@ function xfigur(svg, { za, zb, ab, k, dreh = 0, spiegel = false, um = 0, text = 
   if (text.AB) neben(p.A, p.B, text.AB, mk, "t-klein");
   if (text.ZC) neben(p.Z, p.C, text.ZC, mg);
   if (text.ZD) neben(p.Z, p.D, text.ZD, mg);
-  if (text.CD) neben(p.C, p.D, text.CD, mg, "t-gross", teich ? 74 : 34);
+  if (text.CD) neben(p.C, p.D, text.CD, mg, "t-gross", teich ? 100 : 34);
   if (text.AC) {
     const l = Math.hypot(p.C[0] - p.A[0], p.C[1] - p.A[1]); let n = [-(p.C[1] - p.A[1]) / l, (p.C[0] - p.A[0]) / l];
     if ((p.B[0] - p.Z[0]) * n[0] + (p.B[1] - p.Z[1]) * n[1] < 0) n = n.map(v => -v); // auf die Seite vom kleinen Dreieck
     const u = (p.B[0] - p.Z[0]) * n[0] + (p.B[1] - p.Z[1]) * n[1] + 62, v = (q, d) => [q[0] + n[0] * d, q[1] + n[1] * d];
     add(linie(v(p.A, u), v(p.C, u), { stroke: "var(--text)", "stroke-width": 2 }));
     for (const q of [p.A, p.C]) { add(linie(v(q, u - 9), v(q, u + 9), { stroke: "var(--text)", "stroke-width": 2 })); add(linie(v(q, 14), v(q, u - 14), { stroke: "var(--leise)", "stroke-width": 1.5, "stroke-dasharray": "3 8" })); }
-    add(schrift(v(mitte(p.A, p.C), u), text.AC));
+    add(aufLinie(v(mitte(p.A, p.C), u), text.AC));
   }
   for (const n in p) {
     add(el("circle", { cx: p[n][0], cy: p[n][1], r: n === "Z" ? 7 : 5, fill: n === "Z" ? "var(--z)" : "var(--text)" }));

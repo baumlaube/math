@@ -18,7 +18,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/lektion.css?v=6377fc223c">
+<link rel="stylesheet" href="../assets/lektion.css?v=7659a865e3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Formen und Räume","item":"https://mathe.herrseibert.de/formen/"},{"@type":"ListItem","position":3,"name":"Strahlensätze","item":"https://mathe.herrseibert.de/strahlensaetze/"}]}</script>
 </head>
 <body class="anfang">
@@ -82,23 +82,29 @@
 <section data-titel="Rechnen" hidden>
 <article class="seite" id="rechnen-1">
 <h2>Weg 1: Wie oft?</h2>
-<div class="rahmen"><svg id="s3-1" role="img" aria-label="Am Boden von links nach rechts: Schattenspitze, nach 5 Metern der Stab mit 2 Metern Höhe, nach weiteren 15 Metern der Baum."></svg></div>
-<p class="rechnung">20 : 5 = <strong>4</strong></p>
-<p class="kern">Der Schatten ist 4-mal so lang. Also ist der Baum 4-mal so hoch.</p>
-<p class="rechnung">4 · 2 m = <strong>8 m</strong></p>
+<div class="rahmen"><svg id="s3-1" role="img" aria-label="Am Boden von links nach rechts: Schattenspitze, nach 5 Metern der Stab mit 2 Metern Höhe, nach weiteren 15 Metern der Baum. Der ganze Schatten ist 20 Meter lang."></svg></div>
+<div class="teile"><span class="teil t-z"><b>20 m</b><small>ganzer Schatten</small></span><span class="op">:</span><span class="teil t-klein"><b>5 m</b><small>Schatten vom Stab</small></span><span class="op">=</span><span class="teil "><b>4</b><small>Mal so lang</small></span></div>
+<p class="kern">Der Schatten ist 4-mal so lang. Also ist der Baum 4-mal so hoch wie der Stab.</p>
+<div class="teile"><span class="teil "><b>4</b><small>Mal so hoch</small></span><span class="op">·</span><span class="teil t-klein"><b>2 m</b><small>Stab</small></span><span class="op">=</span><span class="teil t-gross"><b>8 m</b><small>Baum</small></span></div>
 </article>
-<article class="seite" id="rechnen-2">
-<h2>Weg 2: Pro Meter</h2>
-<div class="rahmen"><svg id="s3-2" role="img" aria-label="Am Boden von links nach rechts: Schattenspitze, nach 5 Metern der Stab mit 2 Metern Höhe, nach weiteren 15 Metern der Baum."></svg></div>
-<p class="rechnung">2 : 5 = <strong>0,4</strong></p>
-<p class="kern">Pro Meter Schatten kommen 0,4 m Höhe dazu.</p>
-<p class="rechnung">20 · 0,4 m = <strong>8 m</strong></p>
+<article class="seite" id="rechnen-2" data-aufgabe>
+<h2>Weg 2: Geh erst nur 1 m weit.</h2>
+<div class="rahmen"><svg id="s3-m" role="img" aria-label="Nur das kleine Dreieck: Der Schatten vom Stab ist 5 Meter lang und in fünf Stücke mit je 1 Meter geteilt. Am Ende steht der Stab, 2 Meter hoch. Gesucht ist die Höhe vom Sonnenstrahl nach 1 Meter."></svg></div>
+<p class="kern">Nach 5 m Schatten ist der Sonnenstrahl so hoch wie der Stab: 2 m.</p>
+<div id="a-meter"></div>
+</article>
+<article class="seite" id="rechnen-2b" data-aufgabe>
+<h2>Jetzt den ganzen Schatten</h2>
+<div class="rahmen"><svg id="s3-2" role="img" aria-label="Am Boden von links nach rechts: Schattenspitze, nach 5 Metern der Stab mit 2 Metern Höhe, nach weiteren 15 Metern der Baum. Der ganze Schatten ist 20 Meter lang. Die Höhe vom Baum ist gesucht."></svg></div>
+<p class="kern">Pro Meter Schatten steigt der Sonnenstrahl um 0,4 m.</p>
+<div id="a-zwanzig"></div>
 </article>
 <article class="seite" id="rechnen-3">
 <h2>Mal oder geteilt?</h2>
 <div class="rahmen"><div class="tafel hinher"><b class="neben">Höhe</b><span></span><b class="neben">Schatten</b><b>2 m</b><span class="hin">· 2,5 →</span><b>5 m</b><b>8 m</b><span class="rueck">← : 2,5</span><b>20 m</b></div></div>
-<p class="kern">Von der Höhe zum Schatten: mal 2,5. Vom Schatten zur Höhe: geteilt durch 2,5.</p>
-<p>5 : 2 = 2,5. Der Schatten ist 2,5-mal so lang wie die Höhe.</p>
+<div class="teile"><span class="teil t-klein"><b>5 m</b><small>Schatten vom Stab</small></span><span class="op">:</span><span class="teil t-klein"><b>2 m</b><small>Stab</small></span><span class="op">=</span><span class="teil "><b>2,5</b><small>Mal so lang</small></span></div>
+<p class="kern">Jeder Schatten ist 2,5-mal so lang wie die Höhe.</p>
+<p>Zum Schatten hin rechnest du mal. Zurück zur Höhe rechnest du geteilt.</p>
 </article>
 <article class="seite" id="rechnen-4">
 <h2>Zwei Fragen vor dem Abgeben</h2>
@@ -233,8 +239,8 @@
 </main>
 <footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
 <script src="../assets/kurs.js?v=d9d998547b"></script>
-<script src="../assets/figuren.js?v=5520c92cfe"></script>
-<script src="../assets/professor.js?v=27bdc01852"></script>
-<script src="../assets/strahlensaetze.js?v=c853946295"></script>
+<script src="../assets/figuren.js?v=3e4629d773"></script>
+<script src="../assets/professor.js?v=79aec4efbb"></script>
+<script src="../assets/strahlensaetze.js?v=0d1592c48c"></script>
 </body>
 </html>

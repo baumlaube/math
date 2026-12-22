@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Strahlensätze: die X-Figur einfach erklärt</title>
-<meta name="description" content="Strahlensätze in der X-Figur verstehen: Klapp das kleine Dreieck um und rechne wie immer. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta name="description" content="Strahlensätze in der X-Figur verstehen: Dreh das kleine Dreieck und rechne wie immer. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
 <link rel="canonical" href="https://mathe.herrseibert.de/x-figur/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
@@ -12,13 +12,13 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Die X-Figur: Warum steht der Baum auf dem Kopf?">
-<meta property="og:description" content="Strahlensätze in der X-Figur verstehen: Klapp das kleine Dreieck um und rechne wie immer. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:description" content="Strahlensätze in der X-Figur verstehen: Dreh das kleine Dreieck und rechne wie immer. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
 <meta property="og:url" content="https://mathe.herrseibert.de/x-figur/">
 <meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/lektion.css?v=6377fc223c">
+<link rel="stylesheet" href="../assets/lektion.css?v=7659a865e3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Formen und Räume","item":"https://mathe.herrseibert.de/formen/"},{"@type":"ListItem","position":3,"name":"X-Figur","item":"https://mathe.herrseibert.de/x-figur/"}]}</script>
 </head>
 <body class="anfang">
@@ -40,22 +40,23 @@
 <p class="blase links nur-film" id="film-blase" role="status" hidden></p>
 <p class="kern nur-film">Die Hütte ist dunkel. Licht kommt nur durch ein kleines Loch.</p>
 <p class="kern nur-stab" id="film-auftrag" tabindex="-1">Schieb den roten Punkt am Baum bis ganz nach oben.</p>
-<label class="regler nur-stab"><span class="neben">Punkt am Baum</span><input type="range" id="punkt" min="0" max="8" step="0.25" value="0"></label>
+<label class="regler nur-stab"><span class="neben">Punkt am Baum</span><input type="range" id="punkt" min="0" max="6" step="0.25" value="0"></label>
 <p class="meldung nur-stab" id="punkt-text" role="status"></p>
 </article>
 <article class="seite" id="huette-2" data-aufgabe>
 <h2>Wie hoch ist das Bild an der Wand?</h2>
-<div class="rahmen himmel"><svg id="h2" role="img" aria-label="Zwei Dreiecke treffen sich im Loch. Das Loch heißt Z. Links, in der Hütte, ist das kleine Dreieck, 5 Meter bis zur Wand. Rechts ist das große, 20 Meter bis zum Baum. Der Baum ist 8 Meter hoch."></svg></div>
+<div class="rahmen himmel"><svg id="h2" role="img" aria-label="Zwei Dreiecke treffen sich im Loch. Das Loch heißt Z. Links, in der Hütte, ist das kleine Dreieck, 5 Meter bis zur Wand. Rechts ist das große, 15 Meter bis zum Baum. Der Baum ist 6 Meter hoch."></svg></div>
 <p class="kern">Zwei Dreiecke treffen sich im Loch.</p>
 <div id="a-bild"></div>
 </article>
 </section>
 
-<section data-titel="Umklappen" hidden>
+<section data-titel="Drehen" hidden>
 <article class="seite" id="um-1" data-aufgabe>
-<h2>Dreh das kleine Dreieck um Z.</h2>
+<h2>Das kleine Dreieck dreht sich um Z.</h2>
 <div class="rahmen mit-ecke"><svg id="u1" role="img" aria-label="X-Figur: Zwei Linien kreuzen sich in Z. A und B liegen auf der einen Seite, C und D auf der anderen. AB und CD sind parallel. Das kleine Dreieck dreht sich um Z und liegt dann im großen."></svg><div class="ecke"><button type="button" class="rund" id="um-noch" data-symbol="arrow-clockwise" aria-label="Noch mal drehen" title="Noch mal drehen"></button></div></div>
 <p id="nach-um" class="kern" role="status" hidden>Jetzt liegt es im großen Dreieck, wie der Stab beim Baum.</p>
+<p>AB ist das Bild an der Wand. CD ist der Baum.</p>
 <p class="neben">Das mit dem Stab kennst du nicht? <a href="../strahlensaetze/">Hier geht es los.</a></p>
 </article>
 <article class="seite" id="um-2" data-aufgabe>
@@ -71,7 +72,7 @@
 <article class="seite" id="um-4">
 <h2>Die Regel bleibt.</h2>
 <div class="rahmen"><svg id="u4" role="img" aria-label="X-Figur: Zwei Linien kreuzen sich in Z. A und B liegen auf der einen Seite, C und D auf der anderen. AB und CD sind parallel."></svg></div>
-<div class="merke"><p>Miss immer ab Z.</p><p>Die Partner liegen sich gegenüber.</p></div>
+<div class="merke"><p>Miss immer ab Z.</p><p>Geh vom Punkt geradeaus durch Z: Dort ist der Partner.</p></div>
 <p class="rechnung">ZA → ZC &nbsp; ZB → ZD &nbsp; AB → CD</p>
 <p class="kern">Das gilt nur, wenn AB und CD <button type="button" class="wort" data-wort="parallel">parallel</button> sind.</p>
 </article>
@@ -123,7 +124,7 @@
 <h2>18 m, und du bist trocken.</h2>
 <div class="rahmen szene"><div class="bild" id="szene-teich"></div></div>
 <p class="blase" id="blase-teich" role="status" hidden></p>
-<p class="kern">Mit einem X misst du quer über einen Teich.</p>
+<p class="kern">So misst du quer über einen Teich.</p>
 </article>
 </section>
 
@@ -142,7 +143,7 @@
 <article class="seite" id="erwisch-1" data-aufgabe>
 <h2>In einer Zeile steckt ein Fehler. Finde ihn.</h2>
 <div class="rahmen"><svg id="e1" role="img" aria-label="X-Figur. ZA ist 2. Die ganze Strecke von A bis C ist 10. AB ist 3. Gesucht ist CD."></svg></div>
-<p>Der Professor rechnet CD aus. Von A bis C sind es 10 cm.</p>
+<p>Der Professor rechnet CD aus.</p>
 <ol id="zeilen"></ol>
 <p class="meldung" id="zeilen-text" role="status"></p>
 </article>
@@ -155,7 +156,7 @@
 <h2>Geschafft.</h2>
 <div class="rahmen himmel"><svg id="e3" role="img" aria-label="Hütte, Loch und Baum mit den beiden Dreiecken."></svg></div>
 <p class="kern">So arbeitet jede Kamera: Das Bild kommt auf dem Kopf an.</p>
-<p>In deinem Auge ist es genauso. Dein Gehirn dreht es um.</p>
+<p>In deinem Auge ist es genauso. Trotzdem siehst du alles richtig herum.</p>
 <p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
 </article>
 </section>
@@ -165,8 +166,8 @@
 </main>
 <footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
 <script src="../assets/kurs.js?v=d9d998547b"></script>
-<script src="../assets/figuren.js?v=5520c92cfe"></script>
-<script src="../assets/professor.js?v=27bdc01852"></script>
-<script src="../assets/x-figur.js?v=3fa59c5cab"></script>
+<script src="../assets/figuren.js?v=3e4629d773"></script>
+<script src="../assets/professor.js?v=79aec4efbb"></script>
+<script src="../assets/x-figur.js?v=ad04618b98"></script>
 </body>
 </html>

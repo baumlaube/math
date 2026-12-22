@@ -138,3 +138,7 @@ summary{cursor:pointer;min-height:2.75rem;padding:.5rem 0}
 .tafel hr{border:0;border-top:2px solid var(--linie);margin:.8rem 0}
 .pfeil.weg{visibility:hidden}
 .himmel{background:linear-gradient(#cdeafc 74.3%,#8cc36c 74.3%)}
+/* Rechnung mit Bedeutung: unter jeder Zahl steht, was sie ist; Farben wie im Bild */
+.teile{display:flex;flex-wrap:wrap;gap:.2rem .7rem;align-items:flex-start;margin:.8rem 0;font-size:1.5rem;line-height:1.2}
+.teil{display:inline-flex;flex-direction:column;align-items:center;text-align:center;max-width:6.5rem}.teil small{font-size:1rem;color:var(--leise)}
+.teil.t-klein b{color:var(--klein)}.teil.t-gross b{color:var(--gross)}.teil.t-z b{color:var(--z)}

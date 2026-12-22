@@ -127,21 +127,21 @@ async function szeneHuette(ziel, blase, fertig = () => {}) {
   const sag = t => { blase.textContent = t; blase.hidden = false; };
   blase.hidden = true;
   ziel.innerHTML = '<svg role="img" aria-label="Eine dunkle Hütte mit einem kleinen Loch in der Wand. Draußen steht ein Baum. Drinnen erscheint er an der Rückwand, aber auf dem Kopf. Professor Daumen macht einen Kopfstand."></svg>';
-  const svg = ziel.firstChild; huette(svg, { bild: 1, punkte: [0, 8] });
-  const p = el("g", { class: "platz2", "stroke-linecap": "round", "stroke-linejoin": "round" }); p.innerHTML = `<g transform="scale(.27)">${PROF}</g>`; svg.append(p);
-  const ganz = [0, 0, 720, 360], nah = [48, 247, 156, 78];
+  const svg = ziel.firstChild; huette(svg, { bild: 1, punkte: [0, 6] });
+  const p = el("g", { class: "platz2", "stroke-linecap": "round", "stroke-linejoin": "round" }); p.innerHTML = `<g transform="scale(.335)">${PROF}</g>`; svg.append(p);
+  const ganz = [0, 0, 720, 360], nah = [42, 233, 190, 95];
   const blick = u => svg.setAttribute("viewBox", ganz.map((v, i) => v + (nah[i] - v) * u).join(" "));
-  p.style.transform = ort(138, 320);
-  if (ruhig) { blick(1); p.style.transform = ort(138, 280, 180); sag("„Jetzt steht der Baum richtig.“"); return fertig(); }
+  p.style.transform = ort(162, 320);
+  if (ruhig) { blick(1); p.style.transform = ort(162, 270, 180); sag("„Jetzt steht der Baum richtig.“"); return fertig(); }
   blick(0); await warte(1300); if (alt()) return;
   await new Promise(f => { const t0 = performance.now(); (function g(t) { const u = Math.min(Math.max((t - t0) / 1500, 0), 1); blick(u * u * (3 - 2 * u)); u < 1 && !alt() ? requestAnimationFrame(g) : f(); })(t0); });
   if (alt()) return;
   sag("„Der Baum steht auf dem Kopf.“"); await warte(2000); if (alt()) return;
   sag("„Dann mache ich das auch.“"); await warte(900); if (alt()) return;
-  await bewege(p, [{ transform: ort(138, 320) }, { transform: ort(150, 308, 90) }, { transform: ort(138, 280, 180) }], 900); if (alt()) return;
+  await bewege(p, [{ transform: ort(162, 320) }, { transform: ort(177, 304, 90) }, { transform: ort(162, 270, 180) }], 900); if (alt()) return;
   sag("„Jetzt steht er richtig.“");
-  await bewege(p, [{ transform: ort(138, 280, 180) }, { transform: ort(138, 280, 173) }, { transform: ort(138, 280, 187) }, { transform: ort(138, 280, 172) }, { transform: ort(138, 280, 180) }], 1900); if (alt()) return;
-  await bewege(p, [{ transform: ort(138, 280, 180) }, { transform: ort(165, 315, 270) }], 450, { easing: "ease-in" }); if (alt()) return;
+  await bewege(p, [{ transform: ort(162, 270, 180) }, { transform: ort(162, 270, 173) }, { transform: ort(162, 270, 187) }, { transform: ort(162, 270, 172) }, { transform: ort(162, 270, 180) }], 1900); if (alt()) return;
+  await bewege(p, [{ transform: ort(162, 270, 180) }, { transform: ort(192, 314, 270) }], 450, { easing: "ease-in" }); if (alt()) return;
   sag("„Kurz stand er richtig.“"); await warte(1800); if (!alt()) fertig();
 }
 /* X-Figur, nach dem Teich: Er wollte die Breite abschwimmen. */

@@ -4,26 +4,26 @@ const seite = id => $(id);
 
 /* ---------- 1 Die Hütte ---------- */
 $("punkt").oninput = () => {
-  const h = +$("punkt").value, t = $("punkt-text"), oben = h >= 7.75;
-  huette($("h1"), { punkte: oben ? [8] : [h], bild: oben ? 1 : .35 });
+  const h = +$("punkt").value, t = $("punkt-text"), oben = h >= 5.75;
+  huette($("h1"), { punkte: oben ? [6] : [h], bild: oben ? 1 : .35 });
   t.classList.toggle("gut", oben);
-  t.textContent = oben ? "Oben am Baum wird unten an der Wand. Darum steht das Bild auf dem Kopf." : h < 1 ? "Unten am Baum wird oben an der Wand." : "Der Punkt am Baum steigt. Der Punkt an der Wand sinkt.";
+  t.textContent = oben ? "Licht läuft geradeaus durch das Loch. Von oben am Baum kommt es unten an der Wand an. Darum steht das Bild auf dem Kopf." : h < 1 ? "Das Licht von unten am Baum kommt oben an der Wand an." : "Der Punkt am Baum steigt. Der Punkt an der Wand sinkt.";
   $("punkt").setAttribute("aria-valuetext", zahl(h) + " Meter hoch");
   if (oben) fertigMit(seite("huette-1"));
 };
-const hRechnen = (id, wand) => huette($(id), { punkte: [0, 8], bild: 0, dreiecke: true, masse: true, wand });
+const hRechnen = (id, wand) => huette($(id), { punkte: [0, 6], bild: 0, dreiecke: true, masse: true, wand });
 hRechnen("h2", "?"); hRechnen("e3", "2 m");
 aufgabe($("a-bild"), {
   frage: "Das Bild an der Wand ist so hoch:", wert: 2,
-  ok: "20 : 5 = 4. Der Baum ist 4-mal so weit weg wie die Wand. Also ist er 4-mal so hoch wie sein Bild: 8 : 4 = 2.", dann: () => hRechnen("h2", "2 m"),
-  fehler: [{ wert: 32, text: "Du hast malgenommen. Das Bild ist in der Hütte, im kleinen Dreieck. Also muss es kleiner sein als der Baum." },
-    { wert: 4, text: "4 ist ein guter Zwischenschritt: Das große Dreieck ist 4-mal so groß. Wie hoch ist dann das Bild?" },
-    { wert: 1.6, text: "Du hast vielleicht durch 5 geteilt. Vergleiche zuerst die beiden Abstände vom Loch: 20 m und 5 m." }],
-  sonst: "Miss vom Loch aus: 5 m bis zur Wand, 20 m bis zum Baum. Wie viel Mal so weit ist das?",
-  hilfen: ["Wie weit ist es vom Loch bis zur Wand? Und bis zum Baum?", "20 : 5 = 4. Alles am großen Dreieck ist 4-mal so groß.", "Der Baum ist 8 m hoch. 8 : 4 = 2."]
+  ok: "15 : 5 = 3. Der Baum ist 3-mal so weit weg wie die Wand. Also ist er 3-mal so hoch wie sein Bild: 6 : 3 = 2.", dann: () => hRechnen("h2", "2 m"),
+  fehler: [{ wert: 18, text: "Du hast malgenommen. Das Bild ist in der Hütte, im kleinen Dreieck. Also muss es kleiner sein als der Baum." },
+    { wert: 3, text: "3 ist ein guter Zwischenschritt: Das große Dreieck ist 3-mal so groß. Wie hoch ist dann das Bild?" },
+    { wert: 1.2, text: "Du hast vielleicht durch 5 geteilt. Vergleiche zuerst die beiden Abstände vom Loch: 15 m und 5 m." }],
+  sonst: "Miss vom Loch aus: 5 m bis zur Wand, 15 m bis zum Baum. Wie viel Mal so weit ist das?",
+  hilfen: ["Wie weit ist es vom Loch bis zur Wand? Und bis zum Baum?", "15 : 5 = 3. Alles am großen Dreieck ist 3-mal so groß.", "Der Baum ist 6 m hoch. 6 : 3 = 2."]
 });
 
-/* ---------- 2 Umklappen ---------- */
+/* ---------- 2 Drehen ---------- */
 const F1 = { za: 4, zb: 5, ab: 3, k: 2 };
 const klappen = u => xfigur($("u1"), { ...F1, um: u });
 let umLauf = 0;
@@ -40,12 +40,12 @@ const umStart = () => {
   })(0);
 };
 $("um-noch").onclick = umStart;
-xfigur($("u2"), { ...F1, hell: "ZA" }); xfigur($("u3"), { ...F1, hell: "ZB" }); xfigur($("u4"), F1);
-auswahl($("a-um2"), { frage: "Du klappst das kleine Dreieck um. Auf welcher Strecke liegt dann ZA?", antworten: [
+xfigur($("u2"), { ...F1, hell: ["ZA"] }); xfigur($("u3"), { ...F1, hell: ["ZB"] }); xfigur($("u4"), F1);
+auswahl($("a-um2"), { frage: "Das kleine Dreieck dreht sich um Z. Auf welcher Strecke liegt dann ZA?", dann: () => xfigur($("u2"), { ...F1, hell: ["ZA", "ZC"] }), antworten: [
   ["ZD", false, "Schau auf die Linie, auf der A liegt. Sie geht durch Z hindurch und weiter. Wo kommt sie an?"],
   ["ZC", true, "A, Z und C liegen auf einer Linie. Darum gehört ZA zu ZC."],
   ["CD", false, "CD beginnt nicht bei Z. ZA dreht sich um Z, also beginnt auch der Partner bei Z."]] });
-auswahl($("a-um3"), { frage: "Welche Strecke gehört zu ZB?", antworten: [
+auswahl($("a-um3"), { frage: "Welche Strecke gehört zu ZB?", dann: () => xfigur($("u3"), { ...F1, hell: ["ZB", "ZD"] }), antworten: [
   ["ZC", false, "ZC gehört schon zu ZA. Geh von B aus durch Z hindurch geradeaus weiter."],
   ["BD", false, "BD ist die ganze Linie. Der Partner beginnt aber bei Z."],
   ["ZD", true, "B, Z und D liegen auf einer Linie."]] });
@@ -55,7 +55,7 @@ for (const i of ["x1", "x2", "x3"]) xfigur($(i), { ...F1, text: { ZA: "4", ZC: "
 aufgabe($("a-k"), {
   frage: "Das große Dreieck ist so viel Mal so groß wie das kleine:", einheit: "mal", wert: 2,
   ok: "ZC : ZA = 8 : 4 = 2.",
-  fehler: [{ wert: 3, text: "Du hast von A bis C gemessen, das sind 12. Miss ab Z: Wie lang ist ZC?" }, { wert: 1.6, text: "8 und 5 liegen auf verschiedenen Linien. Geh von A durch Z hindurch: Welche Strecke gehört zu ZA?" },
+  fehler: [{ wert: 12, text: "12 ist die ganze Linie von A bis C. Miss ab Z. Und dann: Wie oft passt ZA in ZC?" }, { wert: 3, text: "Du hast von A bis C gemessen, das sind 12. Miss ab Z: Wie lang ist ZC?" }, { wert: 1.6, text: "8 und 5 liegen auf verschiedenen Linien. Geh von A durch Z hindurch: Welche Strecke gehört zu ZA?" },
     { wert: .5, text: "Du hast andersherum geteilt. Gefragt ist: Wie oft passt das kleine in das große?" }, { wert: 4, text: "Du hast minus gerechnet, oder du hast ZA eingetippt. Gefragt ist: Wie oft passt 4 in 8?" }],
   sonst: "Nimm zwei Partner auf derselben Linie: ZA und ZC.",
   hilfen: ["Welche zwei Partner kennst du beide?", "ZA = 4 und ZC = 8. Wie oft passt 4 in 8?", "8 : 4 = 2."]
@@ -71,13 +71,13 @@ aufgabe($("a-x"), {
 aufgabe($("a-y"), {
   frage: "Wie lang ist y?", einheit: "cm", wert: 10,
   ok: "y ist ZD. Der Partner ist ZB: 2 · 5 = 10.",
-  fehler: [{ wert: 5, text: "Hier musst du nichts abziehen. y beginnt schon bei Z." }, { wert: 15, text: "15 ist die ganze Linie von B bis D. y geht nur von Z bis D." }, { wert: 2.5, text: "Du hast geteilt. y gehört aber zum großen Dreieck." },
+  fehler: [{ wert: 5, text: "5 ist ZB, das kleine Stück. y ist sein Partner auf der anderen Seite von Z." }, { wert: 15, text: "15 ist die ganze Linie von B bis D. y geht nur von Z bis D." }, { wert: 2.5, text: "Du hast geteilt. y gehört aber zum großen Dreieck." },
     { wert: 9, text: "Du hast 4 dazugezählt. Es geht aber um: 2-mal so groß." }, { wert: 7, text: "Du hast 2 dazugezählt. Es heißt aber 2-mal, also malnehmen." }],
   sonst: "y geht von Z bis D. Welche Strecke liegt auf derselben Linie, auf der anderen Seite von Z?",
   hilfen: ["y ist ZD. Geh von D durch Z hindurch. Wo kommst du an?", "Der Partner ist ZB = 5.", "2 · 5 = 10."]
 });
-$("heft").innerHTML = zeileHeft(`${bruch(L("CD"), L("AB"))} = ${bruch(L("ZC"), L("ZA"))}`) + zeileHeft(`${bruch("x", "3")} = ${bruch("8", "4")}`) + zeileHeft("x = 2 · 3 = <strong>6</strong>", "beide Seiten mal 3")
-  + '<hr>' + zeileHeft(`${bruch("y", "5")} = ${bruch("8", "4")}`, "ZD : ZB = ZC : ZA") + zeileHeft("y = 2 · 5 = <strong>10</strong>", "beide Seiten mal 5");
+const heft = (n, m, klein, erg) => zeileHeft(`${bruch(L(n), L(m))} = ${bruch(L("ZC"), L("ZA"))}`) + zeileHeft(`${bruch(erg[0], klein)} = ${bruch("8", "4")}`) + zeileHeft(`${erg[0]} = ${bruch("8", "4")} · ${klein} = 2 · ${klein} = <strong>${erg[1]}</strong>`);
+$("heft").innerHTML = heft("CD", "AB", "3", ["x", "6"]) + "<hr>" + heft("ZD", "ZB", "5", ["y", "10"]);
 xfigur($("x5"), { za: 3, zb: 3.5, ab: 2.5, k: 3, text: { ZA: "3", AC: "12", ZC: "?" }, hoehe: 440 });
 aufgabe($("a-ac"), {
   frage: "Von A bis C sind es 12 cm. Wie lang ist ZC?", einheit: "cm", wert: 9,
@@ -91,7 +91,7 @@ aufgabe($("a-ac"), {
 for (const i of ["t1", "t2"]) xfigur($(i), { za: 4, zb: 5, ab: 6, k: 3, teich: true, text: { ZA: "4 m", ZC: "12 m", ZB: "5 m", ZD: "15 m", AB: "6 m", CD: "?" }, hoehe: 520 });
 auswahl($("a-par"), { frage: "Darfst du hier rechnen? Dafür müssen AB und CD parallel sein.", antworten: [
   ["Nein, 12 m und 15 m sind verschieden.", false, "Vergleiche nicht 12 mit 15. Vergleiche jede Strecke mit ihrem Partner: 12 mit 4 und 15 mit 5."],
-  ["Ja, beide Linien sind auf der anderen Seite 3-mal so lang.", true, "12 : 4 = 3 und 15 : 5 = 3. Kommt beide Male dasselbe heraus, sind AB und CD parallel."],
+  ["Ja, ZC ist 3-mal so lang wie ZA und ZD ist 3-mal so lang wie ZB.", true, "12 : 4 = 3 und 15 : 5 = 3. Kommt beide Male dasselbe heraus, sind AB und CD parallel."],
   ["Das kann man nicht wissen.", false, "Doch. Teile ZC durch ZA. Teile dann ZD durch ZB. Was fällt dir auf?"]] });
 aufgabe($("a-breit"), {
   frage: "Von C bis D sind es:", wert: 18,
@@ -126,7 +126,7 @@ function neueZahlen(art, leicht) {
     return a;
   }
 }
-const PLAN = [["x", true, 0], ["y", true, 1], ["g", true, 1], ["ab", false, 1], ["zc", false, 1]];
+const PLAN = [["x", true, 0], ["y", true, 1], ["ab", true, 1], ["g", true, 1], ["zc", false, 1]]; // rückwärts muss unter den ersten drei sein
 let richtig = 0, nr = 0, fig = null;
 function ueben(versuch = 0) {
   const [art, leicht, dreh] = PLAN[nr] || [wuerfel(["x", "y", "ab", "zc", "g"]), false, 1], gefuehrt = nr < 2; nr++;
@@ -143,20 +143,20 @@ function ueben(versuch = 0) {
   if (versuch < 25 && zuEng($("s7"))) { nr--; return ueben(versuch + 1); }
   const satz = gegeben.join(", ");
   $("ueb-gegeben").textContent = `Gegeben: AB ∥ CD, ${satz}.`; $("s7").setAttribute("aria-label", "X-Figur. " + satz); $("ueb-neu").classList.remove("haupt");
-  const mal = `${z(a.zc)} : ${z(a.za)} = ${kk}`, heft = (o1, u1, o2, u2) => `<br>Im Heft: ${bruch(o1, u1)} = ${bruch(o2, u2)}, also x = ${z(l)}.`;
+  const mal = `${z(a.zc)} : ${z(a.za)} = ${kk}`, heftZeile = (o1, u1, o2, u2) => `<br>Im Heft: ${bruch(o1, u1)} = ${bruch(o2, u2)}, also x = ${z(l)}.`;
   const S = {
-    x: { frage: "Wie lang ist x, also CD?", ok: `${mal}. CD ist ${kk}-mal so lang wie AB: ${kk} · ${z(a.ab)} = ${z(l)}.` + heft("x", z(a.ab), z(a.zc), z(a.za)), hilfen: ["Welche Strecke ist parallel zu x?", "Wie viel Mal so lang wie ZA ist ZC?", `${mal}. Also ist x ${kk}-mal so lang wie AB.`, `${kk} · ${z(a.ab)} = ${z(l)}.`] },
-    y: { frage: "Wie lang ist x, also ZD?", ok: `${mal}. ZD ist ${kk}-mal so lang wie ZB: ${kk} · ${z(a.zb)} = ${z(l)}.` + heft("x", z(a.zb), z(a.zc), z(a.za)), hilfen: ["Geh von D durch Z hindurch. Wo kommst du an? Das ist der Partner.", "Wie viel Mal so lang wie ZA ist ZC?", `${mal}. Also ist ZD ${kk}-mal so lang wie ZB.`, `${kk} · ${z(a.zb)} = ${z(l)}.`] },
-    ab: { frage: "Wie lang ist x, also AB?", ok: `${mal}. Zurück zum kleinen Dreieck: ${z(a.cd)} : ${kk} = ${z(l)}.` + heft("x", z(a.cd), z(a.za), z(a.zc)), hilfen: ["Diesmal ist die kleine Strecke gesucht. Wird x größer oder kleiner als CD?", "Wie viel Mal so lang wie ZA ist ZC?", `${mal}. Vom großen zum kleinen Dreieck geht es zurück. Mal oder geteilt?`, `${z(a.cd)} : ${kk} = ${z(l)}.`] },
-    zc: { frage: "Wie lang ist x, also ZC?", ok: `${z(a.cd)} : ${z(a.ab)} = ${kk}. ZC ist ${kk}-mal so lang wie ZA: ${kk} · ${z(a.za)} = ${z(l)}.` + heft("x", z(a.za), z(a.cd), z(a.ab)), hilfen: ["Welche zwei Partner kennst du beide?", "Wie viel Mal so lang wie AB ist CD?", `${z(a.cd)} : ${z(a.ab)} = ${kk}. Also ist ZC ${kk}-mal so lang wie ZA.`, `${kk} · ${z(a.za)} = ${z(l)}.`] },
-    g: { frage: "Wie lang ist x, also CD?", ok: `ZC = ${z(a.ac)} − ${z(a.za)} = ${z(a.zc)}, und ${mal}. Also ${kk} · ${z(a.ab)} = ${z(l)}.` + heft("x", z(a.ab), z(a.zc), z(a.za)), hilfen: [`AC = ${z(a.ac)} geht durch Z hindurch. Wie lang ist nur ZC?`, `ZC = ${z(a.ac)} − ${z(a.za)} = ${z(a.zc)}. Wie viel Mal so lang wie ZA ist das?`, `${mal}. Also ist x ${kk}-mal so lang wie AB.`, `${kk} · ${z(a.ab)} = ${z(l)}.`] }
+    x: { frage: "Wie lang ist x, also CD?", ok: `${mal}. CD ist ${kk}-mal so lang wie AB: ${kk} · ${z(a.ab)} = ${z(l)}.` + heftZeile("x", z(a.ab), z(a.zc), z(a.za)), hilfen: ["Welche Strecke ist parallel zu x?", "Wie viel Mal so lang wie ZA ist ZC?", `${mal}. Also ist x ${kk}-mal so lang wie AB.`, `${kk} · ${z(a.ab)} = ${z(l)}.`] },
+    y: { frage: "Wie lang ist x, also ZD?", ok: `${mal}. ZD ist ${kk}-mal so lang wie ZB: ${kk} · ${z(a.zb)} = ${z(l)}.` + heftZeile("x", z(a.zb), z(a.zc), z(a.za)), hilfen: ["Geh von D durch Z hindurch. Wo kommst du an? Das ist der Partner.", "Wie viel Mal so lang wie ZA ist ZC?", `${mal}. Also ist ZD ${kk}-mal so lang wie ZB.`, `${kk} · ${z(a.zb)} = ${z(l)}.`] },
+    ab: { frage: "Wie lang ist x, also AB?", ok: `${mal}. Zurück zum kleinen Dreieck: ${z(a.cd)} : ${kk} = ${z(l)}.` + heftZeile("x", z(a.cd), z(a.za), z(a.zc)), hilfen: ["Diesmal ist die kleine Strecke gesucht. Wird x größer oder kleiner als CD?", "Wie viel Mal so lang wie ZA ist ZC?", `${mal}. Vom großen zum kleinen Dreieck geht es zurück. Mal oder geteilt?`, `${z(a.cd)} : ${kk} = ${z(l)}.`] },
+    zc: { frage: "Wie lang ist x, also ZC?", ok: `${z(a.cd)} : ${z(a.ab)} = ${kk}. ZC ist ${kk}-mal so lang wie ZA: ${kk} · ${z(a.za)} = ${z(l)}.` + heftZeile("x", z(a.za), z(a.cd), z(a.ab)), hilfen: ["Welche zwei Partner kennst du beide?", "Wie viel Mal so lang wie AB ist CD?", `${z(a.cd)} : ${z(a.ab)} = ${kk}. Also ist ZC ${kk}-mal so lang wie ZA.`, `${kk} · ${z(a.za)} = ${z(l)}.`] },
+    g: { frage: "Wie lang ist x, also CD?", ok: `ZC = ${z(a.ac)} − ${z(a.za)} = ${z(a.zc)}, und ${mal}. Also ${kk} · ${z(a.ab)} = ${z(l)}.` + heftZeile("x", z(a.ab), z(a.zc), z(a.za)), hilfen: [`AC = ${z(a.ac)} geht durch Z hindurch. Wie lang ist nur ZC?`, `ZC = ${z(a.ac)} − ${z(a.za)} = ${z(a.zc)}. Wie viel Mal so lang wie ZA ist das?`, `${mal}. Also ist x ${kk}-mal so lang wie AB.`, `${kk} · ${z(a.ab)} = ${z(l)}.`] }
   }[art];
   const sonst = n => art === "ab" ? (n >= a.cd ? "AB gehört zum kleinen Dreieck. x muss kürzer sein als CD." : "Rechne zuerst: Wie viel Mal so groß ist das große Dreieck?") : "Such zuerst zwei Partner, die du beide kennst.";
-  const lang = () => aufgabe($("a-ueben"), { ...S, sonst, offen: true, einheit: "cm", wert: l, tol: .02, fehler: irrwege(art, a).map(f => ({ ...f, tol: .055 })), dann: () => {
-    richtig++;
+  const lang = () => aufgabe($("a-ueben"), { ...S, sonst, offen: true, einheit: "cm", wert: l, tol: .02, fehler: irrwege(art, a).map(f => ({ ...f, tol: .055 })), dann: (versuche, stufe) => {
+      if (stufe >= S.hilfen.length) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 richtig.`; return; }
+      richtig++;
     $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, kommen jetzt schwerere.` : `${richtig} von 3 richtig.`;
-    if (richtig >= 3) fertigMit(seite("ueben"));
-    $("ueb-neu").classList.add("haupt");
+    if (richtig >= 3) fertigMit(seite("ueben")); else $("ueb-neu").classList.add("haupt");
   } });
   if (!gefuehrt) return lang();
   aufgabe($("a-ueben"), { offen: true, frage: "Zuerst: Wie viel Mal so groß ist das große Dreieck?", einheit: "mal", wert: a.k, ok: mal + ".",
