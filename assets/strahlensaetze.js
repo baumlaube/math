@@ -11,16 +11,21 @@ $("stab").oninput = () => {
   if (x === 5) fertigMit(seite("schatten-1"));
 };
 const drehen = w => schattenszene($("s1b"), { stab: 5, seite: w });
-$("drehen").onclick = () => {
-  const ende = () => { drehen(1); $("drehen").lastChild.textContent = "Noch mal"; $("drehen").dataset.symbol = "arrow-clockwise"; symboleSetzen($("drehen").parentNode); $("nach-drehen").hidden = false; fertigMit(seite("schatten-2")); };
+/* Dreht sich beim Aufschlagen von selbst, ein Extra-Klick wäre einer zu viel. */
+let drehLauf = 0;
+const drehStart = () => {
+  const lauf = ++drehLauf, ende = () => { drehen(1); $("nach-drehen").hidden = false; fertigMit(seite("schatten-2")); };
   if (ruhig) return ende();
-  const start = performance.now();
+  drehen(0);
+  const start = performance.now() + 700; // kurz stehen lassen, damit man das alte Bild wiedererkennt
   (function schritt(nun) {
+    if (lauf !== drehLauf) return;
     const t = Math.min(Math.max((nun - start) / 2600, 0), 1);
     drehen(t * t * (3 - 2 * t));
     t < 1 ? requestAnimationFrame(schritt) : ende();
-  })(start);
+  })(0);
 };
+$("drehen").onclick = drehStart;
 
 /* ---------- 2 Baum ---------- */
 const s2 = (id, stufen, hoehe) => schattenszene($(id), { seite: 1, masse: true, stufen, hoehe });
@@ -358,6 +363,7 @@ $("prof-aus").onclick = e => {
 };
 const einmal = f => Object.assign(f, { einmal: true });
 beimZeigen["schatten-1"] = einmal(teich);
+beimZeigen["schatten-2"] = einmal(drehStart);
 beimZeigen["baum-4"] = einmal(() => szeneRettung($("szene-rettung"), $("blase-rettung"), "„Acht Meter. Und du bist trocken geblieben.“"));
 beimZeigen["ende"] = einmal(() => szeneEnde($("szene-ende"), $("blase-ende"), "„Zehn Meter. Das wusste ich. Ich wollte nur sehen, ob du es auch weißt.“"));
 beimZeigen["ueben"] = einmal(() => ueben()); // erst sichtbar lassen sich Beschriftungen messen

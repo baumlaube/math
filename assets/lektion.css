@@ -133,3 +133,4 @@ summary{cursor:pointer;min-height:2.75rem;padding:.5rem 0}
 .wahl #film-weiter{background:#fff;color:#1c1a17;flex-direction:row-reverse}
 .film .zwischen:not([hidden])~*{display:none}
 .wahl{flex-wrap:nowrap}.wahl button{margin:0}
+.mit-ecke{position:relative}
