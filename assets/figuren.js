@@ -72,7 +72,11 @@ function schattenszene(svg, { stab = 5, seite = 0, masse = false, stufen = 0, ho
       add(linie([P(0, 0)[0], 376], [x, 376], f)); for (const q of [P(0, 0)[0], x]) add(linie([q, 366], [q, 386], f));
       add(aufLinie([(P(0, 0)[0] + x) / 2, 376], lang, "t-z"));
       if (baum) add(schrift([P(20, 0)[0] + 52, P(0, 4)[1]], baum, "t-gross", "start"));
-      if (hoch) { add(linie(P(bis, 0), P(bis, bis * .4), { ...f, "stroke-dasharray": hoch === "?" ? "4 10" : "none", "stroke-width": 6 })); add(el("circle", { cx: x, cy: P(0, bis * .4)[1], r: 8, fill: "var(--z)" })); add(schrift([x + 34, P(0, bis * .2)[1]], hoch, "t-z")); }
+      if (hoch) { // Laterne: ihre Spitze berührt den Sonnenstrahl
+        const o = P(0, bis * .4)[1]; add(linie(P(bis, 0), [x, o + 4], { ...f, "stroke-width": 7 }));
+        add(el("path", { d: `M${x} ${o}l15 11h-30z`, fill: "var(--z)" })); add(el("path", { d: `M${x - 11} ${o + 11}h22l-4 19h-14z`, fill: "#ffd34d", stroke: "var(--z)", "stroke-width": 3 }));
+        add(schrift([x + 38, P(0, bis * .16)[1]], hoch, "t-z"));
+      }
     } else add(schrift([P(20, 0)[0] + 52, P(0, 4)[1]], hoehe ? hoehe + " m" : "?", "t-gross", "start"));
   }
 }
@@ -207,7 +211,7 @@ function huette(svg, { punkte: hoehen = [], bild = .25, dreiecke = false, masse 
 
 /* X-Figur: Z liegt zwischen den Parallelen. k = wie viel Mal so groß das Dreieck ZCD ist. um: 0 = X, 1 = kleines Dreieck um Z herumgeklappt.
    text: { ZA, ZB, AB, ZC, ZD, CD, AC }, AC als Maßlinie über die ganze Strecke. teich: Wasser zwischen C und D. */
-function xfigur(svg, { za, zb, ab, k, dreh = 0, spiegel = false, um = 0, text = {}, hell = [], teich = false, breite = 720, hoehe = 380 }) {
+function xfigur(svg, { za, zb, ab, k, dreh = 0, spiegel = false, um = 0, text = {}, hell = [], geist = false, teich = false, breite = 720, hoehe = 380 }) {
   const w = Math.acos((za * za + zb * zb - ab * ab) / (2 * za * zb)), g = dreh * Math.PI / 180, halb = Math.PI * (1 - um);
   const R = (r, a) => { const x = r * Math.cos(a), y = (spiegel ? 1 : -1) * r * Math.sin(a); return [x * Math.cos(g) - y * Math.sin(g), x * Math.sin(g) + y * Math.cos(g)]; };
   const rest = { Z: [0, 0], A: R(za, Math.PI), B: R(zb, Math.PI + w), C: R(za * k, 0), D: R(zb * k, w) };
@@ -216,7 +220,7 @@ function xfigur(svg, { za, zb, ab, k, dreh = 0, spiegel = false, um = 0, text = 
   // Platz für die Maßlinie über AC: nur auf der Seite, auf der sie liegt
   const seiteAC = text.AC ? R(1, Math.PI + Math.PI / 2) : [0, 0], rx = Math.abs(seiteAC[0]) * 85, ry = Math.abs(seiteAC[1]) * 85;
   const m = Math.min((breite - 170 - rx) / (x1 - x0), (hoehe - 110 - ry) / (y1 - y0)), vx = -seiteAC[0] * 42, vy = -seiteAC[1] * 42;
-  const p = { ...rest, A: R(za, halb), B: R(zb, halb + w) };
+  const p = { ...rest, A: R(za, halb), B: R(zb, halb + w) }, gedreht = [[0, 0], R(za, 0), R(zb, w)].map(q => [breite / 2 + vx + (q[0] - (x0 + x1) / 2) * m, hoehe / 2 + vy + (q[1] - (y0 + y1) / 2) * m]);
   for (const n in p) p[n] = [breite / 2 + vx + (p[n][0] - (x0 + x1) / 2) * m, hoehe / 2 + vy + (p[n][1] - (y0 + y1) / 2) * m];
   svg.setAttribute("viewBox", `0 0 ${breite} ${hoehe}`); svg.replaceChildren();
   const add = e => svg.append(e), mitte = (...q) => [0, 1].map(i => q.reduce((s, v) => s + v[i], 0) / q.length);
@@ -227,6 +231,8 @@ function xfigur(svg, { za, zb, ab, k, dreh = 0, spiegel = false, um = 0, text = 
   }
   add(el("polygon", { points: punkte([p.Z, p.C, p.D]), fill: "var(--gross)", opacity: .1 }));
   add(el("polygon", { points: punkte([p.Z, p.A, p.B]), fill: "var(--klein)", opacity: .25 }));
+  // geist: wo das kleine Dreieck nach dem Drehen liegt
+  if (geist) add(el("polygon", { points: punkte(gedreht), fill: "var(--klein)", "fill-opacity": .15, stroke: "var(--klein)", "stroke-width": 4, "stroke-dasharray": "8 8" }));
   for (const n of "ABCD") add(linie(p.Z, p[n], hell.includes("Z" + n) ? { stroke: "var(--z)", "stroke-width": 9 } : str));
   add(linie(p.C, p.D, { stroke: "var(--gross)", "stroke-width": 6, "stroke-dasharray": teich ? "14 12" : "none" })); add(linie(p.A, p.B, { stroke: "var(--klein)", "stroke-width": 6 }));
   // Text neben eine Strecke, vom eigenen Dreieck weg

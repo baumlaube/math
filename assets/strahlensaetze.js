@@ -29,21 +29,21 @@ $("drehen").onclick = drehStart;
 /* ---------- 2 Baum ---------- */
 const s2 = (id, stufen, hoehe) => schattenszene($(id), { seite: 1, masse: true, stufen, hoehe });
 const mitFrage = (id, frage, stufen = 0) => schattenszene($(id), { seite: 1, masse: true, stufen, frage });
-mitFrage("s2-1", { bis: 20, lang: "?" }); mitFrage("s2-2", { bis: 10, lang: "10 m", hoch: "?" }); s2("s2-3", 2);
+mitFrage("s2-1", { bis: 20, lang: "?" }); mitFrage("s2-2", { bis: 10, lang: "10 m", hoch: "?" }); mitFrage("s2-3", { bis: 20, lang: "20 m", baum: "?" }, 2);
 aufgabe($("a-schatten"), {
   frage: "Von der Schattenspitze bis zum Baum sind es", wert: 20,
-  ok: "5 + 15 = 20. Gemessen wird ab der Schattenspitze.",
+  ok: "5 + 15 = 20. Gemessen wird ab der Schattenspitze.", dann: () => mitFrage("s2-1", { bis: 20, lang: "20 m" }),
   fehler: [{ wert: 15, text: "15 m sind es nur vom Stab bis zum Baum. Der Schatten geht aber weiter, bis zur Schattenspitze ganz links." },
     { wert: 10, text: "Du hast 15 minus 5 gerechnet. Schau ins Bild: Die beiden Strecken liegen hintereinander." }],
   sonst: "Schau auf die Linie unter dem Bild. Sie geht von der Schattenspitze bis zum Baum.",
   hilfen: ["Leg den Finger auf die Schattenspitze ganz links. Fahr damit bis zum Baum.", "An welchen zwei Zahlen bist du vorbeigekommen?", "5 + 15 = 20."]
 });
   aufgabe($("a-zehn"), {
-    frage: "Nach 5 m ist der Sonnenstrahl 2 m hoch. Und nach 10 m?", wert: 4,
-    ok: "Pro 5 m Schatten kommen 2 m Höhe dazu.", dann: () => mitFrage("s2-2", { bis: 10, lang: "10 m", hoch: "4 m" }, 2),
-    fehler: [{ wert: 7, text: "Du hast 5 dazugezählt, weil der Schatten um 5 länger wird. Die Höhe wächst aber langsamer: 2 m auf 5 m Schatten." }],
-    sonst: "10 m sind zweimal 5 m. Wie oft kommen dann die 2 m Höhe?",
-    hilfen: ["Die Linie steigt überall gleich steil.", "Bei den ersten 5 m steigt sie um 2 m. Um wie viel steigt sie bei den nächsten 5 m?", "2 + 2 = 4."]
+    frage: "Die Laterne steht 10 m von der Schattenspitze weg. Wie hoch ist sie?", wert: 4,
+    ok: "Ihr Schatten ist doppelt so lang wie der vom Stab. Also ist sie doppelt so hoch: 2 · 2 m.", dann: () => mitFrage("s2-2", { bis: 10, lang: "10 m", hoch: "4 m" }, 2),
+    fehler: [{ wert: 7, text: "Du hast 5 dazugezählt, weil der Schatten 5 m länger ist. Aber zu 5 m Schatten gehören nur 2 m Höhe." }, { wert: 2, text: "2 m ist der Stab. Die Laterne hat einen längeren Schatten, also ist sie höher." }],
+    sonst: "Vergleiche die Schatten: 5 m beim Stab, 10 m bei der Laterne.",
+    hilfen: ["Der Stab hat 5 m Schatten. Die Laterne hat 10 m Schatten.", "10 m sind zweimal 5 m. Der Schatten ist doppelt so lang. Und die Laterne?", "Doppelt so hoch wie der Stab: 2 · 2 = 4."]
   });
   aufgabe($("a-baum"), {
     frage: "Der Schatten ist 20 m lang. Und der Baum?", wert: 8,
@@ -53,38 +53,33 @@ aufgabe($("a-schatten"), {
       { wert: 17, text: "Du hast 15 dazugezählt. Die Höhe wächst aber langsamer: 2 m auf 5 m Schatten." }],
     sonst: "Wie viele Stücke mit 5 m stecken in 20 m? So oft kommen 2 m Höhe.",
     hilfen: ["Teil den Schatten in Stücke zu 5 m. Wie viele Stücke sind es?", "Zu jedem Stück gehören 2 m Höhe. Wie viel ist das zusammen?", "Es sind 4 Stücke: 4 · 2 = 8."],
-    dann: () => s2("s2-3", 4, 8)
+    dann: () => mitFrage("s2-3", { bis: 20, lang: "20 m", baum: "8 m" }, 4)
   });
-mitFrage("s2b", { bis: 15, lang: "?", hoch: "6 m", kurz: true });
-aufgabe($("a-warum"), {
-  frage: "Von der Schattenspitze bis zur lila Linie sind es", wert: 15,
-  ok: "6 m ist 3-mal so hoch wie der Stab. Also 3 · 5 m = 15 m.<br>Der Baum steht weiter hinten, bei 20 m.",
-  dann: () => mitFrage("s2b", { bis: 15, lang: "15 m", hoch: "6 m", kurz: true }, 3),
-  fehler: [{ wert: 20, text: "Bei 20 m steht der Baum. Die lila Linie steht davor." }, { wert: 10, text: "Bei 10 m ist der Sonnenstrahl erst 4 m hoch." }, { wert: 9, text: "Du hast 4 dazugezählt. Schau, wie oft die 2 m vom Stab in die 6 m passen." }, { wert: 3, text: "3-mal so hoch, das stimmt. Dann ist auch der Weg 3-mal so lang wie die 5 m." }],
-  sonst: "Der Stab ist 2 m hoch und steht bei 5 m. Wie oft passen 2 m in 6 m?",
-  hilfen: ["Bei 5 m ist der Sonnenstrahl 2 m hoch.", "6 m ist 3-mal so hoch wie 2 m.", "Dann ist auch der Weg 3-mal so lang: 3 · 5 m = 15 m."]
-});
 
 /* ---------- 3 Zwei Wege ---------- */
 mitFrage("s3-1", { bis: 20, lang: "20 m", baum: "8 m" }, 4);
 mitFrage("s3-2", { bis: 20, lang: "20 m", baum: "?", kurz: true });
 meterbild($("s3-m"), "?");
 aufgabe($("a-meter"), {
-  frage: "Wie hoch ist er nach 1 m Schatten?", wert: .4, tol: .001,
-  ok: "Die 2 m verteilen sich gleichmäßig auf 5 Stücke: 2 : 5 = 0,4.",
+  frage: "Wie viel Höhe gehört zu 1 m Schatten?", wert: .4, tol: .001,
+  ok: "Die 2 m Höhe verteilen sich gleichmäßig auf 5 Stücke: 2 : 5 = 0,4.",
   dann: () => meterbild($("s3-m"), "0,4 m"),
-  fehler: [{ wert: 2.5, text: "Du hast 5 : 2 gerechnet. 2,5 m wäre höher als der Stab. Verteil die 2 m Höhe auf 5 Stücke." }, { wert: 2, text: "2 m hoch ist er erst am Stab, nach 5 m." }, { wert: 1, text: "Dann wäre er nach 5 m schon 5 m hoch. Der Stab ist aber nur 2 m hoch." }, { wert: .5, text: "Fast. Dann wäre er nach 5 m schon 2,5 m hoch. Teile genau: 2 : 5." }, { wert: 4, text: "Das Komma fehlt: 4 m wäre höher als der Stab." }],
-  sonst: "Im Bild sind es 5 gleiche Stücke. Zusammen steigt der Sonnenstrahl um 2 m.",
-  hilfen: ["Der Schatten ist in 5 gleiche Stücke geteilt. In jedem Stück steigt der Sonnenstrahl gleich viel.", "Zusammen sind es 2 m Höhe. Verteil sie auf 5 Stücke.", "2 m sind 200 cm. 200 : 5 = 40 cm. Das sind 0,4 m."]
+  fehler: [{ wert: 2.5, text: "Du hast 5 : 2 gerechnet. 2,5 m wäre höher als der Stab. Verteil die 2 m Höhe auf 5 Stücke." }, { wert: 2, text: "2 m Höhe gehören zum ganzen Schatten, also zu 5 m." }, { wert: 1, text: "Dann wäre der Stab 5 m hoch. Er ist aber nur 2 m hoch." }, { wert: .5, text: "Fast. Dann wäre der Stab 2,5 m hoch. Teile genau: 2 : 5." }, { wert: 4, text: "Das Komma fehlt: 4 m wäre höher als der Stab." }],
+  sonst: "Im Bild sind es 5 gleiche Stücke Schatten. Zusammen gehören 2 m Höhe dazu.",
+  hilfen: ["Der Schatten ist in 5 gleiche Stücke geteilt. Zu jedem Stück gehört gleich viel Höhe.", "Zusammen sind es 2 m Höhe. Verteil sie auf 5 Stücke.", "2 m sind 200 cm. 200 : 5 = 40 cm. Das sind 0,4 m."]
 });
 aufgabe($("a-zwanzig"), {
-  frage: "Der Baum steht nach 20 m Schatten. Wie hoch ist er?", wert: 8,
-  ok: "20-mal kommen 0,4 m dazu: 20 · 0,4 = 8. Dasselbe wie bei Weg 1. Nimm den Weg, der dir leichter fällt.",
+  frage: "Der Schatten vom Baum ist 20 m lang. Wie hoch ist der Baum?", wert: 8,
+  ok: "20-mal 0,4 m: 20 · 0,4 = 8. Dasselbe wie bei Weg 1. Nimm den Weg, der dir leichter fällt.",
   dann: () => mitFrage("s3-2", { bis: 20, lang: "20 m", baum: "8 m", kurz: true }),
-  fehler: [{ wert: 6, text: "Du hast mit 15 m gerechnet. Bis zur Schattenspitze sind es 20 m." }, { wert: 80, text: "Das Komma ist verrutscht. 0,4 ist weniger als 1, also kommt weniger als 20 heraus." }, { wert: .8, text: "Das Komma ist verrutscht. Nach 2 m wären es 0,8 m. Der Schatten ist aber 20 m lang." }, { wert: 50, text: "Du hast geteilt. Es kommen aber 20-mal 0,4 m dazu." }, { wert: 20.4, text: "Du hast dazugezählt. Die 0,4 m kommen aber bei jedem Meter dazu, also 20-mal." }],
-  sonst: "Bei jedem Meter kommen 0,4 m dazu. Wie viele Meter Schatten sind es?",
-  hilfen: ["Nach 1 m sind es 0,4 m. Nach 2 m sind es 0,8 m.", "Nach 10 m sind es 4 m. Und nach 20 m?", "20 · 0,4 = 8."]
+  fehler: [{ wert: 6, text: "Du hast mit 15 m gerechnet. Bis zur Schattenspitze sind es 20 m." }, { wert: 80, text: "Das Komma ist verrutscht. 0,4 ist weniger als 1, also kommt weniger als 20 heraus." }, { wert: .8, text: "Das Komma ist verrutscht. Zu 2 m Schatten gehören 0,8 m. Der Schatten ist aber 20 m lang." }, { wert: 50, text: "Du hast geteilt. Zu jedem Meter gehören aber 0,4 m, und es sind 20 Meter." }, { wert: 20.4, text: "Du hast dazugezählt. Die 0,4 m gehören aber zu jedem Meter, also 20-mal." }],
+  sonst: "Zu jedem Meter gehören 0,4 m Höhe. Wie viele Meter Schatten sind es?",
+  hilfen: ["Zu 1 m Schatten gehören 0,4 m. Zu 2 m gehören 0,8 m.", "Zu 10 m gehören 4 m. Und zu 20 m?", "20 · 0,4 = 8."]
 });
+mitFrage("s3-3", { bis: 20, lang: "20 m", baum: "?", kurz: true });
+auswahl($("a-mal"), { frage: "Der Schatten vom Baum ist 20 m lang. Wie rechnest du die Höhe aus?", dann: () => mitFrage("s3-3", { bis: 20, lang: "20 m", baum: "8 m", kurz: true }), antworten: [
+  ["20 · 2,5 = 50", false, "50 m wäre höher, als der Schatten lang ist. Der Stab ist aber kürzer als sein Schatten. Der Baum auch."],
+  ["20 : 2,5 = 8", true, "Die Höhe ist kürzer als der Schatten. Also geteilt. Zum Schatten hin wäre es mal."]] });
 aufgabe($("a-mast"), {
   frage: "Wie hoch ist der Fahnenmast?", wert: 7.5,
   ok: "Schatten: 2 + 8 = 10 m. Das ist 5-mal so lang wie beim Stab. Und 5 · 1,5 = 7,5.",
@@ -317,7 +312,7 @@ function ueben(versuch = 0) {
     fehler: [{ wert: a.ac / a.za, text: `Du hast ${z(a.ac)} : ${z(a.za)} gerechnet. AC beginnt aber nicht bei Z. Wie weit ist es von Z bis C?` }],
     sonst: "Vergleiche zwei Strecken, die beide bei Z beginnen und auf derselben Linie liegen.",
     hilfen: ["Such Z. Wie weit ist es von Z bis C?", "Wie oft passt ZA in diese Strecke?", `${summe}. Und ${z(a.zc)} : ${z(a.za)} = ${kk}.`],
-    dann: () => { const w = $("ueb-gegeben"); w.textContent += ` Das große Dreieck ist ${kk}-mal so groß.`; lang(); $("a-ueben").querySelector("input").focus({ preventScroll: true }); } });
+    dann: () => { const w = $("ueb-gegeben"); w.insertAdjacentHTML("beforeend", `<br><strong>Richtig.</strong> Das große Dreieck ist ${kk}-mal so groß.`); lang(); $("a-ueben").querySelector("input").focus({ preventScroll: true }); } });
 }
 $("ueb-neu").onclick = () => { ueben(); $("s7").scrollIntoView({ block: "center" }); };
 

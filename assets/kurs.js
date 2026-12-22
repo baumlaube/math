@@ -16,7 +16,10 @@ function pfeil(bereit) {
   const b = document.createElement("button"); b.type = "button"; b.className = "pfeil"; 
   b.onclick = () => zeige(jetzt + 1); stellen(b, bereit); return b;
 }
-function stellen(b, bereit) { b.classList.toggle("bereit", bereit); b.innerHTML = symbol(bereit ? "arrow-right" : "skip-forward"); b.title = bereit ? "Weiter" : "Überspringen"; b.setAttribute("aria-label", b.title); }
+function stellen(b, bereit) { b.classList.toggle("bereit", bereit); b.innerHTML = symbol(bereit ? "arrow-right" : "skip-forward"); b.title = bereit ? "Weiter" : "Überspringen"; b.setAttribute("aria-label", b.title);
+  if (!bereit && b.classList.contains("nur-film")) b.insertAdjacentHTML("afterbegin", "<span>Überspringen</span>"); } // im Film steht das Wort dabei
+/* Rückmeldung in den Blick holen, falls sie unter dem Bildschirmrand steht */
+const inSicht = e => requestAnimationFrame(() => e.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }));
 
 const regVon = s => register.indexOf(s.closest("section"));
 const seitenIn = r => seiten.filter(s => regVon(s) === r);
@@ -82,7 +85,7 @@ function aufgabe(ziel, { frage, einheit = "m", wert, auch = wert, tol = .05, ok,
     <button class="haupt">${symbol("check")}Prüfen</button><button type="button" class="hilfe">${symbol("lightbulb")}<span>Hilf mir</span></button></form><div class="antwort" role="status"></div></div>`;
   const box = ziel.firstChild, feld = box.querySelector("input"), aus = box.querySelector(".antwort"), h = box.querySelector(".hilfe");
   let versuche = 0, stufe = 0, zu = false;
-  const zeig = (html, art) => { aus.className = "antwort " + art; aus.innerHTML = html; };
+  const zeig = (html, art) => { aus.className = "antwort " + art; aus.innerHTML = html; inSicht(aus); };
   const hilfeText = () => hilfen.slice(0, stufe).map(t => `<p>${t}</p>`).join("");
   h.onclick = () => { stufe = Math.min(stufe + 1, hilfen.length); zeig(hilfeText(), "hinweis"); if (stufe === hilfen.length) h.hidden = true; else h.lastChild.textContent = "Noch ein Schritt"; };
   box.querySelector("form").onsubmit = e => {
@@ -115,6 +118,7 @@ function auswahl(ziel, { frage, antworten, dann }) {
       if (box.classList.contains("geloest")) return;
       aus.className = "antwort " + (stimmt ? "ok" : "hinweis"); aus.innerHTML = `<p>${stimmt ? "<strong>Richtig.</strong> " : ""}${rueck}</p>`;
       if (stimmt) { box.classList.add("geloest"); b.style.borderColor = "var(--gut)"; geloest(ziel, aus); dann && dann(); }
+      inSicht(aus);
     };
     box.querySelector(".auswahl").append(b);
   });
@@ -151,10 +155,10 @@ function erwisch(zeilen, { tipp, ok }) {
     b.onclick = () => {
       const m = $("zeilen-text");
       if (m.classList.contains("ok")) return;
-      if (r) { daneben++; m.className = "antwort hinweis"; m.textContent = r + (daneben >= 2 ? " Tipp: " + tipp : ""); return; }
+      if (r) { daneben++; m.className = "antwort hinweis"; m.textContent = r + (daneben >= 2 ? " Tipp: " + tipp : ""); inSicht(m); return; }
       b.className = "falsch"; b.textContent = "✗ " + b.textContent; m.className = "antwort ok";
       m.innerHTML = `<p><strong>Erwischt!</strong> ${ok}</p>`;
-      geloest($("zeilen"), m);
+      geloest($("zeilen"), m); inSicht(m);
     };
     li.append(b); $("zeilen").append(li);
   });

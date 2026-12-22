@@ -131,7 +131,7 @@ summary{cursor:pointer;min-height:2.75rem;padding:.5rem 0}
 .zwischen .wahl{display:flex;flex-wrap:nowrap;margin:0;justify-content:center;gap:.5rem}
 .zwischen .wahl button{margin:0;background:transparent;border:2px solid #fff;color:#fff}
 .zwischen #film-weiter{background:#fff;color:#1c1a17;flex-direction:row-reverse}
-.film .zwischen:not([hidden])~*{display:none}
+.film .zwischen:not([hidden])~*{display:none!important}
 .mit-ecke{position:relative}
 /* X-Figur: Rechts im Bild steht der Baum, der Pfeil kommt in den freien Himmel */
 #huette-1 .pfeil{right:42%;top:.4rem}
@@ -142,3 +142,8 @@ summary{cursor:pointer;min-height:2.75rem;padding:.5rem 0}
 .teile{display:flex;flex-wrap:wrap;gap:.2rem .7rem;align-items:flex-start;margin:.8rem 0;font-size:1.5rem;line-height:1.2}
 .teil{display:inline-flex;flex-direction:column;align-items:center;text-align:center;max-width:6.5rem}.teil small{font-size:1rem;color:var(--leise)}
 .teil.t-klein b{color:var(--klein)}.teil.t-gross b{color:var(--gross)}.teil.t-z b{color:var(--z)}
+.antwort{scroll-margin-bottom:1rem}
+/* Im Film steht das Wort neben dem Symbol: Wer nicht warten will, sieht sofort, wo es weitergeht */
+.wechsel .pfeil.nur-film:not(.bereit){display:flex;align-items:center;gap:.4rem;width:auto;border-radius:1.5rem;padding:.3rem .8rem;font-size:1rem;background:#fff;color:#24221f;top:auto;bottom:.4rem;right:.4rem}
+.wechsel .pfeil.nur-film:not(.bereit) .symbol{width:1.4rem;height:1.4rem}
+#huette-1 .pfeil.nur-film:not(.bereit){top:auto;right:.4rem}

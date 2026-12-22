@@ -133,16 +133,16 @@ async function szeneHuette(ziel, blase, fertig = () => {}) {
   const blick = u => svg.setAttribute("viewBox", ganz.map((v, i) => v + (nah[i] - v) * u).join(" "));
   p.style.transform = ort(162, 320);
   if (ruhig) { blick(1); p.style.transform = ort(162, 270, 180); sag("„Jetzt steht der Baum richtig.“"); return fertig(); }
-  blick(0); await warte(1300); if (alt()) return;
-  await new Promise(f => { const t0 = performance.now(); (function g(t) { const u = Math.min(Math.max((t - t0) / 1500, 0), 1); blick(u * u * (3 - 2 * u)); u < 1 && !alt() ? requestAnimationFrame(g) : f(); })(t0); });
+  blick(0); await warte(700); if (alt()) return;
+  await new Promise(f => { const t0 = performance.now(); (function g(t) { const u = Math.min(Math.max((t - t0) / 1100, 0), 1); blick(u * u * (3 - 2 * u)); u < 1 && !alt() ? requestAnimationFrame(g) : f(); })(t0); });
   if (alt()) return;
-  sag("„Der Baum steht auf dem Kopf.“"); await warte(2000); if (alt()) return;
-  sag("„Dann mache ich das auch.“"); await warte(900); if (alt()) return;
+  sag("„Der Baum steht auf dem Kopf.“"); await warte(1500); if (alt()) return;
+  sag("„Dann mache ich das auch.“"); await warte(800); if (alt()) return;
   await bewege(p, [{ transform: ort(162, 320) }, { transform: ort(177, 304, 90) }, { transform: ort(162, 270, 180) }], 900); if (alt()) return;
   sag("„Jetzt steht er richtig.“");
-  await bewege(p, [{ transform: ort(162, 270, 180) }, { transform: ort(162, 270, 173) }, { transform: ort(162, 270, 187) }, { transform: ort(162, 270, 172) }, { transform: ort(162, 270, 180) }], 1900); if (alt()) return;
+  await bewege(p, [{ transform: ort(162, 270, 180) }, { transform: ort(162, 270, 173) }, { transform: ort(162, 270, 187) }, { transform: ort(162, 270, 172) }, { transform: ort(162, 270, 180) }], 1300); if (alt()) return;
   await bewege(p, [{ transform: ort(162, 270, 180) }, { transform: ort(192, 314, 270) }], 450, { easing: "ease-in" }); if (alt()) return;
-  sag("„Kurz stand er richtig.“"); await warte(1800); if (!alt()) fertig();
+  sag("„Kurz stand er richtig.“"); await warte(1400); if (!alt()) fertig();
 }
 /* X-Figur, nach dem Teich: Er wollte die Breite abschwimmen. */
 function szeneSchwimmer(ziel, blase, spruch) {

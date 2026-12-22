@@ -40,12 +40,12 @@ const umStart = () => {
   })(0);
 };
 $("um-noch").onclick = umStart;
-xfigur($("u2"), { ...F1, hell: ["ZA"] }); xfigur($("u3"), { ...F1, hell: ["ZB"] }); xfigur($("u4"), F1);
-auswahl($("a-um2"), { frage: "Das kleine Dreieck dreht sich um Z. Auf welcher Strecke liegt dann ZA?", dann: () => xfigur($("u2"), { ...F1, hell: ["ZA", "ZC"] }), antworten: [
+xfigur($("u2"), { ...F1, geist: true, hell: ["ZA"] }); xfigur($("u3"), { ...F1, geist: true, hell: ["ZB"] }); xfigur($("u4"), F1);
+auswahl($("a-um2"), { frage: "Das kleine Dreieck dreht sich um Z. Auf welcher Strecke liegt dann ZA?", dann: () => xfigur($("u2"), { ...F1, geist: true, hell: ["ZA", "ZC"] }), antworten: [
   ["ZD", false, "Schau auf die Linie, auf der A liegt. Sie geht durch Z hindurch und weiter. Wo kommt sie an?"],
   ["ZC", true, "A, Z und C liegen auf einer Linie. Darum gehört ZA zu ZC."],
   ["CD", false, "CD beginnt nicht bei Z. ZA dreht sich um Z, also beginnt auch der Partner bei Z."]] });
-auswahl($("a-um3"), { frage: "Welche Strecke gehört zu ZB?", dann: () => xfigur($("u3"), { ...F1, hell: ["ZB", "ZD"] }), antworten: [
+auswahl($("a-um3"), { frage: "Welche Strecke gehört zu ZB?", dann: () => xfigur($("u3"), { ...F1, geist: true, hell: ["ZB", "ZD"] }), antworten: [
   ["ZC", false, "ZC gehört schon zu ZA. Geh von B aus durch Z hindurch geradeaus weiter."],
   ["BD", false, "BD ist die ganze Linie. Der Partner beginnt aber bei Z."],
   ["ZD", true, "B, Z und D liegen auf einer Linie."]] });
@@ -162,7 +162,7 @@ function ueben(versuch = 0) {
   aufgabe($("a-ueben"), { offen: true, frage: "Zuerst: Wie viel Mal so groß ist das große Dreieck?", einheit: "mal", wert: a.k, ok: mal + ".",
     fehler: [{ wert: a.ac / a.za, text: `Du hast von A bis C gemessen. Miss ab Z: ZC = ${z(a.zc)}.` }], sonst: "Vergleiche ZC mit ZA. Sie liegen auf derselben Linie.",
     hilfen: ["Such Z. Welche zwei Partner kennst du beide?", `ZA = ${z(a.za)} und ZC = ${z(a.zc)}.`, mal + "."],
-    dann: () => { $("ueb-gegeben").textContent += ` Das große Dreieck ist ${kk}-mal so groß.`; lang(); $("a-ueben").querySelector("input").focus({ preventScroll: true }); } });
+    dann: () => { $("ueb-gegeben").insertAdjacentHTML("beforeend", `<br><strong>Richtig.</strong> Das große Dreieck ist ${kk}-mal so groß.`); lang(); $("a-ueben").querySelector("input").focus({ preventScroll: true }); } });
 }
 $("ueb-neu").onclick = () => { ueben(); $("s7").scrollIntoView({ block: "center" }); };
 
@@ -186,7 +186,7 @@ woerterAntippen({
 /* ---------- Start ---------- */
 beimZeigen["huette-1"] = einmal(filmBuehne($("huette-1"), szeneHuette));
 beimZeigen["um-1"] = einmal(umStart);
-beimZeigen["teich-3"] = einmal(() => szeneSchwimmer($("szene-teich"), $("blase-teich"), "„Achtzehn Meter? Ich bin erst bei drei.“"));
+beimZeigen["teich-3"] = einmal(() => szeneSchwimmer($("szene-teich"), $("blase-teich"), "„Moment, ich messe noch. Drei Meter habe ich schon.“"));
 beimZeigen["ueben"] = einmal(() => ueben()); // erst sichtbar lassen sich Beschriftungen messen
 $("punkt").oninput();
 starten();
