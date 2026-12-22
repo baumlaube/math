@@ -17,10 +17,10 @@ aufgabe($("a-bild"), {
   frage: "Das Bild an der Wand ist so hoch:", wert: 2,
   ok: "15 : 5 = 3. Der Baum ist 3-mal so weit weg wie die Wand. Also ist er 3-mal so hoch wie sein Bild: 6 : 3 = 2.", dann: () => hRechnen("h2", "2 m"),
   fehler: [{ wert: 18, text: "Du hast malgenommen. Das Bild ist in der Hütte, im kleinen Dreieck. Also muss es kleiner sein als der Baum." },
-    { wert: 3, text: "3 ist ein guter Zwischenschritt: Das große Dreieck ist 3-mal so groß. Wie hoch ist dann das Bild?" },
+    { wert: 3, text: "3 ist ein guter Zwischenschritt: Im großen Dreieck ist jede Seite 3-mal so lang. Wie hoch ist dann das Bild?" },
     { wert: 1.2, text: "Du hast vielleicht durch 5 geteilt. Vergleiche zuerst die beiden Abstände vom Loch: 15 m und 5 m." }],
   sonst: "Miss vom Loch aus: 5 m bis zur Wand, 15 m bis zum Baum. Wie viel Mal so weit ist das?",
-  hilfen: ["Wie weit ist es vom Loch bis zur Wand? Und bis zum Baum?", "15 : 5 = 3. Alles am großen Dreieck ist 3-mal so groß.", "Der Baum ist 6 m hoch. 6 : 3 = 2."]
+  hilfen: ["Wie weit ist es vom Loch bis zur Wand? Und bis zum Baum?", "15 : 5 = 3. Am großen Dreieck ist jede Seite 3-mal so lang.", "Der Baum ist 6 m hoch. 6 : 3 = 2."]
 });
 
 /* ---------- 2 Drehen ---------- */
@@ -53,7 +53,7 @@ auswahl($("a-um3"), { frage: "Welche Strecke gehört zu ZB?", dann: () => xfigur
 /* ---------- 3 x und y ---------- */
 for (const i of ["x1", "x2", "x3"]) xfigur($(i), { ...F1, text: { ZA: "4", ZC: "8", AB: "3", ZB: "5", CD: "x", ZD: "y" } });
 aufgabe($("a-k"), {
-  frage: "Das große Dreieck ist so viel Mal so groß wie das kleine:", einheit: "mal", wert: 2,
+  frage: "ZC ist so viel Mal so lang wie ZA:", einheit: "mal", wert: 2,
   ok: "ZC : ZA = 8 : 4 = 2.",
   fehler: [{ wert: 12, text: "12 ist die ganze Linie von A bis C. Miss ab Z. Und dann: Wie oft passt ZA in ZC?" }, { wert: 3, text: "Du hast von A bis C gemessen, das sind 12. Miss ab Z: Wie lang ist ZC?" }, { wert: 1.6, text: "8 und 5 liegen auf verschiedenen Linien. Geh von A durch Z hindurch: Welche Strecke gehört zu ZA?" },
     { wert: .5, text: "Du hast andersherum geteilt. Gefragt ist: Wie oft passt das kleine in das große?" }, { wert: 4, text: "Du hast minus gerechnet, oder du hast ZA eingetippt. Gefragt ist: Wie oft passt 4 in 8?" }],
@@ -63,16 +63,16 @@ aufgabe($("a-k"), {
 aufgabe($("a-x"), {
   frage: "Wie lang ist x?", einheit: "cm", wert: 6,
   ok: "x ist CD. Der Partner ist AB: 2 · 3 = 6.",
-  fehler: [{ wert: 1.5, text: "Du hast geteilt. x gehört aber zum großen Dreieck." }, { wert: 7, text: "Du hast 4 dazugezählt. Es geht aber um: 2-mal so groß." }, { wert: 5, text: "Du hast 2 dazugezählt. Es heißt aber 2-mal, also malnehmen." },
-    { wert: 10, text: "10 gehört zu ZB. Welche Strecke ist parallel zu x?" }, { wert: 9, text: "Du hast mit 3 malgenommen. Das große Dreieck ist aber 2-mal so groß." }],
+  fehler: [{ wert: 1.5, text: "Du hast geteilt. x gehört aber zum großen Dreieck." }, { wert: 7, text: "Du hast 4 dazugezählt. Es geht aber um: 2-mal so lang." }, { wert: 5, text: "Du hast 2 dazugezählt. Es heißt aber 2-mal, also malnehmen." },
+    { wert: 10, text: "10 gehört zu ZB. Welche Strecke ist parallel zu x?" }, { wert: 9, text: "Du hast mit 3 malgenommen. Im großen Dreieck ist aber jede Seite 2-mal so lang." }],
   sonst: "Welche Strecke ist parallel zu x? Nimm sie mal 2.",
-  hilfen: ["x ist CD. Welche Strecke ist dazu parallel?", "AB = 3. Das große Dreieck ist 2-mal so groß.", "2 · 3 = 6."]
+  hilfen: ["x ist CD. Welche Strecke ist dazu parallel?", "AB = 3. Im großen Dreieck ist jede Seite 2-mal so lang.", "2 · 3 = 6."]
 });
 aufgabe($("a-y"), {
   frage: "Wie lang ist y?", einheit: "cm", wert: 10,
   ok: "y ist ZD. Der Partner ist ZB: 2 · 5 = 10.",
   fehler: [{ wert: 5, text: "5 ist ZB, das kleine Stück. y ist sein Partner auf der anderen Seite von Z." }, { wert: 15, text: "15 ist die ganze Linie von B bis D. y geht nur von Z bis D." }, { wert: 2.5, text: "Du hast geteilt. y gehört aber zum großen Dreieck." },
-    { wert: 9, text: "Du hast 4 dazugezählt. Es geht aber um: 2-mal so groß." }, { wert: 7, text: "Du hast 2 dazugezählt. Es heißt aber 2-mal, also malnehmen." }],
+    { wert: 9, text: "Du hast 4 dazugezählt. Es geht aber um: 2-mal so lang." }, { wert: 7, text: "Du hast 2 dazugezählt. Es heißt aber 2-mal, also malnehmen." }],
   sonst: "y geht von Z bis D. Welche Strecke liegt auf derselben Linie, auf der anderen Seite von Z?",
   hilfen: ["y ist ZD. Geh von D durch Z hindurch. Wo kommst du an?", "Der Partner ist ZB = 5.", "2 · 5 = 10."]
 });
@@ -81,7 +81,7 @@ $("heft").innerHTML = heft("CD", "AB", "3", ["x", "6"]) + "<hr>" + heft("ZD", "Z
 xfigur($("x5"), { za: 3, zb: 3.5, ab: 2.5, k: 3, text: { ZA: "3", AC: "12", ZC: "?" }, hoehe: 440 });
 aufgabe($("a-ac"), {
   frage: "Von A bis C sind es 12 cm. Wie lang ist ZC?", einheit: "cm", wert: 9,
-  ok: "12 − 3 = 9. Erst damit darfst du rechnen: 9 : 3 = 3-mal so groß.",
+  ok: "12 − 3 = 9. Erst damit darfst du rechnen: 9 : 3 = 3-mal so lang.",
   fehler: [{ wert: 12, text: "12 ist die ganze Linie von A bis C. ZC beginnt erst bei Z." }, { wert: 15, text: "Du hast zusammengezählt. ZA steckt aber schon in den 12 cm." }, { wert: 4, text: "Du hast geteilt. Hier fehlt erst einmal nur ein Stück von der Linie." }, { wert: 3, text: "3 ist ZA, das kurze Stück auf der anderen Seite. Oder schon der nächste Schritt. Gesucht ist zuerst ZC." }],
   sonst: "Die ganze Linie besteht aus zwei Stücken: ZA und ZC.",
   hilfen: ["Aus welchen zwei Stücken besteht AC?", "ZA ist 3. Zusammen sind es 12.", "12 − 3 = 9."]
@@ -95,9 +95,9 @@ auswahl($("a-par"), { frage: "Darfst du hier rechnen? Dafür müssen AB und CD p
   ["Das kann man nicht wissen.", false, "Doch. Teile ZC durch ZA. Teile dann ZD durch ZB. Was fällt dir auf?"]] });
 aufgabe($("a-breit"), {
   frage: "Von C bis D sind es:", wert: 18,
-  ok: "Alles ist 3-mal so groß: 3 · 6 = 18.",
-  fehler: [{ wert: 2, text: "Du hast geteilt. Der Teich liegt aber am großen Dreieck." }, { wert: 14, text: "Du hast 8 dazugezählt. Es geht aber um: 3-mal so groß." }, { wert: 24, text: "Du hast mit 4 malgenommen. Miss ab Z: 12 : 4 ist 3." }, { wert: 9, text: "Du hast 3 dazugezählt. Es heißt aber 3-mal, also malnehmen." }, { wert: 27, text: "27 ist der Weg außen herum, von C über Z nach D. Gesucht ist der direkte Weg." }],
-  sonst: "Welche Strecke ist parallel zum Teich? Wie viel Mal so groß ist das große Dreieck?",
+  ok: "Jede Seite ist 3-mal so lang: 3 · 6 = 18.",
+  fehler: [{ wert: 2, text: "Du hast geteilt. Der Teich liegt aber am großen Dreieck." }, { wert: 14, text: "Du hast 8 dazugezählt. Es geht aber um: 3-mal so lang." }, { wert: 24, text: "Du hast mit 4 malgenommen. Miss ab Z: 12 : 4 ist 3." }, { wert: 9, text: "Du hast 3 dazugezählt. Es heißt aber 3-mal, also malnehmen." }, { wert: 27, text: "27 ist der Weg außen herum, von C über Z nach D. Gesucht ist der direkte Weg." }],
+  sonst: "Welche Strecke ist parallel zum Teich? Wie viel Mal so lang wie ZA ist ZC?",
   hilfen: ["Wie viel Mal so lang wie ZA ist ZC?", "12 : 4 = 3. AB ist der Partner von CD.", "3 · 6 = 18."]
 });
 
@@ -105,7 +105,7 @@ aufgabe($("a-breit"), {
 /* Gesucht: x = CD, y = ZD, ab = AB (rückwärts), zc = ZC (Parallelen gegeben), g = CD, aber die ganze Strecke AC ist gegeben. */
 const LOESUNG = { x: a => a.ab * a.k, y: a => a.zb * a.k, ab: a => a.ab, zc: a => a.za * a.k, g: a => a.ab * a.k };
 function irrwege(art, { za, zb, ab, zc, k, cd, ac }) {
-  const plus = "Du hast plus oder minus gerechnet. Gefragt ist aber: Wie viel Mal so groß?", kreuz = "Du hast Strecken von verschiedenen Linien verglichen. Der Partner von ZA ist ZC.", kl = "Du hast geteilt. Gesucht ist aber eine Strecke am großen Dreieck.";
+  const plus = "Du hast plus oder minus gerechnet. Gefragt ist aber: Wie viel Mal so lang?", kreuz = "Du hast Strecken von verschiedenen Linien verglichen. Der Partner von ZA ist ZC.", kl = "Du hast geteilt. Gesucht ist aber eine Strecke am großen Dreieck.";
   const ganz = `AC = ${zahl(ac)} geht durch Z hindurch. Miss ab Z: Wie lang ist nur ZC?`;
   const alle = {
     x: [{ wert: ab * ac / za, text: `Du hast von A bis C gemessen. Miss ab Z: ZC = ${zahl(zc)}.` }, { wert: ab + zc - za, text: plus }, { wert: ab / k, text: kl }],
@@ -151,7 +151,7 @@ function ueben(versuch = 0) {
     zc: { frage: "Wie lang ist x, also ZC?", ok: `${z(a.cd)} : ${z(a.ab)} = ${kk}. ZC ist ${kk}-mal so lang wie ZA: ${kk} · ${z(a.za)} = ${z(l)}.` + heftZeile("x", z(a.za), z(a.cd), z(a.ab)), hilfen: ["Welche zwei Partner kennst du beide?", "Wie viel Mal so lang wie AB ist CD?", `${z(a.cd)} : ${z(a.ab)} = ${kk}. Also ist ZC ${kk}-mal so lang wie ZA.`, `${kk} · ${z(a.za)} = ${z(l)}.`] },
     g: { frage: "Wie lang ist x, also CD?", ok: `ZC = ${z(a.ac)} − ${z(a.za)} = ${z(a.zc)}, und ${mal}. Also ${kk} · ${z(a.ab)} = ${z(l)}.` + heftZeile("x", z(a.ab), z(a.zc), z(a.za)), hilfen: [`AC = ${z(a.ac)} geht durch Z hindurch. Wie lang ist nur ZC?`, `ZC = ${z(a.ac)} − ${z(a.za)} = ${z(a.zc)}. Wie viel Mal so lang wie ZA ist das?`, `${mal}. Also ist x ${kk}-mal so lang wie AB.`, `${kk} · ${z(a.ab)} = ${z(l)}.`] }
   }[art];
-  const sonst = n => art === "ab" ? (n >= a.cd ? "AB gehört zum kleinen Dreieck. x muss kürzer sein als CD." : "Rechne zuerst: Wie viel Mal so groß ist das große Dreieck?") : "Such zuerst zwei Partner, die du beide kennst.";
+  const sonst = n => art === "ab" ? (n >= a.cd ? "AB gehört zum kleinen Dreieck. x muss kürzer sein als CD." : "Rechne zuerst: Wie viel Mal so lang wie ZA ist ZC?") : "Such zuerst zwei Partner, die du beide kennst.";
   const lang = () => aufgabe($("a-ueben"), { ...S, sonst, offen: true, einheit: "cm", wert: l, tol: .02, fehler: irrwege(art, a).map(f => ({ ...f, tol: .055 })), dann: (versuche, stufe) => {
       if (stufe >= S.hilfen.length) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 richtig.`; return; }
       richtig++;
@@ -159,21 +159,21 @@ function ueben(versuch = 0) {
     if (richtig >= 3) fertigMit(seite("ueben")); else $("ueb-neu").classList.add("haupt");
   } });
   if (!gefuehrt) return lang();
-  aufgabe($("a-ueben"), { offen: true, frage: "Zuerst: Wie viel Mal so groß ist das große Dreieck?", einheit: "mal", wert: a.k, ok: mal + ".",
+  aufgabe($("a-ueben"), { offen: true, frage: "Zuerst: Wie viel Mal so lang wie ZA ist ZC?", einheit: "mal", wert: a.k, ok: mal + ".",
     fehler: [{ wert: a.ac / a.za, text: `Du hast von A bis C gemessen. Miss ab Z: ZC = ${z(a.zc)}.` }], sonst: "Vergleiche ZC mit ZA. Sie liegen auf derselben Linie.",
     hilfen: ["Such Z. Welche zwei Partner kennst du beide?", `ZA = ${z(a.za)} und ZC = ${z(a.zc)}.`, mal + "."],
-    dann: () => { $("ueb-gegeben").insertAdjacentHTML("beforeend", `<br><strong>Richtig.</strong> Das große Dreieck ist ${kk}-mal so groß.`); lang(); $("a-ueben").querySelector("input").focus({ preventScroll: true }); } });
+    dann: () => { $("ueb-gegeben").insertAdjacentHTML("beforeend", `<br><strong>Richtig.</strong> Im großen Dreieck ist jede Seite ${kk}-mal so lang.`); lang(); $("a-ueben").querySelector("input").focus({ preventScroll: true }); } });
 }
 $("ueb-neu").onclick = () => { ueben(); $("s7").scrollIntoView({ block: "center" }); };
 
 /* ---------- 6 Erwisch ihn ---------- */
 for (const i of ["e1", "e2"]) xfigur($(i), { za: 2, zb: 2.5, ab: 3, k: 4, text: { ZA: "2", AC: "10", AB: "3", CD: "?" }, hoehe: 460 });
-erwisch([["ZA ist 2 cm lang. AC ist 10 cm lang.", "Diese Zeile stimmt."], ["10 : 2 = 5. Das große Dreieck ist 5-mal so groß.", null], ["Also ist CD 5 · 3 = 15 cm lang.", "Falsch, ja. Aber der Fehler passiert schon vorher."]],
+erwisch([["ZA ist 2 cm lang. AC ist 10 cm lang.", "Diese Zeile stimmt."], ["10 : 2 = 5. Im großen Dreieck ist jede Seite 5-mal so lang.", null], ["Also ist CD 5 · 3 = 15 cm lang.", "Falsch, ja. Aber der Fehler passiert schon vorher."]],
   { tipp: "Wo beginnt die Strecke, mit der er rechnet?", ok: "AC geht durch Z hindurch. Er muss ab Z messen." });
 aufgabe($("a-erwisch"), {
   frage: "Wie lang ist CD wirklich?", einheit: "cm", wert: 12,
   ok: "ZC = 10 − 2 = 8. Und 8 : 2 = 4. Also 4 · 3 = 12.",
-  fehler: [{ wert: 15, text: "Das ist sein Ergebnis. Wie lang ist nur ZC?" }, { wert: 18, text: "Du hast 2 dazugezählt. ZA steckt aber schon in den 10 cm." }, { wert: 8, text: "8 ist ZC. Guter Zwischenschritt. Wie viel Mal so lang wie ZA ist das?" }, { wert: 4, text: "4-mal so groß, das stimmt. Wie lang ist dann CD?" }],
+  fehler: [{ wert: 15, text: "Das ist sein Ergebnis. Wie lang ist nur ZC?" }, { wert: 18, text: "Du hast 2 dazugezählt. ZA steckt aber schon in den 10 cm." }, { wert: 8, text: "8 ist ZC. Guter Zwischenschritt. Wie viel Mal so lang wie ZA ist das?" }, { wert: 4, text: "4-mal so lang, das stimmt. Wie lang ist dann CD?" }],
   sonst: "Zieh zuerst ZA von der ganzen Linie ab.",
   hilfen: ["AC besteht aus ZA und ZC. Wie lang ist ZC?", "ZC = 10 − 2 = 8. Und 8 : 2 = 4.", "4 · 3 = 12."]
 });

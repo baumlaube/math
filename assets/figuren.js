@@ -121,7 +121,7 @@ function dachbild(svg, antwort) {
 
 /* Strahlensatz-Figur. Längen in cm, der Winkel bei Z ergibt sich aus za, zb, ab.
    Beschriftung: { ZA, AC, ZB, BD, AB, CD } → Text am jeweiligen Stück. */
-function figur(svg, { za, zc, zb, ab, dreh = 0, spiegel = false, text = {}, baum = false, namen = true, breite = 720, hoehe = 380 }) {
+function figur(svg, { za, zc, zb, ab, dreh = 0, spiegel = false, text = {}, baum = false, namen = true, gross = false, breite = 720, hoehe = 380 }) {
   const c = (za * za + zb * zb - ab * ab) / (2 * za * zb), w = Math.acos(c), k = zc / za;
   const R = (r, a) => {
     let x = r * Math.cos(a), y = -r * Math.sin(a);
@@ -141,6 +141,8 @@ function figur(svg, { za, zc, zb, ab, dreh = 0, spiegel = false, text = {}, baum
   add(el("polygon", { points: punkte([p.Z, p.A, p.B]), fill: "var(--klein)", opacity: .25 }));
   add(linie(weit(p.C, p.Z, 22), weit(p.Z, p.C, 32), { stroke: "var(--text)", "stroke-width": 3 }));
   add(linie(weit(p.D, p.Z, 22), weit(p.Z, p.D, 32), { stroke: "var(--text)", "stroke-width": 3 }));
+  // gross: das ganze große Dreieck umranden, damit man sieht, dass es bei Z beginnt und das kleine darin steckt
+  if (gross) add(el("polygon", { points: punkte([p.Z, p.C, p.D]), fill: "none", stroke: "var(--gross)", "stroke-width": 11, "stroke-linejoin": "round", opacity: .75 }));
   if (baum) {
     const g = el("g", { opacity: .4 }), f = p.C, h = p.C[1] - p.D[1];
     for (const [u, s, br] of [[.17, .55, 1], [.4, .78, .76], [.62, 1, .5]])
@@ -170,9 +172,10 @@ function figur(svg, { za, zc, zb, ab, dreh = 0, spiegel = false, text = {}, baum
     let n = [-(p.C[1] - p.Z[1]) / l, (p.C[0] - p.Z[0]) / l];
     if ((p.C[0] - mitte[0]) * n[0] + (p.C[1] - mitte[1]) * n[1] < 0) n = [-n[0], -n[1]];
     const v = (q, u) => [q[0] + n[0] * u, q[1] + n[1] * u];
-    add(linie(v(p.Z, 84), v(p.C, 84), { stroke: "var(--text)", "stroke-width": 2 }));
-    for (const q of [p.Z, p.C]) add(linie(v(q, 76), v(q, 92), { stroke: "var(--text)", "stroke-width": 2 }));
-    add(aufLinie(v([(p.Z[0] + p.C[0]) / 2, (p.Z[1] + p.C[1]) / 2], 84), text.ZC));
+    const f = { stroke: gross ? "var(--gross)" : "var(--text)", "stroke-width": gross ? 4 : 2 };
+    add(linie(v(p.Z, 84), v(p.C, 84), f));
+    for (const q of [p.Z, p.C]) add(linie(v(q, 76), v(q, 92), f));
+    add(aufLinie(v([(p.Z[0] + p.C[0]) / 2, (p.Z[1] + p.C[1]) / 2], 84), text.ZC, gross ? "t-gross" : ""));
   }
   if (namen) for (const n in p) {
     add(el("circle", { cx: p[n][0], cy: p[n][1], r: 5, fill: n === "Z" ? "var(--z)" : "var(--text)" }));
