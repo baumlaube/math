@@ -99,6 +99,24 @@ function meterbild(svg, antwort) {
   add(linie([P(0, 0)[0], 345], [P(5, 0)[0], 345], k)); for (const i of [0, 5]) add(linie([P(i, 0)[0], 335], [P(i, 0)[0], 355], k)); add(aufLinie([P(2.5, 0)[0], 345], "5 m", "t-klein"));
 }
 
+/* Dach von vorne, linke Hälfte ganz: 5 m bis zum Giebel, dort 1 m hoch. antwort: Höhe nach 1 m */
+function dachbild(svg, antwort) {
+  const m = 104, X = x => 50 + x * m, b = 180, Y = h => b - h * m, fertig = antwort !== "?", rest = 1.2;
+  const k = { stroke: "var(--klein)", "stroke-width": 6 }, z = { stroke: "var(--z)", "stroke-width": 4 }, d = { stroke: "var(--klein)", "stroke-width": 3, "stroke-dasharray": "5 6" };
+  svg.setAttribute("viewBox", "0 0 720 360"); svg.replaceChildren(); const add = e => svg.append(e);
+  add(el("polygon", { points: punkte([[X(.25), b], [X(5 + rest), b], [X(5 + rest), 236], [X(.25), 236]]), fill: "var(--leise)", opacity: .15 })); // Hauswand
+  add(el("polygon", { points: punkte([[X(0), b], [X(5), Y(1)], [X(5 + rest), Y(1 - rest / 5)], [X(5 + rest), b]]), fill: "var(--klein)", opacity: .18 }));
+  add(linie([X(0), b], [X(5 + rest), b], { stroke: "var(--text)", "stroke-width": 3 }));
+  if (fertig) for (let i = 1; i < 5; i++) { add(linie([X(i), Y(i / 5)], [X(i + 1), Y(i / 5)], d)); if (i > 1) add(linie([X(i), b], [X(i), Y(i / 5)], d)); }
+  add(linie([X(0), b], [X(5), Y(1)], { stroke: "#b5482a", "stroke-width": 9 })); add(linie([X(5), Y(1)], [X(5 + rest), Y(1 - rest / 5)], { stroke: "#b5482a", "stroke-width": 9 }));
+  add(linie([X(5), b], [X(5), Y(1)], k)); add(schrift([X(5) + 44, Y(.42)], "1 m", "t-klein"));
+  add(linie([X(1), b], [X(1), Y(.2)], { ...z, "stroke-width": 7 })); add(schrift([X(1) - 8, Y(.2) - 34], antwort, "t-z"));
+  for (const [y, bis, t, s, kl] of [[270, 1, "1 m", z, "t-z"], [325, 5, "5 m", { ...k, "stroke-width": 4 }, "t-klein"]]) {
+    add(linie([X(0), y], [X(bis), y], s)); for (const i of [0, bis]) add(linie([X(i), y - 10], [X(i), y + 10], s));
+    add(bis === 1 ? schrift([X(1) + 42, y], t, kl) : aufLinie([X(bis / 2), y], t, kl));
+  }
+}
+
 /* Strahlensatz-Figur. Längen in cm, der Winkel bei Z ergibt sich aus za, zb, ab.
    Beschriftung: { ZA, AC, ZB, BD, AB, CD } → Text am jeweiligen Stück. */
 function figur(svg, { za, zc, zb, ab, dreh = 0, spiegel = false, text = {}, baum = false, namen = true, breite = 720, hoehe = 380 }) {

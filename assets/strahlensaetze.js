@@ -80,6 +80,15 @@ mitFrage("s3-3", { bis: 20, lang: "20 m", baum: "?", kurz: true });
 auswahl($("a-mal"), { frage: "Der Schatten vom Baum ist 20 m lang. Wie rechnest du die Höhe aus?", dann: () => mitFrage("s3-3", { bis: 20, lang: "20 m", baum: "8 m", kurz: true }), antworten: [
   ["20 · 2,5 = 50", false, "50 m wäre höher, als der Schatten lang ist. Der Stab ist aber kürzer als sein Schatten. Der Baum auch."],
   ["20 : 2,5 = 8", true, "Die Höhe ist kürzer als der Schatten. Also geteilt. Zum Schatten hin wäre es mal."]] });
+dachbild($("s3-d"), "?");
+aufgabe($("a-dach"), {
+  frage: "Wie hoch ist die Dachschräge nach 1 m?", wert: .2, tol: .001,
+  ok: "1 m Höhe verteilt sich auf 5 Stücke: 1 : 5 = 0,2. Das sind 20 cm. Es geht also mit jeder geraden Schräge.",
+  dann: () => dachbild($("s3-d"), "0,2 m"),
+  fehler: [{ wert: 20, text: "20 cm stimmt. Schreib es in Metern: 100 cm sind 1 m." }, { wert: 5, text: "Du hast 5 : 1 gerechnet. Dann wäre das Dach am Anfang höher als am Giebel." }, { wert: .4, text: "0,4 m war es beim Stab. Das Dach ist flacher: nur 1 m Höhe auf 5 m." }, { wert: 1, text: "1 m hoch ist das Dach erst am Giebel, nach 5 m." }, { wert: 2, text: "Das Komma fehlt. 2 m wäre höher als der Giebel." }],
+  sonst: "Teil die 5 m in 5 gleiche Stücke. Zusammen geht es 1 m nach oben.",
+  hilfen: ["Das Dach steigt überall gleich steil. Teil die 5 m in 5 gleiche Stücke.", "Zusammen steigt es 1 m. Verteil das auf die 5 Stücke.", "1 m sind 100 cm. 100 : 5 = 20 cm. Das sind 0,2 m."]
+});
 aufgabe($("a-mast"), {
   frage: "Wie hoch ist der Fahnenmast?", wert: 7.5,
   ok: "Schatten: 2 + 8 = 10 m. Das ist 5-mal so lang wie beim Stab. Und 5 · 1,5 = 7,5.",
