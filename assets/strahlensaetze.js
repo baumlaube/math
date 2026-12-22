@@ -203,8 +203,18 @@ function bruchBauen() {
 }
 
 bruchBauen();
-$("heft-x").innerHTML = zeileHeft(`${bruch(L("CD"), L("AB"))} = ${bruch(L("ZC"), L("ZA"))}`) + zeileHeft(`${bruch("x", "2")} = ${bruch("12", "4")}`, "ZC = 4 + 8 = 12") + zeileHeft("x = 3 · 2 = <strong>6</strong>", "beide Seiten mal 2");
-$("heft-y").innerHTML = zeileHeft(`${bruch(L("ZD"), L("ZB"))} = ${bruch(L("ZC"), L("ZA"))}`) + zeileHeft(`${bruch(L("ZD"), "5")} = ${bruch("12", "4")}`) + zeileHeft(`${L("ZD")} = 3 · 5 = 15`, "beide Seiten mal 5") + zeileHeft("y = 15 − 5 = <strong>10</strong>", "ohne ZB");
+figur($("s6-5"), { za: 4, zc: 12, zb: 5, ab: 2, text: { ZA: "4", AC: "8", AB: "2", CD: "x" } }); figur($("s6-6"), { za: 4, zc: 12, zb: 5, ab: 2, text: { ZA: "4", AC: "8", ZB: "5", BD: "y" } });
+$("heft-x").innerHTML = heftSchritte([
+  ["Teile lang durch kurz: CD durch AB und ZC durch ZA. Beide Male kommt dasselbe heraus.", `${bruch(L("CD"), L("AB"))} = ${bruch(L("ZC"), L("ZA"))}`],
+  ["Setz die Zahlen ein. ZC ist die ganze Strecke: 4 + 8 = 12.", `${bruch("x", "2")} = ${bruch("12", "4")}`],
+  ["Rechne die rechte Seite aus: 12 : 4 = 3.", `${bruch("x", "2")} = 3`],
+  ["Links steht noch „geteilt durch 2“. Das hebst du mit „mal 2“ auf, und zwar links und rechts vom Gleichheitszeichen.", "x = 3 · 2 = 6"]]);
+$("heft-y").innerHTML = heftSchritte([
+  ["Teile lang durch kurz: ZD durch ZB und ZC durch ZA. Miss immer ab Z.", `${bruch(L("ZD"), L("ZB"))} = ${bruch(L("ZC"), L("ZA"))}`],
+  ["Setz die Zahlen ein.", `${bruch(L("ZD"), "5")} = ${bruch("12", "4")}`],
+  ["Rechne die rechte Seite aus: 12 : 4 = 3.", `${bruch(L("ZD"), "5")} = 3`],
+  ["Links steht noch „geteilt durch 5“. Rechne links und rechts mal 5.", `${L("ZD")} = 3 · 5 = 15`],
+  ["y ist nur das Stück von B bis D. Zieh ZB ab.", "y = 15 − 5 = 10"]]);
 
 /* ---------- Zeichnen ---------- */
 const BAU = [["Zeichne eine Linie, mindestens 12 cm lang. Mach fast ganz links einen Punkt und schreib Z daran."],

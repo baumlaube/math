@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satz des Pythagoras einfach erklärt</title>
+<meta name="description" content="Satz des Pythagoras verstehen: mit Leiter, Quadraten und einem Beweis zum Zuschauen. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/pythagoras/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Pythagoras: Ist die Leiter lang genug?">
+<meta property="og:description" content="Satz des Pythagoras verstehen: mit Leiter, Quadraten und einem Beweis zum Zuschauen. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/pythagoras/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=32d480cda7">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Formen und Räume","item":"https://mathe.herrseibert.de/formen/"},{"@type":"ListItem","position":3,"name":"Pythagoras","item":"https://mathe.herrseibert.de/pythagoras/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Pythagoras</a></li><li aria-current="page" id="pfad-hier">Die Leiter</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Die Leiter" hidden>
+<article class="seite film" id="leiter-1" data-aufgabe>
+<h1>Ist die Leiter lang genug?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="l1" class="nur-stab" role="img" aria-label="Eine Leiter lehnt schräg am Haus. Unten steht sie 3 Meter von der Wand weg. Die Dachrinne ist 4 Meter hoch."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Er braucht eine längere Leiter.<strong>Hilf ihm herunter!</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Vor der Wand ist ein Beet. Die Leiter muss davor stehen.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Mach die Leiter länger, bis sie genau an die Dachrinne reicht.</p>
+<label class="regler nur-stab"><span class="neben">Länge der Leiter</span><input type="range" id="laenge" min="4" max="5.6" step="0.1" value="4"></label>
+<p class="meldung nur-stab" id="laenge-text" role="status"></p>
+</article>
+<article class="seite" id="leiter-2" data-aufgabe>
+<h2>Wie weit ist es außen herum?</h2>
+<div class="rahmen"><svg id="l2" role="img" aria-label="Die Leiter ist 5 Meter lang. Unten sind es 3 Meter bis zur Wand, die Dachrinne ist 4 Meter hoch."></svg></div>
+<div id="a-weg"></div>
+</article>
+</section>
+
+<section data-titel="Quadrate" hidden>
+<article class="seite" id="quadrate-1" data-aufgabe>
+<h2>Wir zeichnen Quadrate an die Seiten.</h2>
+<div class="rahmen"><svg id="q1" role="img" aria-label="Dreieck aus Boden, Wand und Leiter. Der Boden ist 3 lang, die Wand 4, die Leiter 5. Am Boden liegt ein Quadrat mit 9 Kästchen, an der Wand eins mit 4 mal 4 Kästchen."></svg></div>
+<p>Das Dreieck in der Mitte: unten der Boden, rechts die Wand, schräg die Leiter.</p>
+<div id="a-q1"></div>
+</article>
+<article class="seite" id="quadrate-2" data-aufgabe>
+<h2>Und das Quadrat an der Leiter?</h2>
+<div class="rahmen"><svg id="q2" role="img" aria-label="Dasselbe Dreieck. An der Leiter liegt schräg ein Quadrat mit 5 mal 5 Kästchen. Die anderen haben 9 und 16 Kästchen."></svg></div>
+<div id="a-q2"></div>
+</article>
+<article class="seite" id="quadrate-3" data-aufgabe>
+<h2>9 + 16 = 25. Ist das Zufall?</h2>
+<div class="rahmen"><svg id="q3" role="img" aria-label="Zwei gleich große Rahmen mit denselben vier Dreiecken. Vorher ist in der Mitte ein schräges blaues Quadrat frei. Nachher sind ein oranges und ein lila Quadrat frei."></svg></div>
+<p class="kern">Beide Rahmen sind gleich groß. Die vier Dreiecke rutschen nur an einen anderen Platz.</p>
+<div id="a-um"></div>
+</article>
+<article class="seite" id="quadrate-4" data-aufgabe>
+<h2>Ist das bei jedem Dreieck so?</h2>
+<div class="rahmen"><svg id="q4" role="img" aria-label="Dreieck mit Quadraten an allen drei Seiten. Den Winkel zwischen den beiden kurzen Seiten kannst du verändern."></svg></div>
+<p class="kern">Ändere mit dem Regler den Winkel, bis Orange und Lila zusammen so groß sind wie Blau.</p>
+<label class="regler"><span class="neben">Winkel zwischen Orange und Lila</span><input type="range" id="winkel" min="60" max="120" step="5" value="65"></label>
+<p class="meldung" id="winkel-text" role="status"></p>
+</article>
+</section>
+
+<section data-titel="Die Regel" hidden>
+<article class="seite" id="namen-1" data-aufgabe>
+<h2>Die längste Seite hat einen Namen.</h2>
+<div class="rahmen"><svg id="n1" role="img" aria-label="Rechtwinkliges Dreieck P Q R. Der rechte Winkel ist bei P."></svg></div>
+<div id="a-namen"></div>
+</article>
+<article class="seite" id="namen-2">
+<h2>Satz des Pythagoras</h2>
+<div class="rahmen"><svg id="n2" role="img" aria-label="Rechtwinkliges Dreieck. Die beiden Seiten am rechten Winkel heißen Katheten. Die Seite gegenüber heißt Hypotenuse."></svg></div>
+<div class="merke"><p><span class="t1">Kathete²</span> + <span class="t2">Kathete²</span> = <span class="t3">Hypotenuse²</span></p></div>
+<p class="kern">Die Quadrate an den Katheten sind zusammen so groß wie das Quadrat an der Hypotenuse.</p>
+<p>Kathete² heißt Kathete mal Kathete. So groß ist das Quadrat daran. Der Satz gilt nur im rechtwinkligen Dreieck.</p>
+<p class="neben">Oft steht da: a² + b² = c². Das stimmt nur, wenn c die Hypotenuse ist. Such also immer zuerst den rechten Winkel.</p>
+</article>
+</section>
+
+<section data-titel="Rechnen" hidden>
+<article class="seite" id="rechnen-1" data-aufgabe>
+<h2>Zuerst: das Quadrat</h2>
+<div class="rahmen"><svg id="r1" role="img" aria-label="Rechtwinkliges Dreieck. Die Katheten sind 8 und 6 Zentimeter lang. Die Hypotenuse heißt x."></svg></div>
+<p class="kern"><span class="t1">Kathete²</span> + <span class="t2">Kathete²</span> = <span class="t3">Hypotenuse²</span></p>
+<div id="a-r1"></div>
+<p class="neben"><button type="button" class="wort" data-wort="hoch2">Was heißt ²?</button></p>
+</article>
+<article class="seite" id="rechnen-2" data-aufgabe>
+<h2>Dann: die Länge</h2>
+<div class="rahmen"><svg id="r2" role="img" aria-label="Rechtwinkliges Dreieck. Die Hypotenuse heißt x."></svg></div>
+<p class="kern">Das Quadrat an x ist 100 cm² groß.</p>
+<div id="a-r2"></div>
+</article>
+<article class="seite" id="rechnen-3" data-aufgabe>
+<h2>Andersherum. Zuerst wieder: das Quadrat</h2>
+<div class="rahmen"><svg id="r3" role="img" aria-label="Rechtwinkliges Dreieck. Eine Kathete ist 5 Zentimeter lang, die Hypotenuse 13 Zentimeter. Die andere Kathete heißt x."></svg></div>
+<p class="kern">Vorsicht: Schau genau, welche Seite die Hypotenuse ist.</p>
+<div id="a-r3"></div>
+</article>
+<article class="seite" id="rechnen-4" data-aufgabe>
+<h2>Und wieder: die Länge</h2>
+<div class="rahmen"><svg id="r4" role="img" aria-label="Rechtwinkliges Dreieck. Eine Kathete heißt x."></svg></div>
+<p class="kern">Das Quadrat an x ist 144 cm² groß.</p>
+<div id="a-r4"></div>
+</article>
+<article class="seite" id="rechnen-5">
+<h2>So steht es im Heft: Hypotenuse gesucht</h2>
+<div class="rahmen"><svg id="r5" role="img" aria-label="Rechtwinkliges Dreieck. Die Katheten sind 8 und 6 Zentimeter lang. Die Hypotenuse heißt x."></svg></div>
+<div class="tafel" id="heft-1"></div>
+<p class="neben"><button type="button" class="wort" data-wort="Wurzel">Was heißt √?</button></p>
+</article>
+<article class="seite" id="rechnen-6">
+<h2>So steht es im Heft: Kathete gesucht</h2>
+<div class="rahmen"><svg id="r6" role="img" aria-label="Rechtwinkliges Dreieck. Eine Kathete ist 5 Zentimeter lang, die Hypotenuse 13 Zentimeter. Die andere Kathete heißt x."></svg></div>
+<div class="tafel" id="heft-2"></div>
+</article>
+</section>
+
+<section data-titel="Im Alltag" hidden>
+<article class="seite" id="alltag-1" data-aufgabe>
+<h2>Wie lang ist die Abkürzung?</h2>
+<div class="rahmen"><svg id="w1" role="img" aria-label="Eine rechteckige Wiese von oben. Außen herum sind es 120 Meter und dann 90 Meter. Quer hinüber geht ein gestrichelter Weg."></svg></div>
+<div id="a-w1"></div>
+</article>
+<article class="seite" id="alltag-2" data-aufgabe>
+<h2>Lohnt sich die Abkürzung?</h2>
+<div class="rahmen"><svg id="w2" role="img" aria-label="Dieselbe Wiese. Der Weg quer hinüber ist 150 Meter lang. Außen herum sind es 120 Meter und 90 Meter."></svg></div>
+<div id="a-w2"></div>
+</article>
+<article class="seite" id="alltag-3" data-aufgabe>
+<h2>Ist die Zimmerecke schief?</h2>
+<div class="rahmen"><svg id="w3" role="img" aria-label="Eine Zimmerecke von oben. An einer Wand sind 80 Zentimeter abgemessen, an der anderen 60. Quer dazwischen sind es 98 Zentimeter."></svg></div>
+<p>Du willst ein Regal in eine Ecke bauen. Du misst an einer Wand 80 cm ab, an der anderen 60 cm. Quer dazwischen misst du 98 cm.</p>
+<div id="a-ecke"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Welche Zeile stimmt als erste nicht?</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Eine 25 Meter lange Leiter steht 7 Meter von der Wand weg. Gesucht ist, wie hoch sie reicht."></svg></div>
+<p>Der Professor rechnet aus, wie hoch eine Feuerwehrleiter reicht.</p>
+<p class="kern">Tipp die Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Rechne es richtig.</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Eine 25 Meter lange Leiter steht 7 Meter von der Wand weg. Gesucht ist, wie hoch sie reicht."></svg></div>
+<div id="a-erwisch"></div>
+</article>
+<article class="seite" id="ende">
+<h2>Geschafft. Er ist unten.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p class="kern">Hat ein Dreieck einen rechten Winkel und kennst du zwei Seiten, kannst du die dritte ausrechnen.</p>
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=9d59f65652"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/pythagoras.js?v=e323fa5e3b"></script>
+</body>
+</html>

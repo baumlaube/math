@@ -47,7 +47,7 @@ auswahl($("a-um2"), { frage: "Das kleine Dreieck macht eine halbe Drehung um Z. 
   ["CD", false, "CD beginnt nicht bei Z. ZA dreht sich um Z, also beginnt auch der Partner bei Z."]] });
 auswahl($("a-um3"), { frage: "Auf welcher Strecke liegt ZB nach der halben Drehung?", dann: () => xfigur($("u3"), { ...F1, geist: true, hell: ["ZB", "ZD"] }), antworten: [
   ["ZC", false, "Auf ZC liegt schon ZA. Geh von B aus durch Z hindurch geradeaus weiter."],
-  ["BD", false, "BD ist die ganze Linie. Der Partner beginnt aber bei Z."],
+  ["CD", false, "Auf CD liegt AB. ZB beginnt bei Z, also beginnt auch die gedrehte Strecke bei Z."],
   ["ZD", true, "B, Z und D liegen auf einer Linie."]] });
 
 /* ---------- 3 x und y ---------- */
@@ -70,15 +70,19 @@ aufgabe($("a-x"), {
   hilfen: ["x ist CD. Welche Strecke ist dazu parallel?", "AB = 3. CD ist 2-mal so lang.", "2 · 3 = 6."]
 });
 aufgabe($("a-y"), {
-  frage: "Wie lang ist y?", einheit: "cm", wert: 10,
+  frage: "Wie lang ist y, also die Strecke von Z bis D?", einheit: "cm", wert: 10,
   ok: "y ist ZD. Der Partner ist ZB: 2 · 5 = 10.",
   fehler: [{ wert: 5, text: "5 ist ZB, das kleine Stück. y ist sein Partner auf der anderen Seite von Z." }, { wert: 15, text: "15 ist die ganze Linie von B bis D. y geht nur von Z bis D." }, { wert: 2.5, text: "Du hast geteilt. y gehört aber zum großen Dreieck." },
     { wert: 9, text: "Du hast 4 dazugezählt. Es geht aber um: 2-mal so lang." }, { wert: 7, text: "Du hast 2 dazugezählt. Es heißt aber 2-mal, also malnehmen." }],
   sonst: "y geht von Z bis D. Welche Strecke liegt auf derselben Linie, auf der anderen Seite von Z?",
   hilfen: ["y ist ZD. Geh von D durch Z hindurch. Wo kommst du an?", "Der Partner ist ZB = 5.", "2 · 5 = 10."]
 });
-const heft = (n, m, klein, erg) => zeileHeft(`${bruch(L(n), L(m))} = ${bruch(L("ZC"), L("ZA"))}`) + zeileHeft(`${bruch(erg[0], klein)} = ${bruch("8", "4")}`) + zeileHeft(`${erg[0]} = ${bruch("8", "4")} · ${klein} = 2 · ${klein} = <strong>${erg[1]}</strong>`);
-$("heft").innerHTML = heft("CD", "AB", "3", ["x", "6"]) + "<hr>" + heft("ZD", "ZB", "5", ["y", "10"]);
+const heft = (n, m, klein, [x, erg]) => heftSchritte([
+  [`Teile lang durch kurz: ${n} durch ${m} und ZC durch ZA. Beide Male kommt dasselbe heraus.`, `${bruch(L(n), L(m))} = ${bruch(L("ZC"), L("ZA"))}`],
+  ["Setz die Zahlen ein.", `${bruch(x, klein)} = ${bruch("8", "4")}`],
+  ["Rechne die rechte Seite aus: 8 : 4 = 2.", `${bruch(x, klein)} = 2`],
+  [`Links steht noch „geteilt durch ${klein}“. Das hebst du mit „mal ${klein}“ auf, und zwar links und rechts vom Gleichheitszeichen.`, `${x} = 2 · ${klein} = ${erg}`]]);
+$("heft").innerHTML = heft("CD", "AB", "3", ["x", "6"]); $("heft-y").innerHTML = heft("ZD", "ZB", "5", ["y", "10"]);
 xfigur($("x5"), { za: 3, zb: 3.5, ab: 2.5, k: 3, text: { ZA: "3", AC: "12", ZC: "?" }, hoehe: 440 });
 aufgabe($("a-ac"), {
   frage: "Von A bis C sind es 12 cm. Wie lang ist ZC?", einheit: "cm", wert: 9,

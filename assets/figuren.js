@@ -250,8 +250,8 @@ function xfigur(svg, { za, zb, ab, k, dreh = 0, spiegel = false, um = 0, text = 
   const add = e => svg.append(e), mitte = (...q) => [0, 1].map(i => q.reduce((s, v) => s + v[i], 0) / q.length);
   const mk = mitte(p.Z, p.A, p.B), mg = mitte(p.Z, p.C, p.D), str = { stroke: "var(--text)", "stroke-width": 3 };
   if (teich) {
-    const l = Math.hypot(p.D[0] - p.C[0], p.D[1] - p.C[1]), u = mitte(p.C, p.D), r = [u[0] - p.Z[0], u[1] - p.Z[1]], lr = Math.hypot(...r), c = [u[0] + r[0] / lr * 30, u[1] + r[1] / lr * 30], a = Math.atan2(p.D[1] - p.C[1], p.D[0] - p.C[0]) * 180 / Math.PI;
-    add(el("ellipse", { cx: c[0], cy: c[1], rx: l / 2 - 6, ry: 42, fill: "#4a9ad0", opacity: .55, transform: `rotate(${a} ${c[0]} ${c[1]})` }));
+    const l = Math.hypot(p.D[0] - p.C[0], p.D[1] - p.C[1]), u = mitte(p.C, p.D), r = [u[0] - p.Z[0], u[1] - p.Z[1]], lr = Math.hypot(...r), c = u, a = Math.atan2(p.D[1] - p.C[1], p.D[0] - p.C[0]) * 180 / Math.PI;
+    add(el("ellipse", { cx: c[0], cy: c[1], rx: l / 2, ry: 30, fill: "#4a9ad0", opacity: .55, transform: `rotate(${a} ${c[0]} ${c[1]})` }));
   }
   add(el("polygon", { points: punkte([p.Z, p.C, p.D]), fill: "var(--gross)", opacity: .1 }));
   add(el("polygon", { points: punkte([p.Z, p.A, p.B]), fill: "var(--klein)", opacity: .25 }));
@@ -271,7 +271,7 @@ function xfigur(svg, { za, zb, ab, k, dreh = 0, spiegel = false, um = 0, text = 
   if (text.AB) neben(p.A, p.B, text.AB, mk, "t-klein");
   if (text.ZC) neben(p.Z, p.C, text.ZC, mg);
   if (text.ZD) neben(p.Z, p.D, text.ZD, mg);
-  if (text.CD) neben(p.C, p.D, text.CD, mg, "t-gross", teich ? 32 : 34);
+  if (text.CD) neben(p.C, p.D, text.CD, mg, "t-gross", teich ? 60 : 34);
   if (text.AC) {
     const l = Math.hypot(p.C[0] - p.A[0], p.C[1] - p.A[1]); let n = [-(p.C[1] - p.A[1]) / l, (p.C[0] - p.A[0]) / l];
     if ((p.B[0] - p.Z[0]) * n[0] + (p.B[1] - p.Z[1]) * n[1] < 0) n = n.map(v => -v); // auf die Seite vom kleinen Dreieck

@@ -75,7 +75,7 @@ function starten() {
 }
 
 /* ---------- Aufgaben ---------- */
-const lies = t => { const s = t.trim().replace(/\s*(m|cm|mal|meter|zentimeter)\.?$/i, "").replace(",", "."); return /^-?\d+(\.\d+)?$/.test(s) ? +s : NaN; };
+const lies = t => { const s = t.trim().replace(/\s*(m²|cm²|m|cm|mal|meter|zentimeter|kästchen)\.?$/i, "").replace(",", "."); return /^-?\d+(\.\d+)?$/.test(s) ? +s : NaN; };
 const nahe = (a, b, tol) => Math.abs(a - b) <= tol + 1e-9;
 
 /* Zahl eintippen. fehler: [{ wert, text }] erkennt typische Irrwege, hilfen: Schritt für Schritt bis zur Lösung. */
@@ -144,6 +144,8 @@ const rund = (n, st = 2) => Math.round(n * 10 ** st + 1e-7) / 10 ** st;
 /* Schreibweise fürs Heft: |AB| mit Strich, Brüche, Zeile mit kleiner Randnotiz */
 const L = s => `|<span class="ol">${s}</span>|`;
 const bruch = (o, u) => `<span class="bruch"><i>${o}</i><i>${u}</i></span>`;
+/* Heft in Schritten: erst ein Satz, was man tut, dann die Zeile fürs Heft. schritte: [[Satz, Zeile], …] */
+const heftSchritte = schritte => `<ol class="heft">${schritte.map(([s, z]) => [s.replace(/(\d) ([·:=+−]) (?=\d)/g, "$1\u00a0$2\u00a0"), z]).map(([s, z]) => `<li><span>${s}</span><b>${z}</b></li>`).join("")}</ol>`;
 const zeileHeft = (a, b = "") => `<p>${a}${b && ` <span class="neben">${b}</span>`}</p>`;
 
 /* ---------- Erwisch ihn: Zeilen [Text, Rückmeldung], bei der falschen Zeile steht null ---------- */
