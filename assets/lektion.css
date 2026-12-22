@@ -7,7 +7,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:1.125rem/1.6 system-ui
 h3{font-size:1.2rem;margin:1.4em 0 .4em}
 main{max-width:46rem;margin:auto;padding:.6rem 1rem 1rem}
 [hidden]{display:none!important}
-.ohne-prof .bild,.ohne-prof .blase,.ohne-prof #teich-nochmal{display:none}
+.ohne-prof .bild,.ohne-prof .blase,.ohne-prof #film-noch{display:none}
 button,input[type=text]{font:inherit;color:inherit}
 button{min-height:2.75rem;padding:.45rem 1rem;border:2px solid var(--linie);border-radius:.6rem;background:var(--papier);cursor:pointer}
 button:hover{border-color:var(--akzent)}
@@ -128,9 +128,13 @@ summary{cursor:pointer;min-height:2.75rem;padding:.5rem 0}
 .zwischen{position:absolute;inset:0;padding:.75rem;display:grid;place-content:center;gap:.8rem;text-align:center;background:#1c1a17e6;color:#fff}
 .zwischen[hidden]{display:none}
 .zwischen p{margin:0;font-size:1.1rem;font-weight:600}.zwischen strong{display:block;font-size:1.5rem;line-height:1.2}
-.wahl{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
-.wahl button{background:transparent;border:2px solid #fff;color:#fff}
-.wahl #film-weiter{background:#fff;color:#1c1a17;flex-direction:row-reverse}
+.zwischen .wahl{display:flex;flex-wrap:nowrap;margin:0;justify-content:center;gap:.5rem}
+.zwischen .wahl button{margin:0;background:transparent;border:2px solid #fff;color:#fff}
+.zwischen #film-weiter{background:#fff;color:#1c1a17;flex-direction:row-reverse}
 .film .zwischen:not([hidden])~*{display:none}
-.wahl{flex-wrap:nowrap}.wahl button{margin:0}
 .mit-ecke{position:relative}
+/* X-Figur: Rechts im Bild steht der Baum, der Pfeil kommt in den freien Himmel */
+#huette-1 .pfeil{right:42%;top:.4rem}
+.tafel hr{border:0;border-top:2px solid var(--linie);margin:.8rem 0}
+.pfeil.weg{visibility:hidden}
+.himmel{background:linear-gradient(#cdeafc 74.3%,#8cc36c 74.3%)}

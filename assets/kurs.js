@@ -52,12 +52,13 @@ function zeige(n, merken = true) {
   }
   scrollTo(0, 0);
 }
-/* Aufgabe geschafft: Pfeil im Bild wird schwarz, ein zweiter steht bei der Antwort (am Handy ist das Bild oft schon weggescrollt). */
+/* Aufgabe geschafft: Der Pfeil im Bild wird schwarz. Gibt es eine Antwort, wandert er dorthin (geloest). */
 function fertigMit(s) { fertig.add(s); s.querySelectorAll(".pfeil").forEach(b => stellen(b, true)); if (seiten[jetzt] === s) leiste();
   history.replaceState({ fertig: seiten.flatMap((x, i) => fertig.has(x) ? [i] : []) }, ""); }
 function geloest(ziel, antwort) {
   const s = ziel.closest(".seite"); fertigMit(s);
-  if (antwort && s !== seiten[seiten.length - 1]) { antwort.classList.add("mit-pfeil"); antwort.append(pfeil(true)); }
+  if (antwort && s !== seiten[seiten.length - 1]) { antwort.classList.add("mit-pfeil"); antwort.append(pfeil(true));
+    s.querySelector(".rahmen > .pfeil:not(.nur-film)")?.classList.add("weg"); } // immer nur ein Pfeil: Er wandert vom Bild zur Antwort
 }
 function starten() {
   seiten.slice(0, -1).forEach(s => s.querySelector(".rahmen").append(pfeil(false)));
@@ -131,4 +132,30 @@ document.querySelectorAll("button.wort").forEach(b => {
     d.className = "erklaerung"; d.setAttribute("role", "status"); d.innerHTML = bild + `<span>${t}</span>`; block.after(d); b.setAttribute("aria-expanded", "true");
   };
 });
+}
+
+const einmal = f => Object.assign(f, { einmal: true });
+const wuerfel = a => a[Math.floor(Math.random() * a.length)];
+const rund = (n, st = 2) => Math.round(n * 10 ** st + 1e-7) / 10 ** st;
+/* Schreibweise fürs Heft: |AB| mit Strich, Brüche, Zeile mit kleiner Randnotiz */
+const L = s => `|<span class="ol">${s}</span>|`;
+const bruch = (o, u) => `<span class="bruch"><i>${o}</i><i>${u}</i></span>`;
+const zeileHeft = (a, b = "") => `<p>${a}${b && ` <span class="neben">${b}</span>`}</p>`;
+
+/* ---------- Erwisch ihn: Zeilen [Text, Rückmeldung], bei der falschen Zeile steht null ---------- */
+function erwisch(zeilen, { tipp, ok }) {
+  let daneben = 0;
+  zeilen.forEach(([t, r], i) => {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.textContent = `${i + 1}. ${t}`;
+    b.onclick = () => {
+      const m = $("zeilen-text");
+      if (m.classList.contains("ok")) return;
+      if (r) { daneben++; m.className = "antwort hinweis"; m.textContent = r + (daneben >= 2 ? " Tipp: " + tipp : ""); return; }
+      b.className = "falsch"; b.textContent = "✗ " + b.textContent; m.className = "antwort ok";
+      m.innerHTML = `<p><strong>Erwischt!</strong> ${ok}</p>`;
+      geloest($("zeilen"), m);
+    };
+    li.append(b); $("zeilen").append(li);
+  });
 }

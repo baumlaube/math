@@ -1,5 +1,4 @@
 "use strict";
-let profAn = true;
 const seite = id => $(id);
 
 /* ---------- 1 Schatten ---------- */
@@ -29,7 +28,8 @@ $("drehen").onclick = drehStart;
 
 /* ---------- 2 Baum ---------- */
 const s2 = (id, stufen, hoehe) => schattenszene($(id), { seite: 1, masse: true, stufen, hoehe });
-s2("s2-1", 0); s2("s2-2", 1); s2("s2-3", 2); s2("s3-1", 4, 8); s2("s3-2", 0, 8);
+const mitFrage = (id, frage, stufen = 0) => schattenszene($(id), { seite: 1, masse: true, stufen, frage });
+mitFrage("s2-1", { bis: 20, lang: "?" }); mitFrage("s2-2", { bis: 10, lang: "10 m", hoch: "?" }); s2("s2-3", 2); s2("s3-1", 4, 8); s2("s3-2", 0, 8);
 aufgabe($("a-schatten"), {
   frage: "Von der Schattenspitze bis zum Baum sind es", wert: 20,
   ok: "5 + 15 = 20. Gemessen wird ab der Schattenspitze.",
@@ -40,7 +40,7 @@ aufgabe($("a-schatten"), {
 });
   aufgabe($("a-zehn"), {
     frage: "Nach 5 m ist der Sonnenstrahl 2 m hoch. Und nach 10 m?", wert: 4,
-    ok: "Pro 5 m Schatten kommen 2 m Höhe dazu.",
+    ok: "Pro 5 m Schatten kommen 2 m Höhe dazu.", dann: () => mitFrage("s2-2", { bis: 10, lang: "10 m", hoch: "4 m" }, 2),
     fehler: [{ wert: 7, text: "Du hast 5 dazugezählt, weil der Schatten um 5 länger wird. Die Höhe wächst aber langsamer: 2 m auf 5 m Schatten." }],
     sonst: "10 m sind zweimal 5 m. Wie oft kommen dann die 2 m Höhe?",
     hilfen: ["Die Linie steigt überall gleich steil.", "Bei den ersten 5 m steigt sie um 2 m. Um wie viel steigt sie bei den nächsten 5 m?", "2 + 2 = 4."]
@@ -114,8 +114,6 @@ auswahl($("a-buch2"), { frage: "Welche Strecke ist der Baum?",
 auswahl($("a-buch3"), { frage: "Jetzt ohne Baum. Welche Strecke ist der ganze Schatten?",
   antworten: [["AC", false, "AC geht nur vom Stab bis zum Baum. Der Schatten reicht bis zur Schattenspitze."], ["ZC", true, "Von der Schattenspitze Z bis zum Fuß vom Baum. Also 5 + 15 = 20."], ["ZA", false, "ZA ist der Schatten vom Stab."]] });
 
-const L = s => `|<span class="ol">${s}</span>|`;
-const bruch = (o, u) => `<span class="bruch"><i>${o}</i><i>${u}</i></span>`;
 const eine = id => figur($(id), { za: 4, zc: 12, zb: 5, ab: 3, text: { ZA: "4", AC: "8", ZB: "5", BD: "y", AB: "3", CD: "x" } });
 eine("s6-1"); eine("s6-2"); eine("s6-3"); eine("s6-4");
 aufgabe($("a-k"), { frage: "Wie viel Mal so groß ist das große Dreieck?", einheit: "mal", wert: 3,
@@ -159,7 +157,6 @@ function bruchBauen() {
 }
 
 bruchBauen();
-const zeileHeft = (a, b = "") => `<p>${a}${b && ` <span class="neben">${b}</span>`}</p>`;
 $("heft-x").innerHTML = zeileHeft(`${bruch(L("CD"), L("AB"))} = ${bruch(L("ZC"), L("ZA"))}`) + zeileHeft(`${bruch("x", "3")} = ${bruch("12", "4")}`, "ZC = 4 + 8 = 12") + zeileHeft("x = 3 · 3 = <strong>9</strong>", "beide Seiten mal 3");
 $("heft-y").innerHTML = zeileHeft(`${bruch(L("ZD"), L("ZB"))} = ${bruch(L("ZC"), L("ZA"))}`) + zeileHeft(`${bruch(L("ZD"), "5")} = ${bruch("12", "4")}`) + zeileHeft(`${L("ZD")} = 3 · 5 = 15`, "beide Seiten mal 5") + zeileHeft("y = 15 − 5 = <strong>10</strong>", "ohne ZB");
 
@@ -209,8 +206,6 @@ $("bau-weiter").onclick = () => { bau++; bauen(); };
 $("bau-zurueck").onclick = () => { bau--; bauen(); };
 
 /* ---------- Üben ---------- */
-const wuerfel = a => a[Math.floor(Math.random() * a.length)];
-const rund = (n, st = 2) => Math.round(n * 10 ** st + 1e-7) / 10 ** st;
 /* Gesucht: x = CD, y = BD, ab = AB (rückwärts), ac = AC (Parallelen gegeben). */
 const LOESUNG = { x: a => a.ab * a.k, y: a => a.zb * (a.k - 1), ab: a => a.ab, ac: a => a.za * (a.k - 1) };
 function neueZahlen(art, stufe) {
@@ -247,11 +242,6 @@ function irrwege(art, a) {
 }
 const PLAN = [["x", "leicht"], ["y", "leicht", "gleich"], ["x", "leicht", "dreh"], ["y", "mittel", "dreh"], ["ab", "mittel", "dreh"], ["ac", "mittel", "dreh"]];
 let richtig = 0, nr = 0, fig = null;
-const DREHUNGEN = [20, 90, 150, 180, 200, 270, 330];
-function zuEng(svg) {
-  const k = [...svg.querySelectorAll("text")].map(t => t.getBBox());
-  return k.some((p, i) => k.slice(i + 1).some(q => p.x < q.x + q.width && q.x < p.x + p.width && p.y + 6 < q.y + q.height - 6 && q.y + 6 < p.y + p.height - 6));
-}
 function ueben(versuch = 0) {
   const [art, stufe, wie] = PLAN[nr] || (Math.random() < .3 ? [wuerfel(["x", "y"]), "krumm", "dreh"] : [wuerfel(["x", "y", "ab", "ac"]), "mittel", "dreh"]);
   const gefuehrt = nr < 3; nr++;
@@ -313,20 +303,7 @@ const ZEILEN = [["Der Schatten vom Stab ist 3 : 2 = 1,5-mal so lang wie der Stab
   ["Der ganze Schatten von der Tanne ist 3 + 12 = 15 m lang.", "Diese Zeile stimmt."],
   ["Also rechne ich für die Tanne 15 · 1,5.", null],
   ["Die Tanne ist 22,5 m hoch.", "Falsch, ja. Aber der Fehler passiert schon vorher."]];
-let daneben = 0;
-ZEILEN.forEach(([t, r], i) => {
-  const li = document.createElement("li"), b = document.createElement("button");
-  b.type = "button"; b.textContent = `${i + 1}. ${t}`;
-  b.onclick = () => {
-    const m = $("zeilen-text");
-    if (m.classList.contains("ok")) return;
-    if (r) { daneben++; m.className = "antwort hinweis"; m.textContent = r + (daneben >= 2 ? " Tipp: Ist der Stab kürzer oder länger als sein Schatten?" : ""); return; }
-    b.className = "falsch"; b.textContent = "✗ " + b.textContent; m.className = "antwort ok";
-    m.innerHTML = "<p><strong>Erwischt!</strong> Mal 1,5 geht von der Höhe zum Schatten. Er sucht die Höhe. Also muss er teilen.</p>";
-    geloest($("zeilen"), m);
-  };
-  li.append(b); $("zeilen").append(li);
-});
+erwisch(ZEILEN, { tipp: "Ist der Stab kürzer oder länger als sein Schatten?", ok: "Mal 1,5 geht von der Höhe zum Schatten. Er sucht die Höhe. Also muss er teilen." });
 aufgabe($("a-erwisch"), {
   frage: "Wie hoch ist die Tanne?", wert: 10,
   ok: "15 : 1,5 = 10. Probe: Der Stab ist kürzer als sein Schatten, die Tanne mit 10 m auch.",
@@ -344,25 +321,7 @@ woerterAntippen({
 });
 
 /* ---------- Start ---------- */
-/* Erste Seite: Auf derselben Bühne läuft erst der Film, dann ist der Schüler mit dem Stab dran. */
-const s1Seite = $("schatten-1"), filmPfeil = document.createElement("button");
-filmPfeil.type = "button"; filmPfeil.className = "pfeil nur-film"; s1Seite.querySelector(".rahmen").append(filmPfeil);
-const stabDran = () => { teichLauf++; s1Seite.classList.remove("film"); };
-$("film-weiter").onclick = filmPfeil.onclick = () => { stabDran(); $("stab-auftrag").focus({ preventScroll: true }); };
-const teich = () => {
-  if (!profAn) return stabDran();
-  s1Seite.classList.add("film"); $("zwischen").hidden = true; stellen(filmPfeil, false);
-  szeneTeich($("szene-teich"), $("blase-teich"), () => { $("zwischen").hidden = false; });
-  const bild = $("szene-teich").firstChild; bild.setAttribute("viewBox", "0 -60 720 360"); bild.style.background = "#cdeafc"; // gleich groß wie die Stab-Szene
-};
-$("teich-nochmal").onclick = $("film-nochmal").onclick = teich;
-$("prof-aus").onclick = e => {
-  profAn = !profAn; document.body.classList.toggle("ohne-prof", !profAn);
-  const b = e.currentTarget; b.dataset.symbol = profAn ? "x" : "chalkboard-teacher"; b.title = profAn ? "Professor ausblenden" : "Professor einblenden"; b.setAttribute("aria-label", b.title);
-  symboleSetzen(b.parentNode); teich();
-};
-const einmal = f => Object.assign(f, { einmal: true });
-beimZeigen["schatten-1"] = einmal(teich);
+beimZeigen["schatten-1"] = einmal(filmBuehne($("schatten-1"), szeneTeich));
 beimZeigen["schatten-2"] = einmal(drehStart);
 beimZeigen["baum-4"] = einmal(() => szeneRettung($("szene-rettung"), $("blase-rettung"), "„Acht Meter. Und du bist trocken geblieben.“"));
 beimZeigen["ende"] = einmal(() => szeneEnde($("szene-ende"), $("blase-ende"), "„Zehn Meter. Das wusste ich. Ich wollte nur sehen, ob du es auch weißt.“"));

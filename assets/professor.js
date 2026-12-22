@@ -50,15 +50,16 @@ function laufen(q, ms) {
 const warte = ms => new Promise(f => setTimeout(f, ruhig ? 0 : ms));
 /* Anfang: Er peilt über den Daumen. Damit der Daumen den Baum verdeckt, muss er rückwärts. Genau dort ist der Teich.
    Gerechnet: Auge bei x − 10, Daumen 43 davor und rund 20 hoch, Baum 200 hoch. Es passt bei 440 Abstand, also x = 556. */
-let teichLauf = 0;
+let filmLauf = 0;
 async function szeneTeich(ziel, blase, fertig = () => {}) {
-  const lauf = ++teichLauf, alt = () => lauf !== teichLauf;
+  const lauf = ++filmLauf, alt = () => lauf !== filmLauf;
   const sag = t => { blase.textContent = t; blase.hidden = false; };
   const q = buehne(ziel, "Professor Daumen hält den Daumen vor sein Auge und peilt eine Tanne an. Er geht rückwärts, bis der Daumen sie verdeckt, und fällt in einen Teich."), p = q(".platz");
   const stell = x => {
     p.style.transform = ort(x, 246);
     q(".oben").setAttribute("d", `M${x - 10} 131L106 45`); q(".unten").setAttribute("d", `M${x - 10} 131L106 245`);
   };
+  ziel.firstChild.setAttribute("viewBox", "0 -60 720 360"); ziel.firstChild.style.background = "#cdeafc"; // gleich groß wie die Stab-Szene
   stell(ruhig ? 535 : 330); q(".peilen").style.opacity = .8;
   if (ruhig) { sag("„Noch ein kleines Stück zurück …“ Hinter ihm ist ein Teich."); return fertig(); }
   sag("„Der Baum ist größer als mein Daumen.“");
@@ -96,5 +97,56 @@ function szeneEnde(ziel, blase, spruch) {
   q(".oben").setAttribute("d", `M${x - 10} 131L106 45`); q(".unten").setAttribute("d", `M${x - 10} 131L106 245`);
   q("circle").setAttribute("cx", 300);
   q("svg").insertAdjacentHTML("beforeend", `<g style="font:700 34px system-ui"><text x="${x + 44}" y="142" style="fill:#8a1660;stroke:#fff">Z</text></g>`);
+  blase.textContent = spruch; blase.hidden = false;
+}
+
+/* Erste Seite einer Lektion: Auf derselben Bühne läuft erst der Film, dann ist der Schüler dran.
+   Im HTML: .seite.film mit film-bild, film-blase, zwischen, film-weiter, film-nochmal, film-noch, prof-aus, film-auftrag. */
+let profAn = true;
+function filmBuehne(s, szene) {
+  const vor = document.createElement("button"); vor.type = "button"; vor.className = "pfeil nur-film"; s.querySelector(".rahmen").append(vor);
+  const dran = () => { filmLauf++; s.classList.remove("film"); };
+  $("film-weiter").onclick = vor.onclick = () => { dran(); $("film-auftrag").focus({ preventScroll: true }); };
+  const los = () => {
+    if (!profAn) return dran();
+    s.classList.add("film"); $("zwischen").hidden = true; stellen(vor, false);
+    szene($("film-bild"), $("film-blase"), () => { $("zwischen").hidden = false; });
+  };
+  $("film-noch").onclick = $("film-nochmal").onclick = los;
+  $("prof-aus").onclick = e => {
+    profAn = !profAn; document.body.classList.toggle("ohne-prof", !profAn);
+    const b = e.currentTarget; b.dataset.symbol = profAn ? "x" : "chalkboard-teacher"; b.title = profAn ? "Professor ausblenden" : "Professor einblenden"; b.setAttribute("aria-label", b.title);
+    symboleSetzen(b.parentNode); los();
+  };
+  return los;
+}
+
+/* X-Figur, Anfang: In der dunklen Hütte steht das Bild vom Baum auf dem Kopf. Er macht einen Kopfstand. */
+async function szeneHuette(ziel, blase, fertig = () => {}) {
+  const lauf = ++filmLauf, alt = () => lauf !== filmLauf;
+  const sag = t => { blase.textContent = t; blase.hidden = false; };
+  blase.hidden = true;
+  ziel.innerHTML = '<svg role="img" aria-label="Eine dunkle Hütte mit einem kleinen Loch in der Wand. Draußen steht ein Baum. Drinnen erscheint er an der Rückwand, aber auf dem Kopf. Professor Daumen macht einen Kopfstand."></svg>';
+  const svg = ziel.firstChild; huette(svg, { bild: 1, punkte: [0, 8] });
+  const p = el("g", { class: "platz2", "stroke-linecap": "round", "stroke-linejoin": "round" }); p.innerHTML = `<g transform="scale(.27)">${PROF}</g>`; svg.append(p);
+  const ganz = [0, 0, 720, 360], nah = [48, 247, 156, 78];
+  const blick = u => svg.setAttribute("viewBox", ganz.map((v, i) => v + (nah[i] - v) * u).join(" "));
+  p.style.transform = ort(138, 320);
+  if (ruhig) { blick(1); p.style.transform = ort(138, 280, 180); sag("„Jetzt steht der Baum richtig.“"); return fertig(); }
+  blick(0); await warte(1300); if (alt()) return;
+  await new Promise(f => { const t0 = performance.now(); (function g(t) { const u = Math.min(Math.max((t - t0) / 1500, 0), 1); blick(u * u * (3 - 2 * u)); u < 1 && !alt() ? requestAnimationFrame(g) : f(); })(t0); });
+  if (alt()) return;
+  sag("„Der Baum steht auf dem Kopf.“"); await warte(2000); if (alt()) return;
+  sag("„Dann mache ich das auch.“"); await warte(900); if (alt()) return;
+  await bewege(p, [{ transform: ort(138, 320) }, { transform: ort(150, 308, 90) }, { transform: ort(138, 280, 180) }], 900); if (alt()) return;
+  sag("„Jetzt steht er richtig.“");
+  await bewege(p, [{ transform: ort(138, 280, 180) }, { transform: ort(138, 280, 173) }, { transform: ort(138, 280, 187) }, { transform: ort(138, 280, 172) }, { transform: ort(138, 280, 180) }], 1900); if (alt()) return;
+  await bewege(p, [{ transform: ort(138, 280, 180) }, { transform: ort(165, 315, 270) }], 450, { easing: "ease-in" }); if (alt()) return;
+  sag("„Kurz stand er richtig.“"); await warte(1800); if (!alt()) fertig();
+}
+/* X-Figur, nach dem Teich: Er wollte die Breite abschwimmen. */
+function szeneSchwimmer(ziel, blase, spruch) {
+  const q = buehne(ziel, "Professor Daumen steht bis zur Brust im Teich, eine Ente sitzt auf seinem Kopf.");
+  q(".platz").style.transform = ort(590, 325); q(".ente").style.opacity = 1;
   blase.textContent = spruch; blase.hidden = false;
 }
