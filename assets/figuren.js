@@ -16,7 +16,7 @@ const schrift = (p, t, kl = "", anker = "middle") =>
 
 /* Welt: X am Boden (0 = Schattenspitze vom Baum), Y nach oben, T in die Tiefe. Alles in Metern.
    Die Sonne steht rechts, je 5 m Schatten gehören zu 2 m Höhe. seite: 0 = räumlich, 1 = genau von der Seite. */
-function schattenszene(svg, { stab = 5, seite = 0, masse = false, stufen = 0, hoehe = null, marke = 0, frage = null }) {
+function schattenszene(svg, { stab = 5, seite = 0, masse = false, stufen = 0, hoehe = null, frage = null }) {
   const w = (1 - seite) * 42 * Math.PI / 180, n = (1 - seite) * 24 * Math.PI / 180, m = 27 - 4.5 * (1 - seite);
   const P = (X, Y, T = 0) => {
     const x = X * Math.cos(w) - T * Math.sin(w), tief = X * Math.sin(w) + T * Math.cos(w);
@@ -43,11 +43,6 @@ function schattenszene(svg, { stab = 5, seite = 0, masse = false, stufen = 0, ho
     add(linie(P(i * 5, 0), P(i * 5, i * 2), { stroke: "var(--klein)", "stroke-width": 3, "stroke-dasharray": "5 6" }));
     if (i < stufen) add(linie(P(i * 5, i * 2), P(i * 5 + 5, i * 2), { stroke: "var(--klein)", "stroke-width": 3, "stroke-dasharray": "5 6" }));
   }
-  if (marke) {
-    add(linie(P(marke, 0), P(marke, marke * .4), { stroke: "var(--z)", "stroke-width": 5 }));
-    add(schrift([P(marke, 0)[0] - 34, P(0, marke * .2)[1]], zahl(marke * .4) + " m", "t-z"));
-    add(linie([P(0, 0)[0], 300], [P(marke, 0)[0], 300], { stroke: "var(--z)", "stroke-width": 4 }));
-  }
   // Baum: eine Tanne, dem Betrachter zugewandt
   const f = P(20, 0), o = P(20, 8), h = f[1] - o[1], b = 46;
   add(el("rect", { x: f[0] - 7, y: f[1] - h * .2, width: 14, height: h * .2, fill: "#7a4b2a" }));
@@ -62,10 +57,11 @@ function schattenszene(svg, { stab = 5, seite = 0, masse = false, stufen = 0, ho
   }
   if (masse) {
     const y = 318;
-    for (const x of marke ? [0, 20] : [0, 5, 20]) add(linie([P(x, 0)[0], y - 9], [P(x, 0)[0], y + 9], { stroke: "var(--text)", "stroke-width": 2 }));
-    add(linie([P(0, 0)[0], y], [P(20, 0)[0], y], { stroke: "var(--text)", "stroke-width": 2 }));
-    if (!marke) add(schrift([P(2.5, 0)[0], y + 24], "5 m", "t-klein"));
-    add(schrift([P(12.5, 0)[0], y + 24], marke ? "20 m ab der Schattenspitze" : "15 m"));
+    const kurz = frage && frage.kurz; // kurz: nur die 5 m vom Stab, damit keine zweite Länge ablenkt
+    for (const x of kurz ? [0, 5] : [0, 5, 20]) add(linie([P(x, 0)[0], y - 9], [P(x, 0)[0], y + 9], { stroke: "var(--text)", "stroke-width": 2 }));
+    add(linie([P(0, 0)[0], y], [P(kurz ? 5 : 20, 0)[0], y], { stroke: "var(--text)", "stroke-width": 2 }));
+    add(schrift([P(2.5, 0)[0], y + 24], "5 m", "t-klein"));
+    if (!kurz) add(schrift([P(12.5, 0)[0], y + 24], "15 m"));
     add(schrift([P(5, 0)[0] - 12, P(0, 2.7)[1]], "2 m", "t-klein"));
     // frage: { bis, lang, hoch } zeichnet das Gesuchte genau dort ein, wo gefragt wird: Länge ab der Schattenspitze, Höhe an dieser Stelle
     if (frage) {

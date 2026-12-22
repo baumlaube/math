@@ -55,11 +55,15 @@ aufgabe($("a-schatten"), {
     hilfen: ["Teil den Schatten in Stücke zu 5 m. Wie viele Stücke sind es?", "Zu jedem Stück gehören 2 m Höhe. Wie viel ist das zusammen?", "Es sind 4 Stücke: 4 · 2 = 8."],
     dann: () => s2("s2-3", 4, 8)
   });
-schattenszene($("s2b"), { seite: 1, masse: true, hoehe: 8, marke: 15 });
-auswahl($("a-warum"), { frage: "Welche Höhe sind die 6 m?",
-  antworten: [["Die Höhe vom Baum", false, "Schau auf den lila Strich. Er steht nicht beim Baum."],
-    ["Die Höhe vom Sonnenstrahl vor dem Baum", true, "Das Dreieck beginnt an der Schattenspitze. Von dort sind es 20 m bis zum Baum, nicht 15."],
-    ["Die Höhe vom Stab", false, "Der Stab ist 2 m hoch."]] });
+mitFrage("s2b", { bis: 15, lang: "?", hoch: "6 m", kurz: true });
+aufgabe($("a-warum"), {
+  frage: "Von der Schattenspitze bis zur lila Linie sind es", wert: 15,
+  ok: "6 m ist 3-mal so hoch wie der Stab. Also 3 · 5 m = 15 m.<br>Der Baum steht weiter hinten, bei 20 m.",
+  dann: () => mitFrage("s2b", { bis: 15, lang: "15 m", hoch: "6 m", kurz: true }, 3),
+  fehler: [{ wert: 20, text: "Bei 20 m steht der Baum. Die lila Linie steht davor." }, { wert: 10, text: "Bei 10 m ist der Sonnenstrahl erst 4 m hoch." }, { wert: 9, text: "Du hast 4 dazugezählt. Schau, wie oft die 2 m vom Stab in die 6 m passen." }, { wert: 3, text: "3-mal so hoch, das stimmt. Dann ist auch der Weg 3-mal so lang wie die 5 m." }],
+  sonst: "Der Stab ist 2 m hoch und steht bei 5 m. Wie oft passen 2 m in 6 m?",
+  hilfen: ["Bei 5 m ist der Sonnenstrahl 2 m hoch.", "6 m ist 3-mal so hoch wie 2 m.", "Dann ist auch der Weg 3-mal so lang: 3 · 5 m = 15 m."]
+});
 
 /* ---------- 3 Zwei Wege ---------- */
 aufgabe($("a-mast"), {
