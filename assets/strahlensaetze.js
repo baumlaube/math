@@ -204,6 +204,15 @@ function bruchBauen() {
 
 bruchBauen();
 figur($("s6-5"), { za: 4, zc: 12, zb: 5, ab: 2, text: { ZA: "4", AC: "8", AB: "2", CD: "x" } }); figur($("s6-6"), { za: 4, zc: 12, zb: 5, ab: 2, text: { ZA: "4", AC: "8", ZB: "5", BD: "y" } });
+/* Die beiden Sätze: verglichene Strecken dick hinterlegt */
+const satzbild = (id, paare) => { const s = $(id), p = figur(s, { za: 4, zc: 12, zb: 5, ab: 2, hoehe: 330 });
+  for (const [a, b] of paare) s.children[1].after(linie(p[a], p[b], { stroke: "var(--z)", "stroke-width": 20, opacity: .3 })); };
+satzbild("s6-7", ["ZC", "ZD"]); satzbild("s6-8", ["AB", "CD", "ZC"]);
+$("satz-1").innerHTML = `${bruch(L("ZD"), L("ZB"))} = ${bruch(L("ZC"), L("ZA"))}`; $("satz-2").innerHTML = `${bruch(L("CD"), L("AB"))} = ${bruch(L("ZC"), L("ZA"))}`;
+figur($("s6-9"), { za: 3, zc: 9, zb: 5, ab: 4, text: { ZA: "3", AC: "6", CD: "12", AB: "?" } });
+auswahl($("a-satz"), { frage: "Du suchst AB. Gegeben sind ZA, AC und CD. Welchen Strahlensatz nimmst du?", antworten: [
+  ["Den 1. Strahlensatz", false, "Im 1. Strahlensatz kommen nur Strecken auf den beiden Strahlen vor. Liegt AB auf einem Strahl?"],
+  ["Den 2. Strahlensatz", true, "AB und CD sind die Parallelen. Sie kommen nur im 2. Strahlensatz vor."]] });
 $("heft-x").innerHTML = heftSchritte([
   ["Teile lang durch kurz: CD durch AB und ZC durch ZA. Beide Male kommt dasselbe heraus.", `${bruch(L("CD"), L("AB"))} = ${bruch(L("ZC"), L("ZA"))}`],
   ["Setz die Zahlen ein. ZC ist die ganze Strecke: 4 + 8 = 12.", `${bruch("x", "2")} = ${bruch("12", "4")}`],
