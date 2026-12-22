@@ -57,7 +57,19 @@ aufgabe($("a-schatten"), {
   });
 
 /* ---------- 3 Zwei Wege ---------- */
-mitFrage("s3-1", { bis: 20, lang: "20 m", baum: "8 m" }, 4);
+mitFrage("s3-1", { bis: 20, lang: "20 m", kurz: true });
+aufgabe($("a-oft"), {
+  frage: "Der Schatten vom Baum ist so viel Mal so lang wie der Schatten vom Stab:", einheit: "mal", wert: 4,
+  ok: "5 m passen 4-mal in 20 m: 20 : 5 = 4.", dann: () => mitFrage("s3-1", { bis: 20, lang: "20 m", kurz: true }, 4),
+  fehler: [{ wert: 15, text: "Du hast minus gerechnet. Gefragt ist: Wie oft passen 5 m in 20 m?" }, { wert: 3, text: "Du hast mit 15 m gerechnet. Der ganze Schatten ist 20 m lang." }, { wert: .25, text: "Du hast andersherum geteilt. Gefragt ist: Wie oft passen 5 m in 20 m?" }, { wert: 100, text: "Du hast malgenommen. Gefragt ist: Wie oft passen 5 m in 20 m?" }, { wert: 10, text: "Du hast mit der Höhe vom Stab gerechnet. Vergleiche hier nur die beiden Schatten: 5 m und 20 m." }],
+  sonst: "Vergleiche nur die beiden Schatten: 5 m und 20 m. Wie oft passt der kleine in den großen?",
+  hilfen: ["Der Schatten vom Stab ist 5 m lang, der vom Baum 20 m.", "Zähl in 5er-Schritten bis 20: 5, 10, 15, 20.", "Das sind 4 Schritte: 20 : 5 = 4."]
+});
+mitFrage("s3-1b", { bis: 20, lang: "20 m", baum: "?", kurz: true });
+auswahl($("a-hoch"), { frage: "Und der Baum?", dann: () => mitFrage("s3-1b", { bis: 20, lang: "20 m", baum: "8 m", kurz: true, stapel: 4 }), antworten: [
+  ["Er ist 4 m höher als der Stab.", false, "Dann wäre er 6 m hoch. Der Schatten ist aber nicht 4 m länger, sondern 4-mal so lang."],
+  ["Er ist 4-mal so hoch wie der Stab.", true, "Schatten 4-mal so lang, Höhe 4-mal so hoch. Du nimmst die Höhe vom Stab einfach mal 4: 4 · 2 m = 8 m."],
+  ["Er ist 4-mal so hoch wie sein Schatten.", false, "Dann wäre er 80 m hoch. Vergleiche den Baum mit dem Stab, nicht mit seinem Schatten."]] });
 mitFrage("s3-2", { bis: 20, lang: "20 m", baum: "?", kurz: true });
 meterbild($("s3-m"), "?");
 aufgabe($("a-meter"), {
@@ -91,7 +103,7 @@ aufgabe($("a-dach"), {
 });
 aufgabe($("a-mast"), {
   frage: "Wie hoch ist der Fahnenmast?", wert: 7.5,
-  ok: "Schatten: 2 + 8 = 10 m. Das ist 5-mal so lang wie beim Stab. Und 5 · 1,5 = 7,5.",
+  ok: "Der ganze Schatten ist 2 + 8 = 10 m lang. Das ist 5-mal so lang wie beim Stab. Also ist der Mast 5-mal so hoch wie der Stab: 5 · 1,5 m = 7,5 m.",
   dann: () => { const s = el("svg", { role: "img", "aria-label": "So kann deine Skizze aussehen." }); figur(s, { za: 2, zc: 10, zb: 2.5, ab: 1.5, namen: false, text: { ZA: "2 m", AC: "8 m", AB: "1,5 m", CD: "7,5 m" } }); s.style.width = "100%"; $("a-mast").firstChild.append(s); },
   fehler: [{ wert: 6, text: "Du hast mit 8 m gerechnet. Das ist nur die Strecke vom Stab zum Mast. Wie lang ist der ganze Schatten ab der Schattenspitze?" },
     { wert: 13.3, tol: .1, text: "Mach die Probe: Der Stab ist kürzer als sein Schatten. Dein Mast ist aber länger als sein Schatten von 10 m. Wahrscheinlich hast du malgenommen statt geteilt." },

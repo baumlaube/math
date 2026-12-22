@@ -68,10 +68,12 @@ function schattenszene(svg, { stab = 5, seite = 0, masse = false, stufen = 0, ho
     add(schrift([P(5, 0)[0] - 12, P(0, 2.7)[1]], "2 m", "t-klein"));
     // frage: { bis, lang, hoch } zeichnet das Gesuchte genau dort ein, wo gefragt wird: Länge ab der Schattenspitze, Höhe an dieser Stelle
     if (frage) {
-      const { bis, lang, hoch, baum } = frage, x = P(bis, 0)[0], f = { stroke: "var(--z)", "stroke-width": 4 };
+      const { bis, lang, hoch, baum, stapel = 0 } = frage, x = P(bis, 0)[0], f = { stroke: "var(--z)", "stroke-width": 4 };
       add(linie([P(0, 0)[0], 376], [x, 376], f)); for (const q of [P(0, 0)[0], x]) add(linie([q, 366], [q, 386], f));
       add(aufLinie([(P(0, 0)[0] + x) / 2, 376], lang, "t-z"));
-      if (baum) add(schrift([P(20, 0)[0] + 52, P(0, 4)[1]], baum, "t-gross", "start"));
+      // stapel: so viele Stäbe übereinander sind so hoch wie der Baum
+      for (let i = 0; i < stapel; i++) add(linie([P(20, 0)[0] + 56, P(0, i * 2)[1] - 5], [P(20, 0)[0] + 56, P(0, i * 2 + 2)[1] + 5], { stroke: "var(--klein)", "stroke-width": 10 }));
+      if (baum) add(stapel ? schrift([P(20, 0)[0] - 52, P(0, 3)[1]], baum, "t-gross", "end") : schrift([P(20, 0)[0] + 52, P(0, 4)[1]], baum, "t-gross", "start"));
       if (hoch) { // Laterne: ihre Spitze berührt den Sonnenstrahl
         const o = P(0, bis * .4)[1]; add(linie(P(bis, 0), [x, o + 4], { ...f, "stroke-width": 7 }));
         add(el("path", { d: `M${x} ${o}l15 11h-30z`, fill: "var(--z)" })); add(el("path", { d: `M${x - 11} ${o + 11}h22l-4 19h-14z`, fill: "#ffd34d", stroke: "var(--z)", "stroke-width": 3 }));
