@@ -191,31 +191,37 @@ function zimmerplan(svg, echt) {
 
 /* ---------- Professor ---------- */
 const profIn = (ziel, s) => { const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); p.innerHTML = `<g transform="scale(${s})">${profBild("steht")}</g>`; ziel.append(p); return p; };
+/* Denkblase: Die Hundetür wird größer. Wie breit ist die neue Tür? Danach sein Denkfehler: überall gleich viel dazu */
+const TUER_BLASE = { x: 14, y: -238, b: 600, h: 262, kopf: [214, 176] }, TUER_ENDE = { ...TUER_BLASE, kopf: [128, 270] };
+const wieBreit = g => { g.append(tuer(222, -66, 22, 50, ORANGE)); denkText(g, 146, -92, "70 cm", 36); denkText(g, 222, -40, "30 cm", 36); denkPfeil(g, [262, -110], [318, -110]); g.append(tuer(382, -66, 64, 150, BLAU)); denkText(g, 480, -140, "210 cm", 36); denkText(g, 382, -38, "? cm", 46, DENKFRAGE); };
+const gleichVielDazu = g => { denkText(g, 314, -146, "70 + 140 = 210", 50); denkText(g, 314, -76, "30 + 140 = 170", 50, "#b84a00"); };
 async function szeneTuer(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
   blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht vor einem Haus mit einer kleinen Hundetür und einer großen Öffnung. Er baut eine Tür, die 140 Zentimeter höher und 140 Zentimeter breiter ist als die Hundetür. Er geht hinein und zieht sie zu. Sie ist viel breiter als die Öffnung und klemmt. Er steckt den Kopf durch die Hundetür."></svg>';
-  const svg = ziel.firstChild, add = hauswand(svg), { m, boden, hund, neu } = WAND, id = "oeffnung-film";
-  const c = el("clipPath", { id }); c.append(el("rect", { x: neu - 45 * m, y: boden - 210 * m, width: 90 * m, height: 210 * m })); add(c);
+  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht vor einem Haus mit einer kleinen Hundetür und einer großen Öffnung. In seiner Denkblase wird aus der Hundetür, 30 Zentimeter breit und 70 Zentimeter hoch, eine Tür mit 210 Zentimeter Höhe. Bei der Breite steht ein Fragezeichen. Dann denkt er: 70 plus 140 gleich 210, also auch 30 plus 140 gleich 170. Er geht hinein und zieht die neue Tür zu. Sie ist viel breiter als die Öffnung und klemmt. Er steckt den Kopf durch die Hundetür. Der Hund sieht ihn an. In der Denkblase steht wieder die Frage nach der Breite."></svg>';
+  const svg = ziel.firstChild, add = hauswand(svg), { m, boden, hund, neu } = WAND, id = "oeffnung-film", oben = boden - 210 * m; denkRaum(svg, 246, "#cdeafc");
+  const c = el("clipPath", { id }); c.append(el("rect", { x: neu - 45 * m, y: oben, width: 90 * m, height: 210 * m })); add(c);
   const innen = add(el("g", { "clip-path": `url(#${id})` })), platte = add(el("g")), vorn = add(el("g"));
-  const wau = add(hundBei(45, boden + 34, .95)); wau.setAttribute("class", "wau");
+  const wau = add(hundBei(45, boden + 34, .95));
   const stell = (x, b, h) => platte.replaceChildren(tuer(x, boden, b * m, h * m, BLAU));
+  const plus = (x, y, t = "+ 140") => { const e = schrift([x, y], t); e.style.cssText = "font-size:38px;font-weight:700;fill:#b84a00;stroke:#fff"; return e; };
   const kopf = u => { const g = el("g", { transform: `translate(${hund} ${boden - 40}) scale(${1.25 * u}) translate(0 114)` }); g.innerHTML = profBild(["steht", { gesicht: "verlegen" }]); g.querySelectorAll(".koerper > :not(.kopf)").forEach(e => e.remove()); vorn.replaceChildren(g); };
-  if (ruhig) { stell(neu, 170, 210); kopf(1); sag("„Zu breit. Jetzt klemmt sie. Rechne du bitte.“"); return fertig(); }
-  let p = profIn(vorn, 1.4); p.style.transform = ort(205, 406);
-  sag("„Der Hund hat eine Tür. So eine will ich auch, nur größer.“"); await warte(2600); if (alt()) return;
-  stell(545, 30, 70); sag("„140 cm höher. Dann auch 140 cm breiter.“"); await warte(900); if (alt()) return;
-  await lauf(2200, alt, u => stell(545, 30 + 140 * u, 70 + 140 * u)); if (alt()) return;
-  await warte(900); if (alt()) return;
-  sag("„Schön. Jetzt nur noch zuziehen.“"); laufen(s => p.querySelector(s), 1000);
-  await lauf(1000, alt, u => { p.style.transform = ort(205 + 95 * u, 406 - 6 * u); }); if (alt()) return;
-  innen.append(p); profHaltung(p, ["steht", { arm: [70, 88], arm2: [50, 80] }]); await warte(500); if (alt()) return;
-  await lauf(900, alt, u => stell(545 - (545 - neu) * u, 170, 210)); if (alt()) return;
-  blase.hidden = true; p.remove();
-  await lauf(900, alt, u => stell(neu + Math.sin(u * 30) * 9 * (1 - u), 170, 210)); if (alt()) return;
-  await warte(900); if (alt()) return;
+  // Schluss: Die Öffnung ist gestrichelt auf der Tür zu sehen, darunter steht seine Breite
+  const ende = () => { stell(neu, 170, 210); kopf(1); platte.append(el("rect", { x: neu - 45 * m, y: oben, width: 90 * m, height: 210 * m, fill: "none", stroke: "#fff", "stroke-width": 5, "stroke-dasharray": "12 9" })); mass(e => (platte.append(e), e), [neu - 85 * m, 416], [neu + 85 * m, 416], "170 cm", { fest: "#1259a8" }); platte.lastChild.style.fontSize = "36px"; return denkBlase(svg, TUER_ENDE, wieBreit); };
+  if (ruhig) { ende(); sag("„Zu breit. Jetzt klemmt sie.“"); return fertig(); }
+  let p = profIn(vorn, 1.4); p.style.transform = ort(205, 406); await warte(600); if (alt()) return;
+  await denkAblauf(svg, alt, TUER_BLASE, wieBreit, gleichVielDazu); if (alt()) return;
+  sag("„140 cm höher. Dann auch 140 cm breiter.“");
+  await lauf(1900, alt, u => { stell(545, 30 + 140 * u, 70 + 140 * u); platte.append(plus(545, boden - (70 + 140 * u) * m - 26), plus(545, boden + 34)); }); if (alt()) return;
+  await warte(700); if (alt()) return; stell(545, 170, 210); blase.hidden = true; laufen(s => p.querySelector(s), 900);
+  await lauf(900, alt, u => { p.style.transform = ort(205 + 95 * u, 406 - 6 * u); }); if (alt()) return;
+  innen.append(p); profHaltung(p, ["steht", { arm: [70, 88], arm2: [50, 80] }]); await warte(300); if (alt()) return;
+  await lauf(800, alt, u => stell(545 - (545 - neu) * u, 170, 210)); if (alt()) return; p.remove();
+  await lauf(900, alt, u => stell(neu + Math.sin(u * 30) * 9 * (1 - u), 170, 210)); if (alt()) return; await warte(500); if (alt()) return;
   await lauf(420, alt, kopf); if (alt()) return;
-  sag("„Zu breit. Jetzt klemmt sie. Rechne du bitte.“"); await warte(2200); if (!alt()) fertig();
+  // Der Hund rückt heran und schaut ihn still an
+  await warte(500); if (alt()) return; await lauf(350, alt, u => wau.setAttribute("transform", `translate(${45 - 12 * u} ${boden + 34 - 18 * Math.sin(Math.PI * u)}) scale(.95)`)); if (alt()) return; await warte(1300); if (alt()) return;
+  sag("„Zu breit. Jetzt klemmt sie.“"); await denkBlende(ende(), 0, 1); await warte(1000); if (!alt()) fertig();
 }
 function szeneOffen() {
   const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Die neue Tür steht offen neben der Öffnung und ist genauso breit wie sie. Der Hund sitzt in der großen Öffnung. Professor Daumen steckt mit dem Kopf in der Hundetür." }));

@@ -126,79 +126,159 @@ const irrWinkelCos = (x, y, z, nx) => { const v = (y * y + z * z - x * x) / (2 *
   { wert: 90 - g > 0 ? 90 - g : g - 90, text: "Hast du sin⁻¹ gedrückt? Hier brauchst du cos⁻¹." },
   { wert: g * RAD, tol: .012, text: DEG }], g, .55, .55); };
 
-/* ---------- Teich und Brett ---------- */
-const T0 = "#24221f", HOLZ = { fill: "#b9793a", stroke: "#6f431b", "stroke-width": 2, "stroke-linejoin": "round" };
+/* ---------- Das Nilpferd beim Zahnarzt ----------
+   Drehbuch: entwurf/drehbuecher/sinussatz.md. Gezeichnet in Bögen von 390 Punkten Breite.
+   Dreieck im Maul: Unterkiefer 5 dm liegt still, Oberkiefer 3 dm dreht sich, immer mit u Punkten je dm. Der Stab ist √34 ≈ 5,8 dm lang.
+   Im Film nie zu sehen: 120° und 7 dm. */
+const T0 = "#24221f";
 const setz = (add, innen, x, y, s, w = 0, spiegel = 1) => { const g = add(el("g", { transform: `translate(${x} ${y}) rotate(${w}) scale(${s * spiegel} ${s})`, "stroke-linecap": "round", "stroke-linejoin": "round" })); g.innerHTML = innen; return g; };
 const pfosten = (add, p) => { add(el("circle", { cx: p[0], cy: p[1], r: 11, fill: "#7a4b2a", stroke: "#fff", "stroke-width": 3 })); };
-const baumOben = (add, p, r = 34) => { for (const [f, s] of [["#2f7d46", 1], ["#3b9254", .68], ["#58ad6d", .34]]) add(el("circle", { cx: p[0], cy: p[1], r: r * s, fill: f })); };
-/* Von oben: Baum K, Pfosten B links und C rechts, 3 m und 5 m, dazwischen w Grad. B und C liegen waagrecht nebeneinander. m = Pixel je Meter */
-function teichPlan(x, y, m, w) {
-  const a = Math.sqrt(34 - 30 * cos(w)), be = asin(5 * sin(w) / a) , B = [x, y], C = [x + a * m, y]; return { B, C, K: [x + 3 * m * cos(be), y + 3 * m * sin(be)], a };
+const maul = (() => {
+  const RAND = "#3b2c21", D = T0, LILA = "#8a1660", ROT = "#c22a22", LANG = Math.sqrt(34), TH = 218;
+  const gruppe = (attr, ...t) => { const g = el("g", attr); g.append(...t); return g; }, flaeche = (d, fill, a = {}) => el("path", { d, fill, ...a }), zug = (d, st = RAND, w = 2, a = {}) => el("path", { d, fill: "none", stroke: st, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...a });
+  const kasten = (x, y, b, h, fill, a = {}) => el("rect", { x, y, width: b, height: h, fill, ...a }), schrift2 = (x, y, t, gr = 16, f = D) => { const e = el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central" }, t); e.style.cssText = `font-size:${gr}px;font-weight:700;fill:${f};stroke:none`; return e; };
+{ const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, br = d => s(d, "#8f8779", 2.6), a = x => `<ellipse cx="${x}" cy="-116.5" rx="4.3" ry="5" fill="#fff" stroke="${R}" stroke-width="1.1"/>`; PROFFIGUR.GESICHT.augenhoch = a(-9.8) + a(3.8) + `<circle cx="-9.6" cy="-119.4" r="2"/><circle cx="4" cy="-119.4" r="2"/>` + br("M-13.6-124.6q3-2 6-.8M.6-125.2q4-2.4 7.2.4") + s("M-6-98H1.6", R, 1.7); }
+function professor({ x, y, gr = 160, haltung = "steht", gesicht, greift, greift2, spiegel = false, dreh = 0, um = [0, 0], mehr = {} }) {
+  const m = gr / 160, o = { ...(typeof haltung === "string" ? PROFFIGUR.HALTUNG[haltung] : haltung), ...mehr }; if (gesicht) o.gesicht = gesicht;
+  const arm = (ziel, sx) => { const r = dreh * Math.PI / 180, px = (ziel[0] - x) / m * (spiegel ? -1 : 1) - um[0], py = (ziel[1] - y) / m - um[1], qx = px * Math.cos(r) + py * Math.sin(r) + um[0], qy = -px * Math.sin(r) + py * Math.cos(r) + um[1], dx = qx - sx, dy = qy + 86, w = Math.atan2(-dx, dy) * 180 / Math.PI; return [w - 6, w + 6, Math.hypot(dx, dy) / 43.8]; };
+  if (greift) o.arm = arm(greift, -10); if (greift2) o.arm2 = arm(greift2, 12);
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m}) rotate(${dreh} ${um[0]} ${um[1]})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(o); return g;
 }
-const plank = (add, A, B, d = 9) => { const u = einheit(A, B), n = [-u[1] * d, u[0] * d]; add(el("polygon", { points: punkte([[A[0] + n[0], A[1] + n[1]], [B[0] + n[0], B[1] + n[1]], [B[0] - n[0], B[1] - n[1]], [A[0] - n[0], A[1] - n[1]]]), ...HOLZ })); };
-/* Teich von oben, so breit, dass das Wasser zwischen den Pfosten liegt und kein Weg nass wird */
-const teichOben = (add, B, C, m) => add(el("ellipse", { cx: (B[0] + C[0]) / 2, cy: B[1] - .33 * m, rx: 3.22 * m, ry: .87 * m, fill: "#4a9ad0" }));
-/* Plan: Papier mit Zeichnung, daneben steht der Professor. stufe: 0 Wege, 1 falscher rechter Winkel, 2 Rechnung */
-function planBild(svg, { stufe, w = 0 }) {
-  svg.setAttribute("viewBox", "0 0 720 430"); svg.replaceChildren(); const add = e => (svg.append(e), e);
-  rechteck(add, 0, 0, 720, 430, "#cdeafc"); rechteck(add, 0, 372, 720, 60, "#8cc36c"); rechteck(add, 14, 14, 540, 402, "#fffdf6", { stroke: "#8d6538", "stroke-width": 4, rx: 6 });
-  const m = 55, { B, C, K } = teichPlan(88, 150, m, 120); teichOben(add, B, C, m); add(linie(K, B, { stroke: T0, "stroke-width": 5 })); add(linie(K, C, { stroke: T0, "stroke-width": 5 }));
-  if (stufe > 0) { const e = add(el("g")); rechtsZeichen(q => (e.append(q), q), K, [K[0] - 60, K[1] - 60], [K[0] + 60, K[1] - 60], FEST.rot, 46); for (const d of [-32.5, 32.5]) e.append(linie(K, [K[0] + d, K[1] - 32.5], { stroke: FEST.rot, "stroke-width": 3 })); add(bunt([K[0], K[1] - 84], "90°", FEST.rot)); }
-  baumOben(add, K, 24); pfosten(add, B); pfosten(add, C); add(bunt([B[0] + 22, B[1] + 74], "3 m", T0)); add(bunt([C[0] - 104, C[1] + 88], "5 m", T0));
-  if (stufe > 1) { add(bunt([284, 338], "3² + 5² = 34", T0)); add(bunt([284, 386], "Brett: √34 ≈ 5,8 m", T0)); }
-  setz(add, profBild(["steht", { arm: [92 + w, 96 + w], gesicht: stufe > 1 ? "stolz" : "freundlich" }]), 640, 408, 1.3);
+const gebueckt = ({ beuge = 70, nick = 0, ...p }) => professor({ ...p, dreh: -beuge, um: [0, -46], mehr: { bein1: [beuge + 12, beuge - 10, beuge], bein2: [beuge - 12, beuge - 2, beuge], hals: `rotate(${beuge - 14 - nick} 0 -92)`, ...(p.mehr || {}) } });
+const pfeil = (d, ende, winkel, farbe = GELB, w = 4) => gruppe({}, zug(d, farbe, w), flaeche("M0 0L-11-7.5V7.5Z", farbe, { transform: `translate(${ende}) rotate(${winkel}) translate(6 0) scale(${w / 4})`, stroke: farbe, "stroke-width": 1, "stroke-linejoin": "round" }));
+const kreisend = (cx, cy, r, von, bis) => { const P = w => [cx + r * Math.sin(w * Math.PI / 180), cy - r * Math.cos(w * Math.PI / 180)].map(v => v.toFixed(1)).join(" "); return `M${P(von)}A${r} ${r} 0 ${Math.abs(bis - von) > 180 ? 1 : 0} ${bis > von ? 1 : 0} ${P(bis)}`; };
+const kreispfeil = (cx, cy, r, von, bis, farbe = LILA, w = 4) => { const a = bis * Math.PI / 180; return pfeil(kreisend(cx, cy, r, von, bis - Math.sign(bis - von) * 4), [cx + r * Math.sin(a), cy - r * Math.cos(a)], bis > von ? bis : bis + 180, farbe, w); };
+function badeente({ x, y, m = 1, spiegel = false, blick = [-.4, 0], lid = .35, dreh = 0, spur = false }) {
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m}) rotate(${dreh})`, stroke: "#6b4a08", "stroke-width": 1.8, "stroke-linejoin": "round", "stroke-linecap": "round" });
+  g.append(flaeche("M-24-14Q-28 5-8 6H12Q30 4 30-24Q20-14 8-18Q-8-24-24-14Z", "#f7c600"), flaeche("M-2-10Q10-16 19-10Q14 0 4-1Q-2-3-2-10Z", "#e8ae00"), el("circle", { cx: -13, cy: -29, r: 15.5, fill: "#f7c600" }), zug("M-14-44q-3-7 3-9M-11-44q3-5 8-4", "#6b4a08", 2));
+  g.append(flaeche("M-26-27Q-40-30-42-24Q-36-22-28-22Q-36-20-37-17Q-28-15-23-21Z", "#e8730c"));
+  for (const ex of [-20, -9]) { g.append(el("ellipse", { cx: ex, cy: -34, rx: 5, ry: 6, fill: "#fff" }), el("circle", { cx: ex + blick[0] * 2.4, cy: -34 + blick[1] * 3, r: 2.3, fill: "#1d1a19", stroke: "none" })); if (lid) g.append(flaeche(`M${ex - 5.4} -34Q${ex - 5} -40.6 ${ex} -40.6Q${ex + 5} -40.6 ${ex + 5.4} -34V${-40 + 12 * lid}H${ex - 5.4}Z`.replace(/V.*Z/, `L${ex + 5.4} ${-40.4 + 11 * lid}H${ex - 5.4}Z`), "#e8ae00", { "stroke-width": 1.2 })); }
+  if (spur) g.append(zug("M36 2h12M38 7h18", "#fff", 2)); return g;
 }
-/* Teich von der Seite. Pfosten bei B und C, 7 m auseinander. brett: Winkel vom Brett, lang: Länge in Metern */
-const SEITE = { m: 55, B: 165, C: 550, y: 338 };
-function teichSeite(svg, { brett = 0, lang = Math.sqrt(34), prof = null, spritz = 0, masse = false, ente = null, plan = false }) {
-  const { m, B, C, y } = SEITE, tief = 52, l = B + 22, r = C - 22, W = y + 9;
-  svg.setAttribute("viewBox", "0 0 720 430"); svg.replaceChildren(); const add = e => (svg.append(e), e);
-  rechteck(add, 0, 0, 720, 430, "#cdeafc"); add(el("path", { d: `M${l + 2} ${W}Q${l + 12} ${y + tief} ${l + 50} ${y + tief}H${r - 50}Q${r - 12} ${y + tief} ${r - 2} ${W}Z`, fill: "#b9dcf0" }));
-  const figurHier = () => { if (!prof) return; const g = setz(add, profBild(prof.h), prof.x, prof.y, .62, prof.w || 0, prof.s ?? -1); if (prof.ente) g.querySelector(".ente").setAttribute("opacity", 1); };
-  const L = lang * m, d = [B + L * cos(brett), y - 6 - L * sin(brett)]; if (!prof?.vorn) figurHier(); plank(add, [B, y - 6], d, 6); if (prof?.vorn) figurHier();
-  if (ente !== null) setz(add, '<path d="M-16-6Q-14 8 2 8Q18 8 20-8Q12-4 4-6Q-2-10-6-10Z" fill="#f7c600" stroke="#3b2c21" stroke-width="1.5"/><circle cx="-9" cy="-14" r="8" fill="#f7c600" stroke="#3b2c21" stroke-width="1.5"/><path d="M-16-15l-9 3l9 3z" fill="#e8730c"/><circle cx="-11" cy="-16" r="1.6"/>', ente, W + 7, 1, 0, -1);
-  add(el("path", { d: `M${l + 2} ${W}Q${l + 12} ${y + tief} ${l + 50} ${y + tief}H${r - 50}Q${r - 12} ${y + tief} ${r - 2} ${W}Z`, fill: "#4a9ad0", opacity: .72 }));
-  add(el("path", { d: `M0 ${y}H${l}Q${l + 8} ${y + tief} ${l + 50} ${y + tief}H${r - 50}Q${r - 8} ${y + tief} ${r} ${y}H720V430H0Z`, fill: "#8cc36c" }));
-  for (const x of [B, C]) rechteck(add, x - 6, y - 44, 12, 54, "#7a4b2a", { rx: 3 });
-  if (spritz > 0 && spritz < 1) for (const [x, h] of [[-46, 60], [-24, 95], [0, 115], [26, 90], [48, 55]]) add(el("circle", { cx: spritz < 1 ? (prof?.nass || d[0]) + x * (.5 + spritz) : 0, cy: W - h * Math.sin(spritz * Math.PI), r: 7, fill: "#4a9ad0" }));
-  if (masse) { const z = 196; add(linie([B, z], [C, z], { stroke: FEST.a, "stroke-width": 4 })); for (const x of [B, C]) { add(linie([x, z - 13], [x, z + 13], { stroke: FEST.a, "stroke-width": 4 })); add(linie([x, z + 18], [x, y - 50], { stroke: FEST.a, "stroke-width": 2, "stroke-dasharray": "6 8" })); }
-    rechteck(add, 335, z - 20, 46, 40, "#cdeafc"); add(bunt([358, z], "?", FEST.a)); add(bunt([B + 92, y - 40], "5,8 m", "#6f431b")); }
-  if (plan) { rechteck(add, 12, 8, 404, 164, "#fffdf6", { stroke: "#8d6538", "stroke-width": 4, rx: 6 }); const n = 44, { B: P, C: Q, K } = teichPlan(52, 58, n, 120); teichOben(add, P, Q, n); for (const R of [P, Q]) add(linie(K, R, { stroke: T0, "stroke-width": 4 }));
-    for (const s of [-1, 1]) add(linie(K, [K[0] + s * 24, K[1] - 24], { stroke: FEST.rot, "stroke-width": 3 })); rechtsZeichen(add, K, [K[0] - 60, K[1] - 60], [K[0] + 60, K[1] - 60], FEST.rot, 34); add(bunt([K[0], K[1] - 66], "90°", FEST.rot)); baumOben(add, K, 17); pfosten(add, P); pfosten(add, Q); add(bunt([P[0] + 16, P[1] + 58], "3 m", T0)); add(bunt([Q[0] - 60, Q[1] + 62], "5 m", T0)); add(bunt([K[0] + 26, K[1] + 4], "Baum", "#2f7d46", "start")); }
+/* Gesichter: „fragend“ = Augen zurück zum fallenden Stab (nach hinten unten, er schaut dabei ins Maul), eine Braue hoch, schiefes Lächeln. „schaum“ = Augen halb zu, Lippen schmal */
+Object.assign(PROFFIGUR.GESICHT, (() => { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, G = "#8f8779", a = x => `<ellipse cx="${x}" cy="-115.6" rx="6.2" ry="7.6" fill="#fff" stroke="${R}" stroke-width="1.2"/><circle cx="${x + 2.9}" cy="-111.8" r="2.3" fill="#1d1a19"/>`;
+  return { fragend: a(-10.2) + a(4.6) + s("M-17-121.6l8.6-1.4M0-126.4q5.4-4.6 10.6-1", G, 3) + `<path d="M-9.6-99.6Q-1-95.6 9.6-104.4Q9-92.4-.6-91.6Q-7.6-92-9.6-99.6Z" fill="#fff" stroke="${R}" stroke-width="1.4"/>` + s("M-8.4-96.6Q-.6-93.8 8.4-99", R, .9) + s("M10.6-105.6l1.4 2.6", R, 1.4),
+    schaum: `<ellipse cx="-9.8" cy="-116" rx="4.8" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.1"/><circle cx="-9.8" cy="-114.6" r="2" fill="#1d1a19"/><ellipse cx="4" cy="-116" rx="4.8" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.1"/><circle cx="4" cy="-114.6" r="2" fill="#1d1a19"/>` + s("M-15-116.6h10M-1.2-116.6h10.4", R, 2) + s("M-8-97.6H4.6", R, 1.9) }; })());
+/* ---- Nilpferd, Blick nach links. x, y = Maulwinkel K, u = Punkte je dm, w = Öffnung in Grad. Unterkiefer 5 dm (liegt fest, 25° geneigt), Oberkiefer 3 dm (geht auf).
+   maulpunkte gibt die drei Ecken vom Dreieck: K, U (unten), O (oben), dazu a = Länge gegenüber in dm. ---- */
+const KIEFER = 25;
+function maulpunkte({ x, y, u, w }) { const r = v => v * Math.PI / 180, U = [x - 5 * u * Math.cos(r(KIEFER)), y + 5 * u * Math.sin(r(KIEFER))], O = [x - 3 * u * Math.cos(r(w - KIEFER)), y - 3 * u * Math.sin(r(w - KIEFER))]; return { K: [x, y], U, O, a: Math.hypot(U[0] - O[0], U[1] - O[1]) / u }; }
+/* innen: was im Maul ist (liegt zwischen den Kiefern). blick, lid: Auge. froh: zufriedenes Auge */
+function nilpferd({ x, y, u = 30, w = 90, blick = [-.5, .3], lid = .3, froh = false }, ...innen) {
+  const m = u / 30, G = "#9d90ae", D = "#857798", S = "#3a3046", Z = "#fffbe9", RS = "#e58c9b", R = { stroke: S, "stroke-width": 2.6, "stroke-linejoin": "round", "stroke-linecap": "round" }, P = maulpunkte({ x, y, u, w }), T = r => `translate(${x} ${y}) scale(${m}) rotate(${r})`;
+  const g = gruppe({});
+  const leib = el("g", { transform: T(0) }); leib.append(flaeche("M60 90V176H96V90ZM186 90V176H222V90Z", D, R), flaeche("M-4-20Q30-72 110-74Q250-76 256 40Q256 132 150 136H70Q14 132-6 84Q-18 40-4-20Z", G, R), flaeche("M22 100V178H60V108ZM140 110V178H178V108Z", G, R)); for (const X of [26, 38, 50, 144, 156, 168]) leib.append(zug(`M${X} 177v-6`, S, 2)); g.append(leib);
+  // Rachen
+  const q = v => [v[0] * .9 + x * .1, v[1] * .9 + y * .1]; if (w > 30) g.append(flaeche(`M${q(P.U)}Q${x - 26 * m} ${y - 8 * m} ${q(P.O)}L${x + 12 * m} ${y - 6 * m}L${x + 6 * m} ${y + 16 * m}Z`, "#a8455c", R));
+  const oben = el("g", { transform: T(w - KIEFER) }), unten = el("g", { transform: T(-KIEFER) }), zahnU = (X, h, b) => flaeche(`M${X - b} 6V${-h + b}Q${X - b} ${-h} ${X} ${-h}Q${X + b} ${-h} ${X + b} ${-h + b}V6Z`, Z, { ...R, "stroke-width": 2 }), zahnO = (X, h, b) => flaeche(`M${X - b} -6V${h - b}Q${X - b} ${h} ${X} ${h}Q${X + b} ${h} ${X + b} ${h - b}V-6Z`, Z, { ...R, "stroke-width": 2 });
+  oben.append(zahnO(-72, 13, 6), zahnO(-54, 9, 5), zahnO(-39, 9, 5), flaeche("M22 14L2 1H-86Q-108-4-108-28Q-106-56-76-58Q-54-58-44-44Q-26-62 4-60Q46-54 50 6Z", G, R), zug("M2 1H-86", RS, 5), el("ellipse", { cx: -84, cy: -44, rx: 4.5, ry: 7, fill: S, transform: "rotate(-30 -84 -44)" }), el("ellipse", { cx: -98, cy: -28, rx: 4, ry: 6.5, fill: S, transform: "rotate(-20 -98 -28)" }));
+  const kopf = el("g", { transform: T(w - KIEFER) }); kopf.append(flaeche("M24-48Q22-78 38-76Q50-66 38-40Z", G, R), flaeche("M29-55Q29-70 37-69Q43-62 36-50Z", RS, { opacity: .8 }));
+  const a = el("g", { transform: `translate(-15 -59) rotate(${KIEFER - w})` }); a.append(el("circle", { r: 15, fill: G, ...R })); if (froh) a.append(zug("M-9 2Q0-9 9 2", S, 3)); else a.append(el("circle", { r: 9.5, fill: "#fff", stroke: S, "stroke-width": 1.8 }), el("circle", { cx: blick[0] * 5, cy: blick[1] * 5, r: 4, fill: "#1d1a19" }), flaeche(`M-9.8 0Q-9.8 -10 0 -10Q9.8 -10 9.8 0L9.8 ${-9.6 + 19 * lid}H-9.8Z`, D, { stroke: S, "stroke-width": 1.6 })); kopf.append(a);
+  unten.append(zahnU(-131, 17, 7), zahnU(-112, 10, 5), flaeche("M-4 6V-2H-136Q-158-4-160 16Q-160 48-124 52Q-60 60 8 62Q36 50 26 14Z", G, R), zug("M-2-1H-138", RS, 6), flaeche("M-6-3Q-30-15-62-11Q-92-9-98-3Z", "#f2a5b1", { ...R, "stroke-width": 2 }));
+  const im = gruppe({}, ...innen); if (w > 60) g.append(oben, im, unten); else g.append(im, unten, oben); g.append(el("circle", { cx: x + 33 * m, cy: y + 11 * m, r: 29 * m, fill: G }), kopf); return g;
 }
-async function szeneBrett(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = (t, wo) => { blase.textContent = "Professor Daumen: " + t; blase.style.setProperty("--spitze", wo / 720); blase.hidden = false; };
-  blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen zeichnet einen Plan: vom Baum 3 Meter zum linken Pfosten und 5 Meter zum rechten. Am Baum zeichnet er einen rechten Winkel ein. Er lässt ein 5,8 Meter langes Brett über den Teich kippen. Es endet im Wasser. Er geht darauf und rutscht in den Teich."></svg>';
-  const svg = ziel.firstChild, { B, y } = SEITE, tief = -7.4, drin = 440, ende = { brett: tief, masse: true, prof: { h: ["sitzt", { gesicht: "verlegen" }], x: drin, y: y + 32, ente: true, vorn: true } };
-  const steht = (h, x = B - 40) => ({ h, x, y });
-  if (ruhig) { teichSeite(svg, { ...ende, plan: true }); sag("„Der Teich war gestern schmaler.“", drin); return fertig(); }
-  planBild(svg, { stufe: 0 }); sag("„Drei Meter hierhin, fünf Meter dorthin.“", 630); await warte(2400); if (alt()) return;
-  planBild(svg, { stufe: 1 }); sag("„Da ist eine Ecke. Also 90°.“", 630); await warte(2300); if (alt()) return;
-  planBild(svg, { stufe: 2 }); await warte(1900); if (alt()) return;
-  const hoch = { arm: [96, 100], arm2: [70, 96] };
-  teichSeite(svg, { brett: 90, prof: steht(["steht", hoch]) }); sag("„Das Brett passt genau.“", B - 40); await warte(1500); if (alt()) return;
-  await gleiten(1000, u => teichSeite(svg, { brett: 90 - 91.5 * u * u, prof: steht(["steht", hoch]) }), alt); if (alt()) return;
-  blase.hidden = true; await gleiten(700, u => teichSeite(svg, { brett: -1.5 - Math.sin(u * 6) * (1 - u), spritz: Math.max(u, .01), prof: steht(["steht", { gesicht: "erschrocken" }]) }), alt); if (alt()) return;
-  await warte(500); if (alt()) return;
-  const auf = (x, w) => y - 12 + (x - B) * Math.tan(-w * RAD);
-  await gleiten(1700, u => { const x = B - 40 + 190 * u, w = -1.5 - 3 * u; teichSeite(svg, { brett: w, prof: { h: ["steht", { schritt: x / 9 }], x, y: x > B ? auf(x, w) : y, vorn: true } }); }, alt); if (alt()) return;
-  await gleiten(800, u => { const x = B + 150 + (drin - B - 150) * u, w = -4.5 + (tief + 4.5) * u; teichSeite(svg, { brett: w, spritz: Math.max(0, u * 1.6 - .6), prof: { h: ["sitzt", { gesicht: "erschrocken", arm: [150, 170], arm2: [-150, -170] }], x, y: auf(x, w) + (y + 32 - auf(drin, tief)) * u, vorn: true, nass: x } }); }, alt); if (alt()) return;
-  teichSeite(svg, ende); sag("„Der Teich war gestern schmaler.“", drin); await warte(2000); if (!alt()) { teichSeite(svg, { ...ende, plan: true }); fertig(); inSicht($("zwischen")); }
+/* Das Dreieck im Maul: beide Kiefer als Linien mit Länge. winkel: "rechts" (rechter Winkel) oder "bogen" (nur Bogen, ohne Zahl) */
+function mauldreieck({ x, y, u, w, winkel, zahlen = true }) {
+  const P = maulpunkte({ x, y, u, w }), g = gruppe({}), r = u * .95, l = (A, B) => [linie(A, B, { stroke: "#fff", "stroke-width": 7 }), linie(A, B, { stroke: "#24221f", "stroke-width": 4 })]; g.append(...l(P.K, P.U), ...l(P.K, P.O));
+  if (winkel) { const e = (A, q) => [x + (A[0] - x) * q / Math.hypot(A[0] - x, A[1] - y), y + (A[1] - y) * q / Math.hypot(A[0] - x, A[1] - y)], a = e(P.U, r), b = e(P.O, r), d = `M${a}A${r} ${r} 0 0 1 ${b}`; g.append(zug(d, "#fff", 7), zug(d, "#c22a22", 4)); if (winkel === "rechts") { const p = [x + (a[0] + b[0] - 2 * x) * .4, y + (a[1] + b[1] - 2 * y) * .4]; g.append(el("circle", { cx: p[0], cy: p[1], r: u * .13, fill: "#c22a22" })); } }
+  const t = (X, Y, s) => [kasten(X - 27, Y - 12, 54, 24, "#fff", { rx: 5, stroke: "#24221f", "stroke-width": 1.8 }), schrift2(X, Y + .5, s, 17)]; if (zahlen) g.append(...t((x + P.U[0]) / 2 + u * .5, (y + P.U[1]) / 2 + u * .95, "5 dm"), ...t(...(q => [x + (P.O[0] - x) * .74 + q[0], y + (P.O[1] - y) * .74 + q[1]])([(y - P.O[1]) / 3 * .98 + 6, (P.O[0] - x) / 3 * .98]), "3 dm")); return g;
 }
-/* Selbst probieren: Der rechte Weg liegt fest, der linke dreht sich um den Baum. Das Brett zeigt vom linken Pfosten zum rechten. */
+/* Holzstab von A nach B, text: Länge auf einem Schild daran */
+const holzstab = (A, B, text, d = 9, ab = [0, 0]) => gruppe({}, linie(A, B, { stroke: "#5c3a18", "stroke-width": d }), linie(A, B, { stroke: "#d6a163", "stroke-width": d - 3.6 }), ...(text ? [kasten((A[0] + B[0]) / 2 + ab[0] - 34, (A[1] + B[1]) / 2 + ab[1] - 12, 68, 24, "#fff7e6", { rx: 5, stroke: "#5c3a18", "stroke-width": 2 }), schrift2((A[0] + B[0]) / 2 + ab[0], (A[1] + B[1]) / 2 + ab[1] + .5, text, 17)] : []));
+/* Zahnbürste, x, y = wo die Hand greift, w: Drehung, Borsten nach links. */
+const zahnbuerste = (x, y, w = 0, m = 1) => gruppe({ transform: `translate(${x} ${y}) rotate(${w}) scale(${m})` }, zug("M0 16V-34", "#1259a8", 6), kasten(-4, -58, 8, 26, "#1259a8", { rx: 3 }), flaeche("M-4-57H-15V-34H-4Z", "#fff", { stroke: "#24221f", "stroke-width": 1.6 }), zug("M-4-49H-14M-4-42H-14", "#8fc7e8", 1.6));
+const schaum = (...p) => gruppe({}, ...p.map(([x, y, r]) => el("circle", { cx: x, cy: y, r, fill: "#fff", stroke: "#8fb9cf", "stroke-width": 1.5 })), ...p.map(([x, y, r]) => el("circle", { cx: x - r * .3, cy: y - r * .3, r: r * .25, fill: "#d3ecf7" })));
+/* Säge, Blatt nach links */
+const saege = (x, y, w = 0, m = 1) => gruppe({ transform: `translate(${x} ${y}) rotate(${w}) scale(${m})` }, flaeche("M0-8L-56-2V3L-50 7L-44 3L-38 7L-32 4L-26 8L-20 5L-14 9L-8 6L0 10Z", "#c9d2da", { stroke: "#24221f", "stroke-width": 1.6, "stroke-linejoin": "round" }), flaeche("M-2-11H12Q20-10 20 2Q18 13 8 13H-2Z", "#a86b32", { stroke: "#24221f", "stroke-width": 1.8 }), el("ellipse", { cx: 9, cy: 1, rx: 4.5, ry: 5.5, fill: "#fff" }));
+
+/* ---- Wahre Größe: Der Kopf vom Professor ist mit Haaren rund 3 dm breit. Man sieht ihn nur bis zum Gürtel, der Rest ist hinter der Theke.
+   kopf: [x, y] Mitte vom Kopf, u: Punkte je dm wie beim Nilpferd, beuge: so weit lehnt er sich nach rechts ins Maul ---- */
+function zahnarzt({ kopf, u, beuge = 40, ...p }) { const gr = 7 * u, m = gr / 160, r = beuge * Math.PI / 180, hx = kopf[0] - 74 * m * Math.sin(r), hy = kopf[1] + 74 * m * Math.cos(r); return gebueckt({ x: hx, y: hy + 46 * m, gr, beuge, spiegel: true, ...p }); }
+const theke6 = (y, h = 260 - y) => gruppe({}, kasten(-4, y, 398, h + 4, "#f4f8fa", { stroke: "#5d7685", "stroke-width": 2.5 }), kasten(-4, y, 398, 7, "#b8cfd8", { stroke: "#5d7685", "stroke-width": 1.5 }));
+/* Wo der Oberkiefer bei 90° war: blasser gestrichelter Umriss. nurWinkel: nur die alte Kante */
+function altmaul({ x, y, u, nurWinkel = false }) {
+  const m = u / 30, P = maulpunkte({ x, y, u, w: 90 }), g = gruppe({});
+  if (!nurWinkel) g.append(el("path", { d: "M2 1H-86Q-108-4-108-28Q-106-56-76-58Q-54-58-44-44Q-26-62 4-60", fill: "#9d90ae", "fill-opacity": .18, stroke: "#3a3046", "stroke-width": 2, "stroke-dasharray": "6 5", opacity: .75, transform: `translate(${x} ${y}) scale(${m}) rotate(${90 - KIEFER})` }));
+  g.append(zug(`M${P.K}L${P.O}`, "#fff", 6, { opacity: .7 }), zug(`M${P.K}L${P.O}`, "#24221f", 3.4, { "stroke-dasharray": "7 6", opacity: .8 })); return g;
+}
+const gradschild = (x, y, t = "90°") => gruppe({}, kasten(x - 21, y - 12, 42, 24, "#fff", { rx: 5, stroke: "#c22a22", "stroke-width": 2 }), schrift2(x, y + .5, t, 17, "#c22a22"));
+  function denkblase({ x, y, b, h, kopf, op = 1 }, ...t) { const g = gruppe({ opacity: op }); gedankenblase(e => g.append(gruppe({ transform: "scale(.5)" }, e)), { x: 2 * x, y: 2 * y, b: 2 * b, h: 2 * h, kopf: kopf.map(v => 2 * v) }); g.append(...t); return g; }
+  const mix = (a, b, u) => a + (b - a) * u, mix2 = (p, q, u) => [mix(p[0], q[0], u), mix(p[1], q[1], u)], entlang = (A, B, l) => mix2(A, B, l / Math.hypot(B[0] - A[0], B[1] - A[1])), blass = (op, ...t) => gruppe({ opacity: op }, ...t);
+  /* Punkt in der Mitte vom Maul, q dm vom Maulwinkel */
+  const innen = (N, q) => { const r = (N.w / 2 - KIEFER) * Math.PI / 180; return [N.x - q * N.u * Math.cos(r), N.y - q * N.u * Math.sin(r)]; };
+  const schildchen = (x, y, t = "5,8 dm") => gruppe({}, kasten(x - 34, y - 12, 68, 24, "#fff7e6", { rx: 5, stroke: "#5c3a18", "stroke-width": 2 }), schrift2(x, y + .5, t, 17));
+  const praxis = () => { const g = gruppe({}, kasten(0, 0, 390, 300, "#dcf1ee")); for (let i = 1; i < 10; i++) g.append(linie([i * 40, 0], [i * 40, 214], { stroke: "#c4e2de", "stroke-width": 1.5 })); for (let i = 1; i < 6; i++) g.append(linie([0, i * 40], [390, i * 40], { stroke: "#c4e2de", "stroke-width": 1.5 })); g.append(kasten(0, 214, 390, 90, "#b8cfd8")); return g; };
+  const endchen = (N, o = {}) => badeente({ x: N.x + 2.5 * N.u, y: N.y - 2.1 * N.u, m: N.u * .021, blick: [-.8, .7], lid: .25, ...o });
+  const arzt = o => { const g = zahnarzt(o); g.classList.add("prof-da"); return g; }, lager = {};
+  /* hoch: Höhe vom Bild in Punkten der 720er-Breite */
+  function buehne(svg, hoch = 552) { svg.setAttribute("viewBox", `0 0 720 ${hoch}`); const g = gruppe({ transform: `scale(${720 / 390})` }), add = e => (g.append(e), e); svg.replaceChildren(g); add(svg.wand ||= praxis()); return add; }
+  const M0 = { x: 292, y: 120, u: 26, w: 90 }, IN = { x: 284, y: 132, u: 30, w: 90 };
+  const tafel = (o1, o2) => { const p = maulpunkte({ x: 134, y: 48, u: 12, w: 90 }), W = (A, B) => linie(A, B, { stroke: "#fff", "stroke-width": 3.5 }); return gruppe({ opacity: o1 }, kasten(8, 5, 190, 76, "#2c5446", { rx: 5, stroke: "#8a5a32", "stroke-width": 6 }), W(p.K, p.U), W(p.K, p.O), linie(p.U, p.O, { stroke: "#ffd84a", "stroke-width": 4 }), zug("M120.4 54.3A15 15 0 0 1 127.7 34.4", "#ff8f80", 3), el("circle", { cx: 126.4, cy: 45.6, r: 2.2, fill: "#ff8f80" }), schrift2(161, 50, "90°", 18, "#ff8f80"), gruppe({ opacity: o2 }, schrift2(62, 32, "5,8 dm", 18, "#ffd84a"))); };
+  return {
+    LANG,
+    frage(svg, op1, op2) { // Ein Stab soll das Maul offen halten. Wie lang?
+      const add = buehne(svg); add(nilpferd({ ...M0, blick: [-.8, .4] })); add(blass(op1, mauldreieck(M0))); add(endchen(M0)); add(arzt({ kopf: [76, 146], u: 26, beuge: 0, gesicht: "augenhoch", greift: [122, 170] })); add(zahnbuerste(123, 166, 12, 1)); add(theke6(TH, 90)); if (!op2) return;
+      const v = el("svg", { x: 34, y: 8, width: 170, height: 84, viewBox: "0 0 170 84", style: "clip-path:ellipse(82px 46px at 78px 42px)" }), N = { x: 100, y: 48, u: 13, w: 90 }, p = maulpunkte(N); v.append(nilpferd({ ...N, blick: [-.8, .4] }), linie(p.U, p.O, { stroke: "#fff", "stroke-width": 8 }), linie(p.U, p.O, { stroke: LILA, "stroke-width": 5, "stroke-dasharray": "7 5" }), schrift2(30, 26, "? dm", 18, LILA));
+      add(denkblase({ x: 14, y: 0, b: 206, h: 98, kopf: [92, 106], op: op2 }, v));
+    },
+    saegen(svg, t) { // Er zeichnet einen rechten Winkel hinein und sägt 5,8 dm
+      const add = buehne(svg), w = weich(t, 150, 350), z = t > 1300 && t < 2350 ? Math.sin(t / 55) * 12 : 0, ab = weich(t, 2350, 300); add(nilpferd({ ...M0, blick: [-.9, .6], lid: .2 })); add(mauldreieck(M0)); add(blass(w, mauldreieck({ ...M0, winkel: "rechts" }), gradschild(M0.x + 24, M0.y + 14))); add(endchen(M0)); if (t > 600) add(tafel(weich(t, 600, 250), weich(t, 950, 250)));
+      add(arzt({ kopf: [66, 144], u: 26, beuge: 0, greift: [118, 190 + z], gesicht: t > 2350 ? "stolz" : "freundlich" })); add(theke6(TH, 90)); add(holzstab([10, 212], [10 + LANG * 26, 212])); if (ab < 1) add(blass(1 - ab, holzstab([10 + LANG * 26 + 3 + 14 * ab, 212 + 26 * ab], [196 + 14 * ab, 212 + 34 * ab]))); if (t < 2400) add(saege(10 + LANG * 26 - 36, 192 + z, 82, .9)); add(holzstab([10, 212], [114, 212]));
+    },
+    passt(svg, t) { // Der Stab klickt ein, er steckt den Kopf hinein
+      const add = buehne(svg), p = maulpunkte(IN), k = innen(IN, 1.6), e = weich(t, 0, 320), v = [-46 * (1 - e), 12 * (1 - e)], w = weich(t, 550, 450), K = mix2([k[0] - 105, k[1] + 6], k, w), r = t > 320 && t < 520 ? Math.sin(t / 14) * 1.6 : 0, H = mix2([K[0] + 40, K[1] + 50], [k[0] + 14, k[1] + 55], w);
+      add(nilpferd({ ...IN, blick: [-.6, .8] }, arzt({ kopf: K, u: 30, beuge: mix(8, 40, w), gesicht: "stolz", greift: H }), zahnbuerste(H[0] + 2, H[1], 62, .75), holzstab([p.U[0] + v[0] + r, p.U[1] + v[1]], [p.O[0] + v[0] + r, p.O[1] + v[1]], null, 10))); add(mauldreieck({ ...IN, winkel: "rechts", zahlen: false })); add(gradschild(IN.x + 30, IN.y + 18)); add(endchen(IN)); add(theke6(TH, 90)); add(schildchen((p.U[0] + p.O[0]) / 2 - 42 + v[0], (p.U[1] + p.O[1]) / 2 - 24 + v[1]));
+    },
+    putzt(svg, t) { // Dem Nilpferd gefällt es, das Maul geht weiter auf. Der Unterkiefer liegt still
+      const add = buehne(svg), auf = weich(t, 550, 1300), N = { ...IN, w: 90 + 17 * auf }, p = maulpunkte(N), k = innen(IN, 1.6), b = Math.sin(t / 60) * 6, s = weich(t, 150, 900);
+      add(nilpferd({ ...N, froh: t > 350, blick: [-.6, .8] }, arzt({ kopf: k, u: 30, greift: [k[0] + 14 + b, k[1] + 55 - b * .5], gesicht: "freundlich" }), zahnbuerste(k[0] + 16 + b, k[1] + 55 - b * .5, 62, .75), holzstab(p.U, entlang(p.U, p.O, LANG * 30), null, 10), schaum(...[[54, 38, 7], [42, 46, 8], [62, 48, 6], [30, 34, 5]].map(([x, y, r]) => [k[0] + x + b * .3, k[1] + y, r * s + .1])))); add(altmaul(IN)); add(endchen(IN)); add(theke6(TH, 90)); if (auf > .05) add(blass(Math.min(1, auf * 3), kreispfeil(IN.x, IN.y, 121, -44, mix(-36, -2, auf), ROT, 5)));
+    },
+    faellt(svg, t) { // Der Stab fällt draußen herunter, er schaut ihm nach
+      const add = buehne(svg), N = { x: 338, y: 146, u: 48, w: 120 }, k = innen(N, 2.3), f = Math.max(0, t - 250) / 750, y = 330 * f * f - 60, z = 2.5 * Math.sin(t / 130); add(nilpferd({ ...N, froh: true }, altmaul({ ...N, nurWinkel: true }), arzt({ kopf: k, u: 48, gesicht: t > 620 ? "fragend" : "stolz", greift: [k[0] - 100, k[1] + 14 + (t > 900 ? z : 0)] }), zahnbuerste(k[0] - 101, k[1] + 12 + (t > 900 ? z : 0), -14, 1.15)));
+      if (f < 1.3) { const g = gruppe({ transform: `rotate(${mix(16, -6, Math.min(f, 1))} 40 ${y})` }, holzstab([24, y - 74], [56, y + 74], null, 13), schildchen(42, y - 20)); add(g); } add(theke6(236, 70)); const r = Math.max(0, Math.min(1, (t - 1050) / 300)); if (r > 0 && r < 1) add(zug("M22 228l-10-13M44 226V210M66 228l10-13", D, 3, { opacity: 1 - r }));
+    },
+    zu(svg, t) { // Das Maul geht sanft zu, die Bürste winkt
+      const add = buehne(svg), w = mix(78, 24, weich(t, 0, 550)), N = { x: 284, y: 128, u: 34, w }, z = t > 350 ? Math.sin((t - 350) / 75) : 0, H = [84 + 11 * z, 84 - 2 * Math.abs(z)]; add(nilpferd({ ...N, froh: true }, arzt({ kopf: [226, 136], u: 34, beuge: 62, greift2: H, greift: [104, 206] }))); add(zahnbuerste(H[0], H[1] - 4, -8 + 14 * z, 1)); if (t > 500) for (const d of ["M50 44q-8 10-4 22", "M38 42q-9 14-3 28", "M118 40q8 10 4 22", "M130 38q9 14 3 28"]) add(zug(d, D, 3));
+      add(badeente({ x: 236, y: 76 - 34 * (w - 24) / 54, m: .74, blick: [-.9, .8], lid: .15 })); add(theke6(TH, 90)); add(holzstab([190, 236], [190 + LANG * 34, 236], null, 9));
+    },
+    schaumig(svg, t) { // Es geht wieder auf: der Kopf voller Schaum
+      const add = buehne(svg), N = { x: 318, y: 160, u: 40, w: mix(62, 120, weich(t, 0, 450)) }, k = innen({ ...N, w: 120 }, 2.5), [X, Y] = k, q = 1 + .03 * Math.sin(t / 110);
+      add(nilpferd({ ...N, froh: true }, arzt({ kopf: k, u: 40, beuge: 34, gesicht: "schaum" }), schaum(...[[-44, -20, 16], [-50, 6, 15], [-42, 30, 13], [44, -22, 14], [-28, -42, 19], [30, -40, 17], [0, -50, 21], [-22, 46, 11], [2, 50, 12], [22, 44, 9], [66, 40, 12], [86, 50, 9], [58, 56, 8]].map(([a, c, r]) => [X + a, Y + c, r * q])))); add(badeente({ x: X, y: Y - 62 - 2 * Math.sin(t / 110), m: .74, blick: [.5, .9], lid: .3 })); add(theke6(234, 70));
+    },
+    schluss(svg, op = 1) { // Der Stab ist zu kurz. Wie lang muss er sein?
+      const add = buehne(svg), N = { x: 262, y: 128, u: 34, w: 120 }, p = maulpunkte(N), E = entlang(p.U, p.O, LANG * 34), n = [-.63 * 36, -.77 * 36], v = (A, q = 1) => [A[0] + n[0] * q, A[1] + n[1] * q]; add(nilpferd({ ...N, blick: [-.8, .5] }, altmaul({ ...N, nurWinkel: true }))); add(mauldreieck({ ...N, winkel: "bogen" })); add(linie(p.U, p.O, { stroke: "#fff", "stroke-width": 7 })); add(linie(E, p.O, { stroke: LILA, "stroke-width": 5, "stroke-dasharray": "6 6" })); add(endchen(N, { x: 366, y: 50 })); add(theke6(TH + 8, 90)); add(holzstab(p.U, E, "5,8 dm", 10, [0, 4]));
+      const g = blass(op, linie(v(p.U), v(p.O), { stroke: LILA, "stroke-width": 4, "stroke-dasharray": "3 7" }), schrift2(104, 50, "? dm", 36, LILA)); for (const A of [p.U, p.O]) g.append(linie(v(A, .75), v(A, 1.25), { stroke: LILA, "stroke-width": 4 })); add(g);
+    },
+    /* Selbst probieren: Der Stab beginnt an der unteren Spitze und zeigt zur oberen */
+    probe(svg, w) {
+      const add = buehne(svg, 430), N = { x: 252, y: 140, u: 30, w }, p = maulpunkte(N), a = p.a, E = entlang(p.U, p.O, LANG * 30); add(nilpferd({ ...N, blick: [-.8, .5] })); add(endchen(N, { x: 352, y: 72 })); add(theke6(214, 30)); add(mauldreieck({ ...N, winkel: w === 90 ? "rechts" : "bogen" })); if (a > LANG + .02) { add(linie(E, p.O, { stroke: "#fff", "stroke-width": 7 })); add(linie(E, p.O, { stroke: FEST.rot, "stroke-width": 4.5, "stroke-dasharray": "2 6" })); } add(holzstab(p.U, E, null, 9)); add(schildchen((p.U[0] + E[0]) / 2 - 44, (p.U[1] + E[1]) / 2 - 20)); add(gradschild(N.x + 32, N.y + 18, w + "°"));
+    },
+    /* Ende: Gesucht ist a, der Abstand der Spitzen */
+    aufgabe(svg, t) {
+      const add = buehne(svg, 390), N = { x: 262, y: 124, u: 29, w: 120 }, p = maulpunkte(N); add(nilpferd({ ...N, blick: [-.8, .5] })); add(endchen(N, { x: 360, y: 58 })); add(theke6(195, 30)); add(mauldreieck({ ...N, winkel: "bogen" })); add(linie(p.U, p.O, { stroke: "#fff", "stroke-width": 7 })); add(linie(p.U, p.O, { stroke: FEST.a, "stroke-width": 4.5, "stroke-dasharray": "8 6", "data-s": "a" })); add(gradschild(N.x + 32, N.y + 18, "120°")); add(schrift2(128, 82, t, 22, FEST.a));
+    },
+    heil(svg, t, mitProf = true) { // Der 7 dm lange Stab hält
+      const add = buehne(svg, 390), N = { x: 286, y: 128, u: 27, w: 120 }, p = maulpunkte(N), k = innen(N, 1.75), e = weich(t, 0, 400), v = [-50 * (1 - e), 0], w = weich(t, 700, 600), K = mix2([k[0] - 110, k[1] + 14], k, w), b = w === 1 && t < 4400 ? Math.sin(t / 65) * 6 : 0, H = mix2([K[0] + 36, K[1] + 46], [k[0] + 14, k[1] + 48], w), s = weich(t, 1400, 1500);
+      add(nilpferd({ ...N, froh: t > 1300, blick: [-.8, .5] }, ...(mitProf ? [arzt({ kopf: K, u: 27, beuge: mix(8, 38, w), gesicht: "stolz", greift: [H[0] + b, H[1] - b * .5] }), zahnbuerste(H[0] + 2 + b, H[1] - b * .5, 62, .7), schaum(...[[48, 36, 7], [38, 43, 7], [57, 44, 5], [28, 33, 5]].map(([x, y, r]) => [k[0] + x, k[1] + y, r * s + .1]))] : []), holzstab([p.U[0] + v[0], p.U[1]], [p.O[0] + v[0], p.O[1]], null, 9))); add(endchen(N, { x: 366, y: 62 })); add(theke6(195, 30)); add(schildchen(mix(p.U[0], p.O[0], .3) - 44 + v[0], mix(p.U[1], p.O[1], .3) - 8, "7 dm"));
+    }
+  };
+})();
+async function szeneStab(ziel, blase, fertig = () => {}) {
+  const nr = ++filmLauf, alt = () => nr !== filmLauf; blase.hidden = true;
+  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen zeichnet in das offene Maul eines Nilpferds einen rechten Winkel ein und sägt einen 5,8 Dezimeter langen Stab. Der Stab passt. Beim Putzen geht das Maul weiter auf, und der Stab fällt heraus. Am Ende ist sein Kopf voller Schaum. Das Schlussbild zeigt: Der Stab ist zu kurz, die gesuchte Länge hat ein Fragezeichen."></svg>'; const svg = ziel.firstChild;
+  if (ruhig) { maul.schluss(svg); return fertig(); }
+  const lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const v = Math.min(Math.max(t - t0, 0), ms); f(v); v < ms && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
+  for (const [ms, f] of [[3000, t => maul.frage(svg, weich(t, 200, 300), weich(t, 700, 250))], [2800, t => maul.saegen(svg, t)], [1700, t => maul.passt(svg, t)], [2200, t => maul.putzt(svg, t)], [2600, t => maul.faellt(svg, t)], [1300, t => maul.zu(svg, t)], [1500, t => maul.schaumig(svg, t)], [1700, t => maul.schluss(svg, weich(t, 150, 250))]]) { await lauf(ms, f); if (alt()) return; }
+  fertig(); inSicht($("zwischen"));
+}
 $("ecke").oninput = () => {
-  const w = +$("ecke").value, add = leer("b1", 430), m = 72, K = [262, 356], C = [K[0] + 5 * m * cos(14), K[1] - 5 * m * sin(14)], B = [K[0] + 3 * m * cos(w + 14), K[1] - 3 * m * sin(w + 14)], t = $("ecke-text"), ja = w === 90, a = Math.sqrt(34 - 30 * cos(w)), E = mitte(B, C, Math.sqrt(34) / a);
-  rechteck(add, 0, 0, 720, 430, "#8cc36c"); if (a > Math.sqrt(34) + .02) add(linie(E, C, { stroke: FEST.rot, "stroke-width": 5, "stroke-dasharray": "3 11" })); plank(add, B, E);
-  add(linie(K, B, { stroke: "#fff", "stroke-width": 9 })); add(linie(K, C, { stroke: "#fff", "stroke-width": 9 })); add(linie(K, B, { stroke: T0, "stroke-width": 5 })); add(linie(K, C, { stroke: T0, "stroke-width": 5 }));
-  if (ja) rechtsZeichen(add, K, B, C, FEST.rot, 48); else bogen(add, K, C, B, { r: 58, farbe: FEST.rot, hell: true }); const wm = w / 2 + 14; add(bunt([K[0] + 90 * cos(wm), K[1] - 90 * sin(wm)], w + "°", FEST.rot));
-  baumOben(add, K, 30); pfosten(add, B); pfosten(add, C); const q = mitte(K, B, .55); add(bunt([q[0] - 24 - 20 * sin(w + 14), q[1] + 26 * (1 - sin(w + 14))], "3 m", T0, "end")); add(bunt([K[0] + 200, K[1] - 10], "5 m", T0));
+  const w = +$("ecke").value, t = $("ecke-text"), ja = w === 90; maul.probe($("b1"), w);
   $("ecke").setAttribute("aria-valuetext", w + " Grad"); t.classList.toggle("gut", ja);
-  t.textContent = ja ? "Passt. Das Brett reicht nur, wenn am Baum 90° sind. Pythagoras gilt also nur beim rechten Winkel. Am Teich sind es aber 120°." : w > 90 ? `${w}°: Das Brett ist zu kurz.` : `${w}°: Das Brett ist zu lang.`;
+  t.textContent = ja ? "Passt. Der Stab reicht nur, wenn im Maul 90° sind. Pythagoras gilt also nur beim rechten Winkel. Das Maul geht aber weiter auf, bis 120°." : w > 90 ? `${w}°: Der Stab ist zu kurz.` : `${w}°: Der Stab ist zu lang.`;
 };
-$("ecke").onchange = () => { if (+$("ecke").value === 90) fertigMit($("brett-1")); };
+$("ecke").onchange = () => { if (+$("ecke").value === 90) fertigMit($("stab-1")); };
 $("ecke").oninput();
-beimZeigen["brett-1"] = einmal(filmBuehne($("brett-1"), szeneBrett));
+beimZeigen["stab-1"] = einmal(filmBuehne($("stab-1"), szeneStab));
 
 /* Ein rechter Winkel aus Pappe wird an jede Ecke gelegt. Er passt nirgends. */
 const D2 = loes({ c: 10 }, { a: 50, b: 60 }), b2 = t => {
@@ -533,7 +613,7 @@ beimZeigen.ueben = einmal(() => ueben());
 window.pruefLoesung = () => fig.l; // für tools/pruefen.mjs
 
 /* ---------- Erwisch ihn ---------- */
-/* Von oben: Haus unten, zwei Pfosten, ein kleiner Teich dazwischen. Gemessen wird von einem Punkt an der Hauswand. Der Professor steht wie im Film neben seinem Plan. */
+/* Von oben: Haus unten, zwei Pfosten, ein kleiner Teich dazwischen. Gemessen wird von einem Punkt an der Hauswand. Der Professor steht neben seinem Plan. */
 function leine(id, t, prof, nah = 0) {
   const add = leer(id, 430), m = 50, H = [prof ? 236 : 330, 392], w0 = 72, C = [H[0] + 7 * m * cos(w0), H[1] - 7 * m * sin(w0)], B = [H[0] + 6 * m * cos(w0 + 40), H[1] - 6 * m * sin(w0 + 40)];
   rechteck(add, 0, 0, 720, 430, prof ? "#cdeafc" : "#b5d99a"); if (prof) { rechteck(add, 0, 372, 720, 60, "#8cc36c"); rechteck(add, 14, 10, 500, 410, "#fffdf6", { stroke: "#8d6538", "stroke-width": 4, rx: 6 }); }
@@ -552,23 +632,19 @@ aufgabe($("a-erwisch"), { frage: "Wie lang muss die Wäscheleine sein? Runde auf
   sonst: "Rechne zuerst 84 · cos 40°. Zieh das Ergebnis von 85 ab. Dann die Wurzel.", hilfen: ["a² = 85 − 84 · cos 40°. Rechne zuerst das Mal: 84 · cos 40° ≈ 64,3.", "85 − 64,3 = 20,7. Das ist a².", "√20,7 = 4,54…, gerundet 4,5."] });
 
 /* ---------- Ende ---------- */
-function teichFrage(t) {
-  const add = leer("x1", 390), m = 76, { B, C, K } = teichPlan(94, 118, m, 120); rechteck(add, 0, 0, 720, 390, "#8cc36c"); teichOben(add, B, C, m);
-  add(linie(B, C, { stroke: FEST.a, "stroke-width": 6, "stroke-dasharray": "14 9", "data-s": "a" })); bogen(add, K, C, B, { r: 62, farbe: FEST.rot, hell: true, k: "k" }); add(bunt([K[0] + 26, K[1] - 84], "120°", FEST.rot));
-  add(linie(K, B, { stroke: T0, "stroke-width": 5 })); add(linie(K, C, { stroke: T0, "stroke-width": 5 })); baumOben(add, K, 30); pfosten(add, B); pfosten(add, C); add(bunt([B[0] + 52, B[1] + 96], "3 m", T0)); add(bunt([C[0] - 150, C[1] + 112], "5 m", T0)); add(bunt([mitte(B, C)[0], B[1] - 34], t, FEST.a));
-}
-teichFrage("a = ?");
+const maulFrage = t => maul.aufgabe($("x1"), t);
+maulFrage("a = ?");
 async function szeneHeil() {
-  const bl = $("blase-ende"), svg = $("x1"), { B, C, y } = SEITE, nr = ++filmLauf, alt = () => nr !== filmLauf; $("ende-merke").hidden = false; const ende = { lang: 7.1, brett: 0, ente: 300, prof: { h: "stolz", x: C + 74, y, s: 1 } };
-  svg.setAttribute("aria-label", "Der Teich von der Seite. Das neue Brett reicht von Pfosten zu Pfosten. Professor Daumen ist trocken hinübergegangen, eine Ente schwimmt im Teich."); svg.closest(".rahmen").classList.add("klebt");
-  if (!ruhig) { await warte(1900); if (alt()) return; await gleiten(3400, u => { const x = B - 70 + (C + 74 - B + 70) * u; teichSeite(svg, { lang: 7.1, brett: 0, ente: 300, prof: { h: ["steht", { schritt: x / 9 }], x, y: x > B && x < C + 8 ? y - 12 : y, vorn: true } }); }, alt); if (alt()) return; }
-  if (!profAn) return void teichSeite(svg, { ...ende, prof: null }); teichSeite(svg, ende); bl.textContent = "Professor Daumen: „Heute ist der Teich 7 m breit. Wie bestellt.“"; bl.hidden = false;
-  const rahmen = svg.closest(".rahmen"); if (ruhig || rahmen.querySelector(".ecke")) return; const e = document.createElement("div"); e.className = "ecke"; e.innerHTML = `<button type="button" class="rund" aria-label="Noch mal ansehen" title="Noch mal ansehen">${symbol("arrow-clockwise")}</button>`; e.firstChild.onclick = () => { bl.hidden = true; teichFrage("a = 7 m"); szeneHeil(); }; rahmen.append(e);
+  const bl = $("blase-ende"), svg = $("x1"), nr = ++filmLauf, alt = () => nr !== filmLauf; $("ende-merke").hidden = false;
+  svg.setAttribute("aria-label", "Der neue Stab ist 7 Dezimeter lang und reicht von Spitze zu Spitze. Er hält das Maul offen. Professor Daumen putzt dem Nilpferd die Zähne, das Entchen schaut zu."); svg.closest(".rahmen").classList.add("klebt");
+  if (!ruhig) { await warte(1900); if (alt()) return; const t0 = performance.now(); await new Promise(g => (function s(t) { const v = Math.min(Math.max(t - t0, 0), 4400); maul.heil(svg, v, profAn); v < 4400 && !alt() ? requestAnimationFrame(s) : g(); })(t0)); if (alt()) return; }
+  maul.heil(svg, 4400, profAn); if (!profAn) return; bl.textContent = "„Heute geht das Maul 7 dm weit auf. Wie bestellt.“"; bl.hidden = false;
+  const rahmen = svg.closest(".rahmen"); if (ruhig || rahmen.querySelector(".ecke")) return; const e = document.createElement("div"); e.className = "ecke"; e.innerHTML = `<button type="button" class="rund" aria-label="Noch mal ansehen" title="Noch mal ansehen">${symbol("arrow-clockwise")}</button>`; e.firstChild.onclick = () => { bl.hidden = true; maulFrage("a = 7 dm"); szeneHeil(); }; rahmen.append(e);
 }
-zweiSchritte("a-ende", { frage: "Die gesuchte Länge heißt a. Rechne zuerst a² aus.", einheit: "m²", wert: 49, ok: "a² = 3² + 5² − 2 · 3 · 5 · cos 120° = 34 − 30 · (−0,5) = 34 + 15 = 49.",
-  fehler: [{ wert: 34, text: "So hat der Professor gerechnet: 3² + 5² ohne Korrektur. Am Baum sind aber 120°." }, { wert: 19, text: "cos 120° ist negativ: −0,5. Minus eine negative Zahl wird plus. Die Korrektur kommt also dazu." }, { wert: -2, text: "Du hast zuerst 34 − 30 gerechnet. Der Kosinus gehört nur zur 30." }, { wert: 41.5, text: "Hast du die 2 vergessen? Die Korrektur ist 2 · 3 · 5 · cos 120°." }, { wert: 64, text: "Das ist (3 + 5)². Der Kosinussatz beginnt mit 3² + 5²." }],
+zweiSchritte("a-ende", { frage: "Die gesuchte Länge heißt a. Rechne zuerst a² aus.", einheit: "dm²", wert: 49, ok: "a² = 3² + 5² − 2 · 3 · 5 · cos 120° = 34 − 30 · (−0,5) = 34 + 15 = 49.",
+  fehler: [{ wert: 34, text: "So hat der Professor gerechnet: 3² + 5² ohne Korrektur. Im Maul sind aber 120°." }, { wert: 19, text: "cos 120° ist negativ: −0,5. Minus eine negative Zahl wird plus. Die Korrektur kommt also dazu." }, { wert: -2, text: "Du hast zuerst 34 − 30 gerechnet. Der Kosinus gehört nur zur 30." }, { wert: 41.5, text: "Hast du die 2 vergessen? Die Korrektur ist 2 · 3 · 5 · cos 120°." }, { wert: 64, text: "Das ist (3 + 5)². Der Kosinussatz beginnt mit 3² + 5²." }],
   sonst: "Setz in den Kosinussatz ein: b = 3, c = 5, α = 120°. Rechne zuerst 2 · 3 · 5 · cos 120°.", hilfen: ["Zwei Seiten und der Winkel dazwischen: Kosinussatz. a² = 3² + 5² − 2 · 3 · 5 · cos 120°.", "3² + 5² = 34. Und 30 · cos 120° = 30 · (−0,5) = −15.", "34 − (−15) = 34 + 15 = 49."] },
-{ frage: "Wie lang muss das Brett sein?", wert: 7, ok: "√49 = 7. Von Pfosten zu Pfosten sind es 7 m. Das Brett vom Professor war 5,8 m lang, also mehr als einen Meter zu kurz.", dann: () => { teichFrage("a = 7 m"); szeneHeil(); },
+{ frage: "Wie lang muss der Stab sein?", einheit: "dm", wert: 7, ok: "√49 = 7. Von Spitze zu Spitze sind es 7 dm. Der Stab vom Professor war 5,8 dm lang, also mehr als 1 dm zu kurz.", dann: () => { maulFrage("a = 7 dm"); szeneHeil(); },
   fehler: [{ wert: 49, text: "49 ist a². Für die Länge a fehlt noch die Wurzel." }, { wert: 24.5, text: "Du hast halbiert. Gesucht ist die Zahl, die mal sich selbst 49 ergibt." }], sonst: "Welche Zahl ergibt mal sich selbst 49?", hilfen: ["a² = 49. Du suchst die Zahl, die mal sich selbst 49 ergibt.", "Zieh die Wurzel: a = √49.", "7 · 7 = 49. Also 7."] });
 
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */

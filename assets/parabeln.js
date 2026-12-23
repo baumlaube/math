@@ -168,26 +168,38 @@ function wurfszene(svg, { ball = [], spur = 0, von = 0, kx = 2, kopf = 0, kipp =
 }
 const verlauf = (ms, f, alt) => new Promise(g => { if (ruhig) { f(1); return g(); } const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
 const sanft = u => u * u * (3 - 2 * u);
+/* Denkblase: Der Ball ist oben. Wo kommt er herunter? Danach sein Denkfehler: gerade nach unten */
+const WURF_BLASE = { x: 96, y: 14, b: 610, h: 344, kopf: [372, 410] };
+const halberBogen = g => { const q = []; for (let i = 0; i <= 20; i++) q.push([222 + i * 7, 104 + 190 * (1 - i / 20) ** 2]); g.append(linie([190, 304], [610, 304], { stroke: "#4f8f33", "stroke-width": 9, "stroke-linecap": "round" }), el("polyline", { points: punkte(q), fill: "none", stroke: "#1259a8", "stroke-width": 8, "stroke-linecap": "round" })); };
+const denkBall = (g, x, y) => { const b = el("g", { transform: `translate(${x} ${y})` }); b.innerHTML = '<circle r="24" fill="#e8781e" stroke="#24221f" stroke-width="4"/><path d="M-24 0H24M0-24V24M-16-17Q0 0-16 17M16-17Q0 0 16 17" fill="none" stroke="#24221f" stroke-width="3"/>'; g.append(b); };
+const woHerunter = g => { halberBogen(g); denkBall(g, 362, 104); denkText(g, 484, 200, "?", 130, DENKFRAGE); };
+const geradeHerunter = g => { halberBogen(g); const k = el("g", { transform: "translate(362 226) scale(.82)" }); k.innerHTML = KORB; g.append(k, el("path", { d: "M362 140V206M346 190l16 18l16-18", fill: "none", stroke: "#8a1660", "stroke-width": 8, "stroke-linecap": "round", "stroke-linejoin": "round" })); denkBall(g, 362, 104); };
+/* Schlussbild: seine gerade Linie und die echte Kurve */
+const vergleich = add => { gipfel(add); for (const [t, x, y, f, px] of [["ganz oben", 2, 5.42, "#24221f", 34], ["?", 4.35, 3.5, "#1259a8", 110]]) { const e = schrift([SX(x), SY(y)], t); e.style.cssText = `font-size:${px}px;font-weight:700;fill:${f};stroke:#fff`; add(e); } };
 const gipfel = add => { add(linie([SX(2), SY(5)], [SX(2), SY(1) - 12], { stroke: "#8a1660", "stroke-width": 5, "stroke-dasharray": "4 14" })); };
 async function szeneWurf(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
-  ziel.innerHTML = '<svg role="img" aria-label="Eine Wurfmaschine schießt Basketbälle in die Luft. 2 Meter weiter ist der Ball ganz oben. Genau darunter hält Professor Daumen einen Papierkorb. Der Ball fliegt im Bogen über ihn hinweg, prallt am Boden und an der Mauer ab und trifft ihn von hinten. Der Papierkorb landet auf seinem Kopf."></svg>';
-  const svg = ziel.firstChild, W = o => wurfszene(svg, o), ende = Math.sqrt(5) + 2;
-  if (ruhig) { W({ spur: ende, kopf: 1, ball: [[ende, .21]] }); sag("„Wer hat das Licht ausgemacht?“"); return fertig(); }
-  W({}); sag("„Die Maschine wirft jeden Ball gleich.“"); await warte(1700); if (alt()) return;
+  ziel.innerHTML = '<svg role="img" aria-label="Neben einer Wurfmaschine steht Professor Daumen mit einem Papierkorb. In seiner Denkblase ist ein Ball ganz oben. Wo kommt er herunter? Er denkt: gerade nach unten. Die Maschine schießt einen Ball. 2 Meter weiter ist er ganz oben, genau über dem Papierkorb. Dann fliegt er im Bogen über den Professor hinweg, prallt am Boden und an der Mauer ab und trifft ihn von hinten. Der Papierkorb landet auf seinem Kopf. Ein zweiter Ball fliegt genauso und trifft ihn noch einmal. Am Ende sieht man seine gerade Linie und die echte Kurve mit einem Fragezeichen."></svg>';
+  const svg = ziel.firstChild, W = o => wurfszene(svg, o), ende = Math.sqrt(5) + 2, schluss = () => W({ spur: ende, kopf: 1, ball: [[ende, .21]], vor: vergleich }); blase.hidden = true;
+  if (ruhig) { schluss(); return fertig(); }
+  W({}); await warte(500); if (alt()) return;
+  await denkAblauf(svg, alt, WURF_BLASE, woHerunter, geradeHerunter); if (alt()) return;
   await verlauf(900, u => W({ spur: 2 * u, ball: [[2 * u, hoehe(2 * u)]] }), alt); if (alt()) return;
-  W({ spur: 2, ball: [[2, 5]], vor: gipfel }); sag("„Stopp! Hier ist der Ball ganz oben.“"); await warte(2200); if (alt()) return;
-  sag("„Also fällt er genau hier herunter.“"); await warte(2300); if (alt()) return; blase.hidden = true;
-  await verlauf(1000, u => { const x = 2 + (ende - .05 - 2) * u; W({ spur: x, ball: [[x, Math.max(.21, hoehe(x))]] }); }, alt); if (alt()) return;
+  W({ spur: 2, ball: [[2, 5]], vor: gipfel }); sag("„Hier fällt er herunter.“"); await warte(1500); if (alt()) return; blase.hidden = true;
   // vom Boden an die Mauer, von der Mauer an seinen Hinterkopf
-  const s = { spur: ende }, bg = (a, b, h) => u => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u + 4 * h * u * (1 - u)];
-  const b1 = bg([ende, .21], [6.08, 1.6], .5), b2 = bg([6.08, 1.6], [3.28, 1.35], .45);
+  const bg = (a, b, h) => u => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u + 4 * h * u * (1 - u)], b1 = bg([ende, .21], [6.08, 1.6], .5), b2 = bg([6.08, 1.6], [3.28, 1.35], .45), b3 = bg([3.28, 1.35], [ende, .21], .3);
+  const s = { spur: ende, vor: gipfel }, flugAb = x0 => u => { const x = x0 + (ende - .05 - x0) * u; return [x, Math.max(.21, hoehe(x))]; };
+  await verlauf(1000, u => { const b = flugAb(2)(u); W({ ...s, spur: b[0], ball: [b] }); }, alt); if (alt()) return;
   await verlauf(520, u => W({ ...s, ball: [b1(u)] }), alt); if (alt()) return;
   await verlauf(620, u => W({ ...s, ball: [b2(u)] }), alt); if (alt()) return;
-  const b3 = bg([3.28, 1.35], [ende, .21], .3);
   await verlauf(900, u => W({ ...s, ball: [b3(Math.min(1, u * 1.3))], kopf: Math.max(.001, sanft(u)), kipp: -9 * Math.sin(Math.PI * u) }), alt); if (alt()) return;
-  W({ ...s, kopf: 1, ball: [[ende, .21]] }); await warte(600); if (alt()) return;
-  sag("„Wer hat das Licht ausgemacht?“"); await verlauf(1500, u => W({ ...s, kopf: 1, ball: [[ende, .21]], kipp: 4 * Math.sin(u * 13) * (1 - u) }), alt); await warte(900); if (!alt()) fertig();
+  W({ ...s, kopf: 1, ball: [[ende, .21]] }); await warte(900); if (alt()) return;
+  // Die Maschine wirft jeden Ball gleich: Der zweite trifft ihn genauso. Der erste rollt vorher weg
+  await verlauf(1300, u => W({ ...s, kopf: 1, ball: [flugAb(0)(u), [ende + 3 * u, .21]] }), alt); if (alt()) return;
+  await verlauf(420, u => W({ ...s, kopf: 1, ball: [b1(u)] }), alt); if (alt()) return;
+  await verlauf(480, u => W({ ...s, kopf: 1, ball: [b2(u)] }), alt); if (alt()) return;
+  await verlauf(900, u => W({ ...s, kopf: 1, ball: [b3(Math.min(1, u * 1.3))], kipp: -8 * Math.sin(u * 9) * (1 - u) }), alt); if (alt()) return;
+  await warte(400); if (alt()) return; schluss(); await warte(1000); if (!alt()) fertig();
 }
 
 /* ---------- 1 Der Wurf ---------- */

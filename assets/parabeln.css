@@ -16,11 +16,14 @@
 .mit-ecke>.pfeil:not(.bereit){display:none}
 .wieder[hidden]{display:none}.ohne-prof .wieder{position:absolute;padding:0}
 .meldung .weiter{display:block;margin-top:.7rem;font-weight:700}
-/* Schleier nach dem Film: heller, damit man die Flugbahn noch sieht */
-#wurf-1 .zwischen{background:#1c1a17b8}
 .seite:not(.film) .wieder{left:auto;right:.3rem}
 /* Unter den Tabellen ist rechts Platz */
 #quadrat-1 .wieder,#minus-1 .wieder{top:auto;bottom:.3rem}
 /* Sprechblase im Himmel über dem Professor, damit sie beim Lesen der Rückmeldung zu sehen bleibt */
 #blase-ende{position:absolute;right:.4rem;top:3.4rem;max-width:38%;margin:0;padding:.4rem .7rem;font-size:1rem;line-height:1.25;background:#fff;color:#24221f;border-color:#24221f}
 #blase-ende:before{top:auto;bottom:-.6rem;border-width:0 2px 2px 0;right:30%}
+/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
+#wurf-1.film .zwischen{position:static;background:#1c1a17}
+#wurf-1.film .pfeil.nur-film,#wurf-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#wurf-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
+@media (min-width:52rem){#wurf-1.film .rahmen{max-width:clamp(20rem,calc((100vh - 29rem) * 1.05),36rem);margin-inline:auto}}

@@ -9,9 +9,9 @@ const denkBruch = (g, x, y, z, n, px = 50, fz = "#24221f") => { denkText(g, x, y
 /* Pfeil von p nach q, waagrecht oder senkrecht */
 const denkPfeil = (g, [x, y], [a, b]) => g.append(el("path", { d: `M${x} ${y}L${a} ${b}` + (y === b ? `m-13 -12l13 12l-13 12` : `m-12 -13l12 13l12 -13`), fill: "none", stroke: "#24221f", "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round" }));
 /* Mehr Platz über der Szene: hoch Punkte in der Farbe der Wand. Nach jedem Neuzeichnen aufrufen */
-const denkRaum = (svg, hoch, farbe) => { const { width, height } = svg.viewBox.baseVal; svg.setAttribute("viewBox", `0 ${-hoch} ${width} ${height + hoch}`); svg.prepend(el("rect", { x: 0, y: -hoch, width, height: hoch + 1, fill: farbe })); };
-/* kasten: { x, y, b, h, kopf } wie bei gedankenblase */
-const denkBlase = (svg, kasten, bild) => { const g = gedankenblase(e => svg.append(e), kasten); bild(g); return g; };
+const denkRaum = (svg, hoch, farbe) => { const { width, height, y } = svg.viewBox.baseVal; svg.setAttribute("viewBox", `0 ${-hoch} ${width} ${height + y + hoch}`); svg.prepend(el("rect", { x: 0, y: -hoch, width, height: hoch + 1, fill: farbe })); };
+/* kasten: { x, y, b, h, kopf } wie bei gedankenblase. tief: so weit rutscht die Blase samt Inhalt nach unten, wenn der Kopf weit weg ist */
+const denkBlase = (svg, { tief = 0, ...kasten }, bild) => { const g = gedankenblase(e => svg.append(e), { ...kasten, kopf: [kasten.kopf[0], kasten.kopf[1] - tief] }); bild(g); if (tief) g.setAttribute("transform", `translate(0 ${tief})`); return g; };
 const denkBlende = (g, von, nach) => g.animate([{ opacity: von }, { opacity: nach }], { duration: von < nach ? 300 : 200, fill: "both" }).finished;
 async function denkAblauf(svg, alt, kasten, frage, irrtum) {
   for (const [bild, ms] of [[frage, 2800], [irrtum, 1700]]) { const g = denkBlase(svg, kasten, bild); await denkBlende(g, 0, 1); await warte(ms); if (alt()) return; await denkBlende(g, 1, 0); g.remove(); }

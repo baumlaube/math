@@ -109,20 +109,25 @@ function rasen(svg, { bahnen = 0, text = {}, kasten = false, rest = 0, ergebnis 
 }
 const spricht = (blase, t) => { blase.innerHTML = `<small>Professor Daumen:</small> ${t}`; blase.hidden = false; };
 const profBei = (g, x, y, sx, w = 0, gr = 1.5, wie = "steht") => { const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${y}) rotate(${w}) scale(${gr * sx} ${gr})` }); p.innerHTML = profBild(wie); g.append(p); return p; };
-/* Film, Bild 1: Der Professor steht neben der Tafel mit seiner Skizze. mess: so viel von der schrägen Kante ist schon gemessen */
-function skizze(svg, { mess = 1, rechnung = false }) {
-  svg.setAttribute("viewBox", "0 0 720 470"); svg.replaceChildren(); const add = e => (svg.append(e), e), P = ([x, y]) => [70 + x * 33, 250 - y * 33];
+/* Über jedem Bild ist Platz für die Denkblase */
+const RASEN_BLASE = { x: 10, y: -208, b: 600, h: 256, kopf: [560, 196] }, RASEN_ENDE = { ...RASEN_BLASE, kopf: [352, 262] };
+const wieVielRasen = g => { const Q = ([a, b]) => [300 + a * 18, -58 - b * 18 * 1.05], add = e => (g.append(e), e); add(el("circle", { cx: 116, cy: -100, r: 42, fill: ERDE, stroke: GRAS, "stroke-width": 11 })); for (const r of [27, 14]) add(el("circle", { cx: 116, cy: -100, r, fill: "none", stroke: GRAS, "stroke-width": 5 })); denkText(g, 120, -28, "? m²", 44, DENKFRAGE); denkPfeil(g, [178, -96], [222, -96]);
+  add(vieleck(BEET.map(Q), { fill: ERDE, stroke: "#6d4c31", "stroke-width": 4 })); add(linie(Q([0, 0]), Q([12, 0]), { stroke: "#1259a8", "stroke-width": 7 })); add(linie(Q([0, 0]), Q([3, 4]), { stroke: "#24221f", "stroke-width": 7 })); denkText(g, 408, -28, "12 m", 40, "#1259a8"); denkText(g, 288, -124, "5 m", 40); };
+/* Film, Bild 1: Der Professor steht neben der Tafel mit seiner Skizze. mess: so viel von der schrägen Kante ist schon gemessen. kipp: Er stellt die schräge Kante in Gedanken gerade hin (0 bis 1). Daraus wird sein Rechteck, 12 m mal 5 m */
+function skizze(svg, { mess = 1, kipp = 0, rechnung = false }) {
+  svg.setAttribute("viewBox", "0 0 720 470"); svg.replaceChildren(); const add = e => (svg.append(e), e), P = ([x, y]) => [70 + x * 33, 266 - y * 33];
   add(el("rect", { width: 720, height: 390, fill: "#cdeafc" })); add(el("rect", { y: 390, width: 720, height: 80, fill: KIES }));
   for (const x of [130, 400]) add(linie([x, 330], [x + (x < 200 ? -30 : 30), 440], { stroke: "#7a4b2a", "stroke-width": 12 }));
-  add(el("rect", { x: 30, y: 70, width: 476, height: 268, rx: 8, fill: "#fff", stroke: "#7a4b2a", "stroke-width": 10 }));
+  add(el("rect", { x: 22, y: 70, width: 484, height: 268, rx: 8, fill: "#fff", stroke: "#7a4b2a", "stroke-width": 10 }));
+  if (rechnung) add(vieleck([[0, 0], [12, 0], [12, 5], [0, 5]].map(P), { fill: GRAS, "fill-opacity": .45, stroke: GRASD, "stroke-width": 5, "stroke-dasharray": "14 9" }));
   flaeche(add, BEET.map(P), ERDE, .8, "#6d4c31", 4); mass(add, P([0, 0]), P([12, 0]), "12 m", [0, 16], "t-gross", BLAU);
-  if (mess) { const a = P([0, 0]), b = P([3 * mess, 4 * mess]); kante(add, a, b, "#24221f", 7); if (mess === 1) neben(add, a, P([3, 4]), "5 m", P([5, 0]), "", 20); }
-  if (rechnung) add(schrift(P([6, 1.9]), "12 · 5 = 60"));
-  profBei(svg, 610, 436, 1, 0, 1.5, mess === undefined || mess === null ? "steht" : ["steht", { arm: [100, 112] }]);
+  if (mess) { const w = Math.atan2(4, 3) + (Math.PI / 2 - Math.atan2(4, 3)) * kipp, b = [5 * mess * Math.cos(w), 5 * mess * Math.sin(w)]; kante(add, P([0, 0]), P(b), "#24221f", 9); if (mess === 1) add(schrift([66 + 52 * kipp, (P([0, 0])[1] + P(b)[1]) / 2 - 8], "5 m")); }
+  if (rechnung) add(schrift(P([6.4, 1.9]), "12 · 5 = 60"));
+  profBei(svg, 610, 436, 1, 0, 1.5, ["steht", { arm: [100, 112] }]); svg.querySelectorAll("text").forEach(e => { e.style.fontSize = "34px"; }); denkRaum(svg, 214, "#cdeafc");
 }
 /* Film, Bild 2: von der Seite. Der Rasen kommt von der Rolle. x: wo der Professor steht. Fläche bis 640, dann Kies, Teich von 900 bis 1300. */
 const TEICH = { m: 1100, r: 200, y: 392 }, BODEN = 380;
-function rollen(svg, x, { sinkt = 0, ente = 0, spritz = 0, plan = false } = {}) {
+function rollen(svg, x, { sinkt = 0, ente = 0, spritz = 0 } = {}) {
   svg.setAttribute("viewBox", "0 0 720 470"); svg.replaceChildren(); const w = el("g", { transform: `translate(${-Math.min(Math.max(x - 260, 0), 740)} 0)` }), add = e => (w.append(e), e);
   svg.append(el("rect", { width: 720, height: 470, fill: "#cdeafc" })); svg.append(w);
   for (const [a, b] of [[60, 90], [330, 60], [760, 80], [1030, 60], [1330, 90]]) add(el("ellipse", { cx: a, cy: BODEN - 30, rx: b, ry: 60, fill: "#a9d3a0" }));
@@ -138,23 +143,25 @@ function rollen(svg, x, { sinkt = 0, ente = 0, spritz = 0, plan = false } = {}) 
   const rx = sinkt ? 1330 : rand, ry = BODEN - 10 - R + (sinkt ? 0 : tief(rand)); add(el("circle", { cx: rx, cy: ry, r: R, fill: ERDE, stroke: GRAS, "stroke-width": 12 }));
   for (let r = R - 16, i = 0; r > 6; r -= 13, i++) add(el("circle", { cx: rx + (i % 2 ? 2 : -2), cy: ry, r, fill: "none", stroke: GRAS, "stroke-width": 5 }));
   if (spritz) for (const [a, b, r] of [[-110, 60, 9], [-70, 120, 8], [-20, 160, 10], [40, 150, 8], [85, 110, 10], [120, 50, 8]]) add(el("circle", { cx: x + a * spritz, cy: BODEN - b * Math.sin(Math.PI * spritz), r, fill: "#4a9ad0" }));
-  if (plan) { const f = e => (svg.append(e), e), Q = ([a, b]) => [92 + a * 25, 150 - b * 25]; // am Ende: die Fläche, um die es geht
-    f(el("rect", { x: 20, y: 18, width: 420, height: 192, rx: 8, fill: "#fff", stroke: "#7a4b2a", "stroke-width": 7 })); flaeche(f, BEET.map(Q), ERDE, .8, "#6d4c31", 4); mass(f, Q([0, 0]), Q([12, 0]), "12 m", [0, 12], "t-gross", BLAU); kante(f, Q([0, 0]), Q([3, 4]), "#24221f"); neben(f, Q([0, 0]), Q([3, 4]), "5 m", Q([5, 0]), "", 18); f(schrift(Q([6, 2]), "? m²")); }
+  denkRaum(svg, 214, "#cdeafc");
 }
 async function szeneRasen(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, fest(t)); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen misst auf seiner Skizze die lange Kante und die schräge Kante der Rasenfläche. Dann rollt er Rasen aus. Die Fläche ist fertig, aber auf der Rolle ist noch viel. Er rollt weiter, über den Weg und über einen Teich. Dort sinkt er ein. Auf seinem Kopf sitzt eine Ente."></svg>';
+  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen denkt an eine Rolle Rasen und an eine Fläche, unten 12 Meter lang, an der schrägen Kante 5 Meter lang. Wie viele Quadratmeter Rasen braucht er? Auf seiner Skizze stellt er die schräge Kante gerade hin. So wird daraus ein Rechteck, 12 mal 5 gleich 60. Es ist größer als die Fläche. Dann rollt er Rasen aus. Die Fläche ist fertig, aber auf der Rolle ist noch viel. Er rollt weiter, über den Weg und über einen Teich. Dort sinkt er ein. Auf seinem Kopf sitzt eine Ente. In der Denkblase steht wieder die Frage."></svg>';
   const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  if (ruhig) { rollen(svg, TEICH.m, { sinkt: 1, ente: 1, plan: true }); sag("„Hier ist der Boden etwas weich.“"); return fertig(); }
-  skizze(svg, { mess: 0 }); sag("„Unten sind es 12 m.“"); await warte(1500); if (alt()) return;
-  sag("„Hier sind es 5 m.“"); await lauf(1100, u => skizze(svg, { mess: u })); if (alt()) return; await warte(900); if (alt()) return;
-  skizze(svg, { rechnung: true }); sag("„Also brauche ich 60 m² Rasen.“"); await warte(2400); if (alt()) return;
-  blase.hidden = true; await lauf(2800, u => rollen(svg, 60 + 440 * u)); if (alt()) return;
-  sag("„Fertig. Aber da ist noch Rasen auf der Rolle.“"); await warte(2300); if (alt()) return;
-  sag("„60 m² habe ich ausgerechnet. Also kommen 60 m² hin.“"); await lauf(4600, u => rollen(svg, 500 + (TEICH.m - 500) * u)); if (alt()) return;
-  blase.hidden = true; await warte(700); if (alt()) return;
+  const ende = () => { rollen(svg, TEICH.m, { sinkt: 1, ente: 1 }); return denkBlase(svg, RASEN_ENDE, wieVielRasen); };
+  if (ruhig) { ende(); sag("„Hier ist der Boden etwas weich.“"); return fertig(); }
+  skizze(svg, { mess: 0 }); await warte(400); if (alt()) return;
+  const g = denkBlase(svg, RASEN_BLASE, wieVielRasen); await denkBlende(g, 0, 1); await warte(2700); if (alt()) return; await denkBlende(g, 1, 0);
+  await lauf(700, u => skizze(svg, { mess: u })); if (alt()) return; await warte(400); if (alt()) return;
+  sag("„12 m und 5 m. Also 60 m² Rasen.“"); await lauf(800, u => skizze(svg, { kipp: weich(u, 0, 1) })); if (alt()) return; skizze(svg, { kipp: 1, rechnung: true }); await warte(1700); if (alt()) return;
+  blase.hidden = true; await lauf(1700, u => rollen(svg, 60 + 440 * u)); if (alt()) return;
+  sag("„Fertig. Aber da ist noch Rasen auf der Rolle.“"); await warte(1500); if (alt()) return;
+  await lauf(2700, u => rollen(svg, 500 + (TEICH.m - 500) * u)); if (alt()) return;
+  blase.hidden = true; await warte(500); if (alt()) return;
   await lauf(650, u => rollen(svg, TEICH.m, { sinkt: Math.max(.01, u * u), spritz: Math.max(.01, u) })); if (alt()) return;
-  rollen(svg, TEICH.m, { sinkt: 1, ente: 1 }); await warte(500); if (alt()) return; sag("„Hier ist der Boden etwas weich.“"); await warte(2200); if (alt()) return; rollen(svg, TEICH.m, { sinkt: 1, ente: 1, plan: true }); fertig();
+  rollen(svg, TEICH.m, { sinkt: 1 }); await warte(500); if (alt()) return; rollen(svg, TEICH.m, { sinkt: 1, ente: 1 }); await warte(900); if (alt()) return;
+  sag("„Hier ist der Boden etwas weich.“"); await denkBlende(ende(), 0, 1); await warte(1000); if (!alt()) fertig();
 }
 beimZeigen["rasen-1"] = einmal(filmBuehne($("rasen-1"), szeneRasen));
 rasen($("t1"), { kasten: true, ergebnis: "? m²", text: { a: "12 m", s: "5 m" } });

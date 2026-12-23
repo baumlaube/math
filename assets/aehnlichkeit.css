@@ -1,4 +1,8 @@
 /* Vergrößern: Rechts im Bild steht die Tür, der Pfeil kommt nach oben auf das Dach */
 #tuer-1 .pfeil{right:42%;top:.3rem}
-#tuer-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
 .antwort .teile{font-size:1.2rem;gap:.2rem .35rem}
+/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
+#tuer-1.film .zwischen{position:static;background:#1c1a17}
+#tuer-1.film .pfeil.nur-film,#tuer-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#tuer-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
+@media (min-width:52rem){#tuer-1.film .rahmen{max-width:clamp(20rem,calc((100vh - 29rem) * 1.1),36rem);margin-inline:auto}}

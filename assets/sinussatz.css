@@ -1,14 +1,12 @@
-/* Sinussatz und Kosinussatz. Rechts oben im Himmel ist Platz für die Knöpfe. */
-#brett-1 .pfeil{right:.4rem;top:auto;bottom:.4rem}
-#brett-1 .pfeil.nur-film:not(.bereit){right:3.6rem;top:.4rem;bottom:auto}
-#brett-1 .ecke{left:auto;right:.3rem;flex-direction:column}
-.ohne-prof #brett-1 .pfeil.nur-film:not(.bereit){right:3.6rem;top:.4rem;bottom:auto}
-#brett-1 .ecke{position:absolute;padding:0}
+/* Sinussatz und Kosinussatz. Im Film kommen alle Knöpfe nach unten, oben stehen Denkblase und Tafel. */
+#stab-1 .pfeil{right:.4rem;top:auto;bottom:.4rem}
+#stab-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:auto;bottom:.4rem}
+#stab-1 .ecke{position:absolute;padding:0;left:.3rem;right:auto}
+#stab-1.film .ecke{left:auto;right:.3rem;top:auto;bottom:.4rem}
+.ohne-prof .prof-da{display:none}
 /* Die Tafel nach dem Film steht unter dem Bild, damit man das Endbild sieht. Die Blasenspitze zeigt auf den Professor. */
 #zwischen{position:static;border-radius:.8rem;margin:.6rem 0}
 .film:has(#zwischen:not([hidden])) .rahmen .pfeil{display:none}
-#film-blase{min-width:12rem;margin-top:0}
-#film-blase:before{left:calc(var(--spitze,.2)*min(100vw - 1.5rem,44rem) - .5rem)}
 .nochmal{margin:-.4rem 0 .8rem}
 /* Seiten zum Antippen */
 .tippbar{cursor:pointer;stroke:transparent}
@@ -26,7 +24,7 @@
 #ueben .rahmen,#korr-1 .rahmen,#paar-1 .rahmen{position:relative;display:block}
 :is(#ueben,#korr-1,#paar-1) .rahmen>.pfeil{position:absolute;right:.4rem;top:.4rem;margin:0}
 :is(#korr-1,#paar-1) .rahmen.klebt{position:sticky}
-/* Am Ende steht die Blase im Himmel über dem Professor, denn das Bild klebt oben am Bildschirm */
+/* Am Ende steht die Blase oben links über dem Professor, denn das Bild klebt oben am Bildschirm */
 #ende .rahmen{display:block}#ende .rahmen:not(.klebt){position:relative}
-#blase-ende{position:absolute;left:3.6rem;right:.5rem;top:.5rem;width:auto;margin:0;padding:.4rem .8rem;line-height:1.35;z-index:1}
-#blase-ende:before{top:auto;bottom:-.6rem;left:auto;right:11%;transform:rotate(225deg)}
+#blase-ende{position:absolute;left:3.4rem;right:auto;top:.3rem;width:10.6rem;margin:0;padding:.3rem .6rem;font-size:.95rem;line-height:1.25;z-index:1}
+#blase-ende:before{top:auto;bottom:-.6rem;left:auto;right:18%;transform:rotate(225deg)}
