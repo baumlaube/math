@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gleichungen mit Brüchen lösen einfach erklärt</title>
+<meta name="description" content="Bruchgleichungen verstehen: x aus dem Nenner holen, mit dem Hauptnenner malnehmen, verbotene Zahlen erkennen, Probe machen. Mit Übungen und Lösungen, kostenlos.">
+<link rel="canonical" href="https://mathe.herrseibert.de/bruchgleichungen/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Was tun, wenn x unter dem Bruchstrich steht?">
+<meta property="og:description" content="Bruchgleichungen verstehen: x aus dem Nenner holen, mit dem Hauptnenner malnehmen, verbotene Zahlen erkennen, Probe machen. Mit Übungen und Lösungen, kostenlos.">
+<meta property="og:url" content="https://mathe.herrseibert.de/bruchgleichungen/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=5ae3ce39d3">
+<link rel="stylesheet" href="../assets/bruchgleichungen.css?v=bd490a087a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Das Unbekannte","item":"https://mathe.herrseibert.de/unbekannte/"},{"@type":"ListItem","position":3,"name":"Gleichungen mit Brüchen","item":"https://mathe.herrseibert.de/bruchgleichungen/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../unbekannte/">Das Unbekannte</a></li><li><a href="./" id="pfad-lektion">Gleichungen mit Brüchen</a></li><li aria-current="page" id="pfad-hier">Das Boot</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Das Boot" hidden>
+<article class="seite film" id="boot-1" data-aufgabe>
+<h1>Was tun, wenn x unter dem Bruchstrich steht?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="b1" class="nur-stab" role="img" aria-label="Oben ein Balken: 60 Euro, aufgeteilt auf alle Leute. Darunter das kleine Boot. Wie viele Leute mitfahren, stellst du ein."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Der Professor hängt zwischen Steg und Boot.<strong>Wie viele Leute müssen mindestens im Boot sein, der Professor mitgezählt?</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Das Boot kostet 120 € für alle zusammen. Dazu zahlt jeder 3 € für seine Weste. Der Professor hat nur 15 €.</p>
+<p class="nur-stab">Der Professor hat Leute weggeschickt, damit es für ihn billiger wird. Es wurde immer teurer. Zuerst ein kleines Boot ohne Westen.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Das kleine Boot kostet 60 € für alle zusammen. Wie viele Leute müssen mitfahren, damit jeder genau 12 € zahlt?</p>
+<label class="regler nur-stab"><span class="neben">Leute im kleinen Boot</span><input type="range" id="leute" min="1" max="6" step="1" value="1"></label>
+<p class="meldung nur-stab" id="leute-text" role="status"></p>
+</article>
+<article class="seite" id="null" data-aufgabe>
+<h2>Und wenn niemand mitfährt?</h2>
+<div class="rahmen"><svg id="z-null" role="img" aria-label="Das kleine Boot ist leer. Oben der Preis: 60 Euro. 0 Leute, jeder zahlt Fragezeichen."></svg></div>
+<p>Das kleine Boot kostet 60 €. Fahren 5 Leute mit, zahlt jeder 60 : 5 = 12 €. Das prüfst du mit Malnehmen: 12 · 5 = 60.</p><p>Jetzt steigen alle aus. Es sind 0 Leute. Was ist mit 60 : 0? Zur Kontrolle müsste das Ergebnis <b>mal 0</b> genau 60 sein.</p>
+<div id="a-null"></div>
+</article>
+</section>
+
+<section data-titel="x unten" hidden>
+<article class="seite" id="unten-1" data-aufgabe>
+<h2>Wie kommt x von unten weg?</h2>
+<div class="rahmen"><svg id="z-unten-1" role="img" aria-label="90 durch x gleich 10. Preis geteilt durch Leute ist, was jeder zahlt."></svg></div>
+<p>Ein Kleinbus kostet 90 € für alle zusammen. Jeder zahlt 10 €. <b class="x">x</b> ist die Zahl der Leute. Der Bruchstrich heißt „geteilt“: <span class="nowrap"><span class="bruch"><i>90</i><i><span class="x">x</span></i></span></span> ist dasselbe wie <span class="nowrap">90 : <span class="x">x</span></span>.</p><p>Eine Gleichung bleibt richtig, wenn du auf beiden Seiten der Gleichung dasselbe tust.</p>
+<div id="a-weg"></div>
+</article>
+<article class="seite" id="unten-2">
+<h2>So steht es im Heft: x steht unten</h2>
+<div class="rahmen"><svg id="z-unten-2" role="img" aria-label="84 durch x gleich 12. Preis geteilt durch Leute ist, was jeder zahlt."></svg></div>
+<p>Ein Geschenk kostet 84 €. Jeder gibt 12 € dazu. x ist die Zahl der Leute. Hinter dem Strich <b class="um" style="margin:0">|</b> steht, was du auf beiden Seiten der Gleichung tust.</p>
+<div class="tafel" id="heft-1"></div><div class="merke satz"><p><span class="nowrap"><span class="bruch"><i>a</i><i><span class="x">x</span></i></span> = b</span></p><p><span class="nowrap">a = b · <span class="x">x</span></span></p></div>
+</article>
+<article class="seite" id="unten-3" data-aufgabe>
+<h2>Jetzt du: die Radtour</h2>
+<div class="rahmen"><svg id="z-unten-3" role="img" aria-label="45 durch x gleich 3. Weg geteilt durch Tempo ist Zeit."></svg></div>
+<p>Für 40 km mit 20 km/h brauchst du 40 : 20 = 2 Stunden. Zeit ist also <b>Weg geteilt durch Tempo</b>.</p><p>Eine Radtour ist 45 km lang und dauert 3 Stunden. x ist das Tempo in km/h.</p>
+<div id="a-rad"></div>
+</article>
+</section>
+
+<section data-titel="Zahlen unten" hidden>
+<article class="seite" id="nenner-1" data-aufgabe>
+<h2>Welche Zahl treffen beide Reihen?</h2>
+<div class="rahmen"><svg id="z-nenner-1" role="img" aria-label="Zahlenstrahl von 0 bis 14. Oben geht es immer 3 weiter, unten immer 4. Von jeder Reihe sind die ersten zwei Bögen zu sehen."></svg></div>
+<p>Bald rechnest du mit <span class="nowrap"><span class="bruch"><i><span class="x">x</span></i><i>3</i></span></span> und <span class="nowrap"><span class="bruch"><i><span class="x">x</span></i><i>4</i></span></span>. Die Zahlen unter dem Bruchstrich heißen <b>Nenner</b>. Um beide Brüche auf einmal loszuwerden, brauchst du eine Zahl, die sich durch 3 und durch 4 teilen lässt.</p><p>Die obere Reihe geht immer 3 weiter, die untere immer 4. Beide starten bei 0.</p>
+<div id="a-haupt"></div>
+</article>
+<article class="seite" id="nenner-2" data-aufgabe>
+<h2>Mal 12: Was wird aus jedem Teil?</h2>
+<div class="rahmen"><svg id="z-nenner-2" role="img" aria-label="Ein Wanderweg, x Kilometer lang. Ein Drittel am Samstag, ein Viertel am Sonntag, zusammen 7 Kilometer."></svg></div>
+<p>Ein Wanderweg ist x km lang. Am Samstag gehst du ein Drittel davon, am Sonntag ein Viertel. Zusammen sind das 7 km.</p><p class="kern"><span class="nowrap"><span class="bruch"><i><span class="x">x</span></i><i>3</i></span> + <span class="bruch"><i><span class="x">x</span></i><i>4</i></span> = 7</span></p><p>Jetzt nimmst du beide Seiten der Gleichung mal 12. Aus <span class="nowrap"><span class="bruch"><i><span class="x">x</span></i><i>3</i></span></span> wird 4x, denn 12 : 3 = 4.</p>
+<div id="a-glied"></div><div id="a-glied2" hidden></div>
+</article>
+<article class="seite" id="nenner-3">
+<h2>So steht es im Heft: Zahlen unten</h2>
+<div class="rahmen"><svg id="z-nenner-3" role="img" aria-label="Ein Radweg, x Kilometer lang. Die Hälfte am Samstag, ein Fünftel am Sonntag, zusammen 14 Kilometer."></svg></div>
+<p>Ein Radweg ist x km lang. Am Samstag fährst du die Hälfte, am Sonntag ein Fünftel. Zusammen sind das 14 km.</p>
+<div class="tafel" id="heft-2"></div>
+</article>
+<article class="seite" id="nenner-4" data-aufgabe>
+<h2>Jetzt du: Zahlen unten</h2>
+<div class="rahmen"><svg id="z-nenner-4" role="img" aria-label="Ein Weg am Fluss, x Kilometer lang. Die Hälfte am Samstag, ein Drittel am Sonntag, zusammen 15 Kilometer."></svg></div>
+<p>Der Weg am Fluss ist x km lang. Am Samstag gehst du die Hälfte, am Sonntag ein Drittel. Zusammen sind das 15 km.</p><p class="kern"><span class="nowrap"><span class="bruch"><i><span class="x">x</span></i><i>2</i></span> + <span class="bruch"><i><span class="x">x</span></i><i>3</i></span> = 15</span></p>
+<div id="a-fluss"></div>
+</article>
+</section>
+
+<section data-titel="x und mehr" hidden>
+<article class="seite" id="plus-1">
+<h2>So steht es im Heft: Neben dem Bruch steht eine Zahl</h2>
+<div class="rahmen"><svg id="z-plus-1" role="img" aria-label="12 durch x plus 1 gleich 4. Gehzeit plus Pause ist die ganze Zeit."></svg></div>
+<p>Eine Wanderung ist 12 km lang. Dazu kommt 1 Stunde Pause. Alles zusammen dauert 4 Stunden. x ist das Tempo beim Gehen in km/h.</p>
+<div class="tafel" id="heft-3"></div><p>Du darfst auch sofort mal x nehmen. Dann aber jedes Glied: <span class="nowrap">12 + <span class="x">x</span> = 4<span class="x">x</span></span>. Auch so kommt x = 4 heraus.</p>
+</article>
+<article class="seite" id="plus-2" data-aufgabe>
+<h2>Jetzt du: Pizza und Getränk</h2>
+<div class="rahmen"><svg id="z-plus-2" role="img" aria-label="24 durch x plus 2 gleich 8. Pizza plus Getränk ist, was jeder zahlt."></svg></div>
+<p>Eine riesige Pizza kostet 24 € für alle zusammen. Dazu nimmt jeder ein Getränk für 2 €. Jeder zahlt am Ende 8 €. x ist die Zahl der Leute.</p>
+<div id="a-pizza"></div>
+</article>
+<article class="seite" id="klammer-1" data-aufgabe>
+<h2>3 mal eine Klammer</h2>
+<div class="rahmen"><svg id="z-klammer-1" role="img" aria-label="3 Tüten. In jeder sind x Kekse und dazu noch 2 Kekse."></svg></div>
+<p>Gleich steht unter dem Bruchstrich nicht nur x, sondern zum Beispiel x + 2. Dafür brauchst du die Klammer.</p><p>In jeder Tüte sind x Kekse und dazu noch 2 Kekse. In einer Tüte sind also x + 2 Kekse. In 3 Tüten sind es <span class="nowrap">3 · (<span class="x">x</span> + 2)</span> Kekse.</p>
+<div id="a-tuete"></div>
+</article>
+<article class="seite" id="klammer-2">
+<h2>So steht es im Heft: x + 3 unter dem Bruchstrich</h2>
+<div class="rahmen"><svg id="z-klammer-2" role="img" aria-label="Rezept: 2 Becher Saft, 5 Becher Wasser. Am Ende im Krug: 6 Becher Saft und x plus 3 Becher Wasser."></svg></div>
+<p>Schorle nach Rezept: 2 Becher Saft auf 5 Becher Wasser. Im Krug sind schon 6 Becher Saft und 3 Becher Wasser. x Becher Wasser gießt du noch dazu. Dann schmeckt es wie im Rezept.</p>
+<div class="tafel" id="heft-4"></div>
+</article>
+<article class="seite" id="klammer-3" data-aufgabe>
+<h2>Jetzt du: Wie viel Wasser fehlt?</h2>
+<div class="rahmen"><svg id="z-klammer-3" role="img" aria-label="Rezept: 2 Becher Saft, 3 Becher Wasser. Am Ende im Krug: 8 Becher Saft und x plus 2 Becher Wasser."></svg></div>
+<p>Dieses Rezept sagt: 2 Becher Saft auf 3 Becher Wasser. Im Krug sind schon 8 Becher Saft und 2 Becher Wasser. x Becher Wasser gießt du noch dazu. Es soll schmecken wie im Rezept.</p><p class="kern"><span class="nowrap"><span class="bruch"><i>8</i><i><span class="x">x</span> + 2</i></span> = <span class="bruch"><i>2</i><i>3</i></span></span></p>
+<div id="a-krug"></div>
+</article>
+</section>
+
+<section data-titel="Verboten" hidden>
+<article class="seite" id="verbot-1" data-aufgabe>
+<h2>Eine Zahl ist für x verboten.</h2>
+<div class="rahmen"><svg id="z-verbot-1" role="img" aria-label="12 durch x minus 3. Für x gleich 6 kommt 4 heraus, für x gleich 5 kommt 6 heraus. Eine Zahl für x ist verboten."></svg></div>
+<p>Du weißt vom leeren Boot: Durch 0 kann man nicht teilen. Unter dem Bruchstrich darf darum nie 0 herauskommen.</p><p>Hier steht unten x − 3. Du darfst für x fast jede Zahl einsetzen, nur eine nicht.</p>
+<div id="a-verbot"></div>
+</article>
+<article class="seite" id="verbot-2" data-aufgabe>
+<h2>Stimmt x = 4?</h2>
+<div class="rahmen"><svg id="z-verbot-2" role="img" aria-label="2x durch x minus 4 gleich 8 durch x minus 4."></svg></div>
+<p>In dieser Gleichung steht auf beiden Seiten x − 4 unten. Jemand rechnet so:</p><div class="tafel" id="heft-5"></div><p class="kern">Probe heißt: einsetzen und nachrechnen. Setz 4 für x in die erste Zeile ein.</p>
+<div id="a-schein"></div>
+</article>
+</section>
+
+<section data-titel="Im Alltag" hidden>
+<article class="seite" id="alltag" data-aufgabe>
+<h2>Der Download: Welche Gleichung passt?</h2>
+<div class="rahmen"><svg id="z-alltag" role="img" aria-label="Zeitbalken: erst 5 Sekunden verbinden, dann 240 Megabyte laden. Zusammen 35 Sekunden."></svg></div>
+<p>Dein Handy braucht erst 5 Sekunden, um sich zu verbinden. Dann lädt es ein Spiel mit 240 MB. Nach 35 Sekunden ist alles fertig. MB heißt Megabyte.</p><p>x ist das Tempo: So viele MB lädt das Handy in jeder Sekunde.</p>
+<div id="a-laden"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="z-erwisch-1" role="img" aria-label="Ein Zaun, x Meter lang. Ein Drittel ist am Montag gestrichen, ein Fünftel am Dienstag, zusammen 16 Meter."></svg></div>
+<p>Der Professor streicht seinen Zaun. Am Montag schafft er ein Drittel, am Dienstag ein Fünftel. Zusammen sind das 16 m. x ist die Länge vom ganzen Zaun in Metern.</p><p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p><ol id="zeilen"></ol><p class="meldung" id="zeilen-text" role="status"></p>
+
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie lang ist der Zaun wirklich?</h2>
+<div class="rahmen"><svg id="z-erwisch-2" role="img" aria-label="Ein Zaun, x Meter lang. Ein Drittel ist am Montag gestrichen, ein Fünftel am Dienstag, zusammen 16 Meter."></svg></div>
+<p>Am Montag hat der Professor ein Drittel vom Zaun gestrichen, am Dienstag ein Fünftel. Zusammen sind das 16 m. x ist die Länge vom ganzen Zaun in Metern.</p><p>Er sagt, der ganze Zaun ist 2 m lang. Das kann nicht stimmen, denn 16 m sind schon gestrichen. Rechne du es richtig.</p><p class="kern"><span class="nowrap"><span class="bruch"><i><span class="x">x</span></i><i>3</i></span> + <span class="bruch"><i><span class="x">x</span></i><i>5</i></span> = 16</span></p>
+<div id="a-zaun"></div>
+</article>
+<article class="seite" id="boot" data-aufgabe>
+<h2>Hol den Professor zurück ins Boot.</h2>
+<div class="rahmen"><svg id="z-boot" role="img" aria-label="Das große Boot kostet 120 Euro für alle zusammen, dazu 3 Euro je Weste. Jeder soll 15 Euro zahlen. Wie viele Leute sind im Boot?"></svg></div>
+<p>Das Boot kostet 120 € für alle zusammen, egal wie viele mitfahren. Dazu zahlt jeder 3 € für seine Weste. Der Professor hat genau 15 €.</p><p>x ist die Zahl der Leute. Der Professor gehört dazu.</p>
+<div id="a-boot"></div>
+</article>
+<article class="seite" id="ende">
+<h2>Geschafft. x steht nicht mehr unten.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<ol class="weg"><li>Schau, für welche Zahl unten 0 herauskommt. Die ist für x verboten.</li><li>Nimm jedes Glied mal den Nenner, bei mehreren mal den Hauptnenner. Vergiss die Zahl ohne Bruch nicht.</li><li>Rechne x aus.</li><li>Mach die Probe in der Gleichung vom Anfang.</li></ol>
+<div class="merke satz"><p><span class="nowrap"><span class="bruch"><i>a</i><i><span class="x">x</span></i></span> = b</span></p><p><span class="nowrap">a = b · <span class="x">x</span></span></p></div>
+<p>Du hast zwei gleiche Brüche und suchst eine Zahl? Dann hilft auch: <a href="../verhaeltnisgleichungen/">Verhältnisgleichungen</a></p>
+<p class="neben"><a href="../unbekannte/">Zurück zu Das Unbekannte</a></p>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=c06166b1de"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/bruchgleichungen.js?v=e386fe72fb"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+/* Lektion Gleichungen mit Brüchen. x lila, Handgriffe und Pfeile orange, wie bei den Gleichungen. */
+.hell{--text:#24221f;--papier:#fff;--z:#8a1660;--gross:#1259a8;--klein:#b84a00;--linie:#d9d2c5;--leise:#625d55}
+.x{color:var(--z)}
+.um{color:var(--klein);margin-left:1.2rem;white-space:nowrap}
+.heft b,.nowrap{white-space:nowrap}
+.bruch{line-height:1.25}
+.auswahl .bruch,#zeilen .bruch{margin:.1rem 0}
+.merke .bruch{margin:.2rem 0}
+/* Rezept am Ende: vier Schritte */
+.weg{padding-left:1.6rem;font-size:1.25rem;line-height:1.4;font-weight:600}.weg li+li{margin-top:.5rem}
+/* Erste Seite: Links steht die Tafel, „Überspringen“ kommt nach oben rechts */
+#boot-1 .pfeil{top:.4rem;right:.4rem}
+#boot-1 .pfeil.nur-film:not(.bereit){top:4.8rem;bottom:auto;right:.4rem}
+/* Die Tafel steht unter dem Bild, das Endbild bleibt frei */
+#boot-1 .zwischen{position:static;background:#1c1a17}
+#boot-1 .zwischen strong{margin:.2rem 0}
+/* Kleines Boot zum Einstellen: Oben steht der Preis, die Knöpfe kommen in den freien Himmel darunter */
+#boot-1:not(.film) .ecke{top:34%}
+#boot-1:not(.film) .pfeil{top:34%}
