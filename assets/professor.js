@@ -196,7 +196,7 @@ function szeneFilm(name, text, ersatz) {
     ziel.innerHTML = `<video class="film3d" width="780" height="520" muted playsinline preload="auto" poster="${ort}-anfang.jpg" role="img" aria-label="${text}"></video>`;
     const v = ziel.firstChild; v.muted = true;
     let weg = false; const notfall = () => { if (weg || alt()) return; weg = true; ersatz(ziel, blase, fertig); };
-    [["webm", "video/webm"], ["mp4", "video/mp4"]].forEach(([e, t], i, a) => { const q = document.createElement("source"); q.type = t; q.src = `${ort}.${e}`; if (i === a.length - 1) q.onerror = notfall; v.append(q); });
+    [["mp4", "video/mp4"], ["webm", "video/webm"]].forEach(([e, t], i, a) => { const q = document.createElement("source"); q.type = t; q.src = `${ort}.${e}`; if (i === a.length - 1) q.onerror = notfall; v.append(q); });
     v.ontimeupdate = () => { if (alt()) v.pause(); };
     v.onended = () => setTimeout(() => { if (!alt()) fertig(); }, 1500);
     setTimeout(() => { if (!v.currentTime && !document.hidden) notfall(); }, 6000); // lädt nicht: gezeichnete Szene
