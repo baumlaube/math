@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parabeln einfach erklärt: Scheitelform und Normalparabel</title>
+<meta name="description" content="Quadratische Funktionen verstehen: Normalparabel, Scheitel, Scheitelform, verschieben und zeichnen. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/parabeln/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Parabeln: Welche Kurve fliegt ein Basketball?">
+<meta property="og:description" content="Quadratische Funktionen verstehen: Normalparabel, Scheitel, Scheitelform, verschieben und zeichnen. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/parabeln/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=5ae3ce39d3">
+<link rel="stylesheet" href="../assets/parabeln.css?v=34767839de">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Wie hängt das zusammen?","item":"https://mathe.herrseibert.de/zusammenhaenge/"},{"@type":"ListItem","position":3,"name":"Parabeln","item":"https://mathe.herrseibert.de/parabeln/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../zusammenhaenge/">Wie hängt das zusammen?</a></li><li><a href="./" id="pfad-lektion">Parabeln</a></li><li aria-current="page" id="pfad-hier">Der Wurf</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Der Wurf" hidden>
+<article class="seite film" id="wurf-1" data-aufgabe>
+<h1>Welche Kurve fliegt ein Basketball?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="l1" class="nur-stab" role="img" aria-label="Eine Wurfmaschine hat einen Basketball in die Luft geschossen. Er ist gerade ganz oben. Von dort gehen drei gepunktete Wege weiter. A: gerade nach unten. B: im Bogen nach unten. C: schräg auf einer geraden Linie nach unten."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Der Ball ist über den Korb geflogen.<strong>Welche Kurve war das?</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Der Professor will den Ball mit dem Papierkorb fangen.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Eine Maschine wirft einen Basketball. Der Professor hat den Papierkorb genau unter den höchsten Punkt gehalten und den Ball nicht gefangen.</p>
+<div id="a-film" class="nur-stab"></div>
+</article>
+</section>
+
+<section data-titel="y = x²" hidden>
+<article class="seite" id="quadrat-1" data-aufgabe>
+<h2>Eine Zahl mal sich selbst</h2>
+<div class="rahmen"><svg id="q1" role="img" aria-label="Tabelle. x: −2, −1, 0, 1, 2, 3. y = x²: gesucht, 1, 0, 1, 4, gesucht."></svg></div>
+<p>Um die Flugkurve zu verstehen, beginnen wir mit einer Tabelle. Oben steht eine Zahl x. Unten steht x mal x, kurz x². Die Zahl unten nennen wir y. Darum schreibt man: <span class="nowrap"><strong>y = x²</strong></span>.</p>
+<p>Zum Beispiel <span class="nowrap">2² = 2 · 2 = 4</span> und <span class="nowrap">(−1)² = (−1) · (−1) = 1</span>.</p>
+<div id="a-quad"></div>
+</article>
+<article class="seite" id="quadrat-2" data-aufgabe>
+<h2>Aus der Tabelle wird eine Kurve.</h2>
+<div class="rahmen"><svg id="q2" role="img" aria-label="Koordinatensystem mit den Punkten (−1|1), (0|0), (1|1) und (2|4). Der Punkt für x = −2 fehlt."></svg></div>
+<p>Die Punkte gehören zu <span class="nowrap"><strong>y = x²</strong></span>. Zum Beispiel <span class="nowrap">(2|4)</span>: 2 nach rechts, und weil 2² = 4 ist, 4 nach oben.</p>
+<div id="a-kurve"></div>
+</article>
+<article class="seite" id="scheitel-1" data-aufgabe>
+<h2>Der tiefste Punkt und die Mitte</h2>
+<div class="rahmen"><svg id="q3" role="img" aria-label="Eine nach oben offene Parabel. Ihr tiefster Punkt liegt 1 rechts und 2 oben."></svg></div>
+<p>Das ist wieder die Normalparabel, aber verschoben: Ihr tiefster Punkt ist nicht mehr bei (0|0).</p>
+<div id="a-scheitel"></div>
+</article>
+</section>
+
+<section data-titel="Verschieben" hidden>
+<article class="seite" id="hoch-1" data-aufgabe>
+<h2>Schieb die Parabel nach oben und unten.</h2>
+<div class="rahmen"><svg id="v1" role="img" aria-label="Koordinatensystem mit einer gepunkteten und einer blauen Parabel. Die blaue bewegst du mit dem Regler nach oben und unten."></svg></div>
+<p class="kern gleichung" id="g-e"></p>
+<label class="regler"><span>Schieb die blaue Parabel genau auf die gepunktete und lass los.</span><input type="range" id="r-e" min="-3" max="4" step="1" value="0"></label>
+<p class="meldung" id="t-e" role="status"></p>
+</article>
+<article class="seite" id="rechts-1" data-aufgabe>
+<h2>Schieb die Parabel nach links und rechts.</h2>
+<div class="rahmen"><svg id="v2" role="img" aria-label="Koordinatensystem mit einer gepunkteten und einer blauen Parabel. Die blaue bewegst du mit dem Regler nach links und rechts."></svg></div>
+<p class="kern gleichung" id="g-d"></p>
+<label class="regler"><span>Schieb die blaue Parabel genau auf die gepunktete und lass los. Achte auf das Zeichen in der Klammer.</span><input type="range" id="r-d" min="-4" max="4" step="1" value="0"></label>
+<p class="meldung" id="t-d" role="status"></p>
+<div id="a-rechts" hidden></div>
+</article>
+<article class="seite" id="warum-1" data-aufgabe>
+<h2>Warum heißt Minus nach rechts?</h2>
+<div class="rahmen"><svg id="v3" role="img" aria-label="Klammer auf, Fragezeichen minus 3, Klammer zu, hoch 2, gleich 0."></svg></div>
+<p>Die Normalparabel <span class="nowrap">y = x²</span> hat ihren tiefsten Punkt dort, wo y = 0 ist. Wo ist das bei <span class="nowrap"><strong>y = (x − 3)²</strong></span>? Dafür muss <span class="nowrap">(x − 3)² = 0</span> sein.</p>
+<div id="a-null"></div>
+</article>
+</section>
+
+<section data-titel="Scheitelform" hidden>
+<article class="seite" id="form-1">
+<h2>So liest du den Scheitel ab.</h2>
+<div class="rahmen"><svg id="f1" role="img" aria-label="Parabel y = (x + 2)² − 3 mit dem Scheitel S(−2|−3). Von 0 aus geht es 2 nach links und 3 nach unten."></svg></div>
+<div class="merke"><p class="gleichung">y = (x − <span class="t2">d</span>)² + <span class="t1">e</span></p><p>Der Scheitel ist <span class="nowrap">S(<span class=t2>d</span>|<span class=t1>e</span>)</span>.</p></div>
+<p>Diese Gleichung heißt <strong>Scheitelform</strong>. <span class="t2">d</span> schiebt nach rechts oder links, <span class="t1">e</span> nach oben oder unten.</p>
+<h3>So steht es im Heft</h3>
+<div class="tafel" id="heft-s"></div>
+</article>
+<article class="seite" id="form-2" data-aufgabe>
+<h2>Von der Gleichung zum Scheitel</h2>
+<div class="rahmen"><svg id="f2" role="img" aria-label="Leeres Koordinatensystem. Tipp den Scheitel an."></svg></div>
+<div id="a-form"></div>
+</article>
+<article class="seite" id="form-3" data-aufgabe>
+<h2>Vom Bild zur Gleichung</h2>
+<div class="rahmen"><svg id="f3" role="img" aria-label="Verschobene Normalparabel. Ihr Scheitel S liegt 3 rechts und 1 unten."></svg></div>
+<p>Das ist eine verschobene Normalparabel. S ist ihr Scheitel.</p>
+<div id="a-bild"></div>
+</article>
+<article class="seite" id="punkt-1">
+<h2>So prüfst du einen Punkt.</h2>
+<div class="rahmen"><svg id="p1" role="img" aria-label="Parabel mit dem Scheitel (1|2). Der Punkt (4|11) scheint auf der Kurve zu liegen."></svg></div>
+<p>Liegt der Punkt (4|11) auf der Parabel <span class="nowrap"><strong>y = (x − 1)² + 2</strong></span>? Das Bild kann täuschen. Rechnen ist genau.</p>
+<div class="tafel" id="heft-p"></div>
+</article>
+<article class="seite" id="punkt-2" data-aufgabe>
+<h2>Liegt der Punkt auf der Parabel?</h2>
+<div class="rahmen"><svg id="p2" role="img" aria-label="Koordinatensystem mit dem Punkt (3|6)."></svg></div>
+<p>Eine Parabel hat die Gleichung <span class="nowrap"><strong>y = x² − 2</strong></span>. Sie ist noch nicht eingezeichnet. Prüf durch Rechnen, ob der Punkt (3|6) darauf liegt.</p>
+<div id="a-punkt"></div>
+</article>
+</section>
+
+<section data-titel="Zeichnen" hidden>
+<article class="seite" id="zeichnen-1">
+<h2>So zeichnest du <span class="nowrap">y = (x − 3)² + 1</span></h2>
+<div class="rahmen"><svg id="z1" role="img" aria-label="Parabel mit dem Scheitel S(3|1). Von S aus nach beiden Seiten: 1 zur Seite und 1 nach oben, 2 zur Seite und 4 nach oben."></svg></div>
+<p>Nimm kariertes Papier und mach mit. Zeichne zuerst beide Achsen, x von 0 bis 6 und y von 0 bis 6. Von einer Zahl zur nächsten ist es 1 cm, also 2 Kästchen, auf beiden Achsen gleich.</p>
+<div class="tafel" id="heft-z"></div>
+<p>Das klappt bei jeder verschobenen Normalparabel, also wenn vor dem Quadrat keine Zahl und kein Minus steht.</p>
+</article>
+<article class="seite" id="zeichnen-2" data-aufgabe>
+<h2>Zeichne <span class="nowrap">y = (x − 1)² − 2</span></h2>
+<div class="rahmen"><svg id="z2" role="img" aria-label="Leeres Koordinatensystem. Tipp die Punkte der Parabel an."></svg></div>
+<div id="a-zeichnen"></div>
+</article>
+</section>
+
+<section data-titel="Nach unten" hidden>
+<article class="seite" id="form-a" data-aufgabe>
+<h2>Mach die Parabel schmaler und breiter.</h2>
+<div class="rahmen"><svg id="s1" role="img" aria-label="Koordinatensystem mit einer gepunkteten und einer blauen Parabel. Mit dem Regler wird die blaue schmaler, breiter oder dreht sich nach unten."></svg></div>
+<p>Jetzt steht eine Zahl vor x². Sie heißt <strong>a</strong>. Mit a = 1 ist es die Normalparabel.</p>
+<p class="kern gleichung" id="g-a"></p>
+<label class="regler"><span>Bring die blaue Parabel genau auf die gepunktete und lass los.</span><input type="range" id="r-a" min="0" max="5" step="1" value="4"></label>
+<p class="meldung" id="t-a" role="status"></p>
+<div class="merke" id="a-merke" hidden><p><span class="nowrap">y = a · x²</span></p><p>a = 2: schmaler als die Normalparabel. a = ½: breiter.</p><p>Minus davor: nach unten offen. Der Scheitel ist dann der höchste Punkt.</p></div>
+</article>
+<article class="seite" id="minus-1" data-aufgabe>
+<h2>Ein Minus vor dem Quadrat</h2>
+<div class="rahmen"><svg id="s2" role="img" aria-label="Tabelle. x: 0, 1, 2, 3. y = −x²: 0, −1, −4, gesucht."></svg></div>
+<p>Die Parabel <span class="nowrap"><strong>y = −x²</strong></span> ist nach unten offen, wie die Flugbahn vom Ball. Ihr Scheitel ist der höchste Punkt. Das Minus steht hier ohne Klammer vor dem Quadrat. Dann gilt: zuerst quadrieren, danach das Minus davor.</p>
+<div id="a-minus"></div>
+</article>
+<article class="seite" id="ball-1" data-aufgabe>
+<h2>Ein Wurf auf dem Schulhof</h2>
+<div class="rahmen"><svg id="w1" role="img" aria-label="Koordinatensystem mit der Flugbahn eines Basketballs. Der höchste Punkt liegt 3 rechts und 5 oben."></svg></div>
+<p>So fliegt ein Basketball auf dem Schulhof. x und y sind Meter. Die Kurve ist genauso breit wie die Normalparabel.</p>
+<div id="a-wurf"></div>
+</article>
+<article class="seite" id="ball-2" data-aufgabe>
+<h2>Fliegt der Ball über den Zaun?</h2>
+<div class="rahmen"><svg id="w2" role="img" aria-label="Skizze der Flugbahn ohne Höhenangaben. Der Ball ist bei x = 3. Gesucht ist seine Höhe über dem Boden."></svg></div>
+<p class="kern">Flugbahn: <span class="nowrap">y = −(x − 2)² + 6</span></p>
+<p>Das ist ein anderer Wurf. x ist, wie weit der Ball rechts ist, y ist seine Höhe, beides in Metern. Bei x = 3 steht ein 4 m hoher Zaun. Er fehlt in der Skizze noch.</p>
+<div id="a-zaun"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Zeichnung vom Professor: eine Parabel mit dem Scheitel S(2|3)."></svg></div>
+<p>Der Professor sucht den Scheitel von <span class="nowrap"><strong>y = (x + 2)² + 3</strong></span>. Das Bild hat er selbst gezeichnet. Es ist falsch.</p>
+<p class="kern">Tipp in seinen Schritten die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wo liegt der Scheitel wirklich?</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Leeres Koordinatensystem. Tipp den Scheitel an."></svg></div>
+<p>Der Professor hat für <span class="nowrap">y = (x + 2)² + 3</span> den Scheitel <span class="nowrap">S(2|3)</span> aufgeschrieben. Das ist falsch.</p>
+<div id="a-erwisch"></div>
+</article>
+<article class="seite" id="ende" data-aufgabe>
+<h2 id="ende-titel">Wohin mit dem Korb?</h2>
+<div class="rahmen szene"><div class="bild"><svg id="sz" role="img" aria-label="Die Wurfmaschine steht bei x = 0. Der Ball ist bei x = 2 ganz oben. Der Papierkorb steht bei x = 2, er ist 1 Meter hoch und oben offen. Professor Daumen steht daneben. Gesucht ist, wo der Korb stehen muss."></svg></div><p class="blase" id="blase-ende" role="status" hidden></p></div>
+<p>Der Professor hat den Papierkorb vom Kopf genommen und wieder hingestellt. Bei x = 2 fliegt der Ball aber darüber. Die Maschine wirft wie am Anfang:</p>
+<p class="kern"><span class="nowrap">y = −(x − 2)² + 5</span></p>
+<p>x und y sind Meter. Der Ball fliegt bei x = 0 in 1 m Höhe los. Der Korb ist oben offen, auch in 1 m Höhe.</p>
+<div id="a-ende"></div>
+<div id="ende-rest" hidden><p class="kern">Ein Wurf ist eine Parabel. Wenn du den Scheitel kennst, kennst du die Mitte, und beide Seiten sind gleich.</p>
+<p class="neben"><a href="../zusammenhaenge/">Zurück zu Wie hängt das zusammen?</a></p></div>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=121aa28d80"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/parabeln.js?v=e005816239"></script>
+</body>
+</html>

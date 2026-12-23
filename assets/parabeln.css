@@ -1,0 +1,26 @@
+/* Lektion Parabeln. Durchgehend: d (nach rechts/links) lila, e (nach oben/unten) orange, Kurve blau. */
+.hell{--text:#24221f;--papier:#fff;--z:#8a1660;--klein:#b84a00;--gross:#1259a8;--gut:#1d6b34;--linie:#d9d2c5;--leise:#625d55}
+.ohne-prof .prof-figur{display:none}
+.tippbar{cursor:crosshair;touch-action:manipulation}
+.heft b,.nowrap{white-space:nowrap}
+.gleichung{font-size:1.6rem;text-align:center;white-space:nowrap}
+/* Erste Seite: links steht die Wurfmaschine, rechts oben ist Himmel */
+#wurf-1:not(.film) .ecke{left:auto;right:.3rem}
+/* Am PC kleiner, damit Bild und Aufgabe zusammen zu sehen sind */
+@media (min-width:52rem){.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:27rem;margin:auto}.rahmen.wechsel svg:not(.symbol),.rahmen.szene svg:not(.symbol){max-width:36rem;margin:auto}}
+/* Am Ende bleibt das Bild auch ohne Professor stehen: Es zeigt die Aufgabe. */
+.ohne-prof #ende .bild{display:block}
+/* Am PC sind die Bilder klein: Zahlen an den Achsen größer */
+@media (min-width:561px){.rahmen svg text{font-size:28px}}
+/* Wiederholknopf nach einer Bewegung, erst dann braucht er Platz */
+.mit-ecke>.pfeil:not(.bereit){display:none}
+.wieder[hidden]{display:none}.ohne-prof .wieder{position:absolute;padding:0}
+.meldung .weiter{display:block;margin-top:.7rem;font-weight:700}
+/* Schleier nach dem Film: heller, damit man die Flugbahn noch sieht */
+#wurf-1 .zwischen{background:#1c1a17b8}
+.seite:not(.film) .wieder{left:auto;right:.3rem}
+/* Unter den Tabellen ist rechts Platz */
+#quadrat-1 .wieder,#minus-1 .wieder{top:auto;bottom:.3rem}
+/* Sprechblase im Himmel über dem Professor, damit sie beim Lesen der Rückmeldung zu sehen bleibt */
+#blase-ende{position:absolute;right:.4rem;top:3.4rem;max-width:38%;margin:0;padding:.4rem .7rem;font-size:1rem;line-height:1.25;background:#fff;color:#24221f;border-color:#24221f}
+#blase-ende:before{top:auto;bottom:-.6rem;border-width:0 2px 2px 0;right:30%}
