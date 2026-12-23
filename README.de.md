@@ -1,8 +1,8 @@
-# Mathekurs
+# Mathe geht auf
 
 🇬🇧 [English version](README.md)
 
-Ein freier Mathekurs bis zur mittleren Reife in Bayern. Er entsteht gerade erst.
+Ein freier Mathekurs für Klasse 5 bis 10, bis zur mittleren Reife in Bayern. Er entsteht gerade erst.
 
 **Online:** https://mathe.herrseibert.de
 
