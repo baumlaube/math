@@ -1,0 +1,34 @@
+/* Winkel messen und Winkelsumme. α orange, β blau, γ lila, δ grün */
+.t-h{fill:var(--gut)!important}.th{color:var(--gut)}
+.schritt{display:block;font-size:1rem;font-weight:600;color:var(--leise)}
+.weiter-frage{margin-top:.4rem}
+.aufgabe .werk{margin:.2rem 0 .4rem}
+.wert{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.35rem}
+.gradzahl{font-variant-numeric:tabular-nums}
+svg .ziel{cursor:pointer;fill:transparent;touch-action:manipulation}
+svg .ziel:hover{fill:var(--text);fill-opacity:.1}
+svg .ziel:focus{outline:none}
+svg .ziel:focus-visible{stroke:var(--z);stroke-width:6}
+svg.drehbar{touch-action:pan-y;cursor:grab}
+.arten,.mit{list-style:none;margin:.6rem 0;padding:0}
+.arten{display:grid;gap:.1rem}
+.arten li{display:grid;grid-template-columns:3.6rem 1fr;gap:.6rem;align-items:center}
+.arten svg{display:block;width:3.6rem;height:2.5rem}
+.mit li{padding:.3rem 0}.mit li+li{border-top:1px solid var(--linie)}
+.heft .offen{color:var(--leise);font-weight:400}
+.heft .grund{color:var(--gut);font-weight:700}
+@media (min-width:52rem){.arten{grid-template-columns:1fr 1fr 1fr}}
+/* Film: Nach dem Film bleibt das Endbild frei, die dunkle Tafel steht darunter */
+#tisch-1 .pfeil,#tisch-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
+#tisch-1 .ecke{left:auto;right:.3rem}
+.ohne-prof #tisch-1 .ecke{position:absolute;padding:0}
+#tisch-1 .zwischen{position:static;background:#1c1a17}
+#tisch-1 .zwischen strong{margin:.2rem 0}
+.zwischen p{max-width:24rem}
+#film-blase:before,#blase-ende:before{right:auto;left:calc(var(--spitze,50%) - .5rem)}
+/* Üben: Das Bild bekommt die ganze Breite, der Pfeil liegt oben rechts darüber */
+#ueben .rahmen{display:block}
+#ueben .rahmen:not(.klebt){position:relative}
+#ueben .rahmen>.pfeil{position:absolute;right:.2rem;top:.3rem;margin:0}
+.hilfezeile{margin:.6rem 0 0}.hilfezeile .hilfe{display:inline-flex;align-items:center;gap:.45rem}
+.auswahl .mini{width:3.4rem;height:2.1rem;vertical-align:middle;margin-right:.7rem}

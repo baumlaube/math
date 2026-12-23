@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winkel messen und Winkelsumme im Dreieck einfach erklärt</title>
+<meta name="description" content="Winkel verstehen von Anfang an: schätzen, mit dem Geodreieck messen, Nebenwinkel, Stufenwinkel und die Winkelsumme im Dreieck und Viereck. Mit Bewegung, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/winkelsumme/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Winkel messen und Winkelsumme: Was ergeben drei abgerissene Ecken?">
+<meta property="og:description" content="Winkel verstehen von Anfang an: schätzen, mit dem Geodreieck messen, Nebenwinkel, Stufenwinkel und die Winkelsumme im Dreieck und Viereck. Mit Bewegung, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/winkelsumme/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/winkelsumme.jpg?v=2dec0e37">
+<meta property="og:image:alt" content="Was ergeben drei abgerissene Ecken? Szene mit Professor Daumen aus der Lektion Winkel berechnen.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="../assets/lektion.css?v=b6de40dcd2">
+<link rel="stylesheet" href="../assets/winkelsumme.css?v=5825a878a0">
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Winkel berechnen","alternateName":"Was ergeben drei abgerissene Ecken?","description":"Winkel verstehen von Anfang an: schätzen, mit dem Geodreieck messen, Nebenwinkel, Stufenwinkel und die Winkelsumme im Dreieck und Viereck. Mit Bewegung, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/winkelsumme/","image":"https://mathe.herrseibert.de/assets/teilen/winkelsumme.jpg?v=2dec0e37","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT45M","about":{"@type":"Thing","name":"Winkel berechnen"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 5 bis 7","typicalAgeRange":"10-13"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Winkel messen und Winkelsumme</a></li><li aria-current="page" id="pfad-hier">Der Tisch</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Der Tisch" hidden>
+<article class="seite film" id="tisch-1" data-aufgabe>
+<h1>Was ergeben drei abgerissene Ecken?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="d1" class="nur-stab" role="img" aria-label="Links ein Dreieck aus Pappe, dem die drei Ecken fehlen. Die abgerissenen Ecken liegen daneben. Rechts ein leerer runder Tisch von oben mit einem Fragezeichen."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Die drei Ecken liegen links unter dem Tuch. Sie füllen nicht den ganzen Tisch.<strong>Was ergeben drei abgerissene Ecken?</strong>Gleich findest du es heraus.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Der Professor baut einen runden Tisch aus Pappe. Er reißt von einem Dreieck die drei Ecken ab und legt sie unter das Tuch.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Der Professor hat von einem Dreieck aus Pappe die drei Ecken abgerissen. Er legt sie auf einen runden Tisch, alle Spitzen in die Mitte. Sie füllen nicht den ganzen Tisch: Seine Teekanne ist durch die Lücke gefallen.</p>
+<div id="a-tisch" class="nur-stab"></div>
+</article>
+</section>
+
+<section data-titel="Winkel" hidden>
+<article class="seite" id="drehen-1" data-aufgabe>
+<h2>Ein Winkel ist eine Drehung</h2>
+<div class="rahmen"><svg id="w1" role="img" aria-label="Zwei Schenkel beginnen am selben Punkt, dem Scheitel. Der untere liegt fest, der andere lässt sich drehen."></svg></div>
+<p>Zwei Linien beginnen am selben Punkt. Die Linien heißen <b>Schenkel</b>, der Punkt heißt <b>Scheitel</b>. Der Winkel sagt, wie weit der eine Schenkel vom anderen weggedreht ist. Am Anfang liegen beide aufeinander: 0°.</p>
+<p class="kern">Eine ganze Drehung hat 360 Grad, kurz 360°.</p>
+<div id="a-w1"></div>
+</article>
+<article class="seite" id="drehen-2" data-aufgabe>
+<h2>Welcher Winkel ist größer?</h2>
+<div class="rahmen"><svg id="w2" role="img" aria-label="Winkel 1 hat lange Schenkel, Winkel 2 hat kurze Schenkel. Winkel 2 ist weiter geöffnet."></svg></div>
+<p>Größer heißt: Der eine Schenkel ist weiter vom anderen weggedreht.</p>
+<div id="a-w2"></div>
+</article>
+<article class="seite" id="arten-1" data-aufgabe>
+<h2>Winkel haben Namen</h2>
+<div class="rahmen"><svg id="w3" role="group" aria-label="Sechs Winkel zum Antippen"></svg></div>
+<p>Der Bogen zeigt, welcher Winkel gemeint ist. Vergleiche ihn mit einem rechten Winkel (90°) und mit einer geraden Linie (180°).</p>
+<ul class="arten" id="arten"></ul>
+<div id="a-w3"></div>
+</article>
+</section>
+
+<section data-titel="Messen" hidden>
+<article class="seite" id="schaetzen-1" data-aufgabe>
+<h2>Wie groß ist der Winkel ungefähr?</h2>
+<div class="rahmen"><svg id="m1" role="img" aria-label="Ein Winkel ohne Zahl. Seine Größe wird geschätzt."></svg></div>
+<p>Schätz nur mit den Augen. Vergleiche mit einem rechten Winkel: Er hat 90°. Du darfst bis zu 15° danebenliegen.</p>
+<div id="a-m1"></div>
+</article>
+<article class="seite" id="messen-1" data-aufgabe>
+<h2>So legst du das Geodreieck an</h2>
+<div class="rahmen"><svg id="m2" role="group" aria-label="Ein Winkel mit dem Scheitel S. Darunter liegt ein Geodreieck, die Mitte der langen Kante ist rot markiert."></svg></div>
+<p>Unten liegt das Geodreieck. Die rote Mitte der langen Kante heißt <b>Nullpunkt</b>. S ist der Scheitel vom Winkel.</p>
+<div id="a-m2"></div>
+</article>
+<article class="seite" id="messen-2" data-aufgabe>
+<h2>Welche Zahl musst du ablesen?</h2>
+<div class="rahmen"><svg id="m3" role="img" aria-label="Ein Winkel, darauf liegt ein Geodreieck. Der Nullpunkt liegt auf dem Scheitel, die lange Kante auf einem Schenkel."></svg></div>
+<p id="m3-text">An jedem langen Strich stehen zwei Zahlen. Fang bei der 0 an, die auf dem unteren Schenkel liegt. Zähl von dort hoch, 10, 20, 30 …, bis zum anderen Schenkel.</p>
+<div id="a-m3"></div>
+</article>
+</section>
+
+<section data-titel="Geraden" hidden>
+<article class="seite" id="namen-1" data-aufgabe>
+<h2>So heißen Winkel auf Aufgabenblättern</h2>
+<div class="rahmen"><svg id="n1" role="group" aria-label="Ein Dreieck mit den Ecken A, B und C"></svg></div>
+<div id="n1-text"></div>
+<div id="a-n1"></div>
+</article>
+<article class="seite" id="gerade-1" data-aufgabe>
+<h2>Zwei Geraden kreuzen sich</h2>
+<div class="rahmen"><svg id="g1" role="group" aria-label="Zwei Geraden kreuzen sich. Es entstehen vier Winkel. Einer hat 130 Grad."></svg></div>
+<p id="g1-text">Ein gestreckter Winkel hat 180°. Seine Schenkel bilden eine gerade Linie.</p>
+<div id="a-g1"></div>
+</article>
+<article class="seite" id="parallel-1" data-aufgabe>
+<h2>Eine Gerade kreuzt zwei parallele Geraden</h2>
+<div class="rahmen"><svg id="p1" role="group" aria-label="Die Geraden g und h sind parallel. Eine dritte Gerade k kreuzt beide schräg. An der unteren Kreuzung ist der Winkel Alpha markiert."></svg></div>
+<p id="p1-text">g und h sind parallel: Sie laufen genau in dieselbe Richtung und treffen sich nie. k kreuzt beide.</p>
+<div id="a-p1"></div>
+</article>
+<article class="seite" id="parallel-2" data-aufgabe>
+<h2>Kennst du mit α auch β?</h2>
+<div class="rahmen"><svg id="p2" role="img" aria-label="Zwei Geraden g und h werden von einer dritten Geraden gekreuzt. Alpha hat 65 Grad, Beta ist gesucht."></svg></div>
+<div id="a-p2"></div>
+</article>
+</section>
+
+<section data-titel="Dreieck" hidden>
+<article class="seite" id="ecken-1" data-aufgabe>
+<h2>Reiß die drei Ecken ab</h2>
+<div class="rahmen"><svg id="e1" role="group" aria-label="Ein Dreieck aus Pappe mit drei bunten Ecken. Darunter ein Punkt P."></svg></div>
+<p>Die Ecken legen sich mit der Spitze an den Punkt P, eine neben die andere, ohne Lücke.</p>
+<div id="a-e1"></div>
+</article>
+<article class="seite" id="warum-1" data-aufgabe>
+<h2>Warum kommt immer 180° heraus?</h2>
+<div class="rahmen"><svg id="e2" role="group" aria-label="Ein Dreieck A B C. Durch C geht eine Gerade, die parallel zu A B ist. Bei C liegen drei Winkel nebeneinander."></svg></div>
+<p id="e2-text">Durch C geht eine Gerade, die parallel zur Seite AB ist. Oben bei C liegen jetzt drei Winkel nebeneinander.</p>
+<div id="a-e2"></div>
+</article>
+<article class="seite" id="heft-1">
+<h2>So steht es im Heft</h2>
+<div class="rahmen"><svg id="e3" role="img" aria-label="Dreieck A B C. Alpha hat 55 Grad, Beta hat 80 Grad. Gamma ist gesucht."></svg></div>
+<div class="merke satz"><p><span class="t1">α</span> + <span class="t3">β</span> + <span class="t2">γ</span> = 180°</p></div>
+<p>Das ist die <b>Winkelsumme im Dreieck</b>. Sie gilt für jedes Dreieck. Gesucht ist hier γ.</p>
+<div class="tafel" id="heft-a"></div>
+</article>
+<article class="seite" id="dreieck-1" data-aufgabe>
+<h2>Jetzt du: Wie groß ist der dritte Winkel?</h2>
+<div class="rahmen"><svg id="e4" role="img" aria-label="Ein Dreieck. Zwei Winkel sind bekannt, einer ist gesucht."></svg></div>
+<div id="a-e4"></div>
+</article>
+<article class="seite" id="gleich-1" data-aufgabe>
+<h2>Zwei Seiten sind gleich lang</h2>
+<div class="rahmen"><svg id="s2" role="group" aria-label="Ein Dreieck A B C. Zwei Seiten haben einen kleinen Strich, sie sind gleich lang."></svg></div>
+<p id="s2-text">Dieses Dreieck heißt <b>gleichschenklig</b>: Zwei Seiten sind gleich lang. Im Bild haben sie einen kleinen Strich. Diese beiden Seiten heißen hier auch Schenkel.</p>
+<div id="a-s2"></div>
+</article>
+<article class="seite" id="gleich-2" data-aufgabe>
+<h2>Rechnen mit gleichen Winkeln</h2>
+<div class="rahmen"><svg id="s3" role="img" aria-label="Ein gleichschenkliges Dreieck. Ein Winkel ist bekannt."></svg></div>
+<p id="s3-text"></p>
+<div id="a-s3"></div>
+</article>
+<article class="seite" id="viereck-1" data-aufgabe>
+<h2>Vier Ecken: Wie viel Grad sind das?</h2>
+<div class="rahmen"><svg id="v1" role="img" aria-label="Ein Viereck A B C D. Seine vier Winkel sind markiert."></svg></div>
+<p id="v1-text">Im Dreieck sind es zusammen 180°. Ein Viereck hat eine Ecke mehr.</p>
+<div id="a-v1"></div>
+</article>
+</section>
+
+<section data-titel="Begründen" hidden>
+<article class="seite" id="kette-1" data-aufgabe>
+<h2>Welcher Grund gehört zu welchem Schritt?</h2>
+<div class="rahmen"><svg id="k1" role="img" aria-label="Ein Dreieck A B C. A C und B C sind gleich lang. Die Seite A B geht über A hinaus weiter bis D. Der Winkel zwischen A D und A C hat 125 Grad."></svg></div>
+<p>Gesucht war γ, der Winkel bei C. Die Lösung hat drei Schritte und stimmt. In Prüfungen musst du zu jedem Schritt auch den Grund aufschreiben. D, A und B liegen auf einer Geraden, AC und BC sind gleich lang.</p>
+<ol class="heft" id="k1-heft"></ol>
+<div id="a-k1"></div>
+</article>
+<article class="seite" id="kette-2" data-aufgabe>
+<h2>Drei Schritte bis γ</h2>
+<div class="rahmen"><svg id="k2" role="img" aria-label="Die Geraden g und h sind parallel. Das Dreieck A B C steht auf h, C liegt auf g. Zwei Winkel haben 48 und 67 Grad."></svg></div>
+<p>g und h sind parallel. Gesucht ist γ. Dafür brauchst du zuerst α und β.</p>
+<ol class="heft" id="k2-heft"></ol>
+<div id="a-k2"></div>
+</article>
+<article class="seite" id="mit-x-1" data-aufgabe>
+<h2>Zusatz: Winkel mit x</h2>
+<div class="rahmen"><svg id="x1" role="img" aria-label="Skizze von einem Dreieck. Die Winkel heißen x, 2x und 3x. Darunter ein Stück x, zwei Stücke x und drei Stücke x."></svg></div>
+<p id="x1-text">Der Winkel 2x ist doppelt so groß wie der Winkel x. Unten siehst du die Winkel in gleich großen Stücken. Das Bild ist nur eine Skizze, miss nicht darin.</p>
+<div id="a-x1"></div>
+<p class="neben">Mehr zu x steht in <a href="../gleichungen/">Gleichungen lösen</a>.</p>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s1" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="f1" role="img" aria-label="Ein Dreieck. Alpha hat 70 Grad, Beta hat 50 Grad, Gamma ist gesucht."></svg></div>
+<p>Der Professor will γ ausrechnen. Er kommt auf 240°. Das ist falsch.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+<div id="a-f1" hidden></div>
+</article>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Wie viele Dreiecke braucht er für den ganzen Tisch?</h2>
+<div class="rahmen"><svg id="z1" role="img" aria-label="Der runde Tisch von oben. Die drei Ecken von einem Dreieck füllen genau eine Hälfte. Die andere Hälfte ist leer."></svg></div>
+<p>Die drei Ecken von einem Dreieck liegen schon auf dem runden Tisch. Die Hälfte ist noch leer, dort ist die Teekanne durchgefallen.</p>
+<div id="a-z1"></div>
+<div id="z-danach" hidden>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase" id="blase-ende" role="status" hidden></p>
+<p class="kern">Das nimmst du mit:</p>
+<ul class="mit">
+<li><b>Nebenwinkel</b> sind zusammen 180°.</li>
+<li><b>Scheitelwinkel</b> sind gleich groß.</li>
+<li><b>Stufenwinkel und Wechselwinkel</b> sind gleich groß, wenn die Geraden parallel sind.</li>
+<li><b>Dreieck:</b> alle Winkel zusammen 180°.</li>
+<li><b>Viereck:</b> alle Winkel zusammen 360°.</li>
+<li><b>Gleichschenklig:</b> Die beiden Winkel an der Basis sind gleich groß.</li>
+</ul>
+<p class="neben">Zum Weiterlesen: <a href="../konstruieren/">Konstruieren</a> · <a href="../dreieck-trapez/">Fläche vom Dreieck</a> · <a href="../pythagoras/">Satz des Pythagoras</a></p>
+<!-- weiter --><p><strong>Darauf baut auf:</strong> <a href="../aehnlichkeit/">Vergrößern und Ähnlichkeit</a></p><!-- /weiter -->
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</div>
+</article>
+</section>
+
+<!-- fragen --><p class="pruefung">Kam in der Abschlussprüfung dran: <a href="../pruefung-realschule/#gruppe-2">Realschule II und III</a></p><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Wie misst man einen Winkel mit dem Geodreieck?</h3>
+<p>Leg den Nullpunkt auf den Scheitel und die lange Kante auf einen Schenkel. Fang bei der 0 an, die auf diesem Schenkel liegt, und zähl hoch bis zum anderen Schenkel. <a href="#messen-1">Schritt für Schritt</a></p>
+<h3>Wie groß ist die Winkelsumme im Dreieck?</h3>
+<p>Immer 180°. Reißt man die drei Ecken ab und legt sie aneinander, ergeben sie eine gerade Linie. <a href="#ecken-1">Schritt für Schritt</a></p>
+<h3>Wie berechnet man den fehlenden Winkel im Dreieck?</h3>
+<p>Zähl die zwei bekannten Winkel zusammen und zieh das Ergebnis von 180° ab. Bei 55° und 80° bleiben 45°. <a href="#heft-1">Schritt für Schritt</a></p>
+<h3>Was ist der Unterschied zwischen Nebenwinkel und Scheitelwinkel?</h3>
+<p>Nebenwinkel liegen nebeneinander an einer Geraden und haben zusammen 180°. Scheitelwinkel liegen sich an einer Kreuzung gegenüber und sind gleich groß. <a href="#gerade-1">Schritt für Schritt</a></p>
+<h3>Wie groß ist die Winkelsumme im Viereck?</h3>
+<p>360°. Eine Linie von Ecke zu Ecke teilt es in zwei Dreiecke mit je 180°. <a href="#viereck-1">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=d8f5d74f94"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=19cbcdf11b"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/winkelsumme.js?v=371360c884"></script>
+</body>
+</html>
