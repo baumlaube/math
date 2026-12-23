@@ -1,0 +1,29 @@
+/* Lektion Große Zahlen und Runden. Farben nach der Dreiergruppe: Tausender orange, Millionen blau, Milliarden grün, Gesuchtes lila. */
+/* In der Geschichte bleiben die Farben auch im Dunkelmodus hell */
+.tresorbild{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--gut:#1d6b34;--leise:#625d55}
+/* Nach dem Film bleibt das Schlussbild sichtbar, die Tafel steht darunter */
+#tresor-1 .zwischen{position:static}
+#tresor-1:not(.film) .ecke{left:auto;right:.3rem}
+#tresor-1 .pfeil.nur-film:not(.bereit){bottom:auto;top:.3rem;right:6.6rem}
+.antwort button.weiter{margin-top:.5rem}
+/* Zahlen mit bis zu 13 Zeichen passen ins Feld */
+.eingabe input[type=text]{width:11rem;font-variant-numeric:tabular-nums}
+/* Felder zum Antippen im Bild */
+.tipp{fill:transparent;cursor:pointer}
+.tipp:hover{fill:var(--akzent);fill-opacity:.12}
+.tipp:focus-visible{outline:none;stroke:var(--z);stroke-width:4}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:.4rem;margin:.5rem 0}
+.chips button{padding:.4rem .2rem;font-weight:600;font-size:1.2rem}
+.chips .ja{border-color:var(--gut);border-width:3px;background:var(--gutbg)}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.schieber button{font-size:1.4rem;min-width:3.5rem;font-weight:700}
+#ueb-gegeben{font-size:1.25rem;line-height:1.4;font-weight:600;hyphens:manual}
+.beispiele{padding-left:1.2rem}.beispiele li+li{margin-top:.3rem}
+.stelle{font-style:normal;border-bottom:4px solid var(--klein)}.schau{font-style:normal;color:var(--z)}
+/* Auf der Heftseite läuft das Bild beim Aufschlagen ab. Der Rahmen klebt dort nicht */
+#heft-runden .rahmen{position:relative;top:0}
+/* Die Spitze der Sprechblase zeigt auf den Professor, --spitze setzt das Skript */
+#film-blase,#blase-ende{width:100%}
+#film-blase:before,#blase-ende:before{left:calc(var(--spitze,65%) - .5rem)}
+/* Zweites Beispiel im Heft, vom ersten abgesetzt */
+.anders{margin:.6rem 0 1rem;padding:.6rem .9rem;border-left:5px solid var(--klein);font-size:1.125rem}.anders p{margin:.3rem 0}.anders b{font-size:1.35rem}
