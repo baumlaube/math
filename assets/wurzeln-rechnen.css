@@ -1,0 +1,28 @@
+/* Lektion Mit Wurzeln rechnen. Farben: Orange = Seite oder Stange, Blau = Fläche, Lila = gesucht. */
+.hell{--text:#24221f;--papier:#fff;--z:#8a1660;--klein:#b84a00;--gross:#1259a8;--leise:#625d55}
+/* Wurzel mit Dach über der Zahl */
+.wz{white-space:nowrap}
+.wurzel{display:inline-block;position:relative;padding-left:.54em;line-height:1.12}
+.dach{display:inline-block;border-top:.075em solid;padding:0 .07em}
+svg.haken{position:absolute;left:0;top:0;width:.56em!important;height:100%!important;margin:0;overflow:visible}
+.haken path{fill:none;stroke:currentColor;stroke-width:.075em;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.t-leer{fill:var(--leise)!important}
+.schon{display:block;font-size:1.125rem;font-weight:400;background:var(--gutbg);border-radius:.6rem;padding:.5rem .8rem;margin-bottom:.7rem}
+.nr{display:block;font-size:1rem;font-weight:400;color:var(--leise)}
+.fuss-knoepfe{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.fuss-knoepfe button{display:inline-flex;align-items:center;gap:.45rem}
+.stufen{display:flex;gap:.5rem}.stufen button{flex:1;font-weight:700;padding:.45rem .5rem}
+.karte{display:block;text-align:center;font-size:2.2rem;font-weight:700;line-height:1.25;margin:.3rem 0 .8rem}
+.arten{display:flex;flex-wrap:wrap;gap:.5rem}.arten button{flex:1 1 4rem;font-weight:700;font-size:1.25rem}
+.taste{min-width:3rem;font-size:1.4rem;font-weight:700;line-height:1;padding:.3rem .6rem}
+.regel .satz{white-space:nowrap}
+.regel .bruch{margin:.1em 0}
+.griff{cursor:grab;touch-action:none}
+/* Unter dem Film steht die Tafel, das Schlussbild bleibt frei */
+#leinwand-1 .zwischen{position:static;background:#1c1a17}
+#leinwand-1.film .rahmen{padding-bottom:3.6rem}
+#leinwand-1.film .rahmen:has(.zwischen:not([hidden])){padding-bottom:0}
+#leinwand-1.film .ecke{top:auto;bottom:.4rem;left:.4rem;right:auto}
+.ohne-prof #leinwand-1 .ecke{position:absolute}
+@media (max-width:420px){.heft>li>b{font-size:1.25rem}.merke.satz{font-size:1.65rem}}
+@media (min-width:52rem){.rahmen:not(.wechsel)>svg:not(.symbol){max-width:34rem;margin:auto}#ende .rahmen>svg:not(.symbol){max-width:none}}
