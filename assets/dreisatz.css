@@ -24,11 +24,8 @@ svg [role=button]{cursor:pointer}
 svg [role=button]:focus-visible{outline:none}
 svg [role=button]:focus-visible .rand{stroke:var(--z);stroke-width:7}
 .auftrag{display:block;font-size:1.2rem}
-/* Erste Seite: Das Endbild bleibt frei, die dunkle Tafel steht darunter */
-#brezen-1 .zwischen{position:static;background:#1c1a17}
 #brezen-1 .zwischen strong{margin:.2rem 0}
 #brezen-1 .pfeil{top:.4rem;right:.4rem}
-#brezen-1 .pfeil.nur-film,#brezen-1 .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
 #brezen-1 .ecke{right:auto;left:.3rem}
 .ohne-prof #brezen-1 .ecke{position:absolute;padding:0}
 #film-blase,#blase-ende{margin-left:0;margin-right:auto;min-width:14rem}
@@ -37,3 +34,8 @@ svg [role=button]:focus-visible .rand{stroke:var(--z);stroke-width:7}
 .seite:not(.film):not(#brezen-1) .ecke{top:auto!important;left:auto!important;right:.3rem!important;bottom:.3rem}
 .seite:is(#pfeile-1,#lose-1,#mitte-1,#runden-1,#pferde-1,#entscheiden-1,#eier-1,#geschenk-1,#tank-1,#ueben) .ecke.ecke.ecke{top:.3rem!important;bottom:auto!important}
 @media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding:.3rem .25rem;font-size:.92rem}}
+/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
+#brezen-1.film .zwischen{position:static;background:#1c1a17}
+#brezen-1.film .pfeil.nur-film,#brezen-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#brezen-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
+@media (min-width:52rem){#brezen-1.film .rahmen{max-width:clamp(22rem,calc((100vh - 29rem) * 1.14),32rem)}}

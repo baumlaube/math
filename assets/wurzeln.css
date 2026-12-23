@@ -6,7 +6,8 @@
 .felder .nein{border-style:dashed;color:var(--leise)}
 .tab15{display:grid;grid-template-columns:repeat(3,1fr);gap:.1rem .6rem;list-style:none;margin:.4rem 0;padding:0}
 #rasen-1 .pfeil:not(.nur-film){top:.4rem}
-/* Im Film liegt unten der Rasen: „Überspringen“ kommt in den Himmel */
-#rasen-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
-/* Nach dem Film bleibt das Schlussbild sichtbar, die Tafel steht darunter */
-#rasen-1 .zwischen{position:static}
+/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
+#rasen-1.film .zwischen{position:static;background:#1c1a17}
+#rasen-1.film .pfeil.nur-film,#rasen-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#rasen-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
+@media (min-width:52rem){#rasen-1.film .rahmen{max-width:clamp(22rem,calc((100vh - 29rem) * 1.14),32rem)}}

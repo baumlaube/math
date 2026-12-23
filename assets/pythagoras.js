@@ -137,26 +137,46 @@ function wiese(svg, { quer = "?", spar = false }) {
 
 /* ---------- Professor ---------- */
 const profAnLeiter = (svg, wie = "steht") => { const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); p.innerHTML = `<g transform="scale(-.75,.75)">${profBild(wie)}</g>`; svg.append(p); return p; };
+/* ---------- Denkblase im Film: erst die Mathefrage, dann sein Denkfehler ---------- */
+/* Die Blase ist auch im Dunkelmodus weiß, darum stehen hier feste Farben. bild(g) zeichnet den Inhalt in die Gruppe g */
+const denkText = (g, x, y, t, px = 60, f = "#24221f") => { const e = schrift([x, y], t); e.style.cssText = `font-size:${px}px;font-weight:700;fill:${f};stroke:none`; g.append(e); };
+const denkBlase = (svg, kasten, bild) => { const g = gedankenblase(e => svg.append(e), kasten); bild(g); return g; };
+const denkBlende = (g, von, nach) => g.animate([{ opacity: von }, { opacity: nach }], { duration: von < nach ? 300 : 200, fill: "both" }).finished;
+async function denkAblauf(svg, alt, kasten, frage, irrtum) {
+  for (const [bild, ms] of [[frage, 2800], [irrtum, 1700]]) { const g = denkBlase(svg, kasten, bild); await denkBlende(g, 0, 1); await warte(ms); if (alt()) return; await denkBlende(g, 1, 0); g.remove(); }
+}
+const L_KASTEN = { x: 4, y: 6, b: 376, h: 222 }, denkLeiter = (g, a, b) => { // kleine Leiter von a nach b
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1]), r = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], n = [-r[1] * 8, r[0] * 8], q = (d, s) => [a[0] + r[0] * d + n[0] * s, a[1] + r[1] * d + n[1] * s];
+  for (const s of [1, -1]) g.append(linie(q(0, s), q(l, s), { stroke: "#1259a8", "stroke-width": 5 })); for (let d = 14; d < l - 5; d += 18) g.append(linie(q(d, 1), q(d, -1), { stroke: "#1259a8", "stroke-width": 4 }));
+};
+const wieLang = g => { // Mathefrage: 3 m weg von der Wand, 4 m hinauf. Wie lang muss die Leiter sein?
+  g.append(linie([150, 168], [240, 168], { stroke: "#b84a00", "stroke-width": 8 }), linie([240, 168], [240, 48], { stroke: "#8a1660", "stroke-width": 8 })); denkLeiter(g, [150, 164], [234, 52]);
+  denkText(g, 195, 194, "3 m", 38, "#b84a00"); denkText(g, 294, 110, "4 m", 44, "#8a1660"); denkText(g, 134, 94, "?", 80, "#1259a8");
+};
+const gleichLang = g => { // sein Denkfehler: Leiter so lang wie die Wand hoch
+  denkLeiter(g, [148, 180], [148, 60]); g.append(linie([246, 180], [246, 60], { stroke: "#8a1660", "stroke-width": 10 })); denkText(g, 92, 118, "4 m", 44, "#1259a8"); denkText(g, 197, 118, "=", 60); denkText(g, 298, 118, "4 m", 44, "#8a1660");
+};
 async function szeneLeiter(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
   blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen lehnt eine Leiter an ein Haus. Ganz an der Wand reicht sie bis zur Dachrinne. Er zieht sie unten aus dem Blumenbeet, da rutscht die Spitze nach unten. Er klettert hinauf, springt und hängt an der Dachrinne. Die Leiter fällt um."></svg>';
+  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen überlegt: Unten steht die Leiter 3 Meter von der Wand weg, oben soll sie 4 Meter hoch reichen. Wie lang muss sie sein? Er denkt: Die Wand ist 4 Meter hoch, also reichen 4 Meter. Ganz an der Wand reicht sie bis zur Dachrinne. Er zieht sie unten aus dem Blumenbeet, da rutscht die Spitze nach unten. Er klettert hinauf, springt und hängt an der Dachrinne. Die Leiter fällt um. Er denkt wieder an seine Frage."></svg>';
   const svg = ziel.firstChild, HAENGT = ort(445, 233), EINARMIG = ["haengt", { arm2: [-150, -110, 1.1] }]; let p; // die Hand an der Rinne ist der Drehpunkt
   const bild = (o, wie) => { const r = haus(svg, o); p = profAnLeiter(svg, wie); return r; };
-  if (ruhig) { bild({ fuss: 3, laenge: 4, liegt: true }, EINARMIG); p.style.transform = HAENGT; sag("„Rechne du bitte. Aber zügig.“"); return fertig(); }
+  const frage = () => denkBlase(svg, { ...L_KASTEN, kopf: [408, 128] }, wieLang);
+  if (ruhig) { bild({ fuss: 3, laenge: 4, liegt: true }, EINARMIG); p.style.transform = HAENGT; frage(); sag("„Rechne du bitte. Aber zügig.“"); return fertig(); }
   const lauf2 = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u * u * (3 - 2 * u)); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  bild({ fuss: .12, laenge: 4 }); p.style.transform = ort(400, 388);
-  sag("„Die Wand ist 4 m hoch, die Leiter 4 m lang. Passt!“"); await warte(2600); if (alt()) return;
+  bild({ fuss: .12, laenge: 4 }, ["steht", { arm: [40, 150] }]); p.style.transform = ort(400, 388); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, { ...L_KASTEN, kopf: [372, 262] }, wieLang, gleichLang); if (alt()) return;
   sag("„Nur noch raus aus dem Beet …“");
-  await lauf2(2200, u => { bild({ fuss: .12 + 2.88 * u, laenge: 4 }, ["steht", { arm: [62, 96], arm2: [40, 88], schritt: -22 * u }]); p.style.transform = ort(400 - 185 * u, 388); }); if (alt()) return;
-  await warte(500); if (alt()) return; blase.hidden = true;
+  await lauf2(1300, u => { bild({ fuss: .12 + 2.88 * u, laenge: 4 }, ["steht", { arm: [62, 96], arm2: [40, 88], schritt: -22 * u }]); p.style.transform = ort(400 - 185 * u, 388); }); if (alt()) return;
+  await warte(200); if (alt()) return; blase.hidden = true;
   const r = haus(svg, { fuss: 3, laenge: 4 }); p = profAnLeiter(svg);
-  await lauf2(1700, u => { profHaltung(p, ["steht", { arm: [80, 118 + 18 * Math.sin(u * 20)], arm2: [76, 118 - 18 * Math.sin(u * 20)], bein1: [40 + 28 * Math.sin(u * 20), -20], bein2: [40 - 28 * Math.sin(u * 20), -20] }]); p.style.transform = ort(r.F[0] - 26 + (r.S[0] - r.F[0] - 30) * u, r.F[1] + (r.S[1] - r.F[1] + 40) * u + Math.sin(u * 40) * 3); }); if (alt()) return;
-  profHaltung(p, ["steht", { arm: [150, 176, 1.3], bein1: [34, -14], bein2: [12, -8] }]); sag("„Ein kleines Stück fehlt. Ich hüpfe.“"); await warte(1500); if (alt()) return;
+  await lauf2(1300, u => { profHaltung(p, ["steht", { arm: [80, 118 + 18 * Math.sin(u * 20)], arm2: [76, 118 - 18 * Math.sin(u * 20)], bein1: [40 + 28 * Math.sin(u * 20), -20], bein2: [40 - 28 * Math.sin(u * 20), -20] }]); p.style.transform = ort(r.F[0] - 26 + (r.S[0] - r.F[0] - 30) * u, r.F[1] + (r.S[1] - r.F[1] + 40) * u + Math.sin(u * 40) * 3); }); if (alt()) return;
+  profHaltung(p, ["steht", { arm: [150, 176, 1.3], bein1: [34, -14], bein2: [12, -8] }]); sag("„Ein kleines Stück fehlt. Ich hüpfe.“"); await warte(900); if (alt()) return;
   await lauf2(380, u => { p.style.transform = ort(414 + 31 * u, 245 - 12 * u - 26 * Math.sin(Math.PI * u)); }); if (alt()) return;
   bild({ fuss: 3, laenge: 4, liegt: true }, EINARMIG); p.style.transformOrigin = "0 0"; p.style.transform = HAENGT;
-  await lauf2(1500, u => { const w = Math.sin(u * 14) * 12 * (1 - u), g = w * Math.PI / 180; p.style.transform = ort(463 - 18 * Math.cos(g) - 120 * Math.sin(g), 113 - 18 * Math.sin(g) + 120 * Math.cos(g), w); }); if (alt()) return;
-  sag("„Rechne du bitte. Aber zügig.“"); await warte(1700); if (!alt()) fertig();
+  await lauf2(900, u => { const w = Math.sin(u * 14) * 12 * (1 - u), g = w * Math.PI / 180; p.style.transform = ort(463 - 18 * Math.cos(g) - 120 * Math.sin(g), 113 - 18 * Math.sin(g) + 120 * Math.cos(g), w); }); if (alt()) return;
+  sag("„Rechne du bitte. Aber zügig.“"); await denkBlende(frage(), 0, 1); await warte(1500); if (!alt()) fertig();
 }
 function szeneBeet() {
   const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Die 5 Meter lange Leiter reicht bis zur Dachrinne. Professor Daumen ist heruntergeklettert und steht mitten im Blumenbeet." }));

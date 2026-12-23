@@ -124,21 +124,35 @@ function stand(svg, { n = 7, kasse = null, haltung = "steht", kopf = 0, geld = 0
   bis(Math.ceil(n)).forEach(i => { const u = i < Math.floor(n) ? 1 : n - i, v = weg ? weich(weg * 2400, i * 230, 700) : 0, z = [px + ZIEL[i][0] * PS, BODEN + ZIEL[i][1] * PS]; const x = mix(BX(i), z[0], v), y = mix(BY - 130 * (1 - u) * (1 - u), z[1], v) - 60 * Math.sin(v * Math.PI); add(breze(x, y, mix(1.28, .86, v))); });
 }
 const ZUWENIG = ["8,50" + NB + "€", "zu wenig", "#ff9a8a"];
+/* ---------- Denkblase im Film: erst die Mathefrage, dann sein Denkfehler ---------- */
+/* Die Blase ist auch im Dunkelmodus weiß, darum stehen hier feste Farben. bild(g) zeichnet den Inhalt in die Gruppe g */
+const denkText = (g, x, y, t, px = 60, f = "#24221f") => { const e = schrift([x, y], t); e.style.cssText = `font-size:${px}px;font-weight:700;fill:${f};stroke:none`; g.append(e); };
+const denkBlase = (svg, kasten, bild) => { const g = gedankenblase(e => svg.append(e), kasten); bild(g); return g; };
+const denkBlende = (g, von, nach) => g.animate([{ opacity: von }, { opacity: nach }], { duration: von < nach ? 300 : 200, fill: "both" }).finished;
+async function denkAblauf(svg, alt, kasten, frage, irrtum) {
+  for (const [bild, ms] of [[frage, 2800], [irrtum, 1700]]) { const g = denkBlase(svg, kasten, bild); await denkBlende(g, 0, 1); await warte(ms); if (alt()) return; await denkBlende(g, 1, 0); g.remove(); }
+}
+const wasKosten = g => { // Mathefrage: 3 Brezen kosten 4,50 €. Was kosten 7?
+  denkText(g, 180, -136, "3", 60, "#b84a00"); g.append(breze(248, -136, 1.5)); denkText(g, 410, -136, "4,50" + NB + "€", 56, "#1259a8");
+  denkText(g, 180, -62, "7", 60, "#b84a00"); g.append(breze(248, -62, 1.5)); denkText(g, 384, -64, "?", 78, "#8a1660"); denkText(g, 446, -62, "€", 56, "#1259a8"); };
+const vierMehr = g => { denkText(g, 150, -98, "+ 4", 60, "#b84a00"); g.append(breze(246, -98, 1.5), el("path", { d: "M308 -98h46m-15 -13l15 13l-15 13", fill: "none", stroke: "#24221f", "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round" })); denkText(g, 448, -98, "+ 4" + NB + "€", 62, "#1259a8"); }; // sein Denkfehler: 4 mehr, also 4 € mehr
+const D_KASTEN = { x: 60, y: -204, b: 510, h: 208 };
 async function szeneBrezen(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Ein Brezenstand. Auf der Tafel steht: 3 Brezen 4,50 Euro. Professor Daumen kauft 7 Brezen und bezahlt 8,50 Euro. Die Kasse zeigt: zu wenig. Er macht einen Kopfstand, damit Münzen aus seiner Hosentasche fallen."></svg>';
+  ziel.innerHTML = '<svg role="img" aria-label="Ein Brezenstand. Auf der Tafel steht: 3 Brezen 4,50 Euro. Professor Daumen fragt sich: Was kosten 7 Brezen? Er denkt: 4 Brezen mehr, also 4 Euro mehr. Er kauft 7 Brezen und bezahlt 8,50 Euro. Die Kasse zeigt: zu wenig. Er macht einen Kopfstand, damit Münzen aus seiner Hosentasche fallen. Er denkt wieder an seine Frage."></svg>';
   const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  const ENDE = { kasse: ZUWENIG, haltung: "kopfstand", kopf: 1, geld: 1 };
-  if (ruhig) { stand(svg, ENDE); sag("„So findet man Kleingeld.“"); return fertig(); }
-  stand(svg, { n: 0 }); sag("„Sieben Brezen, bitte.“"); await warte(900); if (alt()) return;
-  await lauf(1900, u => stand(svg, { n: 7 * u })); await warte(300); if (alt()) return;
-  sag("„3 kosten 4,50 €. Ich nehme 4 mehr. Also 4 € mehr.“"); await warte(2600); if (alt()) return;
-  stand(svg, { kasse: ["8,50" + NB + "€", "bezahlt", "#ffe08a"], haltung: "stolz" }); await warte(1000); if (alt()) return;
-  blase.hidden = true; stand(svg, { kasse: ZUWENIG, haltung: "erschrickt" }); await warte(1100); if (alt()) return;
-  sag("„In der Hose ist noch Kleingeld.“"); stand(svg, { kasse: ZUWENIG }); await warte(1200); if (alt()) return;
-  await lauf(900, u => stand(svg, { kasse: ZUWENIG, haltung: "kopfstand", kopf: weich(u, 0, 1) })); if (alt()) return;
-  await lauf(1300, u => stand(svg, { kasse: ZUWENIG, haltung: "kopfstand", kopf: 1, geld: u, wackel: 6 * Math.sin(u * 20) * (1 - u) })); if (alt()) return;
-  stand(svg, ENDE); sag("„So findet man Kleingeld.“"); await warte(900); if (!alt()) fertig();
+  const ENDE = { kasse: ZUWENIG, haltung: "kopfstand", kopf: 1, geld: 1 }, frage = () => denkBlase(svg, { ...D_KASTEN, kopf: [46, 330] }, wasKosten);
+  const bild = o => { stand(svg, o); svg.setAttribute("viewBox", "0 -210 720 620"); svg.prepend(rechteck(0, -210, 720, 214, { fill: "#fbf1dc" })); }; // oben Platz für die Denkblase
+  if (ruhig) { bild(ENDE); frage(); sag("„So findet man Kleingeld.“"); return fertig(); }
+  bild({ n: 0, haltung: ["steht", { arm: [40, 150] }] }); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, { ...D_KASTEN, kopf: [150, 168] }, wasKosten, vierMehr); if (alt()) return;
+  sag("„Sieben Brezen, bitte.“"); await lauf(1300, u => bild({ n: 7 * u })); await warte(200); if (alt()) return;
+  blase.hidden = true; bild({ kasse: ["8,50" + NB + "€", "bezahlt", "#ffe08a"], haltung: "stolz" }); await warte(900); if (alt()) return;
+  bild({ kasse: ZUWENIG, haltung: "erschrickt" }); await warte(900); if (alt()) return;
+  sag("„In der Hose ist noch Kleingeld.“"); bild({ kasse: ZUWENIG }); await warte(700); if (alt()) return;
+  await lauf(700, u => bild({ kasse: ZUWENIG, haltung: "kopfstand", kopf: weich(u, 0, 1) })); if (alt()) return;
+  await lauf(1000, u => bild({ kasse: ZUWENIG, haltung: "kopfstand", kopf: 1, geld: u, wackel: 6 * Math.sin(u * 20) * (1 - u) })); if (alt()) return;
+  bild(ENDE); sag("„So findet man Kleingeld.“"); await denkBlende(frage(), 0, 1); await warte(1400); if (!alt()) fertig();
 }
 const NACHFILM = { kasse: ZUWENIG, haltung: "kopfstand", kopf: 1, geld: 1 };
 stand($("b1"), NACHFILM); beimZeigen["brezen-1"] = einmal(filmBuehne($("brezen-1"), szeneBrezen));

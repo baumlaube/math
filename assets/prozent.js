@@ -123,22 +123,42 @@ function zimmer(svg, { x = 648, w = 0, bis = 90, nass = true, eimer = null, halt
   }
   return { p, stell, streich, tafel };
 }
+/* ---------- Denkblase im Film: erst die Mathefrage, dann sein Denkfehler ---------- */
+/* Die Blase ist auch im Dunkelmodus weiß, darum stehen hier feste Farben. bild(g) zeichnet den Inhalt in die Gruppe g */
+const denkText = (g, x, y, t, px = 60, f = "#24221f") => { const e = schrift([x, y], t); e.style.cssText = `font-size:${px}px;font-weight:700;fill:${f};stroke:none`; g.append(e); };
+const denkBlase = (svg, kasten, bild) => { const g = gedankenblase(e => svg.append(e), kasten); bild(g); return g; };
+const denkBlende = (g, von, nach) => g.animate([{ opacity: von }, { opacity: nach }], { duration: von < nach ? 300 : 200, fill: "both" }).finished;
+async function denkAblauf(svg, alt, kasten, frage, irrtum) {
+  for (const [bild, ms] of [[frage, 2800], [irrtum, 1700]]) { const g = denkBlase(svg, kasten, bild); await denkBlende(g, 0, 1); await warte(ms); if (alt()) return; await denkBlende(g, 1, 0); g.remove(); }
+}
+/* v: So viel ist gestrichen (0 bis 1) */
+const denkBoden = (g, x, y, b, v) => { g.append(el("rect", { x, y, width: b, height: 34, fill: "#e6cfa0" }), el("rect", { x, y, width: b * v, height: 34, fill: FARBTON }), el("rect", { x, y, width: b, height: 34, fill: "none", stroke: "#5f3f20", "stroke-width": 4 })); };
+const wieWeit = x => g => { // Mathefrage: Wie viel Prozent vom Boden sind gestrichen?
+  denkBoden(g, x + 80, -88, 260, 0); const v = el("linearGradient", { id: "denk-nass" }); v.append(el("stop", { offset: .12, "stop-color": FARBTON }), el("stop", { offset: .88, "stop-color": FARBTON, "stop-opacity": 0 })); // verläuft, damit niemand eine Zahl ablesen kann
+  g.append(v, el("rect", { x: x + 82, y: -86, width: 256, height: 30, fill: "url(#denk-nass)" })); denkText(g, x + 182, -128, "?", 78, "#8a1660"); denkText(g, x + 242, -126, "%", 58, "#1259a8"); };
+const wieEimer = x => g => { // sein Denkfehler: Der Eimer zeigt, wie weit der Boden ist
+  g.append(el("rect", { x: x + 78, y: -160, width: 70, height: 96, fill: "#e8ebf0" }), el("rect", { x: x + 78, y: -122, width: 70, height: 58, fill: FARBTON }), el("path", { d: `M${x + 78} -160V-64H${x + 148}V-160`, fill: "none", stroke: "#4c525c", "stroke-width": 5 }), el("path", { d: `M${x + 80} -158Q${x + 113} -196 ${x + 146} -158`, fill: "none", stroke: "#7a8290", "stroke-width": 4 }));
+  denkText(g, x + 190, -112, "=", 64); denkBoden(g, x + 226, -128, 130, .4); };
+const Z_LINKS = { x: 20, y: -206, b: 420, h: 190, kopf: [214, 158] }, Z_RECHTS = { ...Z_LINKS, x: 285, kopf: [640, 140] };
+/* Im Film ist die Wand höher: Platz für die Denkblase */
+const hoch = svg => { svg.setAttribute("viewBox", "0 -212 720 562"); svg.append(el("rect", { y: -212, width: 720, height: 130, fill: "#f6ecd6" }), el("rect", { y: -212, width: X0, height: 130, fill: "#cdb98f" }), el("rect", { x: 680, y: -212, width: 40, height: 130, fill: "#cdb98f" })); };
 const SAGT = "„Erst 40 Prozent! Hinter mir ist noch viel Platz.“";
 async function szeneBoden(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = "<svg></svg>"; const svg = ziel.firstChild, NAME = "Professor Daumen streicht den Boden und geht dabei rückwärts, von der Tür weg. Er schaut nur auf den Farbeimer. Der zeigt 40 Prozent. Da stößt er hinten an die Wand. Vor ihm ist der ganze Boden nass.";
-  if (ruhig) { zimmer(svg, { eimer: 40, sag: NAME }); sag(SAGT); return fertig(); }
+  ziel.innerHTML = "<svg></svg>"; const svg = ziel.firstChild, NAME = "Professor Daumen fragt sich: Wie viel Prozent vom Boden sind gestrichen? Er denkt: So viel, wie im Eimer verbraucht ist. Er streicht und geht dabei rückwärts, von der Tür weg. Der Eimer zeigt 40 Prozent. Da stößt er hinten an die Wand. Vor ihm ist der ganze Boden nass. Er denkt wieder an seine Frage.", HUCH = "„Huch. Die Wand ist schon da.“";
+  if (ruhig) { zimmer(svg, { eimer: 40, sag: NAME }); hoch(svg); denkBlase(svg, Z_RECHTS, wieWeit(285)); sag(HUCH); return fertig(); }
   const z = zimmer(svg, { x: 180, bis: 16, eimer: 5, sag: NAME, gesicht: "freundlich" }), q = s => svg.querySelector(s);
   const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  sag("„Der Eimer zeigt mir, wie weit ich bin.“"); await warte(2300); if (alt()) return;
-  laufen(q, 3100, -1);
-  await zeit(3100, u => { const x = 180 + 404 * u; z.stell(x, Math.sin(u * 38) * 2); z.streich((x - 36 - X0) / 6.4); z.tafel(5 + 35 * u); }); if (alt()) return;
-  sag(SAGT); await warte(2600); if (alt()) return;
+  hoch(svg); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, Z_LINKS, wieWeit(20), wieEimer(20)); if (alt()) return;
+  laufen(q, 2400, -1);
+  await zeit(2400, u => { const x = 180 + 404 * u; z.stell(x, Math.sin(u * 32) * 2); z.streich((x - 36 - X0) / 6.4); z.tafel(5 + 35 * u); }); if (alt()) return;
+  sag(SAGT); await warte(1700); if (alt()) return;
   laufen(q, 520, -1);
   await zeit(560, u => { const x = 584 + 68 * u; z.stell(x); z.streich(Math.min(90, (x - 36 - X0) / 6.4)); }); if (alt()) return;
   blase.hidden = true; profGesicht(z.p, "erschrocken");
   await zeit(900, u => z.stell(652 - 4 * u, -13 * Math.sin(u * 15) * (1 - u))); if (alt()) return; // Rumms an die Wand
-  profGesicht(z.p, "verlegen"); sag("„Huch. Die Wand ist schon da.“"); await warte(2300); if (!alt()) fertig();
+  profGesicht(z.p, "verlegen"); sag(HUCH); await denkBlende(denkBlase(svg, Z_RECHTS, wieWeit(285)), 0, 1); await warte(1500); if (!alt()) fertig();
 }
 
 /* ---------- 1 Der Eimer ---------- */

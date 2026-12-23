@@ -3,9 +3,7 @@ svg .sp{font-size:26px;font-weight:600}
 svg .fr{font-size:46px;font-weight:800;fill:var(--z)}
 /* Im Zimmer bleiben die Farben auch im Dunkelmodus hell */
 .zimmer{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--leise:#625d55}
-/* Erste Seite: Unten rechts steht der Professor, die Knöpfe kommen an den oberen Rand */
 #eimer-1 .pfeil{top:.4rem;right:.4rem}
-#eimer-1 .pfeil.nur-film:not(.bereit){top:.4rem;bottom:auto;left:.4rem;right:auto}
 .drei{list-style:none;padding:0;margin:.8rem 0;display:grid;gap:.6rem}
 .drei li{display:grid;grid-template-columns:6.5rem 1fr;gap:.2rem .7rem;align-items:baseline}
 .drei b{font-size:1.3rem}
@@ -15,3 +13,8 @@ svg .fr{font-size:46px;font-weight:800;fill:var(--z)}
 #ueb-gegeben{font-size:1.25rem;line-height:1.4;font-weight:600}
 .story{font-size:1.25rem;line-height:1.4;font-weight:400;display:block;margin-bottom:.6rem}
 .antwort button.weiter{margin-top:.5rem}
+/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
+#eimer-1.film .zwischen{position:static;background:#1c1a17}
+#eimer-1.film .pfeil.nur-film,#eimer-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#eimer-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
+@media (min-width:52rem){#eimer-1.film .rahmen{max-width:32rem}}

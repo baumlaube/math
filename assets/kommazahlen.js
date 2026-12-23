@@ -179,21 +179,35 @@ function regal(svg, { x = 330, auf = 0, hub = 0, kipp = 0, faellt = 0, wahl = 0,
   return p;
 }
 const ENDE_A = { auf: .12 * M, kipp: 13, faellt: 1, wahl: 1, gesicht: "verlegen" };
+/* ---------- Denkblase im Film: erst die Mathefrage, dann sein Denkfehler ---------- */
+/* Die Blase ist auch im Dunkelmodus weiß, darum stehen hier feste Farben. bild(g) zeichnet den Inhalt in die Gruppe g */
+const denkText = (g, x, y, t, px = 60, f = "#24221f") => { const e = schrift([x, y], t); e.style.cssText = `font-size:${px}px;font-weight:700;fill:${f};stroke:none`; g.append(e); };
+const denkBlase = (svg, kasten, bild) => { const g = gedankenblase(e => svg.append(e), kasten); bild(g); return g; };
+const denkBlende = (g, von, nach) => g.animate([{ opacity: von }, { opacity: nach }], { duration: von < nach ? 300 : 200, fill: "both" }).finished;
+async function denkAblauf(svg, alt, kasten, frage, irrtum) {
+  for (const [bild, ms] of [[frage, 2800], [irrtum, 1700]]) { const g = denkBlase(svg, kasten, bild); await denkBlende(g, 0, 1); await warte(ms); if (alt()) return; await denkBlende(g, 1, 0); g.remove(); }
+}
+const K_KASTEN = { x: 96, y: -274, b: 530, h: 184 }, denkTritt = (g, x) => g.append(el("rect", { x: x - 44, y: -152, width: 88, height: 10, rx: 3, fill: "#3b6fb0", stroke: "#1d3a63", "stroke-width": 3 }), el("path", { d: `M${x - 34} -142V-120M${x + 34} -142V-120`, stroke: "#1d3a63", "stroke-width": 9 }));
+const welcherHoeher = g => { // Mathefrage: Was ist mehr, 0,12 m oder 0,3 m? Beide Tritte sind gleich gezeichnet, die Antwort bleibt offen
+  denkText(g, 246, -196, "0,12 m", 52); denkTritt(g, 246); denkText(g, 372, -184, "?", 84, "#8a1660"); denkText(g, 486, -196, "0,3 m", 52); denkTritt(g, 486); };
+const nurZiffern = g => denkText(g, 361, -180, "12 > 3", 80); // sein Denkfehler: ohne die Null und das Komma
 async function szeneTritt(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = "<svg></svg>"; const svg = ziel.firstChild, NAME = "Professor Daumen angelt mit dem Regenschirm nach einem roten Buch auf einem hohen Brett. Im Katalog stehen Tritt A mit 0,12 Meter und Tritt B mit 0,3 Meter. Er nimmt Tritt A. Der ist zu niedrig. Er hüpft, bleibt am Brett hängen, und alle Bücher fallen herunter, nur das rote nicht.";
-  const LETZT = "„Aber 12 ist doch mehr als 3!“"; if (ruhig) { regal(svg, { ...ENDE_A, sag: NAME }); sag(LETZT); return fertig(); }
+  ziel.innerHTML = "<svg></svg>"; const svg = ziel.firstChild, NAME = "Professor Daumen angelt mit dem Regenschirm nach einem roten Buch auf einem hohen Brett. Im Katalog stehen Tritt A mit 0,12 Meter und Tritt B mit 0,3 Meter. Er fragt sich, welcher höher ist, und denkt: 12 ist mehr als 3. Er nimmt Tritt A. Der ist zu niedrig. Er hüpft, bleibt am Brett hängen, und alle Bücher fallen herunter, nur das rote nicht. Er denkt wieder an seine Frage.";
+  const bild = o => { regal(svg, { ...o, sag: NAME }); svg.setAttribute("viewBox", "0 -280 720 630"); svg.prepend(el("rect", { y: -280, width: 720, height: 200, fill: "#f6ecd6" })); }; // oben Platz für die Denkblase
+  const frage = () => denkBlase(svg, { ...K_KASTEN, kopf: [392, -22] }, welcherHoeher), LETZT = "„Alle sind unten. Nur das rote nicht.“"; if (ruhig) { bild(ENDE_A); frage(); sag(LETZT); return fertig(); }
   const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), sanft = u => u * u * (3 - 2 * u), A = .12 * M;
-  regal(svg, { sag: NAME }); sag("„Das rote Buch! Mein Schirm ist zu kurz.“"); await warte(2300); if (alt()) return;
-  sag("„12 ist mehr als 3. Also Tritt A.“"); await zeit(500, u => regal(svg, { wahl: u, sag: NAME })); await warte(2100); if (alt()) return;
-  await zeit(1000, u => regal(svg, { wahl: 1, auf: 0, neben: { u: 1, liste: [[790 - 370 * sanft(u), .12]] }, sag: NAME })); if (alt()) return; // Der Tritt kommt von rechts
-  await zeit(500, u => regal(svg, { wahl: 1, auf: A, trittX: 420 - 90 * sanft(u), hub: 26 * Math.sin(Math.PI * u) - A * (1 - u) * (u < 1 ? 1 : 0), sag: NAME })); if (alt()) return;
-  sag("„Fast.“"); await warte(1300); if (alt()) return;
-  sag("„Ein kleiner Hüpfer …“"); await zeit(420, u => regal(svg, { auf: A, wahl: 1, hub: 34 * Math.sin(Math.PI / 2 * u), sag: NAME })); if (alt()) return;
+  bild({}); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, { ...K_KASTEN, kopf: [386, 0] }, welcherHoeher, nurZiffern); if (alt()) return;
+  sag("„Tritt A, bitte.“"); await zeit(500, u => bild({ wahl: u })); await warte(500); if (alt()) return;
+  await zeit(900, u => bild({ wahl: 1, auf: 0, neben: { u: 1, liste: [[790 - 370 * sanft(u), .12]] } })); if (alt()) return; // Der Tritt kommt von rechts
+  await zeit(500, u => bild({ wahl: 1, auf: A, trittX: 420 - 90 * sanft(u), hub: 26 * Math.sin(Math.PI * u) - A * (1 - u) * (u < 1 ? 1 : 0) })); if (alt()) return;
+  sag("„Fast.“"); await warte(800); if (alt()) return;
+  sag("„Ein kleiner Hüpfer …“"); await zeit(420, u => bild({ auf: A, wahl: 1, hub: 34 * Math.sin(Math.PI / 2 * u) })); if (alt()) return;
   blase.hidden = true;
-  await zeit(420, u => regal(svg, { auf: A, wahl: 1, hub: 34 * (1 - u * u), kipp: 13 * sanft(u), gesicht: "erschrocken", sag: NAME })); if (alt()) return;
-  await zeit(1100, u => regal(svg, { ...ENDE_A, gesicht: "erschrocken", faellt: Math.max(u, .001), sag: NAME })); await warte(500); if (alt()) return;
-  sag(LETZT); await warte(1900); if (!alt()) fertig();
+  await zeit(420, u => bild({ auf: A, wahl: 1, hub: 34 * (1 - u * u), kipp: 13 * sanft(u), gesicht: "erschrocken" })); if (alt()) return;
+  await zeit(1100, u => bild({ ...ENDE_A, gesicht: "erschrocken", faellt: Math.max(u, .001) })); await warte(300); if (alt()) return;
+  bild(ENDE_A); sag(LETZT); await denkBlende(frage(), 0, 1); await warte(1500); if (!alt()) fertig();
 }
 beimZeigen["tritt-1"] = einmal(filmBuehne($("tritt-1"), szeneTritt));
 const ZWEI = [[536, .12, ["A:", "0,12 m"]], [656, .3, ["B:", "0,3 m"]]];

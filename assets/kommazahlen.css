@@ -1,8 +1,6 @@
 /* Lektion Kommazahlen. Farben nach der Stelle: Zehntel orange, Hundertstel blau, Tausendstel grün, Gesuchtes lila. */
 /* In der Geschichte bleiben die Farben auch im Dunkelmodus hell */
 .regalbild{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--leise:#625d55}
-/* Nach dem Film bleibt das Schlussbild sichtbar, die Tafel steht darunter */
-#tritt-1 .zwischen{position:static}
 .aufgabe+.aufgabe,[id^="a-"]+[id^="a-"]{margin-top:0}
 .antwort button.weiter{margin-top:.5rem}
 /* Felder zum Antippen im Bild */
@@ -22,8 +20,13 @@
 .beispiele{padding-left:1.2rem}.beispiele li+li{margin-top:.3rem}
 /* Links oben hängt das Brett: Die Knöpfe kommen nach rechts über den Katalog */
 #tritt-1:not(.film) .ecke{left:auto;right:.3rem}
-#tritt-1 .pfeil.nur-film:not(.bereit){bottom:2.5rem}
 /* Der Wiederholknopf kommt nach unten, wenn oben ein Balken bis zum Rand reicht */
 .rahmen:has(>svg[data-unten]) .ecke{top:auto!important;bottom:.2rem}
 /* Auf den Heftseiten läuft das Bild beim Aufschlagen ab. Der Rahmen klebt dort nicht, der Knopf sitzt trotzdem im Bild */
 #heft-plus .rahmen,#heft-minus .rahmen{position:relative;top:0}
+/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
+#tritt-1.film .zwischen{position:static;background:#1c1a17}
+#tritt-1.film .pfeil.nur-film,#tritt-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#tritt-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
+@media (min-width:52rem){#tritt-1.film .rahmen{max-width:clamp(22rem,calc((100vh - 29rem) * 1.14),32rem)}}
+#tritt-1 #film-blase{min-width:14rem}

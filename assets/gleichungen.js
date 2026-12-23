@@ -161,28 +161,44 @@ function mitProf({ x = 330, y = 380, w = 0, straff = false, zu = null, wie = str
   };
 }
 const abgelegt = n => svg => { for (let i = 0; i < n; i++) svg.append(el("rect", { x: 190 + i * 30, y: 352, width: 26, height: 22, rx: 3, fill: "#3b7fc4", stroke: "#123f70", "stroke-width": 2 })); };
+/* ---------- Denkblase im Film: erst die Mathefrage, dann sein Denkfehler ---------- */
+/* Die Blase ist auch im Dunkelmodus weiß, darum stehen hier feste Farben. bild(g) zeichnet den Inhalt in die Gruppe g */
+const denkText = (g, x, y, t, px = 60, f = "#24221f") => { const e = schrift([x, y], t); e.style.cssText = `font-size:${px}px;font-weight:700;fill:${f};stroke:none`; g.append(e); };
+const denkBlase = (svg, kasten, bild) => { const g = gedankenblase(e => svg.append(e), kasten); bild(g); return g; };
+const denkBlende = (g, von, nach) => g.animate([{ opacity: von }, { opacity: nach }], { duration: von < nach ? 300 : 200, fill: "both" }).finished;
+async function denkAblauf(svg, alt, kasten, frage, irrtum) {
+  for (const [bild, ms] of [[frage, 2800], [irrtum, 1700]]) { const g = denkBlase(svg, kasten, bild); await denkBlende(g, 0, 1); await warte(ms); if (alt()) return; await denkBlende(g, 1, 0); g.remove(); }
+}
+const denkKiste = (g, x, y, s) => g.append(el("rect", { x: x - s / 2, y: y - s / 2, width: s, height: s * .86, rx: 5, fill: "#c99a5b", stroke: "#6b4720", "stroke-width": 4 }), el("rect", { x: x - s * .36, y: y - s * .36, width: s * .72, height: s * .58, rx: 3, fill: "#fff" }));
+const W_KASTEN = { x: 60, y: -196, b: 460, h: 186, kopf: [306, 232] }, wieSchwer = g => { denkKiste(g, 170, -98, 88); denkText(g, 262, -102, "=", 66); denkText(g, 325, -102, "?", 84, "#8a1660"); denkText(g, 402, -100, "kg", 58); }; // Mathefrage: Wie schwer ist die Kiste?
+const bleibtGerade = g => { // sein Denkfehler: Die Kiste steht allein da, und die Waage bleibt gerade
+  const f = { stroke: "#7d6a55", "stroke-width": 7 }, d = { stroke: "#a89a86", "stroke-width": 3 }; g.append(linie([180, -156], [400, -156], f), linie([290, -156], [290, -42], f), linie([258, -42], [322, -42], f));
+  for (const x of [180, 400]) g.append(linie([x, -156], [x - 48, -66], d), linie([x, -156], [x + 48, -66], d), linie([x - 54, -64], [x + 54, -64], { stroke: "#d99a00", "stroke-width": 8 }));
+  denkKiste(g, 180, -88, 42); for (let i = 0; i < 8; i++) g.append(el("rect", { x: 362 + i % 4 * 19, y: -85 - Math.floor(i / 4) * 17, width: 17, height: 15, rx: 2, fill: "#3b7fc4", stroke: "#123f70", "stroke-width": 2 }));
+};
 async function szeneSchal(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
   blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Eine große Waage steht gerade. Links liegen eine Kiste und 3 Blöcke, rechts 8 Blöcke. Professor Daumen nimmt links die 3 Blöcke weg. Da sinkt die rechte Schale auf den Boden und klemmt seinen langen Schal ein. Er zieht und kommt nicht weg."></svg>';
+  ziel.innerHTML = '<svg role="img" aria-label="Eine große Waage steht gerade. Links liegen eine Kiste und 3 Blöcke, rechts 8 Blöcke. Professor Daumen fragt sich: Wie viele kg wiegt die Kiste? Er denkt: Steht die Kiste allein da, bleibt die Waage gerade. Er nimmt links die 3 Blöcke weg. Da sinkt die rechte Schale auf den Boden und klemmt seinen langen Schal ein. Er zieht und kommt nicht weg. Er denkt wieder an seine Frage."></svg>';
   const svg = ziel.firstChild;
-  const bild = (k, w, p = {}) => { const m = mitProf(p), weg = abgelegt(3 - k); zeichneWaage(svg, { wert: 5, kiste: "?", l: { x: 1, k }, r: { k: 8 }, gleichung: false, zimmer: true, stumm: true, vor: m.vor, nach: s => { weg(s); m.nach(s); } }, w); };
+  const bild = (k, w, p = {}) => { const m = mitProf(p), weg = abgelegt(3 - k); zeichneWaage(svg, { wert: 5, kiste: "?", l: { x: 1, k }, r: { k: 8 }, gleichung: false, zimmer: true, stumm: true, vor: m.vor, nach: s => { weg(s); m.nach(s); } }, w); svg.setAttribute("viewBox", "0 -200 720 596"); svg.prepend(el("rect", { y: -200, width: 720, height: 130, fill: "#f6e7c9" })); }; // oben Platz für die Denkblase
   const klemmt = "„Mein Schal klemmt! Ich komme nicht mehr weg.“";
-  if (ruhig) { bild(0, 13, { straff: true, w: -10 }); sag(klemmt); return fertig(); }
+  if (ruhig) { bild(0, 13, { straff: true, w: -10 }); denkBlase(svg, W_KASTEN, wieSchwer); sag(klemmt); return fertig(); }
   const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  bild(3, 0); sag("„Ich will die Kiste allein auf der Waage haben.“"); await warte(2600); if (alt()) return;
-  sag("„Also weg mit den 3 Blöcken.“"); await warte(1500); if (alt()) return;
+  bild(3, 0, { wie: ["steht", { arm: [40, 150] }] }); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, W_KASTEN, wieSchwer, bleibtGerade); if (alt()) return;
+  sag("„Weg mit den 3 Blöcken.“"); bild(3, 0); await warte(500); if (alt()) return;
   for (const k of [2, 1, 0]) {
     const von = k === 2 ? 0 : neigung(2 - k), nach = neigung(3 - k);
-    await zeit(420, u => bild(k, von + (nach - von) * u * u, { w: -5 * Math.sin(u * Math.PI), wie: ["steht", { arm: [14 + 60 * Math.sin(u * Math.PI), 2 + 80 * Math.sin(u * Math.PI)] }] })); if (alt()) return;
-    await warte(260); if (alt()) return;
+    await zeit(350, u => bild(k, von + (nach - von) * u * u, { w: -5 * Math.sin(u * Math.PI), wie: ["steht", { arm: [14 + 60 * Math.sin(u * Math.PI), 2 + 80 * Math.sin(u * Math.PI)] }] })); if (alt()) return;
+    await warte(110); if (alt()) return;
   }
-  blase.hidden = true; await warte(500); if (alt()) return;
+  blase.hidden = true; await warte(300); if (alt()) return;
   await zeit(700, u => bild(0, 13, { x: 330 - 26 * Math.sin(u * Math.PI / 2), straff: true, w: -4, wie: ["steht", { schritt: u * 8.4 }] })); if (alt()) return; // er will gehen, der Schal hält ihn
   await zeit(260, u => bild(0, 13, { x: 304 + 30 * u, straff: true, w: -4 + 20 * u })); if (alt()) return;
-  sag("„Huch! Was hält mich da fest?“"); await zeit(500, u => bild(0, 13, { x: 334 - 4 * u, straff: true, w: 16 - 16 * u })); await warte(600); if (alt()) return;
-  await zeit(1600, u => bild(0, 13, { x: 330, straff: true, w: -10 * Math.abs(Math.sin(u * 7.85)), wie: ["steht", { ...WUERGT[1], schritt: u * 19 }] })); if (alt()) return;
-  sag(klemmt); bild(0, 13, { x: 330, straff: true, w: -10 }); await warte(1900); if (!alt()) fertig();
+  sag("„Huch! Was hält mich da fest?“"); await zeit(500, u => bild(0, 13, { x: 334 - 4 * u, straff: true, w: 16 - 16 * u })); await warte(400); if (alt()) return;
+  await zeit(900, u => bild(0, 13, { x: 330, straff: true, w: -10 * Math.abs(Math.sin(u * 4.71)), wie: ["steht", { ...WUERGT[1], schritt: u * 14 }] })); if (alt()) return;
+  sag(klemmt); bild(0, 13, { x: 330, straff: true, w: -10 }); await denkBlende(denkBlase(svg, W_KASTEN, wieSchwer), 0, 1); await warte(1500); if (!alt()) fertig();
 }
 function szeneKiste() {
   const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Links steht die Kiste allein auf der Waage, rechts liegen 5 Blöcke. Der Schal von Professor Daumen steckt jetzt im Deckel der Kiste. Die Kiste ist dadurch ein bisschen schwerer." }));

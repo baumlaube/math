@@ -123,23 +123,35 @@ const HELL = "#9df29d", ROT = "#ff9a8a";
 const verlauf = (ms, f, alt) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
 const sanft = u => u * u * (3 - 2 * u);
 const bogen = (a, b, hoehe) => u => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u - 4 * hoehe * u * (1 - u)];
+/* ---------- Denkblase im Film: erst die Mathefrage, dann sein Denkfehler ---------- */
+/* Die Blase ist auch im Dunkelmodus weiß, darum stehen hier feste Farben. bild(g) zeichnet den Inhalt in die Gruppe g */
+const denkText = (g, x, y, t, px = 60, f = "#24221f") => { const e = schrift([x, y], t); e.style.cssText = `font-size:${px}px;font-weight:700;fill:${f};stroke:none`; g.append(e); };
+const denkBlase = (svg, kasten, bild) => { const g = gedankenblase(e => svg.append(e), kasten); bild(g); return g; };
+const denkBlende = (g, von, nach) => g.animate([{ opacity: von }, { opacity: nach }], { duration: von < nach ? 300 : 200, fill: "both" }).finished;
+async function denkAblauf(svg, alt, kasten, frage, irrtum) {
+  for (const [bild, ms] of [[frage, 2800], [irrtum, 1700]]) { const g = denkBlase(svg, kasten, bild); await denkBlende(g, 0, 1); await warte(ms); if (alt()) return; await denkBlende(g, 1, 0); g.remove(); }
+}
+const welcher = g => { // Mathefrage: Welcher Tarif kostet weniger, wenn die Zeit läuft?
+  for (const [x, t] of [[270, "A"], [482, "B"]]) { g.append(el("rect", { x: x - 56, y: -78, width: 112, height: 108, rx: 10, fill: "#fff", stroke: "#3d4a63", "stroke-width": 6 }), el("circle", { cx: x + 24, cy: -24, r: 22, fill: "#ffd23f", stroke: "#8a6a00", "stroke-width": 3 })); denkText(g, x - 25, -22, t, 56); denkText(g, x + 24, -22, "€", 30); }
+  denkText(g, 376, -46, "?", 80, "#8a1660"); g.append(el("circle", { cx: 376, cy: 24, r: 24, fill: "#fff", stroke: "#24221f", "stroke-width": 5 }), el("path", { d: "M376 8V24L387 31", fill: "none", stroke: "#24221f", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" })); };
+const nurMinute = g => { denkText(g, 268, -22, "2 €", 70, "#8a1660"); denkText(g, 376, -22, "<", 66); denkText(g, 484, -22, "4 €", 70, "#8a1660"); }; // sein Denkfehler: vergleicht nur den Preis je Minute
+const B_KASTEN = { x: 142, y: -122, b: 468, h: 196 };
 async function szeneBuehne(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
-  ziel.innerHTML = '<svg role="img" aria-label="Die Brille von Professor Daumen hängt im Baum. Er steht auf einer Hebebühne mit einem Münzautomaten. Er wählt Tarif A und fährt nach oben. Nach 3 Minuten hat er die Brille. Er wirft sein ganzes Geld in den Automaten. Der Automat zeigt: zu wenig. Er spuckt die Münzen wieder aus und die Bühne bleibt oben."></svg>';
-  const svg = ziel.firstChild, B = o => hebebuehne(svg, o), oben = { hoch: 1, brille: "kopf", wahl: "A" }, zw = ["ZU WENIG", ROT];
-  if (ruhig) { B({ ...oben, anzeige: zw, wie: "erschrickt", muenzen: [[230, 214], [330, 210], [350, 300], [300, 110]] }); sag("„Der Automat kann nicht rechnen.“"); return fertig(); }
-  B({}); sag("„Meine Brille hängt im Baum.“"); await warte(1900); if (alt()) return;
-  B({ wahl: "A" }); sag("„2 € sind weniger als 4 €. Also Tarif A!“"); await warte(2700); if (alt()) return;
-  blase.hidden = true; await verlauf(2700, u => B({ wahl: "A", hoch: sanft(u), anzeige: [u < .4 ? "" : u < .8 ? "1 Minute" : "2 Minuten", HELL] }), alt); if (alt()) return;
-  await warte(500); if (alt()) return;
-  B({ ...oben, anzeige: ["3 Minuten", HELL] }); sag("„Da ist sie ja. Jetzt wieder hinunter.“"); await warte(2000); if (alt()) return;
-  sag("„3 mal 2 ist 6. Ich habe 12 €. Das reicht locker!“"); await warte(2700); if (alt()) return;
+  ziel.innerHTML = '<svg role="img" aria-label="Die Brille von Professor Daumen hängt im Baum. Er steht auf einer Hebebühne mit einem Münzautomaten. Er fragt sich: Welcher Tarif kostet weniger, A oder B? Er denkt: 2 Euro sind weniger als 4 Euro. Er wählt Tarif A und fährt nach oben. Nach 3 Minuten hat er die Brille. Er wirft sein ganzes Geld in den Automaten. Der Automat zeigt: zu wenig. Er spuckt die Münzen wieder aus und die Bühne bleibt oben. Er denkt wieder an seine Frage."></svg>';
+  const svg = ziel.firstChild, B = o => { hebebuehne(svg, o); svg.setAttribute("viewBox", "0 -126 720 610"); svg.prepend(el("rect", { y: -126, width: 720, height: 130, fill: "#cdeafc" })); }, frage = () => denkBlase(svg, { ...B_KASTEN, kopf: [306, 112] }, welcher), oben = { hoch: 1, brille: "kopf", wahl: "A" }, zw = ["ZU WENIG", ROT];
+  if (ruhig) { B({ ...oben, anzeige: zw, wie: "verlegen", muenzen: [[206, 440], [342, 444], [268, 448], [296, 452], [290, 456], [328, 460]] }); frage(); sag("„Der Automat kann nicht rechnen.“"); return fertig(); }
+  blase.hidden = true; B({ wie: ["steht", { arm: [40, 150] }] }); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, { ...B_KASTEN, kopf: [306, 262] }, welcher, nurMinute); if (alt()) return;
+  B({ wahl: "A" }); sag("„Ich nehme Tarif A.“"); await warte(500); if (alt()) return;
+  await verlauf(1500, u => B({ wahl: "A", hoch: sanft(u), anzeige: [u < .4 ? "" : u < .8 ? "1 Minute" : "2 Minuten", HELL] }), alt); if (alt()) return;
+  B({ ...oben, anzeige: ["3 Minuten", HELL] }); sag("„3 mal 2 ist 6. Ich habe 12 €.“"); await warte(1400); if (alt()) return;
   const hin = bogen([306, 176], [562, 434], 90), her = [[250, 118], [282, 106], [312, 130], [236, 150], [334, 160], [268, 128]].map((z, i) => bogen([562, 434], z, 150 + i * 14)), n = 6;
-  await verlauf(1300, u => B({ ...oben, anzeige: ["12 €", HELL], wie: ["steht", { arm: [70, 96], arm2: [-84, -100] }], muenzen: her.map((_, i) => u * 1.6 - i * .11).filter(v => v > 0 && v < 1).map(hin) }), alt); if (alt()) return;
-  B({ ...oben, anzeige: zw, wie: ["steht", { gesicht: "erschrocken" }] }); await warte(700); if (alt()) return; blase.hidden = true;
+  await verlauf(900, u => B({ ...oben, anzeige: ["12 €", HELL], wie: ["steht", { arm: [70, 96], arm2: [-84, -100] }], muenzen: her.map((_, i) => u * 1.6 - i * .11).filter(v => v > 0 && v < 1).map(hin) }), alt); if (alt()) return;
+  B({ ...oben, anzeige: zw, wie: ["steht", { gesicht: "erschrocken" }] }); await warte(300); if (alt()) return; blase.hidden = true;
   // Die Münzen kommen zurück, treffen ihn und fallen herunter
-  await verlauf(2100, u => { const m = []; let w = 0; her.forEach((f, i) => { const v = u * 2.6 - i * .22; if (v > 0 && v < 1) m.push(f(v)); else if (v >= 1) { const [x, y] = f(1), q = v - 1; w = Math.max(w, 1 - q * 2); m.push([x + (i % 2 ? 50 : -34) * q, Math.min(440 + i * 4, y - 40 * q + 420 * q * q)]); } }); B({ ...oben, anzeige: zw, wie: "erschrickt", muenzen: m, kipp: w * 9 * Math.sin(u * 40), wackel: w * 5 * Math.sin(u * 34) }); }, alt); if (alt()) return;
-  B({ ...oben, anzeige: zw, wie: "verlegen", muenzen: her.map((_, i) => [her[i](1)[0] + (i % 2 ? 60 : -44), 440 + i * 4]) }); sag("„Der Automat kann nicht rechnen.“"); await warte(2100); if (!alt()) fertig();
+  await verlauf(1150, u => { const m = []; let w = 0; her.forEach((f, i) => { const v = u * 2.6 - i * .22; if (v > 0 && v < 1) m.push(f(v)); else if (v >= 1) { const [x, y] = f(1), q = v - 1; w = Math.max(w, 1 - q * 2); m.push([x + (i % 2 ? 50 : -34) * q, Math.min(440 + i * 4, y - 40 * q + 420 * q * q)]); } }); B({ ...oben, anzeige: zw, wie: "erschrickt", muenzen: m, kipp: w * 9 * Math.sin(u * 40), wackel: w * 5 * Math.sin(u * 34) }); }, alt); if (alt()) return;
+  B({ ...oben, anzeige: zw, wie: "verlegen", muenzen: her.map((_, i) => [her[i](1)[0] + (i % 2 ? 60 : -44), 440 + i * 4]) }); sag("„Der Automat kann nicht rechnen.“"); await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
 }
 
 /* ---------- 1 Die Hebebühne ---------- */

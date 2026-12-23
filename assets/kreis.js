@@ -148,11 +148,26 @@ const profDazu = (svg, wie = "steht") => { const p = el("g", { "stroke-linecap":
 /* Sprechblase: Es steht immer dabei, wer spricht */
 const spricht = (blase, t) => { blase.innerHTML = `<small>Professor Daumen:</small> ${t}`; blase.hidden = false; };
 const sahne = (add, s = 1) => [[-74, -14, 15], [-46, -26, 19], [48, -24, 18], [76, -10, 14], [-22, 4, 20], [24, 5, 20]].forEach(([a, b, r]) => add(el("circle", { cx: TORTE.x + a * s, cy: TORTE.y + b * s, r, fill: "#fff", stroke: "#eadfc8", "stroke-width": 2 })));
+/* ---------- Denkblase im Film: erst die Mathefrage, dann sein Denkfehler ---------- */
+/* Die Blase ist auch im Dunkelmodus weiß, darum stehen hier feste Farben. bild(g) zeichnet den Inhalt in die Gruppe g */
+const denkText = (g, x, y, t, px = 60, f = "#24221f") => { const e = schrift([x, y], t); e.style.cssText = `font-size:${px}px;font-weight:700;fill:${f};stroke:none`; g.append(e); };
+const denkBlase = (svg, kasten, bild) => { const g = gedankenblase(e => svg.append(e), kasten); bild(g); return g; };
+const denkBlende = (g, von, nach) => g.animate([{ opacity: von }, { opacity: nach }], { duration: von < nach ? 300 : 200, fill: "both" }).finished;
+async function denkAblauf(svg, alt, kasten, frage, irrtum) {
+  for (const [bild, ms] of [[frage, 2800], [irrtum, 1700]]) { const g = denkBlase(svg, kasten, bild); await denkBlende(g, 0, 1); await warte(ms); if (alt()) return; await denkBlende(g, 1, 0); g.remove(); }
+}
+const denkPfeil = (g, x1, x2, y, beide = true) => { const f = { stroke: "#1259a8", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" }, r = Math.sign(x2 - x1) * 12; g.append(el("path", { d: `M${x1} ${y}H${x2}m${-r} -10l${r} 10l${-r} 10${beide ? `M${x1 + r} ${y - 10}l${-r} 10l${r} 10` : ""}`, ...f })); };
+const denkTorte = (g, y = 0) => g.append(el("circle", { cx: 158, cy: 95, r: 55, fill: "#fff8ea", stroke: BAND, "stroke-width": 11 }));
+const bandLang = g => { // Mathefrage: Wie lang ist das rote Band, das außen herum passt?
+  denkTorte(g); denkPfeil(g, 111, 205, 112); denkText(g, 158, 83, "2 m", 38, "#1259a8");
+  g.append(el("rect", { x: 270, y: 120, width: 210, height: 18, fill: BAND })); denkText(g, 375, 78, "?", 76, "#8a1660"); };
+const hinHer = g => { denkTorte(g); denkPfeil(g, 114, 202, 80, false); denkPfeil(g, 202, 114, 110, false); denkText(g, 376, 97, "2 m + 2 m", 48, "#1259a8"); }; // sein Denkfehler: einmal hin, einmal zurück
+const T_KASTEN = { x: 40, y: 5, b: 500, h: 170 };
 /* Er zieht das zu kurze Band zusammen. Es reißt ihm aus der Hand, er landet kopfüber in der Torte. */
 async function szeneTorte(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t);
   blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen legt ein rotes Band um eine große runde Torte. Vorne bleibt eine breite Lücke. Er zieht die Enden zusammen, das Band schnellt zurück, und er landet kopfüber in der Torte. Nur seine Beine schauen heraus."></svg>';
+  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht neben einer großen runden Torte. Sie ist 2 Meter breit. Er fragt sich: Wie lang muss das rote Band außen herum sein? Er denkt: 2 Meter hin und 2 Meter zurück. Vorne bleibt eine breite Lücke. Er zieht die Enden zusammen, das Band schnellt zurück, und er landet kopfüber in der Torte. Nur seine Beine schauen heraus. Er denkt wieder an seine Frage."></svg>';
   const svg = ziel.firstChild, { x, y, rx, ry } = TORTE, WEIT = Math.PI - 2; // 4 m von 6,28 m, die Lücke liegt vorne
   const schritt = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
   const steckt = (wackel = 0) => {
@@ -166,22 +181,23 @@ async function szeneTorte(ziel, blase, fertig = () => {}) {
     [-1, 1].forEach((s, i) => { const e = [x + s * rx * Math.sin(g), y + 63 + ry * Math.cos(g)]; add(linie(e, hand[i], { stroke: BAND, "stroke-width": 15 })); });
     const p = profDazu(svg, ["peilt", { arm: [107, 107], hand: "faust", bein1: [26, 6], bein2: [-20, -30, -10] }]); p.style.transform = ort(px, 440, w); return p;
   };
-  if (ruhig) { steckt(); sag("„Mmpf. Zu kurz.“"); return fertig(); }
-  torteVorn(svg, { luecke: WEIT }); let p = profDazu(svg); p.style.transform = ort(610, 440);
-  sag("„2 m hin, 2 m zurück. 4 m Band. Passt!“"); await warte(2700); if (alt()) return;
+  const frage = () => denkBlase(svg, { ...T_KASTEN, kopf: [246, 238] }, bandLang);
+  if (ruhig) { steckt(); frage(); sag("„Mmpf. Zu kurz.“"); return fertig(); }
+  torteVorn(svg, { luecke: WEIT }); let p = profDazu(svg, ["steht", { arm: [40, 150] }]); p.style.transform = ort(610, 440); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, { ...T_KASTEN, kopf: [596, 218] }, bandLang, hinHer); if (alt()) return;
   sag("„Vorne fehlt noch etwas.“");
-  laufen(s => p.querySelector(s), 1300);
-  await schritt(1300, u => { p.style.transform = ort(610 - 250 * sanft(u), 440 - Math.abs(Math.sin(u * 16)) * 5); }); if (alt()) return;
-  await warte(900); if (alt()) return;
+  laufen(s => p.querySelector(s), 1200);
+  await schritt(1200, u => { p.style.transform = ort(610 - 250 * sanft(u), 440 - Math.abs(Math.sin(u * 16)) * 5); }); if (alt()) return;
+  await warte(600); if (alt()) return;
   sag("„Dann ziehe ich eben.“");
-  await schritt(2300, u => zieht(WEIT - .72 * sanft(u), 360, Math.sin(u * 50) * 2.5 * u)); if (alt()) return;
+  await schritt(1700, u => zieht(WEIT - .72 * sanft(u), 360, Math.sin(u * 50) * 2.5 * u)); if (alt()) return;
   blase.hidden = true;
   await schritt(620, u => { // Bogen: hoch über die Torte, dabei einmal auf den Kopf
     torteVorn(svg, { luecke: WEIT }); p = profDazu(svg, "erschrickt");
     p.style.transform = ort(360 + (x - 360) * u, 440 + (y - 88 - 440) * u - 190 * Math.sin(Math.PI * u), 180 * u);
   }); if (alt()) return;
-  await schritt(1500, u => steckt(Math.sin(u * 22) * 13 * (1 - u))); if (alt()) return;
-  sag("„Mmpf. Zu kurz.“"); await warte(1800); if (!alt()) fertig();
+  await schritt(1200, u => steckt(Math.sin(u * 22) * 13 * (1 - u))); if (alt()) return;
+  sag("„Mmpf. Zu kurz.“"); await denkBlende(frage(), 0, 1); await warte(1500); if (!alt()) fertig();
 }
 function szeneFest(u) {
   const z = $("szene-ende"); let svg = z.firstChild;
