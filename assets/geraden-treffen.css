@@ -1,0 +1,36 @@
+/* Lektion Wo sich Geraden treffen. Durchgehend: Tarif A blau, Tarif B grün, Schnittpunkt lila, Startbetrag orange. */
+.hell{--text:#24221f;--papier:#fff;--z:#8a1660;--klein:#b84a00;--gross:#1259a8;--gut:#1d6b34;--linie:#d9d2c5;--leise:#625d55}
+.ohne-prof .prof-figur{display:none}
+.nowrap,.heft b{white-space:nowrap}
+.tb{color:var(--gut)}
+svg .t-gut{fill:var(--gut)}
+.um{color:var(--leise);margin-left:1rem;white-space:nowrap}
+.zwei{display:grid;gap:.2rem}
+.regler b{font-variant-numeric:tabular-nums}
+.aufgabe .schon{display:block;font-size:1.125rem;font-weight:400;background:var(--gutbg);border-radius:.6rem;padding:.5rem .8rem;margin-bottom:.7rem}
+.paar{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;font-size:1.25rem;font-weight:700}
+.paar input{width:5.4rem;font-weight:400}
+.paar.punkt input{width:4rem}
+.paar .fest{display:inline-block;min-width:2.4rem;text-align:center;color:var(--gut);background:var(--gutbg);border-radius:.5rem;padding:.35rem .5rem}
+button.hilfe{display:inline-flex;align-items:center;gap:.45rem}
+.wahl-hilfe{margin-top:.6rem}
+.sorten{display:grid;gap:.9rem}
+.sorten div{display:grid;grid-template-columns:.8fr .8fr 1.2fr;gap:.4rem}
+.sorten b{grid-column:1/-1;font-size:1.2rem}
+.sorten button{padding:.3rem .1rem;font-size:1.05rem;line-height:1.2}
+.sorten .ja{background:var(--gutbg);border-color:var(--gut);font-weight:700}
+.sorten .nein{border-style:dashed;color:var(--leise)}
+/* Erste Seite: unten ist Fußboden, dort sitzen die Knöpfe. Die Tafel steht unter dem Bild, das Endbild bleibt frei. */
+#kopierer-1 .ecke{top:auto;bottom:.3rem;left:auto;right:.3rem}
+#kopierer-1 .zwischen{position:static;background:#1c1a17}
+#kopierer-1 .zwischen strong{margin:.2rem 0}
+#kopierer-1 .pfeil.nur-film:not(.bereit){top:auto;bottom:.4rem;left:.4rem;right:auto}
+#ende .ecke{top:auto;bottom:.3rem;left:auto;right:.3rem}
+.ohne-prof #ende .bild{display:block}
+/* Die Blase ist so breit wie die Seite, damit ihre Spitze auch am PC unter dem Professor sitzt */
+#film-blase,#blase-ende{width:100%}#film-blase:before,#blase-ende:before{left:calc(51% - .5rem)}
+.faelle{padding-left:1.2rem}.faelle li{margin:.4rem 0}
+#ueben .rahmen>.pfeil:not(.bereit){display:none}
+@media (min-width:561px){.rahmen svg text{font-size:28px}}
+@media (min-width:52rem){.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:28rem;margin:auto}.rahmen.wechsel svg:not(.symbol),.rahmen.szene svg:not(.symbol){max-width:36rem;margin:auto}}
+@media (max-width:420px){.heft>li>b{font-size:1.2rem}.tafel{padding-inline:.5rem}}

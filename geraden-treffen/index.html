@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schnittpunkt von zwei Geraden einfach erklärt</title>
+<meta name="description" content="Schnittpunkt von zwei Geraden ablesen und berechnen: Ab wann lohnt sich der andere Tarif? Mit Sonderfällen, drei Tarifen, Übungen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/geraden-treffen/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Wo sich Geraden treffen: Ab wann ist der andere Tarif besser?">
+<meta property="og:description" content="Schnittpunkt von zwei Geraden ablesen und berechnen: Ab wann lohnt sich der andere Tarif? Mit Sonderfällen, drei Tarifen, Übungen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/geraden-treffen/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=5ae3ce39d3">
+<link rel="stylesheet" href="../assets/geraden-treffen.css?v=2925de9715">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Wie hängt das zusammen?","item":"https://mathe.herrseibert.de/zusammenhaenge/"},{"@type":"ListItem","position":3,"name":"Wo sich Geraden treffen","item":"https://mathe.herrseibert.de/geraden-treffen/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../zusammenhaenge/">Wie hängt das zusammen?</a></li><li><a href="./" id="pfad-lektion">Wo sich Geraden treffen</a></li><li aria-current="page" id="pfad-hier">Kopierer</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Kopierer" hidden>
+<article class="seite film" id="kopierer-1" data-aufgabe>
+<h1>Ab wann lohnt sich die Karte?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="l1" class="nur-stab" role="img" aria-label="Copyshop. Ohne Karte kostet jede Kopie 10 Cent. Mit Karte: Die Karte kostet 4 Euro, jede Kopie 3 Cent. Der Professor steht am Kopierer, um ihn liegen 40 Kopien. Gefragt ist: Womit sind 40 Kopien günstiger?"></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Er kopiert, bis sich die Karte lohnt. Jetzt sind es 40 Kopien.<strong>Lohnt sie sich schon?</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Der Professor ist im Copyshop. Am Anfang brauchte er nur 5&nbsp;Kopien.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Ohne Karte kostet jede Kopie 10 Cent. Die Karte kostet einmal 4 €, dann kostet jede Kopie nur noch 3 Cent. Am Anfang brauchte der Professor nur 5&nbsp;Kopien. Er hat trotzdem den Tarif mit Karte genommen. Das war teurer als ohne. Jetzt kopiert er weiter, bis sich die Karte lohnt, also bis er mit ihr <strong>insgesamt weniger</strong> bezahlt als ohne.</p>
+<div id="a-film" class="nur-stab"></div>
+</article>
+</section>
+
+<section data-titel="Zwei Tarife" hidden>
+<article class="seite" id="tarif-1" data-aufgabe>
+<h2>Wann kosten beide Tarife gleich viel?</h2>
+<div class="rahmen"><svg id="t1" role="img"></svg></div>
+<p>Die Kopien rechnest du am Ende aus. Jetzt willst du erst einmal ein Stand-up-Board leihen. Es gibt zwei Tarife. (Alle Preise in dieser Lektion sind Beispiele.)</p><p><strong class="t3">Tarif A:</strong> Startbetrag 9 €, jede Stunde 2 €.<br><strong class="tb">Tarif B:</strong> Startbetrag 3 €, jede Stunde 4 €.</p>
+<div id="a-tarif1"></div>
+</article>
+<article class="seite" id="tarif-2" data-aufgabe>
+<h2>Welcher Tarif ist bei 1 Stunde günstiger, welcher bei 5?</h2>
+<div class="rahmen"><svg id="t2" role="img"></svg></div>
+<p>Das sind die zwei Tarife für das Board als Geraden. Mit dem Regler stellst du die Stunden ein. Die Punkte zeigen, was die Stunden mit A und mit B kosten.</p><label class="regler" id="t2-regler"><span>Stunden: <b id="std-wert"></b></span><input type="range" id="std" min="0" max="6" step="1" value="0"></label><p><strong class="t3">Tarif A:</strong> Startbetrag 9 €, jede Stunde 2 €.<br><strong class="tb">Tarif B:</strong> Startbetrag 3 €, jede Stunde 4 €.</p>
+<div id="a-tarif2"></div>
+</article>
+</section>
+
+<section data-titel="Schnittpunkt" hidden>
+<article class="seite" id="lesen-1" data-aufgabe>
+<h2>Wo schneiden sich die Geraden?</h2>
+<div class="rahmen"><svg id="s1" role="img"></svg></div>
+<p>Zwei Bowlingbahnen: A und B. x ist die Zahl der Spiele, y ist der Preis in €. S ist der Schnittpunkt.</p>
+<div id="a-lesen1"></div>
+</article>
+<article class="seite" id="lesen-2" data-aufgabe>
+<h2>Und wenn S nicht auf dem Gitter liegt?</h2>
+<div class="rahmen"><svg id="s2" role="img"></svg></div>
+<p>Zwei Tarife für ein E-Bike. Abgerechnet wird auf die Minute genau.</p><p><strong class="t3">Tarif A:</strong> Startbetrag 9 €, jede Stunde 2 €.<br><strong class="tb">Tarif B:</strong> Startbetrag 2 €, jede Stunde 6 €.</p>
+<div id="a-lesen2"></div>
+</article>
+<article class="seite" id="heft">
+<h2>So steht es im Heft: S ausrechnen</h2>
+<div class="rahmen"><svg id="h1" role="img"></svg></div>
+<p>Ein Lastenrad leihen, zwei Tarife. x sind die Stunden, y ist der Preis in €.</p><p><strong class="t3">Tarif A:</strong> Startbetrag 15 €, jede Stunde 2 €.<br><strong class="tb">Tarif B:</strong> Startbetrag 3 €, jede Stunde 5 €.</p>
+<div class="tafel" id="heft-1"></div>
+<p>Hinter dem Strich <b class="um" style="margin:0">|</b> steht, was du als Nächstes auf beiden Seiten der Gleichung rechnest. Mehr dazu: <a href="../zwei-unbekannte/">Zwei Unbekannte</a>.</p>
+</article>
+<article class="seite" id="rechnen-1" data-aufgabe>
+<h2>Kanu leihen: Rechne S aus.</h2>
+<div class="rahmen"><svg id="r1" role="img"></svg></div>
+<p>x sind die Stunden, y ist der Preis in €.</p><p class="kern zwei"><span class="t3">A: <span class="nowrap">y = 3x + 14</span></span><span class="tb">B: <span class="nowrap">y = 5x + 2</span></span></p>
+<div id="a-rechnen1"></div>
+</article>
+<article class="seite" id="rechnen-2" data-aufgabe>
+<h2>E-Bike: Jetzt genau</h2>
+<div class="rahmen"><svg id="r2" role="img"></svg></div>
+<p>Beim E-Bike lag der Schnittpunkt zwischen 1 und 2 Stunden. Ganz genau ließ es sich nicht ablesen. Abgerechnet wird auf die Minute genau. x sind die Stunden, y ist der Preis in €.</p><p class="kern zwei"><span class="t3">A: <span class="nowrap">y = 2x + 9</span></span><span class="tb">B: <span class="nowrap">y = 6x + 2</span></span></p>
+<div id="a-rechnen2"></div>
+</article>
+</section>
+
+<section data-titel="Ab wann?" hidden>
+<article class="seite" id="ab-1" data-aufgabe>
+<h2>Ab wie vielen Tassen ist A günstiger?</h2>
+<div class="rahmen"><svg id="a1" role="img"></svg></div>
+<p>Eine Klasse lässt Tassen bedrucken. Es gibt zwei Druckereien.</p><p><strong class="t3">Druckerei A:</strong> einmal 20 € für die Vorlage, jede Tasse 6 €.<br><strong class="tb">Druckerei B:</strong> die Vorlage ist kostenlos, jede Tasse 8 €.</p>
+<div id="a-ab1"></div>
+</article>
+<article class="seite" id="ab-2" data-aufgabe>
+<h2>Ab wie vielen Besuchen lohnt sich die Karte?</h2>
+<div class="rahmen"><svg id="a2" role="img"></svg></div>
+<p>Im Freibad kostet jeder Besuch 5 €. Mit der Saisonkarte zahlst du einmal 20 € und dann nur noch 2 € für jeden Besuch.</p>
+<div id="a-ab2"></div><div class="merke" id="ab-merke" hidden><p>„Ab wann?“ heißt: gleichsetzen, x ausrechnen.</p><p>Davor ist der Tarif mit dem kleineren Startbetrag günstiger, danach der mit dem kleineren Preis pro Stück.</p></div><p id="ab-mehr" hidden>Zählst du Stücke, dann nimm die nächste ganze Zahl <strong>nach</strong> dem Schnittpunkt. Liegt er genau auf einer ganzen Zahl, kosten dort beide gleich viel.</p>
+</article>
+</section>
+
+<section data-titel="Sonderfälle" hidden>
+<article class="seite" id="parallel-1" data-aufgabe>
+<h2>Ab wann ist Laden A günstiger?</h2>
+<div class="rahmen"><svg id="p1" role="img"></svg></div>
+<p>Zwei Läden verleihen Schlittschuhe.</p><p><strong class="t3">Laden A:</strong> Startbetrag 8 €, jede Stunde 2 €.<br><strong class="tb">Laden B:</strong> Startbetrag 3 €, jede Stunde 2 €.</p>
+<div id="a-parallel"></div>
+</article>
+<article class="seite" id="dieselbe-1" data-aufgabe>
+<h2>Wann kosten diese beiden gleich viel?</h2>
+<div class="rahmen"><svg id="p2" role="img"></svg></div>
+<p>Zwei Tarife für ein Ruderboot. Auch angefangene Zeit wird auf die Minute genau abgerechnet.</p><p><strong class="t3">Tarif A:</strong> Startbetrag 6 €, jede Stunde 4 €.<br><strong class="tb">Tarif B:</strong> Startbetrag 6 €, jede halbe Stunde 2 €.</p>
+<div id="a-dieselbe"></div>
+</article>
+<article class="seite" id="term-1" data-aufgabe>
+<h2>Wie viele gemeinsame Punkte haben die Geraden?</h2>
+<div class="rahmen"><svg id="p0" role="img"></svg></div>
+<p>Drei Fälle kennst du schon:</p>
+<ul class="faelle"><li><strong>Schlittschuhe:</strong> gleiche Steigung, verschiedener Startbetrag. Die Geraden sind parallel und haben keinen gemeinsamen Punkt.</li><li><strong>Ruderboot:</strong> gleiche Steigung, gleicher Startbetrag. Es ist dieselbe Gerade, also gibt es unendlich viele gemeinsame Punkte.</li><li><strong>Board:</strong> verschiedene Steigung. Die Geraden haben genau einen gemeinsamen Punkt.</li></ul>
+<p>Das siehst du schon an den Gleichungen, ohne Zeichnung. In y&nbsp;=&nbsp;mx&nbsp;+&nbsp;t ist m die Steigung und t der <strong>Startwert</strong>. Bei Tarifen ist der Startwert der Startbetrag.</p>
+<div class="rahmen"><svg id="p3" role="img"></svg></div>
+<div class="aufgabe" id="term-kasten"><p>Tipp bei jedem Paar an, wie viele gemeinsame Punkte die beiden Geraden haben.</p><div class="sorten" id="sorten"></div><button type="button" class="hilfe wahl-hilfe" id="sorten-hilfe" data-symbol="lightbulb"><span>Hilf mir</span></button><div class="antwort" id="t-sorten" role="status"></div></div>
+
+</article>
+</section>
+
+<section data-titel="Im Alltag" hidden>
+<article class="seite" id="umzug-1" data-aufgabe>
+<h2>Umzug: Welche Gleichungen passen?</h2>
+<div class="rahmen"><svg id="u1" role="img"></svg></div>
+<p>Familie Aydın mietet einen Transporter und vergleicht zwei Beispielfirmen. „Grundgebühr“ ist ein anderes Wort für Startbetrag.</p><p><strong class="t3">Firma A:</strong> Grundgebühr 40 €, jeder Kilometer 0,50 €.<br><strong class="tb">Firma B:</strong> Grundgebühr 15 €, jeder Kilometer 1 €.</p>
+<div id="a-umzug1"></div>
+</article>
+<article class="seite" id="umzug-2" data-aufgabe>
+<h2>Umzug: Wann ist welche Firma günstiger?</h2>
+<div class="rahmen"><svg id="u2" role="img"></svg></div>
+<p>Zwei Firmen vermieten Transporter. x sind die Kilometer, y ist der Preis in €.</p><p class="kern zwei"><span class="t3">Firma A: <span class="nowrap">y = 0,5x + 40</span></span><span class="tb">Firma B: <span class="nowrap">y = x + 15</span></span></p>
+<div id="a-umzug2"></div>
+</article>
+<article class="seite" id="drei-1" data-aufgabe>
+<h2>Drei Handytarife: Welcher ist wann am günstigsten?</h2>
+<div class="rahmen"><svg id="d1" role="img"></svg></div>
+<p>Drei Beispieltarife für mobile Daten. x sind die GB im Monat, y ist der Preis im Monat in €.</p><p><strong class="t3">A:</strong> keine Grundgebühr, jedes GB 3 €.<br><strong class="tb">B:</strong> Grundgebühr 8 €, jedes GB 1 €.<br><strong>C, die Flatrate:</strong> immer 15 €, egal wie viele GB.</p>
+<div id="a-drei"></div>
+</article>
+<article class="seite" id="einholen-1" data-aufgabe>
+<h2>Wann holt Ben seine Schwester ein?</h2>
+<div class="rahmen"><svg id="w1" role="img"></svg></div>
+<p>Lena, Bens Schwester, geht zur Schule, 80 m in jeder Minute. Sie ist schon 600 m von zu Hause weg, da fährt Ben zu Hause mit dem Rad los, 200 m in jeder Minute. Beide bleiben gleich schnell.</p><p>x sind die Minuten, seit Ben losfährt. y ist die Entfernung von zu Hause in Metern.</p>
+<div id="a-einholen"></div>
+</article>
+<article class="seite" id="rueck-1" data-aufgabe>
+<h2>Rückwärts: Wie teuer muss die Karte sein?</h2>
+<div class="rahmen"><svg id="b1" role="img"></svg></div>
+<p>Eine Eishalle plant eine Jahreskarte. Ohne Karte kostet jeder Besuch 6 €, mit Karte nur 4 €. Dafür kostet die Karte selbst etwas. Bei <strong>genau 15 Besuchen</strong> sollen beide Wege gleich viel kosten. Erst danach soll sich die Karte lohnen.</p>
+<div id="a-rueck"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="f1" role="img"></svg></div>
+<p>Der Professor will für <strong>3 Stunden</strong> ein Boot leihen, möglichst günstig. Er vergleicht Tarif A und Tarif B. x sind die Stunden, y ist der Preis in €.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Was kosten 3 Stunden im günstigeren Tarif?</h2>
+<div class="rahmen"><svg id="f2" role="img"></svg></div>
+<p>Der Professor leiht für 3 Stunden ein Boot. Er sucht den günstigeren Tarif.</p><p><strong class="t3">Tarif A:</strong> Startbetrag 12 €, jede Stunde 2 €.<br><strong class="tb">Tarif B:</strong> Startbetrag 2 €, jede Stunde 4 €.</p>
+<div id="a-erwisch"></div>
+</article>
+<article class="seite" id="ende" data-aufgabe>
+<h2 id="ende-titel">Bei welcher Kopienzahl lohnt sich die Karte?</h2>
+<div class="rahmen szene"><div class="bild"><svg id="sz" role="img" aria-label="Copyshop. Ohne Karte kostet jede Kopie 10 Cent. Mit Karte: Die Karte kostet 4 Euro, jede Kopie 3 Cent. Der Professor steht am Kopierer und wartet, um ihn liegen 40 Kopien."></svg></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p id="ende-lage">Der Professor steht noch im Copyshop. Bisher hat er 40 Kopien, und die Karte lohnt sich noch nicht. Bezahlt wird erst am Schluss, alle Kopien in einem Tarif.</p>
+<p>Ohne Karte: jede Kopie 10 Cent.<br>Mit Karte: einmal 4 €, dann jede Kopie 3 Cent.</p>
+<div id="a-ende"></div>
+<div id="ende-rest" hidden><p class="kern">Vor dem Schnittpunkt ist der eine Tarif günstiger, danach der andere. Frag also zuerst: Wie viel brauche ich?</p>
+<p>Der Professor brauchte nur 5&nbsp;Kopien. Ohne Karte hätte er 50 Cent bezahlt. Jetzt sind es 5,74 €.</p>
+<p class="neben">Im Schulbuch heißt das Thema „Schnittpunkt von Geraden“ oder „Schnittpunkt linearer Funktionen“. Treffen sich Gerade und Parabel, geht es genauso los: <a href="../parabeln-schneiden/">Parabeln schneiden</a>.</p>
+<p class="neben"><a href="../zusammenhaenge/">Zurück zu Wie hängt das zusammen?</a></p></div>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=c06166b1de"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/geraden-treffen.js?v=0e1567779d"></script>
+</body>
+</html>
