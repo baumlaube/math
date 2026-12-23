@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Höhere Wurzeln: dritte Wurzel und n-te Wurzel einfach erklärt</title>
+<meta name="description" content="Höhere Wurzeln verstehen: dritte Wurzel und Kantenlänge vom Würfel, n-te Wurzel, xⁿ = a lösen, Wurzel als Hochzahl mit Bruch, Taschenrechner. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/hoehere-wurzeln/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Höhere Wurzeln: Ein Würfel hat 27 cm³. Wie lang ist eine Kante?">
+<meta property="og:description" content="Höhere Wurzeln verstehen: dritte Wurzel und Kantenlänge vom Würfel, n-te Wurzel, xⁿ = a lösen, Wurzel als Hochzahl mit Bruch, Taschenrechner. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/hoehere-wurzeln/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/hoehere-wurzeln.jpg?v=ad61f411">
+<meta property="og:image:alt" content="Ein Würfel hat 27 cm³. Wie lang ist eine Kante? Szene mit Professor Daumen aus der Lektion Höhere Wurzeln.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="../assets/lektion.css?v=54e3ff1db2">
+<link rel="stylesheet" href="../assets/hoehere-wurzeln.css?v=f7f65d30ab">
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Höhere Wurzeln","alternateName":"Ein Würfel hat 27 cm³. Wie lang ist eine Kante?","description":"Höhere Wurzeln verstehen: dritte Wurzel und Kantenlänge vom Würfel, n-te Wurzel, xⁿ = a lösen, Wurzel als Hochzahl mit Bruch, Taschenrechner. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/hoehere-wurzeln/","image":"https://mathe.herrseibert.de/assets/teilen/hoehere-wurzeln.jpg?v=ad61f411","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT45M","about":{"@type":"Thing","name":"Höhere Wurzeln"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 10","typicalAgeRange":"15-16"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../zahlen/">Zahlen im Griff</a></li><li><a href="./" id="pfad-lektion">Höhere Wurzeln</a></li><li aria-current="page" id="pfad-hier">Die Schokolade</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Die Schokolade" hidden>
+<article class="seite film" id="schoko-1" data-aufgabe>
+<h1>Ein Würfel hat 27&nbsp;cm³. Wie lang ist eine Kante?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="b-schoko-1" class="nur-stab" role="img"></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Seine Form ist 9&nbsp;cm breit. Die 27&nbsp;cm³ Schokolade bedecken nur den Boden.<strong>Wie lang muss eine Kante der Form sein, damit es ein Würfel wird?</strong>Gleich findest du es heraus.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Der Professor hat 27&nbsp;cm³ flüssige Schokolade und will einen Würfel gießen. Dafür baut er eine Form.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Stell die Kante so ein, dass die Form genau voll wird und keine Schokolade übrig bleibt.</p>
+<label class="regler nur-stab"><span class="neben">Kante der Form: links kürzer, rechts länger</span><input type="range" id="kante" min="1" max="9" step="1" value="9"></label>
+<p class="meldung nur-stab" id="kante-text" role="status"></p>
+<p class="nur-stab">Die Form ist ein Würfel: Länge, Breite und Höhe sind gleich lang. Der Professor hat 27&nbsp;:&nbsp;3&nbsp;=&nbsp;9 gerechnet und eine Form mit 9&nbsp;cm Kante gebaut. Heraus kam eine flache Tafel.</p>
+</article>
+<article class="seite" id="schoko-2" data-aufgabe>
+<h2 id="t-schoko-2">Wie viel passt in seine Form?</h2>
+<div class="rahmen"><svg id="b-schoko-2" role="img"></svg></div>
+<div id="a-schoko-2"></div>
+</article>
+</section>
+
+<section data-titel="Dritte Wurzel" hidden>
+<article class="seite" id="wurzel-1" data-aufgabe>
+<h2>Welche Kante hat ein Würfel mit 64&nbsp;cm³?</h2>
+<div class="rahmen"><svg id="b-wurzel-1" role="img"></svg></div>
+<p>Beim Würfel rechnest du Kante&nbsp;·&nbsp;Kante&nbsp;·&nbsp;Kante und bekommst das Volumen. Hier ist es andersherum: Das Volumen kennst du, die Kante nicht.</p><div id="a-wurzel-1"></div>
+</article>
+<article class="seite" id="wurzel-2" data-aufgabe>
+<h2>Von der Kante zum Volumen und zurück</h2>
+<div class="rahmen"><svg id="b-wurzel-2" role="img"></svg></div>
+<p>Hoch 3 bringt dich von der Kante zum Volumen. Der Weg zurück heißt <strong>dritte Wurzel</strong>. Man schreibt eine kleine 3 an das Wurzelzeichen.</p>
+<div class="merke satz"><p class="m">√3{64} = {k:4}, weil {k:4}^{3} = {w:64}</p></div>
+<div id="a-wurzel-2"></div>
+</article>
+<article class="seite" id="kubik" data-aufgabe>
+<h2>Welche Zahlen haben eine ganze Zahl als dritte Wurzel?</h2>
+<div class="rahmen"><svg id="b-kubik" role="img"></svg></div>
+<p class="kern">Tipp im Bild alle 5 Zahlen an, die dazugehören.</p>
+<p id="kubik-text" class="meldung" role="status"></p>
+<p>Ein Beispiel, das nicht im Bild steht: 343 hat die dritte Wurzel 7, denn 7&nbsp;·&nbsp;7&nbsp;·&nbsp;7&nbsp;=&nbsp;343. Solche Zahlen heißen Kubikzahlen.</p>
+</article>
+</section>
+
+<section data-titel="n-te Wurzel" hidden>
+<article class="seite" id="vier" data-aufgabe>
+<h2>Welche Zahl steht in allen vier Kästchen?</h2>
+<div class="rahmen"><svg id="b-vier" role="img"></svg></div>
+<div id="a-vier"></div>
+</article>
+<article class="seite" id="name" data-aufgabe>
+<h2>Die n-te Wurzel</h2>
+<div class="rahmen"><svg id="b-name" role="img"></svg></div>
+<p>Die n-te Wurzel macht hoch n rückgängig. Die kleine Zahl n sagt, wie oft die gesuchte Zahl mit Malzeichen dasteht. Sie heißt <strong class="t2">Wurzelexponent</strong>. Die Zahl unter der Wurzel heißt <strong class="t1">Radikand</strong>.</p>
+<div id="a-name"></div>
+<div class="merke satz" id="merke-n" hidden><p class="m">√n{a} = {k:x} heißt: {k:x}^{n} = {w:a}</p><p class="klein">Die Zahl a ist 0 oder größer, und die Wurzel x ist es auch. n ist 2, 3, 4 und so weiter.</p></div>
+</article>
+<article class="seite" id="lesen" data-aufgabe>
+<h2>Kleine 3 oder große 3?</h2>
+<div class="rahmen"><svg id="b-lesen" role="img"></svg></div>
+<p>Im Bild stehen zwei Schreibweisen, die sich ähnlich sehen. Schau genau hin, wie groß die 3 ist und wo sie steht.</p>
+<div id="a-lesen"></div>
+</article>
+</section>
+
+<section data-titel="Gleichungen" hidden>
+<article class="seite" id="minus" data-aufgabe>
+<h2>x³ = −8: Welche Zahl passt?</h2>
+<div class="rahmen"><svg id="b-minus" role="img"></svg></div>
+<div id="a-minus"></div>
+</article>
+<article class="seite" id="zweite" data-aufgabe>
+<h2>x⁴ = 16: Welche Zahl passt noch?</h2>
+<div class="rahmen"><svg id="b-zweite" role="img"></svg></div>
+<p>Eine Lösung ist 2, denn 2&nbsp;·&nbsp;2&nbsp;·&nbsp;2&nbsp;·&nbsp;2&nbsp;=&nbsp;16. Es gibt aber noch eine zweite. Von <a href="../x-quadrat/">x² = 25</a> kennst du das vielleicht schon.</p>
+<div id="a-zweite"></div>
+</article>
+<article class="seite" id="anzahl" data-aufgabe>
+<h2>Wie viele Lösungen hat die Gleichung?</h2>
+<div class="rahmen"><svg id="b-anzahl" role="img"></svg></div>
+<p>Alle Zahlen sind erlaubt.</p>
+<div id="a-anzahl"></div>
+<div class="merke" id="merke-anzahl" hidden><p>Hochzahl ungerade (3, 5, 7 …): immer genau eine Lösung.</p><p>Hochzahl gerade (2, 4, 6 …): zwei Lösungen, wenn rechts eine Zahl über 0 steht. Bei 0 ist es eine, bei einer Minuszahl keine.</p></div>
+</article>
+<article class="seite" id="heft-1">
+<h2>So steht es im Heft: 2x⁴ = 1250</h2>
+<div class="rahmen"><svg id="b-heft-1" role="img"></svg></div>
+<div class="tafel" id="heft-gl"></div>
+</article>
+<article class="seite" id="loesen" data-aufgabe>
+<h2>Jetzt du: Löse die Gleichungen.</h2>
+<div class="rahmen"><svg id="b-loesen" role="img"></svg></div>
+<div id="a-loesen"></div>
+</article>
+</section>
+
+<section data-titel="Bruch oben" hidden>
+<article class="seite" id="bruch-1" data-aufgabe>
+<h2>Welche Hochzahl passt zur dritten Wurzel?</h2>
+<div class="rahmen"><svg id="b-bruch-1" role="img"></svg></div>
+<p>Du kennst die Regel: Gleiche Grundzahl malnehmen heißt Hochzahlen zusammenzählen. Zum Beispiel 5²&nbsp;·&nbsp;5³&nbsp;=&nbsp;5⁵. Mehr dazu steht in <a href="../potenzen/#regel-1">Potenzen</a>.</p>
+<p>Auch die dritte Wurzel aus 5 steht dreimal als Faktor da, und es kommt 5 heraus: <span class="m zeile">√3{5} · √3{5} · √3{5} = 5</span></p>
+<div id="a-bruch-1"></div>
+<div class="merke satz" id="merke-b1" hidden><p class="m">{k:a}^{1/n} = √n{a}</p><p class="klein">Die Zahl a ist hier größer als 0.</p></div>
+</article>
+<article class="seite" id="bruch-2" data-aufgabe>
+<h2>Und wenn oben im Bruch keine 1 steht?</h2>
+<div class="rahmen"><svg id="b-bruch-2" role="img"></svg></div>
+<div id="a-bruch-2"></div>
+<div class="merke satz" id="merke-b2" hidden><p class="m">{k:a}^{m/n} = √n{a^{m}}</p><p class="klein">Unten im Bruch steht, welche Wurzel es ist. Oben steht, wie oft das Ergebnis als Faktor dasteht. Ob du zuerst die Wurzel ziehst oder zuerst hoch m rechnest, ist egal. a ist größer als 0.</p></div>
+</article>
+<article class="seite" id="heft-2" data-aufgabe>
+<h2>So steht es im Heft: Hochzahlen mit Bruch</h2>
+<div class="rahmen"><svg id="b-heft-2" role="img"></svg></div>
+<p>Die Regeln für Potenzen gelten weiter, auch wenn oben ein Bruch steht.</p>
+<div class="tafel" id="heft-br"></div>
+<div id="a-heft-2"></div>
+</article>
+</section>
+
+<section data-titel="Taschenrechner" hidden>
+<article class="seite" id="schaetzen" data-aufgabe>
+<h2>Zwischen welchen ganzen Zahlen liegt die dritte Wurzel aus 50?</h2>
+<div class="rahmen"><svg id="b-schaetzen" role="img"></svg></div>
+<div id="a-schaetzen"></div>
+</article>
+<article class="seite" id="rechner" data-aufgabe>
+<h2>Wie tippst du die dritte Wurzel aus 50 ein?</h2>
+<div class="rahmen"><svg id="b-rechner" role="img"></svg></div>
+<p>Viele Taschenrechner haben eine Taste für die dritte oder die n-te Wurzel. Findest du sie nicht, nimm die Taste für „hoch“. Das geht, denn <span class="m">√3{50}</span> ist dasselbe wie <span class="m">50^{1/3}</span>.</p>
+<div id="a-rechner"></div>
+<div id="kaestchen" hidden><p>Hat deine Taste für „hoch“ ein kleines Kästchen? Dann tippst du 1&nbsp;:&nbsp;3 direkt in das Kästchen. Klammern brauchst du dort nicht.</p>
+<div class="rahmen"><svg id="b-kaestchen" role="img"></svg></div></div>
+</article>
+</section>
+
+<section data-titel="Anwenden" hidden>
+<article class="seite" id="aquarium" data-aufgabe>
+<h2>Wie lang ist eine Kante vom Aquarium?</h2>
+<div class="rahmen"><svg id="b-aquarium" role="img"></svg></div>
+<p>Ein Aquarium ist ein Würfel. Voll bis zum Rand fasst es 90 Liter. Ein Liter ist ein <a href="../einheiten/">Kubikdezimeter</a>: 1&nbsp;l&nbsp;=&nbsp;1&nbsp;dm³.</p>
+<div id="a-aquarium"></div>
+</article>
+<article class="seite" id="kugel" data-aufgabe>
+<h2>Welchen Radius hat die Knetkugel?</h2>
+<div class="rahmen"><svg id="b-kugel" role="img"></svg></div>
+<p>Aus 300&nbsp;cm³ Knete wird eine Kugel. Für das Volumen einer <a href="../kugel/#regel-v">Kugel</a> gilt:</p>
+<p class="kern gleichung">V = 4/3&nbsp;·&nbsp;π&nbsp;·&nbsp;r³</p>
+<div id="a-kugel"></div>
+</article>
+<article class="seite" id="verein" data-aufgabe>
+<h2>Wie stark wächst der Verein pro Jahr?</h2>
+<div class="rahmen"><svg id="b-verein" role="img"></svg></div>
+<p>Ein Sportverein hat 4000 Mitglieder. 3 Jahre später sind es 6912.</p>
+<div id="a-verein"></div>
+<p class="neben">Mehr dazu steht in <a href="../wachstum/#faktor">Wachstum</a>.</p>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="u1" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">Dein Ziel: 3 richtige Aufgaben.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="b-erwisch-1" role="img"></svg></div>
+<p>So kam der Professor auf 9&nbsp;cm für seine Form. Darum wurde aus der Schokolade eine flache Tafel.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Wie lang wird eine Kante vom großen Schokoladenwürfel?</h2>
+<div class="rahmen szene"><svg id="b-ende" class="kueche" role="img"></svg></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p>Der Professor hat es 8-mal versucht. Jetzt liegen 8 flache Tafeln auf dem Tisch, jede aus 27&nbsp;cm³ Schokolade. Er schmilzt alle zusammen und gießt daraus einen einzigen Würfel.</p>
+<div id="a-ende"></div>
+<div id="schluss" hidden><p class="kern">Geschafft. Diesmal wird es ein Würfel.</p>
+<div class="merke satz"><p class="m">√n{a} = {k:x} heißt: {k:x}^{n} = {w:a}</p><p class="m">√n{a} = {k:a}^{1/n}</p></div></div>
+<p class="neben"><a href="../zahlen/">Zurück zu Zahlen im Griff</a></p>
+</article>
+</section>
+
+<!-- fragen --><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Was ist die dritte Wurzel?</h3>
+<p>Die Zahl, die dreimal mit sich selbst malgenommen die Zahl unter der Wurzel ergibt. ³√64 = 4, weil 4 · 4 · 4 = 64. <a href="#wurzel-2">Schritt für Schritt</a></p>
+<h3>Kann man die dritte Wurzel aus einer Minuszahl ziehen?</h3>
+<p>In der Schule steht unter der Wurzel keine Minuszahl. Die Gleichung x³ = −8 hat trotzdem eine Lösung: x = −2, denn (−2) · (−2) · (−2) = −8. <a href="#minus">Schritt für Schritt</a></p>
+<h3>Wie viele Lösungen hat xⁿ = a?</h3>
+<p>Ist n ungerade, gibt es genau eine. Ist n gerade, gibt es zwei, wenn a über 0 liegt, eine bei a = 0 und keine, wenn a unter 0 liegt. <a href="#anzahl">Schritt für Schritt</a></p>
+<h3>Wie schreibt man eine Wurzel als Potenz?</h3>
+<p>Die n-te Wurzel aus a ist a hoch 1/n. Die dritte Wurzel aus 5 ist also 5 hoch 1/3. <a href="#bruch-1">Schritt für Schritt</a></p>
+<h3>Wie tippt man die dritte Wurzel in den Taschenrechner?</h3>
+<p>Mit der Taste für die n-te Wurzel oder mit der Taste hoch: 50 ^ (1 : 3). Die Klammer ist wichtig. <a href="#rechner">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=737c4bae85"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=0f0b8c5f64"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/hoehere-wurzeln.js?v=9f2dd039d5"></script>
+</body>
+</html>

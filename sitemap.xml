@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mathe.herrseibert.de/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/abhaengigkeit/</loc>
@@ -102,6 +102,10 @@
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/hoehensatz/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://mathe.herrseibert.de/hoehere-wurzeln/</loc>
     <lastmod>2026-12-24</lastmod>
   </url>
   <url>
@@ -334,7 +338,7 @@
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/zahlen/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/zehnerpotenzen/</loc>

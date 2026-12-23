@@ -1,0 +1,25 @@
+/* Lektion Höhere Wurzeln. Durchgehend: Kante und Grundzahl blau, Hochzahl und kleine Zahl an der Wurzel lila, Volumen und Wert orange. */
+.kueche{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--leise:#625d55}
+.wu{display:inline-block;position:relative;white-space:nowrap;line-height:1.15}
+.wu>.ix{position:absolute;left:0;top:-.35em;font-size:.62em;line-height:1;font-weight:700}
+.wu>svg{position:absolute;bottom:0;width:.55em;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;overflow:visible}
+.wu>.rd{border-top:.08em solid;padding:.04em .12em 0 .08em}
+#ueb-gegeben{font-size:1.25rem;line-height:1.5;font-weight:600}
+.story{font-size:1.25rem;line-height:1.4;font-weight:400;display:block;margin-bottom:.6rem}
+.antwort button.weiter{margin-top:.5rem}
+sup{font-size:.7em;line-height:0}
+.heft b{white-space:nowrap}
+.heft b span{font-size:inherit}.heft b .ix{font-size:.62em}
+button.vz{min-width:3.2rem;font-size:1.4rem;line-height:1;font-weight:700}
+.auswahl button{font-size:1.2rem}
+.tippfeld{cursor:pointer}.tippfeld:focus-visible{outline:none}.tippfeld:focus-visible rect{stroke-width:7}
+.merke.satz .klein{font-size:1.125rem;font-weight:400}
+/* Erste Seite: Tafel unter dem Bild, das Endbild bleibt frei. Die Knöpfe liegen unten auf dem Tisch. */
+#schoko-1 .zwischen{position:static;background:#1c1a17}
+#schoko-1.film .ecke{top:auto;bottom:.3rem;right:auto;left:.3rem}
+#schoko-1 .blase,#ende .blase{width:100%}
+#schoko-1 .blase:before,#ende .blase:before{left:calc(84% - .5rem)}
+@media (min-width:52rem){.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:34rem;margin:auto}}
+@media (min-width:561px){.rahmen svg text{font-size:28px}}
+.m.zeile{display:block;white-space:nowrap;margin-top:.4rem}
+.auswahl+.hilfe:not([hidden]){display:inline-flex;align-items:center;gap:.4rem;margin-top:.6rem}
