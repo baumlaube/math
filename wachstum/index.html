@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exponentielles Wachstum einfach erklärt</title>
+<meta name="description" content="Lineares und exponentielles Wachstum unterscheiden und berechnen: mit Tabelle, Graph und y = a · qˣ. Auch Abnahme und Halbwertszeit, mit Übungen und Hilfen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/wachstum/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Warum wird aus wenig so schnell so viel?">
+<meta property="og:description" content="Lineares und exponentielles Wachstum unterscheiden und berechnen: mit Tabelle, Graph und y = a · qˣ. Auch Abnahme und Halbwertszeit, mit Übungen und Hilfen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/wachstum/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=5ae3ce39d3">
+<link rel="stylesheet" href="../assets/wachstum.css?v=2976aec92f">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Wie hängt das zusammen?","item":"https://mathe.herrseibert.de/zusammenhaenge/"},{"@type":"ListItem","position":3,"name":"Wachstum","item":"https://mathe.herrseibert.de/wachstum/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../zusammenhaenge/">Wie hängt das zusammen?</a></li><li><a href="./" id="pfad-lektion">Wachstum</a></li><li aria-current="page" id="pfad-hier">Der Teig</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Der Teig" hidden>
+<article class="seite film" id="teig-1" data-aufgabe>
+<h1>Warum wird aus wenig so schnell so viel?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="b1" class="nur-stab" role="img"></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Der Professor steckt zwischen den Gläsern fest.<strong>Wie viele Gläser sind es am Tag 7?</strong>Gleich vermutest du es.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Der Professor züchtet Sauerteig für Brot. Er gibt jeden Tag so viel Mehl und Wasser dazu, wie Teig da ist. So wird der Teig jeden Tag doppelt so viel, also werden es auch doppelt so viele Gläser.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Professor Daumen hat am Tag 0 drei Gläser Sauerteig. Er gibt jeden Tag so viel Mehl und Wasser dazu, wie Teig da ist. So wird der Teig jeden Tag doppelt so viel, also werden es auch doppelt so viele Gläser. Er dachte, jeden Tag kommen 3 Gläser dazu. Dann hätte sein Regal mit 18 Plätzen bis Tag 5 gereicht. Jetzt ist Tag 4, und er steckt fest.</p>
+<div class="nur-stab" id="a-tipp"></div>
+</article>
+<article class="seite" id="teig-2" data-aufgabe>
+<h2>Gedacht und wirklich</h2>
+<div class="rahmen"><svg id="b2" role="img"></svg></div>
+<p>Am Tag 0 sind es 3 Gläser Teig, am Tag 1 sind es 6. Der Professor dachte: Jeden Tag kommen 3 Gläser dazu. In Wirklichkeit wird der Teig jeden Tag doppelt so viel.</p>
+<div id="a-zwei"></div>
+</article>
+<article class="seite" id="arten">
+<h2>Zwei Arten von Wachstum</h2>
+<div class="rahmen mit-ecke"><svg id="b3" role="img"></svg></div>
+<p>Beide Listen beginnen mit 3 und 6. Trotzdem wachsen sie nach verschiedenen Regeln. Damit jeder weiß, welche Regel gemeint ist, hat jede einen Namen.</p>
+<p class="kern"><span class="t4">Lineares Wachstum:</span> Es kommt jedes Mal gleich viel dazu.</p>
+<p class="kern"><span class="t3">Exponentielles Wachstum:</span> Es wird jedes Mal mit derselben Zahl malgenommen.</p>
+<p>So prüfst du eine Tabelle: Zieh Nachbarn voneinander ab. Ist der Unterschied immer gleich, ist es linear. Teile jede Zahl durch die Zahl davor. Kommt immer dasselbe heraus, ist es exponentiell. Das gilt, wenn die Tage in gleichen Schritten weitergehen.</p>
+</article>
+<article class="seite" id="welche" data-aufgabe>
+<h2>Welche Art von Wachstum ist das?</h2>
+<div class="rahmen"><svg id="b4" role="img"></svg></div>
+<p>Jede Tabelle gehört zu einem anderen Video. x zählt die Stunden, y zählt die Aufrufe.</p>
+<div id="a-welche"></div>
+</article>
+<article class="seite" id="ueberholen" data-aufgabe>
+<h2>Wann überholt Video B?</h2>
+<div class="rahmen"><svg id="b5" role="img"></svg></div>
+<p><strong class="t4">Video A</strong> hat am Anfang 40 Aufrufe. Jede Stunde kommen 20 dazu.<br><strong class="t3">Video B</strong> hat am Anfang nur 10 Aufrufe. Jede Stunde werden es doppelt so viele.</p>
+<div id="a-ueberholen"></div>
+</article>
+</section>
+
+<section data-titel="Die Formel" hidden>
+<article class="seite" id="kurz" data-aufgabe>
+<h2>Vom Anfang in einem Schritt</h2>
+<div class="rahmen"><svg id="f1" role="img"></svg></div>
+<p>Am Anfang sind es 3 Gläser Teig. Jeden Tag geht es mal 2.</p>
+<div id="a-kurz"></div>
+</article>
+<article class="seite" id="formel">
+<h2>Eine Formel für jeden Tag</h2>
+<div class="rahmen mit-ecke"><svg id="f2" role="img"></svg></div>
+<p>Beim Teig sind es am Anfang 3 Gläser, und jeden Tag geht es mal 2. Nach x Tagen sind es y = 3 · 2<sup>x</sup> Gläser. So geht das mit jedem Anfang und jeder Zahl zum Malnehmen:</p>
+<div class="merke satz"><p>y = <span class="t1">a</span> · <span class="t3">q<sup>x</sup></span></p></div>
+<ul class="drei"><li><b class="t1">a</b><span><strong>Anfangswert</strong>: So viel ist es bei x = 0. Dort beginnt der Graph auf der y-Achse, im Punkt (0 | a). Beim Teig ist a = 3.</span></li><li><b class="t3">q</b><span><strong>Wachstumsfaktor</strong>: die Zahl, mit der es in jedem Schritt malgenommen wird. Beim Teig ist q = 2, im Bild die Pfeile „· 2“ von Punkt zu Punkt.</span></li><li><b class="t3">x</b><span>Zahl der Schritte, hier der Tage</span></li><li><b>y</b><span>So viel ist es nach x Schritten.</span></li></ul>
+<p class="neben">Bei x = 0 wird noch gar nicht mit q malgenommen, darum bleibt es bei a. Dazu passt: q<sup>0</sup> = 1. Die Zinseszinsformel K<sub>n</sub> = K<sub>0</sub> · q<sup>n</sup> ist dieselbe Formel mit anderen Buchstaben.</p>
+</article>
+<article class="seite" id="heft">
+<h2>So steht es im Heft: Wie viel ist es am Ende?</h2>
+<div class="rahmen"><svg id="f3" role="img"></svg></div>
+<p>In einer Schale sind 160 Bakterien. Jede Stunde werden es 50 % mehr als in der Stunde davor. Wie viele sind es nach 4 Stunden?</p>
+<div class="tafel" id="heft-1"></div>
+</article>
+<article class="seite" id="app" data-aufgabe>
+<h2>Wie viele nutzen die App nach 3 Wochen?</h2>
+<div class="rahmen"><svg id="f4" role="img"></svg></div>
+<p>Eine neue App hat 2000 Nutzer. Jede Woche werden es 10 % mehr als in der Woche davor.</p>
+<div id="a-app"></div>
+</article>
+</section>
+
+<section data-titel="Es wird weniger" hidden>
+<article class="seite" id="ball" data-aufgabe>
+<h2>Der Flummi springt immer niedriger</h2>
+<div class="rahmen"><svg id="w1" role="img"></svg></div>
+<p>Ein Flummi fällt aus 100 cm Höhe. Nach jedem Aufprall springt er wieder hoch, aber 20 % niedriger als die Höhe davor.</p>
+<div id="a-ball"></div>
+</article>
+<article class="seite" id="achse" data-aufgabe>
+<h2>Wird y irgendwann 0?</h2>
+<div class="rahmen"><svg id="w2" role="img"></svg></div>
+<div class="merke"><p>Exponentielles Wachstum: q ist größer als 1.</p><p>Exponentielle Abnahme: q liegt zwischen 0 und 1.</p></div>
+<p>Hier ist q = 0,5. In jedem Schritt bleibt die Hälfte übrig: y = 80 · 0,5<sup>x</sup></p>
+<div id="a-achse"></div>
+</article>
+<article class="seite" id="koffein" data-aufgabe>
+<h2>Wie viel Koffein ist nach 15 Stunden noch da?</h2>
+<div class="rahmen"><svg id="w3" role="img"></svg></div>
+<p>Eine Tasse Filterkaffee mit 180 ml hat ungefähr 80 mg Koffein. Der Körper baut es ab: Nach ungefähr 5 Stunden ist nur noch die Hälfte da, nach weiteren 5 Stunden wieder nur die Hälfte davon. Diese Zeit heißt <strong>Halbwertszeit</strong>. Rechne mit genau 5 Stunden.</p>
+<div id="a-koffein"></div>
+</article>
+</section>
+
+<section data-titel="Rückwärts" hidden>
+<article class="seite" id="anfang" data-aufgabe>
+<h2>Wie viele waren es am Anfang?</h2>
+<div class="rahmen"><svg id="r1" role="img"></svg></div>
+<p>Auf einem Rosenstrauch sitzen Blattläuse. Jede Woche werden es doppelt so viele. Nach 3 Wochen sind es 240.</p>
+<div id="a-anfang"></div>
+</article>
+<article class="seite" id="heft-q">
+<h2>So steht es im Heft: Wie groß ist q?</h2>
+<div class="rahmen"><svg id="r2" role="img"></svg></div>
+<p>In einer Schale sind 40 Bakterien. Nach 2 Stunden sind es 90. In beiden Stunden ging es mal dieselbe Zahl q. Wie groß ist q?</p>
+<div class="tafel" id="heft-2"></div>
+</article>
+<article class="seite" id="faktor" data-aufgabe>
+<h2>Wie groß ist der Wachstumsfaktor q?</h2>
+<div class="rahmen"><svg id="r3" role="img"></svg></div>
+<div id="a-faktor"></div>
+</article>
+<article class="seite" id="zeit" data-aufgabe>
+<h2>Wann sind es mehr als 600 m²?</h2>
+<div class="rahmen"><svg id="r4" role="img"></svg></div>
+<p>Am Bach breitet sich eine Pflanze aus. Heute bedeckt sie 300 m². Jedes Jahr sind es 20 % mehr als im Jahr davor. x ist die Zahl der Jahre.</p>
+<div id="a-zeit"></div><p class="neben">Es gibt auch eine Rechnung, die x direkt liefert. Sie heißt Logarithmus. Hier brauchst du sie nicht.</p>
+</article>
+</section>
+
+<section data-titel="Im Alltag" hidden>
+<article class="seite" id="bakterien" data-aufgabe>
+<h2>Bakterien im Biologieunterricht</h2>
+<div class="rahmen"><svg id="k1" role="img"></svg></div>
+<p>In einer warmen Schale mit Nährlösung sind 50 Bakterien. Alle 20 Minuten verdoppelt sich ihre Zahl. Diese 20 Minuten heißen <strong>Verdopplungszeit</strong>.</p>
+<div id="a-bakterien"></div>
+</article>
+<article class="seite" id="lesen" data-aufgabe>
+<h2>Was verrät der Graph?</h2>
+<div class="rahmen"><svg id="k2" role="img"></svg></div>
+<div id="a-lesen"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<p id="ueb-gegeben"></p>
+<div class="rahmen"><svg id="u1" role="img"></svg></div>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img"></svg></div>
+<p>Am Tag 0 sind es 3 Gläser Teig. Jeden Tag wird der Teig doppelt so viel. Der Professor rechnet aus, wie viele Gläser es am Tag 7 sind. Er bekommt 279&nbsp;936 Gläser. Das ist falsch.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie viele Gläser sind es wirklich?</h2>
+<div class="rahmen"><svg id="e2" role="img"></svg></div>
+<p>Am Tag 0 hat der Professor 3 Gläser Teig. Jeden Tag wird der Teig doppelt so viel. Erst dachte er, jeden Tag kommen 3 Gläser dazu. Dann kam er auf 279&nbsp;936 Gläser. Beides ist falsch.</p>
+<div id="a-teig"></div>
+</article>
+<article class="seite" id="ende">
+<h2>Geschafft. Der Professor ist wieder frei.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p>Alle Nachbarn haben Teig bekommen. Am nächsten Tag steht der erste wieder vor der Tür. Er hat sein Glas auch gefüttert. Jetzt sind es zwei.</p>
+<p class="kern">Aus wenig wird so schnell so viel, weil auch alles mitwächst, was gerade erst dazugekommen ist.</p>
+<div class="merke satz"><p>y = <span class="t1">a</span> · <span class="t3">q<sup>x</sup></span></p></div>
+<p>Wächst etwas exponentiell, ist q größer als 1. Nimmt es exponentiell ab, liegt q zwischen 0 und 1. Kommt jedes Mal nur gleich viel dazu, ist es linear, und der Graph ist eine Gerade.</p>
+<p class="neben"><a href="../zusammenhaenge/">Zurück zu Wie hängt das zusammen?</a></p>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=c06166b1de"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/wachstum.js?v=7e55fc7549"></script>
+</body>
+</html>

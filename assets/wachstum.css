@@ -1,0 +1,27 @@
+/* Lektion Wachstum. Durchgehend: Anfangswert a orange, Wachstumsfaktor q blau, Gesuchtes lila, lineares Wachstum grün. */
+.kueche{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--leise:#625d55}
+.t-gut{fill:var(--gut)!important}.t4{color:var(--gut)}
+.drei{list-style:none;padding:0;margin:.8rem 0;display:grid;gap:.6rem}
+.drei li{display:grid;grid-template-columns:2.4rem 1fr;gap:.2rem .7rem;align-items:baseline}
+.drei b:first-child{font-size:1.5rem}
+#ueb-gegeben{font-size:1.25rem;line-height:1.4;font-weight:600}
+.story{font-size:1.25rem;line-height:1.4;font-weight:400;display:block;margin-bottom:.6rem}
+.antwort button.weiter{margin-top:.5rem}
+sub,sup{font-size:.62em;line-height:0}
+.heft b{white-space:nowrap}
+/* Erste Seite: Tafel unter dem Bild, das Endbild bleibt frei. „Überspringen“ unten links, dort steht nur das Regal. */
+#teig-1 .zwischen{position:static;background:#1c1a17}
+#teig-1 .zwischen strong{margin:.2rem 0}
+#teig-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem}
+#teig-1 .blase,#ende .blase{width:100%}
+#teig-1 .blase:before{left:calc(69% - .5rem)}#ende .blase:before{left:calc(54% - .5rem)}
+@media (min-width:52rem){.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:32rem;margin:auto}}
+@media (min-width:561px){.rahmen svg text{font-size:28px}}
+/* Rechts oben hängt die Tafel, die Knöpfe sitzen immer links */
+#teig-1 .ecke{left:.3rem;right:auto}
+/* Nach dem Film sitzt die Blase zwischen Bild und Tafel und zeigt auf den Professor */
+#teig-1 .rahmen>.blase{width:auto;max-width:none;margin:.9rem .6rem .7rem}
+/* Tasten vom Taschenrechner und Umformung neben der Gleichung */
+.tasten{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.5rem}
+kbd{font:600 1.1rem system-ui,sans-serif;padding:.3rem .55rem;border:2px solid var(--leise);border-radius:.4rem;background:var(--papier)}kbd.hochtaste{background:var(--tipp)}
+.heft .um{font-size:inherit;margin-left:1rem;color:var(--gross)}
