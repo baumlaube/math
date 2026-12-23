@@ -1,0 +1,40 @@
+/* Lektion Prozent sehen. Gefärbter Teil orange, das Ganze blau, das Gesuchte lila. */
+:root{--farbe:#f3a45c}
+@media (prefers-color-scheme:dark){:root{--farbe:#b86a28}}
+/* In der Geschichte bleiben die Farben auch im Dunkelmodus hell */
+.hell{--farbe:#f3a45c;--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--gut:#1d6b34;--linie:#d9d2c5;--leise:#625d55}
+/* Nach dem Film bleibt das Schlussbild sichtbar, die Tafel und „Überspringen“ stehen darunter */
+#lampe-1 .zwischen{position:static;background:#1c1a17}
+#lampe-1 .zwischen strong{margin:.2rem 0}
+#lampe-1 .pfeil.nur-film,#lampe-1 .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#film-blase,#blase-ende{width:100%}
+.bruch{line-height:1.2;margin:.08em .1em;white-space:nowrap}
+.bruch i{padding:0 .2em}
+h2 .bruch{font-size:.85em}
+.nowrap,.heft b{white-space:nowrap}
+.aufgabe+.aufgabe,[id^="a-"]+[id^="a-"]{margin-top:0}
+.antwort button.weiter{margin-top:.5rem}
+/* Quadratische Bilder werden am PC nicht riesig */
+.rahmen svg.schmal:not(.symbol){max-width:25rem;margin:auto}
+#b-hundert{cursor:pointer}
+/* Knöpfe unter dem Hunderterfeld */
+.stufen{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:.5rem 0}
+.stufen button{padding:.4rem .2rem;font-weight:600;font-size:1.2rem}
+.zaehler{font-size:1.2rem;font-weight:600;margin:.4rem 0}
+/* Karten: Paare und Reihenfolge */
+.paare{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1.4rem;margin:.6rem 0}
+.paare button,.karten button{font-size:1.35rem;font-weight:600;padding:.35rem .2rem;min-height:3.2rem}
+.karten{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem;margin:.6rem 0}
+.paare .an{border-color:var(--z);border-width:4px}
+.paare .ja,.karten .ja{border-color:var(--gut);background:var(--gutbg)}
+.paare button:disabled,.karten button:disabled{cursor:default}
+.gleich{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.2rem .7rem;font-size:1.5rem;font-weight:700;margin:.4rem 0}
+#ueb-gegeben{font-size:1.25rem;line-height:1.4;font-weight:600}
+.beispiele{padding-left:1.2rem}.beispiele li+li{margin-top:.3rem}
+/* Auf der Heftseite läuft das Bild beim Aufschlagen ab. Der Rahmen klebt dort nicht. */
+#heft-1 .rahmen{position:relative;top:0}
+/* Der Wiederholknopf sitzt unten rechts, dort ist in den Bildern Platz */
+.seite:not(.film):not(#lampe-1) .ecke{top:auto!important;bottom:.3rem;left:auto!important;right:.3rem}
+/* Rechts oben steht die Anzeige der Lampe, darum kommen die Knöpfe nach links */
+#lampe-1 .ecke{left:.3rem;right:auto}
+#erwisch-2.seite:not(.film):not(#lampe-1) .ecke{right:auto!important;left:calc(59% - 1.4rem)!important}
