@@ -414,7 +414,7 @@ woerterAntippen({
 });
 
 /* ---------- Start ---------- */
-beimZeigen["schatten-1"] = einmal(filmBuehne($("schatten-1"), szeneTeich));
+beimZeigen["schatten-1"] = einmal(filmBuehne($("schatten-1"), szeneFilm("teich-1", "Professor Daumen will wissen, wie hoch ein Baum ist. Er streckt den Daumen aus und geht rückwärts, bis der Baum so klein aussieht wie sein Daumen. Dabei fällt er in einen Teich. Er taucht mit einer Ente auf dem Kopf wieder auf und peilt weiter.", szeneTeich)));
 beimZeigen["schatten-2"] = einmal(drehStart);
 beimZeigen["baum-4"] = einmal(() => szeneRettung($("szene-rettung"), $("blase-rettung"), "„Acht Meter. Und du bist trocken geblieben.“"));
 beimZeigen["ende"] = einmal(() => szeneEnde($("szene-ende"), $("blase-ende"), "„Die Tanne ist zehn Meter hoch. Das wusste ich. Ich wollte nur sehen, ob du es auch weißt.“"));

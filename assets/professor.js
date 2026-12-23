@@ -186,6 +186,24 @@ function szeneEnde(ziel, blase, spruch) {
 /* Erste Seite einer Lektion: Auf derselben Bühne läuft erst der Film, dann ist der Schüler dran.
    Im HTML: .seite.film mit film-bild, film-blase, zwischen, film-weiter, film-nochmal, film-noch, prof-aus, film-auftrag. */
 let profAn = true;
+/* Szene als 3D-Film aus assets/filme/: NAME.webm, NAME.mp4, NAME-anfang.jpg, NAME-ende.jpg.
+   Lässt er sich nicht abspielen, läuft die gezeichnete Szene (ersatz). Bei „weniger Bewegung“ steht nur das Schlussbild da. */
+function szeneFilm(name, text, ersatz) {
+  return function (ziel, blase, fertig = () => {}) {
+    const lauf = ++filmLauf, alt = () => lauf !== filmLauf, ort = `../assets/filme/${name}`;
+    blase.hidden = true;
+    if (ruhig) { ziel.innerHTML = `<img class="film3d" src="${ort}-ende.jpg" width="780" height="520" alt="${text}">`; return fertig(); }
+    ziel.innerHTML = `<video class="film3d" width="780" height="520" muted playsinline preload="auto" poster="${ort}-anfang.jpg" role="img" aria-label="${text}"></video>`;
+    const v = ziel.firstChild; v.muted = true;
+    let weg = false; const notfall = () => { if (weg || alt()) return; weg = true; ersatz(ziel, blase, fertig); };
+    [["webm", "video/webm"], ["mp4", "video/mp4"]].forEach(([e, t], i, a) => { const q = document.createElement("source"); q.type = t; q.src = `${ort}.${e}`; if (i === a.length - 1) q.onerror = notfall; v.append(q); });
+    v.ontimeupdate = () => { if (alt()) v.pause(); };
+    v.onended = () => setTimeout(() => { if (!alt()) fertig(); }, 1500);
+    setTimeout(() => { if (!v.currentTime && !document.hidden) notfall(); }, 6000); // lädt nicht: gezeichnete Szene
+    const p = v.play(); if (p) p.catch(e => { if (e.name === "NotAllowedError") notfall(); });
+  };
+}
+
 function filmBuehne(s, szene) {
   const vor = document.createElement("button"); vor.type = "button"; vor.className = "pfeil nur-film"; s.querySelector(".rahmen").append(vor);
   const dran = () => { filmLauf++; s.classList.remove("film"); };

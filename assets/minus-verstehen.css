@@ -1,0 +1,59 @@
+/* Lektion Minuszahlen verstehen. Farben durchgehend: Minuszahlen blau (kalt), Pluszahlen orange (warm), Gesuchtes lila. */
+/* In der Geschichte bleiben die Farben auch im Dunkelmodus hell */
+.winterbild{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--gut:#1d6b34;--leise:#625d55}
+/* Nach dem Film bleibt das Schlussbild sichtbar, die Tafel steht darunter */
+#baenke-1 .zwischen{position:static;background:#1c1a17}
+#baenke-1:not(.film) .ecke{position:static;padding:.4rem;justify-content:flex-end}
+#baenke-1 .pfeil.nur-film:not(.bereit){right:.4rem;top:auto;bottom:.4rem}
+#baenke-1.film .ecke{position:static;padding:.4rem;justify-content:flex-start}
+#film-blase,#blase-ende{width:100%}
+#film-blase:before,#blase-ende:before{left:calc(var(--spitze,48%) - .5rem)}
+.p{color:var(--klein)}.m{color:var(--gross)}
+.antwort button.weiter{margin-top:.5rem}
+.antwort.mit-pfeil .weiter{display:none}
+.vz{min-width:2.9rem;padding:.2rem;font-size:1.5rem;font-weight:700;line-height:1}
+.eingabe input[type=text]{width:6.4rem}
+/* Knöpfe zum Verstellen: Thermometer, Aufzug, Punkt am Zahlenstrahl */
+.stell{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.stell button{flex:1;padding-inline:.4rem;white-space:nowrap}
+.stell .haupt{flex-basis:100%}
+.greifbar{cursor:pointer;touch-action:pan-y}
+.griff{fill:transparent;touch-action:none;cursor:grab}
+.tipp{fill:transparent;cursor:pointer}
+.tipp:hover{fill:var(--akzent);fill-opacity:.12}
+.tipp:focus-visible{outline:none;stroke:var(--z);stroke-width:4}
+/* Paare */
+.paare{display:grid;grid-template-columns:1.35fr 1fr;gap:.5rem}
+.paare div{display:grid;gap:.5rem;align-content:start}
+.paare button{min-height:3.4rem;padding:.3rem .5rem;line-height:1.25;font-size:1.05rem}
+.paare div:last-child button{font-size:1.2rem;font-weight:700}
+.paare .an{border-color:var(--z);border-width:4px}
+.paare .da{border-color:var(--gut);background:var(--gutbg);cursor:default}
+/* Eins nach dem anderen */
+.eins{margin:.2rem 0 .7rem;font-size:2.2rem;font-weight:700;text-align:center;line-height:1.2}
+.drei{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.2rem,1fr));gap:.5rem}
+.drei button{padding-inline:.2rem}
+/* Zeichen setzen */
+.zeilen{display:grid;gap:.5rem}
+.zeilen div{display:grid;grid-template-columns:1fr auto auto;gap:.5rem;align-items:center;font-size:1.35rem;font-weight:600;white-space:nowrap}
+.zeilen button{min-width:3.4rem;font-size:1.5rem;font-weight:700;line-height:1}
+.zeilen .war{border-color:var(--gut);background:var(--gutbg)}
+.karten{display:flex;flex-wrap:wrap;gap:.5rem}
+.karten button{min-width:3.6rem;font-size:1.4rem;font-weight:700}
+.karten .war{border-color:var(--gut);background:var(--gutbg)}
+#ueb-gegeben{font-size:1.25rem;line-height:1.4;font-weight:600}
+#schaetzung:empty{display:none}
+.heft>li>b{white-space:nowrap}
+.anders{margin:.8rem 0;padding:.6rem .9rem;border-left:5px solid var(--klein);font-size:1.125rem}.anders p{margin:.3rem 0}.anders b{font-size:1.35rem;white-space:nowrap}
+.beispiele{padding-left:1.2rem}.beispiele li+li{margin-top:.3rem}
+/* Beim Üben steht der Pfeil unter dem Bild, damit das Bild die ganze Breite hat */
+#ueben .rahmen{grid-template-columns:minmax(0,1fr)}
+#ueben .rahmen>.pfeil{justify-self:end;margin:.4rem;position:relative}
+#ueben .rahmen>.pfeil:not(.bereit){display:none}
+/* Am PC bleiben hohe Bilder so niedrig, dass die Knöpfe mit auf den Bildschirm passen */
+@media (min-width:52rem){.rahmen svg.hoch{max-height:23rem}}
+.stell button,.drei button{text-align:center}
+.stueck{stroke:var(--leise);stroke-width:2;stroke-dasharray:6 6}
+.zeilen span{white-space:pre}
+#betrag-kasten .merke.satz{font-size:1.5rem}
+#kasten p+p{font-size:1.35rem;margin-top:.4rem}

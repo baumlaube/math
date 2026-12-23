@@ -182,3 +182,10 @@ body .haeufig+.lehrkraft{margin-top:0;border-top:0}
 .haeufig p{margin:.2rem 0}
 .pruefung a{white-space:nowrap}
 .haeufig p{font-weight:400}
+.film3d{display:block;width:100%;height:auto;aspect-ratio:3/2;background:#cde7f5}
+/* 3D-Film: Knöpfe und Tafel liegen unter dem Bild, nichts verdeckt den Film oder das Schlussbild */
+.film.film3d-seite .rahmen{padding-bottom:3.6rem;position:relative}
+.film.film3d-seite .rahmen .ecke{top:auto;bottom:.4rem;left:.4rem;right:auto}
+.film.film3d-seite .rahmen .pfeil.nur-film{top:auto;bottom:.4rem;left:auto;right:.4rem;transform:none}
+.film.film3d-seite .rahmen:has(.zwischen:not([hidden])){padding-bottom:0}
+.film3d-seite .zwischen{position:static;background:#1c1a17}
