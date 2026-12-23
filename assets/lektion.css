@@ -164,3 +164,8 @@ summary{cursor:pointer;min-height:2.75rem;padding:.5rem 0}
 .t1{color:var(--klein)}.t2{color:var(--z)}.t3{color:var(--gross)}
 /* Bild bleibt oben sichtbar, während es sich nach der Antwort bewegt */
 .rahmen.klebt{position:sticky;top:.3rem;z-index:2}
+/* Logo in den Brotkrumen */
+@media (prefers-color-scheme:dark){:root{--logo-blau:#86bdff}}
+.pfad li{display:flex;align-items:center}
+.pfad [data-symbol="logo"]{display:inline-flex;align-items:center;padding:0}
+.pfad [data-symbol="logo"] .symbol{width:2rem;height:2rem;margin:0 .3em 0 0}

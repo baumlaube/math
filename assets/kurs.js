@@ -8,7 +8,7 @@ const seiten = [...document.querySelectorAll(".seite")];
 const fertig = new Set(), beimZeigen = {};
 let jetzt = -1;
 
-const SYMBOLE = document.currentScript.src.replace(/[^/]*$/, "") + "symbole.svg?v=5faf3d935a#"; // Nummer setzt tools/symbole.py
+const SYMBOLE = document.currentScript.src.replace(/[^/]*$/, "") + "symbole.svg?v=a6fb6584e6#"; // Nummer setzt tools/symbole.py
 const symbol = n => `<svg class="symbol" aria-hidden="true"><use href="${SYMBOLE}${n}"/></svg>`;
 /* data-symbol="x" setzt das Symbol vor den Text; ohne Text trägt aria-label die Bedeutung. */
 const symboleSetzen = (wo = document) => wo.querySelectorAll("[data-symbol]").forEach(e => { e.querySelector(".symbol")?.remove(); e.insertAdjacentHTML("afterbegin", symbol(e.dataset.symbol)); });

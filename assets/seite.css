@@ -136,3 +136,9 @@ footer p{margin:.4rem 0}
 }
 @media (prefers-reduced-motion:no-preference){.pfeil{transition:transform .15s}.lektion:hover .pfeil{transform:translateX(.3rem)}}
 @media (prefers-contrast:more){:root{--linie:var(--leise)}}
+/* Logo */
+.logo img{display:block;width:auto;height:2.75rem}
+h1.logo img{height:clamp(4.75rem,20vw,6.5rem)}
+p.logo{max-width:46rem;margin:auto;padding:.7rem 1rem 0}
+p.logo a{display:inline-block}
+p.logo+.pfad{padding-top:0}
