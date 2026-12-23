@@ -282,18 +282,30 @@ frag($("a-k2"), { frage: "Wie viele Kubikzentimeter Eis passen hinein?" + NUR_EI
 
 /* ---------- 4 Schräg oder senkrecht ---------- */
 const TM = 56; // Bildpunkte je Meter
-function tipi(r, { stab = null, namen = null } = {}) {
+function tipi(r, { stab = null, namen = null, d = null } = {}) {
   const svg = $("h1"), add = leer(svg, 470), h = Math.sqrt(25 - r * r), o = { x: 350, y: 328, R: r * TM, H: h * TM * CN, ab: false };
-  const p = [40, 115, 160, 200, 250, 305].map(w => [o.x + o.R * Math.cos(w * GRAD), o.y + o.R * SN * Math.sin(w * GRAD)]), S = [o.x, o.y - o.H]; for (const q of p.slice(3)) add(linie(q, S, { stroke: "#a98a5e", "stroke-width": 3 }));
+  const alleStangen = [40, 115, 160, 200, 250, 305].map(w => w + (d || 0)), vorne = w => Math.sin(w * GRAD) > 0, p = [...alleStangen.filter(vorne), ...alleStangen.filter(w => !vorne(w))].map(w => [o.x + o.R * Math.cos(w * GRAD), o.y + o.R * SN * Math.sin(w * GRAD)]), S = [o.x, o.y - o.H]; const nv = alleStangen.filter(vorne).length; for (const q of p.slice(nv)) add(linie(q, S, { stroke: "#a98a5e", "stroke-width": 3 }));
   if (profAn) { const frei = h * (1 - .75 / r), k = Math.min(1, Math.max(.35, (frei - .05) / 1.65)); const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${o.x - .75 * TM * Math.min(1, r / 2)} ${o.y + 8}) scale(${TM / 100} ${TM / 100 * k})` }); g.innerHTML = PROF; svg.append(g); }
-  for (const q of p.slice(0, 3)) add(linie(q, S, { stroke: "#a98a5e", "stroke-width": 3 }));
-  kegel(add, { ...o, farbe: WAFFEL, deck: .25, grund: null, text: { h: namen === null ? `${zahl(h, 1)} m` : null, s: namen === null ? "5 m" : null, r: namen === null ? `${zahl(r, 1)} m` : null } });
+  for (const q of p.slice(0, nv)) add(linie(q, S, { stroke: "#a98a5e", "stroke-width": 3 }));
+  kegel(add, { ...o, farbe: WAFFEL, deck: .25, grund: null, text: { h: namen === null && d === null ? `${zahl(h, 1)} m` : null, s: namen === null && d === null ? "5 m" : null, r: namen === null && d === null ? `${zahl(r, 1)} m` : null } });
+  if (d !== null) return tipiMasse(add, o, d);
   if (namen !== null) { const n = kegel(add, { ...o, farbe: "none", deck: 0, grund: null, text: { h: "h = 3 m", s: "s = 5 m", r: "r = 4 m" } }), T = [...svg.querySelectorAll("text")], L = [...svg.querySelectorAll("line")]; const hT = T.find(e => e.textContent[0] === "h"), sT = T.find(e => e.textContent[0] === "s"), dick = w => L.filter(e => e.getAttribute("stroke") === w && +e.getAttribute("stroke-width") > 5);
     nameFliegt(hT, namen, 200, [90, 30], dick(HK)); nameFliegt(sT, namen, 1500, [600, 30], dick(HD)); }
   if (stab !== null) { add(linie([60, S[1]], [690, S[1]], { stroke: HK, "stroke-width": 2.5, "stroke-dasharray": "9 8" })); stabDreht(add, o, stab); }
 }
+/* r und s laufen beim Drehen mit, h bleibt in der Mitte. Die Schrift steht immer außerhalb vom Kegel, h auf der anderen Seite als s. Beim Seitenwechsel ist sie kurz blass. */
+function tipiMasse(add, { x, y, R, H }, d) {
+  const B = K3.blick({ x, y, m: 1, drehung: d }), c = Math.cos(d * GRAD), seite = c >= -1e-9 ? 1 : -1, M = [x, y], S = [x, y - H], Q = B.P(R, 0, 0), ry = R * SN, l = Math.hypot(H, R), ab = 18 + 16 * R / l, blass = ruhig ? 1 : Math.max(.25, Math.min(1, Math.abs(c) / .2)), w = 15 / CN, anker = s => s > 0 ? "start" : "end";
+  const e = [B.P(15, 0, 0), B.P(15, w, 0), B.P(0, w, 0)], text = (p, t, kl, a) => add(schrift(p, t, kl, a)).setAttribute("opacity", blass), punkt = (p, q, f) => add(linie(p, q, { stroke: f, "stroke-width": 2, "stroke-dasharray": "3 7", opacity: blass }));
+  add(zug(e, { stroke: TEXT, "stroke-width": 2.5 })); add(linie(M, Q, { stroke: RAD, "stroke-width": 7 }));
+  const q = Math.max(.42, Math.min(.68, ry / H + .2)), hy = y - H * q, hx = x - seite * R * (1 - q) * 1.06; punkt([x, hy], [hx - seite * 14, hy], HK);
+  const s = [[x, y - H], Q].reduce((a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]), sp = [x + seite * (R / 2 + H / l * ab), y - H / 2 - R / l * ab]; if (Math.abs(sp[0] - s[0]) > 60) punkt(s, [sp[0] - seite * 8, sp[1]], HD);
+  const zuerst = Math.sin(d * GRAD) < 0, sl = () => add(linie(Q, S, { stroke: HD, "stroke-width": 7 })); if (zuerst) sl(); add(linie(M, S, { stroke: HK, "stroke-width": 6 })); if (!zuerst) sl(); // was weiter vorne ist, liegt oben
+  add(el("circle", { cx: x, cy: y, r: 6, fill: TEXT }));
+  text([hx - seite * 22, hy], "h = 3 m", "t-h", anker(-seite)); text(sp, "s = 5 m", "t-hd", anker(seite)); add(schrift([x + R / 2 * c, y + ry + 25], "r = 4 m", "t-klein"));
+}
 /* Eine Stange richtet sich auf: Sie ragt weit über das Zelt hinaus. Dann kommen die Namen. */
-const tipiFertig = t => t < 3900 ? tipi(4, { stab: weich(t, 400, 1300) - weich(t, 2700, 1000) }) : tipi(4, { namen: t - 3900 });
+const tipiFertig = t => { if (t < 3900) tipi(4, { stab: weich(t, 400, 1300) - weich(t, 2700, 1000) }); else if (t < 6700) tipi(4, { namen: t - 3900 }); else tipi(4, { d: 0 }); K3.bis($("h1"), t < 6700, { was: "Zelt", zeichne: d => tipi(4, { d }) }); };
 { const reg = $("fuss"), txt = $("h1-text"), aus = $("a-h1"), wert = () => +reg.value, h = r => Math.sqrt(25 - r * r); let zu = false; tipi(wert());
   reg.oninput = () => { tipi(wert()); txt.textContent = `Das Zelt ist jetzt ${zahl(h(wert()), 1)} m hoch.`; };
   reg.onchange = () => { if (zu || Math.abs(h(wert()) - 3) > .07) { if (!zu) txt.textContent = `Das Zelt ist ${zahl(h(wert()), 1)} m hoch. ${h(wert()) > 3 ? "Es soll niedriger werden. Schieb weiter." : "Das ist zu niedrig. Schieb ein Stück zurück."}`; return; }

@@ -1,0 +1,8 @@
+/* Leiste zum Drehen unter dem Bild, siehe koerper3d.js */
+svg.dreht{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}svg.dreht:active{cursor:grabbing}
+.drehleiste{grid-column:1/-1;display:flex;align-items:center;gap:.6rem;padding:.2rem .6rem;border-top:2px solid var(--linie);background:var(--papier);color:var(--text)}
+.drehleiste label{flex:1;display:flex;align-items:center;gap:.5rem;min-height:2.75rem;min-width:0;font-size:1rem}
+.drehleiste .symbol{width:1.9rem;height:1.15rem;flex:none;fill:none}
+.drehleiste input{flex:1;min-width:0;height:2.75rem;margin:0;accent-color:var(--akzent)}
+.drehleiste button{flex:none;min-width:8rem;padding:.2rem .5rem;font-size:1rem}
+.drehleiste :disabled{opacity:.45}

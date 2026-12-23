@@ -34,3 +34,5 @@ svg.hell{background:#fff}
 .formeln b{white-space:nowrap;font-size:1.2rem}
 /* Üben: Der Auftrag steht vor den Angaben */
 .auftrag{display:block;font-size:1.2rem}
+/* Bewegung vor der Frage: Das Bild bleibt an seinem Platz */
+.rahmen.vorher{position:relative!important}
