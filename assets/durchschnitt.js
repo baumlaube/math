@@ -169,20 +169,26 @@ function bus(svg, { mil = null, prof = null, eis = 0, kipp = 0, kopf = 0, preis 
   return add;
 }
 const PX = 472, MX = 640, HAELT = ["stolz", { arm: [60, 104] }];
+/* Denkblase: Alles Geld zusammen, gerecht verteilt. Hat dann jeder so viel? */
+const GELD_BLASE = { x: 126, y: -210, b: 580, h: 250, kopf: [474, 152] }, GELD_ENDE = { ...GELD_BLASE, kopf: [436, 140] };
+const saeule = (g, x, h, st = {}) => { g.append(kasten(x, -h - 14, 32, h, { fill: "#f2c230", stroke: "#8a6a00", "stroke-width": 4, ...st })); if (h > 60 && !st["stroke-dasharray"]) denkText(g, x + 16, -h + 12, "€", 30); };
+const gerechtVerteilt = g => { [8, 13, 18, 23, 146].forEach((h, i) => saeule(g, 194 + i * 40, h)); denkPfeil(g, [408, -76], [456, -76]); for (const i of [0, 1, 2, 3, 4]) saeule(g, 474 + i * 34, 62, { width: 28, fill: "#fff", "stroke-dasharray": "8 6" }); denkText(g, 558, -118, "?", 90, DENKFRAGE); };
+const alleReich = g => { for (const i of [0, 1, 2, 3, 4]) saeule(g, 268 + i * 66, 146); }; // sein Denkfehler: jeder hat so viel
 async function szeneBus(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; }, ENDE = { mil: MX, prof: { x: PX, wie: ["verlegen", { arm: [60, 104] }] }, kopf: 1, preis: "1 Eis: 50 €" };
-  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Vier Leute sitzen im Bus, sie haben 4, 8, 12 und 16 Euro dabei. Ein Millionär mit einer Million Euro steigt ein. Professor Daumen verlangt jetzt 50 Euro für ein Eis und baut einen hohen Eisturm. Niemand kauft. Der Turm kippt ihm auf den Kopf."></svg>';
-  const svg = ziel.firstChild, letzt = "„50 € für ein Eis. Warum kauft denn niemand?“", zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  if (ruhig) { bus(svg, ENDE); sag(letzt); return fertig(); }
-  bus(svg, { prof: { x: PX } }); sag("„Eis! Eine Kugel für 2 €!“"); await warte(2200); if (alt()) return;
-  await zeit(1500, u => bus(svg, { mil: 780 + (MX - 780) * u, prof: { x: PX } })); if (alt()) return;
-  bus(svg, { mil: MX, prof: { x: PX, wie: "erschrickt" } }); sag("„Eine Million Euro!“"); await warte(1700); if (alt()) return;
-  bus(svg, { mil: MX, prof: { x: PX, wie: "stolz" }, preis: "1 Eis: 50 €" }); sag("„Im Durchschnitt sind jetzt alle reich.“"); await warte(3300); if (alt()) return;
-  sag("„Dann kostet ein Eis ab jetzt 50 €.“"); for (let n = 1; n <= 5; n++) { bus(svg, { mil: MX, prof: { x: PX, wie: HAELT }, eis: n, preis: "1 Eis: 50 €" }); await warte(480); if (alt()) return; }
-  await warte(1200); if (alt()) return;
-  await zeit(900, u => bus(svg, { mil: MX, prof: { x: PX, wie: HAELT }, eis: 5, kipp: Math.sin(u * 9) * .35 * u + u * u * .8, preis: "1 Eis: 50 €" })); if (alt()) return;
-  await zeit(700, u => bus(svg, { ...ENDE, prof: { x: PX, wie: ["erschrickt", { arm: [60, 104] }] }, kopf: Math.max(u, .01) })); if (alt()) return;
-  bus(svg, ENDE); sag(letzt); await warte(2000); if (!alt()) fertig();
+  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; }, TEUER = "1 Eis: 50 €", ENDE = { mil: MX, prof: { x: PX, wie: ["verlegen", { arm: [60, 104] }] }, kopf: 1, preis: TEUER };
+  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Vier Leute sitzen im Bus, sie haben 4, 8, 12 und 16 Euro dabei. Ein Millionär mit einer Million Euro steigt ein. In der Denkblase von Professor Daumen wird das Geld von allen gleich verteilt, daneben steht ein Fragezeichen: Hat jeder so viel? Dann denkt er sich fünf gleich hohe, große Geldstapel. Er verlangt jetzt 50 Euro für ein Eis und baut einen hohen Eisturm. Niemand kauft. Der Turm kippt ihm auf den Kopf. In der Denkblase steht wieder die Frage."></svg>';
+  const svg = ziel.firstChild, letzt = "„50 € für ein Eis. Warum kauft denn niemand?“", zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
+  const bild = o => { bus(svg, o); denkRaum(svg, 220, "#cdeafc"); }, frage = () => denkBlase(svg, GELD_ENDE, gerechtVerteilt);
+  if (ruhig) { bild(ENDE); frage(); sag(letzt); return fertig(); }
+  await zeit(1100, u => bild({ mil: 780 + (MX - 780) * Math.min(u * 1.2, 1), prof: { x: PX, wie: u > .6 ? "erschrickt" : "steht" } })); if (alt()) return;
+  bild({ mil: MX, prof: { x: PX, wie: ["steht", { arm: [40, 150] }] } });
+  await denkAblauf(svg, alt, GELD_BLASE, gerechtVerteilt, alleReich); if (alt()) return;
+  bild({ mil: MX, prof: { x: PX, wie: "stolz" }, preis: TEUER }); sag("„Im Durchschnitt sind jetzt alle reich.“"); await warte(1500); if (alt()) return;
+  sag("„Dann kostet ein Eis ab jetzt 50 €.“"); for (let n = 1; n <= 5; n++) { bild({ mil: MX, prof: { x: PX, wie: HAELT }, eis: n, preis: TEUER }); await warte(260); if (alt()) return; }
+  await warte(400); if (alt()) return;
+  await zeit(700, u => bild({ mil: MX, prof: { x: PX, wie: HAELT }, eis: 5, kipp: Math.sin(u * 9) * .35 * u + u * u * .8, preis: TEUER })); if (alt()) return;
+  await zeit(600, u => bild({ ...ENDE, prof: { x: PX, wie: ["erschrickt", { arm: [60, 104] }] }, kopf: Math.max(u, .01) })); if (alt()) return;
+  bild(ENDE); sag(letzt); await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
 }
 
 /* ---------- 1 Der Bus ---------- */

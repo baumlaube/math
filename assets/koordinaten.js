@@ -161,19 +161,26 @@ function wiese(svg, F, { prof = null, k = null, d = null, zeit = 0, spur = [], t
   return { add, P };
 }
 const SPUR = [[[0, 0], [2, 0], OR], [[2, 0], [2, 5], BL]], NACHFILM = { prof: ["erschrickt", 5, 2, false, true], k: { x: 2, y: 5, t: 1 }, spur: SPUR };
+/* Denkblase: Der Weg der Torte vom Landeplatz zum Professor. Wie viele Kästchen nach rechts, wie viele nach oben? */
+const TORTE_BLASE = { x: 316, y: -76, b: 398, h: 272, kopf: [480, 268] };
+const wegZumProf = (g, r, h, f) => {
+  const add = e => (g.append(e), e); g.append(linie([400, 122], [558, 122], { stroke: "#d2691e", "stroke-width": 9, "stroke-dasharray": "1 16", "stroke-linecap": "round" }), linie([578, 104], [578, 58], { stroke: "#1259a8", "stroke-width": 9, "stroke-dasharray": "1 16", "stroke-linecap": "round" }));
+  g.append(el("circle", { cx: 392, cy: 122, r: 17, fill: "#fff", stroke: "#24221f", "stroke-width": 4 })); torte(add, 392, 88, 1.25); figurP(add, "steht", 578, 44, .58); denkText(g, 482, 82, r, 78, f); denkText(g, 630, 84, h, 78, f); };
+const wieWeitWohin = g => wegZumProf(g, "?", "?", DENKFRAGE), vertauscht = g => wegZumProf(g, "2", "5", "#b84a00"); // sein Denkfehler: vertauscht die beiden Zahlen
 async function szeneWiese(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = s => { blase.textContent = s; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = '<svg class="hell" role="img" aria-label="Eine Wiese von oben mit Linien im Karo. Unten links ist der Landeplatz einer Drohne. Professor Daumen steht auf seiner Picknickdecke und telefoniert. Links oben steht eine Kuh. Die Drohne bringt eine Torte und wirft sie auf den Kopf der Kuh."></svg>';
-  const svg = ziel.firstChild, W = o => wiese(svg, WIESE, { ...o }), lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  if (ruhig) { W(NACHFILM); sag("Professor Daumen: „Zwei und fünf. Die Zahlen stimmen doch.“"); return fertig(); }
+  ziel.innerHTML = '<svg class="hell" role="img" aria-label="Eine Wiese von oben mit Linien im Karo. Unten links ist der Landeplatz einer Drohne. Professor Daumen steht auf seiner Picknickdecke und telefoniert. In seiner Denkblase geht ein Weg vom Landeplatz nach rechts und dann nach oben zu ihm, an beiden Stücken steht ein Fragezeichen. Dann denkt er: 2 nach rechts und 5 nach oben. Links oben steht eine Kuh. Die Drohne bringt eine Torte und wirft sie auf den Kopf der Kuh. In der Denkblase steht wieder die Frage."></svg>';
+  const svg = ziel.firstChild, W = o => { wiese(svg, WIESE, o); denkRaum(svg, 84, "#d3e8b6"); }, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), frage = () => denkBlase(svg, TORTE_BLASE, wieWeitWohin), schluss = "Professor Daumen: „Zwei und fünf. Die Zahlen stimmen doch.“";
+  if (ruhig) { W(NACHFILM); frage(); sag(schluss); return fertig(); }
   const P5 = [TELEFON, 5, 2, false, true], K = { x: 2, y: 5 }; W({ prof: P5, k: K, d: [0, 0, true, 62] });
-  sag("Am Telefon: „Wohin soll die Torte?“"); await warte(1900); if (alt()) return; sag("Professor Daumen: „Da drüben.“"); await warte(1500); if (alt()) return;
-  sag("Am Telefon: „Wo genau ist da drüben?“"); await warte(2100); if (alt()) return; sag("Professor Daumen: „Zwei und fünf!“"); await warte(1500); if (alt()) return;
-  await lauf(1200, (u, t) => W({ prof: P5, k: K, zeit: t, d: [2 * weich(u, 0, 1), 0, true, 62], spur: [[[0, 0], [2 * weich(u, 0, 1), 0], OR]] })); if (alt()) return;
-  await lauf(1900, (u, t) => W({ prof: P5, k: K, zeit: t, d: [2, 5 * weich(u, 0, 1), true, 62 + 66 * u], spur: [SPUR[0], [[2, 0], [2, 5 * weich(u, 0, 1)], BL]] })); if (alt()) return; blase.hidden = true;
+  sag("Am Telefon: „Wohin genau soll die Torte?“"); await warte(1000); if (alt()) return;
+  await denkAblauf(svg, alt, TORTE_BLASE, wieWeitWohin, vertauscht); if (alt()) return;
+  sag("Professor Daumen: „Zwei und fünf!“"); await warte(500); if (alt()) return;
+  await lauf(1000, (u, t) => W({ prof: P5, k: K, zeit: t, d: [2 * weich(u, 0, 1), 0, true, 62], spur: [[[0, 0], [2 * weich(u, 0, 1), 0], OR]] })); if (alt()) return;
+  await lauf(1500, (u, t) => W({ prof: P5, k: K, zeit: t, d: [2, 5 * weich(u, 0, 1), true, 62 + 66 * u], spur: [SPUR[0], [[2, 0], [2, 5 * weich(u, 0, 1)], BL]] })); if (alt()) return; blase.hidden = true;
   const Q = [WIESE.U[0] + 2 * WIESE.m, WIESE.U[1] - 5 * WIESE.m]; await lauf(420, (u, t) => W({ prof: P5, k: K, zeit: t, d: [2, 5, false, 128], spur: SPUR, fall: [Q[0] - 46 * u, Q[1] - 86 + 12 * u * u, -8 * u] })); if (alt()) return;
-  await lauf(1500, (u, t) => W({ ...NACHFILM, zeit: t, d: [2 + 6 * u * u, 5, false, 128] })); if (alt()) return;
-  W(NACHFILM); sag("Professor Daumen: „Zwei und fünf. Die Zahlen stimmen doch.“"); await warte(1500); if (!alt()) fertig();
+  await lauf(1100, (u, t) => W({ ...NACHFILM, zeit: t, d: [2 + 6 * u * u, 5, false, 128] })); if (alt()) return;
+  W(NACHFILM); sag(schluss); await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
 }
 wiese($("w1"), WIESE, NACHFILM); beimZeigen["drohne-1"] = einmal(filmBuehne($("drohne-1"), szeneWiese));
 stelle($("a-w1"), { art: "weg", frage: "Wo genau steht Professor Daumen? Zähl die Kästchen vom Landeplatz bis zu seinen Füßen.", soll: [5, 2], ok: "Vom Landeplatz aus 5 nach rechts und 2 nach oben. Der Professor hat die Zahlen in der falschen Reihenfolge gesagt. Bei 2 nach rechts und 5 nach oben steht die Kuh.",

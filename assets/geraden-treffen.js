@@ -155,19 +155,26 @@ function kopierer(svg, { n = 0, karte = false, zeilen = [], flug = [], gesicht =
 }
 const verlauf = (ms, f, alt = () => false) => new Promise(g => { if (ruhig) { f(1, 0); return g(); } const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, t); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
 /* von a bis b Kopien: Blätter fliegen heraus, der Zähler läuft, der Professor wackelt */
-const druckt = (svg, a, b, ms, alt, extra = () => ({})) => verlauf(ms, (u, t) => { const n = Math.floor(a + (b - a) * u), v = (a + (b - a) * u) % 1; kopierer(svg, { n, karte: true, flug: u < 1 ? [.35, .7, 1].map((k, i) => (v / 3 + i / 3)) : [], kipp: u < 1 ? 5 * Math.sin(t / 60) : 0, zeilen: [[`${n} Kopien`]], ...extra(n) }); }, alt);
+const druckt = (svg, a, b, ms, alt, extra = () => ({}), wand = "") => verlauf(ms, (u, t) => { const n = Math.floor(a + (b - a) * u), v = (a + (b - a) * u) % 1; kopierer(svg, { n, karte: true, flug: u < 1 ? [.35, .7, 1].map((k, i) => (v / 3 + i / 3)) : [], kipp: u < 1 ? 5 * Math.sin(t / 60) : 0, zeilen: [[`${n} Kopien`]], ...extra(n) }); if (wand) denkRaum(svg, 234, wand); }, alt);
+/* Denkblase: Die Kosten wachsen, ohne Karte und mit Karte. Ab wie vielen Blättern lohnt sie sich? */
+const KOPIE_BLASE = { x: 24, y: -226, b: 672, h: 222, kopf: [392, 236] };
+const abWann = g => {
+  const saeulen = (x, hoehen, f, fuss) => hoehen.forEach((h, i) => { g.append(rechteck(x + i * 30, -46 - h, 22, h, { fill: f })); if (fuss) g.append(rechteck(x + i * 30, -46 - fuss, 22, fuss, { fill: "#1d6b34" })); });
+  denkText(g, 170, -152, "10 ct", 42, "#1259a8"); saeulen(114, [14, 28, 42, 56], "#1259a8"); denkText(g, 378, -152, "4 € + 3 ct", 42, "#1d6b34"); saeulen(322, [56, 61, 66, 71], "#7fc08d", 50);
+  g.append(rechteck(540, -156, 86, 112, { fill: "#fff", stroke: "#24221f", "stroke-width": 5 })); denkText(g, 583, -98, "?", 92, DENKFRAGE); };
+const nurCent = g => { denkText(g, 222, -104, "3 ct", 84, "#1d6b34"); denkText(g, 356, -104, "<", 84); denkText(g, 508, -104, "10 ct", 84, "#1259a8"); }; // sein Denkfehler: vergisst die 4 € für die Karte
 async function szeneKopierer(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = !t; };
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht im Copyshop. Ohne Karte kostet jede Kopie 10 Cent. Mit Karte: Die Karte kostet 4 Euro, jede Kopie 3 Cent. Er nimmt den Tarif mit Karte und macht 5 Kopien. Das kostet 4,15 Euro, ohne Karte wären es 50 Cent gewesen. Darum kopiert er immer weiter. Die Blätter fliegen ihm um die Ohren, eines klebt ihm im Gesicht. Bei 40 Kopien hält er an."></svg>';
-  const svg = ziel.firstChild, fuenf = [["5 Kopien"], ["mit: 4,15 €", HELL], ["ohne: 0,50 €", BLAU]], schluss = "„Wer hat das Licht ausgemacht?“";
-  if (ruhig) { kopierer(svg, { n: 40, karte: true, gesicht: true, zeilen: [["40 Kopien"]] }); sag(schluss); return fertig(); }
-  kopierer(svg, { zeilen: [["0 Kopien"]] }); sag("„5 Kopien, bitte.“"); await warte(1800); if (alt()) return;
-  kopierer(svg, { karte: true, zeilen: [["0 Kopien"]] }); sag("„3 Cent sind weniger als 10 Cent. Also mit Karte!“"); await warte(2900); if (alt()) return;
-  await druckt(svg, 0, 5, 1500, alt); if (alt()) return;
-  kopierer(svg, { n: 5, karte: true, zeilen: fuenf, wie: ["steht", { gesicht: "erschrocken" }] }); sag("„4,15 €? Ohne Karte wären es 50 Cent!“"); await warte(3000); if (alt()) return;
-  sag("„Dann kopiere ich weiter, bis sich die Karte lohnt.“"); await warte(2300); if (alt()) return;
-  await druckt(svg, 5, 40, 4600, alt, n => ({ gesicht: n > 24 })); if (alt()) return;
-  kopierer(svg, { n: 40, karte: true, gesicht: true, zeilen: [["40 Kopien"]] }); sag(schluss); await warte(2000); if (!alt()) fertig();
+  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = !t; }; blase.hidden = true;
+  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht im Copyshop. Ohne Karte kostet jede Kopie 10 Cent. Mit Karte: Die Karte kostet 4 Euro, jede Kopie 3 Cent. In seiner Denkblase wachsen die Kosten ohne und mit Karte, daneben ein Blatt mit Fragezeichen: Ab wie vielen Kopien lohnt sich die Karte? Dann denkt er: 3 Cent sind weniger als 10 Cent. Er nimmt den Tarif mit Karte und macht 5 Kopien. Das kostet 4,15 Euro, ohne Karte wären es 50 Cent gewesen. Darum kopiert er immer weiter. Die Blätter fliegen ihm um die Ohren, eines klebt ihm im Gesicht. Bei 40 Kopien hält er an. In der Denkblase steht wieder die Frage."></svg>';
+  const svg = ziel.firstChild, fuenf = [["5 Kopien"], ["mit: 4,15 €", HELL], ["ohne: 0,50 €", BLAU]], schluss = "„Wer hat das Licht ausgemacht?“", WAND = "#f3e9d2";
+  const bild = o => { kopierer(svg, o); denkRaum(svg, 234, WAND); }, frage = () => denkBlase(svg, KOPIE_BLASE, abWann), ende = { n: 40, karte: true, gesicht: true, zeilen: [["40 Kopien"]] };
+  if (ruhig) { bild(ende); frage(); sag(schluss); return fertig(); }
+  bild({ zeilen: [["0 Kopien"]] }); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, KOPIE_BLASE, abWann, nurCent); if (alt()) return;
+  sag("„5 Kopien, bitte. Mit Karte!“"); await druckt(svg, 0, 5, 1100, alt, () => ({}), WAND); if (alt()) return;
+  bild({ n: 5, karte: true, zeilen: fuenf, wie: ["steht", { gesicht: "erschrocken" }] }); sag("„4,15 €? Ohne Karte wären es 50 Cent!“"); await warte(1500); if (alt()) return;
+  sag("„Dann kopiere ich weiter, bis sich die Karte lohnt.“"); await druckt(svg, 5, 40, 2500, alt, n => ({ gesicht: n > 24 }), WAND); if (alt()) return;
+  bild(ende); sag(schluss); await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
 }
 
 /* ---------- 1 Kopierer ---------- */

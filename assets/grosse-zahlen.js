@@ -171,22 +171,27 @@ function tresor(svg, { x = 440, y = BODEN, haltung = "steht", zeit = "", unten =
 const MRD = "1 000 000 000".replace(/ /g, "\u00a0"), REST = g(998963200); // 1 000 000 000 − 12 · 86 400
 const GREIFT = ["steht", { arm: [74, 82, 1.1], arm2: [-14, 4], gesicht: "freundlich" }], ZIEHT = ["steht", { arm: [74, 82, 1.1], arm2: [66, 80, 1.1], bein1: [24, 4], bein2: [-18, -22], gesicht: "peilt", hand: "faust" }], SITZT = ["sitzt", { arm: [58, 96, 1], gesicht: "verlegen" }];
 const ENDFILM = { hoch: true, x: 510, y: BODEN - 2, haltung: SITZT, zeit: REST, radDa: 0, radWo: [430, 292], tag: 12, serviette: true };
+/* Denkblase: Wie viele Tage sind so viele Sekunden? Die drei Nullen, die er übersieht, sind farbig */
+const UHR_BLASE = { x: 14, y: -204, b: 692, h: 236, kopf: [446, 122] }, UHR_ENDE = { ...UHR_BLASE, kopf: [520, 184] };
+const zahlUndKalender = (g, t, f) => { denkText(g, 262, -86, "1 000 000 ".replace(/ /g, "\u00a0"), 58); { const neu = el("tspan", {}, "000"); neu.style.fill = "#b84a00"; g.lastChild.append(neu); } denkText(g, 484, -86, "s", 58); denkPfeil(g, [514, -86], [556, -86]);
+  g.append(el("rect", { x: 574, y: -136, width: 86, height: 100, rx: 8, fill: "#fff", stroke: "#625d55", "stroke-width": 4 }), el("path", { d: "M574-108v-20q0-8 8-8h70q8 0 8 8v20Z", fill: "#b3261e" })); denkText(g, 617, -70, t, t === "?" ? 68 : 54, f); };
+const wieVieleTage = g => zahlUndKalender(g, "?", DENKFRAGE), elfTage = g => zahlUndKalender(g, "11", "#b84a00"); // sein Denkfehler: 11 Tage sind 1 Million Sekunden, nicht 1 Milliarde
 async function szeneTresor(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = (t, x = 510) => { blase.textContent = t; blase.hidden = false; blase.style.setProperty("--spitze", x / 7.2 + "%"); }; blase.hidden = true; ziel.innerHTML = "<svg></svg>"; const svg = ziel.firstChild;
-  const NAME = "Professor Daumen sperrt Kekse in einen Tresor mit Uhr. Er tippt 1 000 000 000 Sekunden ein. Nach 12 Tagen zeigt die Uhr noch 998 963 200 Sekunden. Er zieht am Rad, das Rad geht ab, und er sitzt auf dem Boden.", LETZT = "„Das Rad ist jedenfalls ab.“";
-  const T = o => tresor(svg, { sag: NAME, hoch: true, ...o }); if (ruhig) { T(ENDFILM); sag(LETZT); return fertig(); }
-  const zeit = (ms, f) => new Promise(r => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : r(); })(t0); }), sanft = u => u * u * (3 - 2 * u);
-  T({ offen: 1, x: 440 }); sag("„Ich esse zu viele Kekse. Gut elf Tage Pause!“", 440); await warte(2500); if (alt()) return;
-  await zeit(900, u => T({ offen: 1 - sanft(u), x: 440 - 25 * u, haltung: GREIFT })); if (alt()) return;
-  sag("„Das ist 1 Million Sekunden.“", 415); const Z = "1000000000";
-  for (let i = 1; i <= Z.length; i++) { T({ x: 415, haltung: GREIFT, zeit: g(Z.slice(0, i)), unten: "Sekunden" }); await warte(230); if (alt()) return; }
-  await warte(1700); if (alt()) return; blase.hidden = true;
-  await zeit(2600, u => { const t = Math.floor(u * 12.99); T({ x: 480, haltung: "stolz", tag: t, zeit: g(1000000000 - t * 86400) }); }); if (alt()) return;
-  sag("„Zwölf Tage sind um. Jetzt gibt es Kekse!“", 480); T({ x: 480, tag: 12, zeit: REST, serviette: true }); await warte(1300); if (alt()) return;
-  await zeit(700, u => T({ x: 480 - 65 * u, haltung: ["steht", { schritt: u * 6.3 }], tag: 12, zeit: REST, serviette: true })); if (alt()) return;
-  blase.hidden = true; await zeit(1500, u => T({ x: 415 + 5 * Math.sin(u * 25), haltung: ZIEHT, tag: 12, zeit: REST, serviette: true, dreh: 5 * u })); if (alt()) return;
-  await zeit(520, u => T({ x: 415 + 95 * u, y: BODEN - 34 * Math.sin(Math.PI * u), haltung: u < .75 ? "erschrickt" : SITZT, dreh: u < .75 ? 24 * u : 0, tag: 12, zeit: REST, serviette: true, radDa: 0, radWo: [262 + 168 * u, 266 + 26 * u - 50 * Math.sin(Math.PI * u)], radDreh: 200 * u })); if (alt()) return;
-  T({ ...ENDFILM }); await warte(600); if (alt()) return; sag(LETZT); await warte(2000); if (!alt()) fertig();
+  const NAME = "Professor Daumen sperrt Kekse in einen Tresor mit Uhr. In seiner Denkblase steht: 1 000 000 000 Sekunden, ein Pfeil, ein Kalender mit Fragezeichen: Wie viele Tage sind das? Dann denkt er: 11 Tage. Er tippt 1 000 000 000 Sekunden ein. Nach 12 Tagen zeigt die Uhr noch 998 963 200 Sekunden. Er zieht am Rad, das Rad geht ab, und er sitzt auf dem Boden. In der Denkblase steht wieder die Frage.", LETZT = "„Das Rad ist jedenfalls ab.“";
+  const T = o => { tresor(svg, { sag: NAME, hoch: true, ...o }); denkRaum(svg, 214, "#e9eef4"); }, frage = () => denkBlase(svg, UHR_ENDE, wieVieleTage); if (ruhig) { T(ENDFILM); frage(); sag(LETZT); return fertig(); }
+  const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), sanft = u => u * u * (3 - 2 * u);
+  T({ offen: 1, x: 440, haltung: ["steht", { arm: [40, 150] }] }); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, UHR_BLASE, wieVieleTage, elfTage); if (alt()) return;
+  sag("„Elf Tage keine Kekse! Das ist 1 Million Sekunden.“", 440);
+  await zeit(600, u => T({ offen: 1 - sanft(u), x: 440 - 25 * u, haltung: GREIFT })); if (alt()) return;
+  const Z = "1000000000"; for (let i = 1; i <= Z.length; i++) { T({ x: 415, haltung: GREIFT, zeit: g(Z.slice(0, i)), unten: "Sekunden" }); await warte(110); if (alt()) return; }
+  await warte(400); if (alt()) return; blase.hidden = true;
+  await zeit(1200, u => { const t = Math.floor(u * 12.99); T({ x: 480, haltung: "stolz", tag: t, zeit: g(1000000000 - t * 86400) }); }); if (alt()) return;
+  sag("„Zwölf Tage sind um. Jetzt gibt es Kekse!“", 480); await zeit(800, u => T({ x: 480 - 65 * u, haltung: ["steht", { schritt: u * 6.3 }], tag: 12, zeit: REST, serviette: true })); if (alt()) return;
+  await zeit(800, u => T({ x: 415 + 5 * Math.sin(u * 16), haltung: ZIEHT, tag: 12, zeit: REST, serviette: true, dreh: 5 * u })); if (alt()) return; blase.hidden = true;
+  await zeit(420, u => T({ x: 415 + 95 * u, y: BODEN - 34 * Math.sin(Math.PI * u), haltung: u < .75 ? "erschrickt" : SITZT, dreh: u < .75 ? 24 * u : 0, tag: 12, zeit: REST, serviette: true, radDa: 0, radWo: [262 + 168 * u, 266 + 26 * u - 50 * Math.sin(Math.PI * u)], radDreh: 200 * u })); if (alt()) return;
+  T({ ...ENDFILM }); sag(LETZT); await denkBlende(frage(), 0, 1); await warte(1200); if (!alt()) fertig();
 }
 beimZeigen["tresor-1"] = einmal(filmBuehne($("tresor-1"), szeneTresor));
 tresor($("b-tresor"), { ...ENDFILM, zeit: MRD, unten: "eingetippt", sag: "Professor Daumen sitzt mit dem abgerissenen Rad vor dem geschlossenen Tresor. Eingetippt sind 1 000 000 000 Sekunden." });

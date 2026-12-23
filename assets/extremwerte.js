@@ -252,20 +252,27 @@ function strand(svg, { L, B, M = 50, X = 80, My = 215, b = 760, hoehe = 400, pro
 }
 const LIEGT = ["steht", { gesicht: "freundlich", arm: [28, 34], arm2: [-28, -34] }], QUER = { x: 280, y: 263 };
 const FILM = { L: 8, B: 4, prof: [QUER.x, QUER.y, LIEGT], tuch: [QUER.x, 215, true] };
+/* Denkblase: zwei Plätze aus demselben Seil. Wo ist mehr Platz? */
+const NB_M = "\u00a0m", SEIL_BLASE = { x: 112, y: -226, b: 580, h: 250, kopf: [324, 168] }, SEIL_ENDE = { ...SEIL_BLASE, kopf: [268, 168] };
+const mehrPlatz = g => {
+  for (const [x, y, b, h] of [[186, -122, 136, 68], [440, -100, 187, 17]]) { g.append(kasten(x, y, b, h, { fill: "#d3e2c4", stroke: "#6b4a1c", "stroke-width": 9 }), kasten(x, y, b, h, { fill: "none", stroke: "#e0b45a", "stroke-width": 5, "stroke-dasharray": "9 5" })); denkText(g, x + b / 2, -154, "24" + NB_M, 44, "#6b4a1c"); }
+  denkText(g, 384, -88, "?", 100, DENKFRAGE); };
+const laengerIstMehr = g => denkText(g, 402, -96, "11" + NB_M + " > 8" + NB_M, 80, "#b84a00"); // sein Denkfehler: schaut nur auf die Länge
 async function szeneSeil(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; };
-  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Ein Strand von oben. Professor Daumen liegt auf seinem Handtuch in einem Rechteck aus Seil, 8 Meter lang und 4 Meter breit. Er zieht das Seil auf 11 Meter Länge. Jetzt ist es nur noch 1 Meter breit. Kopf und Füße liegen draußen, und eine Krabbe sitzt an seinen Füßen."></svg>';
+  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Ein Strand von oben. Professor Daumen liegt auf seinem Handtuch in einem Rechteck aus Seil, 8 Meter lang und 4 Meter breit. In seiner Denkblase sind zwei Rechtecke, beide aus 24 Meter Seil, dazwischen ein Fragezeichen: Wo ist mehr Platz? Dann denkt er: 11 Meter sind mehr als 8 Meter. Er zieht das Seil auf 11 Meter Länge. Jetzt ist es nur noch 1 Meter breit. Kopf und Füße liegen draußen, und eine Krabbe sitzt an seinen Füßen. In der Denkblase steht wieder die Frage."></svg>';
   const svg = ziel.firstChild, letzt = "„Kopf und Füße liegen jetzt draußen.“", schmal = { L: 11, B: 1, lang: "11 m", abst: 48, breitT: "1 m", tuch: FILM.tuch }, K = [QUER.x + 44, 286], ende = { ...schmal, prof: [QUER.x, QUER.y, ["steht", { gesicht: "erschrocken", arm: [28, 34], arm2: [-28, -34] }]], krabbe: K };
-  if (ruhig) { strand(svg, ende); sag(letzt); return fertig(); }
-  strand(svg, { ...FILM, lang: "8 m", breitT: "4 m" }); sag("„Das Seil liegt um meinen Platz. 8 m lang.“"); await warte(2600); if (alt()) return;
+  const bild = o => { strand(svg, o); denkRaum(svg, 234, SAND); }, frage = () => denkBlase(svg, SEIL_ENDE, mehrPlatz);
+  if (ruhig) { bild(ende); frage(); sag(letzt); return fertig(); }
+  bild({ ...FILM, lang: "8 m", breitT: "4 m" }); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, SEIL_BLASE, mehrPlatz, laengerIstMehr); if (alt()) return;
   sag("„Ich will mehr Platz. Also ziehe ich ihn länger.“");
-  await zeitSpanne(1100, alt, u => strand(svg, { ...FILM, prof: [QUER.x + 230 * u, QUER.y, ["steht", { schritt: u * 5 * Math.PI, gesicht: "freundlich" }], .6] })); if (alt()) return;
-  await zeitSpanne(2600, alt, u => { const v = weich(u, 0, 1), L = 8 + 3 * v; strand(svg, { L, B: 12 - L, tuch: FILM.tuch, prof: [80 + L * 50 + 30, QUER.y, ["steht", { schritt: -u * 9 * Math.PI, gesicht: "stolz", arm: [78, 88], arm2: [58, 84] }]] }); }); if (alt()) return;
-  strand(svg, { ...schmal, breitT: "", prof: [660, QUER.y, "stolz"] }); sag("„11 m! So lang ist hier kein anderer Platz.“"); await warte(2300); if (alt()) return;
-  await zeitSpanne(1700, alt, u => strand(svg, { ...schmal, prof: [660 - 380 * u, QUER.y, ["steht", { schritt: u * 9 * Math.PI, gesicht: "freundlich" }]] })); if (alt()) return;
-  const liegt = { ...schmal, prof: [QUER.x, QUER.y, LIEGT] }; strand(svg, liegt); await warte(700); if (alt()) return;
-  await zeitSpanne(1500, alt, u => strand(svg, { ...liegt, krabbe: [90 + (K[0] - 90) * u, 360 - 74 * u + 4 * Math.sin(u * 40)] })); if (alt()) return;
-  strand(svg, ende); sag(letzt); await warte(2400); if (!alt()) fertig();
+  await zeitSpanne(700, alt, u => bild({ ...FILM, prof: [QUER.x + 230 * u, QUER.y, ["steht", { schritt: u * 3 * Math.PI, gesicht: "freundlich" }], .6] })); if (alt()) return;
+  await zeitSpanne(1500, alt, u => { const v = weich(u, 0, 1), L = 8 + 3 * v; bild({ L, B: 12 - L, tuch: FILM.tuch, prof: [80 + L * 50 + 30, QUER.y, ["steht", { schritt: -u * 6 * Math.PI, gesicht: "stolz", arm: [78, 88], arm2: [58, 84] }]] }); }); if (alt()) return;
+  bild({ ...schmal, breitT: "", prof: [660, QUER.y, "stolz"] }); sag("„11 m! So lang ist hier kein anderer Platz.“"); await warte(900); if (alt()) return;
+  await zeitSpanne(900, alt, u => bild({ ...schmal, prof: [660 - 380 * u, QUER.y, ["steht", { schritt: u * 6 * Math.PI, gesicht: "freundlich" }]] })); if (alt()) return;
+  const liegt = { ...schmal, prof: [QUER.x, QUER.y, LIEGT] }; await zeitSpanne(1100, alt, u => bild({ ...liegt, krabbe: [90 + (K[0] - 90) * u, 360 - 74 * u + 4 * Math.sin(u * 30)] })); if (alt()) return;
+  bild(ende); sag(letzt); await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
 }
 
 /* ---------- 1 Das Seil ---------- */

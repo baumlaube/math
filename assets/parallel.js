@@ -184,21 +184,27 @@ function matsch(K, { bretter = [], prof = null, fahne = null, weg = null, schuhe
     if (t) K.auf(3, el("ellipse", { cx: q[0], cy: q[1] + t + 1, rx: 34, ry: 11, fill: "#8a6239" })); }
   return dunkel;
 }
-let filmK;
+/* Denkblase: von der Haustür zur Straße. Welcher Weg ist am kürzesten, wie lang ist er? Alle Wege sehen gleich aus, sonst wäre es verraten */
+const WEG_BLASE = { x: 96, y: 0, b: 590, h: 250, kopf: [466, 608], tief: 180 }, WEG_ENDE = { ...WEG_BLASE, kopf: [454, 314], tief: 0 };
+const strasseKlein = g => { g.append(linie([206, 154], [374, 28], { stroke: "#8b8f99", "stroke-width": 30 }), linie([206, 154], [374, 28], { stroke: "#fff", "stroke-width": 4, "stroke-dasharray": "16 12" })); };
+const tuerKlein = g => g.append(el("rect", { x: 318, y: 208, width: 64, height: 22, fill: "#c9623a", stroke: "#7a3a20", "stroke-width": 4 }));
+const wieKurz = g => { strasseKlein(g); for (const p of [[350, 70], [282, 121], [232, 158]]) g.append(linie([350, 204], p, { stroke: "#8a1660", "stroke-width": 7, "stroke-dasharray": "13 9" })); tuerKlein(g); denkText(g, 530, 128, "? m", 92, DENKFRAGE); };
+const geradeaus = g => { strasseKlein(g); for (const i of [0, 1, 2, 3]) g.append(el("rect", { x: 341, y: 173 - i * 34, width: 18, height: 32, fill: "#e2b678", stroke: "#5c3f20", "stroke-width": 3 })); tuerKlein(g); denkText(g, 520, 128, "4", 100, "#b84a00"); g.append(el("rect", { x: 566, y: 92, width: 20, height: 68, fill: "#e2b678", stroke: "#5c3f20", "stroke-width": 4 })); }; // sein Denkfehler: geradeaus ist am kürzesten, 4 Bretter reichen
 async function szeneMatsch(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Eine Karte von oben. Professor Daumen legt von der Haustür aus 4 Bretter gerade nach oben durch den Matsch. Die Straße läuft schräg. Nach dem vierten Brett fehlt noch ein Stück. Er macht einen großen Schritt und bleibt mit den Schuhen im Matsch stecken."></svg>';
-  const K = filmK = karte(ziel.firstChild, KARTE), bild = o => { K.leeren(); matsch(K, o); }, R = 90, ende = () => bild({ bretter: [[R, 4]], prof: [["erschrickt", {}], [0, 8.75], 16], mass: 1 });
-  if (ruhig) { ende(); sag("„Meine Schuhe bleiben wohl hier.“"); return fertig(); }
+  ziel.innerHTML = '<svg role="img" aria-label="Eine Karte von oben. Die Straße läuft schräg. In der Denkblase von Professor Daumen gehen mehrere Wege von der Haustür zur Straße, daneben steht ein Fragezeichen und Meter: Wie lang ist der kürzeste? Dann denkt er: geradeaus, mit 4 Brettern. Er legt 4 Bretter gerade nach oben durch den Matsch. Nach dem vierten Brett fehlt noch ein Stück. Er macht einen großen Schritt und bleibt mit den Schuhen im Matsch stecken. In der Denkblase steht wieder die Frage."></svg>';
+  const [x0, x1, y0, y1] = KARTE, svg = ziel.firstChild, K = karte(svg, [x0, x1, y0, y1 + 7.6]), bild = o => { K.leeren(); matsch(K, o); }, R = 90, ende = () => bild({ bretter: [[R, 4]], prof: [["erschrickt", {}], [0, 8.75], 16], mass: 1 }), frage = () => denkBlase(svg, WEG_ENDE, wieKurz), schluss = "„Meine Schuhe bleiben wohl hier.“"; // oben mehr Platz für die Blase
+  if (ruhig) { ende(); frage(); sag(schluss); return fertig(); }
   const lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  bild({ prof: ["steht", [0, .1]] }); sag("„Alles Matsch. Ich lege Bretter bis zur Straße.“"); await warte(2600); if (alt()) return;
-  sag("„Immer der Nase nach. Das ist bestimmt am kürzesten.“"); await warte(1300); if (alt()) return;
-  for (let i = 0; i < 4; i++) { await lauf(520, u => bild({ bretter: [[R, i + u]], prof: [["steht", { arm: [60, 40], arm2: [40, 40] }], [0, Math.max(2 * i - .3, .1)]] })); if (alt()) return;
-    await lauf(620, (u, t) => bild({ bretter: [[R, i + 1]], prof: [["steht", { schritt: t / 95 }], [0, Math.max(2 * i - .3, .1) + (2 * i + 1.7 - Math.max(2 * i - .3, .1)) * u]] })); if (alt()) return; }
-  bild({ bretter: [[R, 4]], prof: [["steht", { gesicht: "verlegen" }], [0, 7.7]], mass: 1 }); sag("„Das waren alle vier. Dann eben ein großer Schritt.“"); await warte(2300); if (alt()) return;
-  blase.hidden = true; await lauf(420, u => bild({ bretter: [[R, 4]], prof: ["geht", [0, 7.7 + 1.05 * u]], mass: 1 })); if (alt()) return;
-  await lauf(700, u => bild({ bretter: [[R, 4]], prof: [["erschrickt", {}], [0, 8.75], 16 * u], mass: 1 })); if (alt()) return; ende();
-  sag("„Meine Schuhe bleiben wohl hier.“"); await warte(1700); if (!alt()) fertig();
+  bild({ prof: [["steht", { arm: [40, 150] }], [0, .1]] }); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, WEG_BLASE, wieKurz, geradeaus); if (alt()) return;
+  sag("„Immer der Nase nach. Das ist bestimmt am kürzesten.“");
+  for (let i = 0; i < 4; i++) { await lauf(300, u => bild({ bretter: [[R, i + u]], prof: [["steht", { arm: [60, 40], arm2: [40, 40] }], [0, Math.max(2 * i - .3, .1)]] })); if (alt()) return;
+    await lauf(330, (u, t) => bild({ bretter: [[R, i + 1]], prof: [["steht", { schritt: t / 55 }], [0, Math.max(2 * i - .3, .1) + (2 * i + 1.7 - Math.max(2 * i - .3, .1)) * u]] })); if (alt()) return; }
+  bild({ bretter: [[R, 4]], prof: [["steht", { gesicht: "verlegen" }], [0, 7.7]], mass: 1 }); sag("„Das waren alle vier. Dann eben ein großer Schritt.“"); await warte(1500); if (alt()) return;
+  blase.hidden = true; await lauf(350, u => bild({ bretter: [[R, 4]], prof: ["geht", [0, 7.7 + 1.05 * u]], mass: 1 })); if (alt()) return;
+  await lauf(600, u => bild({ bretter: [[R, 4]], prof: [["erschrickt", {}], [0, 8.75], 16 * u], mass: 1 })); if (alt()) return;
+  ende(); sag(schluss); await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
 }
 let fahne = null;
 ziehen("a-d1", $("d1"), { kasten: KARTE, frage: "Zieh die Fahne im Bild oder schieb den Regler.", min: -6, max: 7, step: .1, start: 6.6, label: "Fahne am Straßenrand entlangschieben", wert: v => "Fahne steht am Straßenrand", offen: true,

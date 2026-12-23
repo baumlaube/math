@@ -223,7 +223,7 @@ function bett(svg, { laenge = 14, breite = 10, alt = 14, extra = [], gesicht = "
   }
   for (const [x, y, b, h, w, f, text] of extra) { const g = add(el("g", { transform: `translate(${x} ${y}) rotate(${w})` })); g.append(kasten(-b * DM / 2, -h * DM / 2, b * DM, h * DM, { fill: f, stroke: "#5c3a12", "stroke-width": 3 })); if (text) add(gr(schrift([x, y], text), 30)); }
   if (ziel) { add(linie([BX + ziel * DM, BY - 26], [BX + ziel * DM, BY + 178], { stroke: FD, "stroke-width": 4, "stroke-dasharray": "9 7" })); mass(add, [BX, BY + 192], [BX + ziel * DM, BY + 192], `soll: ${ziel} dm`, { f: FD }); }
-  if (lang) { const e = mass(add, [BX, BY + 192], [BX + L, BY + 192], lang); if (e && svg.closest(".film")) e.setAttribute("x", BX + 5.5 * DM); } // Im Film liegt rechts der Knopf „Überspringen“
+  if (lang) mass(add, [BX, BY + 192], [BX + L, BY + 192], lang);
   if (breitT) { for (const y of [BY, BY + H]) add(linie([BX + L + 6, y], [612, y], { stroke: TL, "stroke-width": 2, "stroke-dasharray": "4 7" })); mass(add, [622, BY], [622, BY + H], breitT, { rechts: true }); }
   if (dazu) mass(add, [BX + 14 * DM, BY - 14], [BX + L, BY - 14], dazu, { f: FD, ueber: BY - 36 });
   if (weg) { add(linie([BX + 14 * DM + 4, BY + 150], [612, BY + 150], { stroke: FW, "stroke-width": 2, "stroke-dasharray": "4 7" })); mass(add, [622, BY + H], [622, BY + 150], weg, { f: FW, rechts: true });  }
@@ -237,18 +237,25 @@ function schneiden(svg, t, mehr = {}, zahlen = false) {
   return bett(svg, { laenge: da ? 18 : 14, breite: 6, extra: [...(da ? [] : [[stueck[0], stueck[1], 6, 4, stueck[2], u2 > 0 ? NEU : STOFF, ""]]), [...rest.slice(0, 2), 8, 4, rest[2], STOFF, zahlen && u3 === 1 ? "32 dm²" : ""]], innen: zahlen && u3 === 1 ? "108 dm²" : "", ...mehr });
 }
 
+/* Denkblase: alte Decke, neue Decke. Gleich groß? */
+const DECKE_BLASE = { x: 132, y: -224, b: 616, h: 236, kopf: [172, 58], tief: -36 };
+const gleichGross = g => {
+  const st = { stroke: "#24476e", "stroke-width": 4 }; g.append(kasten(246, -146, 112, 80, { fill: STOFF, ...st })); denkText(g, 302, -38, "14", 44); denkText(g, 214, -104, "10", 44);
+  denkText(g, 414, -138, "?", 76, DENKFRAGE); denkText(g, 414, -78, "=", 70);
+  g.append(kasten(474, -146, 112, 80, { fill: "none", stroke: "#8a1660", "stroke-width": 3, "stroke-dasharray": "8 6" }), kasten(474, -146, 112, 48, { fill: STOFF, ...st }), kasten(586, -146, 32, 48, { fill: NEU, stroke: "#8a4a12", "stroke-width": 4 })); denkText(g, 604, -174, "+4", 44, "#b84a00"); denkText(g, 624, -74, "−4", 44, "#8a1660"); };
+const hebtSichAuf = g => denkText(g, 440, -102, "+4 − 4 = 0", 82, "#b84a00"); // sein Denkfehler: gleich viel dazu und weg, also gleich groß
 async function szeneDecke(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; };
-  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen liegt im Bett, die Füße schauen am Fußende aus der Decke. Er schneidet an der Seite einen 4 Dezimeter breiten Streifen ab und näht ein Stück davon am Fußende an. Die Füße sind bedeckt, aber jetzt liegt ein Arm im Freien."></svg>';
-  const svg = ziel.firstChild, letzt = "„Am Fußende 4 dm mehr, an der Seite 4 dm weniger. Also ist die Fläche gleich groß.“", ende = { gesicht: "verlegen", dazu: "+4 dm", weg: "−4 dm", vorher: true };
-  if (ruhig) { schneiden(svg, 1e6, ende); sag(letzt); return fertig(); }
-  const maß = { lang: "14 dm", breitT: "10 dm" };
-  sag("„Meine Füße sind kalt.“"); await zeitSpanne(2600, alt, u => bett(svg, { ...maß, wackel: 7 * Math.sin(u * 26) })); if (alt()) return;
-  sag("„Am Fußende fehlen 4 dm. Die nehme ich von der Seite.“"); await zeitSpanne(2000, alt, () => bett(svg, { ...maß, gesicht: "freundlich", innen: "" })); if (alt()) return;
-  await zeitSpanne(3600, alt, u => schneiden(svg, u * 3600, { gesicht: "freundlich" })); if (alt()) return;
-  schneiden(svg, 1e6, { ...ende, gesicht: "stolz" }); sag("„Die Füße sind warm.“"); await warte(1700); if (alt()) return;
-  schneiden(svg, 1e6, { ...ende, gesicht: "erschrocken" }); sag("„Jetzt ist der Arm kalt.“"); await warte(1700); if (alt()) return;
-  schneiden(svg, 1e6, ende); sag(letzt); await warte(2600); if (!alt()) fertig();
+  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen liegt im Bett, die Füße schauen am Fußende aus der Decke. In seiner Denkblase sind die alte Decke, 14 mal 10, und eine neue, 4 länger und 4 schmaler, dazwischen ein Fragezeichen: Gleich groß? Dann denkt er: plus 4 minus 4 gleich 0. Er schneidet an der Seite einen 4 Dezimeter breiten Streifen ab und näht ein Stück davon am Fußende an. Die Füße sind bedeckt, aber jetzt liegt ein Arm im Freien. In der Denkblase steht wieder die Frage."></svg>';
+  const svg = ziel.firstChild, letzt = "„Jetzt ist der Arm kalt.“", ende = { gesicht: "verlegen", dazu: "+4 dm", weg: "−4 dm", vorher: true };
+  const hoch = () => denkRaum(svg, 268, "#f1e8d8"), liegt = o => { bett(svg, o); hoch(); }, naeht = (t, o) => { schneiden(svg, t, o); hoch(); }, frage = () => denkBlase(svg, DECKE_BLASE, gleichGross);
+  if (ruhig) { naeht(1e6, ende); frage(); sag(letzt); return fertig(); }
+  await zeitSpanne(800, alt, u => liegt({ lang: "14 dm", breitT: "10 dm", wackel: 7 * Math.sin(u * 4 * Math.PI) })); if (alt()) return;
+  await denkAblauf(svg, alt, DECKE_BLASE, gleichGross, hebtSichAuf); if (alt()) return;
+  sag("„Am Fußende fehlen 4 dm. Die nehme ich von der Seite.“"); await zeitSpanne(2600, alt, u => naeht(u * 3600, { gesicht: "freundlich" })); if (alt()) return;
+  naeht(1e6, { ...ende, gesicht: "stolz" }); sag("„Die Füße sind warm.“"); await warte(1200); if (alt()) return;
+  naeht(1e6, { ...ende, gesicht: "erschrocken" }); sag(letzt); await warte(900); if (alt()) return;
+  naeht(1e6, ende); await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
 }
 
 /* ---------- 1 Die Decke ---------- */

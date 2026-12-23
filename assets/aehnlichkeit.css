@@ -6,3 +6,4 @@
 #tuer-1.film .pfeil.nur-film,#tuer-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
 #tuer-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
 @media (min-width:52rem){#tuer-1.film .rahmen{max-width:clamp(20rem,calc((100vh - 29rem) * 1.1),36rem);margin-inline:auto}}
+@media (min-width:52rem){#tuer-1.film #film-blase{width:max-content;max-width:100%;box-sizing:border-box;margin-inline:auto}#tuer-1.film #film-blase:before{left:45%}}
