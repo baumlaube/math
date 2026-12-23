@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formeln umstellen: Schritt für Schritt erklärt</title>
+<meta name="description" content="Formeln umstellen einfach erklärt: Flächen, Geschwindigkeit, Kreis, Zylinder, Trapez und Zinsen nach jedem Buchstaben auflösen. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/formeln-umstellen/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Formeln umstellen: Wie bekommt man den Radius, wenn man nur die Fläche kennt?">
+<meta property="og:description" content="Formeln umstellen einfach erklärt: Flächen, Geschwindigkeit, Kreis, Zylinder, Trapez und Zinsen nach jedem Buchstaben auflösen. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/formeln-umstellen/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/formeln-umstellen.jpg?v=08d34a1b">
+<meta property="og:image:alt" content="Wie lang muss die Schnur für den Farbkreis sein? Szene mit Professor Daumen aus der Lektion Formeln umstellen.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=b6de40dcd2">
+<link rel="stylesheet" href="../assets/formeln-umstellen.css?v=81d03f60a5">
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Formeln umstellen","alternateName":"Wie lang muss die Schnur für den Farbkreis sein?","description":"Formeln umstellen einfach erklärt: Flächen, Geschwindigkeit, Kreis, Zylinder, Trapez und Zinsen nach jedem Buchstaben auflösen. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/formeln-umstellen/","image":"https://mathe.herrseibert.de/assets/teilen/formeln-umstellen.jpg?v=08d34a1b","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT45M","about":{"@type":"Thing","name":"Formeln umstellen"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 9","typicalAgeRange":"14-15"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../unbekannte/">Das Unbekannte</a></li><li><a href="./" id="pfad-lektion">Formeln umstellen</a></li><li aria-current="page" id="pfad-hier">Der Eimer</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Der Eimer" hidden>
+<article class="seite film" id="eimer-1" data-aufgabe>
+<h1>Wie lang muss die Schnur für den Farbkreis sein?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="d1" class="nur-stab hell" role="img" aria-label="Ein Hof mit einem Pfosten. Am Pfosten hängt eine Schnur. So weit die Schnur reicht, wird ein Kreis rot gestrichen. Rechts steht ein Eimer Farbe, er reicht für 28 Quadratmeter. Die Länge der Schnur ist gesucht."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Mit 1,7&nbsp;m Schnur wird der Kreis zu klein. Im Eimer ist noch viel Farbe.<strong>Wie lang muss die Schnur sein, damit der Eimer genau leer wird?</strong>Gleich findest du es heraus.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Ein Eimer Farbe reicht für 28&nbsp;m². Der Professor streicht einen Kreis. Die Schnur ist am Pfosten fest. Er läuft mit dem anderen Ende im Kreis.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Zieh am Regler, bis der Kreis fertig ist und der Eimer genau leer wird.</p>
+<label class="regler nur-stab"><span class="neben">Schnur: links kürzer, rechts länger</span><input type="range" id="schnur" min="1.2" max="3.4" step="0.1" value="1.7"></label>
+<p class="meldung nur-stab" id="schnur-text" role="status"></p>
+<p class="nur-stab">Ein Eimer Farbe reicht für 28&nbsp;m². Der Professor hat 1,7&nbsp;m Schnur genommen. Das war zu kurz, und er ist in die übrige Farbe getreten.</p>
+</article>
+</section>
+
+<section data-titel="Formeln lesen" hidden>
+<article class="seite" id="formel-1" data-aufgabe>
+<h2>Wo steckt die Fläche, wo die Schnur?</h2>
+<div class="rahmen"><svg id="f1" class="hell" role="img" aria-label="Der Farbkreis von oben. Die Fläche ist 28 Quadratmeter. Der Radius r ist die Schnur, er ist gesucht."></svg></div>
+<p>Die Schnur ist der Radius vom Kreis. Die Formel für die Fläche kennst du vom <a href="../kreis/">Kreis</a>:</p>
+<p class="kern">Fläche A = π&nbsp;·&nbsp;r²</p>
+<p>Eine Formel ist eine <a href="../gleichungen/">Gleichung</a> mit mehreren Buchstaben. A und r sind Plätze für Zahlen. π ist immer dieselbe Zahl, etwa 3,14.</p>
+<div id="a-f1"></div>
+</article>
+<article class="seite" id="formel-2" data-aufgabe>
+<h2>Wie breit ist das Beet?</h2>
+<div class="rahmen"><svg id="f2" role="img" aria-label="Ein Rechteck. Die Seite a ist 7 Meter lang, die Fläche ist 35 Quadratmeter. Die Seite b ist gesucht."></svg></div>
+<p>Die Fläche vom Rechteck ist Länge mal Breite:</p>
+<p class="kern">A = a&nbsp;·&nbsp;b</p>
+<div id="a-f2"></div>
+</article>
+</section>
+
+<section data-titel="Rückwärts" hidden>
+<article class="seite" id="maschine-1" data-aufgabe>
+<h2>Die Formel als Maschine</h2>
+<div class="rahmen"><svg id="m1" role="img" aria-label="Eine Maschine in zwei Schritten. Links kommt der Radius hinein, 4 Zentimeter. Erst wird hoch 2 gerechnet, dann mal Pi. Rechts kommt die Fläche heraus."></svg></div>
+<p>A = π&nbsp;·&nbsp;r² rechnest du in zwei Schritten. Die Hochzahl 2 gehört nur zu r, darum kommt sie zuerst dran. Danach kommt mal π.</p>
+<p>Links kommt der Radius hinein, rechts die Fläche heraus.</p>
+<div id="a-m1"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+<article class="seite" id="maschine-2" data-aufgabe>
+<h2>Die Maschine läuft rückwärts.</h2>
+<div class="rahmen"><svg id="m2" role="img" aria-label="Dieselbe Maschine. Rechts steht die Fläche, 314 Quadratzentimeter. Zwei Pfeile führen von rechts nach links zurück zum Radius. Was auf den Pfeilen steht, ist gesucht."></svg></div>
+<p>Eine runde Platte hat die Fläche 314&nbsp;cm². Gesucht ist ihr Radius. Also gehen wir von rechts nach links. Rechne hier mit π&nbsp;≈&nbsp;3,14.</p>
+<div id="a-m2"></div>
+</article>
+<article class="seite" id="gegenteil" data-aufgabe>
+<h2>Welches Gegenteil bringt dich zurück?</h2>
+<div class="rahmen"><svg id="m3" role="img" aria-label="Ein Pfeil führt von x zu x mal 6. Ein zweiter Pfeil führt zurück zu x. Was auf ihm steht, ist gesucht."></svg></div>
+<p>In r²&nbsp;·&nbsp;π kommt mal π zuletzt dazu. Auf dem Rückweg geht es darum zuerst weg.</p>
+<div class="merke"><p>Was zuletzt dazukam, geht zuerst weg.</p></div>
+<p>Stehen in der Formel nur mal und geteilt, darfst du die Reihenfolge wählen. Bei x&nbsp;·&nbsp;2&nbsp;·&nbsp;3 kann zuerst die 2 weg oder zuerst die 3.</p>
+<p>Weg geht es immer mit dem Gegenteil. x steht für irgendeine Zahl. Bei x² ist x hier nicht negativ.</p>
+<div id="a-m3"></div>
+</article>
+</section>
+
+<section data-titel="Umstellen" hidden>
+<article class="seite" id="umfang-1" data-aufgabe>
+<h2>Wie lang ist das Gehege?</h2>
+<div class="rahmen"><svg id="u1" role="img" aria-label="Ein Rechteck mit Zaun ringsum. Der ganze Zaun ist 26 Meter lang. Die Seite b ist 5 Meter lang, die Seite a ist gesucht."></svg></div>
+<p>Um ein rechteckiges Gehege steht ein Zaun. Die Länge vom Zaun ist der Umfang U. a kommt zweimal vor und b auch. <a href="../terme/">2a</a> heißt 2&nbsp;·&nbsp;a:</p>
+<p class="kern">U = 2a + 2b</p>
+<div id="a-u1"></div>
+</article>
+<article class="seite" id="umfang-2" data-aufgabe>
+<h2>Die Formel nach a umstellen</h2>
+<div class="rahmen"><svg id="u2" role="img" aria-label="Ein Rechteck mit den Seiten a und b. Ringsum läuft der Umfang U. Die Seite a ist gesucht."></svg></div>
+<p>Eben hast du mit Zahlen gerechnet. Mit Buchstaben gehst du denselben Weg. Am Ende steht a allein. Das heißt: Die Formel ist <b>nach a umgestellt</b>.</p>
+<div id="a-u2"></div>
+</article>
+<article class="seite" id="dreieck" data-aufgabe>
+<h2>Das Dreieck: Wie wirst du das : 2 los?</h2>
+<div class="rahmen"><svg id="t1" role="img" aria-label="Ein Dreieck mit der Grundseite g und der Fläche A. Die Höhe h ist gesucht."></svg></div>
+<p>Beim <a href="../dreieck-trapez/">Dreieck</a> wird am Ende halbiert:</p>
+<p class="kern">A = g&nbsp;·&nbsp;h : 2</p>
+<div id="a-t1"></div>
+</article>
+<article class="seite" id="wege" data-aufgabe>
+<h2>Erst einsetzen oder erst umstellen?</h2>
+<div class="rahmen"><svg id="w1" role="img" aria-label="Ein Dreieck. Die Fläche ist 27 Quadratzentimeter, die Grundseite g ist 9 Zentimeter lang. Die Höhe h ist gesucht."></svg></div>
+<p>Beide Wege sind erlaubt, und es kommt dasselbe heraus.</p>
+<div class="weg"><h3>Weg 1: erst die Zahlen einsetzen</h3><div id="weg-1"></div></div>
+<div class="weg"><h3>Weg 2: erst die Formel umstellen</h3><div id="weg-2"></div></div>
+<div id="a-w1"></div>
+</article>
+</section>
+
+<section data-titel="Unter dem Strich" hidden>
+<article class="seite" id="tempo" data-aufgabe>
+<h2>Welche Formel gibt die Zeit?</h2>
+<div class="rahmen"><svg id="v1" role="img" aria-label="Ein Fahrrad auf einer Straße. Die Strecke s und die Geschwindigkeit v sind bekannt, die Zeit t ist gesucht."></svg></div>
+<p>Die Geschwindigkeit v ist die Strecke s geteilt durch die Zeit t. Geteilt kannst du auch als Bruch schreiben. Dann steht t unter dem Bruchstrich, wie bei den <a href="../bruchgleichungen/">Bruchgleichungen</a>:</p>
+<p class="kern" id="v-satz"></p>
+<div id="a-v1"></div>
+</article>
+<article class="seite" id="fremd" data-aufgabe>
+<h2>Andere Buchstaben, derselbe Weg</h2>
+<div class="rahmen"><svg id="x1" role="img" aria-label="Die Größen der Aufgabe."></svg></div>
+<p>In Physik und beim Geld heißen die Größen anders. Umgestellt wird immer gleich.</p>
+<div id="a-x1"></div>
+<p><b>Kennst du das Formeldreieck, bei dem man einen Buchstaben zuhält?</b> Es hilft nur bei Formeln aus drei Größen mit mal oder geteilt, so wie v = s : t. Bei U = 2a + 2b oder A = π&nbsp;·&nbsp;r² hilft es nicht. Umformen geht immer.</p>
+</article>
+</section>
+
+<section data-titel="Kreis" hidden>
+<article class="seite" id="kreis-1" data-aufgabe>
+<h2>So steht es im Heft: Radius gesucht</h2>
+<div class="rahmen"><svg id="k1" role="img" aria-label="Ein Kreis mit der Fläche 200 Quadratzentimeter. Der Radius r ist gesucht."></svg></div>
+<p>Ein Kreis hat die Fläche 200&nbsp;cm². Die Zeilen für das Heft sind durcheinandergeraten.</p>
+<div id="a-k1"></div>
+<p class="neben">Das Zeichen √ heißt <a href="../wurzeln/">Wurzel</a>. Der Strich darüber zeigt, wie weit die Wurzel reicht. Beim Tippen brauchst du dafür Klammern: √(200 : π).</p>
+</article>
+<article class="seite" id="kreis-2" data-aufgabe>
+<h2>Wie groß ist der Radius vom Beet?</h2>
+<div class="rahmen"><svg id="k2" role="img" aria-label="Ein rundes Beet von oben. Die Fläche ist 20 Quadratmeter. Der Radius r ist gesucht."></svg></div>
+<p>Ein rundes Beet hat die Fläche 20&nbsp;m².</p>
+<p class="kern">A = π&nbsp;·&nbsp;r²</p>
+<div id="a-k2"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+<article class="seite" id="einheit" data-aufgabe>
+<h2>Kommt eine Länge heraus?</h2>
+<div class="rahmen"><svg id="n1" role="img" aria-label="Eine Strecke, eine Länge in Zentimetern. Ein Quadrat, eine Fläche in Quadratzentimetern. Ein Würfel, ein Volumen in Kubikzentimetern."></svg></div>
+<p>Du hast eine Formel umgestellt und willst schnell prüfen, ob sie stimmen kann. Dann rechne nur mit den Einheiten. Zahlen wie 2 und π haben keine.</p>
+<p>Beim Dreieck war h = 2A : g. Das sind cm² : cm = cm. Eine Höhe ist eine Länge, das passt.</p>
+<p>Ein Quadrat mit 9&nbsp;cm² hat 3&nbsp;cm lange Seiten, denn √9&nbsp;=&nbsp;3. Die Wurzel aus cm² ist also wieder cm.</p>
+<div id="a-n1"></div>
+</article>
+</section>
+
+<section data-titel="Körper" hidden>
+<article class="seite" id="zylinder-1" data-aufgabe>
+<h2>Wie hoch muss die Dose sein?</h2>
+<div class="rahmen"><svg id="z1" role="img" aria-label="Ein Zylinder mit dem Radius r und dem Volumen V. Die Höhe h ist gesucht."></svg></div>
+<p>Das Volumen vom <a href="../zylinder/">Zylinder</a> ist Grundfläche (der Kreis unten, π&nbsp;·&nbsp;r²) mal Höhe:</p>
+<p class="kern">V = π&nbsp;·&nbsp;r²&nbsp;·&nbsp;h</p>
+<div id="a-z1"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+<article class="seite" id="zylinder-2" data-aufgabe>
+<h2>Wie groß muss der Radius der Dose sein?</h2>
+<div class="rahmen"><svg id="z2" role="img" aria-label="Ein Zylinder mit der Höhe h und dem Volumen V. Der Radius r ist gesucht."></svg></div>
+<p class="kern">V = π&nbsp;·&nbsp;r²&nbsp;·&nbsp;h</p>
+<p>Dieselbe Formel, aber jetzt ist r gesucht.</p>
+<div id="a-z2"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+<article class="seite" id="kegel" data-aufgabe>
+<h2>Der Kegel: durch 3</h2>
+<div class="rahmen"><svg id="c1" role="img" aria-label="Ein Kegel mit dem Radius r und dem Volumen V. Die Höhe h ist gesucht."></svg></div>
+<p>Ein <a href="../kegel/">Kegel</a> hat ein Drittel vom Volumen eines Zylinders mit gleichem Radius und gleicher Höhe. Darum steht am Ende : 3. In der Formelsammlung steht dafür oft ein Drittel vorne, das ist dasselbe.</p>
+<p class="kern" id="c-satz">V = π&nbsp;·&nbsp;r²&nbsp;·&nbsp;h : 3</p>
+<div id="a-c1"></div>
+</article>
+</section>
+
+<section data-titel="Lange Formeln" hidden>
+<article class="seite" id="trapez" data-aufgabe>
+<h2>Das Trapez: erst h, dann a</h2>
+<div class="rahmen"><svg id="p1" role="img" aria-label="Ein Trapez. Unten liegt die Seite a, oben die Seite c. Beide sind parallel. Die Höhe heißt h."></svg></div>
+<p>Die Fläche vom <a href="../dreieck-trapez/">Trapez</a>. Die Seiten a und c sind parallel:</p>
+<p class="kern">A = (a + c)&nbsp;·&nbsp;h : 2</p>
+<div id="a-p1"></div>
+</article>
+<article class="seite" id="zinsen" data-aufgabe>
+<h2>Wie hoch ist der Zinssatz?</h2>
+<div class="rahmen"><svg id="q1" role="img" aria-label="Ein Zettel von der Bank: Kapital K gleich 800 Euro, Zinsen Z für ein Jahr gleich 24 Euro. Der Zinssatz p ist gesucht."></svg></div>
+<p>Für ein ganzes Jahr sind die <a href="../zinsen/">Zinsen</a>:</p>
+<p class="kern">Z = K&nbsp;·&nbsp;p : 100</p>
+<p>Für p setzt du nur die Zahl vor dem Prozentzeichen ein.</p>
+<div id="a-q1"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s1" role="img"></svg></div>
+<p class="kern" id="ueb-formel"></p>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+<p class="neben">Bei π: Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" class="hell" role="img" aria-label="Der Professor steht im Eimer. Der rote Kreis ist zu klein, die Schnur ist 1,7 Meter lang. Im Eimer ist noch viel Farbe."></svg></div>
+<p>Mit dieser Rechnung kam der Professor auf 1,7&nbsp;m Schnur. Der Kreis wurde zu klein.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie lang muss die Schnur wirklich sein?</h2>
+<div class="rahmen"><svg id="e2" class="hell" role="img" aria-label="Der zu kleine rote Kreis mit der 1,7 Meter langen Schnur. Der Eimer ist noch gut halb voll. Außen herum ist gestrichelt der größere Kreis, der entstehen soll. Sein Radius r ist gesucht."></svg></div>
+<p>Der Professor hat 1,7&nbsp;m ausgerechnet. Das ist zu kurz. Die Schnur ist der Radius r. Der Kreis soll 28&nbsp;m² groß werden, dann ist der Eimer leer.</p>
+<p class="kern">A = π&nbsp;·&nbsp;r²</p>
+<div id="a-e2"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+<article class="seite" id="ende">
+<h2>Geschafft. Der Eimer ist leer.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<div class="merke"><p>Was zuletzt dazukam, geht zuerst weg.</p></div>
+<p>Stehen in der Formel nur mal und geteilt, ist die Reihenfolge egal.</p>
+<p class="kern">Mach auf beiden Seiten der Gleichung dasselbe, bis der gesuchte Buchstabe allein steht.</p>
+<p>Prüfe am Ende die Einheit: Ist eine Länge gesucht, muss eine Längeneinheit wie cm oder m herauskommen.</p>
+<p class="neben"><a href="../unbekannte/">Zurück zu Das Unbekannte</a></p>
+</article>
+</section>
+
+<!-- fragen --><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Wie stellt man eine Formel um?</h3>
+<p>Wie eine Gleichung mit x: Mach auf beiden Seiten dasselbe, bis der gesuchte Buchstabe allein steht. Was zuletzt dazukam, geht zuerst weg. <a href="#gegenteil">Schritt für Schritt</a></p>
+<h3>Wie berechnet man den Radius aus der Fläche?</h3>
+<p>Teile die Fläche durch π und zieh dann die Wurzel: r = √(A : π). Bei 200 cm² sind das etwa 8,0 cm. <a href="#kreis-1">Schritt für Schritt</a></p>
+<h3>Wie stellt man v = s : t nach t um?</h3>
+<p>Rechne zuerst mal t, dann steht v · t = s da. Teile durch v. Es gilt t = s : v. <a href="#tempo">Schritt für Schritt</a></p>
+<h3>Soll man erst einsetzen oder erst umstellen?</h3>
+<p>Beides ist erlaubt, es kommt dasselbe heraus. Mit Zahlen rechnet es sich oft leichter. Brauchst du die Formel mehrmals, stell sie zuerst um. <a href="#wege">Schritt für Schritt</a></p>
+<h3>Wie berechnet man die Höhe vom Zylinder aus dem Volumen?</h3>
+<p>Teile das Volumen durch die Grundfläche: h = V : (π · r²). Setz beim Tippen die Klammer. <a href="#zylinder-1">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=d8f5d74f94"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=19cbcdf11b"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/formeln-umstellen.js?v=03d057333d"></script>
+</body>
+</html>
