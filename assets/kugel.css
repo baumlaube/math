@@ -1,0 +1,31 @@
+/* Lektion Kugel. Farben wie bei Zylinder und Kegel: Radius orange, Durchmesser blau, Fläche gelb. */
+:root{--fl:#7d5a00;--fl-bild:#f0b400;--hk:#00706b}
+@media (prefers-color-scheme:dark){:root{--fl:#ffd76a;--fl-bild:#d9a520;--hk:#5fd6cf}}
+.hell{--fl:#7d5a00;--fl-bild:#f0b400;--hk:#00706b;--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--gut:#1d6b34;--linie:#d9d2c5;--leise:#625d55}
+svg.hell{background:#fff}
+.r{color:var(--klein)}.d{color:var(--gross)}.a{color:var(--fl)}
+.t-fl{fill:var(--fl)!important}.t-h{fill:var(--hk)!important}
+.heft b,.nowrap{white-space:nowrap}
+@media (max-width:400px){.heft>li>b{font-size:1.2rem}}
+.blase small{display:block;font-size:.9rem;font-weight:400}
+/* Erste Seite: Die Knöpfe stehen am oberen Rand, die Tafel nach dem Film unter dem Bild. Das Schlussbild ist der Witz und bleibt frei. */
+.filmecke{position:absolute;top:.3rem;right:.3rem;display:flex;gap:.3rem;z-index:1}
+.ohne-prof #film-noch{display:none}
+#ball-1 .pfeil.nur-film:not(.bereit){top:.4rem;bottom:auto;left:.4rem;right:auto}
+#ball-1 .zwischen{position:static}
+@media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding-inline:.3rem;font-size:.92rem}}
+/* Schätzen: vier Knöpfe nebeneinander */
+.auswahl.schaetzen{grid-template-columns:repeat(4,auto)}.auswahl.schaetzen button{text-align:center;padding-inline:.3rem}
+.gewaehlt{border-color:var(--akzent)!important;font-weight:700}
+/* Außen oder innen: je Zeile zwei Knöpfe */
+.sorten{list-style:none;margin:0;padding:0}
+.sorten li{padding:.6rem 0}.sorten li+li{border-top:1px solid var(--linie)}
+.sorten p{margin:0 0 .4rem}
+.sorten div{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.sorten button{padding-inline:.4rem}
+.sorten .stimmt{border-color:var(--gut);background:var(--gutbg);font-weight:700}
+.sorten small{display:block;font-size:1rem;margin-top:.35rem}
+/* Üben: Der Auftrag steht vor den Angaben */
+.auftrag{display:block;font-size:1.2rem}
+/* Bewegung beim Öffnen der Heftseite: Das Bild bleibt an seinem Platz */
+.rahmen.vorher{position:relative!important}

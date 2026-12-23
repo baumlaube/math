@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kugel: Oberfläche und Volumen einfach erklärt</title>
+<meta name="description" content="Oberfläche und Volumen der Kugel verstehen: eine Orange schälen, Wasser umfüllen, Radius und Durchmesser auseinanderhalten. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/kugel/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Kugel: Wie viel Leder braucht ein Fußball?">
+<meta property="og:description" content="Oberfläche und Volumen der Kugel verstehen: eine Orange schälen, Wasser umfüllen, Radius und Durchmesser auseinanderhalten. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/kugel/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=5ae3ce39d3">
+<link rel="stylesheet" href="../assets/kugel.css?v=bdf6f490ab">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Formen und Räume","item":"https://mathe.herrseibert.de/formen/"},{"@type":"ListItem","position":3,"name":"Kugel","item":"https://mathe.herrseibert.de/kugel/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Kugel</a></li><li aria-current="page" id="pfad-hier">Leder</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Leder" hidden>
+<article class="seite film" id="ball-1" data-aufgabe>
+<h1>Wie viel Leder braucht ein Fußball?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film hell" id="film-bild"></div>
+<svg id="t1" class="nur-stab" role="img" aria-label="Links zwei flache Kreise aus Leder. Ein Pfeil zeigt zum Riesenball. Dort liegt das Leder der zwei Kreise links und rechts, die Mitte ist kahl. Dort steht ein Fragezeichen."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Zwei Kreise Leder waren zu wenig. Der Umhang ist der Rest, aus dem er sie geschnitten hat.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="filmecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Film noch mal ansehen" title="Film noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Professor Daumen bezieht einen riesigen Fußball mit Leder. Am Ende der Lektion rechnest du aus, wie viel Leder am Ball noch fehlt.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Professor Daumen hat zwei flache Kreise aus Leder geschnitten, jeder so breit wie sein Riesenball. Einen hat er links auf den Ball geklebt, einen rechts. Das Leder von zwei Kreisen ist also schon darauf. In der Mitte ist der Ball noch kahl.</p>
+<div class="nur-stab" id="a-t1"></div>
+</article>
+</section>
+<section data-titel="Schale" hidden>
+<article class="seite" id="orange-1" data-aufgabe>
+<h2>Wie viele Kreise füllt die Orangenschale?</h2>
+<div class="rahmen"><svg id="o1" role="img" aria-label="Links eine Orange. Daneben sechs leere Kreise. Jeder Kreis ist so breit wie die Orange."></svg></div>
+<p>Jeder Kreis ist so breit wie die Orange, er hat also denselben Radius. Du legst die Schale in kleinen Stücken in die Kreise, einen nach dem anderen.</p><p class="kern">Schieb den Regler, bis die ganze Schale ab ist. Wie viele Kreise werden voll?</p>
+<label class="regler"><span class="neben">Orange schälen</span><input type="range" id="schaeler" min="0" max="1" step="0.01" value="0"></label>
+<p class="meldung" id="o1-text" role="status"></p><div id="a-o1"></div>
+</article>
+<article class="seite" id="orange-2" data-aufgabe>
+<h2>Wie groß ist die ganze Schale?</h2>
+<div class="rahmen"><svg id="o2" role="img" aria-label="Links die geschälte Orange. Daneben vier Kreise, gefüllt mit Orangenschale. In einem Kreis steht 50 Quadratzentimeter."></svg></div>
+<p>Die Schale der Orange liegt in den Kreisen. Alle Kreise sind gleich groß. Einer hat ungefähr 50 cm².</p><div id="a-o2"></div>
+</article>
+<article class="seite" id="regel-o">
+<h2>So steht es im Heft: Oberfläche</h2>
+<div class="rahmen"><svg id="r1" role="img" aria-label="Eine Kugel mit dem Radius 7 Zentimeter. Daneben vier Kreise mit demselben Radius."></svg></div>
+<p>Die Orange ist fast eine Kugel, ihre Schale ist die Oberfläche. Für jede Kugel gilt: Die Oberfläche ist so groß wie vier Kreise mit demselben Radius.</p><div class="merke satz"><p id="satz-o"></p></div><p><strong>Beispiel: r = 7 cm</strong></p><div class="tafel" id="heft-o"></div><p><strong>Ist das bewiesen?</strong> Die Orange ist nur ein Versuch. Bei einer echten Orange passt es ungefähr. Dass es bei jeder Kugel genau vier Kreise sind, kann man beweisen. Den Beweis lassen wir hier weg.</p>
+</article>
+<article class="seite" id="fussball-1" data-aufgabe>
+<h2>Wie viel Leder ist außen am Fußball?</h2>
+<div class="rahmen"><svg id="f1" role="img" aria-label="Ein Fußball. Der Durchmesser ist 22 Zentimeter. Die Oberfläche ist gesucht."></svg></div>
+<p>Ein echter Fußball hat einen Durchmesser von ungefähr 22 cm. Gesucht ist seine Oberfläche. Die Nähte rechnen wir nicht mit.</p><div id="a-f1"></div><p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+<section data-titel="Umfüllen" hidden>
+<article class="seite" id="umfuell-1" data-aufgabe>
+<h2>Wie viele Kegel füllen die Halbkugel?</h2>
+<div class="rahmen"><svg id="u1" role="img" aria-label="Links ein voller Kegel, der auf der Spitze steht. Rechts eine leere Halbkugel. Beide sind oben gleich weit und gleich tief. Die Tiefe ist so lang wie der Radius r."></svg></div>
+<p>Jetzt geht es darum, wie viel in eine Kugel hineinpasst. Eine <strong>Halbkugel</strong> ist eine halbe Kugel, hier wie eine Schüssel. Der Kegel ist oben genauso weit und genauso tief. Bei beiden ist die Tiefe so lang wie der Radius.</p><div id="a-u1"></div>
+</article>
+<article class="seite" id="umfuell-2" data-aufgabe>
+<h2>Wie viel passt in die halbe und in die ganze Kugel?</h2>
+<div class="rahmen"><svg id="u2" role="img" aria-label="Ein Kegel, eine Halbkugel und eine Kugel, alle mit Wasser gefüllt. In den Kegel passen 100 Kubikzentimeter."></svg></div>
+<p>Kegel, Halbkugel und Kugel haben denselben Radius. Der Kegel ist so tief wie die Halbkugel. Beim Umfüllen haben zwei Kegel die Halbkugel genau gefüllt. In den Kegel passen 100 cm³.</p><div id="a-u2"></div>
+</article>
+<article class="seite" id="umfuell-3" data-aufgabe>
+<h2>Passt das Wasser aus der Kugel in den Zylinder?</h2>
+<div class="rahmen"><svg id="u3" role="img" aria-label="Links ein voller Kegel mit 100 Kubikzentimetern. In der Mitte ein leerer Zylinder, so hoch wie sein Radius r. Rechts eine volle Kugel mit 400 Kubikzentimetern."></svg></div>
+<p>Alle drei haben denselben Radius. Kegel und Zylinder sind gleich hoch, nämlich so hoch wie der Radius lang ist. In den Kegel passen 100 cm³, in die Kugel 400 cm³.</p><div id="a-u3"></div>
+</article>
+</section>
+<section data-titel="Volumen" hidden>
+<article class="seite" id="hoch-1" data-aufgabe>
+<h2>Zuerst: r³</h2>
+<div class="rahmen"><svg id="h1" role="img" aria-label="Ein Würfel, 4 Zentimeter lang, 4 Zentimeter breit und 4 Zentimeter hoch."></svg></div>
+<p>r³ spricht man „r hoch 3“. Das ist kurz für <span class="nowrap">r · r · r</span>. So groß ist das Volumen von einem Würfel, der so lang, so breit und so hoch ist wie der Radius der Kugel. Hier ist der Radius der Kugel 4 cm.</p><div id="a-h1"></div>
+</article>
+<article class="seite" id="regel-v">
+<h2>So steht es im Heft: Volumen</h2>
+<div class="rahmen"><svg id="r2" role="img" aria-label="Links ein Zylinder, geteilt in drei gleiche Teile. Rechts eine Kugel. Vier solche Teile füllen sie."></svg></div>
+<p>Der Zylinder hat denselben Radius wie die Kugel und ist so hoch wie dieser Radius. Sein Volumen ist also <span class="nowrap">π · r² · r = π · r³.</span></p><p>Wir teilen ihn in drei gleiche Teile. Jeder Teil ist ein Drittel. Die Kugel füllt vier solche Teile, also vier Drittel vom Zylinder:</p><div class="merke satz"><p id="satz-v"></p></div><p><strong>Beispiel: r = 6 cm</strong></p><div class="tafel" id="heft-v"></div><p><strong>Ist das bewiesen?</strong> Das Umfüllen ist ein Versuch, kein Beweis. Die Regel gilt aber genau, und zwar für jede Kugel. Den Beweis lassen wir hier weg.</p>
+</article>
+<article class="seite" id="melone-1" data-aufgabe>
+<h2>Wie groß ist das Volumen der Melone?</h2>
+<div class="rahmen"><svg id="m1" role="img" aria-label="Eine kugelrunde Melone. Der Durchmesser ist 18 Zentimeter. Das Volumen ist gesucht."></svg></div>
+<p>Diese kleine Wassermelone ist fast genau eine Kugel. Ihr Durchmesser ist 18 cm. Die Schale zählt mit.</p><div id="a-m1"></div><p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+<section data-titel="Alltag" hidden>
+<article class="seite" id="sorten-1" data-aufgabe>
+<h2>Außen herum oder innen drin?</h2>
+<div class="rahmen"><svg id="s1" role="img" aria-label="Zwei Kugeln. Links ist nur die Haut gemeint, in Quadratzentimetern. Rechts ist das Innere gemeint, in Kubikzentimetern."></svg></div>
+<p class="kern">Was musst du ausrechnen? Tipp in jeder Zeile an.</p><ol class="sorten" id="sorten"></ol><p class="meldung" id="sorten-text" role="status"></p>
+</article>
+<article class="seite" id="doppelt-1" data-aufgabe>
+<h2>Doppelter Radius: Wievielmal so viel?</h2>
+<div class="rahmen"><svg id="d1" role="img" aria-label="Ein kleiner Ball mit Radius 10 Zentimeter und ein großer Ball mit Radius 20 Zentimeter."></svg></div>
+<p>Der kleine Ball hat einen Radius von 10 cm, der große von 20 cm. Der Radius ist also doppelt so lang. Beide Bälle sind Kugeln.</p><div id="a-d1"></div>
+</article>
+<article class="seite" id="kuppel-1" data-aufgabe>
+<h2>Wie viel Blech braucht die Kuppel?</h2>
+<div class="rahmen"><svg id="k1" class="hell" role="img" aria-label="Eine Sternwarte. Auf einem runden Gebäude sitzt eine Kuppel in Form einer halben Kugel. Sie ist unten 12 Meter breit."></svg></div>
+<p>Eine Sternwarte ist ein Haus mit einem großen Fernrohr. Ihr Dach ist eine halbe Kugel. Man nennt es Kuppel. Unten ist sie 12 m breit. Nur die Kuppel wird außen mit Blech gedeckt.</p><div id="a-k1"></div><p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+<section data-titel="Rückwärts" hidden>
+<article class="seite" id="rueck-1">
+<h2>So steht es im Heft: Radius gesucht</h2>
+<div class="rahmen"><svg id="q1" role="img" aria-label="Eine Kugel. Die Oberfläche ist 5024 Quadratzentimeter. Der Radius ist gesucht."></svg></div>
+<p>Eine Kugel hat eine Oberfläche von 5024 cm². Wie lang ist ihr Radius?</p><div class="tafel" id="heft-q"></div>
+</article>
+<article class="seite" id="rueck-2" data-aufgabe>
+<h2>Welchen Radius hat die Weihnachtskugel?</h2>
+<div class="rahmen"><svg id="q2" role="img" aria-label="Eine Weihnachtskugel. Die Oberfläche ist 314 Quadratzentimeter. Der Radius ist gesucht."></svg></div>
+<p>Eine Weihnachtskugel ist außen rundherum bemalt. Die Farbe bedeckt 314 cm². Das ist die ganze Oberfläche.</p><div id="a-q2"></div><p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Ein Wasserball. Der Durchmesser ist 30 Zentimeter."></svg></div>
+<p>Ein Wasserball hat einen Durchmesser von 30 cm. Der Professor rechnet aus, wie viel Luft hineinpasst.</p><p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p><ol id="zeilen"></ol><p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie viel Luft ist wirklich im Ball?</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Derselbe Wasserball. Der Durchmesser ist 30 Zentimeter. Das Volumen ist gesucht."></svg></div>
+<p>Der Wasserball hat einen Durchmesser von 30 cm. Der Professor hat 188 cm³ ausgerechnet. Das ist falsch. Rechne du es richtig.</p><div id="a-erwisch"></div><p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+<section data-titel="Ball" hidden>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Wie viel Leder fehlt noch am Riesenball?</h2>
+<div class="rahmen"><svg id="x1" class="hell" role="img" aria-label="Der Riesenball, 100 Zentimeter breit. Das Leder von zwei Kreisen ist schon darauf, die Mitte ist kahl. Daneben steht Professor Daumen mit einem Umhang aus dem Lederrest."></svg></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p>Der Riesenball vom Professor hat einen Durchmesser von 100 cm. Das Leder von zwei Kreisen ist schon darauf. Jeder Kreis hatte denselben Radius wie der Ball. Der Umhang ist nur der Rest vom Ausschneiden. Er zählt nicht mit, die Nähte auch nicht.</p><div id="a-ende"></div><p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+<div id="ende-merke" hidden><p>Bei der Kugel brauchst du nur den Radius:</p>
+<p class="kern"><span class="nowrap">O = 4 · π · r²</span> &nbsp; außen herum, in cm²<br><span class="nowrap">V = <span class="bruch"><i>4</i><i>3</i></span> · π · r³</span> &nbsp; innen drin, in cm³</p>
+<p>Kennst du den Durchmesser, dann halbiere ihn zuerst.</p></div>
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=c06166b1de"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/kugel.js?v=ccb6363326"></script>
+</body>
+</html>
