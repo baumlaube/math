@@ -165,3 +165,16 @@ function erwisch(zeilen, { tipp, ok }) {
     li.append(b); $("zeilen").append(li);
   });
 }
+
+/* Ziehen mit dem Finger: Greift eine Zeichnung nach dem Finger, darf das Handy dabei nicht die Seite rollen.
+   touch-action allein reicht in SVG-Teilen nicht. Zeichnungen mit touch-action: pan-y lassen sich weiter hochwischen. Test: tools/finger.mjs */
+{ let teil = null, bild = null, fest = false;
+  const halt = e => { if (teil && e.cancelable) e.preventDefault(); teil = null; };
+  addEventListener("pointerdown", e => { teil = null; bild = e.pointerType === "touch" && !e.target.closest?.("button, a") && e.target.closest?.("svg"); if (!bild) return;
+    fest = false; for (let n = e.target; n && n !== bild.parentNode; n = n.parentNode) if (getComputedStyle(n).touchAction === "none") fest = true;
+    const z = e.target, weg = e.composedPath().slice(0, e.composedPath().indexOf(bild) + 1), b = bild;
+    z.addEventListener("touchstart", halt, { passive: false, once: true }); // wird das Teil neu gezeichnet, kommt das Ereignis nur noch hier an
+    pruef = () => { const greift = weg.some(n => n !== z && n.isConnected && n.hasPointerCapture?.(e.pointerId)); teil = e.defaultPrevented || (greift && fest) ? b : null; }; }, true);
+  let pruef = () => {}; addEventListener("pointerdown", () => { pruef(); pruef = () => {}; });
+  addEventListener("touchstart", halt, { passive: false });
+}
