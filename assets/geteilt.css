@@ -1,0 +1,32 @@
+/* Lektion Teilen. Farben: Blau = was man schon weiß, Orange = was dazukommt oder weggeht, Lila = gesucht. */
+.hell{--text:#24221f;--papier:#fff;--z:#8a1660;--klein:#b84a00;--gross:#1259a8;--leise:#625d55}
+.schon{display:block;font-size:1.125rem;font-weight:400;background:var(--gutbg);border-radius:.6rem;padding:.5rem .8rem;margin-bottom:.7rem}
+.nr{display:block;font-size:1rem;font-weight:400;color:var(--leise)}
+.fuss-knoepfe{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.fuss-knoepfe button{display:inline-flex;align-items:center;gap:.45rem}
+#ueb-gegeben{font-size:1.25rem;line-height:1.4;font-weight:600}
+.merke{font-size:1.2rem}.merke p+p{margin-top:.45rem}
+.zahlen{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:.6rem 0}
+.zahlen.drei{grid-template-columns:repeat(3,1fr)}
+.zahlen:has(>:nth-child(10):last-child){grid-template-columns:repeat(5,1fr)}
+.zahlen button{font-weight:700;font-size:1.25rem;padding:.3rem;font-variant-numeric:tabular-nums}
+.zahlen .an{border-color:var(--z);border-width:3px;color:var(--z)}
+.zahlen .an:before{content:"✓ ";font-size:.8em}
+.zahlen .gut{border-color:var(--gut);background:var(--gutbg);color:inherit}
+.karte{display:block;text-align:center;font-size:2rem;font-weight:700;line-height:1.2;margin:.3rem 0 .8rem}
+.arten{display:flex;flex-wrap:wrap;gap:.5rem}.arten button{flex:1 1 5rem;font-weight:700;font-size:1.2rem}
+/* Unter dem Film steht die Tafel, das Schlussbild bleibt frei */
+#bonbons-1 .zwischen{position:static;background:#1c1a17}
+#bonbons-1:not(.film) .ecke{left:auto;right:.3rem}
+#bonbons-1.film .rahmen{padding-bottom:3.6rem}
+#bonbons-1.film .rahmen:has(.zwischen:not([hidden])){padding-bottom:0}
+#bonbons-1.film .ecke{top:auto;bottom:.4rem;left:.4rem;right:auto}
+.ohne-prof #bonbons-1 .ecke{position:absolute}
+#ende .rahmen{position:relative;top:0}
+#film-blase,#blase-ende{width:100%;box-sizing:border-box}
+#film-blase:before,#blase-ende:before{left:calc(var(--sp,9%) - .5rem)}
+@media (min-width:52rem){.rahmen:not(.wechsel)>svg:not(.symbol){max-width:34rem;margin:auto}#ende .rahmen>svg:not(.symbol){max-width:none}.zahlen.drei{grid-template-columns:repeat(7,1fr)}.zahlen.drei button{font-size:1.1rem}}
+.karte.lang,.lange-karten .karte{font-size:1.3rem;font-weight:600;text-align:left;line-height:1.4}
+#a-zwei-fragen .arten button{font-size:1.1rem}
+#b-verteilen-1{cursor:pointer}
+#b-aufteilen-1 [role=button]:focus-visible{outline:none;stroke:var(--z);stroke-width:4}
