@@ -325,7 +325,7 @@ function linear(a, b, c, d, x) { // a·x + b = c·x + d
   const n = a - c, B = Math.abs(b), rest = d - b, h = [], o = [];
   if (c) { h.push(`Nimm auf beiden Seiten ${mx(c)} weg: ${mx(n)}${plusminus(b)} = ${d}.`); o.push(`Auf beiden Seiten ${mx(c)} weg: ${mx(n)}${plusminus(b)} = ${d}.`); }
   if (b) { h.push(b > 0 ? `Links stört + ${B}. Nimm auf beiden Seiten ${B} weg.` : `Links stört − ${B}. Zähl auf beiden Seiten ${B} dazu.`, `${d} ${b > 0 ? "−" : "+"} ${B} = ${rest}. Also ${mx(n)} = ${rest}.`); o.push(`${d} ${b > 0 ? "−" : "+"} ${B} = ${rest}.`); }
-  if (n > 1) { if (!b) h.push(`${mx(n)} heißt ${n} mal x. Teil beide Seiten durch ${n}.`); h.push(`${rest} : ${n} = ${x}.`); o.push(`${rest} : ${n} = ${x}.`); }
+  if (n > 1) { if (!b) h.push(`${mx(n)} heißt ${n} mal x. Teile beide Seiten durch ${n}.`); h.push(`${rest} : ${n} = ${x}.`); o.push(`${rest} : ${n} = ${x}.`); }
   const f = [[(d + b) / n, F_SIGN], ...(n > 1 ? [[rest, F_REST], [d + b, F_SIGN], [d / n, b ? F_EINZELN : ""], [d / n - b, F_EINZELN], [rest - n, `${mx(n)} heißt ${n} mal x, nicht ${n} + x.`]] : [[d, "Links bringst du die einzelne Zahl weg. Dasselbe musst du rechts tun."]]),
     ...(c ? [[rest / a, "Rechts steht auch noch x. Nimm es auf beiden Seiten weg."], [rest / (a + c), "Du hast die x von links und rechts zusammengezählt. Nimm sie auf beiden Seiten weg."]] : []), ...(n > 1 && !b ? [[rest * n, "Du hast malgenommen. Das Gegenteil von mal ist geteilt."]] : [])];
   return { x, gl: v => `${mx(a, v)}${plusminus(b)} = ${c ? mx(c, v) + " + " : ""}${d}`, li: v => a * v + b, re: v => c * v + d, ok: o.join(" ") + ` Also x = ${x}.`, hilfen: h, fehler: f.filter(e => e[1]).map(([wert, text]) => ({ wert, text })),

@@ -75,7 +75,7 @@ function starten() {
 }
 
 /* ---------- Aufgaben ---------- */
-const lies = t => { const s = t.trim().replace(/^[a-z]\s*=\s*/i, "").replace(/\s*[a-zäöüß°²³]+\.?$/i, "").replace(/^[−–]/, "-").replace(",", "."); const b = s.match(/^(-?\d+)\s*\/\s*([1-9]\d*)$/); return b ? b[1] / b[2] : /^-?\d+(\.\d+)?$/.test(s) ? +s : NaN; };
+const lies = t => { const s = t.trim().replace(/^[a-z]\s*=\s*/i, "").replace(/\s*[a-zäöüß°²³%€]+\.?$/i, "").replace(/^[−–-]\s*/, "-").replace(/^\+\s*/, "").replace(",", "."); const b = s.match(/^(-?\d+)\s*\/\s*([1-9]\d*)$/); return b ? b[1] / b[2] : /^-?\d+(\.\d+)?$/.test(s) ? +s : NaN; };
 const nahe = (a, b, tol) => Math.abs(a - b) <= tol + 1e-9;
 
 /* Zahl eintippen. fehler: [{ wert, text }] erkennt typische Irrwege, hilfen: Schritt für Schritt bis zur Lösung. */

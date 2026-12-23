@@ -52,7 +52,7 @@ aufgabe($("a-schatten"), {
       { wert: 50, text: "Dann wäre der Baum höher, als sein Schatten lang ist. Der Stab ist aber kürzer als sein Schatten. Also muss es beim Baum auch so sein." },
       { wert: 17, text: "Du hast 15 dazugezählt. Die Höhe wächst aber langsamer: 2 m auf 5 m Schatten." }],
     sonst: "Wie viele Stücke mit 5 m stecken in 20 m? So oft kommen 2 m Höhe.",
-    hilfen: ["Teil den Schatten in Stücke zu 5 m. Wie viele Stücke sind es?", "Zu jedem Stück gehören 2 m Höhe. Wie viel ist das zusammen?", "Es sind 4 Stücke: 4 · 2 = 8."],
+    hilfen: ["Teile den Schatten in Stücke zu 5 m. Wie viele Stücke sind es?", "Zu jedem Stück gehören 2 m Höhe. Wie viel ist das zusammen?", "Es sind 4 Stücke: 4 · 2 = 8."],
     dann: () => mitFrage("s2-3", { bis: 20, lang: "20 m", baum: "8 m" }, 4)
   });
 
@@ -98,8 +98,8 @@ aufgabe($("a-dach"), {
   ok: "1 m Höhe verteilt sich auf 5 Stücke: 1 : 5 = 0,2. Das sind 20 cm. Es geht also mit jeder geraden Schräge.",
   dann: () => dachbild($("s3-d"), "0,2 m"),
   fehler: [{ wert: 20, text: "20 cm stimmt. Schreib es in Metern: 100 cm sind 1 m." }, { wert: 5, text: "Du hast 5 : 1 gerechnet. Dann wäre das Dach am Anfang höher als am Giebel." }, { wert: .4, text: "0,4 m war es beim Stab. Das Dach ist flacher: nur 1 m Höhe auf 5 m." }, { wert: 1, text: "1 m hoch ist das Dach erst am Giebel, nach 5 m." }, { wert: 2, text: "Das Komma fehlt. 2 m wäre höher als der Giebel." }],
-  sonst: "Teil die 5 m in 5 gleiche Stücke. Zusammen geht es 1 m nach oben.",
-  hilfen: ["Das Dach steigt überall gleich steil. Teil die 5 m in 5 gleiche Stücke.", "Zusammen steigt es 1 m. Verteil das auf die 5 Stücke.", "1 m sind 100 cm. 100 : 5 = 20 cm. Das sind 0,2 m."]
+  sonst: "Teile die 5 m in 5 gleiche Stücke. Zusammen geht es 1 m nach oben.",
+  hilfen: ["Das Dach steigt überall gleich steil. Teile die 5 m in 5 gleiche Stücke.", "Zusammen steigt es 1 m. Verteil das auf die 5 Stücke.", "1 m sind 100 cm. 100 : 5 = 20 cm. Das sind 0,2 m."]
 });
 aufgabe($("a-mast"), {
   frage: "Wie hoch ist der Fahnenmast?", wert: 7.5,
