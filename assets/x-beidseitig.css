@@ -1,0 +1,19 @@
+/* Lektion x auf beiden Seiten. x und Pakete lila, Zahlen und 1-kg-Blöcke blau, wie in der Lektion Gleichungen. */
+.hell{--text:#24221f;--papier:#fff;--z:#8a1660;--klein:#b84a00;--gross:#1259a8;--gut:#1d6b34;--linie:#d9d2c5;--leise:#625d55}
+svg .gl{font-size:44px;font-weight:700}
+.x{color:var(--z)}
+.nowrap,.kern.eine{white-space:nowrap}
+.um{color:var(--klein);margin-left:1rem;white-space:nowrap}
+.heft>li>b{line-height:1.5;white-space:nowrap}
+.schon{display:block;font-size:1.125rem;font-weight:400;background:var(--gutbg);border-radius:.6rem;padding:.5rem .8rem;margin-bottom:.7rem}
+.nr{display:block;font-size:1rem;font-weight:400;color:var(--leise)}
+.griffe{display:grid;gap:.5rem;margin:.6rem 0}
+.griffe button{text-align:left}
+#wippe-1 .zwischen{position:static;background:#1c1a17}
+#wippe-1 .pfeil:not(.nur-film){top:.4rem}
+#wippe-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
+#wippe-1:not(.film) .ecke{left:auto;right:.3rem}
+#film-blase{min-width:12rem}
+@media (max-width:420px){.heft>li>b{font-size:1.2rem}.um{margin-left:.6rem}}
+@media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding-inline:.3rem;font-size:.95rem}
+.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:30rem;margin:auto}.rahmen.wechsel svg:not(.symbol),.rahmen.szene svg:not(.symbol){max-width:38rem;margin:auto}}
