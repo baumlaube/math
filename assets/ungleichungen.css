@@ -1,0 +1,39 @@
+/* Lektion Ungleichungen. Farben: Blau = Lösungen, Orange = was man auf beiden Seiten tut, Lila = gesucht. */
+.hell{--text:#24221f;--papier:#fff;--z:#8a1660;--klein:#b84a00;--gross:#1259a8;--leise:#625d55}
+.schon{display:block;font-size:1.125rem;font-weight:400;background:var(--gutbg);border-radius:.6rem;padding:.5rem .8rem;margin-bottom:.7rem}
+.nr{display:block;font-size:1rem;font-weight:400;color:var(--leise)}
+.ganz{white-space:nowrap}
+.fuss-knoepfe{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.fuss-knoepfe button{display:inline-flex;align-items:center;gap:.45rem}
+.merke{font-size:1.2rem}.merke p+p{margin-top:.45rem}
+.zahlen{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:.6rem 0}
+.zahlen button{font-weight:700;font-size:1.25rem;padding:.3rem;font-variant-numeric:tabular-nums}
+.zahlen .an{border-color:var(--z);border-width:3px;color:var(--z)}
+.zahlen .an:before{content:"✓ ";font-size:.8em}
+.zahlen .gut{border-color:var(--gut);background:var(--gutbg);color:inherit}
+.karte{display:block;text-align:center;font-size:2rem;font-weight:700;line-height:1.25;margin:.3rem 0 .8rem}
+.karte small{font-size:1.2rem;font-weight:600}
+.karte.lang{font-size:1.2rem;font-weight:500;text-align:left;line-height:1.4}.karte.lang b{display:block;text-align:center;font-size:1.9rem;margin-top:.3rem}
+.karte .tu{color:var(--klein);white-space:nowrap}
+.arten{display:flex;flex-wrap:wrap;gap:.5rem}.arten button{flex:1 1 4rem;font-weight:700;font-size:1.25rem}
+#a-woerter .arten button,#a-zeichen .arten button,#a-schieben .arten button{font-size:1.7rem;line-height:1.2}
+#a-strahl-2 .arten button{flex-basis:40%;white-space:nowrap}
+/* Ungleichung eintippen */
+.eingabe.ungl input{width:9rem;flex:0 1 9rem}
+.tasten{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;flex-basis:100%}
+.tasten[hidden]{display:none}
+.tasten button{min-width:0;padding:.3rem;font-size:1.4rem;font-weight:600}
+/* Zahlenstrahl färben */
+.stellen{display:flex;flex-wrap:wrap;gap:.5rem}.stellen button{flex:1 1 40%;padding:.4rem .5rem}.stellen [data-n="um"]{flex-basis:100%}
+.stellen [aria-pressed=true]{border-color:var(--gross);border-width:3px;font-weight:700}
+.griff{cursor:grab;touch-action:none}.griff:focus-visible{outline:none;stroke:var(--z);stroke-width:5}
+.pkt{display:inline-block;width:1rem;height:1rem;border:3px solid var(--gross);border-radius:50%;vertical-align:-.12em}.pkt.voll{background:var(--gross)}
+.heft>li>b{white-space:nowrap}
+/* Unter dem Film steht die Tafel, das Schlussbild bleibt frei */
+#aufzug-1 .zwischen{position:static;background:#1c1a17}
+#aufzug-1.film .rahmen{padding-bottom:3.6rem}
+#aufzug-1.film .rahmen:has(.zwischen:not([hidden])){padding-bottom:0}
+#aufzug-1.film .ecke{top:auto;bottom:.4rem;left:.4rem;right:auto}
+.ohne-prof #aufzug-1 .ecke{position:absolute}
+@media (max-width:420px){.heft>li>b{font-size:1.2rem}}
+@media (min-width:52rem){.rahmen:not(.wechsel)>svg:not(.symbol){max-width:34rem;margin:auto}#ende .rahmen>svg:not(.symbol){max-width:none}.stellen button,.stellen [data-n="um"]{flex-basis:auto}}
