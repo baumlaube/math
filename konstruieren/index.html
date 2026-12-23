@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mit Zirkel und Geodreieck konstruieren, Schritt für Schritt</title>
+<meta name="description" content="Konstruieren zum Mitmachen: Mittelsenkrechte, Winkelhalbierende, Lot, Parallele und Dreiecke (SSS, SWS, WSW), Umkreis und Inkreis. Zirkel und Geodreieck bewegen sich Schritt für Schritt. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/konstruieren/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Konstruieren: Wie halbiert man ein Brett, ohne zu messen?">
+<meta property="og:description" content="Konstruieren zum Mitmachen: Mittelsenkrechte, Winkelhalbierende, Lot, Parallele und Dreiecke (SSS, SWS, WSW), Umkreis und Inkreis. Zirkel und Geodreieck bewegen sich Schritt für Schritt. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/konstruieren/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/konstruieren.jpg?v=b519b215">
+<meta property="og:image:alt" content="Wie halbiert man ein Brett, ohne zu messen? Szene mit Professor Daumen aus der Lektion Zirkel und Geodreieck.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="../assets/lektion.css?v=b6de40dcd2">
+<link rel="stylesheet" href="../assets/konstruieren.css?v=7f1b6483bc">
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Zirkel und Geodreieck","alternateName":"Wie halbiert man ein Brett, ohne zu messen?","description":"Konstruieren zum Mitmachen: Mittelsenkrechte, Winkelhalbierende, Lot, Parallele und Dreiecke (SSS, SWS, WSW), Umkreis und Inkreis. Zirkel und Geodreieck bewegen sich Schritt für Schritt. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/konstruieren/","image":"https://mathe.herrseibert.de/assets/teilen/konstruieren.jpg?v=b519b215","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT45M","about":{"@type":"Thing","name":"Zirkel und Geodreieck"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 5 bis 7","typicalAgeRange":"10-13"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Konstruieren</a></li><li aria-current="page" id="pfad-hier">Die Wippe</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Die Wippe" hidden>
+<article class="seite film" id="wippe-1" data-aufgabe>
+<h1>Wie halbiert man ein Brett, ohne zu messen?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="d1" class="nur-stab" role="img" aria-label="Ein Brett liegt auf einem Bock. An beiden Enden steht ein gleich voller Eimer. Der Bock lässt sich nach links und rechts schieben."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Der Bock steht nicht unter der Mitte. Darum kippt das Brett.<strong>Wie findet man die Mitte genau, ohne zu messen?</strong>Gleich findest du es heraus.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Aus einem Brett und einem Bock wird eine Wippe. Der Bock muss genau unter die Mitte.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Schieb den Bock nach Augenmaß unter die Mitte. Dann lass das Brett los.</p>
+<label class="regler nur-stab"><span class="neben">Bock nach links oder rechts schieben</span><input type="range" id="bock" min="190" max="510" step="1" value="250"></label>
+<div class="knoepfe nur-stab"><button type="button" class="haupt" id="bock-los">Loslassen</button></div>
+<div class="nur-stab" id="a-wippe"><div class="antwort" id="bock-text" role="status"></div></div>
+<p class="nur-stab">Der Professor hat kein Maßband. Er hat die Mitte mit dem Daumen geschätzt, und das Brett ist gekippt. Die beiden Eimer sind gleich schwer.</p>
+</article>
+</section>
+
+<section data-titel="Gleich weit" hidden>
+<article class="seite" id="kreis-1" data-aufgabe>
+<h2>Welche Stellen sind genauso weit von M weg wie A?</h2>
+<div class="rahmen"><svg id="k1" role="img" aria-label="Ein Punkt M in der Mitte und ein Punkt A rechts daneben. Gesucht sind weitere Stellen, die genauso weit von M entfernt sind."></svg></div>
+<div id="a-k1"></div>
+</article>
+<article class="seite" id="mitte-1" data-aufgabe>
+<h2>Wie weit muss der Zirkel auf sein?</h2>
+<div class="rahmen"><svg id="m1" role="img" aria-label="Die Strecke A B. In A steht ein Zirkel."></svg></div>
+<div id="a-m1"></div>
+<p>A und B sind die Enden vom Brett. Du stichst die Nadel in A ein und ziehst einen Kreis, dann <b>mit derselben Öffnung</b> in B. Die Öffnung ist der Abstand von der Nadel bis zur Stiftspitze.</p>
+</article>
+<article class="seite" id="mitte-2" data-aufgabe>
+<h2>Die Mitte von AB finden, ohne zu messen</h2>
+<div class="rahmen"><svg id="m2" role="img" aria-label="Die Strecke A B. Zirkel und Geodreieck zeichnen Schritt für Schritt die Mittelsenkrechte."></svg></div>
+<div id="a-m2"></div>
+<p class="papierzeile"><b>Mach mit:</b> Nimm Papier, Zirkel und Geodreieck. Zeichne eine Strecke AB, egal wie lang. Mach jeden Schritt auf dem Papier nach.</p>
+</article>
+<article class="seite" id="mitte-3" data-aufgabe>
+<h2>Wie weit ist P von B weg?</h2>
+<div class="rahmen"><svg id="m3" role="img" aria-label="Die Strecke A B mit ihrer Mittelsenkrechten. Der Punkt P liegt auf der Mittelsenkrechten. Von P bis A sind es 5 Zentimeter. Der Abstand von P zu B ist gesucht."></svg></div>
+<p>Die grüne Linie geht durch die Mitte von AB und steht senkrecht darauf. Darum heißt sie <b>Mittelsenkrechte</b>. P liegt auf ihr.</p>
+<div id="a-m3"></div>
+<div id="m3-danach" hidden>
+<label class="regler"><span class="neben">Schieb P auf der Linie hinauf und hinunter.</span><input type="range" id="m3-p" min="-2.4" max="4.6" step="0.1" value="4"></label>
+<div class="merke"><p>Jeder Punkt auf der Mittelsenkrechten ist von A und B gleich weit weg.</p></div></div>
+</article>
+</section>
+
+<section data-titel="Winkel" hidden>
+<article class="seite" id="winkel-1" data-aufgabe>
+<h2>Wie groß ist der Winkel?</h2>
+<div class="rahmen"><svg id="w1" role="img" aria-label="Ein Winkel, darauf liegt ein Geodreieck. Der Nullpunkt liegt auf dem Scheitel, die lange Kante auf einem Schenkel."></svg></div>
+<p>Winkel misst man in Grad, kurz °. Ein rechter Winkel hat 90°.</p>
+<p>So liegt das Geodreieck richtig: der Nullpunkt auf der Ecke vom Winkel, die lange Kante auf einem Schenkel. Schenkel heißen die beiden Linien vom Winkel.</p>
+<p class="kern">Es gibt zwei Zahlenreihen. Nimm die, die am unteren Schenkel mit 0 anfängt.</p>
+<div id="a-w1-1"></div>
+<div id="a-w1-2" hidden></div>
+</article>
+<article class="seite" id="winkel-2" data-aufgabe>
+<h2>Den Winkel halbieren, ohne zu messen</h2>
+<div class="rahmen"><svg id="w2" role="img" aria-label="Ein Winkel mit der Ecke S. Zirkel und Geodreieck zeichnen Schritt für Schritt die Winkelhalbierende."></svg></div>
+<div id="a-w2"></div>
+<p class="papierzeile"><b>Mach mit:</b> Zeichne einen Winkel mit der Ecke S, egal wie groß.</p>
+</article>
+</section>
+
+<section data-titel="Lot und Parallele" hidden>
+<article class="seite" id="lot-1" data-aufgabe>
+<h2>Der kürzeste Weg von P zur Geraden g</h2>
+<div class="rahmen"><svg id="l1" role="img" aria-label="Eine Gerade g und darüber ein Punkt P. Vom Punkt P führt eine Strecke zu einem Punkt F auf der Geraden."></svg></div>
+<div id="a-l1"></div>
+</article>
+<article class="seite" id="lot-2" data-aufgabe>
+<h2>Und wenn P schon auf der Geraden liegt?</h2>
+<div class="rahmen"><svg id="l2" role="img" aria-label="Eine Gerade g. Der Punkt P liegt auf ihr. Zirkel und Geodreieck zeichnen die Senkrechte durch P."></svg></div>
+<div id="a-l2"></div>
+<p><b>Senkrecht</b> heißt: im rechten Winkel, also 90°. Eine Linie, die senkrecht auf g steht, heißt <b>Lot</b> auf g.</p>
+<p class="neben">Im Buch: Liegt P neben der Geraden, <b>fällst</b> du das Lot. Liegt P auf der Geraden, <b>errichtest</b> du es.</p>
+</article>
+<article class="seite" id="geo-1" data-aufgabe>
+<h2>Schneller mit dem Geodreieck: Lot und Parallele</h2>
+<div class="rahmen"><svg id="g1" role="img" aria-label="Eine Gerade g und ein Geodreieck, das sich verschieben lässt."></svg></div>
+<div id="a-g1"></div>
+<p>Ein <b>Lot</b> steht senkrecht auf g. Zwei Geraden sind <b>parallel</b>, wenn sie überall gleich weit voneinander weg sind.</p>
+<p>Darfst du das Geodreieck benutzen, brauchst du für diese beiden Linien keinen Zirkel.</p>
+</article>
+</section>
+
+<section data-titel="Dreiecke" hidden>
+<article class="seite" id="plan-1" data-aufgabe>
+<h2>Zuerst die Planfigur: Was gehört wohin?</h2>
+<div class="rahmen"><svg id="p1" role="img" aria-label="Skizze von einem Dreieck mit den Ecken A, B und C. Die Seite gegenüber von C heißt c."></svg></div>
+<p>Gegeben sind <b>a = 5&nbsp;cm, c = 7&nbsp;cm, β = 40°</b>. β heißt Beta und ist der Winkel bei B. Im Bild ist eine Skizze. Sie heißt <b>Planfigur</b> und muss nicht genau sein.</p>
+<div id="a-p1"></div>
+<p class="papierzeile"><b>Mach mit:</b> Zeichne die Skizze aus der Hand auf dein Papier und schreib die Maße dazu.</p>
+</article>
+<article class="seite" id="sss" data-aufgabe>
+<h2>Drei Seiten: Wo liegt die Ecke C?</h2>
+<div class="rahmen"><svg id="s3" role="img" aria-label="Die Strecke A B ist 7 Zentimeter lang. Der Zirkel zieht um A und um B je einen Bogen."></svg></div>
+<p>Gegeben: <b>a = 4&nbsp;cm, b = 5&nbsp;cm, c = 7&nbsp;cm</b></p>
+<div id="a-s3"></div>
+<p class="papierzeile"><b>Mach mit:</b> Zeichne dieses Dreieck auf dein Papier. Am Ende vergleichst du.</p>
+</article>
+<article class="seite" id="keins" data-aufgabe>
+<h2>Wann entsteht ein Dreieck?</h2>
+<div class="rahmen"><svg id="n1" role="img" aria-label="Die Strecke A B ist 8 Zentimeter lang. Um B liegt ein Bogen mit 3 Zentimetern Radius. Die Zirkelöffnung in A lässt sich einstellen."></svg></div>
+<p>Gegeben: <b>a = 3&nbsp;cm, c = 8&nbsp;cm</b>. Die Seite b darfst du dir aussuchen.</p>
+<div id="a-n1"></div>
+<div id="a-n2" hidden></div>
+</article>
+<article class="seite" id="sws" data-aufgabe>
+<h2>Zwei Seiten und der Winkel dazwischen</h2>
+<div class="rahmen"><svg id="s2" role="img" aria-label="Die Strecke A B ist 6 Zentimeter lang. An einer Ecke wird mit dem Geodreieck ein Winkel angetragen."></svg></div>
+<p>Gegeben: <b>b = 4&nbsp;cm, c = 6&nbsp;cm, α = 50°</b>. α heißt Alpha und ist der Winkel bei A.</p>
+<div id="a-s2"></div>
+</article>
+<article class="seite" id="wsw" data-aufgabe>
+<h2>Eine Seite und die zwei Winkel daran</h2>
+<div class="rahmen"><svg id="ws" role="img" aria-label="Die Strecke A B ist 6 Zentimeter lang. An beiden Enden wird ein Winkel angetragen."></svg></div>
+<p>Gegeben: <b>c = 6&nbsp;cm, α = 40°, β = 65°</b>. α ist der Winkel bei A, β der Winkel bei B.</p>
+<div id="a-ws"></div>
+<div id="a-ws2" hidden></div>
+</article>
+<article class="seite" id="ssw" data-aufgabe>
+<h2>Drei Angaben, zwei Dreiecke?</h2>
+<div class="rahmen"><svg id="sw" role="img" aria-label="Die Strecke A B ist 4 Zentimeter lang. In A ist ein Winkel von 35 Grad angetragen. Um B zieht der Zirkel einen Bogen."></svg></div>
+<p>Gegeben: <b>a = 3&nbsp;cm, c = 4&nbsp;cm, α = 35°</b>. Der Winkel liegt diesmal nicht zwischen den beiden Seiten.</p>
+<div id="a-sw"></div>
+</article>
+</section>
+
+<section data-titel="Anwenden" hidden>
+<article class="seite" id="hoehe" data-aufgabe>
+<h2>Drei Linien von C aus: Welche ist welche?</h2>
+<div class="rahmen"><svg id="h1" role="img" aria-label="Ein Dreieck A B C. Von C gehen drei Linien zur Seite c: Linie 1, Linie 2 und Linie 3."></svg></div>
+<p>Eine <b>Höhe</b> geht von einer Ecke zur Seite gegenüber und steht senkrecht darauf.</p>
+<div id="a-h1"></div>
+</article>
+<article class="seite" id="umkreis" data-aufgabe>
+<h2>Wohin muss der Brunnen, damit er von allen drei Häusern gleich weit weg ist?</h2>
+<div class="rahmen"><svg id="u1" role="img" aria-label="Drei Häuser stehen an den Punkten A, B und C. Gesucht ist ein Platz für einen Brunnen, der von allen drei Häusern gleich weit entfernt ist."></svg></div>
+<div id="a-u1"></div>
+</article>
+<article class="seite" id="inkreis" data-aufgabe>
+<h2>Wie passt der größte runde Teich in das Beet?</h2>
+<div class="rahmen"><svg id="i1" role="img" aria-label="Ein dreieckiges Beet A B C. Ein runder Teich soll so groß wie möglich hineinpassen."></svg></div>
+<p>Das Dreieck ABC ist ein Beet. In das Beet soll ein runder Teich, so groß wie möglich.</p>
+<div id="a-i1"></div>
+</article>
+<article class="seite" id="sechseck" data-aufgabe>
+<h2>Ein Sechseck, bei dem alle Seiten gleich lang sind</h2>
+<div class="rahmen"><svg id="x1" role="img" aria-label="Ein Kreis um M mit 3 Zentimetern Radius. Der Zirkel trägt den Radius auf dem Kreis ab."></svg></div>
+<div id="a-x1"></div>
+<div id="a-x2" hidden></div>
+</article>
+<article class="seite" id="spiegeln" data-aufgabe>
+<h2>Den Punkt P an der Geraden g spiegeln</h2>
+<div class="rahmen"><svg id="q1" role="img" aria-label="Eine schräge Gerade g mit den Punkten A und B darauf. Darüber liegt der Punkt P. Gesucht ist sein Spiegelpunkt."></svg></div>
+<p><b>Spiegeln</b> heißt: Faltest du das Blatt an der Geraden g, landet P genau auf seinem Spiegelpunkt. Den suchen wir. A und B sind zwei beliebige Punkte auf g.</p>
+<div id="a-q1"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s1" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Das Brett A B. Um A liegt ein großer Bogen, um B ein kleinerer. Die Linie durch die Schnittpunkte trifft das Brett rechts von der Mitte."></svg></div>
+<p>Der Professor hat jetzt einen großen Zirkel. Er sucht damit die Mitte vom Brett AB. Seine Linie liegt aber zu weit rechts.</p>
+<p class="kern">Tipp die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Wo ist die Mitte vom Brett wirklich?</h2>
+<div class="rahmen"><svg id="z1" role="img" aria-label="Das Brett A B von oben. Mit dem Zirkel wird seine Mitte gesucht."></svg></div>
+<div id="a-ende"></div>
+<div id="ende-danach" hidden>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase" id="blase-ende" role="status" hidden></p>
+<p class="kern">Geschafft. Die Wippe hält.</p>
+<ul>
+<li><b>Kreis:</b> alle Punkte, die gleich weit von M weg sind.</li>
+<li><b>Mittelsenkrechte:</b> gleich weit von zwei Punkten weg.</li>
+<li><b>Winkelhalbierende:</b> gleich weit von zwei Schenkeln weg.</li>
+<li><b>Lot:</b> der kürzeste Weg zu einer Geraden.</li>
+<li><b>Dreieck:</b> erst die Planfigur, dann zeichnen.</li>
+</ul>
+<p class="neben">Zum Weiterlesen: <a href="../kreis/">Kreis</a> · <a href="../dreieck-trapez/">Fläche vom Dreieck</a> · <a href="../winkel/">Winkel ausrechnen</a>. Zu Ortslinien und Thaleskreis kommt später eine eigene Lektion.</p>
+<!-- weiter --><p><strong>Darauf baut auf:</strong> <a href="../pythagoras/">Pythagoras</a></p><!-- /weiter -->
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</div>
+</article>
+</section>
+
+<!-- fragen --><p class="pruefung">Kam in der Abschlussprüfung dran: <a href="../pruefung-realschule/#gruppe-1">Realschule I</a>, <a href="../pruefung-realschule/#gruppe-2">Realschule II und III</a></p><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Wie halbiert man eine Strecke mit dem Zirkel?</h3>
+<p>Stell den Zirkel weiter als die halbe Strecke. Zieh mit derselben Öffnung einen Kreis um A und einen um B. Verbinde die zwei Schnittpunkte. Die Linie trifft die Strecke genau in der Mitte. <a href="#mitte-2">Schritt für Schritt</a></p>
+<h3>Wie halbiert man einen Winkel mit dem Zirkel?</h3>
+<p>Zieh einen Bogen um die Ecke, der beide Schenkel schneidet. Zieh um diese zwei Schnittpunkte Bögen mit gleicher Öffnung. Die Linie von der Ecke durch ihren Schnittpunkt halbiert den Winkel. <a href="#winkel-2">Schritt für Schritt</a></p>
+<h3>Wie konstruiert man ein Dreieck aus drei Seiten?</h3>
+<p>Zeichne eine Seite. Zieh um ihre Enden je einen Bogen, so weit wie die anderen beiden Seiten lang sind. Wo sich die Bögen schneiden, liegt die dritte Ecke. <a href="#sss">Schritt für Schritt</a></p>
+<h3>Wann gibt es kein Dreieck?</h3>
+<p>Wenn die beiden kürzeren Seiten zusammen nicht länger sind als die längste. Dann treffen sich die Bögen nicht. <a href="#keins">Schritt für Schritt</a></p>
+<h3>Wie zeichnet man den Umkreis von einem Dreieck?</h3>
+<p>Zeichne die Mittelsenkrechten von zwei Seiten. Ihr Schnittpunkt ist von allen drei Ecken gleich weit weg. Stich dort ein und öffne den Zirkel bis zu einer Ecke. <a href="#umkreis">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=d8f5d74f94"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=19cbcdf11b"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/konstruieren.js?v=b804f44a0f"></script>
+</body>
+</html>

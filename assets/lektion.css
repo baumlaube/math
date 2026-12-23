@@ -75,7 +75,7 @@ h1:focus,h2:focus{outline:none}
 .schritte .name{display:none}
 .schritte [aria-current]{border-color:var(--akzent);background:var(--akzent);color:var(--bg)}
 .schritte .fertig:not([aria-current]){background:var(--gutbg)}
-@media (min-width:52rem){.schritte .name{display:inline}.schritte li{flex:auto}.schritte button{padding:.3rem .5rem}}
+@media (min-width:52rem){.schritte ol{flex-wrap:wrap}.schritte .name{display:inline}.schritte li{flex:auto}.schritte button{padding:.3rem .5rem}}
 .punkte{display:flex;gap:.4rem;justify-content:center;min-height:.6rem;margin:.6rem 0 0}
 .punkte i{width:.6rem;height:.6rem;border-radius:50%;border:2px solid var(--leise)}
 .punkte .war{background:var(--leise)}.punkte .hier{background:var(--akzent);border-color:var(--akzent);width:1.5rem;border-radius:.4rem}

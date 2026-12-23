@@ -1,0 +1,31 @@
+/* Mit Zirkel und Geodreieck konstruieren */
+.t-h{fill:var(--gut)!important}
+.schritt{display:block;font-size:1rem;font-weight:600;color:var(--leise)}
+/* Baustelle: ein Schritt, darunter Regler oder Auswahl, darunter vor und zurück */
+.baustelle>p:first-child{margin-bottom:.5rem}
+.baustelle .knoepfe{margin:.7rem 0 0}
+.baustelle .werk .regler{margin:.2rem 0}
+.baustelle .werk .knoepfe{margin:.3rem 0 0}
+.baustelle button.vor{flex-direction:row-reverse}
+.baustelle button:disabled{opacity:.4;cursor:default}
+.wert{font-variant-numeric:tabular-nums;font-weight:700}
+svg.tippbar{cursor:pointer;touch-action:manipulation}
+svg .ziel:focus{outline:none}
+svg .ziel:focus-visible{stroke:var(--z);stroke-width:6}
+@media (prefers-reduced-motion:no-preference){svg .winkt{animation:winkt 1s ease-in-out infinite alternate}@keyframes winkt{from{stroke-width:4}to{stroke-width:11}}}
+.papierzeile{border-left:5px solid var(--akzent);padding:.1rem 0 .1rem .8rem}
+#wippe-1 .pfeil,#wippe-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
+#wippe-1 .ecke{left:auto;right:.3rem}
+.ohne-prof #wippe-1 .ecke{position:absolute;padding:0}
+#wippe-1 .zwischen{position:static;background:#1c1a17}
+#wippe-1 .zwischen strong{margin:.2rem 0}
+.zwischen p{max-width:24rem}
+#film-blase,#blase-ende{margin-left:auto;margin-right:1rem;min-width:13rem}
+.baustelle button:has(.symbol){display:inline-flex;align-items:center;justify-content:center;gap:.45rem}
+.baustelle .zur,.baustelle .noch{width:2.75rem;padding:.3rem}
+.baustelle .knoepfe{align-items:center}
+.baustelle .schluss:empty{display:none}
+/* Üben: Das Bild bekommt die ganze Breite, der Pfeil kommt nach der dritten Aufgabe darunter */
+#ueben .rahmen{display:block}
+#ueben .rahmen>.pfeil{margin:.3rem .4rem .4rem auto}
+#ueben .rahmen>.pfeil:not(.bereit){display:none}
