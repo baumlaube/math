@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skalarprodukt einfach erklärt: Stehen zwei Vektoren senkrecht?</title>
+<meta name="description" content="Mit Vektoren rechnen: Skalarprodukt, rechter Winkel, Winkel zwischen zwei Vektoren, fehlende Koordinate, Zahl mal Vektor. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/vektoren-rechnen/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Mit Vektoren rechnen: Stehen diese zwei Stäbe senkrecht?">
+<meta property="og:description" content="Mit Vektoren rechnen: Skalarprodukt, rechter Winkel, Winkel zwischen zwei Vektoren, fehlende Koordinate, Zahl mal Vektor. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/vektoren-rechnen/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/vektoren-rechnen.jpg?v=412241d8">
+<meta property="og:image:alt" content="Stehen diese zwei Stäbe senkrecht? Szene mit Professor Daumen aus der Lektion Mit Vektoren rechnen.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="../assets/lektion.css?v=b6de40dcd2">
+<link rel="stylesheet" href="../assets/vektoren-rechnen.css?v=f7fcc9179f">
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Mit Vektoren rechnen","alternateName":"Stehen diese zwei Stäbe senkrecht?","description":"Mit Vektoren rechnen: Skalarprodukt, rechter Winkel, Winkel zwischen zwei Vektoren, fehlende Koordinate, Zahl mal Vektor. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/vektoren-rechnen/","image":"https://mathe.herrseibert.de/assets/teilen/vektoren-rechnen.jpg?v=412241d8","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT50M","about":{"@type":"Thing","name":"Mit Vektoren rechnen"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 10","typicalAgeRange":"15-16"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Mit Vektoren rechnen</a></li><li aria-current="page" id="pfad-hier">Drachen</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Drachen" hidden>
+<article class="seite film" id="drachen-1" data-aufgabe>
+<h1>Stehen diese zwei Stäbe senkrecht?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="b-drachen" class="nur-stab hell" role="img" aria-label="Der Bauplan vom Drachen auf Kästchenpapier. Zwei Stäbe kreuzen sich im Punkt K. Der grüne Pfeil a geht von K zum rechten Flügel, der lila Pfeil b von K zur Spitze vom Drachen. Daneben steht der Professor, eingewickelt in Schnur."></svg>
+<div class="film-ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Der Drachen fliegt nur im Kreis. Die Stäbe sollten im rechten Winkel stehen, also 90°.<strong>Stehen diese zwei Stäbe senkrecht?</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Der Professor hat einen Drachen gebaut. Die zwei Stäbe sollten senkrecht zueinander stehen.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Der Drachen vom Professor fliegt nur im Kreis. Die zwei Stäbe sollten senkrecht zueinander stehen, also im <a href="../winkel/">rechten Winkel</a>: 90°.</p>
+<div id="a-drachen-1" class="nur-stab"></div>
+<div id="drachen-zahlen" hidden><p class="nur-stab">Mit <a href="../vektoren/">Vektoren</a> kann man es ausrechnen. Dafür brauchst du beide Stäbe als Zahlen. Vom Punkt K aus ist <span data-v="a" class="ta"></span> = <span data-spalte="3 1"></span>.</p></div>
+<div id="a-drachen" class="nur-stab"></div>
+</article>
+</section>
+
+<section data-titel="Senkrecht?" hidden>
+<article class="seite" id="dreh-1" data-aufgabe>
+<h2>Welche Zahl kommt heraus, wenn zwei Pfeile senkrecht stehen?</h2>
+<div class="rahmen"><svg id="b-dreh" role="img" aria-label="Zwei Pfeile gehen vom selben Punkt aus. Der grüne Pfeil a liegt fest. Der lila Pfeil b lässt sich drehen. Darunter steht eine Rechnung und ein Zahlenstrahl, auf dem das Ergebnis mitläuft."></svg></div>
+<p>Unter den Pfeilen stehen beide Vektoren als Spalten. Darunter läuft eine Rechnung mit: <span class="t1">obere Zahl mal obere Zahl</span> plus <span class="t3">untere Zahl mal untere Zahl</span>. Das Zeichen ≈ heißt: gerundet.</p>
+<div id="a-dreh"></div>
+<div id="merke-dreh" hidden><div class="merke"><p>Stehen die Pfeile senkrecht, kommt 0 heraus.</p></div></div>
+</article>
+<article class="seite" id="warum-1" data-aufgabe>
+<h2>Warum kommt in der Rechnung bei 90° genau 0 heraus?</h2>
+<div class="rahmen"><svg id="b-warum" role="img" aria-label="Der Pfeil a geht vom Punkt O aus 3 nach rechts und 2 nach oben. Gesucht ist der Pfeil nach einer Vierteldrehung nach links."></svg></div>
+<p>Dreh den Pfeil <span data-v="a" class="ta"></span> = <span data-spalte="3 2"></span> um O, eine Vierteldrehung nach links. Das sind 90°. Die beiden Wege, <span class="t1">3 nach rechts</span> und <span class="t3">2 nach oben</span>, drehen sich mit.</p>
+<div id="a-warum"></div>
+<div id="merke-warum" hidden><p>Die Vierteldrehung vertauscht die beiden Zahlen, und eine bekommt ein anderes Vorzeichen. Darum entsteht zweimal dieselbe Zahl, einmal mit Minus. Zusammen ist das 0. Ist ein Pfeil länger, werden beide Teile gleich viel größer. Es bleibt 0.</p></div>
+</article>
+<article class="seite" id="name-1" data-aufgabe>
+<h2>Die Rechnung heißt Skalarprodukt</h2>
+<div class="rahmen"><svg id="b-name" role="img" aria-label="Die Vektoren a und b nebeneinander. Oben stehen 2 und 3, unten stehen 5 und 1."></svg></div>
+<p>„Skalar“ ist ein anderes Wort für eine einfache Zahl. „Produkt“ heißt: Es wird malgenommen. Heraus kommt also <b>eine Zahl, kein Vektor</b>.</p>
+<div class="merke satz"><p id="satz-sp"></p></div>
+<p>Oben im Vektor steht x, unten steht y. x<sub>a</sub> ist also die obere Zahl von a, y<sub>b</sub> die untere Zahl von b.</p>
+<p>Das Zeichen <span data-od></span> liest man „Skalarprodukt mit“. In manchen Büchern steht dafür ein einfacher Malpunkt.</p>
+<div id="a-name"></div>
+</article>
+<article class="seite" id="kreuz-1" data-aufgabe>
+<h2>Geradeaus oder über Kreuz?</h2>
+<div class="rahmen"><svg id="b-kreuz" role="img" aria-label="Die Vektoren a und b nebeneinander. Oben stehen 6 und minus 2, unten stehen 4 und 3."></svg></div>
+<p>Mit zwei Vektoren kannst du zwei verschiedene Sachen ausrechnen: die <a href="../vektoren/#flaeche-2">Fläche vom Parallelogramm</a> und das Skalarprodukt. Beides wird leicht verwechselt.</p>
+<p>Die Fläche rechnest du <b>über Kreuz</b>, also oben mal unten. Bei <span data-spalte="2 5"></span> und <span data-spalte="3 1"></span> ist das <span class="nowrap">2 · 1 − 5 · 3</span>. <b>Geradeaus</b> heißt: oben mal oben und unten mal unten.</p>
+<div id="a-kreuz"></div>
+<div id="merke-kreuz" hidden><div class="merke"><p>Winkel: geradeaus und plus.</p><p>Fläche: über Kreuz und minus.</p></div></div>
+</article>
+<article class="seite" id="test-1" data-aufgabe>
+<h2>Welche Vektoren stehen senkrecht auf a?</h2>
+<div class="rahmen"><svg id="b-test" role="img" aria-label="Kästchenpapier mit dem Pfeil a: 4 nach rechts, 2 nach unten."></svg></div>
+<p class="rechnung"><span data-v="a" class="ta"></span> = <span data-spalte="4 -2"></span></p>
+<div id="a-test"></div>
+</article>
+<article class="seite" id="stab-1" data-aufgabe>
+<h2>Stehen die zwei Stäbe vom Drachen senkrecht?</h2>
+<div class="rahmen"><svg id="b-stab" class="hell" role="img" aria-label="Der Bauplan vom Drachen. Zwei Stäbe kreuzen sich im Punkt K. Pfeil a: 3 nach rechts, 1 nach oben. Pfeil b: 2 nach links, 5 nach oben."></svg></div>
+<p>Jetzt kannst du es ausrechnen: <span class="nowrap"><span data-v="a" class="ta"></span> = <span data-spalte="3 1"></span></span> und <span class="nowrap"><span data-v="b" class="tb"></span> = <span data-spalte="-2 5"></span></span></p>
+<div id="a-stab"></div>
+</article>
+</section>
+
+<section data-titel="Vorzeichen" hidden>
+<article class="seite" id="vorz-1" data-aufgabe>
+<h2>Was verrät das Vorzeichen vom Skalarprodukt?</h2>
+<div class="rahmen"><svg id="b-vorz" role="img" aria-label="Zwei Pfeile gehen vom selben Punkt aus. Der Pfeil b lässt sich drehen. Darunter läuft das Skalarprodukt auf einem Zahlenstrahl mit."></svg></div>
+<div id="a-vorz"></div>
+<div id="merke-vorz" hidden><div class="merke"><ul class="dreimal"><li>größer als 0: spitz, unter 90°</li><li>genau 0: rechter Winkel, 90°</li><li>kleiner als 0: stumpf, über 90°</li></ul></div></div>
+<div id="a-vorz-3" hidden></div>
+</article>
+<article class="seite" id="ecke-1" data-aufgabe>
+<h2>Ist der Winkel bei B spitz oder stumpf?</h2>
+<div class="rahmen"><svg id="b-ecke" role="img" aria-label="Das Dreieck ABC mit A(−3|1), B(3|−2) und C(4|4). Der Winkel bei B ist markiert."></svg></div>
+<p>Spitz heißt kleiner als 90°, stumpf heißt größer als 90°. Für das Skalarprodukt brauchst du zwei Pfeile. Auch hier müssen beide am selben Punkt anfangen.</p>
+<div id="a-ecke"></div>
+</article>
+</section>
+
+<section data-titel="Winkel" hidden>
+<article class="seite" id="cos-1" data-aufgabe>
+<h2>Wie kommt man vom Skalarprodukt zum Winkel?</h2>
+<div class="rahmen"><svg id="b-cos" role="img" aria-label="Zwei Bilder mit je zwei Pfeilen. Der Winkel dazwischen ist beide Male 60 Grad. Pfeil a ist immer 5 lang. Links ist b 2 lang und das Skalarprodukt 5, rechts ist b 5 lang und das Skalarprodukt 12,5."></svg></div>
+<p>Beide Male ist der Winkel 60° und a ist 5&nbsp;LE lang. LE heißt Längeneinheit, das ist hier ein Kästchen. Rechts ist b länger. Darum ist das Skalarprodukt größer, obwohl der Winkel gleich ist. Damit die Länge keine Rolle mehr spielt, teilen wir durch beide Längen.</p>
+<div id="a-cos"></div>
+<div id="merke-cos" hidden><div class="merke satz"><p id="satz-cos"></p></div><p>φ (sprich „fi“) ist der Winkel zwischen den beiden Pfeilen. Die Striche links und rechts heißen „Länge von“. Den Kosinus kennst du aus <a href="../sinus/">Sinus, Kosinus, Tangens</a>.</p></div>
+</article>
+<article class="seite" id="heft-w">
+<h2>So steht es im Heft: Winkel zwischen zwei Vektoren</h2>
+<div class="rahmen"><svg id="b-hw" role="img" aria-label="Pfeil a geht 3 nach rechts und 4 nach oben, Pfeil b geht 12 nach rechts und 5 nach oben. Dazwischen liegt der Winkel φ."></svg></div>
+<div class="merke satz"><p id="satz-cos2"></p></div>
+<p>φ (sprich „fi“) ist der Winkel zwischen a und b. <span class="nowrap">|<span data-v="a" class="ta"></span>|</span> heißt „Länge von a“.</p>
+<p>Gegeben: <span class="nowrap"><span data-v="a" class="ta"></span> = <span data-spalte="3 4"></span></span> und <span class="nowrap"><span data-v="b" class="tb"></span> = <span data-spalte="12 5"></span></span>. Gesucht: φ.</p>
+<div class="tafel" id="heft-winkel"></div>
+</article>
+<article class="seite" id="winkel-1" data-aufgabe>
+<h2>Jetzt du: Wie groß ist der Winkel φ?</h2>
+<div class="rahmen"><svg id="b-win" role="img" aria-label="Pfeil a geht 4 nach rechts und 3 nach unten, Pfeil b geht 5 nach rechts und 12 nach oben. Dazwischen liegt der Winkel φ."></svg></div>
+<p class="rechnung"><span class="nowrap"><span data-v="a" class="ta"></span> = <span data-spalte="4 -3"></span></span>&ensp;<span class="nowrap"><span data-v="b" class="tb"></span> = <span data-spalte="5 12"></span></span></p>
+<p>Ist das Skalarprodukt negativ, wird auch cos φ negativ. Dann ist der Winkel stumpf. Im rechtwinkligen Dreieck kam das nicht vor, aber dein Taschenrechner kann es.</p>
+<div id="a-win"></div>
+</article>
+<article class="seite" id="namen-1" data-aufgabe>
+<h2>Und wenn auf dem Blatt nur Punkte stehen?</h2>
+<div class="rahmen"><svg id="b-namen" role="img" aria-label="Das Dreieck PQR mit P(−2|−1), Q(4|1) und R(1|5)."></svg></div>
+<p>Auf dem Aufgabenblatt steht: Gegeben ist das Dreieck PQR mit P(−2|−1), Q(4|1) und R(1|5). Berechne den Winkel ∢RQP.</p>
+<p>In der Formel stehen aber <span data-v="a" class="ta"></span> und <span data-v="b" class="tb"></span>. Die musst du dir selbst machen.</p>
+<div id="a-namen-1"></div>
+<div id="merke-namen" hidden><div class="merke"><p>Der mittlere Buchstabe ist die Ecke mit dem Winkel. Dort fangen beide Vektoren an.</p></div></div>
+<div id="a-namen"></div>
+</article>
+</section>
+
+<section data-titel="x gesucht" hidden>
+<article class="seite" id="x-1" data-aufgabe>
+<h2>Welche Zahl fehlt, damit ein rechter Winkel entsteht?</h2>
+<div class="tafel"><svg id="b-hx" role="img" aria-label="Pfeil a geht 4 nach rechts und 2 nach oben. Pfeil b geht x zur Seite und 6 nach unten. Dazwischen soll ein rechter Winkel sein."></svg><div id="heft-x"></div></div>
+<p class="kern">Jetzt du: Welche Zahl gehört für y hin?</p>
+<div class="rahmen"><svg id="b-x" role="img" aria-label="Pfeil a geht 3 nach links und 6 nach oben. Pfeil b geht 10 nach rechts, seine Höhe y ist unbekannt. Die Spitze liegt irgendwo auf einer gestrichelten Linie."></svg></div>
+<p class="rechnung"><span class="nowrap"><span data-v="a" class="ta"></span> = <span data-spalte="-3 6"></span></span>&ensp;<span class="nowrap"><span data-v="b" class="tb"></span> = <span id="sp-y"></span></span></p>
+<div id="a-x"></div>
+</article>
+<article class="seite" id="cn-1" data-aufgabe>
+<h2>Der Punkt C wandert. Wann ist der Winkel bei A genau 90°?</h2>
+<div class="rahmen"><svg id="b-cn1" role="img" aria-label="Ein Dreieck mit den festen Ecken A(−2|−2) und B(4|1). Die Ecke C liegt auf einer waagrechten Linie in Höhe 4 und lässt sich verschieben. Darunter läuft das Skalarprodukt mit."></svg></div>
+<p>A(−2|−2) und B(4|1) bleiben fest. C liegt immer bei y = 4. Wo genau, das sagt x: <span class="nowrap">C(x|4)</span>. Für jedes x entsteht ein anderes Dreieck. Auf Aufgabenblättern steht darum oft C<sub>n</sub> statt C.</p>
+<div id="a-cn1"></div>
+</article>
+<article class="seite" id="cn-2" data-aufgabe>
+<h2>Für welches x ist der Winkel bei A genau 90°?</h2>
+<div class="rahmen"><svg id="b-cn2" role="img" aria-label="Ein Dreieck mit den festen Ecken A(−3|−2) und B(3|0). Die Ecke C liegt auf der Geraden g mit der Gleichung y gleich 0,5 x plus 3."></svg></div>
+<p>Diesmal ohne Regler. A(−3|−2) und B(3|0) sind fest. C wandert auf der <a href="../geradengleichung/">Geraden</a> g mit y&nbsp;=&nbsp;0,5x&nbsp;+&nbsp;3. y sagt, wie hoch C liegt. Also ist <span class="nowrap">C(x|0,5x + 3)</span>.</p>
+<div id="a-cn2"></div>
+</article>
+<article class="seite" id="steig-1" data-aufgabe>
+<h2>Welche Steigung hat eine Gerade, die senkrecht auf p steht?</h2>
+<div class="rahmen"><svg id="b-steig" role="img" aria-label="Die Gerade p im Koordinatensystem mit einer Stufe: 2 nach rechts, 1 nach oben."></svg></div>
+<p>Die Gerade p hat die Steigung ½: 2 nach rechts, 1 nach oben. Als Vektor ist das <span data-spalte="2 1"></span>. Die Gerade h soll senkrecht auf p stehen. Wie Steigungen gehen, steht in <a href="../geradengleichung/">Geradengleichung</a>.</p>
+<div id="a-steig"></div>
+<div id="merke-steig" hidden><div class="merke satz"><p>m₁ · m₂ = −1</p></div><p>m₁ und m₂ sind die Steigungen von zwei Geraden, die senkrecht aufeinander stehen. Hier war das: ½ · (−2) = −1. Liegt eine der beiden Geraden waagrecht, geht die Formel nicht.</p></div>
+<div id="a-steig-4" hidden></div>
+</article>
+</section>
+
+<section data-titel="Länger, kürzer" hidden>
+<article class="seite" id="mal-1" data-aufgabe>
+<h2>Wie sieht der Stab aus, wenn er 4-mal so lang wird?</h2>
+<div class="rahmen"><svg id="b-mal" role="img" aria-label="Kästchenpapier mit dem Pfeil a: 3 nach rechts, 1 nach oben."></svg></div>
+<p>Der Professor plant schon einen größeren Drachen. Der Stab <span data-v="a" class="ta"></span> = <span data-spalte="3 1"></span> soll 4-mal so lang werden und die Richtung behalten.</p>
+<div id="a-mal"></div>
+<div id="merke-mal" hidden><div class="merke"><p>Zahl mal Vektor: Nimm beide Zahlen mal. Ein Minus davor dreht den Pfeil um.</p></div></div>
+</article>
+<article class="seite" id="teil-1" data-aufgabe>
+<h2>Wo kommt das Loch in den Stab?</h2>
+<div class="rahmen"><svg id="b-teil" role="img" aria-label="Ein Stab von A(−6|−3) nach B(6|5) im Koordinatensystem ohne Kästchen."></svg></div>
+<p>Der Stab geht von A(−6|−3) nach B(6|5). Von A aus soll nach einem Viertel vom Weg ein Loch T gebohrt werden.</p>
+<div id="a-teil"></div>
+</article>
+<article class="seite" id="streck-1" data-aufgabe>
+<h2>Wo landet A, wenn alle Seiten vom Dreieck doppelt so lang werden?</h2>
+<div class="rahmen"><svg id="b-streck" role="img" aria-label="Ein Punkt Z(−5|−3) und ein kleines Dreieck mit den Ecken A(−1|−2), B(−2|0) und C(−4|−1)."></svg></div>
+<p>Jede Ecke wandert von Z(−5|−3) aus auf einer geraden Linie, bis sie doppelt so weit von Z weg ist wie vorher. Das heißt <b>zentrische Streckung</b> mit dem Zentrum Z und dem Streckfaktor k&nbsp;=&nbsp;2. Du kennst sie vielleicht aus <a href="../aehnlichkeit/">Ähnlichkeit</a>. Auch jede Seite wird dabei doppelt so lang wie vorher.</p>
+<div id="a-streck"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="b-ueben" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="b-erw" class="hell" role="img" aria-label="Der Bauplan vom Drachen. Der Professor hat die Spitze vom Drachen nach unten gebaut, 6 Kästchen unter dem Punkt K."></svg></div>
+<p>Der Professor will den Drachen reparieren. Stab <span data-v="a" class="ta"></span> bleibt, wie er ist. Die Spitze von Stab <span data-v="b" class="tb"></span> soll 2 Kästchen links von K bleiben, aber auf eine neue Höhe y kommen. y zählt ab K: nach oben plus, nach unten minus. Dann sollen die Stäbe senkrecht stehen.</p>
+<p class="kern">Das Bild zeigt sein falsches Ergebnis. Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="ende" data-aufgabe>
+<h2 id="ende-titel">Auf welche Höhe kommt die Spitze vom Drachen?</h2>
+<div class="rahmen"><svg id="b-ende" class="hell" role="img" aria-label="Der Bauplan vom Drachen. Die Spitze vom Drachen liegt 2 Kästchen links von K auf einer gestrichelten Linie, die nach oben und nach unten geht. Ihre Höhe y über K ist gesucht."></svg></div>
+<p id="ende-text">Der Professor hat y&nbsp;=&nbsp;−6 ausgerechnet. Das ist falsch. y ist die Höhe ab K. Rechne du: <span class="nowrap"><span data-v="a" class="ta"></span> = <span data-spalte="3 1"></span></span> und <span class="nowrap"><span data-v="b" class="tb"></span> = <span id="sp-y2"></span></span> sollen senkrecht stehen.</p>
+<div id="a-ende"></div>
+<div id="ende-rest" hidden>
+<p class="blase links" id="blase-ende" role="status"></p>
+<p>Ein einziges Kästchen hat gefehlt. Mit dem Auge war das nicht zu sehen, mit dem Skalarprodukt schon.</p>
+<p class="kern">Das nimmst du mit:</p>
+<div class="merke"><ul class="kurz" id="kurz"></ul></div>
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</div>
+</article>
+</section>
+
+<!-- fragen --><p class="pruefung">Kam in der Abschlussprüfung dran: <a href="../pruefung-realschule/#gruppe-1">Realschule I</a>, <a href="../pruefung-realschule/#gruppe-2">Realschule II und III</a></p><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Was ist das Skalarprodukt einfach erklärt?</h3>
+<p>Du rechnest oben mal oben plus unten mal unten. Heraus kommt eine Zahl, kein Vektor. An ihr siehst du, wie die zwei Vektoren zueinander stehen. <a href="#name-1">Schritt für Schritt</a></p>
+<h3>Wann stehen zwei Vektoren senkrecht aufeinander?</h3>
+<p>Wenn ihr Skalarprodukt 0 ist. Beispiel: 4 · 1 + (−2) · 2 = 0, also stehen sie senkrecht. <a href="#test-1">Schritt für Schritt</a></p>
+<h3>Wie berechnet man den Winkel zwischen zwei Vektoren?</h3>
+<p>Teile das Skalarprodukt durch beide Längen. Das ist der Kosinus vom Winkel. Mit der Taste cos⁻¹ bekommst du den Winkel. <a href="#heft-w">Schritt für Schritt</a></p>
+<h3>Was bedeutet ein negatives Skalarprodukt?</h3>
+<p>Der Winkel zwischen den Vektoren ist stumpf, also größer als 90°. Ist es positiv, ist der Winkel kleiner als 90°. <a href="#vorz-1">Schritt für Schritt</a></p>
+<h3>Wie findet man x, damit ein rechter Winkel entsteht?</h3>
+<p>Schreib das Skalarprodukt mit x auf und setz es gleich 0. Dann löst du die Gleichung. <a href="#x-1">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=d8f5d74f94"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=19cbcdf11b"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/vektoren-rechnen.js?v=69b17bc3ad"></script>
+</body>
+</html>
