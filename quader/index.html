@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quader und Würfel: Volumen, Oberfläche und Netz einfach erklärt</title>
+<meta name="description" content="Quader und Würfel verstehen: Netze falten, Volumen Schicht für Schicht, Oberfläche aus dem Netz, Aquarium in Litern. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/quader/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Quader und Würfel: Wie viel Sand passt in den Sandkasten?">
+<meta property="og:description" content="Quader und Würfel verstehen: Netze falten, Volumen Schicht für Schicht, Oberfläche aus dem Netz, Aquarium in Litern. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/quader/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/quader.jpg?v=8c6cc6cd">
+<meta property="og:image:alt" content="Wie viel Sand passt in den Sandkasten? Szene mit Professor Daumen aus der Lektion Quader.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="../assets/lektion.css?v=b6de40dcd2">
+<link rel="stylesheet" href="../assets/quader.css?v=6352fca589">
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Quader","alternateName":"Wie viel Sand passt in den Sandkasten?","description":"Quader und Würfel verstehen: Netze falten, Volumen Schicht für Schicht, Oberfläche aus dem Netz, Aquarium in Litern. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/quader/","image":"https://mathe.herrseibert.de/assets/teilen/quader.jpg?v=8c6cc6cd","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT50M","about":{"@type":"Thing","name":"Quader"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 6","typicalAgeRange":"11-12"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Quader und Würfel</a></li><li aria-current="page" id="pfad-hier">Der Sandkasten</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Der Sandkasten" hidden>
+<article class="seite film" id="sand-1" data-aufgabe>
+<h1>Wie viel Sand passt in den Sandkasten?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="s1" class="nur-stab" role="img" aria-label="Ein Sandkasten, 3 Meter lang, 2 Meter breit, 0,5 Meter hoch. Darauf liegt ein großer Berg Sand. Professor Daumen steckt bis zum Hals darin."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Der Professor hat 5,5 m³ (Kubikmeter) Sand bestellt. Das ist zu viel.<strong>Wie viel Sand passt wirklich hinein?</strong>Gleich findest du es heraus.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Professor Daumen bestellt Sand für seinen Sandkasten. Der Kasten ist 3 m lang, 2 m breit und 0,5 m hoch.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Schaufle Sand weg, bis der Kasten genau bis zum Rand voll ist.</p>
+<label class="regler nur-stab"><span class="nur-vorlesen">Sand im Kasten</span><input type="range" id="schaufel" min="2" max="5.5" step="0.05" value="5.5"><span class="enden"><span>weniger Sand</span><span>mehr Sand</span></span></label>
+<div class="antwort nur-stab" id="schaufel-text" role="status"></div>
+<p class="nur-stab">Der Professor hat 3 + 2 + 0,5 = 5,5 gerechnet und 5,5 m³ (Kubikmeter) Sand bestellt. Das war zu viel. Der Sand ging ihm bis zum Hals.</p>
+<p class="nur-stab neben">1 m³ ist so viel, wie in einen Würfel passt, der 1 m lang, 1 m breit und 1 m hoch ist.</p>
+</article>
+</section>
+
+<section data-titel="Körper" hidden>
+<article class="seite" id="koerper" data-aufgabe>
+<h2>Welches Ding hat welche Form?</h2>
+<div class="rahmen"><div class="dinge" id="d-k"></div></div>
+<p>Solche Formen heißen in Mathe <strong>Körper</strong>. Auf den Tasten steht, woran du jeden Körper erkennst.</p>
+<div id="a-k"></div>
+</article>
+<article class="seite" id="ecken" data-aufgabe>
+<h2>Wie viele Ecken, Kanten und Flächen hat ein Quader?</h2>
+<div class="rahmen"><svg id="k1" role="img" aria-label="Ein Quader aus Glas. Die Kanten hinten sind gestrichelt."></svg></div>
+<p>Der Quader ist aus Glas. Was du sonst nicht sehen würdest, ist gestrichelt. Tipp im Bild an, was du schon gezählt hast.</p><p class="neben">Ecke = Spitze. Kante = Strich zwischen zwei Ecken. Fläche = glatte Seite, wie die Wand von einem Zimmer.</p>
+<div id="a-e"></div>
+<div class="merke" id="m-e" hidden><p>Quader und Würfel: 8 Ecken, 12 Kanten, 6 Flächen.</p></div>
+</article>
+</section>
+
+<section data-titel="Netze" hidden>
+<article class="seite" id="netz-1" data-aufgabe>
+<h2>Welche Fläche wird der Deckel?</h2>
+<div class="rahmen"><svg id="n1" role="img" aria-label="Ein Netz aus sechs Rechtecken mit den Buchstaben A bis E und dem Boden. Eines ist der Boden."></svg></div>
+<label class="regler"><span class="nur-vorlesen">Netz falten</span><input type="range" id="n1-r" min="0" max="1" step="0.01" value="0"><span class="enden"><span>flach</span><span>zugefaltet</span></span></label><p>Schneidet man eine Schachtel an einigen Kanten auf und klappt sie flach, bekommt man ein <strong>Netz</strong>. Mit dem Regler faltest du es wieder zu. Der Boden bleibt liegen.</p>
+<div id="a-n1"></div>
+</article>
+<article class="seite" id="netz-2" data-aufgabe>
+<h2>Welche Figur ist ein Würfelnetz?</h2>
+<div class="rahmen"><svg id="n2" role="img" aria-label="Eine Figur aus sechs gleichen Quadraten. Ein Quadrat ist der Boden."></svg></div>
+<p>Jede Figur hat 6 gleiche Quadrate. Ein <strong>Würfelnetz</strong> ist sie nur, wenn beim Falten ein Würfel daraus wird. Falte im Kopf, dann faltet das Bild.</p>
+<div id="a-n2"></div>
+</article>
+<article class="seite" id="netz-3" data-aufgabe>
+<h2>Welche Flächen liegen sich am Würfel gegenüber?</h2>
+<div class="rahmen"><svg id="n3" role="img" aria-label="Ein Würfelnetz mit den Buchstaben A bis F. A, B, C und D liegen in einer Reihe. E liegt über A, F liegt unter C."></svg></div>
+<p>Beim Würfel liegt jeder Fläche genau eine andere gegenüber, zum Beispiel dem Boden der Deckel. Es gibt also 3 Paare.</p>
+<div id="a-n3"></div>
+<div class="merke" id="m-n3" hidden><p>Liegen drei Flächen gerade nebeneinander, dann liegen sich die erste und die dritte am fertigen Würfel gegenüber.</p></div>
+</article>
+</section>
+
+<section data-titel="Volumen" hidden>
+<article class="seite" id="schicht" data-aufgabe>
+<h2>Wie viele kleine Würfel passen in die Kiste?</h2>
+<div class="rahmen"><svg id="v1" role="img" aria-label="Eine Kiste aus Glas, 5 Zentimeter lang, 3 Zentimeter breit, 4 Zentimeter hoch. Vorne links liegt ein kleiner Würfel."></svg></div>
+<div class="knoepfe"><button type="button" id="v1-mehr">Einen Würfel dazulegen</button></div><p>Jeder kleine Würfel ist 1 cm lang, 1 cm breit und 1 cm hoch. Er ist 1 cm³ groß. Das liest man „ein Kubikzentimeter“.</p>
+<div id="a-v1"></div>
+</article>
+<article class="seite" id="formel">
+<h2>Volumen: Länge mal Breite mal Höhe</h2>
+<div class="rahmen"><svg id="v2" role="img" aria-label="Die Kiste ist voll. Die unterste Schicht ist gelb, sie hat 15 Würfel. Es sind 4 Schichten."></svg></div>
+<p>Wie viel in einen Körper passt, heißt <strong>Volumen</strong> (V) oder Rauminhalt.</p>
+<p>In der untersten Schicht (gelb) liegen <b class="fl">5</b> · <b class="fb">3</b> = 15 Würfel. Es sind <b class="fh">4</b> solche Schichten. Also passen 15 · 4 = 60 Würfel hinein. Jeder Würfel ist 1 cm³ groß. Also ist <span class="nb">V = 60 cm³</span>.</p>
+<div class="merke satz"><p>V = <span class="fl">Länge</span> · <span class="fb">Breite</span> · <span class="fh">Höhe</span></p><p class="kurz">V = <span class="fl">a</span> · <span class="fb">b</span> · <span class="fh">c</span></p></div>
+<p>a, b und c stehen für die drei Kanten: Länge, Breite und Höhe.</p>
+<p>Beim Würfel sind alle Kanten gleich lang: <span class="nb">V = a · a · a</span>. Das schreibt man kurz a³.</p>
+<h3>So steht es im Heft</h3><p>Ein Quader ist 8 cm lang, 5 cm breit und 2 cm hoch.</p>
+<div class="tafel"><svg id="v2h" role="img" aria-label="Ein Quader, 8 Zentimeter lang, 5 Zentimeter breit, 2 Zentimeter hoch."></svg><div id="h-1"></div></div>
+
+</article>
+<article class="seite" id="volumen" data-aufgabe>
+<h2>Welches Volumen hat der Körper?</h2>
+<div class="rahmen"><svg id="v3" role="img" aria-label="Ein Quader, 9 Zentimeter lang, 4 Zentimeter breit, 3 Zentimeter hoch."></svg></div>
+<p class="kern">V = <span class="fl">Länge</span> · <span class="fb">Breite</span> · <span class="fh">Höhe</span></p>
+<div id="a-v3"></div>
+</article>
+<article class="seite" id="verdeckt" data-aufgabe>
+<h2>Wie viele Würfel sind das?</h2>
+<div class="rahmen"><svg id="v4" role="img" aria-label="Ein Bauwerk aus gleich großen Würfeln, hinten höher als vorne."></svg></div>
+<p>Kein Würfel schwebt und nirgends ist ein Loch: Unter jedem Würfel liegen weitere Würfel, bis zum Boden. Hinter dem Bauwerk steht nichts mehr.</p>
+<div id="a-v4"></div>
+</article>
+<article class="seite" id="buchstaben" data-aufgabe>
+<h2>Und wenn andere Buchstaben dranstehen?</h2>
+<div class="rahmen"><svg id="v5" role="img" aria-label="Ein Quader. An vier Kanten steht eine Länge: r gleich 7 Zentimeter, s gleich 7 Zentimeter, t gleich 3 Zentimeter, u gleich 2 Zentimeter."></svg></div>
+<p>Auf Aufgabenblättern stehen manchmal andere Buchstaben als in der Formel. Manchmal stehen auch mehr Zahlen da, als du brauchst. Hier sind es vier.</p>
+<div id="a-v5"></div>
+<div class="merke" id="m-v5" hidden><p>Nimm drei Kanten mal: eine nach rechts, eine nach hinten, eine nach oben. Wie sie heißen, ist egal.</p></div>
+</article>
+</section>
+
+<section data-titel="Oberfläche" hidden>
+<article class="seite" id="papier" data-aufgabe>
+<h2>Wie viel Papier braucht das Paket?</h2>
+<div class="rahmen"><svg id="o1" role="img" aria-label="Ein Paket, 5 Zentimeter lang, 3 Zentimeter breit, 2 Zentimeter hoch."></svg></div>
+<label class="regler"><span class="nur-vorlesen">Paket aufklappen</span><input type="range" id="o1-r" min="0" max="1" step="0.01" value="0"><span class="enden"><span>zu</span><span>aufgeklappt</span></span></label><p>Das Papier soll genau alle 6 Flächen bedecken, ohne Rand zum Kleben. Klapp das Paket mit dem Regler auf. Dann siehst du alle Flächen.</p>
+<div id="a-o1"></div>
+</article>
+<article class="seite" id="ober-formel">
+<h2>Oberfläche: alle 6 Flächen zusammen</h2>
+<div class="rahmen"><svg id="o2" role="img" aria-label="Das Netz vom Paket. Auf den Flächen steht: zweimal 5 mal 3 gleich 15, zweimal 5 mal 2 gleich 10, zweimal 3 mal 2 gleich 6."></svg></div>
+<p>Alle Flächen außen zusammen heißen <strong>Oberfläche</strong> (O). Gegenüber liegt immer eine gleich große Fläche. Darum rechnest du drei Flächen aus und nimmst sie mal 2.</p>
+<p>Beim Paket: <span class="nb">O = 2 · (15 + 10 + 6)</span></p>
+<p>Rechne zuerst aus, was in der Klammer steht: <span class="nb">15 + 10 + 6 = 31</span>. Das sind drei Flächen. Dann nimmst du mal 2: <span class="nb">2 · 31 = 62</span>. Also ist <span class="nb">O = 62 cm²</span>.</p>
+<div class="merke"><p>O = 2 · (<span class="nb"><span class="fl">Länge</span> · <span class="fb">Breite</span> +</span> <span class="nb"><span class="fl">Länge</span> · <span class="fh">Höhe</span> +</span> <span class="nb"><span class="fb">Breite</span> · <span class="fh">Höhe</span>)</span></p><p class="kurz">O = 2 · (<span class="fl">a</span> · <span class="fb">b</span> + <span class="fl">a</span> · <span class="fh">c</span> + <span class="fb">b</span> · <span class="fh">c</span>)</p></div>
+<p>Beim Würfel sind alle 6 Flächen gleich: <span class="nb">O = 6 · a · a</span>.</p>
+<h3>So steht es im Heft</h3><p>Ein Quader ist 6 cm lang, 4 cm breit und 3 cm hoch.</p>
+<div class="tafel"><svg id="o2h" role="img" aria-label="Ein Quader, 6 Zentimeter lang, 4 Zentimeter breit, 3 Zentimeter hoch."></svg><div id="h-2"></div></div>
+
+</article>
+<article class="seite" id="oberflaeche" data-aufgabe>
+<h2>Welche Oberfläche hat der Körper?</h2>
+<div class="rahmen"><svg id="o3" role="img" aria-label="Ein Quader, 7 Zentimeter lang, 4 Zentimeter breit, 2 Zentimeter hoch."></svg></div>
+<p>Wie groß eine einzelne Fläche ist, rechnest du wie beim <a href="../umfang-flaeche/">Rechteck</a>: eine Kante mal die andere.</p>
+<div id="a-o3"></div>
+</article>
+<article class="seite" id="fuellen" data-aufgabe>
+<h2>Füllen oder einpacken?</h2>
+<div class="rahmen"><svg id="o4" role="img" aria-label="Das Ding aus der Frage."></svg></div>
+<p>Beim <strong>Volumen</strong> füllst du den Körper. Die Einheit ist cm³, dm³, m³ oder Liter.</p><p>Bei der <strong>Oberfläche</strong> packst du ihn ein. Die Einheit ist cm², dm² oder m².</p>
+<div id="a-o4"></div>
+</article>
+</section>
+
+<section data-titel="Anwenden" hidden>
+<article class="seite" id="rueck" data-aufgabe>
+<h2>Wie hoch ist die Packung?</h2>
+<div class="rahmen"><svg id="w1" role="img" aria-label="Der Boden einer Packung, 6 Zentimeter lang und 5 Zentimeter breit. Darauf liegt eine Schicht, 1 Zentimeter hoch. Wie weit es nach oben geht, ist nicht bekannt."></svg></div>
+<p>In die Packung passen genau 120 cm³. Sie ist 6 cm lang und 5 cm breit. Im Bild liegt nur die unterste Schicht, 1 cm hoch.</p>
+<div id="a-w1"></div>
+<div class="merke" id="m-w1" hidden><p>Höhe = Volumen : <span class="nb">(Länge · Breite)</span></p></div>
+</article>
+<article class="seite" id="aquarium" data-aufgabe>
+<h2>Wie viele Liter passen in das Aquarium?</h2>
+<div class="rahmen"><svg id="w2" role="img" aria-label="Ein leeres Aquarium, 60 Zentimeter lang, 30 Zentimeter breit, 4 Dezimeter hoch."></svg></div>
+<p>Schau auf die Einheiten: zweimal cm, einmal dm. Mach sie vor dem Rechnen gleich.</p><p>1 dm = 10 cm und 1 Liter = 1 dm³. Das hast du bei den <a href="../einheiten/">Einheiten</a> gelernt. Darum rechnen wir hier alles in dm.</p>
+<div id="a-w2"></div>
+</article>
+<article class="seite" id="zerlegen" data-aufgabe>
+<h2>Wie viel Beton steckt in der Stufe?</h2>
+<div class="rahmen"><svg id="w3" role="img" aria-label="Eine Stufe aus Beton. Von vorne sieht sie aus wie ein L. Sie ist 6 Dezimeter lang und 4 Dezimeter breit. Links ist sie 5 Dezimeter hoch und oben 2 Dezimeter lang, rechts ist sie 2 Dezimeter hoch."></svg></div>
+<p>Die Stufe ist kein Quader. Du kannst sie aber in zwei Quader zerschneiden. Oder du ergänzt sie zu einem großen Quader und ziehst die Lücke ab.</p><p class="kern">Such dir einen Weg aus:</p><div class="knoepfe" id="w3-wahl" role="group" aria-label="Weg"></div>
+<div id="a-w3"></div>
+<div class="merke" id="m-w3" hidden><p>Auf jedem Weg kommt dasselbe heraus:</p><p>quer: 48 + 24 = 72</p><p>hoch: 40 + 32 = 72</p><p>ergänzen: 120 − 48 = 72</p></div>
+</article>
+<article class="seite" id="doppelt" data-aufgabe>
+<h2>Wievielmal so viel Eis steckt im großen Würfel?</h2>
+<div class="rahmen"><svg id="w4" role="img" aria-label="Zwei Eiswürfel. Der kleine hat 3 Zentimeter lange Kanten, der große 6 Zentimeter lange Kanten."></svg></div>
+<p>Beim großen Eiswürfel ist jede Kante doppelt so lang wie beim kleinen: 6 cm statt 3 cm.</p>
+<div id="a-w4"></div>
+<div class="merke" id="m-w4" hidden><p>Alle Kanten doppelt so lang: Volumen 2 · 2 · 2 = 8-mal so groß.</p></div>
+</article>
+<article class="seite" id="prisma" data-aufgabe>
+<h2>Welches Volumen hat das Prisma?</h2>
+<div class="rahmen"><svg id="w5" role="img" aria-label="Ein Prisma steht auf einem Dreieck. Das Dreieck ist 6 Quadratzentimeter groß. Das Prisma ist 9 Zentimeter hoch."></svg></div>
+<p>Beim Quader ist Länge · Breite die Fläche, auf der er steht: die <strong>Grundfläche</strong> (G). Die nimmst du mit der Höhe mal. </p><p>Dieser Körper ist ein <strong>Prisma</strong>. Unten und oben hat er die gleiche Fläche, hier ein Dreieck. Die Seiten sind Rechtecke. Er ist also überall gleich dick. Darum rechnest du genauso:</p><div class="merke satz"><p>V = Grundfläche · Höhe</p></div>
+<div id="a-w5"></div>
+</article>
+<article class="seite" id="dichte" data-aufgabe>
+<h2>Zusatz: Wie schwer ist der Klotz?</h2>
+<div class="rahmen"><svg id="w6" role="img" aria-label="Ein Klotz aus Eisen, 10 Zentimeter lang, 5 Zentimeter breit, 2 Zentimeter hoch, liegt auf einer Waage. Die Anzeige zeigt ein Fragezeichen."></svg></div>
+<p>Der Klotz ist aus Eisen. Er liegt auf einer Waage.</p><p>1 cm³ Eisen wiegt 7,9 g. 1 cm³ Wasser wiegt nur 1 g. Wie viel 1 cm³ von einem Stoff wiegt, heißt <strong>Dichte</strong>. Eisen hat die Dichte 7,9 g/cm³. Lies das so: 7,9 Gramm für jeden Kubikzentimeter.</p>
+<div id="a-w6"></div>
+<div class="merke" id="m-w6" hidden><p>Gewicht = Volumen · Dichte</p></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="u1" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Der Sandkasten, 3 Meter lang, 2 Meter breit, 0,5 Meter hoch, unter einem Berg Sand. Der Professor steckt darin."></svg></div>
+<p>So hat der Professor ausgerechnet, wie viel Sand er für den Sandkasten braucht. Darum hat er jetzt viel zu viel Sand.</p><p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p><ol id="zeilen"></ol><p class="meldung" id="zeilen-text" role="status"></p>
+
+</article>
+<article class="seite" id="sand-2" data-aufgabe>
+<h2>Wie viel Sand passt wirklich in den Sandkasten?</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Der leere Sandkasten, 3 Meter lang, 2 Meter breit, 0,5 Meter hoch."></svg></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p><p>Jetzt ist der Kasten leer. Er ist 3 m lang, 2 m breit und 0,5 m hoch. Der Sand soll genau bis zum Rand gehen.</p>
+<div id="a-s2"></div>
+<div id="ende-merke" hidden>
+<p class="kern">Geschafft. Das nimmst du mit:</p>
+<div class="merke"><p>Füllen: <span class="nb">V = Länge · Breite · Höhe</span></p><p>Einpacken: O = alle 6 Flächen zusammen</p></div>
+<p>Mach vor dem Rechnen alle Einheiten gleich. Frag dich dann: Will ich füllen oder einpacken?</p>
+<p>Weiter geht es mit <a href="../schraegbilder/">Schrägbildern</a>, mit <a href="../zylinder/">Prisma und Zylinder</a> oder mit dem <a href="../kegel/">Kegel</a>.</p>
+<!-- weiter --><p><strong>Darauf baut auf:</strong> <a href="../zylinder/">Prisma und Zylinder</a></p><!-- /weiter -->
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</div>
+</article>
+</section>
+
+<!-- fragen --><p class="pruefung">Kam in der Abschlussprüfung dran: <a href="../pruefung-mittelschule/">Mittelschule</a></p><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Wie berechnet man das Volumen von einem Quader?</h3>
+<p>Länge mal Breite mal Höhe. Bei 5 cm, 3 cm und 4 cm liegen in jeder Schicht 15 kleine Würfel, und es sind 4 Schichten. Das Volumen ist 60 cm³. <a href="#formel">Schritt für Schritt</a></p>
+<h3>Wie berechnet man die Oberfläche von einem Quader?</h3>
+<p>Gegenüberliegende Flächen sind gleich groß. Rechne drei verschiedene Flächen aus, zähl sie zusammen und nimm sie mal 2. Bei 5 cm, 3 cm und 2 cm: 2 · (15 + 10 + 6) = 62 cm². <a href="#ober-formel">Schritt für Schritt</a></p>
+<h3>Was ist der Unterschied zwischen Volumen und Oberfläche?</h3>
+<p>Beim Volumen füllst du den Körper, die Einheit ist zum Beispiel cm³ oder Liter. Bei der Oberfläche packst du ihn ein, die Einheit ist zum Beispiel cm². <a href="#fuellen">Schritt für Schritt</a></p>
+<h3>Wie viele Liter passen in ein Aquarium?</h3>
+<p>Rechne alle Längen in dm um und dann Länge mal Breite mal Höhe. 1 dm³ ist 1 Liter. 60 cm, 30 cm und 4 dm: 6 · 3 · 4 = 72 Liter. <a href="#aquarium">Schritt für Schritt</a></p>
+<h3>Wird das Volumen doppelt so groß, wenn alle Kanten doppelt so lang sind?</h3>
+<p>Nein, es wird 8-mal so groß. Länge, Breite und Höhe verdoppeln sich, und 2 · 2 · 2 = 8. <a href="#doppelt">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=d8f5d74f94"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=19cbcdf11b"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/quader.js?v=fc3c65dfbe"></script>
+</body>
+</html>
