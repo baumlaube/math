@@ -119,20 +119,27 @@ function bad(svg, { prof = KLEBT, px = 445, dreh = 5, reihen = 10, breit = 0, vo
   if (frage) add(txt(WX + WM / 2, WY + WM / 2 + 6, frage, 44, "#8a1660"));
   if (profAn) { figurProf(add, px, BODEN, PS, prof, dreh); if (paket) { const h = [px - 48, BODEN - 118]; add(rechteck(h[0] - 24, h[1] - 14, 48, 32, { fill: "#c98f56", stroke: "#3b2c21", "stroke-width": 3 })); add(linie([h[0] - 24, h[1]], [h[0] + 24, h[1]], { stroke: "#f3ead8", "stroke-width": 5 })); } }
 }
+/* Denkblase: eine winzige Fliese, eine große Wand. Wie viele passen darauf? */
+const WAND_BLASE = { x: 14, y: -226, b: 500, h: 232, kopf: [560, 26] }, WAND_ENDE = { ...WAND_BLASE, kopf: [432, 40] };
+const wieVieleFliesen = g => { g.append(rechteck(134, -142, 13, 13, { fill: MUND[1], stroke: "#24221f", "stroke-width": 3 })); denkText(g, 140, -94, "1 cm²", 46); denkPfeil(g, [216, -112], [268, -112]);
+  g.append(rechteck(292, -188, 152, 152, { fill: "#e9dfca", stroke: "#24221f", "stroke-width": 5 })); denkText(g, 368, -134, "?", 92, DENKFRAGE); denkText(g, 368, -64, "1 m²", 46); };
+const auchHundert = g => { denkText(g, 264, -150, "1 m = 100 cm", 50); denkText(g, 264, -74, "1 m² = 100 cm²", 50, "#b84a00"); }; // sein Denkfehler: überträgt die 100 auf die Fläche
 async function szeneBad(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg class="hell" role="img" aria-label="Eine Wand im Bad ist 1 Meter breit, 1 Meter hoch und voll Kleber. Professor Daumen kommt mit einem winzigen Paket. Er klebt 100 kleine Fliesen in die Ecke oben links. Sie bedecken nur einen kleinen Fleck. Dann lehnt er sich an die Wand und klebt mit der Hand fest."></svg>';
-  const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  if (ruhig) { bad(svg); sag("„Der Kleber ist gut. Nur die Fliesen fehlen.“"); return fertig(); }
+  ziel.innerHTML = '<svg class="hell" role="img" aria-label="Eine Wand im Bad ist 1 Meter breit, 1 Meter hoch und voll Kleber. Professor Daumen kommt mit einem winzigen Paket. In seiner Denkblase zeigt ein Pfeil von einer winzigen Fliese, 1 Quadratzentimeter, zu 1 Quadratmeter Wand mit einem Fragezeichen: Wie viele passen darauf? Dann denkt er: 1 Meter gleich 100 Zentimeter, also 1 Quadratmeter gleich 100 Quadratzentimeter. Er klebt 100 kleine Fliesen in die Ecke oben links. Sie bedecken nur einen kleinen Fleck. Dann lehnt er sich an die Wand und klebt mit der Hand fest. In der Denkblase steht wieder die Frage."></svg>';
+  const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
+  const bild = o => { bad(svg, o); denkRaum(svg, 236, "#e9f1ee"); }, schluss = "„Der Kleber ist gut. Nur die Fliesen fehlen.“";
+  if (ruhig) { bild(); denkBlase(svg, WAND_ENDE, wieVieleFliesen); sag(schluss); return fertig(); }
   const traegt = { arm: [20, 62], arm2: [-14, 4] };
-  bad(svg, { prof: traegt, px: 600, dreh: 0, reihen: 0, paket: true }); sag("„1 m sind 100 cm. Also sind 1 m² auch 100 cm².“"); await warte(2000); if (alt()) return;
-  sag("„100 kleine Fliesen. Mehr brauche ich nicht.“"); await lauf(1300, u => bad(svg, { prof: { ...traegt, schritt: u < 1 ? u * 5 * Math.PI : undefined }, px: mix(600, 330, u), dreh: 0, reihen: 0, paket: true })); if (alt()) return;
+  bild({ prof: traegt, px: 600, dreh: 0, reihen: 0, paket: true }); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, WAND_BLASE, wieVieleFliesen, auchHundert); if (alt()) return;
+  sag("„100 kleine Fliesen. Mehr brauche ich nicht.“"); await lauf(900, u => bild({ prof: { ...traegt, schritt: u < 1 ? u * 4 * Math.PI : undefined }, px: mix(600, 330, u), dreh: 0, reihen: 0, paket: true })); if (alt()) return;
   const oben = { arm: [118, 128, 1.15], arm2: [-14, 4], gesicht: "peilt" };
-  await lauf(1500, u => bad(svg, { prof: oben, px: 330, dreh: 0, reihen: Math.floor(u * 10) })); if (alt()) return;
-  await lauf(900, u => bad(svg, { prof: ["steht", { schritt: u < 1 ? -u * 3 * Math.PI : undefined }], px: mix(330, 445, u), dreh: 0 })); if (alt()) return; sag("„Fertig. Das ging schnell.“"); await warte(900); if (alt()) return;
-  await lauf(350, u => bad(svg, { prof: { ...LEHNT, arm: [mix(14, 86, u), mix(2, 92, u), 1.06] }, dreh: -3 * u })); await warte(1000); if (alt()) return;
-  blase.hidden = true; await lauf(1500, u => bad(svg, { prof: { ...KLEBT, gesicht: "erschrocken" }, dreh: 5 + 4 * Math.sin(u * 6 * Math.PI) * (1 - u) })); if (alt()) return;
-  bad(svg); sag("„Der Kleber ist gut. Nur die Fliesen fehlen.“"); await warte(1500); if (!alt()) fertig();
+  await lauf(1100, u => bild({ prof: oben, px: 330, dreh: 0, reihen: Math.floor(u * 10) })); if (alt()) return;
+  await lauf(700, u => bild({ prof: ["steht", { schritt: u < 1 ? -u * 2 * Math.PI : undefined }], px: mix(330, 445, u), dreh: 0 })); if (alt()) return; sag("„Fertig. Das ging schnell.“"); await warte(400); if (alt()) return;
+  await lauf(300, u => bild({ prof: { ...LEHNT, arm: [mix(14, 86, u), mix(2, 92, u), 1.06] }, dreh: -3 * u })); await warte(700); if (alt()) return;
+  blase.hidden = true; await lauf(1000, u => bild({ prof: { ...KLEBT, gesicht: "erschrocken" }, dreh: 5 + 4 * Math.sin(u * 5 * Math.PI) * (1 - u) })); if (alt()) return;
+  bild(); sag(schluss); await denkBlende(denkBlase(svg, WAND_ENDE, wieVieleFliesen), 0, 1); await warte(1300); if (!alt()) fertig();
 }
 ["f1", "e3"].forEach(i => $(i).classList.add("hell"));
 const reiheBild = t => bad($("f1"), { breit: weich(t, 200, 1600) });

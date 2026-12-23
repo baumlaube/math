@@ -35,3 +35,9 @@ h1 .bruch,h2 .bruch{font-size:.85em}
 .seite:not(.film):not(#fass-1):not(#ende) .ecke{top:auto!important;bottom:.3rem}
 @media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding:.3rem .25rem;font-size:.92rem}}
 .reihen b{display:block;font-size:1.35rem;margin-bottom:.4rem}
+/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
+#fass-1.film .zwischen{position:static;background:#1c1a17}
+#fass-1.film .pfeil.nur-film,#fass-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#fass-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem;padding:0}
+#fass-1 #film-blase{min-width:14rem}
+@media (min-width:52rem){#fass-1.film .rahmen{max-width:clamp(22rem,calc((100vh - 29rem) * 1.05),32rem)}}

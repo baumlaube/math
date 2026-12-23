@@ -119,7 +119,7 @@ function strasse(svg, { p = 0, im = 0, n = 1, rauch = 0, draussen = null, ruette
   for (const w of [48, 184]) { add(scheibe(X + w, y0 - 16, 25, { fill: "#24221f" })); add(scheibe(X + w, y0 - 16, 10, { fill: "#c3ccd6" })); }
   tank(add, { x: X + 4, y: y0 - 142, b: 128, h: 64, voll: im, striche: draussen ? draussen.striche : teiler(n), letzter: draussen ? draussen.letzter : 1, dick });
   for (const i of bis(4)) { const u = rauch * 1.6 - i * .2; if (u > 0) add(scheibe(X + 214 + 8 * i, y0 - 70 - 60 * Math.min(u, 1) - 8 * i, 10 + 12 * Math.min(u, 1), { fill: "#8d9099", opacity: .75 })); }
-  if (draussen && profAn) { figurProf(add, draussen.x, 398, 1.15, draussen.haltung || MALT); pinsel(add, hand(draussen.x, 398, 1.15), draussen.spitze || [X + 4 + 128 * draussen.striche.at(-1), y0 - 78 - 64 * draussen.letzter], 75); }
+  if (draussen && profAn) { figurProf(add, draussen.x, 398, 1.15, draussen.haltung || MALT); if (draussen.spitze !== null) pinsel(add, hand(draussen.x, 398, 1.15), draussen.spitze || [X + 4 + 128 * draussen.striche.at(-1), y0 - 78 - 64 * draussen.letzter], 75); }
   if (tafel) { const x = tafel.los ? 20 : 104, b = 390, v = tafel.los ? 28 : 0; add(tafel.los ? schrift([20, 24], "Tank beim Losfahren:", "", "start") : schrift([92, 54], "Tank", "", "end")); if (tafel.braucht) { add(schrift([512, 36], "er braucht", "", "start")); zBruch(add, [600, 92], ...tafel.braucht, { g: 36 }); } tank(add, { x, y: 22 + v, b, h: 62, voll: tafel.voll, striche: teiler(tafel.n || 1), dick: tafel.n > 20 ? 2 : 4 });
     for (const [s, z, n2, t, nach] of tafel.marken || []) { add(linie([x + b * s, 14 + v], [x + b * s, 104 + v], { stroke: "#8a1660", "stroke-width": 6, "stroke-dasharray": "10 7" })); if (t) add(schrift([x + b * s + (nach ? 28 : -28), 140 + v], t, "", nach ? "start" : "end")); zBruch(add, [x + b * s, 144 + v], z, n2, { g: 32 }); } }
   return add;
@@ -140,18 +140,24 @@ const spricht = (blase, t) => { blase.innerHTML = `<small>Professor Daumen:</sma
 const ENDBILD = { p: 2 / 3, im: 0, rauch: 1, draussen: { x: 74 + 292 * 2 / 3 - 34, striche: teiler(16), letzter: 1 }, tafel: { voll: .5, n: 4, los: true, marken: [[.5, 2, 4, "hatte"], [.75, 3, 4, "braucht", true]] } };
 /* Er steht hinter dem Auto, damit man den Tank noch sieht */
 const amAuto = m => { const alle = bis(8).map(i => (i * 2 + 1) / 16), nr = Math.min(7, Math.floor(m)), X = 74 + 292 * 2 / 3; return { x: X - 34, striche: [...teiler(8), ...alle.slice(0, nr + 1)], letzter: m >= 8 ? 1 : Math.min(1, Math.max(.02, (m - nr) * 1.4)) }; };
+/* Denkblase: Tank mit 2/4, Tank mit 4/8. Ist in einem mehr? */
+const TANK_BLASE = { x: 176, y: -134, b: 534, h: 270, kopf: [408, 206] }, TANK_ENDE = { ...TANK_BLASE, kopf: [266, 206] };
+const zweiTanks = (g, zeichen, f) => { for (const [x, n, z] of [[230, 4, "2"], [492, 8, "4"]]) { tank(e => g.append(e), { x, y: -90, b: 164, h: 66, voll: .5, striche: teiler(n), dick: 5 }); denkBruch(g, x + 82, 44, z, n + "", 54, "#b84a00"); } denkText(g, 443, -4, zeichen, zeichen === "?" ? 104 : 84, f); };
+const mehrBenzin = g => zweiTanks(g, "?", DENKFRAGE), vierIstMehr = g => zweiTanks(g, "<", "#b84a00");
 async function szeneTank(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht an einem Auto mit einem Tank aus Glas. Der Tank hat vier Teile, zwei sind voll. Er malt zwischen die Striche weitere Striche, jetzt sind vier von acht Teilen voll. Dann fährt er los. Vor dem Haus ist der Tank leer. Er steigt aus und malt noch mehr Striche auf den leeren Tank."></svg>';
+  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht neben einem Auto mit einem Tank aus Glas. In seiner Denkblase sind zwei Tanks: einer mit zwei Vierteln, einer mit vier Achteln, dazwischen ein Fragezeichen: Wo ist mehr drin? Dann denkt er: Vier Achtel sind mehr. Er malt auf seinen Tank zwischen die Striche weitere Striche, jetzt sind vier von acht Teilen voll. Er fährt los. Vor dem Haus ist der Tank leer. Er steigt aus und malt noch mehr Striche auf den leeren Tank. In der Denkblase steht wieder die Frage."></svg>';
   const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  if (ruhig) { strasse(svg, ENDBILD); sag("„Dann male ich eben Sechzehntel.“"); return fertig(); }
-  malen(svg, 0, "4"); sag("„Ich brauche 3/4. Ich habe 2/4.“"); await warte(1500); if (alt()) return;
-  sag("„Da fehlen nur ein paar Striche.“"); await lauf(1900, u => malen(svg, 4 * u, "4")); if (alt()) return;
-  malen(svg, 4, "8"); sag("„4/8! Vier ist mehr als drei.“"); await warte(1500); if (alt()) return;
-  blase.hidden = true; await lauf(1600, (u, t) => { const p = 2 / 3 * (u < .75 ? u * 1.12 : .84 + .16 * (1 - (1 - (u - .75) / .25) ** 2)); strasse(svg, { p, im: Math.max(0, .5 - .75 * p), n: 8, ruettel: 1.5 * Math.sin(t / 45) }); }); if (alt()) return;
-  await lauf(500, (u, t) => strasse(svg, { p: 2 / 3, n: 8, rauch: u, ruettel: u < .4 ? 3 * Math.sin(t / 30) * (1 - u / .4) : 0 })); if (alt()) return;
-  sag("„Dann male ich eben Sechzehntel.“"); await lauf(1000, u => strasse(svg, { p: 2 / 3, n: 8, rauch: 1, draussen: amAuto(8 * u) })); if (alt()) return;
-  strasse(svg, ENDBILD); fertig();
+  const fahrt = o => { strasse(svg, o); denkRaum(svg, 142, "#cdeafc"); }, nah = (m, schild) => { malen(svg, m, schild); denkRaum(svg, 142, "#cdeafc"); }, ende = { ...ENDBILD, tafel: null }, schluss = "„Dann male ich eben Sechzehntel.“";
+  if (ruhig) { fahrt(ende); denkBlase(svg, TANK_ENDE, mehrBenzin); sag(schluss); return fertig(); }
+  fahrt({ im: .5, n: 4, draussen: { x: 376, striche: teiler(4), letzter: 1, haltung: { arm: [40, 60], arm2: [-14, 4], gesicht: "verlegen" }, spitze: null } }); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, TANK_BLASE, mehrBenzin, vierIstMehr); if (alt()) return;
+  sag("„Da fehlen nur ein paar Striche.“"); await lauf(1500, u => nah(4 * u, "4")); if (alt()) return;
+  nah(4, "8"); sag("„4/8! Jetzt reicht es.“"); await warte(1000); if (alt()) return;
+  await lauf(1300, (u, t) => { const p = 2 / 3 * (u < .75 ? u * 1.12 : .84 + .16 * (1 - (1 - (u - .75) / .25) ** 2)); fahrt({ p, im: Math.max(0, .5 - .75 * p), n: 8, ruettel: 1.5 * Math.sin(t / 45) }); }); if (alt()) return; blase.hidden = true;
+  await lauf(450, (u, t) => fahrt({ p: 2 / 3, n: 8, rauch: u, ruettel: u < .4 ? 3 * Math.sin(t / 30) * (1 - u / .4) : 0 })); if (alt()) return;
+  sag(schluss); await lauf(900, u => fahrt({ p: 2 / 3, n: 8, rauch: 1, draussen: amAuto(8 * u) })); if (alt()) return;
+  fahrt(ende); await denkBlende(denkBlase(svg, TANK_ENDE, mehrBenzin), 0, 1); await warte(1300); if (!alt()) fertig();
 }
 $("benzin").oninput(); beimZeigen["tank-1"] = einmal(filmBuehne($("tank-1"), szeneTank));
 

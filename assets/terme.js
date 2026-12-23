@@ -181,24 +181,31 @@ const TRAEGT = { arm: [52, 118, 1], arm2: [66, 112, 1], vorn: true }, mitTorte =
 function gestossen(add, w = 0) { prof(add, 407, TURM, ["steht", { arm: [40, 70], arm2: [-20, -4], gesicht: "verlegen" }], { w }); torte(add, 409 + 2 * w, TURM - 137 * PG, -7 + 3 * w, .92); add(el("path", { d: `M${383 + w} ${TURM - 134 * PG}q8 22 14 2q6 34 13 4q7 20 13 -2`, fill: "#fff4dc", stroke: "#6b2c3d", "stroke-width": 2 })); }
 const bretterText = add => { const x = TX + TB + 32; text(add, x, TURM - 32, "2 Bretter,", 30, "#24221f", "start"); text(add, x, TURM + 2, "je 1 cm", 30, "#24221f", "start"); add(el("path", { d: `M${x - 5} ${TURM + 5}H${TX + TB + 13}m9 -7l-9 7l9 7`, fill: "none", stroke: "#24221f", "stroke-width": 3 })); };
 const turmEnde = add => { wald(add, { masse: true }); gestossen(add); bretterText(add); };
+/* Denkblase: 3 Kisten und 2 Bretter. Wie hoch wird der Turm? */
+const TURM_BLASE = { x: 424, y: -166, b: 290, h: 254, kopf: [458, 146] };
+const wieHoch = g => {
+  for (const i of [0, 1, 2]) { g.append(rechteck(474, 6 - i * 46, 116, 44, { rx: 3, fill: "#f3d9a8", stroke: "#3b2410", "stroke-width": 5 })); denkText(g, 532, 29 - i * 46, "40", 34); }
+  for (const i of [0, 1]) g.append(rechteck(466, -98 - i * 12, 132, 10, { fill: "#d9a45f", stroke: "#3b2410", "stroke-width": 3 }));
+  g.append(el("path", { d: "M618 -110V50M608 -110H628M608 50H628", stroke: "#24221f", "stroke-width": 5 })); denkText(g, 658, -30, "?", 92, DENKFRAGE); };
+const allesKisten = g => { denkText(g, 569, -76, "3 + 2 = 5", 48); denkText(g, 569, 0, "5 · 40", 58, "#b84a00"); }; // sein Denkfehler: zählt Bretter wie Kisten
 async function szeneTurm(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = '<svg class="hell" role="img" aria-label="Neben einem Baumhaus in 200 cm Höhe stehen 3 Kisten übereinander, jede 40 cm hoch. Professor Daumen legt 2 Bretter darauf, jedes 1 cm dick. Er steigt mit einer hohen Torte auf den Turm und geht los. Der Turm ist viel niedriger als das Baumhaus. Er stößt gegen die Kante, und die Torte landet auf seinem Kopf."></svg>';
-  const svg = ziel.firstChild, bild = f => f(leeren(svg, 460)), zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); if (alt()) return g(); bild(add => f(add, u)); u < 1 ? requestAnimationFrame(s) : g(); })(t0); });
+  ziel.innerHTML = '<svg class="hell" role="img" aria-label="Neben einem Baumhaus in 200 cm Höhe stehen 3 Kisten übereinander, jede 40 cm hoch. Professor Daumen denkt an einen Turm aus 3 Kisten und 2 Brettern mit einem Fragezeichen: Wie hoch wird er? Dann denkt er: 3 plus 2 gleich 5, und 5 mal 40. Er legt 2 dünne Bretter auf die Kisten. Er steigt mit einer hohen Torte auf den Turm und geht los. Der Turm ist viel niedriger als das Baumhaus. Er stößt gegen die Kante, und die Torte landet auf seinem Kopf. In der Denkblase steht wieder die Frage."></svg>';
+  const svg = ziel.firstChild, bild = f => { f(leeren(svg, 460)); denkRaum(svg, 176, "#cdeafc"); }, zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); if (alt()) return g(); bild(add => f(add, u)); u < 1 ? requestAnimationFrame(s) : g(); })(t0); });
   const schluss = "„Der Baum ist gewachsen!“";
-  if (ruhig) { bild(turmEnde); sag(schluss); return fertig(); }
+  if (ruhig) { bild(turmEnde); denkBlase(svg, TURM_BLASE, wieHoch); sag(schluss); return fertig(); }
   const zeigArm = u => ["steht", { arm: [14 + 90 * Math.sin(u * Math.PI), 2 + 120 * Math.sin(u * Math.PI)] }];
-  bild(add => { wald(add, { bretter: 0, masse: true, leiter: false }); prof(add, 655, BODEN); for (const i of [0, 1]) brett(add, BODEN - i * BR, 128); }); sag("„Der Kuchen muss in das Baumhaus.“"); await warte(1900); if (alt()) return;
-  for (const n of [0, 1]) { await zeit(700, (add, u) => { wald(add, { bretter: n, masse: true, leiter: false }); if (!n) brett(add, BODEN, 128); prof(add, 655, BODEN, zeigArm(u)); const e = brett(add, 0), v = u * u * (3 - 2 * u); e.setAttribute("transform", `translate(${128 * (1 - v)} ${BODEN - (1 - n) * BR * (1 - v) - (3 * 40 * CM + n * BR) * v - 60 * Math.sin(v * Math.PI)})`); }); if (alt()) return; await warte(250); if (alt()) return; }
-  bild(add => { wald(add, { masse: true, leiter: false }); prof(add, 655, BODEN, "stolz"); }); sag("„3 Kisten und 2 Bretter, das sind 5.“"); await warte(2500); if (alt()) return;
-  sag("„5 mal 40 cm sind 200 cm. So hoch wie das Baumhaus.“"); await warte(3000); if (alt()) return; blase.hidden = true;
+  bild(add => { wald(add, { bretter: 0, masse: true, leiter: false }); prof(add, 655, BODEN, ["steht", { arm: [40, 150] }]); for (const i of [0, 1]) brett(add, BODEN - i * BR, 128); }); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, { ...TURM_BLASE, kopf: [646, 224] }, wieHoch, allesKisten); if (alt()) return;
+  sag("„5 mal 40 cm sind 200 cm. Das passt.“");
+  for (const n of [0, 1]) { await zeit(700, (add, u) => { wald(add, { bretter: n, masse: true, leiter: false }); if (!n) brett(add, BODEN, 128); prof(add, 655, BODEN, zeigArm(u)); const e = brett(add, 0), v = u * u * (3 - 2 * u); e.setAttribute("transform", `translate(${128 * (1 - v)} ${BODEN - (1 - n) * BR * (1 - v) - (3 * 40 * CM + n * BR) * v - 60 * Math.sin(v * Math.PI)})`); }); if (alt()) return; }
+  bild(add => { wald(add, { masse: true, leiter: false }); prof(add, 655, BODEN, "stolz"); }); await warte(500); if (alt()) return; blase.hidden = true;
   const auf = [[655, BODEN], [610, BODEN], [540, TURM + 6], [512, TURM]];
-  await zeit(1900, (add, u) => { wald(add, { masse: true }); const i = u < .25 ? 0 : u < .85 ? 1 : 2, v = i === 0 ? u / .25 : i === 1 ? (u - .25) / .6 : (u - .85) / .15; const [x, y] = misch(auf[i], auf[i + 1], v); mitTorte(add, x, y, u * 22); }); if (alt()) return;
-  sag("„Ich sehe nichts. Aber ich habe ja gerechnet.“"); await warte(1500); if (alt()) return;
-  await zeit(1000, (add, u) => { wald(add, { masse: true }); mitTorte(add, 512 - 105 * u, TURM, u * 12); }); if (alt()) return; blase.hidden = true;
-  await zeit(750, (add, u) => { wald(add, { masse: true }); prof(add, 407, TURM, ["steht", { arm: [60 + 30 * u, 118], arm2: [-60, -100], gesicht: "erschrocken" }], { w: -9 * Math.sin(u * Math.PI) }); const v = u; torte(add, 349 + 60 * v, TURM - 88 * PG - 49 * PG * v - 26 * Math.sin(v * Math.PI), 353 * v, 1 - .08 * v); }); if (alt()) return;
-  await zeit(400, (add, u) => { wald(add, { masse: true }); gestossen(add, 5 * Math.sin(u * 9) * (1 - u)); }); if (alt()) return;
-  bild(turmEnde); sag(schluss); await warte(1900); if (!alt()) fertig();
+  await zeit(1300, (add, u) => { wald(add, { masse: true }); const i = u < .25 ? 0 : u < .85 ? 1 : 2, v = i === 0 ? u / .25 : i === 1 ? (u - .25) / .6 : (u - .85) / .15; const [x, y] = misch(auf[i], auf[i + 1], v); mitTorte(add, x, y, u * 22); }); if (alt()) return;
+  await zeit(800, (add, u) => { wald(add, { masse: true }); mitTorte(add, 512 - 105 * u, TURM, u * 12); }); if (alt()) return;
+  await zeit(650, (add, u) => { wald(add, { masse: true }); prof(add, 407, TURM, ["steht", { arm: [60 + 30 * u, 118], arm2: [-60, -100], gesicht: "erschrocken" }], { w: -9 * Math.sin(u * Math.PI) }); const v = u; torte(add, 349 + 60 * v, TURM - 88 * PG - 49 * PG * v - 26 * Math.sin(v * Math.PI), 353 * v, 1 - .08 * v); }); if (alt()) return;
+  await zeit(350, (add, u) => { wald(add, { masse: true }); gestossen(add, 5 * Math.sin(u * 9) * (1 - u)); }); if (alt()) return;
+  bild(turmEnde); sag(schluss); await denkBlende(denkBlase(svg, TURM_BLASE, wieHoch), 0, 1); await warte(1300); if (!alt()) fertig();
 }
 function szeneEndeTurm() {
   const svg = $("szene-ende").appendChild(el("svg", { class: "hell", role: "img", "aria-label": "Jetzt stehen 5 Kisten übereinander, der Turm ist so hoch wie das Baumhaus. Professor Daumen steht stolz im Baumhaus. Unten auf der Wiese steht noch die neue Torte, eine Ente frisst davon." })), add = leeren(svg, 460);

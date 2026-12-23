@@ -155,10 +155,10 @@ folge($("a-stuhl-1"), [{ frage: "Wie viele Stühle sind es wirklich?", einheit: 
 
 /* Der Saal im Film: Wand, Tafel, Boden */
 const BODEN = 316;
-function saal(svg, { stuehle = [], tafel = [], prof = null, stern = 0, n = 0, gu = 1 }) {
+function saal(svg, { stuehle = [], tafel = [], wandtafel = true, prof = null, stern = 0, n = 0, gu = 1 }) {
   svg.setAttribute("viewBox", "0 0 720 430"); svg.replaceChildren(); svg.classList.add("hell"); const add = e => (svg.append(e), e);
   add(kasten(0, 0, 720, 430, { fill: "#f4e8d2" })); add(kasten(0, 290, 720, 140, { fill: "#cda878" })); add(linie([0, 290], [720, 290], { stroke: "#a98455", "stroke-width": 4 }));
-  add(kasten(196, 34, 300, 122, { rx: 6, fill: "#2f5747", stroke: "#8a6a3e", "stroke-width": 9 }));
+  if (wandtafel) add(kasten(196, 34, 300, 122, { rx: 6, fill: "#2f5747", stroke: "#8a6a3e", "stroke-width": 9 }));
   tafel.forEach((t, i) => { const e = text(add, 346, 68 + i * 54, t, 42); e.style.fill = "#fff"; e.style.stroke = "none"; });
   stuehle.forEach(([x, y, s, f]) => stuhl(add, x, BODEN + y, s, f));
   if (n && gu) { spanne(add, platz(0, n)[0], platz(1, n)[0] + 29, 336, "2", { farbe: GR, kl: "t-gross", px: 38, u: gu }); for (const k of [0, 1, 2]) spanne(add, platz(2 + k * n, n)[0], platz(1 + (k + 1) * n, n)[0] + 29, 336, n + "", { farbe: KL, kl: "t-klein", px: 38, u: gu }); }
@@ -170,24 +170,28 @@ function saal(svg, { stuehle = [], tafel = [], prof = null, stern = 0, n = 0, gu
 const FS = 1.2, FX = [16, 62, 130, 200, 270], platz = (i, n) => [6 + i * 32 + (i < 2 ? 0 : 1 + Math.floor((i - 2) / n)) * 12, 0, 1.05], bunt = i => i < 2 ? BLAU : ORANGE, SITZT = { bein1: [86, 2, 0, 1.12], bein2: [80, 6, 0, 1.12], arm: [22, 40], arm2: [6, 30], koerper: "translate(0 0)" };
 const zeitlauf = alt => (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
 const wandern = (n, t) => START(n, FS, FX).map((p, i) => { const u = weich(t, i * 90, 700), q = misch(p, platz(i, n), u); return [q[0], q[1] - 40 * Math.sin(u * Math.PI), q[2], bunt(i)]; });
+/* Denkblase: 2 Stühle und 3 Stapel mit je 4. Wie viele Stühle sind das? */
+const STUHL_BLASE = { x: 170, y: -114, b: 544, h: 254, kopf: [572, 162] };
+const wieVieleStuehle = g => { const add = e => (g.append(e), e); for (const x of [222, 272]) stuhl(add, x, 78, 1.45, BLAU); denkText(g, 344, 34, "+", 62); for (const x of [376, 438, 500]) stapel(add, x, 78, 4, 1.45, ORANGE); denkText(g, 581, 34, "=", 62); denkText(g, 640, 36, "?", 100, DENKFRAGE); };
+const erstPlus = g => { denkText(g, 442, -16, "2 + 3 = 5", 66); denkText(g, 442, 66, "5 · 4 = 20", 66, "#b84a00"); }; // sein Denkfehler: rechnet erst plus
 async function szeneStuhl(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; }, zeit = zeitlauf(alt), T = ["2 + 3 = 5", "5 · 4 = 20"], P20 = 662, N = 0;
-  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen braucht 20 Stühle. Er hat 2 einzelne Stühle und 3 Stapel mit je 4. An die Tafel schreibt er 2 plus 3 gleich 5, 5 mal 4 gleich 20. Er stellt alle Stühle in eine Reihe und setzt sich auf Platz 20. Dort steht kein Stuhl. Er landet auf dem Boden."></svg>';
+  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; }, zeit = zeitlauf(alt), P20 = 662;
+  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen braucht 20 Stühle. Er hat 2 einzelne Stühle und 3 Stapel mit je 4. In seiner Denkblase stehen die 2 Stühle plus die 3 Stapel, dahinter ein Fragezeichen: Wie viele sind das? Dann denkt er: 2 plus 3 gleich 5, 5 mal 4 gleich 20. Er stellt alle Stühle in eine Reihe und setzt sich auf Platz 20. Dort steht kein Stuhl. Er landet auf dem Boden. In der Denkblase steht wieder die Frage."></svg>';
   const svg = ziel.firstChild, S0 = wandern(4, 0), S1 = wandern(4, 1e6), boden = ["sitzt", { gesicht: "verlegen" }], aus = "„Stuhl 20 ist sehr niedrig.“";
-  if (ruhig) { saal(svg, { stuehle: S1, n: 4, tafel: T, prof: { x: P20, wie: boden } }); sag(aus); return fertig(); }
-  saal(svg, { stuehle: S0, prof: { x: 560 } }); sag("„19 Gäste und ich: Wir brauchen 20 Stühle.“"); await warte(2600); if (alt()) return;
-  sag("„2 einzelne Stühle und 3 Stapel mit je 4.“"); await warte(2600); if (alt()) return;
-  saal(svg, { stuehle: S0, tafel: T.slice(0, 1), prof: { x: 560, wie: "peilt" } }); sag("„2 + 3 = 5.“"); await warte(1700); if (alt()) return;
-  saal(svg, { stuehle: S0, tafel: T, prof: { x: 560, wie: "stolz" } }); sag("„5 · 4 = 20. Das passt genau.“"); await warte(2300); if (alt()) return;
-  await zeit(2100, u => saal(svg, { stuehle: wandern(4, u * 2100), tafel: T, prof: { x: 560 } })); if (alt()) return;
-  sag("„Ich nehme Stuhl 20, ganz am Ende.“"); await warte(1300); if (alt()) return;
-  await zeit(1300, u => saal(svg, { stuehle: S1, n: N, tafel: T, prof: { x: 560 + (P20 - 560) * u, blick: -1, wie: ["steht", { schritt: u * 3 * Math.PI }] } })); if (alt()) return;
-  saal(svg, { stuehle: S1, n: N, tafel: T, prof: { x: P20, wie: "steht" } }); await warte(700); if (alt()) return;
-  await zeit(450, u => saal(svg, { stuehle: S1, n: N, tafel: T, prof: { x: P20, y: BODEN + 4 + 8 * u, wie: ["steht", SITZT] } })); if (alt()) return;
-  saal(svg, { stuehle: S1, n: N, tafel: T, prof: { x: P20, y: BODEN + 12, wie: ["erschrickt", { bein1: SITZT.bein1, bein2: SITZT.bein2 }] } }); await warte(450); if (alt()) return;
-  await zeit(220, u => saal(svg, { stuehle: S1, n: N, tafel: T, prof: { x: P20, y: BODEN - 24 + 28 * u * u, wie: ["sitzt", { gesicht: "erschrocken" }] } })); if (alt()) return;
-  await zeit(500, u => saal(svg, { stuehle: S1, n: N, tafel: T, stern: Math.max(u, .01), prof: { x: P20, wie: ["sitzt", { gesicht: "erschrocken" }] } })); if (alt()) return;
-  saal(svg, { stuehle: S1, n: N, tafel: T, prof: { x: P20, wie: boden } }); sag(aus); await warte(2000); if (alt()) return; saal(svg, { stuehle: S1, n: 4, tafel: T, prof: { x: P20, wie: boden } }); fertig();
+  const bild = o => { saal(svg, { wandtafel: false, ...o }); denkRaum(svg, 124, "#f4e8d2"); }, frageAmEnde = () => denkBlase(svg, { ...STUHL_BLASE, kopf: [664, 212] }, wieVieleStuehle), ende = { stuehle: S1, n: 4, prof: { x: P20, wie: boden } };
+  if (ruhig) { bild(ende); frageAmEnde(); sag(aus); return fertig(); }
+  bild({ stuehle: S0, prof: { x: 560, wie: ["steht", { arm: [40, 150] }] } }); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, STUHL_BLASE, wieVieleStuehle, erstPlus); if (alt()) return;
+  bild({ stuehle: S0, prof: { x: 560, wie: "stolz" } }); sag("„20 Stühle. Das passt genau.“"); await warte(500); if (alt()) return;
+  await zeit(1500, u => bild({ stuehle: wandern(4, u * 2100), prof: { x: 560 } })); if (alt()) return;
+  sag("„Ich nehme Stuhl 20, ganz am Ende.“"); await warte(400); if (alt()) return;
+  await zeit(1000, u => bild({ stuehle: S1, prof: { x: 560 + (P20 - 560) * u, blick: -1, wie: ["steht", { schritt: u * 3 * Math.PI }] } })); if (alt()) return;
+  bild({ stuehle: S1, prof: { x: P20, wie: "steht" } }); await warte(300); if (alt()) return;
+  await zeit(400, u => bild({ stuehle: S1, prof: { x: P20, y: BODEN + 4 + 8 * u, wie: ["steht", SITZT] } })); if (alt()) return; blase.hidden = true;
+  bild({ stuehle: S1, prof: { x: P20, y: BODEN + 12, wie: ["erschrickt", { bein1: SITZT.bein1, bein2: SITZT.bein2 }] } }); await warte(400); if (alt()) return;
+  await zeit(220, u => bild({ stuehle: S1, prof: { x: P20, y: BODEN - 24 + 28 * u * u, wie: ["sitzt", { gesicht: "erschrocken" }] } })); if (alt()) return;
+  await zeit(450, u => bild({ stuehle: S1, stern: Math.max(u, .01), prof: { x: P20, wie: ["sitzt", { gesicht: "erschrocken" }] } })); if (alt()) return;
+  bild(ende); sag(aus); await denkBlende(frageAmEnde(), 0, 1); await warte(1300); if (!alt()) fertig();
 }
 beimZeigen["stuhl-1"] = einmal(filmBuehne($("stuhl-1"), szeneStuhl));
 

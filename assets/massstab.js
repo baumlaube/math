@@ -111,16 +111,26 @@ function wanderung(svg, { weit = 0, abend = 0, haltung = "verlegen", phase = nul
 }
 const NACHHER = { weit: 1, abend: 1, loch: true };
 const spricht = (blase, t) => { blase.innerHTML = `<small>Professor Daumen:</small> ${t}`; blase.hidden = false; };
+/* Denkblase: 20 cm auf der Karte. Wie weit ist der echte Weg? */
+const WEG_BLASE = { x: 128, y: -188, b: 576, h: 214, kopf: [148, 116] }, WEG_ENDE = { ...WEG_BLASE, kopf: [326, 160] };
+const karteUndWeg = g => {
+  g.append(kasten(196, -140, 176, 112, { fill: "#eef3d6", stroke: "#6d6a4f", "stroke-width": 5 }), linie([220, -108], [348, -108], { stroke: "#c22a22", "stroke-width": 7, "stroke-dasharray": "13 9" })); for (const x of [220, 348]) g.append(scheibe(x, -108, 9, { fill: "#c22a22" })); denkText(g, 284, -62, "20" + NB + "cm", 44, "#b84a00");
+  g.append(el("path", { d: "M468 -44Q520 -92 560 -60T648 -84", fill: "none", stroke: "#b08d4e", "stroke-width": 13, "stroke-linecap": "round" })); huette2(e => (g.append(e), e), 652, -74, .42, false); };
+const wieWeitEcht = g => { karteUndWeg(g); denkPfeil(g, [392, -84], [444, -84]); denkText(g, 512, -122, "?" + NB + "km", 60, DENKFRAGE); };
+const genauso = g => { karteUndWeg(g); denkText(g, 418, -84, "=", 70); denkText(g, 510, -122, "20" + NB + "cm", 48, "#b84a00"); }; // sein Denkfehler: hält die Karte für den Weg
 async function szene(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen misst auf der Wanderkarte 20 Zentimeter vom Bahnhof bis zur Hütte. Er zieht die Schuhe aus und läuft in Socken los. Er läuft, bis es Abend wird. Die Socken haben Löcher, und die Hütte ist immer noch weit weg."></svg>';
-  const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), schluss = "„20" + NB + "cm können ganz schön lang sein.“";
-  if (ruhig) { wanderung(svg, NACHHER); sag(schluss); return fertig(); }
-  zimmer(svg, { mess: 0 }); await warte(500); if (alt()) return; await lauf(500, u => zimmer(svg, { mess: u, haltung: "peilt" })); if (alt()) return;
-  sag("„Bis zur Hütte sind es nur 20" + NB + "cm.“"); await warte(1700); if (alt()) return;
-  sag("„Dafür ziehe ich keine Schuhe an.“"); await lauf(500, u => zimmer(svg, { socken: true, wurf: u, haltung: "stolz" })); await warte(1100); if (alt()) return;
-  sag("„Gleich bin ich da.“"); await lauf(4200, u => wanderung(svg, { weit: u, abend: Math.max(0, u * 1.5 - .5), haltung: "steht", phase: u * 14, loch: u > .6 })); if (alt()) return;
-  wanderung(svg, { ...NACHHER, haltung: "erschrickt" }); blase.hidden = true; await warte(500); if (alt()) return; wanderung(svg, NACHHER); sag(schluss); await warte(700); if (!alt()) fertig();
+  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen misst auf der Wanderkarte 20 Zentimeter vom Bahnhof bis zur Hütte. In seiner Denkblase zeigt ein Pfeil von der Karte zum echten Weg, dort steht ein Fragezeichen: Wie viele Kilometer? Dann denkt er: Der Weg ist 20 Zentimeter lang. Er zieht die Schuhe aus und läuft in Socken los. Er läuft, bis es Abend wird. Die Socken haben Löcher, und die Hütte ist immer noch weit weg. In der Denkblase steht wieder die Frage."></svg>';
+  const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), schluss = "„20" + NB + "cm können ganz schön lang sein.“";
+  const misch3 = u => `rgb(${[[205, 60], [234, 63], [252, 116]].map(([a, b]) => Math.round(mix(a, b, .5 * u))).join()})`; // Himmel wie in wanderung
+  const drin = o => { zimmer(svg, o); denkRaum(svg, 190, "#f6ead2"); }, weg = o => { wanderung(svg, o); denkRaum(svg, 190, misch3(o.abend || 0)); svg.append(svg.firstChild); }, ende = { ...NACHHER, karte: false }, frageAmEnde = () => { const g = denkBlase(svg, WEG_ENDE, wieWeitEcht); g.setAttribute("transform", "translate(0 66)"); return g; };
+  if (ruhig) { weg(ende); frageAmEnde(); sag(schluss); return fertig(); }
+  drin({ haltung: { arm: [40, 150] } }); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, WEG_BLASE, wieWeitEcht, genauso); if (alt()) return;
+  sag("„Dafür ziehe ich keine Schuhe an.“"); await lauf(500, u => drin({ socken: true, wurf: u, haltung: "stolz" })); await warte(1000); if (alt()) return;
+  sag("„Gleich bin ich da.“"); await lauf(3200, u => weg({ weit: u, abend: Math.max(0, u * 1.5 - .5), haltung: "steht", phase: u * 11, loch: u > .6 })); if (alt()) return;
+  weg({ ...ende, haltung: "erschrickt" }); blase.hidden = true; await warte(500); if (alt()) return;
+  weg(ende); sag(schluss); await denkBlende(frageAmEnde(), 0, 1); await warte(1300); if (!alt()) fertig();
 }
 wanderung($("b-karte-1"), NACHHER); beimZeigen["karte-1"] = einmal(filmBuehne($("karte-1"), szene));
 wahl($("a-karte-1"), { frage: "Was ist hier 20" + NB + "cm lang?", antworten: [["der Weg durch die Landschaft", false, "20" + NB + "cm sind kürzer als ein Schuh von einem Erwachsenen. So weit ist er längst gelaufen. Schau, wo das Lineal liegt."], ["der Weg auf der Karte", true, "Das Lineal liegt auf der Karte. Die Karte zeigt alles viel kleiner, als es ist. Wie viel kleiner, sagt 1" + NB + ":" + NB + "25" + NB + "000. Wie weit er wirklich laufen muss, rechnest du am Ende aus."]] });

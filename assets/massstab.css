@@ -23,7 +23,6 @@ svg [role=button]:focus-visible .rand{stroke:var(--z);stroke-width:8}
 /* Erste Seite: Das Endbild bleibt frei, die dunkle Tafel steht darunter */
 #karte-1 .zwischen{position:static;background:#1c1a17}
 #karte-1 .zwischen strong{margin:.2rem 0}
-#karte-1 .pfeil{top:.4rem;right:.4rem}
 #karte-1 .pfeil.nur-film,#karte-1 .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
 #karte-1 .ecke{right:.3rem;left:auto}
 .ohne-prof #karte-1 .ecke{position:absolute;padding:0}
@@ -42,3 +41,9 @@ svg [role=button]:focus-visible .rand{stroke:var(--z);stroke-width:8}
 #geld-1 .rahmen:has(.ecke),#cm-1 .rahmen:has(.ecke),#kaefer-1 .rahmen:has(.ecke){padding-bottom:3.1rem}
 .pfeld{display:inline-flex;align-items:center;gap:.4rem;font-weight:600}.pfeld input{width:4.2rem;text-align:center}
 .enden{display:flex;justify-content:space-between;margin:-.4rem 0 .8rem;font-weight:600}
+/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
+#karte-1.film .zwischen{position:static;background:#1c1a17}
+#karte-1.film .pfeil.nur-film,#karte-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#karte-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem;padding:0}
+#karte-1 #film-blase{min-width:14rem}
+@media (min-width:52rem){#karte-1.film .rahmen{max-width:clamp(22rem,calc((100vh - 31rem) * 1.0),32rem)}}

@@ -120,31 +120,37 @@ function flasche(add, x, y, voll, s = 1, farbe = SAFT) {
 function schuhBild(add, x, y, voll) { if (voll > .05) add(el("ellipse", { cx: x - 8, cy: y - 45, rx: 22, ry: 7, fill: SAFT })); add(el("path", { d: `M${x - 32} ${y}H${x + 44}Q${x + 48} ${y - 20} ${x + 24} ${y - 25}L${x + 14} ${y - 30}V${y - 44}Q${x - 8} ${y - 34} ${x - 32} ${y - 44}Z`, fill: "#37312e", stroke: "#1b1715", "stroke-width": 3, "stroke-linejoin": "round" })); if (voll >= 1) for (const [a, l] of [[-26, 30], [8, 22]]) add(linie([x + a, y - 41], [x + a, y - 41 + l], { stroke: SAFT, "stroke-width": 7 })); }
 const raum = (add, H = 440) => { add(rechteck(0, 0, 720, H, { fill: "#f7ecd9" })); add(rechteck(0, 392, 720, H - 392, { fill: "#cfa878" })); };
 const PLATZ = [456, 512, 568], DREHT = { arm: [125, 125, 1.55], arm2: [-14, 4], hand: "faust", gesicht: "freundlich" }, RATLOS = { arm: [30, 60], arm2: [-14, 4], hand: "faust", gesicht: "verlegen" };
-/* Szene vom Film. flaschen: [[x, voll], …], tafel: seine Rechnung an der Wand */
-function keller(svg, { liter = 6, flaschen = PLATZ.map(x => [x, 0]), strahl = null, dran = true, lache = 0, schuh = null, prof = DREHT, px = 326, ohneSchuh = false, tafel = false }) {
+/* Szene vom Film. flaschen: [[x, voll], …] */
+function keller(svg, { liter = 6, flaschen = PLATZ.map(x => [x, 0]), strahl = null, dran = true, lache = 0, schuh = null, prof = DREHT, px = 326, ohneSchuh = false }) {
   const add = leer(svg, 440); raum(add); liter < 6 ? text(add, 12, 40, "Anfang: 6 Liter") : text(add, 125, 40, "6 Liter", "", "middle");
-  if (tafel) { add(rechteck(276, 12, 244, 150, { rx: 6, fill: "#2f4a3d", stroke: HOLZ, "stroke-width": 9 })); const o = { stroke: "#fff", "stroke-width": 4 }, s = (x, y, t, g) => { const e = text(add, x, y, t, "", "middle"); e.style.cssText = `fill:#fff;stroke:none;font-size:${g}px`; }; s(398, 38, "Professor:", 32); s(324, 106, "6 :", 44); s(388, 78, "1", 38); add(linie([370, 104], [406, 104], o)); s(388, 132, "2", 38); s(462, 106, "= 3", 44); }
   if (lache) add(el("ellipse", { cx: 262, cy: 410, rx: 46 + 170 * lache, ry: 10 + 14 * lache, fill: SAFT, opacity: .9 })); fassBild(add, { liter, dran, strahl });
   if (profAn) { figurProf(add, px, 412, 1.5, prof, ohneSchuh); const arm = Array.isArray(prof) ? null : prof.arm; if (!dran && arm) griff(add, ...hand(px, 412, 1.5, arm)); }
   if (schuh !== null) schuhBild(add, 252, 410, schuh); for (const [x, v] of flaschen) flasche(add, x, 408, v);
   text(add, 512, 276, "je", "", "end"); zBruch(add, [540, 276], 1, 2, { g: 32, farbig: false }); text(add, 564, 276, "Liter"); return add;
 }
 const spricht = (blase, t) => { blase.innerHTML = `<small>Professor Daumen:</small> ${br(t)}`; blase.hidden = false; };
-const VOLL3 = PLATZ.map(x => [x, 1]), ERSCHRICKT = { ...PROFFIGUR.HALTUNG.erschrickt }, ENDBILD = { liter: 4, flaschen: VOLL3, strahl: 372, dran: false, lache: 1, schuh: 1, prof: RATLOS, px: 366, ohneSchuh: true, tafel: true };
+const VOLL3 = PLATZ.map(x => [x, 1]), ERSCHRICKT = { ...PROFFIGUR.HALTUNG.erschrickt }, ENDBILD = { liter: 4, flaschen: VOLL3, strahl: 372, dran: false, lache: 1, schuh: 1, prof: RATLOS, px: 366, ohneSchuh: true };
+/* Denkblase: Der Saft aus dem Fass kommt in Flaschen. Wie viele? */
+const FASS_BLASE = { x: 240, y: -184, b: 472, h: 232, kopf: [384, 178] };
+const wieVieleFlaschen = g => {
+  g.append(el("path", { d: "M296 -132H390Q410 -70 390 -8H296Q276 -70 296 -132Z", fill: SAFT, stroke: HOLZ, "stroke-width": 8 }), el("path", { d: "M289 -110H397M289 -30H397", stroke: "#5d6470", "stroke-width": 7 })); denkText(g, 343, -69, "6 L", 50);
+  denkPfeil(g, [426, -70], [474, -70]); denkText(g, 522, -66, "?", 104, DENKFRAGE); flasche(e => g.append(e), 614, 4, 0, 1.6); denkBruch(g, 614, -50, "1", "2", 40); };
+const geteiltIstWeniger = g => { denkText(g, 360, -68, "6 :", 78); denkBruch(g, 458, -68, "1", "2", 62); denkText(g, 570, -68, "= 3", 78, "#b84a00"); };
 async function szeneFass(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht an einem Fass mit 6 Litern Apfelsaft. An der Tafel steht seine Rechnung: 6 geteilt durch ein halb gleich 3. Er füllt drei Flaschen. Dann bricht der Griff vom Hahn ab, und der Saft läuft weiter. Er stellt seinen Schuh darunter. Der Schuh läuft über, das Fass ist noch mehr als halb voll."></svg>';
+  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht an einem Fass mit 6 Litern Apfelsaft. In seiner Denkblase wird Saft aus dem Fass in Flaschen mit je einem halben Liter gefüllt, daneben steht ein Fragezeichen: Wie viele Flaschen? Dann denkt er: 6 geteilt durch ein halb gleich 3. Er füllt drei Flaschen. Der Griff vom Hahn bricht ab, und der Saft läuft weiter. Er stellt seinen Schuh darunter. Der Schuh läuft über, das Fass ist noch mehr als halb voll. In der Denkblase steht wieder die Frage."></svg>';
   const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  if (ruhig) { keller(svg, ENDBILD); sag("„In den Schuh passt auch etwas.“"); return fertig(); }
-  const steht = { ...RATLOS, gesicht: "freundlich" };
-  keller(svg, { prof: steht, px: 350 }); sag("„6 Liter. In jede Flasche passt 1/2 Liter.“"); await warte(2000); if (alt()) return;
-  keller(svg, { prof: { ...steht, gesicht: "stolz" }, px: 350, tafel: true }); sag("„Geteilt, also wird es weniger: 3 Flaschen.“"); await warte(2200); if (alt()) return; blase.hidden = true;
-  for (const i of bis(3)) { await lauf(950, u => { const v = weich(u, .28, .44), x = mix(PLATZ[i], 244, weich(u, 0, .28) - weich(u, .72, .28)); keller(svg, { tafel: true, liter: 6 - (i + v) / 2, strahl: u > .28 && u < .72 ? 400 - 70 * v : null, flaschen: PLATZ.map((p, j) => j < i ? [p, 1] : j > i ? [p, 0] : [x, v]) }); }); if (alt()) return; }
-  const S = { tafel: true, flaschen: VOLL3, dran: false };
-  await lauf(1500, (u, t) => keller(svg, { ...S, liter: 4.5 - .2 * u, strahl: 404, lache: .45 * u + .02, prof: ERSCHRICKT, px: 326 + 40 * weich(t, 0, 300) })); if (alt()) return;
-  sag("„Er geht nicht mehr zu.“"); await lauf(1300, u => keller(svg, { ...S, liter: 4.3 - .15 * u, strahl: 404, lache: .47 + .2 * u, prof: ERSCHRICKT, px: 366 })); if (alt()) return;
-  sag("„In den Schuh passt auch etwas.“"); await lauf(1700, u => keller(svg, { ...S, liter: 4.15 - .15 * u, strahl: 372, lache: .67 + .33 * u, prof: RATLOS, px: 366, ohneSchuh: true, schuh: Math.min(1, u * 1.6) })); if (alt()) return;
-  keller(svg, ENDBILD); await warte(900); if (!alt()) fertig();
+  const bild = o => { keller(svg, o); denkRaum(svg, 194, "#f7ecd9"); }, schluss = "„In den Schuh passt auch etwas.“", steht = { ...RATLOS, gesicht: "freundlich" };
+  if (ruhig) { bild(ENDBILD); denkBlase(svg, FASS_BLASE, wieVieleFlaschen); sag(schluss); return fertig(); }
+  bild({ prof: steht, px: 350 }); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, FASS_BLASE, wieVieleFlaschen, geteiltIstWeniger); if (alt()) return;
+  sag("„3 Flaschen, das reicht.“");
+  for (const i of bis(3)) { await lauf(700, u => { const v = weich(u, .28, .44), x = mix(PLATZ[i], 244, weich(u, 0, .28) - weich(u, .72, .28)); bild({ liter: 6 - (i + v) / 2, strahl: u > .28 && u < .72 ? 400 - 70 * v : null, flaschen: PLATZ.map((p, j) => j < i ? [p, 1] : j > i ? [p, 0] : [x, v]) }); }); if (alt()) return; }
+  const S = { flaschen: VOLL3, dran: false }; blase.hidden = true;
+  await lauf(800, (u, t) => bild({ ...S, liter: 4.5 - .2 * u, strahl: 404, lache: .45 * u + .02, prof: ERSCHRICKT, px: 326 + 40 * weich(t, 0, 300) })); if (alt()) return;
+  sag("„Er geht nicht mehr zu.“"); await lauf(1000, u => bild({ ...S, liter: 4.3 - .15 * u, strahl: 404, lache: .47 + .2 * u, prof: ERSCHRICKT, px: 366 })); if (alt()) return;
+  sag(schluss); await lauf(1200, u => bild({ ...S, liter: 4.15 - .15 * u, strahl: 372, lache: .67 + .33 * u, prof: RATLOS, px: 366, ohneSchuh: true, schuh: Math.min(1, u * 1.6) })); if (alt()) return;
+  bild(ENDBILD); await denkBlende(denkBlase(svg, FASS_BLASE, wieVieleFlaschen), 0, 1); await warte(1300); if (!alt()) fertig();
 }
 const halb = n => `${Math.floor(n / 2) || (n % 2 ? "" : 0)}${n % 2 ? "½" : ""}`; // Zahl aus Halben: 9 → 4½
 /* Flaschen in zwei Reihen. alle: so viele stehen da, voll: so viele Halbe sind schon abgefüllt */

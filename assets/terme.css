@@ -18,8 +18,12 @@
 .karten .war{border-color:var(--gut);background:var(--gutbg)}
 /* Erste Seite: Nach dem Film bleibt das Endbild frei, die Tafel steht darunter */
 #turm-1 .zwischen{position:static;background:#1c1a17}
-#turm-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
-#turm-1.film .ecke{right:.3rem;left:auto}
 #turm-1:not(.film) .ecke{position:static;padding:.4rem;justify-content:flex-end}
 #ueb-gegeben:empty,#ueb-gleichung:empty{display:none}
 #zeilen-start{font-size:1.35rem;font-weight:700;margin:.5rem 0}
+/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
+#turm-1.film .zwischen{position:static;background:#1c1a17}
+#turm-1.film .pfeil.nur-film,#turm-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#turm-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem;padding:0}
+#turm-1 #film-blase{min-width:14rem}
+@media (min-width:52rem){#turm-1.film .rahmen{max-width:clamp(22rem,calc((100vh - 29rem) * 1.0),32rem)}}
