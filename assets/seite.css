@@ -149,3 +149,16 @@ h1.logo img{width:min(100%,34rem);height:auto}
 p.logo{max-width:46rem;margin:auto;padding:.7rem 1rem 0}
 p.logo a{display:inline-block}
 p.logo+.pfad{padding-top:0}
+/* Prüfungsseiten (tools/pruefung.py) */
+.pruefungen{display:flex;flex-wrap:wrap;gap:.7rem}
+.pruefungen a{display:inline-flex;align-items:center;min-height:3rem;padding:.4rem 1.2rem;border:3px solid var(--akzent);border-radius:.7rem;font-weight:700;text-decoration:none}
+.pruefungsseite{--land:var(--akzent)}
+.punkteliste{list-style:none;margin:1rem 0;padding:0}
+.punkteliste li,.pruefungsseite .wege li{display:grid;grid-template-columns:1.4rem 1fr;gap:0 .7rem;align-items:center;padding:.55rem 0;border-top:1px solid var(--linie)}
+.punkteliste li>.symbol{width:1.4rem;height:1.4rem;padding:.2rem;border-radius:50%;background:var(--land);fill:var(--bg)}
+.punkteliste li:not(.da):before{content:"";justify-self:center;width:.7rem;height:.7rem;border:2px solid var(--leise);border-radius:50%}
+.punkteliste a{font-weight:700}
+.punkteliste small{display:block;font-size:1rem;color:var(--leise)}
+.pruefungsseite li .stand{grid-column:2;white-space:normal}
+.aufbau{margin:.8rem 0}.aufbau dt{font-weight:700}.aufbau dd{margin:0 0 .7rem}
+.tipps li{margin:.5rem 0}
