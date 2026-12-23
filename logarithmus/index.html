@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logarithmus einfach erklärt</title>
+<meta name="description" content="Logarithmus verstehen und berechnen: Was log bedeutet, wie du log b : log a eintippst und wie du Jahre bei Zinsen, Wachstum und Zerfall ausrechnest. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/logarithmus/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Logarithmus: Wie viele Jahre dauert es, bis sich das Geld verdoppelt?">
+<meta property="og:description" content="Logarithmus verstehen und berechnen: Was log bedeutet, wie du log b : log a eintippst und wie du Jahre bei Zinsen, Wachstum und Zerfall ausrechnest. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/logarithmus/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/logarithmus.jpg?v=41dbbcdb">
+<meta property="og:image:alt" content="Wie viele Jahre dauert es, bis sich das Geld verdoppelt? Szene mit Professor Daumen aus der Lektion Logarithmus.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=e77ad2ff5f">
+<link rel="stylesheet" href="../assets/logarithmus.css?v=e11ffa993a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Zahlen im Griff","item":"https://mathe.herrseibert.de/zahlen/"},{"@type":"ListItem","position":3,"name":"Logarithmus","item":"https://mathe.herrseibert.de/logarithmus/"}]}</script>
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Logarithmus","alternateName":"Wie viele Jahre dauert es, bis sich das Geld verdoppelt?","description":"Logarithmus verstehen und berechnen: Was log bedeutet, wie du log b : log a eintippst und wie du Jahre bei Zinsen, Wachstum und Zerfall ausrechnest. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/logarithmus/","image":"https://mathe.herrseibert.de/assets/teilen/logarithmus.jpg?v=41dbbcdb","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT45M","about":{"@type":"Thing","name":"Logarithmus"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 10","typicalAgeRange":"15-16"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../zahlen/">Zahlen im Griff</a></li><li><a href="./" id="pfad-lektion">Logarithmus</a></li><li aria-current="page" id="pfad-hier">Das Loch</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Das Loch" hidden>
+<article class="seite film" id="loch-1" data-aufgabe>
+<h1>Wie viele Jahre dauert es, bis sich das Geld verdoppelt?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="b1" class="nur-stab" role="img"></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Aus 1000&nbsp;€ sollen 2000&nbsp;€ werden. Nach 2 Jahren reicht das Geld nicht.<strong>Wie viele Jahre dauert es, bis es sich verdoppelt?</strong>Erst vermutest du.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Der Professor hat 1000 € gespart. Jedes Jahr bekommt er 5 % Zinsen, auch auf die Zinsen. Er will ein Fernrohr für 2000 €.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Professor Daumen hat 1000 € gespart. Jedes Jahr kommen 5 % Zinsen dazu, auch auf die Zinsen. Er will ein Fernrohr für 2000 €. Er dachte, das dauert 2 Jahre. Das Loch im Dach hat er schon gesägt.</p>
+<div class="nur-stab" id="a-tipp"></div>
+</article>
+<article class="seite" id="reicht" data-aufgabe>
+<h2>Reicht das Geld nach 2 Jahren?</h2>
+<div class="rahmen"><svg id="b-reicht" role="img"></svg></div>
+
+<div id="a-reicht"></div><p class="neben">Die Rechnung mit dem Zinsfaktor kennst du aus <a href="../zinseszins/">Zinseszins</a>.</p>
+</article>
+</section>
+
+<section data-titel="Die Hochzahl" hidden>
+<article class="seite" id="halbieren" data-aufgabe>
+<h2>Wie oft muss er die Latte halbieren?</h2>
+<div class="rahmen"><svg id="b-halbieren" role="img"></svg></div>
+<p>1,05<sup>n</sup> = 2 ist noch schwer. Die Frage „Wie oft?“ übst du darum erst mit Holz. Es regnet herein, und der Professor will das Loch zudecken. Er hat eine 8 m lange Latte und braucht ein 1 m langes Stück. Er sägt immer genau in der Mitte durch und nimmt eine Hälfte weiter.</p>
+<div class="knoepfe" id="saegen"><button type="button" id="saege">In der Mitte durchsägen</button><button type="button" id="saege-neu" data-symbol="arrow-clockwise">Von vorn</button></div>
+<div id="a-halbieren"></div>
+</article>
+<article class="seite" id="probieren" data-aufgabe>
+<h2>Welche Hochzahl fehlt?</h2>
+<div class="rahmen"><svg id="b-probieren" role="img"></svg></div>
+
+<div id="a-probieren"></div><p class="neben">Hochzahlen kommen dir neu vor? Hier geht es zu den <a href="../potenzen/">Potenzen</a>.</p>
+</article>
+<article class="seite" id="name" data-aufgabe>
+<h2>Die gesuchte Hochzahl hat einen Namen</h2>
+<div class="rahmen mit-ecke"><svg id="b-name" role="img"></svg></div>
+<p>„2 hoch wie viel ist 8?“ Das ist lang. Darum gibt es dafür ein kurzes Zeichen: <strong>log</strong>, gesprochen <strong>Logarithmus</strong>.</p>
+<div class="merke"><p>log<sub class="t3">2</sub>&nbsp;<span class="t1">8</span> = <span class="t2">3</span>, weil <span class="t3">2</span><sup class="t2">3</sup> = <span class="t1">8</span></p></div>
+<p>Man liest: „Der Logarithmus von 8 zur Basis 2 ist 3.“ <strong>Basis</strong> ist ein anderes Wort für Grundzahl. Der Logarithmus ist die Hochzahl.</p>
+<div id="a-name"></div>
+</article>
+<article class="seite" id="schreibweisen" data-aufgabe>
+<h2>Zwei Schreibweisen, dieselben drei Zahlen</h2>
+<div class="rahmen"><svg id="b-schreibweisen" role="img"></svg></div>
+
+<div id="a-schreibweisen"></div><div class="merke" id="merke-log" hidden><p><span class="t3">a</span><sup class="t2">x</sup> = <span class="t1">b</span></p><p>heißt dasselbe wie</p><p><span class="t2">x</span> = log<sub class="t3">a</sub>&nbsp;<span class="t1">b</span></p></div>
+</article>
+<article class="seite" id="sonder" data-aufgabe>
+<h2>Wie viele Sprünge sind es von der 1 aus?</h2>
+<div class="rahmen"><svg id="b-sonder" role="img"></svg></div>
+
+<div id="a-sonder"></div>
+</article>
+<article class="seite" id="nie" data-aufgabe>
+<h2>Welchen Logarithmus gibt es nicht?</h2>
+<div class="rahmen"><svg id="b-nie" role="img"></svg></div>
+
+<div id="a-nie"></div>
+</article>
+<article class="seite" id="drei" data-aufgabe>
+<h2>Potenz, Wurzel oder Logarithmus?</h2>
+<div class="rahmen"><svg id="b-drei" role="img"></svg></div>
+<p>Drei Zahlen gehören zusammen: Basis, Hochzahl und Wert. Eine davon fehlt. Je nachdem, welche fehlt, rechnest du anders.</p>
+<div id="a-drei"></div><p class="neben">Noch mal nachsehen: <a href="../potenzen/">Potenzen</a>, <a href="../wurzeln/">Wurzeln</a>.</p>
+</article>
+</section>
+
+<section data-titel="Taste log" hidden>
+<article class="seite" id="taste" data-aufgabe>
+<h2>Was macht die Taste log?</h2>
+<div class="rahmen"><svg id="b-taste" role="img"></svg></div>
+<p>Auf der Taste <strong>log</strong> steht keine Basis. Gemeint ist die Basis 10. In Büchern heißt dieser Logarithmus auch <strong>lg</strong>. Viele Taschenrechner schreiben nach log selbst eine Klammer auf. Die schließt du hinter der Zahl.</p>
+<div id="a-taste"></div>
+</article>
+<article class="seite" id="trick" data-aufgabe>
+<h2>Wie kommt man mit der Taste log zu anderen Basen?</h2>
+<div class="rahmen"><svg id="b-trick" role="img"></svg></div>
+
+<div id="a-trick"></div><div class="merke satz" id="merke-trick" hidden><p>log<sub class="t3">a</sub>&nbsp;<span class="t1">b</span> = <span class="bruch"><i>log&nbsp;<span class="t1">b</span></i><i>log&nbsp;<span class="t3">a</span></i></span></p><p>Eintippen: log(<span class="t1">b</span>) : log(<span class="t3">a</span>)</p></div>
+</article>
+<article class="seite" id="eintippen" data-aufgabe>
+<h2>Wie groß ist log<sub>2</sub>&nbsp;20?</h2>
+<div class="rahmen"><svg id="b-eintippen" role="img"></svg></div>
+
+<div id="a-eintippen"></div>
+</article>
+<article class="seite" id="heft">
+<h2>So steht es im Heft: Hochzahl gesucht</h2>
+<div class="rahmen"><svg id="b-heft" role="img"></svg></div>
+<p>Löse die Gleichung 3<sup>x</sup> = 50. Runde x auf 2 Stellen nach dem Komma.</p>
+<div class="tafel" id="heft-1"></div>
+</article>
+<article class="seite" id="gleichung" data-aufgabe>
+<h2>Wie groß ist x?</h2>
+<div class="rahmen"><svg id="b-gleichung" role="img"></svg></div>
+
+<div id="a-gleichung"></div>
+</article>
+</section>
+
+<section data-titel="Wie lange?" hidden>
+<article class="seite" id="heft-geld">
+<h2>So steht es im Heft: Zahl der Jahre</h2>
+<div class="rahmen"><svg id="b-heft-geld" role="img"></svg></div>
+<p>Mia legt 600 € an. Der Zinssatz ist 4 % im Jahr. Die Zinsen bleiben auf dem Konto und werden mitverzinst. Nach wie vielen vollen Jahren hat sie zum ersten Mal mindestens 900 €?</p>
+<div class="tafel" id="heft-2"></div>
+<p class="kern">Mindestens so viel Geld gesucht? Dann rundest du die Jahre auf, auch bei 10,3.</p>
+</article>
+<article class="seite" id="sparen" data-aufgabe>
+<h2>Wann hat Emre mindestens 2500 €?</h2>
+<div class="rahmen"><svg id="b-sparen" role="img"></svg></div>
+<p>Emre legt 2000 € an. Der Zinssatz ist 2 % im Jahr. Die Zinsen bleiben auf dem Konto und werden mitverzinst.</p>
+<div id="a-sparen"></div>
+</article>
+<article class="seite" id="wertverlust" data-aufgabe>
+<h2>Wann ist das Rad nur noch halb so viel wert?</h2>
+<div class="rahmen"><svg id="b-wertverlust" role="img"></svg></div>
+<p>Ein Rad kostet neu 1200 €. Jedes Jahr ist es 15 % weniger wert als im Jahr davor.</p>
+<div id="a-wertverlust"></div><p class="neben">Mehr zum Abnehmen in Prozent: <a href="../wachstum/">Wachstum</a>.</p>
+</article>
+<article class="seite" id="halbwert" data-aufgabe>
+<h2>Wann ist nur noch ein Viertel davon da?</h2>
+<div class="rahmen"><svg id="b-halbwert" role="img"></svg></div>
+<p>Ein radioaktives Mittel aus dem Krankenhaus zerfällt mit der Zeit. Nach 8 Tagen ist noch die Hälfte da, nach noch einmal 8 Tagen die Hälfte davon, und immer so weiter. Diese 8 Tage heißen <strong>Halbwertszeit</strong>.</p>
+<div id="a-halbwert"></div>
+</article>
+</section>
+
+<section data-titel="Regeln" hidden>
+<article class="seite" id="regel-mal" data-aufgabe>
+<h2>Der Logarithmus von einem Produkt</h2>
+<div class="rahmen"><svg id="b-regel-mal" role="img"></svg></div>
+
+<div id="a-regel-mal"></div>
+</article>
+<article class="seite" id="regel-hoch" data-aufgabe>
+<h2>Noch zwei Regeln für den Logarithmus</h2>
+<div class="rahmen"><svg id="b-regel-hoch" role="img"></svg></div>
+
+<div id="a-regel-hoch"></div><div class="merke" id="merke-regeln" hidden><p>log<sub class="t3">a</sub>&nbsp;(u · v) = log<sub class="t3">a</sub>&nbsp;u + log<sub class="t3">a</sub>&nbsp;v</p><p>log<sub class="t3">a</sub>&nbsp;(u : v) = log<sub class="t3">a</sub>&nbsp;u − log<sub class="t3">a</sub>&nbsp;v</p><p>log<sub class="t3">a</sub>&nbsp;(u<sup class="t2">n</sup>) = <span class="t2">n</span> · log<sub class="t3">a</sub>&nbsp;u</p></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<p id="ueb-gegeben"></p>
+<div class="rahmen"><svg id="u1" role="img"></svg></div>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img"></svg></div>
+<p>Der Professor hat 1000 € gespart. Jedes Jahr kommen 5 % Zinsen dazu, auch auf die Zinsen. Er will ein Fernrohr für 2000 €. Er rechnet neu, diesmal mit dem Logarithmus. n ist die Zahl der Jahre. Im Laden reicht sein Geld wieder nicht.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wann reicht das Geld wirklich?</h2>
+<div class="rahmen"><svg id="b-erwisch-2" role="img"></svg></div>
+<p>Der Professor hat 1000 € gespart. Jedes Jahr kommen 5 % Zinsen dazu, auch auf die Zinsen. Das Fernrohr kostet immer noch 2000 €. Er dachte, nach 14 Jahren reicht sein Geld. Das ist falsch.</p>
+<div id="a-erwisch-2"></div>
+</article>
+<article class="seite" id="ende">
+<h2>Geschafft. Das Fernrohr steht unter dem Loch.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p>Nach 15 Jahren waren es 2078,93 €. Nach dem Kauf bleibt ein Rest von 78,93 €.</p>
+<p class="kern">Ist die Hochzahl gesucht, nimmst du den Logarithmus.</p>
+<div class="merke satz"><p><span class="t3">a</span><sup class="t2">x</sup> = <span class="t1">b</span></p><p><span class="t2">x</span> = log<sub class="t3">a</sub>&nbsp;<span class="t1">b</span> = <span class="bruch"><i>log&nbsp;<span class="t1">b</span></i><i>log&nbsp;<span class="t3">a</span></i></span></p></div>
+<p class="neben">a und b müssen größer als 0 sein, und a darf nicht 1 sein.</p>
+<p>Bei „Nach wie vielen vollen Jahren sind es zum ersten Mal mindestens …?“ rundest du auf. Mach die Probe mit diesem Jahr und dem Jahr davor.</p>
+<p class="neben"><a href="../zahlen/">Zurück zu Zahlen im Griff</a></p>
+</article>
+</section>
+
+<!-- fragen --><p class="pruefung">Kam in der Abschlussprüfung dran: <a href="../pruefung-mittelschule/">Mittelschule</a>, <a href="../pruefung-realschule/#gruppe-1">Realschule I</a>, <a href="../pruefung-realschule/#gruppe-2">Realschule II und III</a></p><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Was ist ein Logarithmus einfach erklärt?</h3>
+<p>Der Logarithmus ist die gesuchte Hochzahl. log₂ 8 fragt: 2 hoch wie viel ist 8? Die Antwort ist 3, weil 2³ = 8 ist. <a href="#name">Schritt für Schritt</a></p>
+<h3>Wie rechnet man log₂ 20 mit dem Taschenrechner?</h3>
+<p>Tipp log(20) : log(2) ein, das ergibt ungefähr 4,32. Schließ die Klammer hinter jeder Zahl. <a href="#eintippen">Schritt für Schritt</a></p>
+<h3>Wie löst man eine Gleichung, in der x im Exponenten steht?</h3>
+<p>Nimm den Logarithmus. Aus 3ˣ = 50 wird x = log 50 : log 3, also ungefähr 3,56. <a href="#heft">Schritt für Schritt</a></p>
+<h3>Wie berechnet man, nach wie vielen Jahren ein Betrag erreicht ist?</h3>
+<p>Schreib Anfang · Faktorⁿ = Ziel, teile durch den Anfang und nimm den Logarithmus. Bei „nach wie vielen vollen Jahren mindestens“ rundest du auf. <a href="#heft-geld">Schritt für Schritt</a></p>
+<h3>Warum gibt es keinen Logarithmus von 0 oder einer negativen Zahl?</h3>
+<p>Weil keine Hochzahl dorthin führt. 2 hoch irgendetwas ist immer größer als 0, auch bei negativen Hochzahlen. <a href="#nie">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=d8f5d74f94"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=19cbcdf11b"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/logarithmus.js?v=0ef8688d61"></script>
+</body>
+</html>

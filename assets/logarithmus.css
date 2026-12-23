@@ -1,0 +1,20 @@
+/* Lektion Logarithmus. Durchgehend: Basis blau, gesuchte Hochzahl lila, Wert orange. */
+.dach{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--leise:#625d55}
+#ueb-gegeben{font-size:1.25rem;line-height:1.4;font-weight:600}
+.story{font-size:1.25rem;line-height:1.4;font-weight:400;display:block;margin-bottom:.6rem}
+.antwort button.weiter{margin-top:.5rem}
+sub,sup{font-size:.7em;line-height:0}
+.heft b,.nb{white-space:nowrap}
+.heft .um{font-size:inherit;margin-left:1rem;color:var(--gross)}
+button.vz{min-width:3.2rem;font-size:1.4rem;line-height:1;font-weight:700}
+.merke .bruch{font-size:.85em}
+.auswahl button{font-size:1.2rem}
+/* Erste Seite: Tafel unter dem Bild, das Endbild bleibt frei. Knöpfe sitzen im Himmel. */
+#loch-1 .zwischen{position:static;background:#1c1a17}
+#loch-1 .zwischen strong{margin:.2rem 0}
+#loch-1 .pfeil.nur-film:not(.bereit){top:.3rem;left:.4rem;bottom:auto;right:auto}
+#loch-1 .blase,#ende .blase{width:100%}
+#loch-1 .blase:before{left:calc(68% - .5rem)}#ende .blase:before{left:calc(80% - .5rem)}
+@media (min-width:52rem){.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:32rem;margin:auto}}
+@media (min-width:561px){.rahmen svg text{font-size:28px}}
+.heft b span,.heft b .bruch{font-size:inherit}
