@@ -147,27 +147,35 @@ function buehne2(svg) { const add = leer(svg, 470); add(el("rect", { width: 720,
 const teller = add => { const { x, y, R } = GROSSEDOSE; add(ellipse(x, y + 14, R + 34, { fill: "#6f5a44" })); add(ellipse(x, y + 5, R + 34, { fill: "#94795c" })); };
 const profDazu = (svg, x, y, sx = 1, w = 0, wie = "steht") => { const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${y}) rotate(${w}) scale(${1.62 * sx} 1.62)` }); p.innerHTML = profBild(wie); svg.append(p); return p; };
 const spricht = (blase, t) => { blase.innerHTML = `<small>Professor Daumen:</small> ${t}`; blase.hidden = false; };
+/* Denkblase: Dose und flaches Etikett, wie breit? Danach sein Denkfehler: so breit wie die Dose */
+const DOSE_BLASE = { x: 10, y: -208, b: 600, h: 256, kopf: [566, 162] }, DOSE_ENDE = { ...DOSE_BLASE, kopf: [310, 124] };
+const breitenPfeil = (g, a, b, y, f) => g.append(el("path", { d: `M${a} ${y}H${b}M${a + 11} ${y - 10}L${a} ${y}l11 10M${b - 11} ${y - 10}L${b} ${y}l-11 10`, fill: "none", stroke: f, "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+const papier = (g, x, y, b) => { g.append(el("rect", { x, y, width: b, height: 74, fill: TOMATE[1], stroke: "#8f2417", "stroke-width": 4 }), el("rect", { x, y, width: b, height: 13, fill: TOMATE[0] }), el("rect", { x, y: y + 61, width: b, height: 13, fill: TOMATE[0] })); };
+const kleineDose = g => { blech(e => (g.append(e), e), { x: 158, y: -64, R: 45, h: 84 }); breitenPfeil(g, 113, 203, -162, "#1259a8"); denkText(g, 158, -20, "1 m", 40, "#1259a8"); };
+const wieBreitPapier = g => { kleineDose(g); denkPfeil(g, [228, -106], [272, -106]); g.append(el("path", { d: "M306 -143H496M306 -69H496", stroke: "#8f2417", "stroke-width": 4, "stroke-dasharray": "12 9" })); papier(g, 306, -143, 60); denkText(g, 432, -106, "?", 72, DENKFRAGE); breitenPfeil(g, 306, 496, -162, DENKFRAGE); denkText(g, 400, -20, "? m", 46, DENKFRAGE); };
+const soBreitWieDose = g => { kleineDose(g); denkText(g, 266, -106, "=", 70); papier(g, 330, -143, 90); breitenPfeil(g, 330, 420, -162, "#b84a00"); denkText(g, 375, -20, "1 m", 40, "#b84a00"); };
 /* Die Dose steht auf einem Drehteller. dreh: Winkel vom Etikett. klebt: Winkel, an dem er klebt, sonst steht er bei px. */
 function dosenbild(svg, { dreh = 0, px = 590, klebt = null, w = 0 }) {
   const add = buehne2(svg), { x, y, R } = GROSSEDOSE; teller(add);
   const er = () => { const c = Math.cos(klebt), s = Math.sin(klebt); profDazu(svg, x + s * (R + 14), y + 16 + c * (R + 14) * SN - 12, .4 + .6 * Math.abs(c), Math.sin(klebt * 3) * 4, ["steht", { arm: [78, 96], arm2: [-78, -96], bein1: [16, -10], bein2: [-12, 12], gesicht: Math.abs(Math.sin(klebt)) < .001 ? "verlegen" : "erschrocken" }]); };
   if (klebt !== null && Math.cos(klebt) < 0) er();
   doseMit(add, GROSSEDOSE, { L: 2 * R, dreh });
-  if (klebt === null) profDazu(svg, px, 430, 1, w, px < 590 && px > 300 ? ["steht", { schritt: (590 - px) / 21 }] : "steht"); else if (Math.cos(klebt) >= 0) er();
+  if (klebt === null) profDazu(svg, px, 430, 1, w, px < 590 && px > 300 ? ["steht", { schritt: (590 - px) / 21 }] : "steht"); else if (Math.cos(klebt) >= 0) er(); denkRaum(svg, 214, "#e6eef2");
 }
 async function szeneDose(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen klebt ein Etikett auf eine riesige Dose. Die Dose dreht sich auf einem Drehteller. Hinten fehlt ein großes Stück Etikett. Er lehnt sich an die Lücke, bleibt am Kleber hängen und fährt mit der Dose im Kreis."></svg>';
+  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht neben einer riesigen Dose. In seiner Denkblase ist die Dose 1 Meter breit. Daneben liegt ein flaches Etikett mit einem Fragezeichen: Wie breit muss es sein? Dann denkt er: auch 1 Meter. Vorne sieht das Etikett richtig aus. Die Dose dreht sich auf einem Drehteller, und hinten fehlt ein großes Stück. Er lehnt sich an die Lücke, bleibt am Kleber hängen und fährt mit der Dose im Kreis. Sie hält kurz an und dreht sich dann noch einmal. In der Denkblase steht wieder die Frage."></svg>';
   const svg = ziel.firstChild, PI = Math.PI, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  if (ruhig) { dosenbild(svg, { dreh: PI, klebt: 0 }); sag("„Jetzt ist die Lücke zu.“"); return fertig(); }
-  dosenbild(svg, {}); sag("„Die Dose ist 1 m breit. Das Etikett auch. Passt!“"); await warte(2800); if (alt()) return;
-  await lauf(2200, u => dosenbild(svg, { dreh: PI * weich(u, 0, 1) })); if (alt()) return;
-  sag("„Hinten fehlt noch etwas.“"); await warte(1700); if (alt()) return;
-  sag("„Der Kleber ist noch nass.“");
-  await lauf(1100, u => dosenbild(svg, { dreh: PI, px: 590 - 290 * u, w: Math.sin(u * 18) * 3 })); if (alt()) return;
-  await warte(700); if (alt()) return; blase.hidden = true;
-  await lauf(4200, u => { const a = 2 * PI * weich(u, 0, 1); dosenbild(svg, { dreh: PI + a, klebt: a }); }); if (alt()) return;
-  sag("„Jetzt ist die Lücke zu.“"); await warte(2000); if (!alt()) fertig();
+  const ende = () => { dosenbild(svg, { dreh: PI, klebt: 0 }); return denkBlase(svg, DOSE_ENDE, wieBreitPapier); }, runde = ms => lauf(ms, u => { const a = 2 * PI * weich(u, 0, 1); dosenbild(svg, { dreh: PI + a, klebt: a }); });
+  if (ruhig) { ende(); sag("„Jetzt ist die Lücke zu.“"); return fertig(); }
+  dosenbild(svg, {}); await warte(500); if (alt()) return;
+  await denkAblauf(svg, alt, DOSE_BLASE, wieBreitPapier, soBreitWieDose); if (alt()) return;
+  sag("„Passt!“"); await warte(700); if (alt()) return;
+  await lauf(1500, u => dosenbild(svg, { dreh: PI * weich(u, 0, 1) })); if (alt()) return; blase.hidden = true; await warte(900); if (alt()) return;
+  await lauf(900, u => dosenbild(svg, { dreh: PI, px: 590 - 290 * u, w: Math.sin(u * 18) * 3 })); if (alt()) return; await warte(300); if (alt()) return;
+  await runde(2200); if (alt()) return; sag("„Jetzt ist die Lücke zu.“"); await warte(800); if (alt()) return;
+  blase.hidden = true; await runde(1400); if (alt()) return;
+  await denkBlende(ende(), 0, 1); await warte(1000); if (!alt()) fertig();
 }
 beimZeigen["dose-1"] = einmal(filmBuehne($("dose-1"), szeneDose));
 const D1 = { x: 360, y: 208, R: 55, h: 165 * CN };

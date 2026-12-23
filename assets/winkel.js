@@ -158,28 +158,39 @@ function wagen(add, h, x, m) { const [fx, fy] = vorn(h, x, .62 * m), w = Math.at
 /* Beide Hände am Griff vom Wagen. w: Stelle im Schritt */
 const schiebt = (w, gesicht = "freundlich") => ["steht", { arm: [107, 107], arm2: [102, 102, 1.43], hand: "faust", schritt: w, gesicht }];
 const FILM = { m: 112, fuss: 420, boden: 372 };
-function rampenFilm(svg, { x, prof = "schiebt", schief = 0, blatt = 0 }) {
+/* Denkblase: zwei Längen, gesucht ist der Winkel. Danach sein Denkfehler: Kurz ist gut, da ist man schnell oben */
+const RAMPE_BLASE = { x: 10, y: -208, b: 560, h: 256, kopf: [196, 148] }, RAMPE_ENDE = { ...RAMPE_BLASE, kopf: [112, 214] };
+const kleineRampe = g => g.append(el("path", { d: "M170 -50H370V-170Z", fill: "#e9c79b", stroke: "none" }), linie([170, -50], [370, -50], { stroke: FEST.an, "stroke-width": 8 }), linie([370, -50], [370, -170], { stroke: FEST.gegen, "stroke-width": 8 }), linie([170, -50], [370, -170], { stroke: "#6f431b", "stroke-width": 10, "stroke-linecap": "round" }));
+const wieSteil = g => { kleineRampe(g); g.append(el("path", { d: `M248 -50A78 78 0 0 0 ${170 + 78 * F.cos(31)} ${-50 - 78 * F.sin(31)}`, fill: "none", stroke: DENKFRAGE, "stroke-width": 6 })); denkText(g, 140, -100, "? °", 60, DENKFRAGE); denkText(g, 270, -20, "1 m", 40, FEST.an); denkText(g, 432, -104, "0,6 m", 40, FEST.gegen); };
+const kurzUndGut = g => { kleineRampe(g); g.append(el("path", { d: "M176 -92L312 -174m-24 -4l24 4l-8 23", fill: "none", stroke: "#1d6b34", "stroke-width": 9, "stroke-linecap": "round", "stroke-linejoin": "round" })); denkText(g, 270, -18, "kurz = schnell oben", 40, "#b84a00"); };
+/* aylin: [x, Neigung]. Sie wartet unten vor dem Haus und schaut nach links zu ihm */
+function rampenFilm(svg, { x, prof = "schiebt", schief = 0, blatt = 0, aylin = 610, nick = 0 }) {
   const { m, fuss, boden } = FILM, kante = fuss + m, h = q => q <= fuss ? boden : q >= kante ? boden - TUER * m : boden - (q - fuss) * TUER;
   svg.setAttribute("viewBox", "0 0 720 430"); svg.replaceChildren(); const add = e => (svg.append(e), e);
-  himmel(add, 720, 430, boden); haus(add, kante, boden, m); brett(add, [fuss, boden], [kante, boden - TUER * m]);
+  himmel(add, 720, 430, boden); haus(add, kante, boden, m); kasten(add, kante + .2 * m, -6, 720, 16, "#8f4d35"); brett(add, [fuss, boden], [kante, boden - TUER * m]);
   add(el("path", { d: `M-10 ${boden + 4}V${boden - 110}q30-40 62-18q40-6 44 36q30 22 10 54q8 24-8 38z`, fill: "#2f7d46" }));
   if (prof === "schiebt") { wagen(add, h, x, m); setz(add, profBild(schiebt(x / 13, schief > 9 ? "erschrocken" : "freundlich")), x - .5 * m, h(x - .5 * m), m / 100, schief, -1); }
   else { const g = setz(add, profBild(["erschrickt", { gesicht: blatt ? "verlegen" : "erschrocken" }]), x + .42 * m, h(x) - .3 * m, m / 100, schief, -1); g.querySelectorAll(".bein1,.bein2").forEach(b => b.remove()); wagen(add, h, x, m); }
   if (blatt) { add(el("path", { d: `M-10 ${boden + 6}V${boden - 60}q26-20 50-4q30 4 28 30q16 16 4 34z`, fill: "#3b9254" })); for (const [a, b] of [[60, 150], [130, 175], [170, 120], [95, 205]]) add(el("ellipse", { cx: a, cy: boden - b + (1 - blatt) * -20, rx: 9, ry: 5, fill: "#3b9254", transform: `rotate(${a} ${a} ${boden - b})` })); }
+  setz(add, AYLIN, aylin, boden + 50, m / 100, nick, -1); denkRaum(svg, 214, "#cdeafc");
 }
 /* wo: Mitte vom Professor in Pixeln, dorthin zeigt die Spitze der Sprechblase */
 async function szeneRampe(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = (t, wo) => { blase.textContent = "Professor Daumen: " + t; blase.style.setProperty("--spitze", wo / 720); blase.hidden = false; };
   blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen schiebt einen Einkaufswagen auf eine kurze, steile Rampe vor einer Tür. Kurz vor dem Ziel rollt der Wagen zurück. Der Professor landet darin und rollt mit ihm in einen Busch."></svg>';
-  const svg = ziel.firstChild, bild = o => rampenFilm(svg, o), start = 265, hoch = FILM.fuss + 24, busch = 62;
-  if (ruhig) { bild({ x: busch, prof: "drin", schief: -8, blatt: 1 }); sag("„Die Rampe ist etwas steil.“", 109); return fertig(); }
-  bild({ x: start }); sag("„Erst teste ich die Rampe.“", 209); await warte(2000); if (alt()) return;
-  await gleiten(1700, u => bild({ x: start + (hoch - start) * u, schief: 8 * u + Math.sin(u * 30) * 1.5 }), alt); if (alt()) return;
-  sag("„Gleich bin ich oben!“", 388); await gleiten(1700, u => bild({ x: hoch + Math.sin(u * 40) * 2, schief: 10 + 4 * u }), alt); if (alt()) return;
+  ziel.innerHTML = '<svg role="img" aria-label="Aylin wartet im Rollstuhl unten vor einer Tür. Professor Daumen steht mit einem Einkaufswagen vor einer kurzen Rampe. In seiner Denkblase ist die Rampe 1 Meter lang am Boden und 0,6 Meter hoch. Am Winkel steht ein Fragezeichen. Dann denkt er: kurz heißt schnell oben. Er schiebt den Wagen hinauf. Kurz vor dem Ziel rollt der Wagen zurück. Der Professor landet darin und rollt mit ihm in einen Busch. Aylin rollt zur Rampe und schaut still zu ihm. In der Denkblase steht wieder die Frage nach dem Winkel."></svg>';
+  const svg = ziel.firstChild, bild = o => rampenFilm(svg, o), start = 252, hoch = FILM.fuss + 24, busch = 62, IM_BUSCH = { x: busch, prof: "drin", schief: -8, blatt: 1 };
+  const ende = () => { bild({ ...IM_BUSCH, aylin: 400 }); return denkBlase(svg, RAMPE_ENDE, wieSteil); };
+  if (ruhig) { ende(); sag("„Die Rampe ist etwas steil.“", 109); return fertig(); }
+  bild({ x: start }); await warte(600); if (alt()) return;
+  await denkAblauf(svg, alt, RAMPE_BLASE, wieSteil, kurzUndGut); if (alt()) return;
+  await gleiten(1500, u => bild({ x: start + (hoch - start) * u, schief: 8 * u + Math.sin(u * 30) * 1.5 }), alt); if (alt()) return;
+  sag("„Gleich bin ich oben!“", 388); await gleiten(1700, u => bild({ x: hoch + Math.sin(u * 40) * 2, schief: 10 + 4 * u }), alt); if (alt()) return; blase.hidden = true;
   await gleiten(500, u => bild({ x: hoch - 55 * u, schief: 14 - 14 * u }), alt); if (alt()) return;
-  { const t0 = hoch - 55; await gleiten(1500, u => bild({ x: t0 + (busch - t0) * u, prof: "drin", schief: -14 * Math.sin(u * Math.PI) - 8 * u, blatt: u > .93 ? 1 : 0 }), alt); } if (alt()) return;
-  sag("„Die Rampe ist etwas steil.“", 109); await warte(2300); if (!alt()) { fertig(); inSicht($("zwischen")); }
+  { const t0 = hoch - 55; await gleiten(1400, u => bild({ x: t0 + (busch - t0) * u, prof: "drin", schief: -14 * Math.sin(u * Math.PI) - 8 * u, blatt: u > .93 ? 1 : 0 }), alt); } if (alt()) return;
+  // Stille. Aylin rollt heran und schaut zum Busch
+  await warte(700); if (alt()) return; await gleiten(1300, u => bild({ ...IM_BUSCH, aylin: 610 - 210 * u }), alt); if (alt()) return; await warte(1100); if (alt()) return;
+  sag("„Die Rampe ist etwas steil.“", 109); await denkBlende(ende(), 0, 1); await warte(1000); if (!alt()) { fertig(); inSicht($("zwischen")); }
 }
 /* Schluss: zwei Stücke zu 5 m, je 0,3 m hoch, dazwischen 1,5 m eben. */
 const ZIEL = { m: 48, x0: 36, boden: 226 };

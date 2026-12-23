@@ -1,7 +1,9 @@
 /* Lektion Mehrmals ziehen. Günstig / passender Pfad orange, alle blau, gesucht lila. Kugeln und Socken tragen immer auch einen Buchstaben. */
 #socken-1 .pfeil{right:.4rem;left:auto;top:.4rem;bottom:auto}
-#socken-1 .pfeil.nur-film:not(.bereit){right:.4rem;left:auto;top:.4rem;bottom:auto}
+/* Film: Oben stehen Denkblase und Plan, die Knöpfe kommen nach unten in den Boden */
+#socken-1 .pfeil.nur-film:not(.bereit){right:.4rem;left:auto;top:auto;bottom:.4rem}
 #socken-1 .ecke{left:.3rem;right:auto}
+#socken-1.film .ecke{top:auto;bottom:.4rem}
 .ohne-prof #socken-1 .ecke{position:absolute;padding:0}
 .ohne-prof .prof-da{display:none}
 .schreib{margin:.6rem 0 0;font-size:1rem;color:var(--leise)}

@@ -1,6 +1,5 @@
 /* Sinus, Kosinus, Tangens: Winkel. Rechts im Bild steht das Haus, die Knöpfe kommen links in den Himmel. */
 #rampe-1 .pfeil{right:auto;left:.4rem;top:.4rem;bottom:auto}
-#rampe-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
 #rampe-1 .ecke{left:auto;right:.3rem;flex-direction:column}
 .ohne-prof #rampe-1 .ecke{position:absolute;padding:0}
 #entdecken-1 .rahmen{position:relative;display:block}#entdecken-1 .pfeil{position:absolute;left:.4rem;top:.4rem}
@@ -21,3 +20,9 @@
 .tasten button{font-size:1.25rem;font-weight:600}
 /* Beim Üben füllt die Straße das ganze Bild, der Pfeil liegt in der Ecke */
 #ueben .rahmen{position:relative;display:block}#ueben .rahmen>.pfeil{position:absolute;right:.4rem;top:.4rem;margin:0}
+/* Film: Die Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
+#rampe-1.film .pfeil.nur-film,#rampe-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#rampe-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem;flex-direction:row}
+@media (min-width:52rem){#rampe-1.film{--fb:clamp(20rem,calc((100vh - 31rem) * 1.1),36rem)}#rampe-1.film .rahmen,#rampe-1.film #film-blase{box-sizing:border-box;width:100%;max-width:var(--fb);margin-inline:auto}#rampe-1.film #film-blase:before{left:calc(var(--spitze,.2) * var(--fb) - .5rem)}}
+/* Am Ende macht die Sprechblase Platz für die Tafel */
+#rampe-1.film:has(#zwischen:not([hidden])) :is(.ecke,#film-blase){display:none}

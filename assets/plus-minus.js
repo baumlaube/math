@@ -140,7 +140,7 @@ const FL = 40, BR = 6.4, FO = 338, FU = 388, B = v => FL + v * BR;
 /* Falte: Auf 9 Bretter Breite liegen 9 + e Bretter Teppich. Höhe so, dass die Bogenlänge genau stimmt. */
 const FB = 9, faltenHoehe = (() => { const l = h => { let s = 0, v = 0; for (let i = 1; i <= 80; i++) { const y = h * Math.sin(Math.PI * i / 80) ** 2; s += Math.hypot(FB * BR / 80, y - v); v = y; } return s; }, tab = reihe(41).map(k => { const ziel = (FB + k / 4) * BR; let a = 0, b = 90; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; l(m) < ziel ? a = m : b = m; } return a; }); return e => tab[Math.round(kleinst(e, 0, 10) * 4)]; })();
 /* falten: [[Mitte in Brettern, überschüssige Bretter]] */
-function flur(svg, { neu = 0, falten = [], rolle = null, zettel = 0, blase = 0, prof = null, px = 52, py = 0, blick = 1, text47 = false, drei = false, durch = 0, notiz = "", haengt = 0, frage = false } = {}) {
+function flur(svg, { neu = 0, falten = [], rolle = null, zettel = 0, blase = 0, prof = null, px = 52, py = 0, blick = 1, text47 = false, drei = false, notiz = "", haengt = 0, frage = false } = {}) {
   svg.setAttribute("viewBox", "0 0 720 446"); svg.replaceChildren(); svg.classList.add("hell"); const add = e => (svg.append(e), e), hub = v => falten.reduce((s, [m, e]) => s + (Math.abs(v - m) < FB / 2 ? faltenHoehe(e) * Math.cos(Math.PI * (v - m) / FB) ** 2 : 0), 0);
   add(kasten(0, 0, 720, 446, { fill: "#e9e3d3" })); add(kasten(0, FO - 14, 720, 14, { fill: "#fbf7ec", stroke: "#b5a98f", "stroke-width": 2 }));
   add(kasten(FL, FO, 100 * BR, FU - FO, { fill: "#d9b27c" })); reihe(101).forEach(i => add(linie([B(i), FO], [B(i), FU], { stroke: i % 10 ? "#a77f4a" : "#6d4a22", "stroke-width": i % 10 ? 1 : 2.6 })));
@@ -150,7 +150,7 @@ function flur(svg, { neu = 0, falten = [], rolle = null, zettel = 0, blase = 0, 
   bahn(0, 63, BLAU); bahn(63, 63 + neu, ORANGE);
   const weiss = (x, y, t) => { const e = text(add, x, y, t, 34); e.style.fill = "#fff"; e.style.stroke = "#3b2c21"; }; weiss(B(24), (FO + FU) / 2, "63"); if (text47) weiss(B(falten.some(f => Math.abs(f[0] - 86) < 9) ? 72 : 86), (FO + FU) / 2, drei ? "37" : "47");
   if (rolle) { const [v, r] = rolle; add(el("ellipse", { cx: B(v), cy: FU - 6 - r, rx: r, ry: r, fill: ORANGE, stroke: RAND, "stroke-width": 3 })); reihe(3).forEach(i => add(el("circle", { cx: B(v), cy: FU - 6 - r, r: r * (.75 - i * .24), fill: "none", stroke: RAND, "stroke-width": 1.8 }))); }
-  if (zettel > 0) { const g = add(el("g", { opacity: kleinst(zettel * 4, 0, 1) })), z = (y, t, ab, kl = "") => { const e = gr(schrift([176, y], t, kl), 34); if (zettel < ab) e.setAttribute("opacity", 0); g.append(e); }; g.append(kasten(56, 34, 240, 164, { rx: 6, fill: "#fff", stroke: "#8a6a3e", "stroke-width": 7 })); z(66, "60 + 40 = 100", .1); z(112, "3 + 7 = 10", .45); z(164, "40 + 7 = 47", .8, "t-klein"); if (durch > 0) g.append(linie([70, 176], [70 + 212 * durch, 176 - 24 * durch], { stroke: "#b3261e", "stroke-width": 9, "stroke-linecap": "round" })); }
+  if (zettel > 0) { const g = add(el("g", { opacity: kleinst(zettel * 4, 0, 1) })), z = (y, t, ab, kl = "") => { const e = gr(schrift([176, y], t, kl), 34); if (zettel < ab) e.setAttribute("opacity", 0); g.append(e); }; g.append(kasten(56, 34, 240, 164, { rx: 6, fill: "#fff", stroke: "#8a6a3e", "stroke-width": 7 })); z(66, "60 + 40 = 100", .1); z(112, "3 + 7 = 10", .45); z(164, "40 + 7 = 47", .8, "t-klein"); }
   if (haengt > 0) { const g = add(el("g")); g.append(kasten(B(92) - 5 * BR + (1 - haengt) * 0, 60 + (1 - haengt) * 285, 10 * BR, 84, { fill: ORANGE, stroke: RAND, "stroke-width": 3 })); if (haengt === 1) g.append(linie([B(87) - 8, 60], [B(97) + 8, 60], { stroke: "#6d4a22", "stroke-width": 7 })); const e = gr(schrift([B(92), 102 + (1 - haengt) * 285], "10"), 34); e.style.fill = "#fff"; e.style.stroke = "#3b2c21"; g.append(e); }
   add(linie([B(0), 402], [B(0), 424], { stroke: "#24221f", "stroke-width": 3 })); add(linie([B(100), 402], [B(100), 424], { stroke: "#24221f", "stroke-width": 3 })); add(linie([B(0), 413], [B(100), 413], { stroke: "#24221f", "stroke-width": 3 })); add(kasten(262, 394, 196, 40, { fill: "#fff" })); text(add, 360, 416, "100 Bretter", 34);
   if (notiz) text(add, 360, 180, notiz, 38, "t-klein");
@@ -167,12 +167,12 @@ function denkblase(add, u, kx, ky) { // Der Flur im Kleinen: Teppich bis 63, dan
   const s = { stroke: "#8a1660", "stroke-width": 4.5 }, p = y - 14; g.append(linie([l(64), p], [l(99), p], s), linie([l(64), p - 9], [l(64), p + 9], s), linie([l(99), p - 9], [l(99), p + 9], s)); g.append(gr(schrift([l(81.5), 54], "?", "t-z"), 56));
 }
 const zeitlauf = alt => (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = kleinst((t - t0) / ms, 0, 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-const OFFEN = { zettel: 1, rolle: [57, 24], px: 46, prof: "verlegen" }, VOLL = { neu: 37, zettel: 1, text47: true }, ROLL = 24;
+const OFFEN = { rolle: [57, 24], px: 46, prof: "verlegen" }, VOLL = { neu: 37, zettel: 1, text47: true }, ROLL = 24;
 async function szeneTeppich(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; }, zeit = zeitlauf(alt);
   blase.hidden = true; ziel.innerHTML = "<svg role=\"img\"></svg>"; const svg = ziel.firstChild, SPRUCH = "„Der Teppich stimmt. Der Flur ist zu kurz.“";
-  const ganz = () => { name(svg, "Ein Flur aus 100 Brettern. Auf 63 liegt blauer Teppich. Professor Daumen überlegt, wie viele Bretter noch frei sind. Er rechnet 60 + 40 = 100 und 3 + 7 = 10 und nimmt ein Stück für 47 Bretter. Es ist zu lang und wirft eine Falte. Er springt darauf, die Falte kommt woanders hoch. Die Falte hebt ihn hoch. Dann rollt sich das Stück wieder auf. 40 + 7 = 47 ist durchgestrichen, die Lücke ist frei. Die Frage ist noch offen."); };
-  const schluss = () => { flur(svg, { ...OFFEN, blase: 1, durch: 1, frage: "?" }); ganz(); };
+  const ganz = () => { name(svg, "Ein Flur aus 100 Brettern. Auf 63 liegt blauer Teppich. Professor Daumen überlegt, wie viele Bretter noch frei sind. Er rechnet 60 + 40 = 100 und 3 + 7 = 10 und nimmt ein Stück für 47 Bretter. Es ist zu lang und wirft eine Falte. Er springt darauf, die Falte kommt woanders hoch. Die Falte hebt ihn hoch. Dann rollt sich das Stück wieder auf und schiebt ihn zurück. Er sieht still auf die Lücke. Dort steht ein Fragezeichen: Wie viele Bretter fehlen von 63 bis 100?"); };
+  const schluss = () => { flur(svg, { ...OFFEN, frage: "? Bretter" }); ganz(); };
   if (ruhig) { sag(SPRUCH); schluss(); return fertig(); }
   const start = { rolle: [40, ROLL], px: 52, prof: "steht" };
   flur(svg, start); await warte(1000); if (alt()) return;
@@ -190,9 +190,10 @@ async function szeneTeppich(ziel, blase, fertig = () => {}) {
   await zeit(900, u => { const m = 36 + 34 * u * u, d = Math.abs(70 - m), h = d < FB / 2 ? faltenHoehe(10) * Math.cos(Math.PI * d / FB) ** 2 : 0; flur(svg, { ...VOLL, falten: [[m, 10]], px: 72 - 2 * u, py: Math.max(h - 4, 0), blick: 1, prof: h > 6 ? "erschrickt" : "stolz" }); }); if (alt()) return;
   sag(SPRUCH); flur(svg, { ...VOLL, falten: [[70, 10]], px: 70, py: faltenHoehe(10) - 4, prof: "verlegen" }); await warte(400); if (alt()) return;
   // Das Stück rollt sich wieder auf und schiebt ihn zurück. Die Lücke ist frei.
-  await zeit(1000, u => { const w = u * u * (3 - 2 * u), v = 100 - 43 * w, f = 10 * kleinst(1 - u * 4, 0, 1); flur(svg, { zettel: 1, neu: kleinst(v - 63, 0, 37), falten: f > .3 ? [[70, f]] : [], rolle: [v, 5 + 19 * w], px: Math.min(70, v - 11), py: Math.max(faltenHoehe(f) - 4, 0), prof: "erschrickt" }); }); if (alt()) return;
-  await zeit(500, u => flur(svg, { ...OFFEN, blase: u, durch: u })); if (alt()) return;
-  schluss(); await warte(500); if (!alt()) fertig();
+  await zeit(1000, u => { const w = u * u * (3 - 2 * u), v = 100 - 43 * w, f = 10 * kleinst(1 - u * 4, 0, 1); flur(svg, { zettel: 1 - w, neu: kleinst(v - 63, 0, 37), falten: f > .3 ? [[70, f]] : [], rolle: [v, 5 + 19 * w], px: Math.min(70, v - 11), py: Math.max(faltenHoehe(f) - 4, 0), prof: "erschrickt" }); }); if (alt()) return;
+  // Stiller Blick auf die Lücke, dann steht dort die Frage
+  blase.hidden = true; flur(svg, OFFEN); await warte(1100); if (alt()) return;
+  schluss(); await warte(1200); if (!alt()) fertig();
 }
 beimZeigen["teppich-1"] = einmal(filmBuehne($("teppich-1"), szeneTeppich));
 folge($("a-teppich-1"), [{ frage: "Warum geht die Falte nicht weg?", antworten: [["Das orange Stück ist zu kurz.", false, "Dann wären am Ende noch Bretter frei. Schau in den Flur: Er ist ganz bedeckt."], ["Das orange Stück passt genau.", false, "Dann läge es flach. Woher käme dann die Falte?"], ["Das orange Stück ist zu lang.", true, "Was nicht auf den Boden passt, steht als Falte hoch. Es fehlen also weniger als 47 Bretter. Wie viele genau, findest du mit den nächsten Seiten heraus."]] }], { zeig: () => flur($("b-teppich-1"), { neu: 37, falten: [[90, 10]], text47: true }) });

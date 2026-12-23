@@ -35,3 +35,5 @@
 #film-blase,#blase-ende{width:100%;box-sizing:border-box}
 #film-blase:before,#blase-ende:before{left:calc(var(--sp,62%) - .5rem)}
 @media (min-width:52rem){.rahmen:not(.wechsel)>svg:not(.symbol){max-width:34rem;margin:auto}#ende .rahmen>svg:not(.symbol){max-width:none}}
+/* Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
+@media (min-width:52rem){#teppich-1.film .rahmen{max-width:clamp(22rem,calc((100vh - 27rem) * 1.6),40rem);margin-inline:auto}}
