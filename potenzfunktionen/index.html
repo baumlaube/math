@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potenzfunktionen, Umkehrfunktion und Logarithmusfunktion einfach erklärt</title>
+<meta name="description" content="Potenzfunktionen und ihre Graphen, Asymptoten, Umkehrfunktion durch Spiegeln an y = x, Logarithmusfunktion, Verschieben und Strecken. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/potenzfunktionen/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Potenz- und Logarithmusfunktionen: Wie sieht eine Funktion rückwärts aus?">
+<meta property="og:description" content="Potenzfunktionen und ihre Graphen, Asymptoten, Umkehrfunktion durch Spiegeln an y = x, Logarithmusfunktion, Verschieben und Strecken. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/potenzfunktionen/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/potenzfunktionen.jpg?v=d3f47cfd">
+<meta property="og:image:alt" content="Wie sieht eine Funktion rückwärts aus? Szene mit Professor Daumen aus der Lektion Potenzfunktionen und Logarithmusfunktionen.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="../assets/lektion.css?v=54e3ff1db2">
+<link rel="stylesheet" href="../assets/potenzfunktionen.css?v=f521dd6467">
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Potenzfunktionen und Logarithmusfunktionen","alternateName":"Wie sieht eine Funktion rückwärts aus?","description":"Potenzfunktionen und ihre Graphen, Asymptoten, Umkehrfunktion durch Spiegeln an y = x, Logarithmusfunktion, Verschieben und Strecken. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/potenzfunktionen/","image":"https://mathe.herrseibert.de/assets/teilen/potenzfunktionen.jpg?v=d3f47cfd","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT50M","about":{"@type":"Thing","name":"Potenzfunktionen und Logarithmusfunktionen"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 10","typicalAgeRange":"15-16"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../zusammenhaenge/">Wie hängt das zusammen?</a></li><li><a href="./" id="pfad-lektion">Potenz- und Logarithmusfunktionen</a></li><li aria-current="page" id="pfad-hier">Der Schlitten</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Der Schlitten" hidden>
+<article class="seite film" id="schlitten-1" data-aufgabe>
+<h1>Wie sieht eine Funktion rückwärts aus?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="b-schlitten-1" class="nur-stab" role="img"></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Die Suppe steht bei 9&nbsp;m. Er hat Kerbe 9 genommen und ist 81&nbsp;m weit gerutscht.<strong>Welche Kerbe gehört zu 9&nbsp;m?</strong>Gleich findest du es heraus.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Der Professor zieht den Schlitten mit dem Gummiband auf eine Kerbe und lässt los. Dann rutscht er über das Eis.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Stell eine Kerbe ein und lass los. Der Schlitten soll genau bei der Suppe halten, also bei 9&nbsp;m.</p>
+<label class="regler nur-stab"><span class="neben">Kerbe: links wenig Zug, rechts viel Zug</span><input type="range" id="kerbe" min="1" max="9" step="1" value="6"></label>
+<div class="knoepfe nur-stab"><button type="button" class="haupt" id="los">Loslassen</button></div>
+<p class="meldung nur-stab" id="kerbe-text" role="status"></p>
+<p class="nur-stab">Der Professor kam mit Kerbe 1 einen Meter weit, mit Kerbe 2 schon 4&nbsp;m. Mit Kerbe 9 rutschte er 81&nbsp;m weit, an der Suppe vorbei. Bis er zurück war, war sie gefroren.</p>
+</article>
+<article class="seite" id="schlitten-2" data-aufgabe>
+<h2>Von den Metern zurück zur Kerbe</h2>
+<div class="rahmen"><svg id="b-schlitten-2" role="img"></svg></div>
+<p>Vorwärts geht es so: Kerbe&nbsp;·&nbsp;Kerbe&nbsp;=&nbsp;Meter. Jetzt kennst du die Meter und suchst die Kerbe. Im Bild steht links die Kerbe, rechts die Meter.</p><div id="a-schlitten-2"></div>
+<div class="merke" id="wort-umkehr" hidden><p>Die Funktion, die rückwärts rechnet, heißt Umkehrfunktion.</p></div>
+</article>
+</section>
+
+<section data-titel="Potenzfunktionen" hidden>
+<article class="seite" id="gerade" data-aufgabe>
+<h2>Was macht eine gerade Hochzahl?</h2>
+<div class="rahmen"><svg id="b-gerade" role="img"></svg></div>
+<p>Bei einer Potenzfunktion steht x unten und eine feste Zahl oben als Hochzahl. Die Parabel y&nbsp;=&nbsp;x² kennst du schon.</p><div id="a-gerade"></div>
+<div class="merke" id="merke-gerade" hidden><p>Gerade Hochzahl (2, 4, 6 …): Beide Äste laufen nach oben. Die y-Achse ist die Spiegelachse.</p></div>
+</article>
+<article class="seite" id="ungerade" data-aufgabe>
+<h2>Was macht eine ungerade Hochzahl?</h2>
+<div class="rahmen"><svg id="b-ungerade" role="img"></svg></div>
+<div id="a-ungerade"></div>
+<div class="merke" id="merke-ungerade" hidden><p>Ungerade Hochzahl (3, 5, 7 …): Die Kurve kommt von links unten und läuft nach rechts oben.</p></div>
+</article>
+<article class="seite" id="hyp-1" data-aufgabe>
+<h2>Und wenn die Hochzahl −1 ist?</h2>
+<div class="rahmen"><svg id="b-hyp-1" role="img"></svg></div>
+<p><span class="m">x^{−1}</span> ist dasselbe wie <span class="m">1/x</span>, also 1 geteilt durch x. Zum Beispiel ist <span class="m">2^{−1} = 1/2 = 0,5</span>. Mehr dazu steht in <a href="../potenzen/">Potenzen</a>.</p><div id="a-hyp-1"></div>
+</article>
+<article class="seite" id="asym" data-aufgabe>
+<h2>Trifft die Kurve irgendwann die x-Achse?</h2>
+<div class="rahmen"><svg id="b-asym" role="img"></svg></div>
+<div id="a-asym"></div>
+<div class="merke" id="merke-asym" hidden><p>Eine Gerade, der sich die Kurve immer weiter nähert, heißt Asymptote.</p><p>y = 1/x hat zwei: die x-Achse (y = 0) und die y-Achse (x = 0).</p></div>
+</article>
+<article class="seite" id="hyp-2" data-aufgabe>
+<h2>Was ändert sich bei Hochzahl −2?</h2>
+<div class="rahmen"><svg id="b-hyp-2" role="img"></svg></div>
+<p><span class="m">x^{−2}</span> ist dasselbe wie <span class="m">1/x^{2}</span>. Rechne also zuerst x², dann 1 geteilt durch das Ergebnis.</p><div id="a-hyp-2"></div>
+<div class="merke" id="merke-minus" hidden><p>Hochzahl unter 0: Bei x = 0 ist eine Lücke, die Kurve hat zwei Teile.</p><p>Hochzahl gerade (−2, −4 …): beide Teile oben. Ungerade (−1, −3 …): einer oben, einer unten.</p></div>
+</article>
+<article class="seite" id="zuordnen" data-aufgabe>
+<h2>Welche Gleichung gehört zur Kurve?</h2>
+<div class="rahmen"><svg id="b-zuordnen" role="img"></svg></div>
+<div id="a-zuordnen"></div>
+</article>
+</section>
+
+<section data-titel="Umkehren" hidden>
+<article class="seite" id="tausch" data-aufgabe>
+<h2>Die Umkehrfunktion in der Tabelle</h2>
+<div class="rahmen"><svg id="b-tausch" role="img"></svg></div>
+<p>f ist der Name der Funktion y&nbsp;=&nbsp;x³. Zu jedem x gehört ein y, das steht in der Tabelle. Die Umkehrfunktion macht aus y wieder x.</p><div id="a-tausch"></div>
+<div class="merke" id="merke-tausch" hidden><p>Umkehrfunktion: x und y tauschen den Platz. Aus (2 | 8) wird (8 | 2).</p></div>
+</article>
+<article class="seite" id="spiegel" data-aufgabe>
+<h2>Wohin springt ein Punkt beim Tauschen?</h2>
+<div class="rahmen"><svg id="b-spiegel" role="img"></svg></div>
+<p>Beim Umkehren tauschen x und y.</p>
+<p class="kern" id="spiegel-auftrag">P(1 | 4): Tausche x und y und tipp im Bild auf den neuen Punkt P′.</p>
+
+<p class="meldung" id="spiegel-text" role="status"></p>
+<div class="merke" id="merke-spiegel" hidden><p>Den Graphen der Umkehrfunktion bekommst du, wenn du den Graphen an der Geraden y = x spiegelst.</p></div>
+</article>
+<article class="seite" id="wurzelkurve" data-aufgabe>
+<h2>Die Parabel wird umgekehrt</h2>
+<div class="rahmen"><svg id="b-wurzelkurve" role="img"></svg></div>
+<p>Die gestrichelte Gerade ist y&nbsp;=&nbsp;x. Das ist die Spiegelachse von der letzten Seite.</p><div id="a-wurzelkurve"></div>
+</article>
+<article class="seite" id="eindeutig" data-aufgabe>
+<h2>Kann man jede Funktion umkehren?</h2>
+<div class="rahmen"><svg id="b-eindeutig" role="img"></svg></div>
+<p>Eine Funktion gibt zu jedem x genau ein y. Auch die Umkehrfunktion muss sich daran halten.</p><div id="a-eindeutig"></div>
+<div class="merke" id="merke-eindeutig" hidden><p>Umkehren geht, wenn jeder y-Wert nur einmal vorkommt.</p><p>Bei geraden Hochzahlen nimmst du dafür nur die x-Werte ab 0.</p></div>
+</article>
+<article class="seite" id="dw" data-aufgabe>
+<h2>Was darf hinein, was kommt heraus?</h2>
+<div class="rahmen"><svg id="b-dw" role="img"></svg></div>
+<p><strong>Definitionsmenge:</strong> alle Zahlen, die du für x einsetzen darfst.<br><strong>Wertemenge:</strong> alle Zahlen, die für y herauskommen.</p><div id="a-dw"></div>
+<div class="merke" id="merke-dw" hidden><p>Beim Umkehren tauschen Definitionsmenge und Wertemenge den Platz.</p></div>
+</article>
+<article class="seite" id="heft">
+<h2>So steht es im Heft: Umkehrfunktion berechnen</h2>
+<div class="rahmen"><svg id="b-heft" role="img"></svg></div>
+<p>f⁻¹ ist der Name der Umkehrfunktion, hier ist −1 keine Hochzahl. x ist bei f 0 oder größer.</p>
+<div class="tafel" id="heft-um"></div>
+</article>
+<article class="seite" id="rechnen" data-aufgabe>
+<h2>Jetzt du: Berechne die Umkehrfunktion.</h2>
+<div class="rahmen"><svg id="b-rechnen" role="img"></svg></div>
+<p>Oben im Bild steht, was f der Reihe nach mit x macht. In den mittleren Kreisen stehen die Zwischenergebnisse.</p><div id="a-rechnen"></div>
+</article>
+</section>
+
+<section data-titel="Logarithmus" hidden>
+<article class="seite" id="log-1" data-aufgabe>
+<h2>Wie sieht 2 hoch x rückwärts aus?</h2>
+<div class="rahmen"><svg id="b-log-1" role="img"></svg></div>
+<p>Bei y&nbsp;=&nbsp;<span class="m">2^{x}</span> steht x oben. So eine Funktion heißt <a href="../wachstum/">Exponentialfunktion</a>. Du kehrst sie genauso um: x und y tauschen. Die gestrichelte Gerade y&nbsp;=&nbsp;x ist wieder die Spiegelachse.</p><div id="a-log-1"></div>
+<div class="merke" id="merke-log" hidden><p>Die Umkehrfunktion von y = 2<sup>x</sup> ist y = log<sub>2</sub> x.</p></div>
+<p class="neben">Mehr zu log steht in <a href="../logarithmus/">Logarithmus</a>.</p>
+</article>
+<article class="seite" id="log-2" data-aufgabe>
+<h2>Was ist besonders an dieser Kurve?</h2>
+<div class="rahmen"><svg id="b-log-2" role="img"></svg></div>
+<p><span class="m">log_{2} x</span> ist die Umkehrung von <span class="m">2^{x}</span>.</p><div id="a-log-2"></div>
+<div class="merke" id="merke-log2" hidden><p>y = log<sub>a</sub> x: Nullstelle x = 1, Asymptote x = 0, einsetzen darfst du nur x > 0.</p><p><span class="klein">a ist eine Zahl über 0, aber nicht 1.</span></p></div>
+</article>
+</section>
+
+<section data-titel="Verschieben und strecken" hidden>
+<article class="seite" id="schieb" data-aufgabe>
+<h2>Schieb die lila Kurve auf die graue.</h2>
+<div class="rahmen"><svg id="b-schieb" role="img"></svg></div>
+<p class="gleichung" id="schieb-gl"></p>
+<p class="kern">Bring die lila Kurve mit den Knöpfen auf die graue gestrichelte Kurve. Schau dabei auf die Gleichung.</p>
+<div class="knoepfe" id="schieb-tasten"><button type="button" data-zug="-1,0" data-symbol="arrow-left">links</button><button type="button" data-zug="1,0" data-symbol="arrow-right">rechts</button><button type="button" data-zug="0,1">↑ hoch</button><button type="button" data-zug="0,-1">↓ runter</button></div>
+
+<p class="meldung" id="schieb-text" role="status"></p>
+<div class="merke" id="merke-schieb" hidden><p>(x − 3): 3 nach rechts. (x + 3): 3 nach links.</p><p>+&nbsp;2 ganz hinten: 2 nach oben. −&nbsp;2: 2 nach unten.</p></div>
+</article>
+<article class="seite" id="ablesen" data-aufgabe>
+<h2>Welche Gleichung hat die verschobene Kurve?</h2>
+<div class="rahmen"><svg id="b-ablesen" role="img"></svg></div>
+<div id="a-ablesen"></div>
+</article>
+<article class="seite" id="strecken" data-aufgabe>
+<h2>Eine Zahl vor der Potenz</h2>
+<div class="rahmen"><svg id="b-strecken" role="img"></svg></div>
+<div id="a-strecken"></div>
+<div class="merke" id="merke-strecken" hidden><p>y = a · xⁿ: Setz einen Punkt ein, dann bekommst du a.</p><p>Ist a eine Minuszahl, klappt die Kurve auf die andere Seite der x-Achse.</p></div>
+</article>
+</section>
+
+<section data-titel="Anwenden" hidden>
+<article class="seite" id="wind" data-aufgabe>
+<h2>Wie viel leistet das Windrad?</h2>
+<div class="rahmen"><svg id="b-wind" role="img"></svg></div>
+<p>Je schneller der Wind weht, desto mehr Leistung P hat ein Windrad. Für dieses Windrad gilt bis etwa 12&nbsp;m/s: P&nbsp;=&nbsp;0,4&nbsp;·&nbsp;v³. v ist die Geschwindigkeit vom Wind in m/s, P die Leistung in Kilowatt (kW).</p><div id="a-wind"></div>
+</article>
+<article class="seite" id="video" data-aufgabe>
+<h2>Wann hat das Video 6400 Aufrufe?</h2>
+<div class="rahmen"><svg id="b-video" role="img"></svg></div>
+<p>Um 12&nbsp;Uhr hat ein Video 100 Aufrufe. In den ersten Stunden verdoppeln sie sich jede Stunde: y&nbsp;=&nbsp;100&nbsp;·&nbsp;<span class="m">2^{x}</span>. x sind die Stunden seit 12&nbsp;Uhr, y die Aufrufe.</p><div id="a-video"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="u1" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">Dein Ziel: 3 richtige Aufgaben.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="b-erwisch-1" role="img"></svg></div>
+<p>Der Professor hat die Umkehrfunktion von f berechnet. x ist bei f 0 oder größer.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+<div id="a-erwisch" hidden></div>
+</article>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Welche Kerbe bringt ihn zur Suppe bei 18&nbsp;m?</h2>
+<div class="rahmen szene"><svg id="b-ende" role="img"></svg></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p>Schlitten und Professor zusammen sind jetzt doppelt so schwer. Damit rutscht er nur noch halb so weit wie vorher.</p>
+<div id="a-ende"></div>
+<div id="schluss" hidden><p class="kern" id="ende-ruf" hidden>Geschafft. Die Suppe ist noch heiß.</p>
+<div class="merke"><p>Funktion rückwärts: x und y tauschen. Der Graph wird an der Geraden y = x gespiegelt.</p><p>hoch n ↔ n-te Wurzel</p><p>a<sup>x</sup> ↔ log<sub>a</sub> x</p></div></div>
+<p class="neben"><a href="../zusammenhaenge/">Zurück zu Wie hängt das zusammen?</a></p>
+</article>
+</section>
+
+<!-- fragen --><p class="pruefung">Kam in der Abschlussprüfung dran: <a href="../pruefung-realschule/#gruppe-1">Realschule I</a></p><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Was ist eine Umkehrfunktion?</h3>
+<p>Sie macht aus y wieder x. Rechnest du mit f von 2 zu 8, dann führt die Umkehrfunktion von 8 zurück zu 2. In der Gleichung tauschst du dafür x und y und stellst nach y um. <a href="#tausch">Schritt für Schritt</a></p>
+<h3>Wie sieht der Graph einer Umkehrfunktion aus?</h3>
+<p>Er ist an der Geraden y = x gespiegelt. Aus dem Punkt (1 | 4) wird (4 | 1). <a href="#spiegel">Schritt für Schritt</a></p>
+<h3>Kann man jede Funktion umkehren?</h3>
+<p>Nein. Bei y = x² gehören zu y = 4 zwei Zahlen, 2 und −2. Rückwärts wäre nicht klar, welche gemeint ist. Darum nimmt man nur einen Teil, zum Beispiel x ab 0. <a href="#eindeutig">Schritt für Schritt</a></p>
+<h3>Was ist die Umkehrfunktion von y = 2 hoch x?</h3>
+<p>Die Logarithmusfunktion y = log₂ x. Weil 2³ = 8 ist, gilt log₂ 8 = 3. <a href="#log-1">Schritt für Schritt</a></p>
+<h3>Was ist eine Asymptote?</h3>
+<p>Eine Gerade, der sich die Kurve immer weiter nähert, ohne sie zu erreichen. Bei y = 1/x ist die x-Achse eine Asymptote: Bei x = 100 ist y nur noch 0,01. <a href="#asym">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=737c4bae85"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=0f0b8c5f64"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/potenzfunktionen.js?v=270a810934"></script>
+</body>
+</html>
