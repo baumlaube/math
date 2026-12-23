@@ -55,6 +55,30 @@ function quadrate(svg, { a = 3, b = 4, winkel = 90, zeig = ["", "", ""], fest = 
   Q.forEach((q, i) => { if (zeig[i]) { const e = schrift(misch(px(q[0]), px(q[2]), .5), zeig[i], TON[i]); e.style.fontSize = "44px"; add(e); } });
   const M = px([(F[0] + T[0]) / 3, T[1] / 3]);
   [[R, F], [T, R], [F, T]].forEach(([p, q], i) => { if (sText[i]) { const o = misch(px(p), px(q), .5), s = misch(o, M, i === 2 ? .2 : .36); add(schrift(s, sText[i], TON[i])); } });
+  return Q.map(q => q.map(px));
+}
+
+/* Die Kästchen der beiden kleinen Quadrate wandern in das blaue und füllen es genau aus. */
+let fuellLauf = 0;
+function fuellen(svg) {
+  const lauf = ++fuellLauf, E = quadrate(svg, { zeig: ["9", "16", null], seiten: LEITER }), blau = E[2], n = 5; const fuenf = svg.lastElementChild;
+  const add = e => (svg.append(e), e);
+  add(el("polygon", { points: punkte(blau), fill: "var(--papier)", stroke: FARBE[2], "stroke-width": 4 }));
+  const feld = (e, k, s, z) => { const u = [(e[1][0] - e[0][0]) / k, (e[1][1] - e[0][1]) / k], v = [(e[3][0] - e[0][0]) / k, (e[3][1] - e[0][1]) / k];
+    return { x: e[0][0] + (s + .5) * u[0] + (z + .5) * v[0], y: e[0][1] + (s + .5) * u[1] + (z + .5) * v[1], w: Math.atan2(u[1], u[0]) * 180 / Math.PI, g: Math.hypot(...u) }; };
+  const ziele = [[], []]; for (let z = 0; z < n; z++) for (let s = 0; s < n; s++) ziele[z < 3 && s < 3 ? 0 : 1].push([s, z]);
+  const steine = [];
+  [3, 4].forEach((k, i) => { for (let j = 0; j < k * k; j++) {
+    const von = feld(E[i], k, j % k, Math.floor(j / k)), nach = feld(blau, n, ...ziele[i][j]), d = ((nach.w - von.w + 45) % 90 + 90) % 90 - 45;
+    steine.push({ von, nach, d, start: i ? 1700 + j * 95 : 500 + j * 95, e: add(el("rect", { x: -von.g / 2, y: -von.g / 2, width: von.g, height: von.g, fill: FARBE[i], "fill-opacity": .42, stroke: FARBE[i], "stroke-width": 2 })) });
+  } });
+  const mitte = [(blau[0][0] + blau[2][0]) / 2, (blau[0][1] + blau[2][1]) / 2], summe = add(schrift(mitte, "", TON[2])); summe.style.fontSize = "44px"; svg.append(fuenf);
+  const zeichne = t => { let da = 0; for (const s of steine) {
+    const r = Math.min(Math.max((t - s.start) / 750, 0), 1), u = r * r * (3 - 2 * r); if (r === 1) da++;
+    s.e.setAttribute("transform", `translate(${s.von.x + (s.nach.x - s.von.x) * u} ${s.von.y + (s.nach.y - s.von.y) * u}) rotate(${s.von.w + s.d * u})`);
+  } summe.textContent = da || ""; return da === steine.length; };
+  if (ruhig) return void zeichne(1e6);
+  zeichne(0); const t0 = performance.now(); (function s(t) { if (lauf === fuellLauf && !zeichne(t - t0)) requestAnimationFrame(s); })(t0);
 }
 function winkelzeichen(add, R, P, Q, recht, r = 30) {
   const e = p => { const l = Math.hypot(p[0] - R[0], p[1] - R[1]); return [(p[0] - R[0]) / l * r, (p[1] - R[1]) / l * r]; }, a = e(P), b = e(Q);
@@ -93,11 +117,11 @@ function dreieck(svg, { a, b, dreh = 0, spiegel = false, winkel = 90, zeichen = 
   if (q4) { const e = q4.map(px), f = farbig ? FARBE[quad] : "var(--gross)"; add(el("polygon", { points: punkte(e), fill: f, "fill-opacity": .12, stroke: f, "stroke-width": 3, "stroke-dasharray": "9 8" })); if (quadText) add(schrift([(e[0][0] + e[2][0]) / 2, (e[0][1] + e[2][1]) / 2], quadText, farbig ? TON[quad] : "t-gross")); }
   if (zeichen) winkelzeichen(add, R, A, B, winkel === 90, Math.min(34, Math.hypot(A[0] - R[0], A[1] - R[1]) / 3, Math.hypot(B[0] - R[0], B[1] - R[1]) / 3));
   [[R, A], [R, B], [A, B]].forEach(([p, q], i) => {
-    add(linie(p, q, { stroke: farbig ? FARBE[i] : "var(--text)", "stroke-width": 6 }));
+    add(linie(p, q, { class: "kante", stroke: farbig ? FARBE[i] : "var(--text)", "stroke-width": 6 }));
     if (!text[i]) return;
     const o = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], l = Math.hypot(q[0] - p[0], q[1] - p[1]); let n = [-(q[1] - p[1]) / l, (q[0] - p[0]) / l];
     if ((o[0] - M[0]) * n[0] + (o[1] - M[1]) * n[1] < 0) n = n.map(v => -v);
-    const d = 30 + Math.abs(n[0]) * Math.max(0, String(text[i]).length - 1) * 9; add(schrift([o[0] + n[0] * d, o[1] + n[1] * d], text[i], farbig ? TON[i] : ""));
+    const d = 30 + Math.abs(n[0]) * Math.max(0, String(text[i]).length - 1) * 9; const s = schrift([o[0] + n[0] * d, o[1] + n[1] * d], text[i], farbig ? TON[i] : ""); s.dataset.kante = i; add(s);
   });
   [R, A, B].forEach((p, i) => { if (!ecken[i]) return; const l = Math.hypot(p[0] - M[0], p[1] - M[1]); add(schrift([p[0] + (p[0] - M[0]) / l * 32, p[1] + (p[1] - M[1]) / l * 32], ecken[i])); });
 }
@@ -164,11 +188,12 @@ aufgabe($("a-q1"), { frage: "Das orange Quadrat am Boden hat 9 Kästchen. Wie vi
   fehler: [{ wert: 8, text: "Du hast 4 + 4 oder 4 · 2 gerechnet. Es sind aber 4 Reihen mit je 4 Kästchen." }, { wert: 12, text: "Du hast 3 · 4 gerechnet. Das lila Quadrat ist aber 4 breit und 4 hoch." }],
   sonst: "Zähl die Reihen und die Kästchen in einer Reihe.", hilfen: ["Wie viele Kästchen liegen in einer Reihe?", "Es sind 4 Reihen mit je 4 Kästchen.", "4 · 4 = 16."] });
 aufgabe($("a-q2"), { frage: "Die schräge Seite ist die Leiter. Sie ist 5 Kästchen lang. An ihr liegt das blaue Quadrat. Wie viele Kästchen hat es?", einheit: "Kästchen", wert: 25,
-  ok: "5 · 5 = 25. Schau dir jetzt die anderen beiden an: 9 + 16 = 25. Die zwei kleinen Quadrate sind zusammen genau so groß wie das blaue.", dann: () => quadrate($("q2"), { zeig: ["9", "16", "25"], seiten: LEITER }),
+  ok: "5 · 5 = 25. Schau ins Bild: Die 9 und die 16 Kästchen füllen das blaue Quadrat genau aus. 9 + 16 = 25.", dann: () => { fuellen($("q2")); $("q2-nochmal").hidden = false; },
   fehler: [{ wert: 10, text: "Du hast 5 + 5 gerechnet. Es sind aber 5 Reihen mit je 5 Kästchen." }, { wert: 20, text: "20 ist der Weg einmal außen herum. Gefragt sind die Kästchen darin." }],
   sonst: "Es sind 5 Reihen. Wie viele Kästchen hat jede?", hilfen: ["Wie viele Kästchen liegen in einer Reihe?", "Es sind 5 Reihen mit je 5 Kästchen.", "5 · 5 = 25."] });
 
 let umLauf = 0;
+$("q2-nochmal").onclick = () => fuellen($("q2"));
 beimZeigen["quadrate-3"] = async () => {
   const lauf = ++umLauf; if (ruhig) return umlegen($("q3"), 1);
   umlegen($("q3"), 0); await warte(1100);
@@ -192,7 +217,19 @@ $("winkel").oninput();
 /* ---------- 3 Namen und Regel ---------- */
 const NAMEN = { a: 5, b: 3.4, dreh: 205, ecken: ["P", "Q", "R"], farbig: false };
 dreieck($("n1"), NAMEN); dreieck($("n2"), { a: 4, b: 3, text: ["Kathete", "Kathete", "Hypotenuse"], hoehe: 400 });
-auswahl($("a-namen"), { frage: "Bei P ist der rechte Winkel. Welche Seite liegt ihm gegenüber?", antworten: [
+/* Nach der Antwort: Die Namen fliegen aus der Mitte an ihre Seite, die Seite blinkt dabei. Erst die Hypotenuse, dann die Katheten. */
+function benennen(svg) {
+  dreieck(svg, { ...NAMEN, farbig: true, text: ["Kathete", "Kathete", "Hypotenuse"] }); if (ruhig) return;
+  const kanten = svg.querySelectorAll(".kante"), m = [360, 190];
+  svg.querySelectorAll("[data-kante]").forEach(s => {
+    const i = +s.dataset.kante, delay = i === 2 ? 300 : 1900 + i * 1000, von = `translate(${m[0] - s.getAttribute("x")}px, ${m[1] - s.getAttribute("y")}px)`;
+    s.animate([{ transform: von, opacity: 0 }, { transform: von, opacity: 1, offset: .25 }, { transform: "none", opacity: 1 }], { duration: 900, delay, easing: "ease-in-out", fill: "backwards" });
+    kanten[i].animate([{ stroke: "var(--text)" }, { stroke: "var(--text)" }], { duration: delay, fill: "none" });
+    kanten[i].animate([{ strokeWidth: 6 }, { strokeWidth: 16 }, { strokeWidth: 6 }], { duration: 480, delay: delay + 500, iterations: 2, easing: "ease-in-out" });
+  });
+}
+$("n1-nochmal").onclick = () => benennen($("n1"));
+auswahl($("a-namen"), { dann: () => { benennen($("n1")); $("n1-nochmal").hidden = false; }, frage: "Bei P ist der rechte Winkel. Welche Seite liegt ihm gegenüber?", antworten: [
   ["PQ", false, "PQ beginnt bei P. Sie berührt den rechten Winkel."], ["PR", false, "PR beginnt bei P. Sie berührt den rechten Winkel."],
   ["QR", true, "Diese Seite heißt Hypotenuse. Sie ist immer die längste. Die beiden Seiten am rechten Winkel heißen Katheten."]] });
 
