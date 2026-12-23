@@ -1,0 +1,44 @@
+/* Lektion Verhältnisse und Maßstab. Erste Zahl (Sirup, Karte) orange, zweite Zahl (Wasser, Wirklichkeit) blau, Gesuchtes lila. */
+.hell{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--gut:#1d6b34;--linie:#d9d2c5;--leise:#625d55}
+svg.hell,.hell svg{background:#fff}
+.vh{white-space:nowrap}
+.schritt{display:block;font-size:1rem;font-weight:600;color:var(--leise)}
+.auftrag{display:block;font-size:1.2rem}
+.heft>li>b{white-space:nowrap}
+@media (max-width:400px){.heft>li>b{font-size:1.2rem}}
+.auswahl .bruch,.kern .bruch{line-height:1.2;margin:.1rem .12rem}
+.auswahl .bruch i,.kern .bruch i{padding:0 .3em}
+.mit{padding-left:1.3rem}.mit li+li{margin-top:.4rem}
+/* Mischung einstellen */
+.stufen{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.6rem 0}
+.stufen button.zahl{width:3rem;height:3rem;font-size:1.5rem;font-weight:700;padding:0}
+.stufen output{font-size:1.25rem;font-weight:700;min-width:7.5rem;text-align:center}
+.vfeld input{width:4.6rem;text-align:center}
+.eingabe .vor{font-size:1.35rem;font-weight:700}
+.regler output{font-size:1.25rem;color:var(--akzent)}
+svg [role=button]{cursor:pointer}
+svg [role=button]:focus-visible{outline:none}
+svg [role=button]:focus-visible .rand{stroke:var(--z);stroke-width:8}
+#b-lineal-1{touch-action:pan-y;cursor:grab}
+/* Erste Seite: Das Endbild bleibt frei, die dunkle Tafel steht darunter */
+#karte-1 .zwischen{position:static;background:#1c1a17}
+#karte-1 .zwischen strong{margin:.2rem 0}
+#karte-1 .pfeil{top:.4rem;right:.4rem}
+#karte-1 .pfeil.nur-film,#karte-1 .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#karte-1 .ecke{right:.3rem;left:auto}
+.ohne-prof #karte-1 .ecke{position:absolute;padding:0}
+#film-blase,#blase-ende{margin-left:0;margin-right:auto;min-width:14rem}
+/* Wiederholknopf */
+.seite:not(.film):not(#karte-1) .rahmen{position:relative}
+.seite:not(.film):not(#karte-1) .rahmen.klebt{position:sticky}
+.seite:not(.film):not(#karte-1) .ecke{top:auto!important;left:auto!important;right:.3rem!important;bottom:.3rem}
+@media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding:.3rem .25rem;font-size:.92rem}}
+.aufgabe>.bisher:first-child{margin:0 0 .8rem;font-size:1rem;font-weight:400;color:var(--leise)}
+.bisher+p{margin-top:0;font-size:1.2rem;font-weight:700}
+.t-gut{fill:var(--gut)!important}
+/* Wiederholknopf dort, wo im Endbild nichts steht */
+#sirup-2.seite.seite.seite.seite .ecke,#anteil-1.seite.seite.seite.seite .ecke,#bus-1.seite.seite.seite.seite .ecke,#leiste-1.seite.seite.seite.seite .ecke,#kekse-1.seite.seite.seite.seite .ecke{top:.3rem!important;bottom:auto!important}
+#foto-1.seite.seite.seite.seite .ecke{left:.3rem!important;right:auto!important}
+#geld-1 .rahmen:has(.ecke),#cm-1 .rahmen:has(.ecke),#kaefer-1 .rahmen:has(.ecke){padding-bottom:3.1rem}
+.pfeld{display:inline-flex;align-items:center;gap:.4rem;font-weight:600}.pfeld input{width:4.2rem;text-align:center}
+.enden{display:flex;justify-content:space-between;margin:-.4rem 0 .8rem;font-weight:600}
