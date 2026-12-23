@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binomische Formeln einfach erklärt: Warum ist (a + b)² nicht a² + b²?</title>
+<meta name="description" content="Binomische Formeln verstehen: am Beet entdecken, warum in (a + b)² noch 2ab steckt. Mit Bildern, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/binome/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Binomische Formeln: Warum ist (a + b)² nicht a² + b²?">
+<meta property="og:description" content="Binomische Formeln verstehen: am Beet entdecken, warum in (a + b)² noch 2ab steckt. Mit Bildern, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/binome/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=5ae3ce39d3">
+<link rel="stylesheet" href="../assets/binome.css?v=d28ad60948">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Das Unbekannte","item":"https://mathe.herrseibert.de/unbekannte/"},{"@type":"ListItem","position":3,"name":"Binomische Formeln","item":"https://mathe.herrseibert.de/binome/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../unbekannte/">Das Unbekannte</a></li><li><a href="./" id="pfad-lektion">Binomische Formeln</a></li><li aria-current="page" id="pfad-hier">Das Beet</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Das Beet" hidden>
+<article class="seite film" id="beet-1" data-aufgabe>
+<h1>Das Beet wächst: Warum ist 5² + 2² zu wenig Netz?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="b1" class="nur-stab" role="group" aria-label="Das neue Beet von oben, 7 Meter lang und 7 Meter breit. Ein großes Netz liegt unten links, ein kleines oben rechts. In den Lücken fressen Hühner."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Die Hühner fressen dort, wo kein Netz liegt.<strong>Gleich machst du die Lücken zu.</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Das Salatbeet war 5 m lang und 5 m breit. Jetzt ist es 2 m länger und 2 m breiter. Ein Netz soll den ganzen Salat vor den Hühnern schützen.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Tipp im Bild jede Lücke an, in der noch kein Netz liegt.</p>
+<p class="nur-stab">Das Beet war 5 m lang und 5 m breit. Jetzt ist es 2 m länger und 2 m breiter. Der Professor hat 5² + 2² = 29 gerechnet. Er hat ein Netz mit 5 m mal 5 m und eins mit 2 m mal 2 m hingelegt.</p>
+<p class="meldung nur-stab" id="beet-text" role="status"></p>
+</article>
+<article class="seite" id="beet-2" data-aufgabe>
+<h2>Wie groß ist das neue Beet?</h2>
+<p>Das Beet war 5 m lang und 5 m breit. Jetzt ist es 2 m länger und 2 m breiter. Hier siehst du es von oben, ohne Salat.</p>
+<div class="rahmen"><svg id="b2" role="img" aria-label="Ein Quadrat. Jede Seite besteht aus einem Stück mit 5 Metern und einem Stück mit 2 Metern. Die Fläche ist gesucht."></svg></div>
+<div id="a-ganz"></div>
+</article>
+<article class="seite" id="beet-3" data-aufgabe>
+<h2>Wie groß ist ein Streifen?</h2>
+<p>Das neue Beet ist 49 m² groß. Netz liegt auf 5 m · 5 m = 25 m² und auf 2 m · 2 m = 4 m². Es fehlen noch zwei Streifen.</p>
+<div class="rahmen"><svg id="b3" role="img" aria-label="Das Beet in vier Teilen: ein großes Quadrat mit 25 Quadratmetern, ein kleines mit 4 Quadratmetern und zwei Streifen. Die Größe vom rechten Streifen ist gesucht."></svg></div>
+<div id="a-streifen"></div>
+</article>
+</section>
+
+<section data-titel="Plus" hidden>
+<article class="seite" id="klammer-1" data-aufgabe>
+<h2>Klammer mal Klammer</h2>
+<p>Dieses Rechteck ist 3 + 2 breit und 4 + 1 hoch. Seine Fläche ist also (3 + 2) · (4 + 1). Zwei Linien teilen es in vier Felder.</p>
+<div class="rahmen"><svg id="k1" role="img" aria-label="Ein Rechteck, unten in 3 und 2 geteilt, links in 4 und 1. So entstehen vier Felder."></svg></div>
+<div id="a-klammer"></div>
+</article>
+<article class="seite" id="formel-1" data-aufgabe>
+<h2>Jetzt mit Buchstaben</h2>
+<p>Ein Quadrat mit der Seite a wird um b länger und breiter. Beim Beet war a = 5 und b = 2. Die Buchstaben stehen für beliebige Längen. Jede Seite ist jetzt a + b lang. Die Fläche ist (a + b)².</p>
+<div class="rahmen"><svg id="f1" role="img" aria-label="Ein Quadrat. Jede Seite besteht aus den Stücken a und b. Es entstehen vier Felder. Der rechte Streifen ist gesucht."></svg></div>
+<div id="a-buchstaben"></div>
+</article>
+<article class="seite" id="formel-2">
+<h2>Die 1. binomische Formel</h2>
+
+<div class="rahmen"><svg id="f2" role="img" aria-label="Ein Quadrat aus vier Feldern: a Quadrat, zweimal a mal b und b Quadrat."></svg></div>
+<div class="merke satz"><p>(a + b)² = <span class="t1">a²</span> + <span class="t3">2ab</span> + <span class="t2">b²</span></p></div>
+<p class="kern">Die beiden Streifen gehören dazu. Darum reicht a² + b² nicht.</p>
+<p>2ab ist kurz für 2 · a · b. Das sind die beiden Streifen.</p>
+<p>Beispiel: Das Beet war 5 m lang und breit. Dann wurde es 2 m länger und breiter: (5 + 2)² = <span class="t1">25</span> + <span class="t3">20</span> + <span class="t2">4</span> = 49.</p>
+<p class="neben">Warum „binomisch“? Ein Binom ist ein Ausdruck aus zwei Teilen, zum Beispiel a + b. „Bi“ heißt zwei, wie beim Biathlon mit seinen zwei Sportarten.</p>
+</article>
+<article class="seite" id="kopf-1" data-aufgabe>
+<h2>21² im Kopf</h2>
+<p>21 ist 20 + 1. Ein Quadrat mit der Seite 21 hat darum vier Teile.</p>
+<div class="rahmen"><svg id="c1" role="img" aria-label="Ein Quadrat. Jede Seite besteht aus 20 und 1. Die Fläche ist gesucht."></svg></div>
+<div id="a-21"></div>
+</article>
+</section>
+
+<section data-titel="Mit x" hidden>
+<article class="seite" id="heft-seite">
+<h2>So steht es im Heft: (x + 4)²</h2>
+<p>x ist eine Zahl, die wir nicht kennen. Darum ist x im Bild einfach irgendeine Länge.</p>
+<div class="rahmen"><svg id="h1" role="img" aria-label="Ein Quadrat. Jede Seite besteht aus x und 4. Die Felder heißen x Quadrat, 4x, 4x und 16."></svg></div>
+<div class="tafel" id="heft-1"></div>
+</article>
+<article class="seite" id="x-1" data-aufgabe>
+<h2>(x + 3)² ohne Klammer</h2>
+<p>Schreib (x + 3)² ohne Klammer. x ist im Bild irgendeine Länge.</p>
+<p class="kern luecken" id="z-x"></p>
+<div class="rahmen"><svg id="x1" role="img" aria-label="Ein Quadrat. Jede Seite besteht aus x und 3. Links unten liegt x Quadrat. Die anderen Felder sind gesucht."></svg></div>
+<div id="a-x"></div>
+</article>
+</section>
+
+<section data-titel="Minus" hidden>
+<article class="seite" id="minus-1" data-aufgabe>
+<h2>Das Beet wird kleiner</h2>
+<p>Ein anderes Beet ist 10 m lang und 10 m breit, also 100 m² groß. Es wird 3 m kürzer und 3 m schmaler. Übrig bleibt ein Quadrat mit 7 m Seite: 7 · 7 = 49 m².</p>
+<p>Der Professor zieht zwei blaue Streifen ab, einen oben und einen rechts. Jeder ist 10 m lang und 3 m breit, also 30 m² groß. Er rechnet 100 − 30 − 30 = 40.</p>
+<div class="rahmen"><svg id="m1" role="img" aria-label="Ein Quadrat, 10 Meter lang. Oben und rechts liegt je ein Streifen, 10 Meter lang und 3 Meter breit. In der Ecke liegen beide übereinander."></svg></div>
+<div id="a-minus"></div>
+</article>
+<article class="seite" id="minus-2">
+<h2>Die 2. binomische Formel</h2>
+
+<div class="rahmen"><svg id="m2" role="img" aria-label="Vom Quadrat a mal a werden zwei Streifen a mal b weggenommen. Die Ecke b mal b steckt in beiden Streifen, sie kommt einmal zurück."></svg></div>
+<div class="merke satz"><p>(a − b)² = <span class="t1">a²</span> − <span class="t3">2ab</span> + <span class="t2">b²</span></p></div>
+<p class="kern">Die Ecke b² steckt in beiden Streifen. Du ziehst sie zweimal ab, aber sie ist nur einmal da. Also kommt sie einmal zurück.</p>
+<p>Beispiel: Ein Beet ist 10 m lang und breit. Es wird 3 m kürzer und schmaler: (10 − 3)² = <span class="t1">100</span> − <span class="t3">60</span> + <span class="t2">9</span> = 49.</p>
+</article>
+<article class="seite" id="minus-3" data-aufgabe>
+<h2>Wie viel ist (2x)²?</h2>
+<p>2x ist kurz für 2 · x. Das große Quadrat hat die Seite 2x. Das kleine Quadrat daneben hat die Seite x, es ist also x² groß.</p>
+<div class="rahmen"><svg id="m3" role="img" aria-label="Ein großes Quadrat mit der Seite 2x. Daneben ein kleines Quadrat mit der Seite x und der Fläche x Quadrat."></svg></div>
+<div id="a-zweix"></div>
+</article>
+<article class="seite" id="minus-4" data-aufgabe>
+<h2>(2x − 5)² ohne Klammer</h2>
+<p>Hier ist a = 2x und b = 5. Das erste Stück kennst du schon: (2x)² = 4x². x ist im Bild irgendeine Länge.</p>
+<p class="kern luecken" id="z-m"></p>
+<div class="rahmen"><svg id="m4" role="img" aria-label="Ein Quadrat mit der Seite 2x. Oben und rechts werden Streifen weggenommen, die 5 breit sind."></svg></div>
+<div id="a-m"></div>
+</article>
+</section>
+
+<section data-titel="Plus mal Minus" hidden>
+<article class="seite" id="diff-1" data-aufgabe>
+<h2>Ein Beet mit Hütte</h2>
+<p>Das Beet ist 8 m lang und 8 m breit. In einer Ecke steht eine Hütte, 2 m lang und 2 m breit. Dort wächst nichts.</p>
+<div class="rahmen"><svg id="d1" role="img" aria-label="Ein Quadrat von oben, 8 Meter lang. In der Ecke oben rechts steht eine Hütte, 2 mal 2 Meter. Die Fläche ohne Hütte ist gesucht."></svg></div>
+<div id="a-huette"></div>
+</article>
+<article class="seite" id="diff-2" data-aufgabe>
+<h2>Die 3. binomische Formel</h2>
+<p>Vom Quadrat a² fehlt die Ecke b². Das obere Stück wird abgeschnitten, gedreht und rechts angelegt. So entsteht ein Rechteck.</p>
+<div class="rahmen"><svg id="d2" role="img" aria-label="Ein Rechteck, unten a plus b lang. Gestrichelt das alte Quadrat mit der Seite a. Oben ist ein Stück b frei. Die Höhe vom Rechteck ist gesucht."></svg></div>
+<div id="a-breit"></div>
+</article>
+<article class="seite" id="kopf-2" data-aufgabe>
+<h2>19 · 21 im Kopf</h2>
+<p>19 ist 20 − 1, und 21 ist 20 + 1. Das Rechteck ist 21 lang und 19 hoch. Die 3. binomische Formel hilft dir:</p>
+<p class="kern">(a + b) · (a − b) = <span class="t1">a²</span> − <span class="t2">b²</span></p>
+<div class="rahmen"><svg id="c2" role="img" aria-label="Ein Rechteck, 21 lang und 19 hoch. Die Fläche ist gesucht."></svg></div>
+<div id="a-1921"></div>
+</article>
+</section>
+
+<section data-titel="Rückwärts" hidden>
+<article class="seite" id="rueck-1" data-aufgabe>
+<h2>Welches Stück fehlt zum Quadrat?</h2>
+<p>Orange ist x², blau ist 10x: ein Rechteck, 10 breit und x hoch. Du schneidest das blaue Rechteck an der gestrichelten Linie senkrecht durch. Das gibt zwei gleich breite Streifen. Einer bleibt rechts, der andere kommt nach oben.</p>
+<p class="kern luecken" id="z-r"></p>
+<div class="rahmen"><svg id="r1" role="img" aria-label="Ein Quadrat x mal x, rechts daneben ein Rechteck, 10 breit und x hoch."></svg></div>
+<div id="a-r"></div>
+</article>
+<article class="seite" id="rueck-2" data-aufgabe>
+<h2>Ist das ein Quadrat (x + …)²?</h2>
+<p>Der Professor sieht x² + 6x + 16. Er sagt: „16 ist 4². Also ist das (x + 4)².“</p>
+<div class="rahmen"><svg id="r2" role="img" aria-label="Ein Quadrat x mal x, daneben ein Rechteck, 6 breit und x hoch, und ein einzelnes Quadrat mit der Fläche 16."></svg></div>
+<div id="a-probe"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<p class="kern luecken" id="ueb-zeile"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<p>Der Professor rechnet 19² im Kopf aus. Er nimmt die 2. binomische Formel.</p>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Ein Quadrat mit der Seite 20. Oben und rechts wird ein Streifen weggenommen, der 1 breit ist. Übrig bleibt ein Quadrat mit der Seite 19."></svg></div>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie viel ist 19² wirklich?</h2>
+<p>Der Professor hat für 19² das Ergebnis 359 ausgerechnet. Das ist falsch. Rechne du es richtig, mit 19 = 20 − 1.</p>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Ein Quadrat mit der Seite 20. Oben und rechts wird ein Streifen weggenommen, der 1 breit ist. Das Quadrat mit der Seite 19 ist gesucht."></svg></div>
+<div id="a-erwisch"></div>
+</article>
+<article class="seite" id="ende">
+<h2>Geschafft. Das ganze Beet ist unter dem Netz.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p class="kern">Das Netz war nur 29 m² groß. Mit den beiden Streifen, 2 · 5 m · 2 m = 20 m², sind es 49 m².</p>
+<div class="merke satz"><p>(a + b)² = <span class="t1">a²</span> + <span class="t3">2ab</span> + <span class="t2">b²</span></p><p>(a − b)² = <span class="t1">a²</span> − <span class="t3">2ab</span> + <span class="t2">b²</span></p><p>(a + b) · (a − b) = <span class="t1">a²</span> − <span class="t2">b²</span></p></div>
+<p>Wie man (x − 4)² als Kurve zeichnet, siehst du bei den <a href="../parabeln/">Parabeln</a>.</p>
+<p class="neben"><a href="../unbekannte/">Zurück zu Das Unbekannte</a></p>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=c06166b1de"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/binome.js?v=12b48eafa7"></script>
+</body>
+</html>
