@@ -1,0 +1,12 @@
+/* Quadratzahlen und Wurzeln: Felder zum Antippen */
+.felder{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.6rem 0}
+.felder button{font-size:1.3rem;font-weight:600;min-height:3.4rem;line-height:1.15;padding:.3rem}
+.felder small{display:block;font-size:1rem;font-weight:400}
+.felder .ja{background:var(--gutbg);border-color:var(--gut)}
+.felder .nein{border-style:dashed;color:var(--leise)}
+.tab15{display:grid;grid-template-columns:repeat(3,1fr);gap:.1rem .6rem;list-style:none;margin:.4rem 0;padding:0}
+#rasen-1 .pfeil:not(.nur-film){top:.4rem}
+/* Im Film liegt unten der Rasen: „Überspringen“ kommt in den Himmel */
+#rasen-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
+/* Nach dem Film bleibt das Schlussbild sichtbar, die Tafel steht darunter */
+#rasen-1 .zwischen{position:static}

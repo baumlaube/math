@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadratzahlen und Wurzeln einfach erklärt</title>
+<meta name="description" content="Was ist eine Quadratzahl, was ist eine Wurzel? Mit Rollrasen, Fliesen und √50 zum Ausprobieren. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/wurzeln/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Wurzeln: Ein Quadrat hat 50 m². Wie lang ist eine Seite?">
+<meta property="og:description" content="Was ist eine Quadratzahl, was ist eine Wurzel? Mit Rollrasen, Fliesen und √50 zum Ausprobieren. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/wurzeln/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=5ae3ce39d3">
+<link rel="stylesheet" href="../assets/wurzeln.css?v=ae2ba2184e">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Zahlen im Griff","item":"https://mathe.herrseibert.de/zahlen/"},{"@type":"ListItem","position":3,"name":"Wurzeln","item":"https://mathe.herrseibert.de/wurzeln/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../zahlen/">Zahlen im Griff</a></li><li><a href="./" id="pfad-lektion">Wurzeln</a></li><li aria-current="page" id="pfad-hier">Der Rasen</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Der Rasen" hidden>
+<article class="seite film" id="rasen-1" data-aufgabe>
+<h1>50 m² Rasen als Quadrat: Wie lang ist eine Seite?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="l1" class="nur-stab" role="img" aria-label="Der Garten von oben. Auf braunem Matsch ist ein Quadrat abgesteckt. Der Rasen bedeckt nur einen Teil davon. Die Länge der Seite kannst du ändern."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Ein Quadrat mit 12,5 m langen Seiten ist viel zu groß.<strong>Es muss kleiner werden.</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Professor Daumen hat genau 50 m² Rollrasen gekauft. Er will damit ein Quadrat legen. Er rechnet 50 : 4 = 12,5.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Such das größte Quadrat, das der Rasen noch ganz bedeckt.</p>
+<p class="nur-stab">Der Professor hat 50 m² Rasen. Er hat 50 : 4 = 12,5 gerechnet. Sein Quadrat ist darum 12,5 m lang und 12,5 m breit. Dafür reicht der Rasen nicht.</p>
+<label class="regler nur-stab"><span class="neben">Länge einer Seite</span><input type="range" id="seite" min="6" max="12.5" step="0.5" value="12.5"></label>
+<p class="meldung nur-stab" id="seite-text" role="status"></p>
+</article>
+<article class="seite" id="rasen-2" data-aufgabe>
+<h2>Wozu passt 50 : 4?</h2>
+<p>Der Professor hat gerechnet: 50 : 4 = 12,5. Sein Quadrat wurde damit viel zu groß. Hier siehst du zwei andere Quadrate. In Bild A ist der Zaun einmal außen herum 50 m lang. In Bild B ist der Rasen innen 50 m² groß.</p>
+<div class="rahmen"><svg id="l2" role="img" aria-label="Zwei gleiche Quadrate. In Bild A steht ein Zaun rundherum, er ist 50 Meter lang. In Bild B liegt innen Rasen, er ist 50 Quadratmeter groß."></svg></div>
+<div id="a-zaun"></div>
+</article>
+</section>
+
+<section data-titel="Quadratzahlen" hidden>
+<article class="seite" id="quadrat-1" data-aufgabe>
+<h2>Welches Bild zeigt 3²?</h2>
+<p>3² heißt 3 · 3. Man liest „3 hoch 2“ oder „3 Quadrat“.</p>
+<div class="rahmen"><svg id="q1" role="img" aria-label="Bild A: 3 Reihen mit je 2 Kästchen. Bild B: 3 Reihen mit je 3 Kästchen."></svg></div>
+<div id="a-hoch"></div>
+</article>
+<article class="seite" id="quadrat-2" data-aufgabe>
+<h2>Welche Zahlen sind Quadratzahlen?</h2>
+<p>Eine Quadratzahl ist eine ganze Zahl mal sich selbst. 25 ist eine Quadratzahl, denn 5 · 5 = 25. Aus 25 Kästchen kannst du ein Quadrat legen.</p>
+<div class="rahmen"><svg id="q2" role="img" aria-label="Ein Quadrat aus 5 Reihen mit je 5 Kästchen, zusammen 25."></svg></div>
+<div id="a-zahlen"></div>
+</article>
+</section>
+
+<section data-titel="Die Wurzel" hidden>
+<article class="seite" id="wurzel-1" data-aufgabe>
+<h2>Wie lang ist das Zimmer?</h2>
+<p>Das Zimmer ist quadratisch: Es hat vier gleich lange Seiten und vier rechte Winkel.</p>
+<div class="rahmen"><svg id="w1" role="img" aria-label="Ein quadratisches Zimmer von oben, 36 Quadratmeter groß. Die Länge einer Seite ist gesucht."></svg></div>
+<div id="a-zimmer"></div>
+</article>
+<article class="seite" id="wurzel-2">
+<h2>Hin und zurück</h2>
+<div class="rahmen"><svg id="w2" role="img" aria-label="Links eine Strecke, 8 Meter lang. Rechts ein Quadrat mit 64 Quadratmetern. Hin geht es mit: mal sich selbst. Zurück geht es mit der Wurzel."></svg></div>
+<p class="kern">√64 = 8, weil 8 · 8 = 64.</p>
+<p>Das geht nicht nur mit 64. a steht für irgendeine Zahl ab 0:</p>
+<div class="merke satz"><p>√a · √a = a</p></div>
+<p>Die Wurzel aus a ist die Zahl ab 0, die mal sich selbst a ergibt.</p>
+<p>Beim Quadrat heißt das: Aus der Fläche bekommst du mit der Wurzel die Länge einer Seite.</p>
+</article>
+<article class="seite" id="wurzel-3" data-aufgabe>
+<h2>Ist die Wurzel die Hälfte?</h2>
+<p>Ein Quadrat soll 16 m² groß sein. Der Professor meint: „√16 ist die Hälfte von 16. Eine Seite ist also 8 m lang.“ Wir machen die Probe.</p>
+<div class="rahmen"><svg id="w3" role="img" aria-label="Ein Quadrat, 8 Meter lang und 8 Meter breit. Die Fläche ist gesucht."></svg></div>
+<div id="a-halb"></div>
+</article>
+</section>
+
+<section data-titel="50 m² Rasen" hidden>
+<article class="seite" id="fuenfzig-1" data-aufgabe>
+<h2>Wie viel Rasen bleibt bei 7 m übrig?</h2>
+<p>Zurück zum Rasen: Der Professor hat genau 50 m². Er legt ein Quadrat mit 7 m langen Seiten.</p>
+<div class="rahmen"><svg id="f1" role="img" aria-label="Ein Quadrat aus Rasen, 7 Meter lang und 7 Meter breit. Daneben liegt der Rest als Rolle. Wie viel das ist, ist gesucht."></svg></div>
+<div id="a-rest"></div>
+</article>
+<article class="seite" id="fuenfzig-2" data-aufgabe>
+<h2>Zwischen welchen Längen liegt √50?</h2>
+<p>Der Professor will den ganzen Rasen verbrauchen. Er sucht eine Länge, die mal sich selbst 50 ergibt. Diese Zahl ist √50. Tipp eine Länge an: Der Computer rechnet dann Länge mal Länge für dich aus.</p>
+<div class="rahmen"><svg id="f2" role="img" aria-label="Ein Zahlenstrahl von 7 bis 8. Irgendwo dazwischen liegt Wurzel aus 50."></svg></div>
+<div id="a-zehntel"></div>
+</article>
+<article class="seite" id="fuenfzig-3" data-aufgabe>
+<h2>Geht es genauer? √50 mit zwei Stellen</h2>
+<p>√50 liegt zwischen 7,0 und 7,1. Mit zwei Stellen schreibt man 7,00 und 7,10. Dieses Stück vom Zahlenstrahl siehst du hier vergrößert. Der Computer rechnet wieder Länge mal Länge aus.</p>
+<div class="rahmen"><svg id="f3" role="img" aria-label="Ein Zahlenstrahl von 7,0 bis 7,1. Irgendwo dazwischen liegt Wurzel aus 50."></svg></div>
+<div id="a-hundertstel"></div>
+</article>
+<article class="seite" id="fuenfzig-4" data-aufgabe>
+<h2>Wie lang wird das Quadrat aus 50 m² Rasen?</h2>
+<p>√50 hat unendlich viele Stellen nach dem Komma. Darum rundet man. Ein Beispiel mit einer anderen Zahl: √7 = 2,645… ≈ 2,65. Die dritte Stelle ist eine 5, also wird aufgerundet. Bei 0 bis 4 wird abgerundet. ≈ heißt „ungefähr gleich“.</p>
+<p class="neben">Du findest die Taste √ nicht? Halte das Handy quer.</p>
+<div class="rahmen"><svg id="f4" role="img" aria-label="Ein Quadrat aus Rasen, 7 Meter lang. Daneben liegt 1 Quadratmeter Rest. Ein etwas größeres Quadrat ist gestrichelt. Seine Länge ist gesucht."></svg></div>
+<div id="a-taste"></div>
+</article>
+<article class="seite" id="heft">
+<h2>So steht es im Heft</h2>
+<p>Ein quadratischer Raum ist 30 m² groß. Wie lang ist eine Seite? Runde auf zwei Stellen nach dem Komma. a ist die Länge einer Seite, ≈ heißt „ungefähr gleich“.</p>
+<div class="rahmen"><svg id="h1" role="img" aria-label="Ein Quadrat mit 30 Quadratmetern Fläche. Die Seite heißt a."></svg></div>
+<div class="tafel" id="heft-1"></div>
+<p>Sobald du rundest, schreibst du ≈ statt =.</p>
+</article>
+</section>
+
+<section data-titel="Vorsicht" hidden>
+<article class="seite" id="komma-1" data-aufgabe>
+<h2>Wie viel ist √0,25?</h2>
+<p>Ein Quadratmeter ist in 4 gleiche Quadrate geteilt. Jedes davon ist 0,25 m² groß.</p>
+<div class="rahmen"><svg id="k1" role="img" aria-label="Ein Quadratmeter, 1 Meter lang und 1 Meter breit, in vier gleiche Quadrate geteilt. Eines ist blau und hat 0,25 Quadratmeter. Seine Seite ist gesucht."></svg></div>
+<div id="a-komma"></div>
+</article>
+<article class="seite" id="minus-1" data-aufgabe>
+<h2>√25 und die Minuszahlen</h2>
+<p>Denk auch an die Minuszahlen. Aus Klasse 7 kennst du: Minus mal minus ergibt plus, zum Beispiel (−2) · (−2) = 4.</p>
+<div class="rahmen"><svg id="m1" role="img" aria-label="Ein Zahlenstrahl von minus 6 bis 6. Darüber steht: Welche Zahl mal sich selbst ergibt 25?"></svg></div>
+<div id="a-minus"></div>
+</article>
+<article class="seite" id="summe-1" data-aufgabe>
+<h2>Zwei Beete werden eins</h2>
+<p>Alle drei Beete sind Quadrate. Das neue Beet bekommt so viel Fläche wie die beiden alten zusammen.</p>
+<div class="rahmen"><svg id="s1" role="img" aria-label="Zwei quadratische Beete, 9 und 16 Quadratmeter groß. Daneben der Umriss von einem großen Quadrat. Seine Seite ist gesucht."></svg></div>
+<div id="a-summe"></div>
+</article>
+</section>
+
+<section data-titel="Im Alltag" hidden>
+<article class="seite" id="alltag-1" data-aufgabe>
+<h2>Wie viele Platten liegen in einer Reihe?</h2>
+<p>Du willst eine quadratische Terrasse legen. Du hast 144 gleiche quadratische Platten und verbrauchst alle.</p>
+<div class="rahmen"><svg id="t1" role="img" aria-label="Eine quadratische Terrasse von oben. Sie besteht aus 144 Platten. Gesucht ist, wie viele in einer Reihe liegen."></svg></div>
+<div id="a-platten"></div>
+</article>
+<article class="seite" id="alltag-2" data-aufgabe>
+<h2>Wie rechnest du die Fußleiste aus?</h2>
+<p>Ein quadratisches Zimmer ist 20 m² groß. Die Fußleiste ist die Leiste unten an der Wand. Sie geht einmal ganz herum, die Tür zählen wir mit.</p>
+<div class="rahmen"><svg id="t2" role="img" aria-label="Ein quadratisches Zimmer von oben, 20 Quadratmeter groß. Rundherum läuft eine Fußleiste. Ihre Länge ist gesucht."></svg></div>
+<div id="a-leiste1"></div>
+</article>
+<article class="seite" id="alltag-3" data-aufgabe>
+<h2>Wie viel Meter Fußleiste sind das?</h2>
+<p>Das quadratische Zimmer ist 20 m² groß. Die Fußleiste geht einmal ganz herum, die Tür zählen wir mit.</p>
+<div class="rahmen"><svg id="t3" role="img" aria-label="Dasselbe Zimmer, 20 Quadratmeter groß. Rundherum läuft eine Fußleiste. Ihre Länge ist gesucht."></svg></div>
+<div id="a-leiste2"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<p>Der Professor hat zwei quadratische Beete, 36 m² und 64 m² groß. Er will ein neues quadratisches Beet anlegen, so groß wie beide zusammen. Er rechnet aus, wie lang es wird.</p>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Zwei quadratische Beete, 36 und 64 Quadratmeter groß. Daneben der Umriss von einem großen quadratischen Beet. Seine Seite ist gesucht."></svg></div>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie lang wird das neue Beet wirklich?</h2>
+<p>Das neue quadratische Beet soll so groß sein wie die beiden quadratischen Beete mit 36 m² und 64 m² zusammen. Der Professor hat 14 m ausgerechnet. Das ist falsch. Rechne du es richtig.</p>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Zwei quadratische Beete, 36 und 64 Quadratmeter groß. Daneben der Umriss von einem großen quadratischen Beet. Seine Seite ist gesucht."></svg></div>
+<div id="a-erwisch"></div>
+</article>
+<article class="seite" id="ende">
+<h2>Geschafft. Der Rasen liegt.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p class="kern">50 m² Rasen ergeben ein Quadrat mit Seiten, die √50 m ≈ 7,07 m lang sind.</p>
+<div class="merke satz"><p>√a · √a = a</p></div>
+<p>Für a darfst du jede Zahl ab 0 einsetzen. Die Wurzel brauchst du auch beim <a href="../pythagoras/">Satz des Pythagoras</a>.</p>
+<p class="neben"><a href="../zahlen/">Zurück zu Zahlen im Griff</a></p>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=c06166b1de"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/wurzeln.js?v=d0f0967704"></script>
+</body>
+</html>
