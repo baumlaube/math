@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drehen: Punkte und Figuren drehen einfach erklärt</title>
+<meta name="description" content="Drehung einfach erklärt: Drehzentrum, Drehwinkel und Drehrichtung, Punkte und Figuren mit Zirkel und Geodreieck drehen, Drehzentrum finden, Drehsymmetrie. Mit Übungen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/drehen/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Drehen: Um welche Stelle dreht sich die Schranke?">
+<meta property="og:description" content="Drehung einfach erklärt: Drehzentrum, Drehwinkel und Drehrichtung, Punkte und Figuren mit Zirkel und Geodreieck drehen, Drehzentrum finden, Drehsymmetrie. Mit Übungen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/drehen/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/drehen.jpg?v=82083f56">
+<meta property="og:image:alt" content="Um welche Stelle dreht sich die Schranke? Szene mit Professor Daumen aus der Lektion Drehen.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=dd72f06f6d">
+<link rel="stylesheet" href="../assets/drehen.css?v=3b86851eeb">
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Drehen","alternateName":"Um welche Stelle dreht sich die Schranke?","description":"Drehung einfach erklärt: Drehzentrum, Drehwinkel und Drehrichtung, Punkte und Figuren mit Zirkel und Geodreieck drehen, Drehzentrum finden, Drehsymmetrie. Mit Übungen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/drehen/","image":"https://mathe.herrseibert.de/assets/teilen/drehen.jpg?v=82083f56","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT45M","about":{"@type":"Thing","name":"Drehen"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 8","typicalAgeRange":"13-14"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Drehen</a></li><li aria-current="page" id="pfad-hier">Die Schranke</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Die Schranke" hidden>
+<article class="seite film film3d-seite" id="schranke-1" data-aufgabe>
+<h1>Um welche Stelle dreht sich die Schranke?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="d1" class="nur-stab" role="img" aria-label="Eine geschlossene Schranke. Links ist sie an einem Pfosten festgemacht. Professor Daumen sitzt mit einer Tasse Tee darauf. Mit dem Schieber änderst du seinen Platz."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Der Professor hat sich genau auf die Mitte der Schranke gesetzt. Dort wollte er still sitzen. Jetzt klammert er sich weit oben fest.<strong>Um welche Stelle dreht sich die Schranke?</strong>Gleich findest du es heraus.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Professor Daumen will auf der Schranke Tee trinken. Er sucht die Stelle, die sich nicht bewegt, wenn sie aufgeht.</p>
+<p class="nur-stab">Der Professor saß genau in der Mitte der Schranke. Als sie aufging, fuhr er mit nach oben.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Such einen Platz, an dem er sich nicht bewegt, wenn die Schranke aufgeht.</p>
+<div class="nur-stab" id="a-platz"><label class="regler"><span>Sein Platz auf der Schranke</span><input type="range" id="platz" min="0" max="3.9" step="0.1" value="2"></label>
+<div class="knoepfe"><button type="button" class="haupt" id="platz-los">Schranke öffnen</button></div>
+<div class="antwort" id="platz-text" role="status"></div></div>
+</article>
+</section>
+
+<section data-titel="Drehen" hidden>
+<article class="seite" id="weg-1" data-aufgabe>
+<h2>Wie bewegt sich ein Dreieck beim Drehen?</h2>
+<div class="rahmen"><svg id="b-weg" role="group" aria-label="Ein blaues Dreieck A B C rechts vom Drehzentrum Z. Weiter links oben liegt ein gestrichelter Umriss."></svg></div>
+<p>Z ist das <b>Drehzentrum</b>. Das ist der Punkt, um den alles gedreht wird. Er bleibt stehen.</p>
+<div id="a-weg"></div>
+</article>
+<article class="seite" id="gleich-1" data-aufgabe>
+<h2>Was ist vor und nach der Drehung gleich?</h2>
+<div class="rahmen"><svg id="b-gleich" role="group" aria-label="Das Drehzentrum Z, ein blaues Dreieck A B C und das gedrehte orange Dreieck A′ B′ C′. Z A ist 4 Zentimeter lang."></svg></div>
+<p>Das blaue Dreieck wurde um Z gedreht. Danach liegt es dort, wo das orange ist. Der Punkt, zu dem A gewandert ist, heißt <b>A′</b>. Das liest man „A Strich“.</p>
+<div id="a-gleich-1"></div>
+<div id="a-gleich-2"></div>
+<div class="merke" id="gleich-merke" hidden><p>ZA′ ist so lang wie ZA.</p><p>Alle Punkte drehen sich um denselben Winkel.</p></div>
+</article>
+<article class="seite" id="richtung-1" data-aufgabe>
+<h2>Links herum oder rechts herum?</h2>
+<div class="rahmen"><svg id="b-richtung" role="group" aria-label="Eine Fahne, deren Stange am Drehzentrum Z beginnt und nach rechts zeigt."></svg></div>
+<p>Der <b>Drehwinkel</b> sagt, wie weit gedreht wird. Das Zeichen davor sagt die <b>Drehrichtung</b>:<br><b>+</b> heißt links herum, also gegen den Uhrzeigersinn.<br><b>−</b> heißt rechts herum, also im Uhrzeigersinn.</p>
+<div id="a-richtung"></div>
+</article>
+<article class="seite" id="angaben-1" data-aufgabe>
+<h2>Ein Auftrag, zwei Ergebnisse?</h2>
+<div class="rahmen"><svg id="b-angaben" role="group" aria-label="Ein blaues Dreieck A B C rechts vom Drehzentrum Z."></svg></div>
+<p class="kern">„Dreh das Dreieck um den Punkt Z um 90°.“</p>
+<div id="a-angaben"></div>
+<div class="merke" id="angaben-merke" hidden><p>Drei Angaben legen eine Drehung fest:</p><p>Drehzentrum, Drehwinkel, Drehrichtung.</p></div>
+<p class="neben">Auf Aufgabenblättern heißt das Drehzentrum manchmal D oder M statt Z.</p>
+</article>
+</section>
+
+<section data-titel="Punkt drehen" hidden>
+<article class="seite" id="punkt-1" data-aufgabe>
+<h2>So drehst du einen Punkt</h2>
+<div class="rahmen"><svg id="b-punkt" role="group" aria-label="Drehzentrum Z und Punkt A. Mit Geodreieck und Zirkel entsteht A′."></svg></div>
+<p>A soll um Z um +60° gedreht werden. Sieh dir erst alle fünf Schritte an. Danach bist du dran.</p>
+<div id="a-punkt"></div>
+<p class="neben">Winkel messen noch mal üben: <a href="../winkelsumme/#messen-1">So legst du das Geodreieck an</a>. Zirkel: <a href="../konstruieren/">Konstruieren</a>.</p>
+</article>
+<article class="seite" id="heft-1">
+<h2>So steht es im Heft: Punkt drehen</h2>
+<div class="rahmen"><svg id="b-heft" role="group" aria-label="Fertige Zeichnung: A wurde um Z um 60 Grad gegen den Uhrzeigersinn nach A′ gedreht."></svg></div>
+<p class="kern">Gegeben: Z und A, ZA&nbsp;=&nbsp;5&nbsp;cm, Drehwinkel +60°.</p>
+<div class="tafel" id="heft"></div>
+<p>Zeichne es auf Papier nach.</p>
+<p>Kontrolle: Miss von A bis A′. Bei 60° müssen das auch 5&nbsp;cm sein.</p>
+</article>
+<article class="seite" id="punkt-2" data-aufgabe>
+<h2>Jetzt du: Dreh den Punkt P</h2>
+<div class="rahmen"><svg id="b-punkt2" role="group" aria-label="Drehzentrum D und darüber der Punkt P."></svg></div>
+<p>P soll um −50° gedreht werden. Das Drehzentrum heißt hier D.</p>
+<div id="a-punkt2"></div>
+</article>
+</section>
+
+<section data-titel="Figur drehen" hidden>
+<article class="seite" id="dreieck-1" data-aufgabe>
+<h2>Wie dreht man ein ganzes Dreieck?</h2>
+<div class="rahmen"><svg id="b-dreieck" role="group" aria-label="Ein blaues Dreieck A B C rechts vom Drehzentrum Z."></svg></div>
+<p>Das Dreieck ABC soll um Z um +80° gedreht werden.</p>
+<div id="a-dreieck"></div>
+</article>
+<article class="seite" id="bleibt-1" data-aufgabe>
+<h2>Was bleibt gleich, was ändert sich?</h2>
+<div class="rahmen"><svg id="b-bleibt" role="group" aria-label="Ein blaues Dreieck A B C und das um Z gedrehte orange Dreieck A′ B′ C′. In beiden zeigt ein Pfeil den Umlaufsinn von A über B nach C."></svg></div>
+<p>Blau ist das Dreieck vor der Drehung, orange nach der Drehung. Die kleinen Pfeile zeigen den <b>Umlaufsinn</b>: In welche Richtung gehst du, wenn du von A über B nach C läufst?</p>
+<div id="a-bleibt"></div>
+</article>
+<article class="seite" id="lage-1" data-aufgabe>
+<h2>Was bleibt beim Drehen stehen?</h2>
+<div class="rahmen"><svg id="b-lage" role="group" aria-label="Ein Dreieck A B C. Das Drehzentrum Z liegt auf der Ecke A."></svg></div>
+<div id="a-lage"></div>
+</article>
+</section>
+
+<section data-titel="Rückwärts" hidden>
+<article class="seite" id="ablesen-1" data-aufgabe>
+<h2>Wie herum und wie weit wurde gedreht?</h2>
+<div class="rahmen"><svg id="b-ablesen" role="group" aria-label="Drehzentrum Z, rechts davon A mit einem blauen Dreieck, links oben A′ mit dem gedrehten orangen Dreieck."></svg></div>
+<div id="a-ablesen-1"></div>
+<div id="a-ablesen-2"></div>
+<div id="a-ablesen-3"></div>
+</article>
+<article class="seite" id="zentrum-1" data-aufgabe>
+<h2>Wo ist das Drehzentrum?</h2>
+<div class="rahmen"><svg id="b-zentrum" role="group" aria-label="Zwei gleiche Dreiecke, blau A B C und orange A′ B′ C′. Das Drehzentrum fehlt."></svg></div>
+<p>Das blaue Dreieck wurde gedreht und liegt jetzt dort, wo das orange ist. Jemand hat vergessen, das Drehzentrum Z einzuzeichnen.</p>
+<div id="a-zentrum"></div>
+<p class="neben">Mittelsenkrechte zeichnen: <a href="../konstruieren/#mitte-2">Schritt für Schritt</a></p>
+</article>
+<article class="seite" id="wischer-1" data-aufgabe>
+<h2>Wo ist der Scheibenwischer festgemacht?</h2>
+<div class="rahmen"><svg id="b-wischer" role="group" aria-label="Eine Windschutzscheibe mit einem Wischerblatt in zwei Stellungen, A B und A′ B′."></svg></div>
+<p>Du siehst dasselbe Wischerblatt zweimal: erst blau bei AB, dann orange bei A′B′. Dazwischen hat es sich gedreht. Der Arm fehlt im Bild.</p>
+<div id="a-wischer"></div>
+</article>
+</section>
+
+<section data-titel="Symmetrie" hidden>
+<article class="seite" id="halb-1" data-aufgabe>
+<h2>Eine halbe Drehung</h2>
+<div class="rahmen"><svg id="b-halb" role="group" aria-label="Karopapier mit dem Drehzentrum Z und einem blauen Dreieck P Q R. P liegt 4 Kästchen rechts von Z und 1 darüber."></svg></div>
+<p>Eine ganze Drehung hat 360°, eine halbe hat 180°. Bei der halben Drehung ist die Richtung egal: Beide Wege sind gleich lang.</p>
+<div id="a-halb"></div>
+</article>
+<article class="seite" id="rad-1" data-aufgabe>
+<h2>Wann sieht das Windrad wieder gleich aus?</h2>
+<div class="rahmen"><svg id="b-rad" role="group" aria-label="Ein Windrad mit vier gleichen Flügeln."></svg></div>
+<p>Alle vier Flügel sind gleich. Der gestrichelte Umriss bleibt stehen. Er zeigt, wie das Windrad am Anfang stand.</p>
+<div id="a-rad"></div>
+<div class="merke" id="rad-merke" hidden><p>Kleinster Drehwinkel = 360° : n</p><p class="klein2">n sagt, wie oft die Figur bei einer ganzen Drehung gleich aussieht. Beim Windrad ist n = 4.</p></div>
+</article>
+<article class="seite" id="stern-1" data-aufgabe>
+<h2>Wie groß ist der kleinste Drehwinkel?</h2>
+<div class="rahmen"><svg id="b-stern" role="group" aria-label="Eine Figur mit gleichen Teilen. Der Winkel von einem Teil bis zum nächsten ist markiert."></svg></div>
+<div id="a-stern-1"></div>
+<div id="a-stern-2"></div>
+<div id="a-stern-3"></div>
+</article>
+<article class="seite" id="figuren-1" data-aufgabe>
+<h2>Welche Figuren sind drehsymmetrisch?</h2>
+<div class="rahmen"><svg id="b-figuren" role="group" aria-label="Sechs Figuren: Dreieck, Herz, Parallelogramm, Buchstabe N, Pfeil und Propeller."></svg></div>
+<p><b>Drehsymmetrisch</b> heißt: Du drehst die Figur um weniger als 360°, und sie sieht wieder genauso aus.</p>
+<div id="a-figuren"></div>
+</article>
+</section>
+
+<section data-titel="Im Gitter" hidden>
+<article class="seite" id="koord-1" data-aufgabe>
+<h2>Eine Vierteldrehung um den Ursprung</h2>
+<div class="rahmen"><svg id="b-koord" role="group" aria-label="Koordinatensystem mit dem Drehzentrum Z bei 0, 0."></svg></div>
+<p>Z liegt im Ursprung (0&nbsp;|&nbsp;0). Der blaue Weg zeigt, wie du von Z zum Punkt kommst.</p>
+<div id="a-koord"></div>
+<p class="neben">Punkte ablesen: <a href="../koordinaten/">Koordinaten</a></p>
+</article>
+<article class="seite" id="koord-2" data-aufgabe>
+<h2>Und wenn Z woanders liegt?</h2>
+<div class="rahmen"><svg id="b-koord2" role="group" aria-label="Koordinatensystem mit dem Drehzentrum Z bei 1, 1 und einem Dreieck mit P bei 4, 2, Q bei 2, 4 und R bei 4, 4."></svg></div>
+<p>Jetzt liegt das Drehzentrum bei Z(1&nbsp;|&nbsp;1).</p>
+<div id="a-koord2"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s1" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="b-erwisch" role="group" aria-label="Karopapier mit Drehzentrum Z, blauem Dreieck A B C und dem orangen Dreieck vom Professor. Es liegt 3 Kästchen weiter links und 1 höher."></svg></div>
+<p>Der Professor soll das blaue Dreieck um Z um +90° drehen. Orange ist, was er gezeichnet hat. Es ist falsch.</p>
+<p class="kern">Tipp die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wo liegt B′ wirklich?</h2>
+<div class="rahmen"><svg id="b-erwisch2" role="group" aria-label="Karopapier mit Drehzentrum Z, blauem Dreieck A B C dem Punkt A′ und dem falschen Punkt B′ vom Professor."></svg></div>
+<p>Das Dreieck ABC soll um Z um +90° gedreht werden. A′ stimmt schon. <span id="prof-b">Das orange B′ ist vom Professor. Er hat B nur verschoben, darum liegt es falsch.</span></p>
+<div id="a-erwisch2"></div>
+</article>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Wie hoch kommt die Tasse?</h2>
+<div class="rahmen mit-ecke"><svg id="b-ende" role="img" aria-label="Der Professor sitzt links auf dem Pfosten, genau auf dem Drehzentrum Z. Am anderen Ende der Schranke, 4 Meter von Z, klebt seine Tasse. Z liegt 1,4 Meter über der Straße."></svg></div>
+<p>Diesmal sitzt der Professor genau auf dem Drehzentrum Z. Seine Tasse hat er am anderen Ende der Schranke festgeklebt. Die Schranke geht auf, um +90°.</p>
+<div id="a-ende"></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<div id="ende-danach" hidden>
+<p class="kern">Geschafft. Gedreht wird um das Drehzentrum Z, nicht um die Mitte der Figur.</p>
+<ul>
+<li><b>Jeder Punkt</b> läuft auf einem Kreisbogen um Z.</li>
+<li><b>Gleich bleiben:</b> Abstand zu Z, Längen, Winkel, Umlaufsinn.</li>
+<li><b>Zeichnen:</b> Winkel mit dem Geodreieck, Abstand mit dem Zirkel, jede Ecke einzeln.</li>
+<li><b>Z finden:</b> zwei Mittelsenkrechten, zum Beispiel von AA′ und BB′.</li>
+<li><b>Drehsymmetrie:</b> kleinster Drehwinkel = 360° : n.</li>
+</ul>
+<p class="neben">Zum Weiterlesen: <a href="../vektoren/#schieben-1">Verschieben</a> · <a href="../parallel/">Senkrecht und parallel</a> · <a href="../winkel/">Winkel ausrechnen</a> · <a href="../kreis/">Kreis</a></p>
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</div>
+</article>
+</section>
+
+<!-- fragen --><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Wie dreht man einen Punkt um Z?</h3>
+<p>Verbinde Z mit dem Punkt. Trag an dieser Strecke bei Z den Drehwinkel an. Übertrag dann den Abstand mit dem Zirkel auf die neue Linie. <a href="#punkt-1">Schritt für Schritt</a></p>
+<h3>Was heißt eine Drehung um +90°?</h3>
+<p>Eine Vierteldrehung links herum, also gegen den Uhrzeigersinn. −90° geht rechts herum. <a href="#richtung-1">Schritt für Schritt</a></p>
+<h3>Wie findet man das Drehzentrum?</h3>
+<p>Verbinde A mit A′ und B mit B′. Zeichne zu beiden Strecken die Mittelsenkrechte. Wo sie sich schneiden, liegt das Drehzentrum. <a href="#zentrum-1">Schritt für Schritt</a></p>
+<h3>Was ist der kleinste Drehwinkel bei einem Stern mit 5 Zacken?</h3>
+<p>360° : 5 = 72°. Danach sieht der Stern wieder genauso aus. <a href="#stern-1">Schritt für Schritt</a></p>
+<h3>Was ist eine Punktspiegelung?</h3>
+<p>Eine Drehung um 180°. Die Richtung ist dabei egal, beide Wege sind gleich lang. <a href="#halb-1">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=d8f5d74f94"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=6a880008e9"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/drehen.js?v=3a852d8560"></script>
+</body>
+</html>

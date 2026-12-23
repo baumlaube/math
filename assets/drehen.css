@@ -1,0 +1,44 @@
+/* Drehen */
+.t-h{fill:var(--gut)!important}
+.schritt{display:block;font-size:1rem;font-weight:600;color:var(--leise)}
+.baustelle>p:first-child{margin-bottom:.5rem}
+.baustelle .knoepfe{margin:.7rem 0 0;align-items:center}
+.baustelle .werk .regler{margin:.2rem 0}
+.baustelle .werk .knoepfe{margin:.3rem 0 0}
+.baustelle button.vor{flex-direction:row-reverse}
+.baustelle button:disabled{opacity:.4;cursor:default}
+.baustelle button:has(.symbol){display:inline-flex;align-items:center;justify-content:center;gap:.45rem}
+.baustelle .zur,.baustelle .noch{width:2.75rem;padding:.3rem}
+.baustelle .schluss:empty{display:none}
+button.naechste{margin-top:.6rem;width:fit-content}
+.wert{font-variant-numeric:tabular-nums;font-weight:700}
+/* Drehen mit Knöpfen: links gegen den Uhrzeigersinn, rechts im Uhrzeigersinn. Der Schieber läuft genauso herum. */
+.drehzeile{display:grid;grid-template-columns:auto 1fr auto;gap:.5rem;align-items:center;text-align:center}
+.drehzeile button{min-width:5.2rem;font-weight:700}
+.drehzeile .gegen .symbol{transform:scaleX(-1)}
+.dreher input{display:block;width:100%;height:2.5rem;margin:0;direction:rtl;appearance:none;-webkit-appearance:none;background:none;--dk:1.5rem;--bahn:linear-gradient(to right,var(--linie) calc(var(--dk)/2 + (100% - var(--dk))*var(--von)),var(--akzent) 0 calc(var(--dk)/2 + (100% - var(--dk))*var(--bis)),var(--linie) 0)}
+.dreher input::-webkit-slider-runnable-track{height:.5rem;border-radius:.25rem;background:var(--bahn)}
+.dreher input::-moz-range-track{height:.5rem;border-radius:.25rem;background:var(--bahn)}
+.dreher input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--dk);height:var(--dk);margin-top:-.5rem;border:0;border-radius:50%;background:var(--akzent)}
+.dreher input::-moz-range-thumb{width:var(--dk);height:var(--dk);border:0;border-radius:50%;background:var(--akzent)}
+.enden{display:flex;justify-content:space-between;font-weight:600;color:var(--leise);margin-top:-.4rem}
+.dreher .neben{margin:.3rem 0}
+.steuer{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.3rem 0 .6rem}
+.steuer button{min-width:3rem;font-size:1.3rem;font-weight:700;padding:.2rem}
+svg .griff{cursor:grab;touch-action:none}
+svg.tippbar{cursor:pointer;touch-action:manipulation}
+svg .ziel:focus{outline:none}
+svg .ziel:focus-visible{stroke:var(--z);stroke-width:6}
+@media (prefers-reduced-motion:no-preference){svg .winkt{animation:winkt 1s ease-in-out infinite alternate}@keyframes winkt{from{stroke-width:4}to{stroke-width:11}}}
+.zeile2{display:grid;gap:.4rem;padding:.7rem 0;border-top:1px solid var(--linie)}
+.zeile2>span{display:flex;flex-wrap:wrap;gap:.5rem}
+.zeile2 b{font-weight:600}
+.zeile2.fertig2 button{opacity:.45;cursor:default}
+.zeile2.fertig2 .gewaehlt{opacity:1;border-color:var(--gut);background:var(--gutbg);font-weight:700}
+.merke .klein2{font-size:1.125rem;font-weight:400;margin-top:.4rem}
+.zwischen p{max-width:26rem}
+#d1,#b-ende,#film-bild svg{--papier:#fff}
+#ueben .rahmen{display:block}
+#ueben .rahmen>.pfeil{margin:.3rem .4rem .4rem auto}
+#ueben .rahmen>.pfeil:not(.bereit){display:none}
+#schranke-1:not(.film) .ecke,#ende .ecke{left:auto!important;right:.3rem!important}
