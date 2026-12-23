@@ -1,0 +1,386 @@
+"use strict";
+/* Lektion Sinus, Kosinus, Tangens (Seiten). Gerüst in kurs.js, Grundformen in figuren.js, Professor in professor.js.
+   Farben durchgehend vom markierten Winkel aus: Gegenkathete orange, Ankathete lila, Hypotenuse blau, Winkel und Strahl rot. */
+const FARBE = { gegen: "var(--klein)", an: "var(--z)", hyp: "var(--gross)" }, TON = { gegen: "t-klein", an: "t-z", hyp: "t-gross" };
+const FEST = { gegen: "#b84a00", an: "#8a1660", hyp: "#1259a8", winkel: "#c2261a" }; // draußen ist es immer hell
+const RAD = Math.PI / 180, F = { sin: w => Math.sin(w * RAD), cos: w => Math.cos(w * RAD), tan: w => Math.tan(w * RAD) };
+
+/* ---------- Zeichnungen ---------- */
+const bunt = (p, t, f, anker) => { const e = schrift(p, t, "", anker); e.style.fill = f; e.style.stroke = "#fff"; return e; };
+/* Winkelbogen bei P zwischen den Richtungen nach A und B, Zahl auf der Mitte */
+function bogen(add, P, A, B, { r = 60, text = "", farbe = "var(--rot,#c2261a)", weit = 0, hell = false } = {}) {
+  const ri = q => { const l = Math.hypot(q[0] - P[0], q[1] - P[1]); return [(q[0] - P[0]) / l, (q[1] - P[1]) / l]; }, a = ri(A), b = ri(B), s = a[0] * b[1] - a[1] * b[0] > 0 ? 1 : 0;
+  const d = `M${P[0] + a[0] * r} ${P[1] + a[1] * r}A${r} ${r} 0 0 ${s} ${P[0] + b[0] * r} ${P[1] + b[1] * r}`;
+  add(el("path", { d: d + `L${P[0]} ${P[1]}Z`, fill: "#e8483b", "fill-opacity": .3 })); add(el("path", { d, fill: "none", stroke: "#d6382b", "stroke-width": 4 }));
+  if (!text) return;
+  const m = [a[0] + b[0], a[1] + b[1]], l = Math.hypot(...m), h = Math.asin(Math.min(1, Math.abs(a[0] * b[1] - a[1] * b[0]))) / 2, w = weit || Math.max(r + 34, 34 / Math.sin(Math.max(h, .2)));
+  const p = [P[0] + m[0] / l * w, P[1] + m[1] / l * w]; add(hell ? bunt(p, text, FEST.winkel) : schrift(p, text));
+}
+function rechtsZeichen(add, R, P, Q, farbe = "var(--text)", r = 26) {
+  const e = p => { const l = Math.hypot(p[0] - R[0], p[1] - R[1]); return [(p[0] - R[0]) / l * r, (p[1] - R[1]) / l * r]; }, a = e(P), b = e(Q);
+  add(el("path", { d: `M${R[0] + a[0]} ${R[1] + a[1]}L${R[0] + a[0] + b[0]} ${R[1] + a[1] + b[1]}L${R[0] + b[0]} ${R[1] + b[1]}`, fill: "none", stroke: farbe, "stroke-width": 3 }));
+  add(el("circle", { cx: R[0] + (a[0] + b[0]) / 2, cy: R[1] + (a[1] + b[1]) / 2, r: 3.2, fill: farbe }));
+}
+
+/* Rechtwinkliges Dreieck auf Papier. Der Winkel w liegt bei P, der rechte bei R, oben ist Q. ecken: Namen an [P, R, Q].
+   Mit kasten [x, y, breite, hoehe] passt es in einen Teil vom Bild, sonst füllt es das Bild. */
+function dreieck(svg, { w, dreh = 0, spiegel = false, text = {}, ecken = [], farbig = true, winkelText = w + "°", hoehe = 380, kasten = null, dazu = false }) {
+  const g = dreh * RAD, um = ([x, y]) => { if (spiegel) x = -x; return [x * Math.cos(g) - y * Math.sin(g), x * Math.sin(g) + y * Math.cos(g)]; };
+  const roh = [[0, 0], [F.cos(w), 0], [F.cos(w), -F.sin(w)]].map(um), xs = roh.map(p => p[0]), ys = roh.map(p => p[1]), [kx, ky, kb, kh] = kasten || [0, 0, 720, hoehe], rand = Object.values(text).some(t => String(t).length > 7) ? 270 : 190;
+  const m = Math.min((kb - rand) / (Math.max(...xs) - Math.min(...xs)), (kh - 120) / (Math.max(...ys) - Math.min(...ys))), mx = (Math.min(...xs) + Math.max(...xs)) / 2, my = (Math.min(...ys) + Math.max(...ys)) / 2;
+  const [P, R, Q] = roh.map(p => [kx + kb / 2 + (p[0] - mx) * m, ky + kh / 2 + (p[1] - my) * m]), M = [(P[0] + R[0] + Q[0]) / 3, (P[1] + R[1] + Q[1]) / 3];
+  if (!dazu) { svg.setAttribute("viewBox", `0 0 720 ${hoehe}`); svg.replaceChildren(); } const add = e => svg.append(e);
+  add(el("polygon", { points: punkte([P, R, Q]), fill: "var(--gross)", opacity: .07 }));
+  bogen(add, P, R, Q, { r: Math.min(58, m * F.cos(w) * .4), text: winkelText }); rechtsZeichen(add, R, P, Q);
+  for (const [n, a, b] of [["gegen", R, Q], ["an", P, R], ["hyp", P, Q]]) {
+    add(linie(a, b, { stroke: farbig ? FARBE[n] : "var(--text)", "stroke-width": 6 }));
+    if (!text[n]) continue;
+    const o = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], l = Math.hypot(b[0] - a[0], b[1] - a[1]); let v = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l];
+    if ((o[0] - M[0]) * v[0] + (o[1] - M[1]) * v[1] < 0) v = v.map(z => -z);
+    const d = 28 + Math.abs(v[0]) * Math.max(0, String(text[n]).length - 1) * 9.5; add(schrift([o[0] + v[0] * d, o[1] + v[1] * d], text[n], farbig ? TON[n] : ""));
+  }
+  [P, R, Q].forEach((p, i) => { if (!ecken[i]) return; const l = Math.hypot(p[0] - M[0], p[1] - M[1]); add(schrift([p[0] + (p[0] - M[0]) / l * 32, p[1] + (p[1] - M[1]) / l * 32], ecken[i])); });
+}
+
+/* Zwei Papierdreiecke nebeneinander, gleicher Winkel: 2 cm und 5 cm Abstand */
+function modelle(svg, antwort) {
+  svg.setAttribute("viewBox", "0 0 720 430"); svg.replaceChildren(); const add = e => svg.append(e), m = 33, b = 365;
+  for (const [x, a, h, t] of [[70, 2, 4, "4 cm"], [370, 5, 10, antwort || "?"]]) {
+    const P = [x, b], R = [x + a * m, b], Q = [x + a * m, b - h * m];
+    add(el("polygon", { points: punkte([P, R, Q]), fill: "var(--gross)", opacity: .07 })); bogen(add, P, R, Q, { r: 34 }); rechtsZeichen(add, R, P, Q, "var(--text)", 20);
+    add(linie(P, Q, { stroke: "var(--gross)", "stroke-width": 5 })); add(linie(P, R, { stroke: FARBE.an, "stroke-width": 6 })); add(linie(R, Q, { stroke: FARBE.gegen, "stroke-width": 6 }));
+    add(schrift([x + a * m / 2, b + 36], a + " cm", TON.an)); add(schrift([R[0] + 16, b - h * m / 2], t, TON.gegen, "start"));
+  }
+}
+/* Wachsendes Dreieck, 31° */
+function wachsen(svg, a) {
+  const m = 34, P = [75, 340], R = [75 + a * m, 340], Q = [R[0], 340 - a * .6009 * m]; svg.setAttribute("viewBox", "0 0 720 400"); svg.replaceChildren(); const add = e => svg.append(e);
+  add(el("polygon", { points: punkte([P, R, Q]), fill: "var(--gross)", opacity: .07 })); bogen(add, P, R, Q, { r: 52, text: a > 6 ? "31°" : "", weit: 112 }); if (a <= 6) add(schrift([38, 318], "31°"));
+  rechtsZeichen(add, R, P, Q, "var(--text)", 22);
+  add(linie(P, Q, { stroke: "var(--gross)", "stroke-width": 5 })); add(linie(P, R, { stroke: FARBE.an, "stroke-width": 6 })); add(linie(R, Q, { stroke: FARBE.gegen, "stroke-width": 6 }));
+  add(schrift([(P[0] + R[0]) / 2, 374], a + " m", TON.an)); add(schrift([R[0] + 12, (R[1] + Q[1]) / 2], zahl(rund(a * .6009, 1)) + " m", TON.gegen, "start"));
+}
+
+/* Draußen, von der Seite. Der Winkel liegt links bei M, rechts steht das Ding. px = Abstand in Pixeln, auge = Augenhöhe in Pixeln. */
+function gelaende(svg, { w, px = 420, x0 = 90, ding, text = {}, auge = 0, oben = 40, unten = 72, boden: wo = "gras", hypText = [0, 0], voll = false }) {
+  const g = px * F.tan(w), boden = oben + g + auge, M = [x0, boden - auge], R = [x0 + px, boden - auge], T = [x0 + px, oben], H = Math.round(boden + unten);
+  svg.setAttribute("viewBox", `0 0 720 ${H}`); svg.replaceChildren(); const add = e => (svg.append(e), e);
+  add(el("rect", { width: 720, height: H, fill: "#cdeafc" })); if (ding !== "berg") add(el("rect", { y: boden, width: 720, height: unten + 2, fill: wo === "wasser" ? "#5aa5d6" : "#8cc36c" }));
+  DINGE[ding](add, { M, R, T, boden, auge, H });
+  if (auge) add(linie(M, R, { stroke: FEST.an, "stroke-width": 5 })); else add(linie(M, R, { stroke: FEST.an, "stroke-width": 6 }));
+  add(linie(R, T, { stroke: FEST.gegen, "stroke-width": 6, ...(/drachen|mia/.test(ding) ? { "stroke-dasharray": "14 12" } : {}) })); add(linie(M, T, { stroke: text.hyp ? FEST.hyp : FEST.winkel, "stroke-width": text.hyp ? 5 : 4, ...(text.hyp ? {} : { "stroke-dasharray": "12 8" }) }));
+  bogen(add, M, R, T, { r: 66, text: w + "°", hell: true, weit: w < 36 ? 124 : 104 }); rechtsZeichen(add, R, M, T, "#24221f", 24);
+  if (ding === "mia") { add(bunt([M[0] - 26, boden + 36], "Pflock", "#24221f", "start")); mensch(add, R[0] + 30, boden + 4, 76); add(bunt([R[0] + 54, boden - 32], "Mia", "#24221f", "start")); }
+  if (!auge && !/drachen|mia|berg/.test(ding)) add(el("rect", { x: M[0] - 26, y: boden - 14, width: 30, height: 14, rx: 3, fill: "#24221f" }));
+  if (/drachen|mia/.test(ding)) add(el("path", { d: `M${M[0]} ${boden - 12}v26`, stroke: "#5b3a1e", "stroke-width": 9 }));
+  if (text.an) add(bunt([(M[0] + R[0]) / 2, M[1] + 36], text.an, FEST.an));
+  if (text.gegen) add(bunt([R[0] + (ding === "leuchtturm" ? 76 : 18), ding === "drachen" ? boden - g * .42 : (R[1] + T[1]) / 2], text.gegen, FEST.gegen, "start"));
+  if (text.hyp) add(bunt([(M[0] + T[0]) / 2 - 30 + hypText[0], (M[1] + T[1]) / 2 - 28 + hypText[1]], text.hyp, FEST.hyp));
+}
+const kasten = (add, x, y, b, h, f) => add(el("rect", { x, y, width: b, height: h, fill: f }));
+function zinnen(add, x, y, b, h, f = "#c9b79a") { kasten(add, x, y, b, h, f); const n = Math.max(3, Math.round(b / 22) | 1), s = b / n; for (let i = 1; i < n; i += 2) kasten(add, x + i * s, y - .5, s, s * .7, "#cdeafc"); for (let j = y + 34, k = 0; j < y + h - 12; j += 26, k++) for (let i = x + (k % 2 ? 8 : 26); i < x + b - 14; i += 36) kasten(add, i, j, 14, 5, "#b09c7c"); }
+const mensch = (add, x, boden, h, f = "#2f7d46") => { const r = h * .11; add(el("path", { d: `M${x - r} ${boden}V${boden - h * .45}M${x + r} ${boden}V${boden - h * .45}`, stroke: "#33405a", "stroke-width": r * 1.2 })); add(el("rect", { x: x - r * 1.7, y: boden - h * .78, width: r * 3.4, height: h * .4, rx: r, fill: f })); add(el("circle", { cx: x, cy: boden - h * .88, r: r * 1.15, fill: "#d9a071" })); };
+const DINGE = {
+  mast: (add, { R, T, boden }) => { kasten(add, R[0], T[1], 9, boden - T[1], "#8d939c"); add(el("path", { d: `M${R[0] + 9} ${T[1] + 6}h78q-14 22 0 44h-78z`, fill: "#f7c600" })); add(el("circle", { cx: R[0] + 4, cy: T[1], r: 7, fill: "#8d939c" })); },
+  drachen: (add, { R, T, boden }) => {
+    const [x, y] = T; add(el("path", { d: `M${x} ${y - 46}L${x + 32} ${y - 12}L${x} ${y + 34}L${x - 32} ${y - 12}Z`, fill: "#d6402b", stroke: "#fff", "stroke-width": 3 })); add(el("path", { d: `M${x} ${y - 46}V${y + 34}M${x - 32} ${y - 12}h64`, stroke: "#fff", "stroke-width": 3 }));
+  },
+  mia: (add, o) => DINGE.drachen(add, o),
+  haus: (add, { R, T, boden }) => { kasten(add, R[0], T[1], 170, boden - T[1], "#b8c4d4"); for (let y = T[1] + 22; y < boden - 30; y += 42) for (const x of [96, 134]) kasten(add, R[0] + x, y, 22, 24, "#fff7c9"); },
+  leuchtturm: (add, { R, T, boden, H }) => {
+    const x = R[0], h = boden - T[1]; add(el("path", { d: `M${x - 24} ${H}V${boden + 8}Q${x + 40} ${boden - 14} 720 ${boden - 8}V${H}Z`, fill: "#8d8a80" }));
+    kasten(add, x, T[1], 64, h, "#fff"); for (let i = 0; i < 3; i++) kasten(add, x, T[1] + h * (.2 + i * .28), 64, h * .13, "#d6402b"); kasten(add, x, T[1], 64, 24, "#ffe27a"); add(el("rect", { x, y: T[1], width: 64, height: h, fill: "none", stroke: "#24221f", "stroke-width": 2 }));
+  },
+  berg: (add, { M, R, T, H }) => {
+    add(el("path", { d: `M0 ${H}V${M[1] + 34}L${M[0]} ${M[1] + 30}Q${(M[0] + R[0]) / 2 + 60} ${M[1] + 10} ${T[0] - 50} ${T[1] + 80}L${T[0] - 26} ${T[1] + 32}H720V${H}Z`, fill: "#8cc36c" }));
+    kasten(add, M[0] - 40, M[1] - 22, 40, 54, "#7a4b2a"); kasten(add, T[0], T[1] - 22, 40, 54, "#7a4b2a");
+    const g = [M[0] + (T[0] - M[0]) * .74, M[1] + (T[1] - M[1]) * .74]; add(linie(g, [g[0], g[1] + 26], { stroke: "#24221f", "stroke-width": 4 })); add(el("rect", { x: g[0] - 24, y: g[1] + 24, width: 48, height: 32, rx: 7, fill: "#d6402b" }));
+  }
+};
+/* Zwei Türme an einem Strahl */
+function zweiTuerme(svg) {
+  const boden = 400, x0 = 60, t = F.tan(35); svg.setAttribute("viewBox", "0 0 720 460"); svg.replaceChildren(); const add = e => (svg.append(e), e);
+  kasten(add, 0, 0, 720, 460, "#cdeafc"); kasten(add, 0, boden, 720, 62, "#8cc36c");
+  for (const [d, b, n] of [[240, 54, "klein"], [480, 96, "groß"]]) { zinnen(add, x0 + d, boden - d * t, b, d * t, n === "groß" ? "#c9b79a" : "#dcb59a"); add(bunt([x0 + d + b / 2, boden + 34], n, "#24221f")); }
+  add(linie([x0, boden], [x0 + 500, boden - 500 * t], { stroke: FEST.winkel, "stroke-width": 5 })); for (const d of [240, 480]) add(el("circle", { cx: x0 + d, cy: boden - d * t, r: 8, fill: FEST.winkel }));
+  bogen(add, [x0, boden], [x0 + 9, boden], [x0 + 10, boden - 10 * t], { r: 66, text: "35°", hell: true, weit: 118 }); kasten(add, x0 - 26, boden - 14, 30, 14, "#24221f");
+}
+
+/* Dieselben zwei Türme, aber getrennt gemessen */
+function zweiMessungen(svg) {
+  const boden = 260, t = F.tan(35), k = .52; svg.setAttribute("viewBox", "0 0 720 330"); svg.replaceChildren(); const add = e => (svg.append(e), e);
+  kasten(add, 0, 0, 720, 330, "#cdeafc"); kasten(add, 0, boden, 720, 72, "#8cc36c");
+  for (const [x0, d, b, f, w, n] of [[46, 240 * k, 40, "#dcb59a", "35°", "1. Messung"], [398, 480 * k, 56, "#c9b79a", "?", "2. Messung"]]) {
+    zinnen(add, x0 + d, boden - d * t, b, d * t, f); add(linie([x0, boden], [x0 + d, boden - d * t], { stroke: FEST.winkel, "stroke-width": 5 })); add(el("circle", { cx: x0 + d, cy: boden - d * t, r: 7, fill: FEST.winkel }));
+    bogen(add, [x0, boden], [x0 + 9, boden], [x0 + 10, boden - 10 * t], { r: 42 }); add(bunt([x0 + (w === "?" ? 72 : 6), boden - (w === "?" ? 20 : 62)], w, FEST.winkel)); kasten(add, x0 - 26, boden - 14, 30, 14, "#24221f"); add(bunt([x0 + 130, boden + 38], n, "#24221f"));
+  }
+  add(linie([352, 0], [352, 330], { stroke: "#fff", "stroke-width": 8 }));
+}
+
+/* ---------- Turm, Hebebühne, Wetterhahn ---------- */
+const TURM = { m: 10.5, boden: 440, x0: 110, vorn: 320, breite: 72, lift: 505 };
+const HAHN = `<path d="M0 0V-20" stroke="#24221f" stroke-width="4"/><path d="M-15-24q-3-14 5-18q-2-8 5-8q6 1 5 9q8 6 13-2q3-13 13-10q-4 5-1 10q-1 17-17 20q-14 5-23-1z" fill="#d99a00" stroke="#7a5200" stroke-width="2"/><path d="M-11-45l-8 3l8 3z" fill="#e8730c"/><path d="M-9-49q1-7 4-3q3-5 5 1" fill="#d6402b"/><circle cx="-6" cy="-44" r="1.8"/>`;
+/* lift: Höhe der Plattform in m; strahl: Winkel vom roten Strahl; anzeige: Zahl am Lift; hahn: "hand" oder "turm" */
+function turmSzene(svg, { lift = 0, strahl = null, winkelText = "", anzeige = null, hahn = "hand", prof = true, kippel = 0, text = {}, lx = TURM.lift }) {
+  const { m, boden, x0, vorn, breite } = TURM, oben = boden - 14 * m, py = boden - Math.max(30, lift * m);
+  svg.setAttribute("viewBox", "0 -40 720 540"); svg.replaceChildren(); const add = e => (svg.append(e), e);
+  kasten(add, 0, -40, 720, 540, "#cdeafc"); for (const [x, y] of [[250, 120], [610, 190]]) add(el("path", { d: `M${x} ${y}q4-24 28-20q12-20 36-8q24-4 24 28z`, fill: "#fff" })); kasten(add, 0, boden, 720, 62, "#8cc36c");
+  zinnen(add, vorn, oben, breite, 14 * m); kasten(add, vorn + breite / 2 - 11, boden - 40, 22, 40, "#7a4b2a");
+  if (prof) {
+    const h = boden - 26 - py, n = 7, s = h / n; // Schere
+    if (h > 6) for (let i = 0; i < n; i++) { const y = boden - 26 - i * s; add(linie([lx - 34, y], [lx + 34, y - s], { stroke: "#e08a00", "stroke-width": 5 })); add(linie([lx + 34, y], [lx - 34, y - s], { stroke: "#b86f00", "stroke-width": 5 })); }
+    add(el("rect", { x: lx - 48, y: boden - 26, width: 96, height: 18, rx: 4, fill: "#e08a00" })); for (const x of [-30, 30]) add(el("circle", { cx: lx + x, cy: boden - 6, r: 9, fill: "#24221f" }));
+    add(el("rect", { x: lx - 46, y: py, width: 92, height: 8, fill: "#24221f" }));
+    const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${lx + 8} ${py}) rotate(${kippel}) scale(.42)` })); p.innerHTML = PROF;
+    if (hahn === "turm") p.querySelectorAll('g[fill="#cfe8ff88"]').forEach(e => e.remove());
+    if (hahn === "hand") { const g = add(el("g", { transform: `translate(${lx - 14} ${py - 46}) rotate(${kippel})` })); g.innerHTML = HAHN; }
+  }
+  if (hahn === "turm") { const g = add(el("g", { transform: `translate(${vorn + breite / 2} ${oben}) scale(1.3)` })); g.innerHTML = '<path d="M0 15V0" stroke="#24221f" stroke-width="4"/>' + HAHN + '<g fill="#cfe8ffaa" stroke="#222" stroke-width="1.8"><circle cx="-10" cy="-43" r="4.5"/><circle cx="0" cy="-43" r="4.5"/></g>'; }
+  if (anzeige !== null) { add(el("rect", { x: 572, y: 366, width: 136, height: 60, rx: 8, fill: "#24221f" })); const e = schrift([640, 397], anzeige); e.style.fill = "#9dff9d"; e.style.stroke = "none"; add(e); add(linie([572, 420], [lx + 48, boden - 16], { stroke: "#24221f", "stroke-width": 4 })); }
+  if (strahl !== null) {
+    const t = F.tan(strahl), trifft = 210 * t <= 14 * m + .8, d = trifft ? 210 : 420, E = [x0 + d, boden - d * t], k = E[1] < 4 ? (boden - 4) / (d * t) : 1;
+    if (text.an) { add(linie([x0, boden], [vorn, boden], { stroke: FEST.an, "stroke-width": 6 })); add(linie([vorn, boden], [vorn, oben], { stroke: FEST.gegen, "stroke-width": 6 })); rechtsZeichen(add, [vorn, boden], [x0, boden], [vorn, oben], "#24221f", 22); add(bunt([215, boden + 34], text.an, FEST.an)); }
+    add(linie([x0, boden], [x0 + d * k, boden - d * k * t], { stroke: FEST.winkel, "stroke-width": 4 })); if (trifft) add(el("circle", { cx: E[0], cy: E[1], r: 7, fill: FEST.winkel }));
+    bogen(add, [x0, boden], [vorn, boden], [x0 + 10, boden - 10 * t], { r: 48, text: winkelText, hell: true, weit: strahl < 30 ? 118 : 98 });
+  }
+  if (text.gegen) add(bunt([vorn + breite + 12, boden - 74], text.gegen, FEST.gegen, "start"));
+  kasten(add, x0 - 26, boden - 14, 30, 14, "#24221f");
+}
+const gleiten = (ms, f, alt = () => false) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u * u * (3 - 2 * u)); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
+async function szeneLift(ziel, blase, fertig = () => {}) {
+  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
+  blase.hidden = true;
+  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht mit einem Wetterhahn auf einer Hebebühne neben einem Turm. Sein Messgerät zeigt 35 Grad. Er tippt 35 ein. Die Hebebühne fährt 35 Meter hoch, weit am Turm vorbei."></svg>';
+  const svg = ziel.firstChild, bild = o => turmSzene(svg, o), M = { strahl: 35, winkelText: "35°" };
+  if (ruhig) { bild({ lift: 35, anzeige: "35 m", ...M }); sag("„Grad sind wohl keine Meter.“"); return fertig(); }
+  bild({ anzeige: "? m" }); sag("„Der Hahn muss oben auf den Turm.“"); await warte(2200); if (alt()) return;
+  bild({ anzeige: "? m", ...M }); sag("„Gemessen: 35 Grad.“"); await warte(2000); if (alt()) return;
+  bild({ anzeige: "35 m", ...M }); sag("„Also tippe ich 35 ein.“"); await warte(1900); if (alt()) return;
+  await gleiten(1700, u => bild({ lift: 14 * u, anzeige: "35 m", ...M }), alt); if (alt()) return;
+  sag("„Halt! Hier wäre es gewesen!“"); await gleiten(2400, u => bild({ lift: 14 + 21 * u, anzeige: "35 m", kippel: -9 * Math.sin(u * Math.PI), ...M }), alt); if (alt()) return;
+  await gleiten(900, u => bild({ lift: 35, anzeige: "35 m", kippel: Math.sin(u * 16) * 8 * (1 - u), ...M }), alt); if (alt()) return;
+  sag("„Grad sind wohl keine Meter.“"); await warte(2200); if (!alt()) fertig();
+}
+async function szeneHahn() {
+  $("szene-ende").innerHTML = '<svg role="img" aria-label="Die Hebebühne steht jetzt 14 Meter hoch, genau neben der Oberkante vom Turm. Der Wetterhahn sitzt auf dem Turm und trägt die Brille vom Professor."></svg>';
+  const svg = $("szene-ende").firstChild, spruch = () => { $("blase-ende").textContent = "„Der Hahn sitzt. Wo ist meine Brille?“"; $("blase-ende").hidden = false; };
+  $("blase-ende").hidden = true;
+  if (!ruhig) { turmSzene(svg, { lift: 35, anzeige: "14 m" }); await warte(600); await gleiten(2200, u => turmSzene(svg, { lift: 35 - 21 * u, anzeige: "14 m" })); await warte(500); }
+  turmSzene(svg, { lift: 14, anzeige: "14 m", hahn: "turm" }); spruch();
+}
+
+/* ---------- Werten: Der gerundete Wert von der Seite und der genaue vom Taschenrechner zählen beide ---------- */
+const spanne = (mitWert, genau) => ({ wert: (mitWert + genau) / 2, tol: Math.abs(mitWert - genau) / 2 + .06 });
+/* Auswahl, nach der auf derselben Seite noch gerechnet wird (auswahl aus kurs.js gibt sofort den Pfeil) */
+function waehle(ziel, { frage, antworten, dann }) {
+  ziel.hidden = false; ziel.innerHTML = `<div class="aufgabe"><p>${frage}</p><div class="auswahl"></div><div class="antwort" role="status"></div></div>`;
+  const box = ziel.firstChild, aus = box.querySelector(".antwort");
+  antworten.forEach(([t, stimmt, rueck]) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = t;
+    b.onclick = () => {
+      if (box.classList.contains("geloest")) return;
+      aus.className = "antwort " + (stimmt ? "ok" : "hinweis"); aus.innerHTML = `<p>${stimmt ? "<strong>Richtig.</strong> " : ""}${rueck}</p>`; inSicht(aus);
+      if (stimmt) { box.classList.add("geloest"); b.style.borderColor = "var(--gut)"; dann(); }
+    };
+    box.querySelector(".auswahl").append(b);
+  });
+}
+
+/* ---------- 1 Der Turm ---------- */
+$("peil").oninput = () => {
+  const w = +$("peil").value, t = $("peil-text"), genau = w === 35;
+  turmSzene($("t1"), { lift: 35, strahl: w, winkelText: w + "°", prof: profAn }); t.classList.toggle("gut", genau); $("peil").setAttribute("aria-valuetext", w + " Grad");
+  t.textContent = genau ? "Getroffen. Der Winkel ist 35°. Das sagt, wie steil der Strahl ist. Wie viele Meter hoch der Turm ist, sagt es nicht." : w < 35 ? `${w}°: zu flach. Der Strahl trifft die Wand.` : `${w}°: zu steil. Der Strahl geht über den Turm.`;
+  if (genau) fertigMit($("turm-1"));
+};
+$("peil").oninput();
+{ const film = filmBuehne($("turm-1"), szeneLift), aus = $("prof-aus").onclick; $("prof-aus").onclick = e => { aus(e); $("peil").oninput(); }; beimZeigen["turm-1"] = einmal(film); }
+zweiMessungen($("t2"));
+auswahl($("a-t2"), { frage: "Welchen Winkel zeigt das Messgerät beim großen Turm?", antworten: [
+  ["Weniger als 35°", false, "Vergleiche die beiden roten Strahlen. Ist der rechte flacher?"],
+  ["Auch 35°", true, "Beide Strahlen sind gleich steil. Stellt man beide Türme zusammen auf, liegen ihre oberen Ecken sogar auf einem Strahl. Gleicher Winkel, aber verschiedene Höhen: Der Winkel allein verrät die Höhe also nicht. Du brauchst noch eine Länge, zum Beispiel den Abstand."],
+  ["Mehr als 35°", false, "Der große Turm ist doppelt so hoch, aber auch doppelt so weit weg. Vergleiche die beiden roten Strahlen. Ist der rechte steiler?"]], dann: () => zweiTuerme($("t2")) });
+
+/* ---------- 2 Entdecken ---------- */
+modelle($("d1"));
+aufgabe($("a-d1"), { frage: "Wie hoch ist das große Dreieck?", einheit: "cm", wert: 10, dann: () => modelle($("d1"), "10 cm"),
+  ok: "Die Höhe ist beide Male doppelt so lang wie der Abstand: 4 : 2 = 2 und 10 : 5 = 2. Bei gleichem Winkel sind die Dreiecke ähnlich, also gleich geformt.",
+  fehler: [{ wert: 7, text: "5 cm ist 3 cm mehr als 2 cm. Darum hast du wohl auch bei der Höhe 3 cm dazugezählt. Dann wäre der Winkel aber kleiner. Schau ins kleine Dreieck: Wie viel mal so lang wie der Abstand ist dort die Höhe?" }, { wert: 2.5, text: "Du hast halbiert. Die Höhe ist hier aber länger als der Abstand." }, { wert: 8, text: "Du hast die 4 cm verdoppelt. Der große Abstand ist aber mehr als doppelt so lang: 5 cm statt 2 cm." }, { wert: 20, text: "Du hast 4 · 5 gerechnet. Schau zuerst beim kleinen Dreieck: Wie passen 2 cm und 4 cm zusammen?" }],
+  sonst: "Schau zuerst beim kleinen Dreieck: Wie viel mal so lang wie der Abstand ist die Höhe?", hilfen: ["Beim kleinen Dreieck: Der Abstand ist 2 cm, die Höhe 4 cm. Die Höhe ist doppelt so lang.", "Das große Dreieck hat denselben Winkel, ist also gleich geformt. Auch dort ist die Höhe doppelt so lang wie der Abstand.", "5 · 2 = 10."] });
+$("groesse").oninput = () => {
+  const a = +$("groesse").value; wachsen($("d2"), a); $("groesse").setAttribute("aria-valuetext", `Abstand ${a} Meter`);
+  $("d2-rechnung").innerHTML = `<span class="teil t-klein"><b>${zahl(rund(a * .6009, 1))} m</b><small>Höhe</small></span><span>:</span><span class="teil t-z"><b>${a} m</b><small>Abstand</small></span><span>=</span><span class="teil"><b>${(rund(a * .6009, 1) / a).toFixed(2).replace(".", ",")}</b></span>`;
+};
+$("groesse").oninput();
+auswahl($("a-d2"), { frage: "Mach das Dreieck mit dem Regler größer. Was passiert mit dem Ergebnis von Höhe : Abstand?", antworten: [
+  ["Es wird größer.", false, "Höhe und Abstand werden größer. Schau aber auf das Ergebnis hinter dem Gleichheitszeichen."],
+  ["Es bleibt gleich.", true, "Alle diese Dreiecke haben einen rechten Winkel und 31°. Darum sind sie ähnlich. Wird der Abstand doppelt so lang, dann auch die Höhe. Geteilt kommt immer 0,60 heraus. Das heißt: Zu 1 m Abstand gehören 0,60 m Höhe."],
+  ["Es wird kleiner.", false, "Schieb den Regler ganz nach rechts und schau auf das Ergebnis hinter dem Gleichheitszeichen."]] });
+$("winkel").oninput = () => {
+  const w = +$("winkel").value, h = rund(10 * F.tan(w), 1), ist = w === 45, t = $("winkel-text"), svg = $("d3");
+  const m = 21, x0 = 110, b = 400, R = [x0 + 10 * m, b], T = [R[0], b - 10 * m * F.tan(w)]; svg.setAttribute("viewBox", "0 0 720 460"); svg.replaceChildren(); const add = e => (svg.append(e), e);
+  kasten(add, 0, 0, 720, 460, "#cdeafc"); kasten(add, 0, b, 720, 62, "#8cc36c"); zinnen(add, R[0], T[1], 76, b - T[1]);
+  add(linie([x0, b], R, { stroke: FEST.an, "stroke-width": 6 })); add(linie(R, T, { stroke: FEST.gegen, "stroke-width": 6 })); add(linie([x0, b], T, { stroke: FEST.winkel, "stroke-width": 4 }));
+  bogen(add, [x0, b], R, T, { r: 48, text: w + "°", hell: true, weit: w < 30 ? 118 : 98 }); rechtsZeichen(add, R, [x0, b], T, "#24221f", 20); kasten(add, x0 - 26, b - 14, 30, 14, "#24221f");
+  add(bunt([x0 + 5 * m, b + 34], "10 m", FEST.an)); add(bunt([R[0] + 92, (b + T[1]) / 2], zahl(h) + " m", FEST.gegen, "start"));
+  $("winkel").setAttribute("aria-valuetext", w + " Grad"); t.classList.toggle("gut", ist);
+  t.textContent = `tan ${w}° ${ist ? "=" : "≈"} ${zahl(h)} : 10 ${ist ? "= 1. Genau gleich lang, darum kommt 1 heraus. Bei weniger als 45° ist die Zahl kleiner als 1, bei mehr als 45° größer." : `= ${zahl(h / 10)}. Der Turm ist ${w < 45 ? "niedriger, als er weit weg ist." : "höher, als er weit weg ist."}`}`;
+  if (ist) fertigMit($("entdecken-3"));
+};
+$("winkel").oninput();
+
+/* ---------- 3 Tangens ---------- */
+const N1 = { w: 36, dreh: 155, winkelText: "", hoehe: 400 };
+dreieck($("n1"), { ...N1, farbig: false, ecken: ["A", "C", "B"] });
+auswahl($("a-n1"), { frage: "Bei A ist der Winkel rot markiert. Welche Seite liegt ihm gegenüber?", antworten: [
+  ["AB", false, "AB beginnt bei A. Sie liegt am roten Winkel, nicht gegenüber."], ["AC", false, "AC beginnt bei A. Sie liegt am roten Winkel, nicht gegenüber."],
+  ["BC", true, "BC berührt den Winkel bei A nicht. Diese Seite heißt Gegenkathete, weil sie dem Winkel gegenüberliegt. AC liegt zwischen dem roten und dem rechten Winkel. Diese Seite heißt Ankathete."]],
+  dann: () => dreieck($("n1"), { ...N1, ecken: ["A", "C", "B"] }) });
+function vonBeiden(fertig) {
+  const s = $("n2"), o = { hoehe: 780, winkelText: "", farbig: true }, namen = { gegen: "Gegenkathete", an: "Ankathete", hyp: "Hypotenuse" };
+  dreieck(s, { ...o, w: 34, kasten: [-85, 35, 720, 335], text: namen, ecken: ["A", "C", "B"] });
+  s.append(schrift([30, 28], "Von A aus:", "", "start"), linie([30, 384], [690, 384], { stroke: "var(--linie)", "stroke-width": 3 }), schrift([30, 416], fertig ? "Von B aus:" : "Von B aus: Gegenkathete?", "", "start"));
+  dreieck(s, { ...o, w: 56, dreh: -90, spiegel: true, kasten: [-85, 435, 720, 335], dazu: true, farbig: fertig, text: fertig ? namen : {}, ecken: ["B", "C", "A"] });
+}
+vonBeiden(false);
+auswahl($("a-n2"), { frage: "Unten ist der Winkel bei B rot markiert. Welche Seite ist jetzt die Gegenkathete?", antworten: [
+  ["BC", false, "BC liegt zwischen dem roten Winkel bei B und dem rechten Winkel. Von B aus ist sie die Ankathete."], ["AC", true, "Von B aus liegt AC gegenüber. Anderer Winkel, also haben die beiden Katheten ihre Namen getauscht. Die Hypotenuse bleibt AB."],
+  ["AB", false, "AB liegt gegenüber vom rechten Winkel. Sie ist die Hypotenuse, egal von wo du schaust."]], dann: () => vonBeiden(true) });
+dreieck($("h1"), { w: 50, text: { gegen: "x", an: "20 cm" }, hoehe: 420 });
+$("heft-1").innerHTML = heftSchritte([
+  ["x liegt gegenüber vom Winkel: Gegenkathete. 20 cm liegt zwischen dem Winkel und dem rechten Winkel: Ankathete. Zu diesen beiden passt der Tangens.", `tan 50° = ${bruch("x", "20")}`],
+  ["Setz für tan 50° die Zahl 1,19 ein.", `1,19 ≈ ${bruch("x", "20")}`],
+  ["x wird durch 20 geteilt. Nimm darum beide Seiten der Gleichung mal 20.", `1,19 · 20 ≈ ${bruch("x", "20")} · 20`],
+  ["Durch 20 und dann mal 20: Das hebt sich auf. Rechts bleibt x.", "1,19 · 20 ≈ x"], ["Rechne aus.", "x ≈ 23,8 cm"]]) + `<p class="neben">Die 1,19 kommt aus dem Taschenrechner. Wie du ihn einstellst, lernst du später in dieser Lektion. Bis dahin steht der Wert immer dabei.</p>`;
+const mast = t => gelaende($("m1"), { w: 31, px: 450, ding: "mast", text: { an: "30 m", gegen: t } }); mast("?");
+aufgabe($("a-m1"), { frage: "Wie hoch ist der Fahnenmast?", ...spanne(18, 30 * F.tan(31)), dann: () => mast("18 m"),
+  ok: "30 · 0,60 = 18. Zu jedem Meter Abstand gehören 0,60 m Höhe, und das 30-mal.",
+  fehler: [{ wert: 50, tol: .2, text: "Du hast 30 : 0,60 gerechnet. Zu 1 m Abstand gehören 0,60 m Höhe. Wie viel ist das bei 30 m?" }, { wert: 30.6, text: "Du hast 0,60 dazugezählt. Die 0,60 gehört aber zu jedem einzelnen Meter Abstand." }, { wert: 930, text: "Du hast mit 31 gerechnet. Das ist der Winkel. Rechne mit dem Tangens davon: 0,60." }],
+  sonst: "Die Höhe ist die Gegenkathete, die 30 m sind die Ankathete. Setz beide in tan 31° ein.", hilfen: ["Die Höhe liegt gegenüber vom Winkel, die 30 m liegen zwischen dem Winkel und dem rechten Winkel. Also: 0,60 ≈ Höhe : 30.", "Die Höhe wurde durch 30 geteilt. Nimm beide Seiten der Gleichung mal 30.", "0,60 · 30 = 18."] });
+
+/* ---------- 4 Sinus und Kosinus ---------- */
+const drachen = (id, w, text, px, ding = "drachen") => gelaende($(id), { w, px, x0: 80, ding, oben: 60, text, hypText: [-10, 0] });
+const s1 = t => drachen("s1", 30, { hyp: "40 m", gegen: t }, 460), s2 = t => drachen("s2", 37, { hyp: "50 m", an: t }, 420, "mia"), r1 = t => drachen("r1", 30, { hyp: t, gegen: "15 m" }, 460);
+s1("?"); s2("?"); r1("?");
+aufgabe($("a-s1"), { frage: "Wie hoch fliegt der Drachen?", wert: 20, dann: () => s1("20 m"),
+  ok: "Bei 30° ist die Höhe immer halb so lang wie die Schnur: 40 · 0,5 = 20.",
+  fehler: [{ wert: 80, text: "Du hast geteilt. Dann wäre der Drachen höher, als die Schnur lang ist. Das geht nicht." }, { wert: 40.5, text: "Du hast 0,5 dazugezählt. Höhe : Schnur = 0,5 heißt: Die Höhe ist halb so lang wie die Schnur." }, { ...spanne(23.2, 40 * F.tan(30)), text: "Du hast mit dem Tangens gerechnet. Gegeben ist aber die Schnur, also die Hypotenuse. Da passt der Sinus." }, { ...spanne(34.8, 40 * F.cos(30)), text: "Du hast mit dem Kosinus gerechnet. Der gehört zur Ankathete, das wäre der Abstand am Boden." }],
+  sonst: "Höhe : Schnur = 0,5. Die Höhe ist also nur ein Teil der Schnurlänge. Welcher?", hilfen: ["Höhe : 40 = 0,5. Die Höhe ist also halb so lang wie die Schnur.", "Nimm beide Seiten der Gleichung mal 40: Höhe = 40 · 0,5.", "40 · 0,5 = 20."] });
+aufgabe($("a-s2"), { frage: "Wie weit steht Mia vom Pflock entfernt?", ...spanne(40, 50 * F.cos(37)), dann: () => s2("40 m"),
+  ok: "50 · 0,80 = 40. Mit dem Taschenrechner kommt 39,9 heraus. Auch das ist richtig, denn 0,80 ist gerundet.",
+  fehler: [{ ...spanne(62.5, 50 / F.cos(37)), text: "Du hast geteilt. Der Weg am Boden kann aber nicht länger sein als die schräge Schnur." }, { ...spanne(30, 50 * F.sin(37)), text: "30 m ist die Höhe vom Drachen. Gefragt ist der Abstand am Boden. Das ist die Ankathete, dazu passt der Kosinus." }, { ...spanne(37.5, 50 * F.tan(37)), text: "Du hast mit dem Tangens gerechnet. Gegeben ist aber die Schnur, also die Hypotenuse. Da passt der Kosinus." }],
+  sonst: "Abstand : Schnur ≈ 0,80. Die Schnur ist 50 m lang.", hilfen: ["Abstand : 50 ≈ 0,80.", "Der Abstand wurde durch 50 geteilt. Nimm beide Seiten der Gleichung mal 50.", "50 · 0,80 = 40."] });
+dreieck($("u1"), { w: 35, winkelText: "", text: { gegen: "Gegenkathete", an: "Ankathete", hyp: "Hypotenuse" }, kasten: [-85, 0, 720, 370], hoehe: 370 });
+/* Kleiner Taschenrechner: erst falsch eingestellt, danach frei zum Nachschlagen */
+{
+  const MODI = [["RAD", 1], ["GRA", Math.PI / 200], ["DEG", RAD]], box = $("rechner"); let modus = 0, f = "sin", w = 30, frei = false;
+  box.innerHTML = `<div class="anzeige" role="status"><small></small><span></span><b></b></div><div class="tasten"></div><button type="button">MODUS</button><label hidden>Winkel in Grad <input type="text" inputmode="decimal" autocomplete="off" value="30"></label>`;
+  const zeig = () => {
+    const x = w * MODI[modus][1], v = isNaN(w) || (f === "tan" && Math.abs(Math.cos(x)) < 1e-9) ? null : Math[f](x), r = v === null ? 0 : rund(v, 4);
+    box.querySelector("small").textContent = MODI[modus][0]; box.querySelector(".anzeige span").textContent = `${f}(${isNaN(w) ? "?" : zahl(w)})`; box.querySelector("b").textContent = v === null ? "Fehler" : zahl(r, 4);
+    box.querySelectorAll(".tasten button").forEach(b => b.setAttribute("aria-pressed", b.textContent === f));
+  };
+  for (const n of ["sin", "cos", "tan"]) { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.disabled = n !== "sin"; b.onclick = () => { f = n; zeig(); }; box.querySelector(".tasten").append(b); }
+  box.children[2].onclick = () => {
+    if (frei) return; modus++; zeig(); const t = $("rechner-text");
+    if (modus < 2) { t.textContent = "Noch nicht 0,5. Tipp noch einmal auf MODUS."; return; }
+    frei = true; box.children[2].hidden = true; box.querySelector("label").hidden = false; box.querySelectorAll(".tasten button").forEach(b => { b.disabled = false; });
+    t.className = "meldung gut"; t.textContent = "Jetzt stimmt es: Oben steht DEG. Mach die Probe mit sin 30° auch bei deinem Taschenrechner. Rechne mit allen Stellen weiter und runde erst am Schluss. In dieser Lektion zählt beides: der gerundete Wert von der Seite und der genaue."; fertigMit($("sinus-4")); inSicht(t);
+  };
+  box.querySelector("input").oninput = e => { w = lies(e.target.value); zeig(); };
+  zeig();
+}
+const bahn = t => gelaende($("b1"), { w: 32, px: 420, x0: 90, ding: "berg", oben: 60, text: { hyp: "300 m", gegen: t }, hypText: [-26, -8] }); bahn("?");
+waehle($("a-b1"), { frage: "Schritt 1 von 2: Gesucht ist, wie viel höher die Bergstation liegt als die Talstation. Welches Verhältnis passt?", antworten: [
+  ["Sinus = Gegenkathete : Hypotenuse", true, "Der Höhenunterschied liegt gegenüber vom Winkel, ist also die Gegenkathete. Das Seil liegt gegenüber vom rechten Winkel, ist also die Hypotenuse. sin 32° ≈ 0,53."],
+  ["Kosinus = Ankathete : Hypotenuse", false, "Das Seil ist die Hypotenuse, das stimmt. Der Höhenunterschied ist aber nicht die Ankathete. Er liegt gegenüber vom Winkel."],
+  ["Tangens = Gegenkathete : Ankathete", false, "Der Höhenunterschied ist die Gegenkathete, das stimmt. Das Seil ist aber nicht die Ankathete."]],
+  dann: () => { aufgabe($("a-b2"), { frage: "Schritt 2 von 2: Wie viele Meter höher liegt die Bergstation?", ...spanne(159, 300 * F.sin(32)), dann: () => bahn("159 m"),
+    ok: "300 · 0,53 = 159.",
+    fehler: [{ ...spanne(300 / .53, 300 / F.sin(32)), text: "Du hast geteilt. Der Höhenunterschied kann aber nicht größer sein als die Länge vom Seil." }, { ...spanne(255, 300 * F.cos(32)), text: "Du hast mit dem Kosinus gerechnet. Gesucht ist aber die Seite gegenüber vom Winkel." }, { ...spanne(186, 300 * F.tan(32)), tol: 1.6, text: "Du hast mit dem Tangens gerechnet. Das Seil ist aber die Hypotenuse." }],
+    sonst: "Setz ein: 0,53 ≈ Höhenunterschied : 300.", hilfen: ["0,53 ≈ Höhenunterschied : 300.", "Nimm beide Seiten der Gleichung mal 300.", "300 · 0,53 = 159."] }); inSicht($("a-b2")); } });
+
+/* ---------- 5 Rückwärts ---------- */
+aufgabe($("a-r1"), { frage: "Wie lang ist die Schnur?", wert: 30, dann: () => r1("30 m"),
+  ok: "Die Höhe ist halb so lang wie die Schnur. Also ist die Schnur doppelt so lang wie die Höhe: 30 m. Als Rechnung: 15 : 0,5 = 30.",
+  fehler: [{ wert: 7.5, text: "Du hast 15 · 0,5 gerechnet. Dann wäre die Schnur kürzer, als der Drachen hoch ist. Das reicht nicht bis nach oben." }, { wert: 15.5, text: "Du hast 0,5 dazugezählt. Höhe : Schnur = 0,5 heißt: Die Höhe ist halb so lang wie die Schnur." }],
+  sonst: "Die 15 m sind halb so lang wie die Schnur.", hilfen: ["Höhe : Schnur = 0,5 heißt: Die Höhe ist halb so lang wie die Schnur.", "15 m sind also die Hälfte der Schnur.", "2 · 15 = 30."] });
+dreieck($("h2"), { w: 64, text: { gegen: "27 cm", hyp: "x" }, hoehe: 400 });
+$("heft-2").innerHTML = heftSchritte([
+  ["27 cm liegt gegenüber vom Winkel: Gegenkathete. x liegt gegenüber vom rechten Winkel: Hypotenuse. Zu diesen beiden passt der Sinus.", `sin 64° = ${bruch("27", "x")}`],
+  ["Setz für sin 64° die Zahl 0,90 ein.", `0,90 ≈ ${bruch("27", "x")}`],
+  ["x steht unter dem Bruchstrich. Nimm beide Seiten der Gleichung mal x.", `0,90 · x ≈ ${bruch("27", "x")} · x`],
+  ["Durch x und dann mal x: Das hebt sich auf. Rechts bleibt 27.", "0,90 · x ≈ 27"], ["x wird mal 0,90 genommen. Teile darum beide Seiten der Gleichung durch 0,90.", "x ≈ 27 : 0,90"], ["Rechne aus. Probe: Die Hypotenuse muss die längste Seite sein. 30 cm ist länger als 27 cm, das passt.", "x ≈ 30 cm"]]);
+
+/* ---------- 6 Im Alltag ---------- */
+const boot = t => gelaende($("w1"), { w: 33, px: 470, x0: 80, ding: "leuchtturm", boden: "wasser", text: { an: t, gegen: "39 m" } });
+DINGE.leuchtturm = (alt => (add, o) => { alt(add, o); add(el("path", { d: `M${o.M[0] - 62} ${o.boden - 14}h70l-14 26h-44z`, fill: "#7a4b2a" })); })(DINGE.leuchtturm);
+boot("?");
+aufgabe($("a-w1"), { frage: "Wie weit ist das Boot vom Leuchtturm entfernt?", ...spanne(60, 39 / F.tan(33)), dann: () => boot("60 m"),
+  ok: `0,65 ≈ ${bruch("39", "Abstand")}. Der gesuchte Abstand steht unter dem Bruchstrich, also teilst du: 39 : 0,65 = 60.`,
+  fehler: [{ ...spanne(39 * .65, 39 * F.tan(33)), text: `Du hast 39 · 0,65 gerechnet. Der gesuchte Abstand steht aber unter dem Bruchstrich: 0,65 ≈ ${bruch("39", "Abstand")}.` }, { ...spanne(39 / .54, 39 / F.sin(33)), tol: .8, text: "Du hast mit dem Sinus gerechnet. Das wäre die schräge Strecke zur Turmspitze. Gesucht ist der Abstand auf dem Wasser." }],
+  sonst: "Welche Seite ist die Gegenkathete, welche die Ankathete? Setz beide in den Tangens ein.", hilfen: [`39 m liegt gegenüber vom Winkel, der Abstand ist die Ankathete: 0,65 ≈ ${bruch("39", "Abstand")}.`, "Der Abstand steht unter dem Bruchstrich. Nimm beide Seiten der Gleichung mal Abstand: 0,65 · Abstand ≈ 39.", "Teile durch 0,65: 39 : 0,65 = 60."] });
+/* Hochhaus mit Augenhöhe: rechts neben dem orangen Stück die ganze Höhe */
+function hochhaus(stueck, ganz) {
+  const s = $("w2"); gelaende(s, { w: 42, px: 400, x0: 100, ding: "haus", auge: 46, text: { an: "40 m", gegen: stueck }, oben: 30, unten: 40 }); const add = e => (s.append(e), e), boden = 30 + 400 * F.tan(42) + 46;
+  mensch(add, 92, boden, 54); add(el("rect", { x: 98, y: boden - 52, width: 16, height: 10, rx: 2, fill: "#24221f" })); add(bunt([8, boden - 86], "1,50 m", "#24221f", "start")); add(linie([66, boden], [66, boden - 46], { stroke: "#24221f", "stroke-width": 3 }));
+  if (ganz) { add(linie([690, 30], [690, boden], { stroke: "#24221f", "stroke-width": 3 })); for (const y of [30, boden]) add(linie([680, y], [700, y], { stroke: "#24221f", "stroke-width": 3 })); add(bunt([676, 80], ganz, "#24221f", "end")); }
+}
+hochhaus("?");
+aufgabe($("a-w2"), { frage: "Schritt 1 von 2, nur das orange Stück: Wie viele Meter ragt das Haus über deine Augenhöhe hinaus?", offen: true, auch: 37.5, ...spanne(36, 40 * F.tan(42)),
+  ok: "40 · 0,90 = 36. Das ist noch nicht das ganze Haus.",
+  fehler: [{ ...spanne(40 / .9, 40 / F.tan(42)), text: `Du hast geteilt. Das orange Stück steht aber über dem Bruchstrich: 0,90 ≈ ${bruch("oranges Stück", "40")}.` }, { ...spanne(37.5, 40 * F.tan(42) + 1.5), text: "Gut gerechnet, das ist schon das ganze Haus. Trag hier nur das orange Stück ein, also ohne die 1,50 m." }],
+  sonst: "Das orange Stück ist die Gegenkathete, die 40 m sind die Ankathete.", hilfen: ["0,90 ≈ oranges Stück : 40.", "Nimm beide Seiten der Gleichung mal 40.", "40 · 0,90 = 36."],
+  dann: () => { hochhaus("36 m", "?"); aufgabe($("a-w3"), { frage: "Schritt 2 von 2, das ganze Haus: Wie hoch ist es vom Boden bis zum Dach?", ...spanne(37.5, 40 * F.tan(42) + 1.5), dann: () => hochhaus("36 m", "37,5 m"),
+    ok: "36 + 1,5 = 37,5. Misst du im Stehen, kommt am Ende immer deine Augenhöhe dazu.",
+    fehler: [{ wert: 36, text: "36 m sind es nur ab deiner Augenhöhe. Welches Stück fehlt darunter?" }, { wert: 34.5, text: "Du hast 1,5 abgezogen. Unter deiner Augenhöhe geht das Haus aber noch weiter." }, { wert: 186, text: "1,50 m sind 1,5 und nicht 150. Zähl 1,5 dazu." }], sonst: "Das orange Stück beginnt erst in Augenhöhe. Was fehlt darunter?", hilfen: ["Das orange Stück geht von deiner Augenhöhe bis zum Dach: 36 m.", "Darunter fehlt das Stück vom Boden bis zu deinem Auge: 1,50 m.", "36 + 1,5 = 37,5."] }); inSicht($("a-w3"));
+    if (lies($("a-w2").querySelector("input").value) === 37.5) { // schon weitergedacht: zählt für beide Schritte
+      $("a-w2").querySelector(".antwort").innerHTML = "<p><strong>Richtig gerechnet.</strong> 37,5 m ist schon das ganze Haus. Das orange Stück allein ist 40 · 0,90 = 36 m lang.</p>";
+      $("a-w3").querySelector("input").value = "37,5"; $("a-w3").querySelector("form").requestSubmit();
+    } } });
+
+/* ---------- 7 Üben ---------- */
+const NAME = { sin: "Sinus", cos: "Kosinus", tan: "Tangens" }, SEITE = { gegen: "Gegenkathete", an: "Ankathete", hyp: "Hypotenuse" }, OBEN = { sin: "gegen", cos: "an", tan: "gegen" }, UNTEN = { sin: "hyp", cos: "hyp", tan: "an" };
+const LAGE = { gegen: "gegenüber vom markierten Winkel", an: "zwischen dem markierten und dem rechten Winkel", hyp: "gegenüber vom rechten Winkel" };
+const PLAN = [["tan", true], ["sin", true], ["sin", false], ["cos", true]]; // [Verhältnis, x steht oben]; die ersten zwei geführt, die dritte rückwärts
+let richtig = 0, nr = 0, fig = null;
+function ueben() {
+  const [f, oben] = PLAN[nr] || [wuerfel(["sin", "cos", "tan"]), Math.random() < .5], gefuehrt = nr < 2; nr++; let w, k; const alt = fig?.w;
+  do { w = 25 + Math.floor(Math.random() * 41); k = wuerfel([5, 6, 8, 10, 12, 15, 20, 25, 30, 40]); } while (w === alt || w === 45 || Math.abs(rund(F[f](w)) / F[f](w) - 1) > .004);
+  const v = { sin: rund(F.sin(w)), cos: rund(F.cos(w)), tan: rund(F.tan(w)) }, x = oben ? k * v[f] : k / v[f], genau = oben ? k * F[f](w) : k / F[f](w), l = spanne(x, genau), sx = oben ? OBEN[f] : UNTEN[f], sk = oben ? UNTEN[f] : OBEN[f], z2 = n => n.toFixed(2).replace(".", ",");
+  fig = { f, w, k, x, sx, sk };
+  dreieck($("s7"), { w, dreh: gefuehrt ? 0 : wuerfel([0, 25, 90, 140, 180, 205, 270, 320]), spiegel: Math.random() < .5, farbig: gefuehrt, text: { [sx]: "x", [sk]: k + " cm" }, hoehe: 430 });
+  $("s7").setAttribute("aria-label", `Rechtwinkliges Dreieck mit einem Winkel von ${w} Grad. Die Seite ${LAGE[sk]} ist ${k} Zentimeter lang. Die Seite ${LAGE[sx]} heißt x.`); $("ueb-neu").classList.remove("haupt");
+  $("ueb-gegeben").innerHTML = `<span class="werte3">${["sin", "cos", "tan"].map(n => `<span>${n} ${w}° ≈ ${z2(v[n])}</span>`).join("")}</span>`;
+  const xz = zahl(rund(x, 1)), satz = `x liegt ${LAGE[sx]}: ${SEITE[sx]}. ${k} cm liegt ${LAGE[sk]}: ${SEITE[sk]}. Dazu passt der ${NAME[f]}`, gl = `${z2(v[f])} ≈ ${oben ? bruch("x", k) : bruch(k, "x")}`, re = oben ? `${k} · ${z2(v[f])}` : `${k} : ${z2(v[f])}`, zeichen = Math.abs(rund(x, 1) - x) < 1e-9 ? "=" : "≈";
+  const hilfen = [satz + ".", gl + ".", oben ? `x steht über dem Bruchstrich und wird durch ${k} geteilt. Nimm beide Seiten der Gleichung mal ${k}.` : `x steht unter dem Bruchstrich. Nimm beide Seiten der Gleichung mal x, dann teile beide durch ${z2(v[f])}.`, `${re} ${zeichen} ${xz}.`];
+  const irr = [{ e: oben ? k / F[f](w) : k * F[f](w), m: oben ? k / v[f] : k * v[f], text: oben ? `Du hast geteilt. x steht hier aber über dem Bruchstrich: ${gl}.` : `Du hast malgenommen. x steht hier aber unter dem Bruchstrich: ${gl}.` },
+    ...["sin", "cos", "tan"].filter(n => n !== f).flatMap(n => { const t = `Du hast mit dem ${NAME[n]} gerechnet. x ist die ${SEITE[sx]}, ${k} cm ist die ${SEITE[sk]}. Welches Verhältnis passt zu diesen beiden?`; return [{ e: k * F[n](w), m: k * v[n], text: t }, { e: k / F[n](w), m: k / v[n], text: t }]; }),
+    { e: k + v[f], m: k + v[f], text: "Du hast zusammengezählt. Das Verhältnis entsteht aber durch Teilen, also rechnest du mit mal oder geteilt." }, { e: k * w, m: k * w, text: `Du hast mit ${w} gerechnet. Das ist der Winkel. Rechne mit dem Wert vom ${NAME[f]}.` }]
+    .map(i => ({ ...spanne(i.m, i.e), text: i.text })).filter(i => Math.abs(i.wert - l.wert) > i.tol + l.tol);
+  const rechnen = () => aufgabe($("a-ueben"), { frage: "Wie lang ist x? Runde auf eine Stelle nach dem Komma.", einheit: "cm", offen: true, ...l, ok: `${gl}, also x ≈ ${re} ${zeichen} ${xz}.`, hilfen, fehler: irr,
+    sonst: n => sx === "hyp" && n <= k ? "x ist die Hypotenuse. Sie muss länger sein als die andere Seite." : sk === "hyp" && n >= k ? `${k} cm ist die Hypotenuse, also die längste Seite. x muss kürzer sein.` : Math.abs(n - l.wert) < .6 ? "Fast. Schau noch einmal auf das Runden." : "Wo liegt x vom Winkel aus gesehen? Und wo liegt die andere Seite?",
+    dann: (versuche, stufe) => {
+      if (stufe >= hilfen.length) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
+      richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`;
+      if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt");
+    } });
+  if (!gefuehrt) return rechnen();
+  waehle($("a-ueben"), { frage: "Zuerst: Welches Verhältnis passt zu x und zur anderen Länge?", antworten: ["sin", "cos", "tan"].map(n => [`${NAME[n]} = ${SEITE[OBEN[n]]} : ${SEITE[UNTEN[n]]}`, n === f, n === f ? "" : `Du brauchst ein Verhältnis mit x und ${k} cm. x liegt ${LAGE[sx]}, ${k} cm liegt ${LAGE[sk]}. Wie heißen diese Seiten?`]),
+    dann: () => { $("ueb-gegeben").innerHTML = `<strong>Richtig.</strong> ${satz}: ${f}\u00a0${w}° ≈ ${z2(v[f])}.`; rechnen(); $("a-ueben").querySelector("input").focus({ preventScroll: true }); } });
+}
+$("ueb-neu").onclick = () => { ueben(); $("s7").scrollIntoView({ block: "center" }); };
+beimZeigen.ueben = einmal(ueben);
+window.pruefLoesung = () => rund(fig.x, 1); // für tools/pruefen.mjs
+
+/* ---------- 8 Erwisch ihn ---------- */
+const hoehe = { e1: "?", e2: "?" }, turm = (id, t = hoehe[id]) => { hoehe[id] = t; turmSzene($(id), { lift: 35, lx: 560, strahl: 35, winkelText: "35°", prof: profAn, text: { an: "20 m", gegen: t } }); };
+beimZeigen["erwisch-1"] = () => turm("e1"); beimZeigen["erwisch-2"] = () => turm("e2");
+erwisch([["Die Höhe liegt gegenüber vom Winkel. Die 20\u00a0m liegen zwischen dem Winkel und dem rechten Winkel.", "Diese Zeile stimmt. Die Höhe ist die Gegenkathete, die 20 m sind die Ankathete."], ["Also passt der Tangens: 0,70 ≈ Höhe\u00a0:\u00a020.", "Diese Zeile stimmt. Tangens ist Gegenkathete geteilt durch Ankathete."], ["Dann ist die Höhe ≈ 20 : 0,70.", null], ["Der Turm ist rund 28,6 m hoch.", "Falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
+  { tipp: "In Zeile 2 wird die Höhe durch 20 geteilt. Wie macht man das rückgängig?", ok: "In Zeile 2 wird die Höhe durch 20 geteilt. Zurück geht es darum mit mal, nicht mit geteilt. Man sieht es auch am Ergebnis: 35° ist weniger als 45°. Dann ist der Turm niedriger, als er weit weg ist, also unter 20 m." });
+aufgabe($("a-erwisch"), { frage: "Wie hoch ist der Turm?", ...spanne(14, 20 * F.tan(35)), dann: () => turm("e2", "14 m"),
+  ok: "20 · 0,70 = 14. Der Professor muss 14 eintippen, nicht 35.",
+  fehler: [{ wert: 28.6, tol: .1, text: `Das ist sein Ergebnis. Er hat 20 : 0,70 gerechnet. Die Höhe steht aber über dem Bruchstrich: 0,70 ≈ ${bruch("Höhe", "20")}.` }, { wert: 35, text: "35 ist der Winkel in Grad. Das war der Fehler vom Anfang." }, { ...spanne(11.4, 20 * F.sin(35)), text: "Du hast mit dem Sinus gerechnet. Die 20 m sind aber nicht die Hypotenuse, sondern die Ankathete." }],
+  sonst: "0,70 ≈ Höhe : 20. Wie bekommst du die Höhe allein?", hilfen: ["Zu 1 m Abstand gehören 0,70 m Höhe.", "Es sind 20 m Abstand. Also 20-mal so viel.", "20 · 0,70 = 14."] });
+beimZeigen.ende = szeneHahn;
+starten();

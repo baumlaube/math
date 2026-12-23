@@ -1,0 +1,20 @@
+/* Sinus, Kosinus, Tangens. Rechts im Bild steht die Hebebühne, die Knöpfe kommen links in den Himmel. */
+#turm-1 .pfeil{right:auto;left:.4rem;top:.4rem;bottom:auto}
+#turm-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
+#turm-1 .ecke{left:auto;right:.3rem;flex-direction:column}
+.ohne-prof #turm-1 .ecke{position:absolute;padding:0}
+#entdecken-3 .rahmen{position:relative;display:block}#entdecken-3 .pfeil{position:absolute;right:.4rem;top:.4rem}
+.formeln p{display:grid;grid-template-columns:auto 1rem auto;justify-content:start;align-items:center;gap:.4rem;margin:.5rem 0}
+.werte3{display:flex;flex-wrap:wrap;gap:.1rem 1.1rem;font-weight:700}
+.werte3 span{white-space:nowrap}
+.rechner{max-width:22rem;width:100%;margin:auto;padding:1rem;display:grid;gap:.7rem}
+.anzeige{background:#d5e2cf;color:#1b2418;border-radius:.5rem;padding:.5rem .8rem;font:600 1.3rem ui-monospace,monospace}
+.anzeige small{display:block;font-size:1rem}
+.anzeige b{display:block;text-align:right;font-size:2rem;line-height:1.3}
+.tasten{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.tasten [aria-pressed=true]{border-color:var(--akzent);border-width:3px}
+.rechner label{display:flex;align-items:center;gap:.6rem;font-weight:600}
+.rechner input{width:6rem;min-height:2.75rem;padding:.3rem .6rem;border:2px solid var(--leise);border-radius:.6rem;background:var(--papier);font-size:1.25rem}
+/* Die Sprechblase zeigt auf den Professor rechts im Bild */
+#film-blase,#blase-ende{margin-left:auto;margin-right:0;min-width:15rem}
+#film-blase:before,#blase-ende:before{left:auto;right:min(26vw,12.4rem)}
