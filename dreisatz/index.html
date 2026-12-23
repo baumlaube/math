@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dreisatz einfach erklärt: je mehr, desto mehr oder weniger</title>
+<meta name="description" content="Dreisatz Schritt für Schritt: erst auf eins, dann auf viele. Je mehr, desto mehr und je mehr, desto weniger, mit Tabelle und Pfeilen. Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/dreisatz/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Dreisatz: 3 Brezen kosten 4,50 €. Was kosten 7?">
+<meta property="og:description" content="Dreisatz Schritt für Schritt: erst auf eins, dann auf viele. Je mehr, desto mehr und je mehr, desto weniger, mit Tabelle und Pfeilen. Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/dreisatz/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/dreisatz.jpg?v=9e0a366d">
+<meta property="og:image:alt" content="3 Brezen kosten 4,50 €. Was kosten 7? Szene mit Professor Daumen aus der Lektion Dreisatz.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=b6de40dcd2">
+<link rel="stylesheet" href="../assets/dreisatz.css?v=c7aba097ca">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Wie hängt das zusammen?","item":"https://mathe.herrseibert.de/zusammenhaenge/"},{"@type":"ListItem","position":3,"name":"Dreisatz","item":"https://mathe.herrseibert.de/dreisatz/"}]}</script>
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Dreisatz","alternateName":"3 Brezen kosten 4,50 €. Was kosten 7?","description":"Dreisatz Schritt für Schritt: erst auf eins, dann auf viele. Je mehr, desto mehr und je mehr, desto weniger, mit Tabelle und Pfeilen. Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/dreisatz/","image":"https://mathe.herrseibert.de/assets/teilen/dreisatz.jpg?v=9e0a366d","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT45M","about":{"@type":"Thing","name":"Dreisatz"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 5 bis 7","typicalAgeRange":"10-13"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../zusammenhaenge/">Wie hängt das zusammen?</a></li><li><a href="./" id="pfad-lektion">Dreisatz</a></li><li aria-current="page" id="pfad-hier">Brezen</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Brezen" hidden>
+<article class="seite film" id="brezen-1" data-aufgabe>
+<h1>3 Brezen kosten 4,50 €. Was kosten 7?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film hell" id="film-bild"></div>
+<svg id="b1" class="nur-stab hell" role="img" aria-label="Ein Brezenstand. Auf der Tafel steht: 3 Brezen 4,50 Euro. Auf der Theke liegen 7 Brezen. Die Kasse zeigt 8,50 Euro, zu wenig. Professor Daumen macht einen Kopfstand, um ihn herum liegen Münzen."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Er hat nur 8,50 € bezahlt. Das ist zu wenig.<strong>Was kosten 7 Brezen? Schätz zuerst.</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Professor Daumen kauft 7 Brezen. 3 Brezen kosten 4,50 €, und jede Breze kostet gleich viel. Er bezahlt nur 8,50 €.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Professor Daumen kauft 7 Brezen. Er denkt: „3 kosten 4,50 €. Ich nehme 4 mehr, also 4 € mehr.“ Darum hat er 8,50 € bezahlt. Das ist zu wenig. Jede Breze kostet gleich viel.</p>
+<div class="nur-stab" id="a-b1"></div>
+</article>
+</section>
+<section data-titel="Erst eins" hidden>
+<article class="seite" id="eis-1" data-aufgabe>
+<h2>Eis: erst 1 Kugel, dann 5 Kugeln</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Oben 3 Kugeln Eis, zusammen 6 Euro. Darunter das Eis, dessen Preis gesucht ist."></svg></div>
+<p>3 Kugeln Eis kosten zusammen 6 €. Jede Kugel kostet gleich viel. Du willst 5 Kugeln. Rechne zuerst aus, was <strong>eine</strong> Kugel kostet.</p>
+<div id="a-e1-1"></div><div id="a-e1-2" hidden></div>
+</article>
+<article class="seite" id="pfeile-1" data-aufgabe>
+<h2>Was steht an den Pfeilen?</h2>
+<div class="rahmen"><svg id="p1" role="img" aria-label="Eine Tabelle mit Karten und Preis: 4 Karten 12 Euro, 1 Karte 3 Euro, 6 Karten 18 Euro. Links und rechts zeigen Pfeile von Zeile zu Zeile. An den Pfeilen fehlt die Rechnung."></svg></div>
+<p>So schreibt man es ordentlich auf: links die Kinokarten, rechts der Preis. Die Pfeile zeigen, wie du von einer Zeile zur nächsten kommst. Alle Karten kosten gleich viel. Gesucht: Preis für 6 Karten.</p>
+<div id="a-p1"></div>
+<p class="merke" id="p1-merke" hidden>Das ist ein Dreisatz: Drei Zahlen kennst du, die vierte rechnest du aus. Erst auf eins, dann auf viele. Links und rechts dieselbe Rechnung.</p>
+</article>
+<article class="seite" id="heft-1-seite">
+<h2>So steht es im Heft: 7 Kerzen</h2>
+<div class="rahmen"><svg id="h1a" role="img" aria-label="Oben 4 Kerzen, zusammen 3,20 Euro. Darunter 7 Kerzen, der Preis ist gesucht."></svg></div>
+<p>4 Kerzen kosten 3,20 €. Alle Kerzen kosten gleich viel. Was kosten 7 Kerzen?</p>
+<div class="tafel" id="heft-1"></div>
+<p class="kern">Die fertige Tabelle mit Pfeilen:</p>
+<div class="rahmen papier"><svg id="h1b" role="img" aria-label="Tabelle: 4 Kerzen 3,20 Euro, 1 Kerze 0,80 Euro, 7 Kerzen 5,60 Euro. An den Pfeilen steht links und rechts geteilt durch 4 und mal 7."></svg></div>
+</article>
+<article class="seite" id="lose-1" data-aufgabe>
+<h2>Was kosten 8 Lose?</h2>
+<div class="rahmen"><svg id="j1" role="img" aria-label="Oben 5 Lose, zusammen 4,50 Euro. Darunter 8 Lose, der Preis ist gesucht."></svg></div>
+<p>5 Lose kosten 4,50 €. Jedes Los kostet gleich viel.</p>
+<div id="a-j1"></div>
+</article>
+<article class="seite" id="mitte-1" data-aufgabe>
+<h2>Wie viel wiegen 10 Kekse?</h2>
+<div class="rahmen"><svg id="k1" role="img" aria-label="Tabelle: 6 Kekse wiegen 75 Gramm. Die Zeile in der Mitte ist leer. Gesucht ist das Gewicht von 10 Keksen."></svg></div>
+<p>6 Kekse wiegen 75 g, alle sind gleich schwer. Über 1 Keks geht es immer, aber 75 : 6 gibt eine Kommazahl. In der Mitte muss nicht die 1 stehen.</p>
+<div id="a-k1-1"></div><div id="a-k1-2" hidden></div><div id="a-k1-3" hidden></div>
+</article>
+<article class="seite" id="runden-1" data-aufgabe>
+<h2>Was kostet das Seil genau?</h2>
+<div class="rahmen"><svg id="r1" role="img" aria-label="Die Tabelle vom Professor: 3 Meter 10 Euro, 1 Meter ungefähr 3,30 Euro, 90 Meter 297 Euro."></svg></div>
+<p>3 m Seil kosten 10 €. Für 1 m rechnet der Professor 10 : 3 = 3,333… und rundet auf 3,30 €. Damit kommt er bei 90 m auf 297 €. Das stimmt nicht genau. (≈ heißt ungefähr.)</p>
+<div id="a-r1-1"></div><div id="a-r1-2" hidden></div>
+</article>
+</section>
+<section data-titel="Mehr Helfer" hidden>
+<article class="seite" id="helfer-1" data-aufgabe>
+<h2>Zaun streichen: erst 1 Helfer, dann 3 Helfer</h2>
+<div class="rahmen"><svg id="w1" role="img" aria-label="2 Helfer brauchen 6 Tage. Jeder Helfer hat 6 Kästchen vor sich, für jeden Tag eines. Gesucht ist die Zeit bei einer anderen Zahl von Helfern."></svg></div>
+<p>2 Helfer streichen einen langen Zaun in 6 Tagen. Ein Kästchen ist die Arbeit von einem Helfer an einem Tag. Alle arbeiten gleich schnell und gleichzeitig. Finde zuerst heraus, wie lange einer allein braucht.</p>
+<div id="a-w1-1"></div><div id="a-w1-2" hidden></div>
+<p class="merke" id="w1-merke" hidden>Die Arbeit bleibt gleich: 12 Kästchen. Je mehr Helfer, desto weniger Tage.</p>
+</article>
+<article class="seite" id="helfer-2" data-aufgabe>
+<h2>Was steht jetzt an den Pfeilen?</h2>
+<div class="rahmen"><svg id="w2" role="img" aria-label="Tabelle mit Helfern und Zeit: 2 Helfer 6 Tage, 1 Helfer 12 Tage, 3 Helfer 4 Tage. An den Pfeilen fehlt die Rechnung."></svg></div>
+<p>Derselbe Zaun: 2 Helfer brauchen 6 Tage, einer allein 12 Tage, 3 Helfer 4 Tage.</p>
+<div id="a-w2"></div>
+<p class="merke" id="w2-merke" hidden>Je mehr, desto weniger: Links geteilt, dann rechts mal. Links mal, dann rechts geteilt.</p>
+</article>
+<article class="seite" id="heft-2-seite">
+<h2>So steht es im Heft: 4 Pumpen</h2>
+<div class="rahmen"><svg id="h2a" role="img" aria-label="Oben 6 Pumpen, sie brauchen 10 Stunden. Darunter 4 Pumpen, die Zeit ist gesucht."></svg></div>
+<p>6 Pumpen leeren ein Becken in 10 Stunden. Alle Pumpen sind gleich stark. Wie lange brauchen 4 Pumpen? Im Heft steht h für Stunden.</p>
+<div class="tafel" id="heft-2"></div>
+<p class="kern">Die fertige Tabelle mit Pfeilen:</p>
+<div class="rahmen papier"><svg id="h2b" role="img" aria-label="Tabelle: 6 Pumpen 10 Stunden, 1 Pumpe 60 Stunden, 4 Pumpen 15 Stunden. Links geteilt durch 6 und mal 4, rechts mal 6 und geteilt durch 4."></svg></div>
+</article>
+<article class="seite" id="pferde-1" data-aufgabe>
+<h2>Wie lange reicht das Heu für 5 Pferde?</h2>
+<div class="rahmen"><svg id="j2" role="img" aria-label="Oben 8 Pferde, das Heu reicht 15 Tage. Darunter 5 Pferde, die Zahl der Tage ist gesucht."></svg></div>
+<p>Ein Vorrat Heu reicht für 8 Pferde 15 Tage. Alle Pferde fressen gleich viel, jeden Tag.</p>
+<div id="a-j2"></div>
+</article>
+</section>
+<section data-titel="Erst denken" hidden>
+<article class="seite" id="entscheiden-1" data-aufgabe>
+<h2>Wird es mehr oder weniger?</h2>
+<div class="rahmen"><svg id="m1" role="img" aria-label="Links zeigt ein Pfeil, ob etwas mehr oder weniger wird. Rechts steht ein Fragezeichen."></svg></div>
+<p>Beim Dreisatz kennst du drei Zahlen und rechnest die vierte aus. Stell dir vorher immer diese Frage. Dann weißt du, ob das Ergebnis größer oder kleiner werden muss.</p>
+<div id="a-m1"></div>
+<div id="m1-merke" hidden><p class="merke">Pfeile in dieselbe Richtung: rechts wie links rechnen.<br>Pfeile in verschiedene Richtungen: links geteilt, dann rechts mal. Links mal, dann rechts geteilt.</p></div>
+</article>
+<article class="seite" id="riese-1" data-aufgabe>
+<h2>5‑mal so alt, also 5‑mal so groß?</h2>
+<div class="rahmen"><svg id="g1" class="hell" role="img" aria-label="Links der Professor mit 10 Jahren, 1,40 Meter groß. Daneben die Frage, wie groß er nach seiner Rechnung mit 50 Jahren ist. Rechts steht ein Haus."></svg></div>
+<p>Mit 10 Jahren war Professor Daumen 1,40 m groß. Er rechnet: „Mit 50 bin ich 5‑mal so alt. Also bin ich 5‑mal so groß.“</p>
+<div id="a-g1"></div><div id="a-g2" hidden></div>
+</article>
+<article class="seite" id="eier-1" data-aufgabe>
+<h2>Wie lange dauert es wirklich?</h2>
+<div class="rahmen"><svg id="i1" role="img" aria-label="Links ist wenig, rechts ist viel davon. Die Zeit rechts ist gesucht."></svg></div>
+<p>Stell dir die Sache zuerst vor. Das Wasser kocht die ganze Zeit weiter, und alle Eier passen in den Topf.</p>
+<div id="a-i1-1"></div><div id="a-i1-2" hidden></div>
+<p class="merke" id="i1-merke" hidden>Nicht immer hilft Rechnen. Dreisatz passt nur, wenn aus doppelt so viel auch wirklich doppelt so viel wird. Oder genau halb so viel.</p>
+</article>
+</section>
+<section data-titel="Graph" hidden>
+<article class="seite" id="tabelle-1" data-aufgabe>
+<h2>Wo kostet 1 kg oder 1 Stunde immer gleich viel?</h2>
+<div class="rahmen"><svg id="q1" role="group" aria-label="Zwei Tabellen. Kirschen: 2 Kilo 8 Euro, 3 Kilo 12 Euro, 5 Kilo 20 Euro. Kletterhalle: 2 Stunden 9 Euro, 3 Stunden 12 Euro, 5 Stunden 18 Euro."></svg></div>
+<p>Teile in jeder Zeile den Preis durch die Kilo oder die Stunden, zum Beispiel 8 : 2. So siehst du, was 1 kg oder 1 Stunde kostet. (h heißt Stunden.)</p>
+<p class="kern">Tipp die Tabelle an, bei der jedes Mal dasselbe herauskommt.</p>
+<div class="meldung" id="q1-text" role="status"></div>
+<div id="q1-merke" hidden><p>Bei den Kirschen gilt: doppelt so viel, doppelt so teuer. Dafür gibt es ein Wort, weil dann der Dreisatz passt: <strong>proportional</strong>.</p><p class="merke">Proportional: Preis geteilt durch Menge ergibt in jeder Zeile dasselbe.</p></div>
+</article>
+<article class="seite" id="graph-1" data-aufgabe>
+<h2>Wie sehen die Kirschen als Graph aus?</h2>
+<div class="rahmen"><svg id="q2" role="group" aria-label="Nach rechts die Menge in Kilo, nach oben der Preis in Euro. Ein Punkt steht über 2 Kilo, von ihm geht eine gestrichelte Linie nach links zum Preis."></svg></div>
+<p>Ein Graph ist ein Bild zur Tabelle. Jeder Punkt zeigt eine Menge und ihren Preis. Nach rechts geht die Menge, nach oben der Preis.</p>
+<div id="a-q2-1"></div>
+<p id="q2-tipp" tabindex="-1" hidden><span class="schritt">Schritt 2 von 2</span>1 kg Kirschen kostet immer 4 €, egal wie viel du kaufst. <strong>Tipp den Graphen an, der dazu passt.</strong></p>
+<div class="meldung" id="q2-text" role="status"></div>
+<div id="q2-merke" hidden><p class="merke">Proportional heißt im Graph: eine Gerade durch die 0.</p><p>Beginnt die Gerade über der 0, gibt es einen Startbetrag. Dann passt der Dreisatz nicht. Mehr dazu: <a href="../geraden/">Geraden</a></p></div>
+</article>
+<article class="seite" id="geschenk-1" data-aufgabe>
+<h2>Wie viele müssen mitmachen, damit jeder 4 € zahlt?</h2>
+<div class="rahmen"><svg id="u1" role="img" aria-label="Ein Graph. Nach rechts die Zahl der Personen, nach oben der Betrag für jeden. Eine waagrechte Linie zeigt das Ziel: 4 Euro für jeden. Eine senkrechte Linie zeigt die Einstellung vom Regler."></svg></div>
+<p>Ein Geschenk kostet 36 €. Alle zahlen gleich viel. Überleg, wie viele es sein müssen, und stell den Regler ein. Beim Prüfen erscheint der Punkt dazu.</p>
+<label class="regler">Personen: <output id="leute-text">1</output><input type="range" id="leute" min="1" max="12" step="1" value="1"></label>
+<button type="button" class="haupt" id="u1-pruefen" data-symbol="check">Prüfen</button>
+<div class="meldung" id="u1-text" role="status"></div>
+<div id="a-u1" hidden></div>
+<div id="u1-merke" hidden><p>Doppelt so viele Personen, halb so viel für jeden. Das heißt <strong>umgekehrt proportional</strong>. Manche Bücher sagen „indirekt proportional“ oder „antiproportional“.</p><p class="merke">Umgekehrt proportional: Personen mal Betrag ergibt immer dasselbe, hier 36 €. Der Graph ist eine Kurve, die immer flacher wird.</p></div>
+</article>
+</section>
+<section data-titel="Alltag" hidden>
+<article class="seite" id="sparpackung-1" data-aufgabe>
+<h2>Wo bekommst du 100 g billiger?</h2>
+<div class="rahmen"><svg id="v1" class="hell" role="img" aria-label="Zwei Packungen Müsli. Die kleine mit dem Wort Angebot: 300 Gramm für 2,10 Euro. Die große: 500 Gramm für 3 Euro."></svg></div>
+<p>In beiden Packungen ist dasselbe Müsli. Die Preisschilder kannst du nicht direkt vergleichen, denn es ist nicht gleich viel drin. Rechne darum bei beiden aus, was 100 g kosten.</p>
+<div id="a-v1-1"></div><div id="a-v1-2" hidden></div><div id="a-v1-3" hidden></div>
+</article>
+<article class="seite" id="tank-1" data-aufgabe>
+<h2>Wie weit kommt das Auto mit 35 Litern?</h2>
+<div class="rahmen"><svg id="t1" role="img" aria-label="Oben: Mit 5 Litern Benzin fährt das Auto 100 Kilometer. Unten: 7 Kanister, zusammen 35 Liter. Wie weit fährt es damit? Darunter eine leere Tabelle."></svg></div>
+<p>Ein Auto verbraucht 5 Liter Benzin auf 100 km. Im Tank sind 35 Liter. Es fährt immer gleich sparsam.</p>
+<p>Du schreibst eine Tabelle. Rechts steht, wonach gefragt wird.</p>
+<div id="a-t1-1"></div><div id="a-t1-2" hidden></div><div id="a-t1-3" hidden></div>
+</article>
+</section>
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s1" role="img" aria-label=""></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="x1" class="hell" role="img" aria-label="Professor Daumen und vier Helfer stehen vor einem riesigen Berg Bücherkisten. Zu fünft brauchen sie 6 Stunden."></svg></div>
+<p>5 Leute räumen ein ganzes Haus voller Bücherkisten in 6 Stunden aus. Der Professor ist einer davon. Alle arbeiten gleich schnell. Er rechnet aus, wie lange er allein braucht.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie lange dauert es wirklich?</h2>
+<div class="rahmen"><svg id="x2" class="hell" role="img" aria-label="Professor Daumen steht allein vor dem Berg Bücherkisten."></svg></div>
+<p>5 Leute brauchen 6 Stunden für alle Kisten. Alle arbeiten gleich schnell. Der Professor hat für sich allein 1,2 Stunden ausgerechnet und seine Helfer heimgeschickt. Das ist falsch. Rechne du es richtig.</p>
+<div id="a-x2-1"></div><div id="a-x2-2" hidden></div>
+</article>
+</section>
+<section data-titel="Kasse" hidden>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Was kosten die 7 Brezen genau?</h2>
+<div class="rahmen"><svg id="z1" class="hell" role="img" aria-label="Der Brezenstand. 3 Brezen kosten 4,50 Euro. Die Kasse zeigt 8,50 Euro, zu wenig. Professor Daumen steht auf dem Kopf."></svg></div>
+<p>3 Brezen kosten 4,50 €. Professor Daumen will 7 Brezen und hat 8,50 € bezahlt. Das war zu wenig.</p>
+<div id="a-z1-1"></div><div id="a-z1-2" hidden></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<div id="ende-merke" hidden><p class="kern">So gehst du bei jedem Dreisatz vor:</p>
+<ol><li>Wird es mehr oder weniger? Oder passt gar kein Dreisatz?</li><li>Tabelle schreiben, das Gesuchte nach rechts.</li><li>Erst auf eins (oder eine andere passende Zahl), dann auf viele.</li><li>Erst am Ende runden.</li></ol>
+<p>Dasselbe kannst du auch mit einer Gleichung lösen: <a href="../verhaeltnisgleichungen/">Verhältnisgleichungen</a>. Bei <a href="../prozent/">Prozent</a> rechnest du genauso, nur gehst du dort über 1 %.</p></div>
+<p class="neben">Zum Auffrischen: <a href="../kommazahlen/">Kommazahlen</a> · <a href="../brueche-mal/">Brüche mal und geteilt</a></p>
+<!-- weiter --><p><strong>Darauf baut auf:</strong> <a href="../prozent/">Die drei Prozentaufgaben</a></p><!-- /weiter -->
+<p class="neben"><a href="../zusammenhaenge/">Zurück zu Wie hängt das zusammen?</a></p>
+</article>
+</section>
+
+<!-- fragen --><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Wie funktioniert der Dreisatz?</h3>
+<p>Erst rechnest du auf eins, dann auf viele. 4 Kerzen kosten 3,20 €, also kostet 1 Kerze 0,80 € und 7 Kerzen kosten 5,60 €. <a href="#heft-1-seite">Schritt für Schritt</a></p>
+<h3>Muss man beim Dreisatz immer auf 1 rechnen?</h3>
+<p>Nein. Jede Zahl geht, durch die man beide ohne Rest teilen kann. Von 6 zu 10 kommst du gut über 2: geteilt durch 3, dann mal 5. <a href="#mitte-1">Schritt für Schritt</a></p>
+<h3>Wie geht der Dreisatz bei „je mehr, desto weniger“?</h3>
+<p>Links geteilt, dann rechts mal. Links mal, dann rechts geteilt. 6 Pumpen brauchen 10 Stunden, 1 Pumpe braucht 10 · 6 = 60 Stunden, 4 Pumpen brauchen 60 : 4 = 15 Stunden. <a href="#heft-2-seite">Schritt für Schritt</a></p>
+<h3>Woran erkennt man, ob etwas proportional ist?</h3>
+<p>In der Tabelle ergibt zum Beispiel Preis geteilt durch Menge in jeder Zeile dasselbe. Der Graph ist eine Gerade durch die 0. <a href="#tabelle-1">Schritt für Schritt</a></p>
+<h3>Wann darf man keinen Dreisatz benutzen?</h3>
+<p>Wenn doppelt so viel nicht genau doppelt oder halb so viel ergibt. Mit 20 Jahren bist du nicht doppelt so groß wie mit 10. <a href="#riese-1">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=d8f5d74f94"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=19cbcdf11b"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/dreisatz.js?v=f2497e77fd"></script>
+</body>
+</html>

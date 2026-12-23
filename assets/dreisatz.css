@@ -1,0 +1,39 @@
+/* Lektion Dreisatz. Linke Spalte (Anzahl) orange, rechte Spalte (Preis, Zeit) blau, Gesuchtes lila. */
+.hell{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--gut:#1d6b34;--linie:#d9d2c5;--leise:#625d55}
+svg.hell{background:#fff}
+.schritt{display:block;font-size:1rem;font-weight:600;color:var(--leise)}
+.t-gut{fill:var(--gut)!important}.t-leise{fill:var(--leise)!important}
+.nowrap,.heft b{white-space:nowrap}
+.heft>li>b{white-space:normal}
+/* Rechnungen zum Antippen */
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chips button{min-width:4.5rem;min-height:3rem;font-size:1.35rem;font-weight:700}
+.chips .da{border-color:var(--gut)}
+/* Tabelle zum Ausfüllen */
+.fuell{border-collapse:collapse;margin:.4rem 0 .9rem;font-size:1.25rem}
+.fuell th,.fuell td{border:2px solid var(--linie);padding:.45rem .7rem;text-align:center;min-width:6.5rem;height:3.4rem}
+.fuell th:first-child,.fuell td:first-child{color:var(--klein)}.fuell th:last-child,.fuell td:last-child{color:var(--gross)}
+.fuell td{font-weight:600;white-space:nowrap}
+.fuell input{width:5rem;min-height:2.75rem;padding:.2rem .4rem;font-size:1.25rem;text-align:center;border:2px solid var(--leise);border-radius:.6rem;background:var(--papier)}
+.fuell input[readonly]{border-color:var(--gut);background:var(--gutbg)}
+.zweiknopf{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.zweiknopf button{min-height:3.2rem;font-size:1.2rem;font-weight:700}
+.weiter-frage{margin-top:.4rem}
+.regler output{font-size:1.25rem}
+svg [role=button]{cursor:pointer}
+svg [role=button]:focus-visible{outline:none}
+svg [role=button]:focus-visible .rand{stroke:var(--z);stroke-width:7}
+.auftrag{display:block;font-size:1.2rem}
+/* Erste Seite: Das Endbild bleibt frei, die dunkle Tafel steht darunter */
+#brezen-1 .zwischen{position:static;background:#1c1a17}
+#brezen-1 .zwischen strong{margin:.2rem 0}
+#brezen-1 .pfeil{top:.4rem;right:.4rem}
+#brezen-1 .pfeil.nur-film,#brezen-1 .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#brezen-1 .ecke{right:auto;left:.3rem}
+.ohne-prof #brezen-1 .ecke{position:absolute;padding:0}
+#film-blase,#blase-ende{margin-left:0;margin-right:auto;min-width:14rem}
+#film-blase:before,#blase-ende:before{left:16%;right:auto}
+/* Wiederholknopf unten rechts, bei Tabellen oben rechts: Dort ist in den Bildern Platz */
+.seite:not(.film):not(#brezen-1) .ecke{top:auto!important;left:auto!important;right:.3rem!important;bottom:.3rem}
+.seite:is(#pfeile-1,#lose-1,#mitte-1,#runden-1,#pferde-1,#entscheiden-1,#eier-1,#geschenk-1,#tank-1,#ueben) .ecke.ecke.ecke{top:.3rem!important;bottom:auto!important}
+@media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding:.3rem .25rem;font-size:.92rem}}
