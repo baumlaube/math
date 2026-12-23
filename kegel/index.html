@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pyramide und Kegel: Volumen und Oberfläche einfach erklärt</title>
+<meta name="description" content="Volumen und Oberfläche von Pyramide und Kegel verstehen: Eistüten umfüllen, ein Netz aufklappen, Höhe und Seitenlinie unterscheiden. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/kegel/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Pyramide und Kegel: Wie viele Eistüten füllen einen Becher?">
+<meta property="og:description" content="Volumen und Oberfläche von Pyramide und Kegel verstehen: Eistüten umfüllen, ein Netz aufklappen, Höhe und Seitenlinie unterscheiden. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/kegel/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=5ae3ce39d3">
+<link rel="stylesheet" href="../assets/kegel.css?v=d0fc692153">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Formen und Räume","item":"https://mathe.herrseibert.de/formen/"},{"@type":"ListItem","position":3,"name":"Pyramide und Kegel","item":"https://mathe.herrseibert.de/kegel/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Pyramide und Kegel</a></li><li aria-current="page" id="pfad-hier">Becher</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Becher" hidden>
+<article class="seite film" id="becher-1" data-aufgabe>
+<h1>Wie viele Eistüten füllen einen Becher?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film hell" id="film-bild"></div>
+<svg id="t1" class="nur-stab" role="img" aria-label="Links eine volle Eistüte, rechts ein leerer Becher. Beide sind gleich hoch und oben gleich weit."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Eine Tüte Wasser hat nicht gereicht. Jetzt steht der Professor im Becher.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="filmecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Film noch mal ansehen" title="Film noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Professor Daumen füllt einen Riesenbecher mit Wasser. Dafür nimmt er eine Riesentüte. Am Ende der Lektion rechnest du aus, wie viel Wasser noch fehlt.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Professor Daumen wollte seinen Riesenbecher mit einer einzigen Tüte Wasser füllen. Das hat nicht gereicht. Probier es mit einem kleinen Becher und einer kleinen Eistüte. Beide sind oben gleich weit und gleich hoch.</p>
+<div class="nur-stab" id="a-t1"></div>
+</article>
+<article class="seite" id="drittel-1" data-aufgabe>
+<h2>Wie viel passt in eine Eistüte?</h2>
+<div class="rahmen"><svg id="d1" role="img" aria-label="Links eine Eistüte, rechts ein Becher. Beide haben eine Öffnung von 50 Quadratzentimetern und sind 12 Zentimeter hoch."></svg></div>
+<p>Becher und Eistüte haben dieselbe Öffnung und dieselbe Höhe. Drei volle Tüten füllen den Becher genau. Die Öffnung ist 50 cm² groß, beide sind 12 cm hoch.</p><div id="a-d1"></div>
+</article>
+</section>
+<section data-titel="Ein Drittel" hidden>
+<article class="seite" id="wuerfel-1" data-aufgabe>
+<h2>Ist auch eine Pyramide ein Drittel?</h2>
+<div class="rahmen"><svg id="w1" role="img" aria-label="Ein Würfel, 6 Zentimeter lang, breit und hoch. Er besteht aus drei Pyramiden in drei Farben."></svg></div>
+<p>Eine <strong>Pyramide</strong> hat unten eine Fläche mit Ecken und läuft oben spitz zu. Dieser Würfel besteht aus drei Pyramiden, jede hat eine eigene Farbe. Er ist 6 cm lang, 6 cm breit und 6 cm hoch.</p><div id="a-w1"></div>
+</article>
+<article class="seite" id="regel-1">
+<h2>So steht es im Heft: Pyramide</h2>
+<div class="rahmen"><svg id="r1" role="img" aria-label="Eine Pyramide auf einem Quadrat. Die Seiten sind 5 Zentimeter lang, die Körperhöhe ist 6 Zentimeter."></svg></div>
+<div class="merke satz"><p id="satz-p"></p></div><p><strong class="a">G</strong> ist die Grundfläche, hier das Quadrat unten.<br><strong class="h">h</strong> ist die Körperhöhe: senkrecht von der Spitze zur Grundfläche.</p><div class="tafel" id="heft-p"></div><p><strong>Was ist bewiesen?</strong> Beim Würfel hast du gesehen, warum es genau ein Drittel ist. Bei der Eistüte hat es das Umfüllen nur gezeigt. Die Regel gilt aber für jede Pyramide und jeden Kegel. Den Beweis dafür lassen wir hier weg.</p>
+</article>
+<article class="seite" id="dach-1" data-aufgabe>
+<h2>Wie viel Luft ist im Dachraum?</h2>
+<div class="rahmen"><svg id="p1" role="img" aria-label="Ein Haus mit quadratischem Grundriss, 9 Meter lang und 9 Meter breit. Das Dach ist eine Pyramide, 4 Meter hoch."></svg></div>
+<p>Dieses Haus hat ein Zeltdach. So heißt ein Dach mit der Form einer Pyramide. Unten ist es 9 m lang und 9 m breit. Die Körperhöhe vom Dach ist 4 m.</p><p>Gesucht ist nur der Dachraum, nicht die Zimmer darunter.</p><div id="a-p1"></div>
+</article>
+</section>
+<section data-titel="Kegel" hidden>
+<article class="seite" id="kegel-1">
+<h2>So steht es im Heft: Kegel</h2>
+<div class="rahmen"><svg id="k1" role="img" aria-label="Ein Kegel. Der Radius ist 5 Zentimeter, die Körperhöhe 6 Zentimeter."></svg></div>
+<p>Eine Eistüte ist ein <strong>Kegel</strong>: Er hat einen Kreis als Grundfläche und läuft spitz zu.</p><div class="merke satz"><p id="satz-k"></p></div><div class="tafel" id="heft-k"></div>
+</article>
+<article class="seite" id="kegel-2" data-aufgabe>
+<h2>Wie viel Eis passt in die Tüte?</h2>
+<div class="rahmen"><svg id="k2" role="img" aria-label="Eine Eistüte. Der Radius der Öffnung ist 3 Zentimeter, die Körperhöhe 12 Zentimeter."></svg></div>
+<p>Die Eistüte ist ein Kegel, der auf der Spitze steht. Der Radius der Öffnung ist 3 cm, die Körperhöhe 12 cm. Du füllst sie bis zum Rand, ohne Kugel obendrauf.</p><div id="a-k2"></div><p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+<section data-titel="Schräg" hidden>
+<article class="seite" id="hoehe-1" data-aufgabe>
+<h2>Stell das Zelt 3 m hoch.</h2>
+<div class="rahmen"><svg id="h1" role="img" aria-label="Ein rundes Zelt aus schrägen Stangen. Jede Stange ist 5 Meter lang. Professor Daumen steht darin."></svg></div>
+<p>Dieses Zelt ist ein Kegel. Seine Stangen sind immer 5 m lang.</p><p class="kern">Schieb die Stangen unten auseinander, bis das Zelt genau 3&nbsp;m hoch ist.</p>
+<label class="regler"><span class="neben">Stangen unten auseinander</span><input type="range" id="fuss" min="1.5" max="4.5" step="0.1" value="1.5"></label>
+<p class="meldung" id="h1-text" role="status"></p><div id="a-h1" role="status" hidden></div>
+</article>
+<article class="seite" id="hoehe-2">
+<h2>So steht es im Heft: Körperhöhe gesucht</h2>
+<div class="rahmen"><svg id="h2" role="img" aria-label="Ein Kegel. Der Radius ist 5 Zentimeter, die Seitenlinie 13 Zentimeter. Die Körperhöhe ist gesucht."></svg></div>
+<p>Bei einem Kegel misst man oft die <strong class="hd">Seitenlinie s</strong>, weil man außen gut hinkommt. Für das Volumen brauchst du aber die <strong class="h">Körperhöhe h</strong>. Mit Pythagoras kannst du sie ausrechnen.</p><div class="merke satz"><p><span class="h">h²</span> + <span class="r">r²</span> = <span class="hd">s²</span></p></div><div class="tafel" id="heft-h"></div>
+</article>
+<article class="seite" id="haufen-1" data-aufgabe>
+<h2>Wie hoch ist der Sandhaufen?</h2>
+<div class="rahmen"><svg id="h3" role="img" aria-label="Ein Sandhaufen in Form eines Kegels. Der Radius ist 8 Meter, die Seitenlinie 10 Meter. Die Körperhöhe ist gesucht."></svg></div>
+<p>Im Kieswerk liegt ein Sandhaufen. Er hat die Form eines Kegels. Vom Rand bis zur Spitze misst du schräg am Hang 10 m. Der Radius am Boden ist 8 m.</p><div id="a-h3"></div>
+</article>
+<article class="seite" id="haufen-2" data-aufgabe>
+<h2>Wie viel Sand liegt da?</h2>
+<div class="rahmen"><svg id="h4" role="img" aria-label="Derselbe Sandhaufen. Der Radius ist 8 Meter, die Seitenlinie 10 Meter, die Körperhöhe 6 Meter. Das Volumen ist gesucht."></svg></div>
+<p>Der Sandhaufen ist ein Kegel. Der Radius am Boden ist 8 m, die Seitenlinie 10 m, die Körperhöhe 6 m.</p><div id="a-h4"></div><p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+<section data-titel="Oberfläche" hidden>
+<article class="seite" id="seite-1" data-aufgabe>
+<h2>Wie lang ist die rote Strecke?</h2>
+<div class="rahmen"><svg id="s1" role="img" aria-label="Links eine Pyramide mit einem gefärbten Dreieck innen. Rechts dasselbe Dreieck allein: 3 Zentimeter breit, 4 Zentimeter hoch. Die schräge rote Seite ist gesucht."></svg></div>
+<p>Auch eine Pyramide hat außen eine schräge Strecke. Im Bild ist sie rot. Sie geht von der Spitze zur Mitte einer unteren Kante. Diese Pyramide ist unten 6 cm lang und breit und 4 cm hoch.</p><p>Innen steckt das gefärbte Dreieck. Es ist rechtwinklig und 4 cm hoch. Unten geht es von der Mitte des Quadrats bis zur Mitte der Kante. Das ist die Hälfte von 6 cm.</p><div id="a-s1"></div>
+</article>
+<article class="seite" id="netz-1" data-aufgabe>
+<h2>Wie viel Papier braucht die Pyramide?</h2>
+<div class="rahmen"><svg id="n1" role="img" aria-label="Links eine Pyramide auf einem Quadrat. Die Seiten sind 6 Zentimeter lang. Rechts eine Seitenfläche allein: ein Dreieck, 6 Zentimeter breit und 5 Zentimeter hoch, mit einem gestrichelten Rechteck darum."></svg></div>
+<p>Du bastelst diese Pyramide aus Papier, mit Boden und ohne Klebelaschen. Unten ist ein Quadrat, 6 cm lang und breit. Außen sind vier gleiche Dreiecke, die <strong>Seitenflächen</strong>. Jede hat die Höhe hₛ = 5 cm.</p><p id="n1-allein">Rechts liegt eine Seitenfläche allein. Ein Dreieck ist halb so groß wie das gestrichelte Rechteck: Grundseite mal Höhe, geteilt durch 2.</p><div id="a-n1"></div>
+</article>
+<article class="seite" id="ober-1">
+<h2>So steht es im Heft: Oberfläche</h2>
+<div class="rahmen"><svg id="o1" role="img" aria-label="Eine Pyramide. Die Seiten sind 12 Zentimeter lang, die Körperhöhe ist 8 Zentimeter. Die Höhe der Seitenfläche ist gesucht."></svg></div>
+<div class="merke satz"><p id="satz-o"></p></div><p>Die <strong>Oberfläche O</strong> ist die ganze Außenhaut. <strong class="a">G</strong> ist das Quadrat unten. Der <strong class="u">Mantel M</strong> sind die vier Dreiecke.</p><div class="tafel" id="heft-o"></div>
+</article>
+<article class="seite" id="turm-1" data-aufgabe>
+<h2>Wie viel Blech braucht das Turmdach?</h2>
+<div class="rahmen"><svg id="t2" role="img" aria-label="Ein Kirchturm mit einem spitzen Dach. Der Turm ist 10 Meter lang und breit, das Dach 12 Meter hoch."></svg></div>
+<p>Der Kirchturm ist unten am Dach 10 m lang und 10 m breit. Das Dach ist eine Pyramide. Ihre Körperhöhe ist 12 m. Das Dach wird außen mit Blech gedeckt. Vom Turm siehst du nur das obere Stück.</p><div id="a-t2"></div>
+</article>
+<article class="seite" id="mantel-1" data-aufgabe>
+<h2>Wie viel Papier braucht der Partyhut?</h2>
+<div class="rahmen"><svg id="m1" role="img" aria-label="Ein Partyhut in Form eines Kegels. Der Radius ist 6 Zentimeter, die Seitenlinie 20 Zentimeter."></svg></div>
+<p>Ein Partyhut ist ein Kegel ohne Boden. Der Radius ist 6 cm, die Seitenlinie 20 cm. Wir schneiden ihn auf, rollen ihn flach und legen schmale Streifen abwechselnd hin.</p><p>Das gibt fast ein Rechteck. Es ist so hoch wie s und halb so breit wie der Umfang, also π · r.</p><div class="merke satz"><p id="satz-m"></p></div><p><strong class="u">M</strong> ist der Mantel, also die Fläche außen herum.</p><div id="a-m1"></div><p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+<section data-titel="Rückwärts" hidden>
+<article class="seite" id="rueck-1">
+<h2>So steht es im Heft: Höhe gesucht</h2>
+<div class="rahmen"><svg id="q1" role="img" aria-label="Eine Pyramide. Das Volumen ist 60 Kubikzentimeter, die Grundfläche 20 Quadratzentimeter. Die Körperhöhe ist gesucht."></svg></div>
+<p>Aus 60 cm³ Wachs wird eine Kerze gegossen, die eine Pyramide ist. Ihre Grundfläche ist 20 cm² groß. Wie hoch wird die Kerze?</p><div class="tafel" id="heft-q"></div>
+</article>
+<article class="seite" id="rueck-2" data-aufgabe>
+<h2>Wie tief muss die Eistüte sein?</h2>
+<div class="rahmen"><svg id="q2" role="img" aria-label="Links eine Eistüte, rechts ein Becher mit geraden Wänden. Beide sind gleich hoch, jede Öffnung ist 25 Quadratzentimeter groß. In die Tüte passen 100 Kubikzentimeter."></svg></div>
+<p>In eine Eistüte sollen genau 100 cm³ passen, ohne Kugel obendrauf. Die Öffnung ist 25 cm² groß. Die Tiefe innen ist die Körperhöhe h.</p><div id="a-q2"></div>
+</article>
+</section>
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+<p class="neben" id="ueb-pi">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Eine spitze Popcorntüte. Der Radius der Öffnung ist 8 Zentimeter. Schräg außen sind es 17 Zentimeter."></svg></div>
+<p>Eine Popcorntüte ist ein Kegel. Der Radius der Öffnung ist 8 cm. Schräg außen ist sie 17 cm lang. Der Professor rechnet aus, wie viel Popcorn hineinpasst.</p><p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p><ol id="zeilen"></ol><p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie viel Popcorn passt wirklich hinein?</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Dieselbe Popcorntüte. Radius 8 Zentimeter, Seitenlinie 17 Zentimeter. Die Körperhöhe ist gesucht."></svg></div>
+<p>Die Popcorntüte ist ein Kegel. Der Radius der Öffnung ist 8 cm, die Seitenlinie 17 cm. Der Professor hat 1139 cm³ ausgerechnet. Das ist falsch. Rechne du es richtig.</p><div id="a-erwisch"></div><p class="neben" id="pi-erwisch" hidden>Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+<section data-titel="Riesenbecher" hidden>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Wie viel Wasser fehlt noch im Riesenbecher?</h2>
+<div class="rahmen"><svg id="x1" class="hell" role="img" aria-label="Der Riesenbecher, zu einem Teil mit Wasser gefüllt. Daneben hängt die leere Riesentüte. Der Radius ist 50 Zentimeter, beide sind 120 Zentimeter hoch."></svg></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p>Riesenbecher und Riesentüte sind gleich hoch und oben gleich weit. Beide sind 120 cm hoch, der Radius ist 50 cm. Eine Tüte Wasser ist schon im Becher, die Tüte ist jetzt leer. Den Professor rechnen wir nicht mit.</p>
+<div id="a-ende"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+<div id="ende-merke" hidden><p>Pyramide und Kegel laufen spitz zu. Darum passt in sie nur ein Drittel von dem, was in Schachtel oder Becher passt:</p>
+<p class="kern"><span class="nowrap">V = <span class="bruch"><i>1</i><i>3</i></span> · <span class="a">G</span> · <span class="h">h</span></span></p>
+<p>Miss die Körperhöhe h immer senkrecht. Kennst du nur die schräge Seitenlinie s, hilft Pythagoras.</p></div>
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=c06166b1de"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/kegel.js?v=3ba95dbc2b"></script>
+</body>
+</html>
