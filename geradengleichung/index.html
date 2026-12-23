@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geradengleichung aus zwei Punkten einfach erklärt</title>
+<meta name="description" content="Geradengleichung aus zwei Punkten aufstellen: Steigung m und Startwert t berechnen, Probe machen. Mit Brüchen, Minuszahlen, Parallelen, Übungen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/geradengleichung/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Geradengleichung finden: Welche Gerade geht genau durch diese zwei Punkte?">
+<meta property="og:description" content="Geradengleichung aus zwei Punkten aufstellen: Steigung m und Startwert t berechnen, Probe machen. Mit Brüchen, Minuszahlen, Parallelen, Übungen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/geradengleichung/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=6737abd16f">
+<link rel="stylesheet" href="../assets/geradengleichung.css?v=b9fa5597c8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Wie hängt das zusammen?","item":"https://mathe.herrseibert.de/zusammenhaenge/"},{"@type":"ListItem","position":3,"name":"Geradengleichung finden","item":"https://mathe.herrseibert.de/geradengleichung/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../zusammenhaenge/">Wie hängt das zusammen?</a></li><li><a href="./" id="pfad-lektion">Geradengleichung finden</a></li><li aria-current="page" id="pfad-hier">Rinne</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Rinne" hidden>
+<article class="seite film" id="rinne-1" data-aufgabe>
+<h1>Wie viele Schrauben braucht die Rinne mindestens?</h1>
+<p class="kern">Der Professor will Regenwasser in die grüne Tonne leiten.</p>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="l1" class="nur-stab" role="img"></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Mit einer Schraube hat sich die Rinne gedreht.<strong>Wie viele Schrauben braucht die Rinne mindestens?</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Dafür hat er eine gerade Rinne an die Wand geschraubt, mit nur einer Schraube in der Mitte. Als Wasser hineinlief, hat sich die Rinne um die Schraube gedreht, und alles lief über den Professor. Im Bild siehst du die Rinne ganz nah.</p>
+<div id="a-film" class="nur-stab"></div>
+</article>
+<article class="seite" id="dreh-1" data-aufgabe>
+<h2>Dreh die Gerade, bis sie durch A und B geht.</h2>
+<div class="rahmen"><svg id="g1" role="img"></svg></div>
+<p id="dreh-feld-text">Aus der Rinne wird jetzt eine Gerade. Der Punkt A ist die erste Schraube: Dort ist die Gerade festgehalten. Mit dem Regler änderst du ihre Steigung.</p>
+<label class="regler" id="dreh-feld"><span>Steigung m: <b class="t2" id="dreh-wert"></b></span><input type="range" id="dreh" min="-2" max="4" step="0.5" value="-0.5"></label>
+<p class="meldung" id="dreh-text" role="status"></p>
+<div id="a-dreh"></div>
+</article>
+</section>
+
+<section data-titel="Steigung" hidden>
+<article class="seite" id="steigung-1" data-aufgabe>
+<h2>Wie steil ist die Gerade durch A und B?</h2>
+<div class="rahmen"><svg id="s1" role="img"></svg></div>
+<p>Die Steigung m sagt, wie viel zu y dazukommt, wenn x um 1 wächst. Im Bild siehst du ein Steigungsdreieck von A nach B. Hier ist jedes Kästchen 1 breit und 1 hoch.</p>
+<div id="a-steig1"></div>
+</article>
+<article class="seite" id="steigung-2" data-aufgabe>
+<h2>Die Steigung aus den Koordinaten</h2>
+<div class="rahmen"><svg id="s2" role="img"></svg></div>
+<p>Ein Kästchen ist hier 5 hoch. Rechne mit den Koordinaten. In <strong>A(2|5)</strong> und <strong>B(6|25)</strong> steht zuerst x, dann y.</p>
+<div id="a-steig2"></div>
+</article>
+<article class="seite" id="steigung-3" data-aufgabe>
+<h2>Welche Rechnung stimmt?</h2>
+<div class="rahmen"><svg id="s3" role="img"></svg></div>
+<p>Die Gerade geht durch <strong>A(2|1)</strong> und <strong>B(5|7)</strong>.</p>
+<div id="a-steig3"></div><div id="formel" hidden><div class="merke"><p class="gleichung"><span class="t2">m</span> = <span class="bruch"><i>y₂ − y₁</i><i>x₂ − x₁</i></span></p></div>
+<p>So steht es in der Formelsammlung. Der erste Punkt ist (x₁|y₁), der zweite ist (x₂|y₂). Die kleine Zahl sagt nur, zu welchem Punkt der Wert gehört. Hier sind das A(2|1) und B(5|7), also <span class="nowrap">x₁ = 2</span>, <span class="nowrap">y₁ = 1</span>, <span class="nowrap">x₂ = 5</span>, <span class="nowrap">y₂ = 7</span>.</p>
+<p class="kern">Oben und unten beginnst du mit demselben Punkt.</p></div>
+</article>
+</section>
+
+<section data-titel="t finden" hidden>
+<article class="seite" id="t-1" data-aufgabe>
+<h2>Wo trifft die Gerade die y‑Achse?</h2>
+<div class="rahmen"><svg id="t1" role="img"></svg></div>
+<p>In <span class="nowrap"><strong>y = mx + t</strong></span> ist m die Steigung und t der Startwert: Dort trifft die Gerade die y‑Achse. Diese Gerade geht durch P(3|7) und hat die Steigung <span class="nowrap">m = 2</span>. Geh von P aus Schritt für Schritt nach links bis zur y‑Achse.</p>
+<div id="a-t1"></div>
+</article>
+<article class="seite" id="heft-t">
+<h2>So steht es im Heft: ein Punkt und m</h2>
+<div class="rahmen"><svg id="h1" role="img"></svg></div>
+<p>Gegeben sind die Steigung <span class="nowrap">m = 3</span> und der Punkt P(2|11). Gesucht ist die Gleichung der Geraden.</p><div class="tafel" id="heft-1"></div>
+
+</article>
+<article class="seite" id="t-2" data-aufgabe>
+<h2>Jetzt du: Rechne t aus.</h2>
+<div class="rahmen"><svg id="t2" role="img"></svg></div>
+<p>Gegeben sind die Steigung <span class="nowrap">m = 4</span> und der Punkt P(3|14). Gesucht ist t in <span class="nowrap">y = mx + t</span>.</p>
+<div id="a-t2"></div>
+</article>
+</section>
+
+<section data-titel="Zwei Punkte" hidden>
+<article class="seite" id="heft-zwei">
+<h2>So steht es im Heft: zwei Punkte</h2>
+<div class="rahmen"><svg id="h2" role="img"></svg></div>
+<p>Gegeben sind A(2|9) und B(5|15). Gesucht ist die Gleichung der Geraden durch beide Punkte. Zuerst kommt m, dann t. Am Ende prüfst du die Gleichung.</p><div class="tafel" id="heft-2"></div>
+
+</article>
+<article class="seite" id="zwei-1" data-aufgabe>
+<h2>Finde die Gleichung der Geraden durch A und B.</h2>
+<div class="rahmen"><svg id="z1" role="img"></svg></div>
+<p>Gegeben sind <strong>A(1|7)</strong> und <strong>B(6|22)</strong>.</p>
+<div id="a-zwei"></div>
+</article>
+</section>
+
+<section data-titel="Minus, Bruch" hidden>
+<article class="seite" id="fallend-1" data-aufgabe>
+<h2>Wenn die Gerade fällt</h2>
+<div class="rahmen"><svg id="f1" role="img"></svg></div>
+<p>Gesucht ist die Gleichung der Geraden durch <strong>A(1|9)</strong> und <strong>B(4|3)</strong>. Von A nach B geht es nach unten.</p>
+<div id="a-fall"></div>
+</article>
+<article class="seite" id="minus-1" data-aufgabe>
+<h2>Punkte mit negativen Zahlen</h2>
+<div class="rahmen"><svg id="n1" role="img"></svg></div>
+<p>Gesucht ist die Gleichung der Geraden durch <strong class="nowrap">A(−2|−3)</strong> und <strong>B(3|7)</strong>. Hier ist jedes Kästchen 1 breit und 1 hoch.</p>
+<div id="a-minus"></div>
+</article>
+<article class="seite" id="bruch-1" data-aufgabe>
+<h2>Wenn die Steigung keine ganze Zahl ist</h2>
+<div class="rahmen"><svg id="b1" role="img"></svg></div>
+<p>Gesucht ist die Gleichung der Geraden durch <strong>A(3|4)</strong> und <strong>B(9|8)</strong>. Geht die Division nicht auf, lässt du die Steigung als Bruch stehen. Zwei Siebtel tippst du zum Beispiel so: 2/7. Kürzen musst du nicht.</p>
+<div id="a-bruch"></div>
+</article>
+</section>
+
+<section data-titel="Sonderfälle" hidden>
+<article class="seite" id="punkt-1" data-aufgabe>
+<h2>Liegt C auf der Geraden?</h2>
+<div class="rahmen"><svg id="p1" role="img"></svg></div>
+<p>Die Gerade hat die Gleichung <span class="nowrap"><strong>y = 4x + 3</strong></span>. Dazu kommt der Punkt <strong>C(25|102)</strong>. Ob C auf der Geraden liegt, kannst du im Bild nicht sicher erkennen.</p>
+<div id="a-punkt"></div>
+</article>
+<article class="seite" id="parallel-1" data-aufgabe>
+<h2>Eine parallele Gerade durch P</h2>
+<div class="rahmen"><svg id="q1" role="img"></svg></div>
+<p>Die grüne Gerade g hat die Gleichung <span class="nowrap"><strong>y = 3x + 1</strong></span>. Gesucht ist die Gerade h. Sie ist parallel zu g und geht durch <strong>P(3|5)</strong>. Parallel heißt: Der Abstand bleibt überall gleich.</p>
+<div id="a-parallel"></div>
+</article>
+<article class="seite" id="sonder-1" data-aufgabe>
+<h2>Waagrecht und senkrecht</h2>
+<div class="rahmen"><svg id="w1" role="img"></svg></div>
+<p id="sonder-text"></p>
+<div id="a-sonder"></div>
+</article>
+</section>
+
+<section data-titel="Alltag" hidden>
+<article class="seite" id="taxi-1" data-aufgabe>
+<h2>Aus zwei Taxirechnungen eine Regel finden</h2>
+<div class="rahmen"><svg id="x1" role="img"></svg></div>
+<p>Zwei Fahrten mit demselben Taxi: <strong>3 km kosten 13 €</strong>, <strong>8 km kosten 23 €</strong>. Der Preis besteht aus einem festen Startbetrag und einem Preis für jeden Kilometer. Jeder Kilometer kostet gleich viel. (Die Preise sind Beispiele.)</p>
+<div id="a-taxi"></div>
+</article>
+<article class="seite" id="kerze-1" data-aufgabe>
+<h2>Wann ist die Kerze abgebrannt?</h2>
+<div class="rahmen"><svg id="k1" role="img"></svg></div>
+<p>Eine Kerze brennt gleichmäßig ab. <strong>Nach 2 Stunden</strong> ist sie <strong>18 cm</strong> hoch, <strong>nach 5 Stunden</strong> noch <strong>9 cm</strong>. Im Bild steht dieselbe Kerze zu diesen zwei Zeitpunkten. x sind die Stunden seit dem Anzünden, y ist die Höhe in cm.</p>
+<div id="a-kerze"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img"></svg></div>
+<p>Der Professor sucht die Gleichung der Geraden durch <strong>A(1|4)</strong> und <strong>B(3|10)</strong>. Er will beide Unterschiede <strong>von A nach B</strong> rechnen.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie heißt die Gleichung wirklich?</h2>
+<div class="rahmen"><svg id="e2" role="img"></svg></div>
+<p>Gesucht ist die Gleichung der Geraden durch <strong>A(1|4)</strong> und <strong>B(3|10)</strong>. Der Professor hat <span class="nowrap">y = −3x + 7</span> ausgerechnet. Das ist falsch.</p>
+<div id="a-erwisch"></div>
+</article>
+<article class="seite" id="ende" data-aufgabe>
+<h2 id="ende-titel">Wohin muss die zweite Schraube?</h2>
+<div class="rahmen szene"><div class="bild"><svg id="sz" role="img" aria-label="Eine Hauswand aus quadratischen Platten mit Zahlen an beiden Achsen. Die Rinne hängt schief an einer Schraube bei A(6|5) und liegt links auf dem Kopf von Professor Daumen. Das rechte Ende soll zum Punkt B(12|2) über der Tonne."></svg></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p id="ende-lage">Die Wand hat quadratische Platten: x zählt sie nach rechts, y nach oben. Die erste Schraube sitzt bei <strong>A(6|5)</strong>. Das rechte Ende der Rinne soll über die Tonne, zu <strong>B(12|2)</strong>.</p>
+<div id="a-ende"></div>
+<div id="ende-rest" hidden><p class="kern">Zwei Punkte legen eine Gerade fest. Zuerst m aus den Unterschieden, dann t durch Einsetzen, dann die Probe mit dem anderen Punkt.</p>
+<p class="neben">Im Schulbuch heißt das Thema „Geradengleichung aufstellen“ oder „Funktionsgleichung aus zwei Punkten bestimmen“. Wie es mit zwei Geraden weitergeht: <a href="../geraden-treffen/">Wo sich Geraden treffen</a>.</p>
+<p class="neben"><a href="../zusammenhaenge/">Zurück zu Wie hängt das zusammen?</a></p></div>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=d8f5d74f94"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=675e7fd86a"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/geradengleichung.js?v=d2c72c5320"></script>
+</body>
+</html>

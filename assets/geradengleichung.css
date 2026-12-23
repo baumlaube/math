@@ -1,0 +1,26 @@
+/* Lektion Geradengleichung finden. Durchgehend: Steigung m und Unterschied in y lila, Startwert t orange, Gerade blau, zweite Gerade grün. */
+.hell{--text:#24221f;--papier:#fff;--z:#8a1660;--klein:#b84a00;--gross:#1259a8;--gut:#1d6b34;--linie:#d9d2c5;--leise:#625d55}
+.ohne-prof .prof-figur{display:none}
+.nowrap,.heft b{white-space:nowrap}
+.gleichung{font-size:1.7rem;text-align:center;white-space:nowrap}
+.regler b{font-variant-numeric:tabular-nums}
+.aufgabe .schon{display:block;font-size:1.125rem;font-weight:400;background:var(--gutbg);border-radius:.6rem;padding:.5rem .8rem;margin-bottom:.7rem}
+.paar{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;font-size:1.25rem;font-weight:700}
+.paar input{width:5.4rem;font-weight:400}
+.paar .fest{display:inline-block;min-width:2.4rem;text-align:center;color:var(--gut);background:var(--gutbg);border-radius:.5rem;padding:.35rem .5rem}
+button.hilfe{display:inline-flex;align-items:center;gap:.45rem}
+.wahl-hilfe{margin-top:.6rem}
+/* Film: Unten ist Boden, dort sitzen die Knöpfe. Die Tafel steht unter dem Bild, das Endbild bleibt frei. */
+#rinne-1.film .ecke{top:auto;bottom:.3rem;left:auto;right:.3rem;z-index:1}
+#rinne-1:not(.film) .ecke{left:auto;right:.3rem}
+#rinne-1 .zwischen{position:static;background:#1c1a17}
+#rinne-1 .zwischen strong{margin:.2rem 0}
+#rinne-1 .pfeil.nur-film:not(.bereit){top:auto;bottom:.4rem;left:.4rem;right:auto}
+.ohne-prof #ende .bild{display:block}
+/* Die Spitze der Blase zeigt auf den Professor: im Film links, am Ende rechts in der Tonne */
+#film-blase,#blase-ende{width:100%;margin-inline:auto}#film-blase:before{left:8%}#blase-ende:before{left:92%}
+@media (min-width:52rem){#film-blase,#blase-ende{max-width:36rem}}
+#ueben .rahmen>.pfeil:not(.bereit){display:none}
+@media (min-width:561px){.rahmen svg text{font-size:28px}}
+@media (min-width:52rem){.schritte ol{flex-wrap:wrap}.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:28rem;margin:auto}.rahmen.wechsel svg:not(.symbol),.rahmen.szene svg:not(.symbol){max-width:36rem;margin:auto}}
+@media (max-width:420px){.heft>li>b{font-size:1.2rem}.tafel{padding-inline:.5rem}}
