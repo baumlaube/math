@@ -1,0 +1,33 @@
+/* Lektion Schriftlich rechnen. Übertrag und Tausch orange, aktives Kästchen lila. */
+/* In der Geschichte bleiben die Farben auch im Dunkelmodus hell */
+.marktbild{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--gut:#1d6b34;--leise:#625d55}
+/* Nach dem Film bleibt das Schlussbild sichtbar, die Tafel steht darunter */
+#ballon-1 .zwischen{position:static}
+#ballon-1:not(.film) .ecke{left:auto;right:.3rem}
+#ballon-1 .pfeil.nur-film:not(.bereit){bottom:auto;top:.3rem;right:6.6rem}
+#film-blase,#blase-ende{width:100%}
+#film-blase:before,#blase-ende:before{left:calc(var(--spitze,60%) - .5rem)}
+.antwort button.weiter{margin-top:.5rem}
+.eingabe input[type=text]{width:9rem;font-variant-numeric:tabular-nums}
+/* Ziffernblock: große Tasten, zwei Reihen. Darüber steht, was gerade dran ist */
+.jetzt{margin:.2rem 0 .7rem;font-size:1.15rem;line-height:1.4;min-height:4.2em}
+.ziffern{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin:.3rem 0 .6rem}
+.ziffern button{padding:.2rem;min-height:3rem;font-size:1.45rem;font-weight:700;touch-action:manipulation}
+.aufgabe>button.hilfe{display:inline-flex;align-items:center;gap:.45rem}
+.schieber button{font-size:1.4rem;min-width:3.5rem;font-weight:700}
+.schieber button.haupt{font-size:inherit}
+.knoepfe button:disabled{opacity:.4;cursor:default}
+/* Felder zum Antippen im Bild */
+.tipp{fill:transparent;cursor:pointer}
+.tipp:hover{fill:var(--akzent);fill-opacity:.12}
+.tipp:focus-visible{outline:none;stroke:var(--z);stroke-width:4}
+#ueb-gegeben{font-size:1.25rem;line-height:1.4;font-weight:600}
+.beispiele{padding-left:1.2rem}.beispiele li+li{margin-top:.3rem}
+/* Am PC bleibt das Blatt so niedrig, dass die Tasten mit auf den Bildschirm passen */
+@media (min-width:52rem){.rahmen svg.rechenblatt{max-height:17rem}}
+/* Das Karo läuft bis zum Rand des Rahmens */
+.rahmen svg.rechenblatt{overflow:visible}
+/* Beim Üben steht der Pfeil unter dem Bild, damit das Blatt die ganze Breite hat */
+#ueben .rahmen{grid-template-columns:minmax(0,1fr)}
+#ueben .rahmen>.pfeil{justify-self:end;margin:.4rem;position:relative}
+#ueben .rahmen>.pfeil:not(.bereit){display:none}
