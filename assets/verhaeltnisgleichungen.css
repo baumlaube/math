@@ -5,13 +5,14 @@
 .heft b,.nowrap{white-space:nowrap}
 .auswahl .bruch{margin:.1rem .1rem}
 .merke .bruch{margin:.2rem 0}
-/* Erste Seite: Unten stehen die Eimer, die Knöpfe kommen an den oberen Rand */
+/* Erste Seite: Tafel und Knöpfe stehen unter dem Film, sonst verdecken sie Teile vom Bild. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
 #farbe-1 .pfeil{top:.4rem;right:.4rem}
-#farbe-1 .pfeil.nur-film:not(.bereit){top:.4rem;bottom:auto;left:.4rem;right:auto}
+#farbe-1.film .pfeil.nur-film,#farbe-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#farbe-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
+@media (min-width:52rem){#farbe-1.film .rahmen{max-width:clamp(22rem,calc((100vh - 30rem) * 1.5),38rem);margin-inline:auto}}
 .griffe{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.6rem 0}
 .griffe button{line-height:1.25;padding:.45rem .5rem}
 .griffe .war{border-color:var(--gut)}
-/* Die Tafel steht unter dem Bild, das Endbild bleibt frei */
 #farbe-1 .zwischen{position:static;background:#1c1a17}
 #farbe-1 .zwischen strong{margin:.2rem 0}
 #zeilen .bruch{margin:.1rem 0}

@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/lektion.css?v=54e3ff1db2">
-<link rel="stylesheet" href="../assets/verhaeltnisgleichungen.css?v=7c2fea4ec5">
+<link rel="stylesheet" href="../assets/verhaeltnisgleichungen.css?v=4c07827bb0">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Das Unbekannte","item":"https://mathe.herrseibert.de/unbekannte/"},{"@type":"ListItem","position":3,"name":"Verhältnisgleichungen","item":"https://mathe.herrseibert.de/verhaeltnisgleichungen/"}]}</script>
 <!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Verhältnisgleichungen","alternateName":"Zwei Brüche sind gleich. Wie findet man die fehlende Zahl?","description":"Verhältnisgleichungen verstehen: mit Farbe, die sofort zeigt, ob es stimmt. x finden, über Kreuz malnehmen, Gleichung aufstellen. Mit Übungen und Lösungen, kostenlos.","url":"https://mathe.herrseibert.de/verhaeltnisgleichungen/","image":"https://mathe.herrseibert.de/assets/teilen/verhaeltnisgleichungen.jpg?v=fac154a4","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT35M","about":{"@type":"Thing","name":"Verhältnisgleichungen"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 8 bis 9","typicalAgeRange":"13-15"}</script><!-- /suche -->
 </head>
@@ -37,12 +37,12 @@
 <h1>Zwei Brüche sind gleich. Wie findet man die fehlende Zahl?</h1>
 <div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
 <svg id="f1" class="nur-stab" role="img" aria-label="Zwei Eimer Farbe. Rezept: 2 Becher Blau und 5 Becher Gelb. Im neuen Eimer sind 10 Becher Gelb. Wie viel Blau dazukommt, stellst du ein."></svg>
-<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Der Professor klebt an der falschen Farbe.<strong>Finde die richtige Mischung!</strong></p>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Das ist nicht dasselbe Grün.<strong>Wie viel Blau gehört zu 20 Bechern Gelb?</strong></p>
 <div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
 <div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
 <p class="blase links nur-film" id="film-blase" role="status" hidden></p>
-<p class="kern nur-film">Die ganze Wand soll so grün werden wie im Rezept: 2 Becher Blau, 5 Becher Gelb.</p>
-<p class="nur-stab">Der Professor hat neue Wandfarbe gemischt, aber sie ist nicht so grün wie im Rezept: 2 Becher Blau, 5 Becher Gelb. Üb es zuerst mit einem kleineren Eimer.</p>
+<p class="kern nur-film">Die ganze Wand soll so grün werden wie die Ecke: 2 Becher Blau, 5 Becher Gelb. Jetzt hat Professor Daumen 17 Becher Blau und 20 Becher Gelb gemischt.</p>
+<p class="nur-stab">Im Rezept für die Ecke sind 2 Becher Blau und 5 Becher Gelb. Der Professor hat für die ganze Wand 17 Becher Blau und 20 Becher Gelb gemischt. Das ist nicht dasselbe Grün. Üb es zuerst mit einem kleineren Eimer.</p>
 <p class="kern nur-stab" id="film-auftrag" tabindex="-1">Gib so viel Blau in den neuen Eimer, dass beide Farben gleich aussehen.</p>
 <label class="regler nur-stab"><span class="neben">Becher Blau im neuen Eimer</span><input type="range" id="blau" min="1" max="10" step="1" value="1"></label>
 <p class="meldung nur-stab" id="blau-text" role="status"></p>
@@ -212,7 +212,7 @@
 <h2>Jetzt die Farbe für die ganze Wand</h2>
 <div class="rahmen"><svg id="w1" role="img" aria-label="Rezept: 2 Becher Blau, 5 Becher Gelb. Neuer Eimer: 20 Becher Gelb, beim Blau steht ein Fragezeichen."></svg></div>
 <p>Das Rezept ist 2 Becher Blau zu 5 Becher Gelb. Im neuen Eimer sind 20 Becher Gelb. Der Professor hat 17 Becher Blau genommen. Das war viel zu viel.</p>
-<p>Dann hat er sich an die nasse Wand gelehnt. Darum klebt er fest. Wir streichen neu, sobald die Farbe stimmt.</p>
+<p>Vor dieser Wand ist das Chamäleon vorn hell und hinten dunkel. Wir streichen neu, sobald die Farbe stimmt.</p>
 <div id="a-wand"></div>
 
 </article>
@@ -248,6 +248,6 @@
 <script src="../assets/figuren.js?v=b357c52ff3"></script>
 <script src="../assets/professor.js?v=0f0b8c5f64"></script>
 <script src="../assets/bewegung.js?v=88708ae0c8"></script>
-<script src="../assets/verhaeltnisgleichungen.js?v=78e78e724f"></script>
+<script src="../assets/verhaeltnisgleichungen.js?v=33d5130716"></script>
 </body>
 </html>
