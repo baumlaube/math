@@ -1,0 +1,19 @@
+/* Lektion Mehr und weniger Prozent. Farben wie bei Prozent: Euro orange, Prozent und Malzahl blau, Gesuchtes lila. */
+.laden{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--leise:#625d55}
+.drei{list-style:none;padding:0;margin:.8rem 0;display:grid;gap:.6rem}
+.drei li{display:grid;grid-template-columns:3.4rem 1fr;gap:.2rem .7rem;align-items:baseline}
+.drei b{font-size:1.5rem}
+#ueb-gegeben{font-size:1.25rem;line-height:1.4;font-weight:600}
+.story{font-size:1.25rem;line-height:1.4;font-weight:400;display:block;margin-bottom:.6rem}
+.antwort button.weiter{margin-top:.5rem}
+/* Wiederholknopf: bei drei Zeilen oben rechts, bei vorher/nachher unten rechts. Dort ist nichts gezeichnet. */
+.rahmen.unten .ecke{top:auto!important;bottom:.1rem}
+sub{font-size:.62em;line-height:0}
+/* Die Blase zeigt auf den Professor */
+#schild-1 .blase,#ende .blase{width:100%}
+#schild-1 .blase:before{left:calc(54% - .5rem)}#ende .blase:before{left:calc(25% - .5rem)}
+#schild-1 .zwischen{background:#1c1a17b8}
+#schild-1 .zwischen strong{margin:.2rem 0}
+.buchstaben li{grid-template-columns:3.6rem 1fr}
+/* Erste Seite: Der Professor steht in der Mitte unter dem Schild, „Überspringen“ kommt nach oben links */
+#schild-1 .pfeil.nur-film:not(.bereit){top:.4rem;left:.4rem;bottom:auto;right:auto}
