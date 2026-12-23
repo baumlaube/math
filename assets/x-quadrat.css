@@ -1,0 +1,30 @@
+/* Lektion x² = 25. Durchgehend: x und Lösungen lila, Zahlen und Parabel blau, Höhe und Umformungsstrich orange. */
+.um{color:var(--klein);margin-left:1.2rem;white-space:nowrap}
+.heft b,.nowrap{white-space:nowrap}
+.x{color:var(--z)}
+.gleichung{font-size:1.7rem;text-align:center;white-space:nowrap}
+/* Eingabe mit eigenen Tasten: Auf manchen Handys fehlt dem Zahlenfeld das Minus */
+.tasten{display:flex;gap:.4rem}
+.tasten button{min-width:2.9rem;padding:.3rem .7rem;font-size:1.25rem;font-weight:700}
+.eingabe .breit{width:10rem}
+.eingabe .hinweis-klein{flex-basis:100%;font-size:1rem;color:var(--leise)}
+.gefunden{flex-basis:100%;font-weight:700;color:var(--gut)}
+.wieviele{display:grid;gap:.7rem}
+.wieviele div{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,3.2rem);gap:.4rem;align-items:center}
+.wieviele b{font-size:1.25rem;white-space:nowrap}
+.wieviele button{padding:.3rem;font-size:1.2rem}
+.wieviele .ja{background:var(--gutbg);border-color:var(--gut)}
+.wieviele .nein{border-style:dashed;color:var(--leise)}
+/* Erste Seite: Der Zettel hängt links oben, die Knöpfe sitzen rechts oben */
+#dose-1 .pfeil:not(.nur-film){top:3.6rem}
+.film-ecke{position:absolute;top:.3rem;right:.3rem}.ohne-prof .film-ecke{display:none}
+#dose-1 .pfeil.nur-film:not(.bereit){top:3.6rem;bottom:auto;right:.4rem}
+#dose-1:not(.film) .ecke{left:auto;right:.3rem;top:.3rem}
+/* Nach dem Film bleibt das Schlussbild frei, die Tafel steht darunter */
+#dose-1 .zwischen{position:static}
+/* Am PC: Zahlen im Bild größer, Bild kleiner, damit Bild und Aufgabe zusammen zu sehen sind */
+@media (min-width:561px){.rahmen svg text{font-size:28px}}
+@media (min-width:52rem){.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:29rem;margin:auto}.rahmen.wechsel svg:not(.symbol),.rahmen.szene svg:not(.symbol){max-width:38rem;margin:auto}}
+.heft li>svg{grid-column:2;width:100%;max-width:17rem;height:auto}
+.aufgabe.geloest>.hilfe{display:none}
+button.hilfe{display:inline-flex;align-items:center;gap:.45rem}

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gleichungen wie x² = 25 einfach erklärt</title>
+<meta name="description" content="Warum hat x² = 25 zwei Lösungen, √25 aber nur eine? Reinquadratische Gleichungen am Zahlenstrahl und an der Parabel. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/x-quadrat/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Warum hat x² = 25 zwei Lösungen?">
+<meta property="og:description" content="Warum hat x² = 25 zwei Lösungen, √25 aber nur eine? Reinquadratische Gleichungen am Zahlenstrahl und an der Parabel. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/x-quadrat/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=5ae3ce39d3">
+<link rel="stylesheet" href="../assets/x-quadrat.css?v=4bd3c47a69">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Das Unbekannte","item":"https://mathe.herrseibert.de/unbekannte/"},{"@type":"ListItem","position":3,"name":"Gleichungen wie x² = 25","item":"https://mathe.herrseibert.de/x-quadrat/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../unbekannte/">Das Unbekannte</a></li><li><a href="./" id="pfad-lektion">x² = 25</a></li><li aria-current="page" id="pfad-hier">Die Brotdose</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Die Brotdose" hidden>
+<article class="seite film" id="dose-1" data-aufgabe>
+<h1>Wo liegt die Brotdose?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="l1" class="nur-stab" role="img" aria-label="Eine Wiese mit einem Zahlenstrahl von minus 6 bis 6. Bei 0 steht ein Baum. Bei 5 steckt Professor Daumen bis zur Brust in einem Loch voll Erde. Auf dem Zettel steht x² = 25. Einen Pfeil kannst du verschieben."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Bei 5 liegt die Brotdose nicht.<strong>Wo muss der Professor graben?</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Professor Daumen hat seine Brotdose vergraben. Auf dem Zettel steht, wo: bei x, und x² = 25.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">An welcher anderen Stelle passt der Zettel auch? Schieb den Pfeil dorthin und lass los.</p>
+<p class="nur-stab">Der Professor hat seine Brotdose vergraben. Auf seinem Zettel steht <span class="nowrap">x² = 25</span>, also x · x = 25. x ist die Stelle auf dem Zahlenstrahl. Bei 5 hat er schon gegraben. Dort ist sie nicht.</p>
+<label class="regler nur-stab"><span class="neben">Stelle x</span><input type="range" id="stelle" min="-6" max="6" step="1" value="0"></label>
+<p class="meldung nur-stab" id="stelle-text" role="status"></p>
+</article>
+</section>
+
+<section data-titel="Zwei Lösungen" hidden>
+<article class="seite" id="parabel-1" data-aufgabe>
+<h2>An welcher zweiten Stelle ist die Parabel 25 hoch?</h2>
+<div class="rahmen"><svg id="p1" role="img" aria-label="Die Parabel y = x². Eine waagrechte Linie in Höhe 25 trifft sie rechts bei x = 5. Links trifft sie auch, diese Stelle ist gesucht."></svg></div>
+<p>Das ist die Parabel <span class="nowrap"><strong>y = x²</strong></span>. Ihre Höhe an der Stelle x ist x². Bei x = 5 ist sie <span class="nowrap">5² = 25</span> hoch.</p>
+<div id="a-parabel"></div>
+</article>
+<article class="seite" id="kern-1" data-aufgabe>
+<h2><span class="nowrap">√25</span> und <span class="nowrap">x² = 25</span>: Ist das dasselbe?</h2>
+<div class="rahmen"><svg id="k1" role="img" aria-label="Zwei Karten. Links steht Wurzel aus 25, rechts steht x² = 25. Unter beiden steht ein Fragezeichen."></svg></div>
+<p>Links steht ein Wurzelzeichen. Rechts steht eine Gleichung. Jede Zahl, die für x passt, heißt <strong>Lösung</strong> der Gleichung.</p>
+<div id="a-kern"></div>
+</article>
+<article class="seite" id="regel-1">
+<h2>So schreibst du beide Lösungen auf.</h2>
+<div class="rahmen"><svg id="r1" role="img" aria-label="Ein Zahlenstrahl von minus 6 bis 6. Bei 5 steht x₁, bei minus 5 steht x₂. Von beiden führt eine Linie zur 25."></svg></div>
+<p>Die Gleichung <span class="nowrap">x² = 25</span> hat zwei Lösungen: <span class="nowrap">5 · 5 = 25</span> und <span class="nowrap">(−5) · (−5) = 25</span>, denn minus mal minus ergibt plus. Damit man sie unterscheiden kann, bekommen sie kleine Nummern:</p>
+<p class="kern gleichung">x₁ = 5 &nbsp; x₂ = −5</p>
+<p>Kurz schreibt man beide zusammen: <span class="nowrap"><strong>x = ±5</strong></span>. Das liest man „plus oder minus 5“. Mit Wurzelzeichen: <span class="nowrap"><strong>x = ±√25</strong></span>.</p>
+<p>Das geht nicht nur mit 25. a steht für irgendeine Zahl, die größer als 0 ist:</p>
+<div class="merke satz"><p><span class="nowrap">x² = a</span></p><p><span class="nowrap">x = ±√a</span></p></div>
+<p>√a ist nur eine Zahl. Für die zweite Lösung schreibst du das Minus selbst davor. Darum steht dort ±.</p>
+</article>
+<article class="seite" id="zwei-1" data-aufgabe>
+<h2><span class="nowrap">x² = 49</span></h2>
+<div class="rahmen"><svg id="z1" role="img" aria-label="Ein Zahlenstrahl von minus 8 bis 8. Darüber steht: x² = 49. Gesucht ist x."></svg></div>
+<p>Welche Zahlen passen für x? Jede Reihenfolge ist richtig.</p>
+<div id="a-zwei"></div>
+</article>
+</section>
+
+<section data-titel="Umformen" hidden>
+<article class="seite" id="mal-1" data-aufgabe>
+<h2><span class="nowrap">3x² = 48</span></h2>
+<div class="rahmen"><svg id="m1" role="img" aria-label="Eine Waage im Gleichgewicht. Links stehen drei gleiche Kisten, auf jeder steht x². Rechts liegen 48 kg."></svg></div>
+<p><span class="nowrap">3x²</span> heißt <span class="nowrap">3 · x²</span>. Auf der Waage siehst du drei gleiche Kisten. Jede wiegt x² kg. Zusammen sind es 48 kg.</p>
+<div id="a-mal"></div>
+</article>
+<article class="seite" id="heft">
+<h2>So steht es im Heft: <span class="nowrap">3x² = 48</span></h2>
+<div class="rahmen"><svg id="h1" role="img" aria-label="Eine Waage im Gleichgewicht. Links stehen drei Kisten mit x², rechts liegen 48 kg."></svg></div>
+<p>Hinter dem Strich <b class="um" style="margin:0">|</b> steht, was du als Nächstes auf beiden Seiten der Gleichung tust. Das Ziel ist zuerst: <strong>x² steht allein.</strong></p>
+<div class="tafel" id="heft-1"></div>
+<p>Geht die Wurzel nicht auf, rundest du erst am Schluss. Beispiel: Aus x² = 20 wird <span class="nowrap">x = ±√20 ≈ ±4,47</span>.</p>
+</article>
+<article class="seite" id="zuerst-1" data-aufgabe>
+<h2><span class="nowrap">2x² − 6 = 44</span>: Was kommt zuerst?</h2>
+<div class="rahmen"><svg id="u1" role="img" aria-label="Die Gleichung 2x² − 6 = 44. Gesucht ist der erste Schritt."></svg></div>
+<p>Links stehen jetzt zwei Dinge zu viel: mal 2 und minus 6. Am Ende willst du wissen, welche Zahlen für x passen.</p>
+<div id="a-zuerst"></div>
+</article>
+<article class="seite" id="plus-1" data-aufgabe>
+<h2>Löse <span class="nowrap">2x² − 6 = 44</span>.</h2>
+<div class="rahmen"><svg id="u2" role="img" aria-label="Die Gleichung 2x² − 6 = 44. Gesucht ist x."></svg></div>
+<p>Der erste Schritt war: auf beiden Seiten der Gleichung plus 6. Rechne auf Papier weiter, Zeile für Zeile, bis du alle Zahlen für x hast.</p>
+<div id="a-plus"></div>
+</article>
+</section>
+
+<section data-titel="Zwei, eine, keine" hidden>
+<article class="seite" id="linie-1" data-aufgabe>
+<h2>Wann trifft die Linie die Parabel nur einmal?</h2>
+<div class="rahmen"><svg id="n1" role="img" aria-label="Die Parabel y = x² und eine waagrechte Linie. Mit dem Regler bewegst du die Linie nach oben und unten."></svg></div>
+<p>Das ist wieder die Parabel y = x². Für die Gleichung x² = 16 liegt die Linie in Höhe 16. Die Stelle x von jedem Treffer ist eine Lösung.</p>
+<p class="kern">Schieb die Linie so, dass sie die Parabel genau einmal trifft. Lass dann los.</p>
+<label class="regler"><span class="neben">Höhe der Linie</span><input type="range" id="hoehe" min="-9" max="16" step="1" value="16"></label>
+<p class="meldung" id="hoehe-text" role="status"></p>
+</article>
+<article class="seite" id="minus-1" data-aufgabe>
+<h2>Welche Zahl passt bei <span class="nowrap">x² = −9</span>?</h2>
+<div class="rahmen"><svg id="n2" role="img" aria-label="Ein Zahlenstrahl von minus 6 bis 6. Darüber steht: x² = −9. Gesucht ist x."></svg></div>
+<p>Rechts steht jetzt eine Zahl, die kleiner als 0 ist. x² heißt <span class="nowrap">x · x</span>. Für beide x setzt du dieselbe Zahl ein.</p>
+<div id="a-minus"></div>
+</article>
+<article class="seite" id="anzahl-1" data-aufgabe>
+<h2>Wie viele Lösungen hat jede Gleichung?</h2>
+<div class="rahmen"><svg id="n3" role="img" aria-label="Drei Gleichungen: x² = 36, x² − 4 = −4 und x² + 12 = 3. Gesucht ist, wie viele Lösungen es gibt."></svg></div>
+<p>Form zuerst um, bis x² allein steht. Dann siehst du es an der Zahl rechts.</p>
+<div id="a-anzahl"></div>
+</article>
+</section>
+
+<section data-titel="Im Alltag" hidden>
+<article class="seite" id="judo-1" data-aufgabe>
+<h2>Wie lang ist eine Seite von einer Judo-Fläche?</h2>
+<div class="rahmen"><svg id="j1" role="img" aria-label="Zwei gleiche quadratische Judo-Flächen von oben, zusammen 128 Quadratmeter. Die Länge einer Seite ist gesucht."></svg></div>
+<p>In einer Halle liegen zwei gleich große Flächen für Judo. Beide sind Quadrate. Zusammen sind sie 128 m² groß. x ist die Länge einer Seite in Metern. Eine Fläche ist dann x² groß, beide zusammen 2x².</p>
+<p class="kern gleichung">2x² = 128</p>
+<div id="a-judo"></div>
+</article>
+<article class="seite" id="fall-1" data-aufgabe>
+<h2>Wie weit fällt der Stein in 2 Sekunden?</h2>
+<div class="rahmen"><svg id="f1" role="img" aria-label="Ein Brunnenschacht von der Seite. Nach 1 Sekunde ist der Stein 5 Meter tief. Gesucht ist die Tiefe nach 2 Sekunden."></svg></div>
+<p>Ein Stein fällt in einen tiefen Burgbrunnen. Beim Fallen wird er immer schneller. So rechnest du ungefähr, wie weit er fällt:</p>
+<p class="kern">Strecke in Metern: <span class="nowrap">5 · t²</span></p>
+<p>t ist die Zeit in Sekunden. Beispiel: Nach 1 Sekunde sind es <span class="nowrap">5 · 1² = 5</span> Meter. Die Luft bremst den Stein ein wenig, das lassen wir weg.</p>
+<div id="a-weit"></div>
+</article>
+<article class="seite" id="fall-2" data-aufgabe>
+<h2>Welche Gleichung passt zum Brunnen?</h2>
+<div class="rahmen"><svg id="f2" role="img" aria-label="Ein Brunnenschacht von der Seite, 45 Meter tief bis zum Wasser. Gesucht ist die passende Gleichung."></svg></div>
+<p>In einem anderen Brunnen sind es 45 m bis zum Wasser. Du willst wissen, wie lange der Stein fällt. t ist die Zeit in Sekunden. Den Luftwiderstand lassen wir auch hier weg.</p>
+<div id="a-gleichung"></div>
+</article>
+<article class="seite" id="fall-3" data-aufgabe>
+<h2>Wie lange fällt der Stein?</h2>
+<div class="rahmen"><svg id="f3" role="img" aria-label="Ein Brunnenschacht von der Seite, 45 Meter tief bis zum Wasser. Gesucht ist, wie viele Sekunden der Stein fällt."></svg></div>
+<p>In t Sekunden fällt der Stein ungefähr <span class="nowrap">5 · t²</span> Meter, ohne Luftwiderstand gerechnet. Bis zum Wasser sind es 45 Meter. Darum gilt:</p>
+<p class="kern gleichung">5t² = 45</p>
+<div id="a-zeit"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Die Gleichung 2x² − 8 = 90. Gesucht ist die erste falsche Zeile."></svg></div>
+<p>Der Professor sucht alle Lösungen von <span class="nowrap"><strong>2x² − 8 = 90</strong></span>. Das Zeichen ≈ heißt „ungefähr gleich“.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Löse <span class="nowrap">2x² − 8 = 90</span> richtig.</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Die Gleichung 2x² − 8 = 90. Gesucht ist x."></svg></div>
+<p>Der Professor hat für diese Gleichung ungefähr 4,95 und −4,95 ausgerechnet. Das ist falsch.</p>
+<div id="a-erwisch"></div>
+</article>
+<article class="seite" id="zettel-1" data-aufgabe>
+<h2>Der neue Zettel</h2>
+<div class="rahmen"><svg id="g1" role="img" aria-label="Die Wiese mit dem Zahlenstrahl. Auf dem Zettel steht 2x² − 3 = 29. Professor Daumen wartet am Baum mit einem Spaten."></svg></div>
+<p>Der Professor hat seine Brotdose neu vergraben, an einer Stelle x auf dem Zahlenstrahl. Damit niemand sein Brot isst, ist der Zettel jetzt schwerer: <span class="nowrap"><strong>2x² − 3 = 29</strong></span>. Nun findet er sie selbst nicht.</p>
+<div id="a-zettel"></div>
+</article>
+<article class="seite" id="ende">
+<h2>Geschafft. Du findest beide Stellen.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p>Auf dem neuen Zettel steht <span class="nowrap">2x² − 3 = 29</span>. Hier sind es <span class="nowrap">x = 4</span> und <span class="nowrap">x = −4</span>. Die Dose lag bei −4. Auf dem Heimweg ist der Professor in das andere Loch gefallen.</p>
+<p class="kern">x² = 25 hat zwei Lösungen, weil 5 · 5 und (−5) · (−5) beide 25 ergeben.</p>
+<div class="merke"><p>1. Form um, bis x² allein steht.</p><p>2. Zieh die Wurzel: Aus <span class="nowrap">x² = a</span> wird <span class="nowrap">x = ±√a</span>.</p><p>3. Passt nur eine Lösung zur Frage? Dann nimm die. Beispiel: Eine Länge ist nie negativ.</p></div>
+<p>Wenn x² allein steht, schau auf die Zahl rechts: Ist sie 0, gibt es nur die Lösung 0. Ist sie kleiner als 0, gibt es keine Lösung.</p>
+<p class="neben"><a href="../unbekannte/">Zurück zu Das Unbekannte</a></p>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=c06166b1de"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/x-quadrat.js?v=a763ff085a"></script>
+</body>
+</html>
