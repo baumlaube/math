@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mehrmals ziehen: Baumdiagramm und Pfadregeln einfach erklärt</title>
+<meta name="description" content="Zweimal ziehen, Baumdiagramm und Pfadregeln verstehen: mit und ohne Zurücklegen, mindestens einmal. Mit Bildern, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/mehrmals-ziehen/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Mehrmals ziehen: Wie wahrscheinlich ist zweimal Glück?">
+<meta property="og:description" content="Zweimal ziehen, Baumdiagramm und Pfadregeln verstehen: mit und ohne Zurücklegen, mindestens einmal. Mit Bildern, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/mehrmals-ziehen/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=5ae3ce39d3">
+<link rel="stylesheet" href="../assets/mehrmals-ziehen.css?v=d8b88a8727">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Zufall und Daten","item":"https://mathe.herrseibert.de/zufall/"},{"@type":"ListItem","position":3,"name":"Mehrmals ziehen","item":"https://mathe.herrseibert.de/mehrmals-ziehen/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../zufall/">Zufall und Daten</a></li><li><a href="./" id="pfad-lektion">Mehrmals ziehen</a></li><li aria-current="page" id="pfad-hier">Die Socken</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Die Socken" hidden>
+<article class="seite film" id="socken-1" data-aufgabe>
+<h1>Wie wahrscheinlich sind zwei gleiche Socken?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="s1" class="nur-stab" role="img" aria-label="Offene Schublade mit 3 roten und 2 grünen Socken. Darunter ist Platz für 5 gezogene Paare."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p><strong>Wie wahrscheinlich sind zwei gleiche Socken?</strong>Am Ende kannst du es ausrechnen.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Es ist dunkel. In der Schublade sind 3 rote und 2 grüne Socken. Der Professor nimmt zwei heraus.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Zieh selbst 5-mal zwei Socken, ohne hinzusehen.</p>
+<div class="knoepfe nur-stab"><button type="button" class="haupt" id="ziehen">Zwei Socken ziehen</button></div>
+<p class="meldung nur-stab" id="ziehen-text" role="status">In der Schublade sind 3 rote und 2 grüne Socken. Der Professor hat im Dunkeln eine rote und eine grüne erwischt. Wie oft bekommst du zwei gleiche?</p>
+</article>
+</section>
+
+<section data-titel="Alle Fälle" hidden>
+<article class="seite" id="faelle-1" data-aufgabe>
+<h2>Was kann bei zwei Zügen herauskommen?</h2>
+<div class="rahmen"><svg id="f1" role="img" aria-label="Beutel mit einer roten und einer blauen Kugel. Daneben ein Zettel als Beispiel: erst rot, dann blau. Wie viele Zettel es gibt, ist gesucht."></svg></div>
+<p>Die Socken kommen am Ende wieder dran. Erst nehmen wir einen Beutel mit 1 roten und 1 blauen Kugel, beide gleich groß.</p>
+<p>Du ziehst blind eine Kugel und <strong>legst sie zurück</strong>. Dann ziehst du noch einmal blind. Du schreibst beide Farben auf einen Zettel, die erste zuerst.</p>
+<div id="a-f1"></div>
+</article>
+<article class="seite" id="faelle-2" data-aufgabe>
+<h2>Wie wahrscheinlich ist zweimal Rot?</h2>
+<div class="rahmen"><svg id="f2" role="img" aria-label="Die vier möglichen Zettel: rot rot, rot blau, blau rot, blau blau."></svg></div>
+<p>Im Beutel sind 1 rote und 1 blaue Kugel, beide gleich groß. Du ziehst blind zweimal und legst die erste Kugel zurück. Diese 4 Zettel sind alle gleich wahrscheinlich.</p>
+<div id="a-f2"></div>
+</article>
+<article class="seite" id="faelle-3" data-aufgabe>
+<h2>Jetzt sind 2 rote und 1 blaue im Beutel.</h2>
+<div class="rahmen"><svg id="f3" role="img" aria-label="Tabelle mit 3 Zeilen für den ersten Zug und 3 Spalten für den zweiten Zug: jeweils rot, rot, blau. In jedem der 9 Felder stehen die beiden gezogenen Farben."></svg></div>
+<p>Du ziehst blind und legst zurück, dann ziehst du noch einmal. Die Kugeln sind gleich groß. Jede Kugel hat ihre eigene Zeile und Spalte, auch die zweite rote. So sind alle Felder gleich wahrscheinlich.</p>
+<div id="a-f3"></div>
+</article>
+</section>
+
+<section data-titel="Der Baum" hidden>
+<article class="seite" id="baum-1" data-aufgabe>
+<h2>Aus der Tabelle wird ein Baum.</h2>
+<div class="rahmen"><svg id="b1" role="img" aria-label="Die Tabelle mit 9 Feldern wird zu einem Baumdiagramm. Zuerst hat jede Kugel einen eigenen Ast. Dann werden die Äste mit gleicher Farbe zu einem Ast. Erster Zug: rot zwei Drittel, blau ein Drittel. Zweiter Zug: Am Ast von rot nach blau steht ein Fragezeichen."></svg></div>
+<p>Im Beutel sind 2 rote und 1 blaue Kugel, alle gleich groß. Du ziehst blind zweimal und legst die erste Kugel zurück.</p>
+<p>Beide roten Kugeln bekommen zusammen einen Ast. 2 von 3 Kugeln sind rot, also steht <span class="bruch"><i>2</i><i>3</i></span> am Ast. Das Bild heißt <strong>Baumdiagramm</strong>.</p>
+<div id="a-b1"></div>
+</article>
+<article class="seite" id="baum-2" data-aufgabe>
+<h2>Wie oft kommt zweimal Rot?</h2>
+<div class="rahmen"><svg id="b2" role="img" aria-label="Balken: 90 Runden. Darunter ein kürzerer Balken: erste Kugel rot, Fragezeichen."></svg></div>
+<p>Im Beutel sind 2 rote und 1 blaue Kugel, alle gleich groß. Eine Runde heißt: blind ziehen, zurücklegen, noch einmal blind ziehen. Bei jedem Zug ist die Kugel mit der Wahrscheinlichkeit <span class="bruch"><i>2</i><i>3</i></span> rot. Du spielst 90 Runden.</p>
+<div id="a-b2"></div>
+</article>
+<article class="seite" id="baum-3" data-aufgabe>
+<h2>Welches Rechenzeichen fehlt?</h2>
+<div class="rahmen"><svg id="b3" role="img" aria-label="Rechnung: zwei Drittel, dann ein Fragezeichen, dann zwei Drittel, ist gleich vier Neuntel."></svg></div>
+<p>Im Beutel sind 2 rote und 1 blaue Kugel, alle gleich groß. Du ziehst blind zweimal und legst die erste Kugel zurück. Zweimal Rot erwartest du in etwa 40 von 90 Runden.</p>
+<p>Kürzen: Teile oben und unten durch 10.<br><span class="bruch"><i>40</i><i>90</i></span> = <span class="bruch"><i>4</i><i>9</i></span><br>An den Ästen steht für Rot beide Male <span class="bruch"><i>2</i><i>3</i></span>.</p>
+<div id="a-b3"></div>
+</article>
+<article class="seite" id="baum-4">
+<h2>Entlang eines Pfades: malnehmen.</h2>
+<div class="rahmen"><svg id="b4" role="img" aria-label="Baumdiagramm. Der Pfad rot, rot ist hervorgehoben: zwei Drittel, dann zwei Drittel. Am Ende steht vier Neuntel."></svg></div>
+<p>Ein <strong>Pfad</strong> ist ein Weg von oben bis ganz nach unten. Für „Wahrscheinlichkeit“ schreibt man kurz <strong>P</strong>. P(rot, rot) heißt: Wahrscheinlichkeit für erst rot, dann rot.</p>
+<div class="merke"><p>1. Pfadregel: Nimm die Zahlen entlang des Pfades mal.</p></div>
+<p class="kern">So steht es im Heft:</p>
+<div class="tafel" id="heft-1"></div>
+</article>
+<article class="seite" id="baum-5" data-aufgabe>
+<h2>Erst rot, dann blau</h2>
+<div class="rahmen"><svg id="b5" role="img" aria-label="Baumdiagramm. Der Pfad rot, blau ist hervorgehoben: drei Zehntel, dann sieben Zehntel. Am Ende steht ein Fragezeichen."></svg></div>
+<p>Im Beutel sind jetzt 3 rote und 7 blaue Kugeln, alle gleich groß. Du ziehst blind zweimal und legst die erste Kugel zurück.</p>
+<div id="a-b5"></div>
+</article>
+<article class="seite" id="baum-6" data-aufgabe>
+<h2>Von jeder Farbe eine</h2>
+<div class="rahmen"><svg id="b6" role="img" aria-label="Baumdiagramm mit vier Enden. Rot drei Viertel, blau ein Viertel, bei beiden Zügen."></svg></div>
+<p>Im Beutel sind 3 rote und 1 blaue Kugel, alle gleich groß. Du ziehst blind zweimal und legst die erste Kugel zurück. Du willst <strong>eine rote und eine blaue</strong>. Welche zuerst kommt, ist egal.</p>
+<div id="a-b6"></div>
+</article>
+</section>
+
+<section data-titel="Mit oder ohne" hidden>
+<article class="seite" id="ohne-1" data-aufgabe>
+<h2>Die erste Kugel bleibt draußen.</h2>
+<div class="rahmen"><svg id="o1" role="img" aria-label="Beutel mit 4 roten und 2 blauen Kugeln. Erster Zug rot: vier Sechstel. Zweiter Zug rot: Fragezeichen."></svg></div>
+<p>Im Beutel sind 4 rote und 2 blaue Kugeln, alle gleich groß. Du ziehst blind eine Kugel. Sie ist rot. Du legst sie <strong>nicht</strong> zurück. Jetzt ziehst du noch einmal blind.</p>
+<div id="a-o1"></div>
+</article>
+<article class="seite" id="ohne-2">
+<h2>Ohne Zurücklegen im Heft</h2>
+<div class="rahmen"><svg id="o2" role="img" aria-label="Baumdiagramm ohne Zurücklegen. Erster Zug: rot vier Sechstel, blau zwei Sechstel. Nach rot: rot drei Fünftel, blau zwei Fünftel. Nach blau: rot vier Fünftel, blau ein Fünftel. Der Pfad rot, rot ist hervorgehoben."></svg></div>
+<p class="kern">4 rote und 2 blaue Kugeln. Du ziehst blind zwei, ohne Zurücklegen. Wie groß ist P(rot, rot)?</p>
+<div class="tafel" id="heft-2"></div>
+<p>Zwei Kugeln auf einmal herausnehmen ist dasselbe wie zweimal ziehen ohne Zurücklegen.</p>
+</article>
+<article class="seite" id="ohne-3" data-aufgabe>
+<h2>Zweimal Blau, ohne Zurücklegen</h2>
+<div class="rahmen"><svg id="o3" role="img" aria-label="Beutel mit 3 roten und 3 blauen Kugeln. Erster Zug blau: drei Sechstel. Zweiter Zug blau: Fragezeichen."></svg></div>
+<p>Im Beutel sind 3 rote und 3 blaue Kugeln, alle gleich groß. Du ziehst blind zwei Kugeln nacheinander. Die erste legst du nicht zurück.</p>
+<div id="a-o3"></div>
+</article>
+<article class="seite" id="ohne-4" data-aufgabe>
+<h2>Kommt Blau jetzt eher?</h2>
+<div class="rahmen"><svg id="o4" role="img" aria-label="Beutel mit 2 roten und 2 blauen Kugeln, mit Zurücklegen. Daneben ein Notizzettel: erster, zweiter und dritter Zug rot, vierter Zug Fragezeichen."></svg></div>
+<p>Im Beutel sind 2 rote und 2 blaue Kugeln, alle gleich groß. Du hast 3-mal blind gezogen und die Kugel <strong>jedes Mal zurückgelegt</strong>. Es kam 3-mal Rot. Jetzt ziehst du wieder.</p>
+<div id="a-o4"></div>
+</article>
+</section>
+
+<section data-titel="Mindestens einmal" hidden>
+<article class="seite" id="mind-1" data-aufgabe>
+<h2>Mindestens eine Sechs</h2>
+<div class="rahmen"><svg id="m1" role="img" aria-label="Vier Fälle beim zweimal Würfeln: Sechs und Sechs, Sechs und keine Sechs, keine Sechs und Sechs, keine Sechs und keine Sechs."></svg></div>
+<p>Du würfelst 2-mal mit einem normalen Würfel. „Mindestens eine Sechs“ heißt: Eine Sechs reicht, zwei sind auch gut. Im Bild steht für jeden Fall ein Beispiel.</p>
+<div id="a-m1"></div>
+</article>
+<article class="seite" id="mind-2" data-aufgabe>
+<h2>Wie wahrscheinlich ist mindestens eine Sechs?</h2>
+<div class="rahmen"><svg id="m2" role="img" aria-label="Zwei Kästen: keine Sechs, mit Fragezeichen, und mindestens eine Sechs. Zusammen ergeben sie 1."></svg></div>
+<p>Du würfelst 2-mal mit einem normalen Würfel. Entweder kommt keine Sechs oder mindestens eine. Eins von beiden passiert sicher. Sicher heißt 1 oder 100 %. Darum rechnen wir zuerst das Gegenteil aus.</p>
+<div id="a-m2"></div>
+</article>
+</section>
+
+<section data-titel="Im Alltag" hidden>
+<article class="seite" id="alltag-1" data-aufgabe>
+<h2>Kommst du ohne Halt zur Schule?</h2>
+<div class="rahmen"><svg id="a1" role="img" aria-label="Ein Fahrrad auf der Straße, davor zwei Ampeln. Die erste ist mit 60 Prozent grün, die zweite mit 50 Prozent."></svg></div>
+<p>Auf deinem Weg stehen zwei Ampeln. Wenn du ankommst, ist die erste mit der Wahrscheinlichkeit 60 % grün und die zweite mit 50 %. Die Ampeln sind <strong>unabhängig</strong>: Was die erste zeigt, ändert nichts an der zweiten.</p>
+<p>Als Kommazahl: 60 % = 0,6 und 50 % = 0,5.</p>
+<div id="a-a1"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Beutel mit 6 roten und 4 blauen Kugeln, ohne Zurücklegen. Daneben steht der Professor."></svg></div>
+<p>Im Beutel sind 6 rote und 4 blaue Kugeln, alle gleich groß. Der Professor zieht blind zwei Kugeln, <strong>ohne Zurücklegen</strong>. Er rechnet aus, wie wahrscheinlich beide rot sind.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie wahrscheinlich sind zwei rote wirklich?</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Beutel mit 6 roten und 4 blauen Kugeln, ohne Zurücklegen. Daneben steht der Professor."></svg></div>
+<p>Im Beutel sind 6 rote und 4 blaue Kugeln, alle gleich groß. Es werden blind zwei gezogen, ohne Zurücklegen. Der Professor hat 36 % ausgerechnet. Das ist falsch. Rechne du es richtig.</p>
+<div id="a-erwisch"></div>
+</article>
+<article class="seite" id="socken-2" data-aufgabe>
+<h2>Wie wahrscheinlich sind zwei gleiche Socken?</h2>
+<div class="rahmen"><svg id="p1" role="img" aria-label="Schublade mit 3 roten und 2 grünen Socken. Davor zwei rote Socken: beide rot, Fragezeichen."></svg></div>
+<p>Zurück zum Anfang: In der Schublade sind 3 rote und 2 grüne Socken. Der Professor zieht im Dunkeln zwei, ohne eine zurückzulegen. Er sagt: „Zwei Farben. Dann passt es jedes zweite Mal.“ Prüf das nach.</p>
+<div id="a-socken"></div>
+</article>
+<article class="seite" id="ende">
+<h2>Geschafft. Der Professor hat zwei gleiche Socken an.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p class="kern">Zwei gleiche Socken: 40 %. Zwei verschiedene: 60 %.</p>
+<p>Darum läuft er so oft mit einer roten und einer grünen Socke herum. Jetzt zieht er drei. Bei nur zwei Farben sind unter drei Socken immer mindestens zwei gleiche.</p>
+<p><strong>Das nimmst du mit:</strong> Entlang eines Pfades malnehmen. Passen mehrere Pfade, zusammenzählen. Ohne Zurücklegen ändern sich die Brüche beim zweiten Zug.</p>
+<p class="neben"><a href="../zufall/">Zurück zu Zufall und Daten</a></p>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=c06166b1de"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/mehrmals-ziehen.js?v=1f3a51bf60"></script>
+</body>
+</html>

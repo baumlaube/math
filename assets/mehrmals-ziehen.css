@@ -1,0 +1,21 @@
+/* Lektion Mehrmals ziehen. Günstig / passender Pfad orange, alle blau, gesucht lila. Kugeln und Socken tragen immer auch einen Buchstaben. */
+#socken-1 .pfeil{right:.4rem;left:auto;top:.4rem;bottom:auto}
+#socken-1 .pfeil.nur-film:not(.bereit){right:.4rem;left:auto;top:.4rem;bottom:auto}
+#socken-1 .ecke{left:.3rem;right:auto}
+.ohne-prof #socken-1 .ecke{position:absolute;padding:0}
+.ohne-prof .prof-da{display:none}
+.schreib{margin:.6rem 0 0;font-size:1rem;color:var(--leise)}
+#ueb-gegeben{font-size:1.2rem;line-height:1.45}
+svg .gr{font-size:46px;font-weight:800}
+svg .hellschrift{fill:#fff;stroke:none;font-weight:800}
+/* Seiten ohne Aufgabe: Pfeil unter das Bild, der Baum braucht die ganze Breite */
+#baum-4 .rahmen,#ohne-2 .rahmen{grid-template-columns:minmax(0,1fr)}
+#baum-4 .rahmen>.pfeil,#ohne-2 .rahmen>.pfeil{justify-self:end;margin:0 .6rem .6rem}
+#baum-1 .rahmen{position:relative}
+.aufgabe>p.war{font-size:1.125rem;font-weight:400;margin:0 0 .6rem}.war+p{font-size:1.2rem;font-weight:700}
+.bruch{line-height:1.25;margin:.1em 0}
+.merksatz{display:block;margin-top:.6rem;font-size:1.25rem;line-height:1.35;font-weight:700}
+/* Nach dem Film bleibt das Endbild frei, die Tafel steht darunter */
+#socken-1 .zwischen{position:static;background:#1c1a17}
+#socken-1 .zwischen strong{margin:.2rem 0}
+.tippfeld{cursor:pointer}.tippfeld:focus-visible{outline:none;stroke:var(--z);stroke-width:7}
