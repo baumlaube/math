@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prisma und Zylinder: Volumen und Oberfläche einfach erklärt</title>
+<meta name="description" content="Volumen und Oberfläche von Prisma und Zylinder verstehen: eine Fläche schieben, ein Etikett abrollen. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/zylinder/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Prisma und Zylinder: Was haben eine Dose und ein Zelt gemeinsam?">
+<meta property="og:description" content="Volumen und Oberfläche von Prisma und Zylinder verstehen: eine Fläche schieben, ein Etikett abrollen. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/zylinder/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=5ae3ce39d3">
+<link rel="stylesheet" href="../assets/zylinder.css?v=ebe66ef096">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Formen und Räume","item":"https://mathe.herrseibert.de/formen/"},{"@type":"ListItem","position":3,"name":"Prisma und Zylinder","item":"https://mathe.herrseibert.de/zylinder/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Prisma und Zylinder</a></li><li aria-current="page" id="pfad-hier">Etikett</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Etikett" hidden>
+<article class="seite film" id="dose-1" data-aufgabe>
+<h1>Was haben eine Dose und ein Zelt gemeinsam?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film hell" id="film-bild"></div>
+<svg id="t1" class="nur-stab hell" role="img" aria-label="Eine große Dose, 1 Meter breit. Das Etikett bedeckt nur einen Teil. Daneben ist die Dose nackt, dort steht ein Fragezeichen."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Das Etikett ist zu schmal. Darum klebt der Professor selbst in der Lücke.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="filmecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Film noch mal ansehen" title="Film noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Professor Daumen klebt ein Etikett um eine riesige Dose. Am Ende der Lektion rechnest du aus, wie breit es sein muss.</p>
+<p class="nur-film">Und das Zelt? Es kommt gleich danach. Du rechnest damit genauso wie mit der Dose.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Die Dose ist 1 m breit. Professor Daumen hat ein Etikett genommen, das auch 1 m breit ist. Das ist zu schmal: Es reicht nicht ganz herum.</p>
+<div class="nur-stab" id="a-t1"></div>
+<p class="neben nur-stab">In dieser Lektion rechnest du aus, wie viel Papier um eine Dose passt und wie viel in sie hineinpasst. Und du siehst, warum du bei einem Zelt genauso rechnest.</p>
+</article>
+</section>
+<section data-titel="Schieben" hidden>
+<article class="seite" id="wuerfel-1" data-aufgabe>
+<h2>Wie viele Würfel passen in die Schachtel?</h2>
+<div class="rahmen"><svg id="w1" role="img" aria-label="Eine Schachtel, 5 Zentimeter lang, 3 Zentimeter breit und 4 Zentimeter hoch. Unten liegt eine Schicht aus kleinen Würfeln."></svg></div>
+<p>Jeder kleine Würfel ist 1 cm lang, 1 cm breit und 1 cm hoch. Er ist <span class="nowrap">1 cm³</span> groß. Das spricht man „Kubikzentimeter“.</p><p>Das <strong>Volumen</strong> V sagt, wie viele cm³ in die Schachtel passen.</p><div id="a-w1"></div>
+</article>
+<article class="seite" id="schieben-1" data-aufgabe>
+<h2>Eine Fläche schieben</h2>
+<div class="rahmen"><svg id="s0" role="img" aria-label="Ein Rechteck wird gerade nach hinten geschoben. Dabei entsteht eine Schachtel."></svg></div>
+<p>Hier wird ein Rechteck gerade geschoben. Es bleibt dabei immer gleich groß. Überall, wo es war, ist danach der Körper: eine Schachtel.</p><p>So kannst du auch andere flache Figuren schieben, zum Beispiel einen Kreis oder ein Dreieck.</p>
+<div class="rahmen"><svg id="s1" role="img" aria-label="Drei Körper: eine Dose, ein Zelt und eine Eistüte. Die Eistüte ist unten spitz."></svg></div>
+<div id="a-s1"></div>
+</article>
+<article class="seite" id="schieben-2" data-aufgabe>
+<h2>Welche Fläche wurde beim Zelt geschoben?</h2>
+<div class="rahmen"><svg id="s2" role="img" aria-label="Ein liegendes Zelt. A ist der Boden, B ist das Dreieck vorne, C ist die schräge Plane."></svg></div>
+<p id="s2-text">Das Zelt entsteht, wenn du eine seiner Flächen gerade weiterschiebst. Der Boden A ist im Bild nach unten gezogen, damit du ihn siehst. Tipp unten auf A, B oder C: Das Bild zeigt, was entsteht.</p><div id="a-s2"></div><div id="a-s2h" hidden></div>
+</article>
+</section>
+<section data-titel="Volumen" hidden>
+<article class="seite" id="volumen-1" data-aufgabe>
+<h2>Wie groß ist das Dreieck vorne?</h2>
+<div class="rahmen"><svg id="v1" role="img" aria-label="Das Dreieck vom Zelt, von vorne. Es ist 6 Meter breit, die Dreieckshöhe ist 4 Meter. Außen herum ist ein Rechteck gestrichelt."></svg></div>
+<p>Das ist das Zelt genau von vorne. <strong class="a">Grundfläche G</strong> heißt die Fläche, die geschoben wird, auch wenn sie vorne steht. Hier ist es das Dreieck. Um das Dreieck ist ein Rechteck gestrichelt.</p><div id="a-v1"></div>
+</article>
+<article class="seite" id="volumen-2" data-aufgabe>
+<h2>Wie viel Luft ist im Zelt?</h2>
+<div class="rahmen"><svg id="v2" role="img" aria-label="Das Zelt ist in Scheiben geschnitten, jede ist 1 Meter dick. Eine Scheibe ist nach oben herausgezogen. Das ganze Zelt ist 10 Meter lang. Die Grundfläche ist 12 Quadratmeter groß."></svg></div>
+<p>Wir schneiden das Zelt in Scheiben wie ein Brot. Jede Scheibe ist 1 m dick, eine ist herausgezogen. Das Dreieck ist 12 m² groß. In eine Scheibe passen darum <span class="nowrap">12 m³</span> Luft.</p><p class="neben">1 m³ ist ein Würfel, 1 m lang, 1 m breit und 1 m hoch. Das spricht man „Kubikmeter“.</p><div id="a-v2"></div>
+</article>
+<article class="seite" id="volumen-3">
+<h2>So steht es im Heft: Prisma</h2>
+<div class="rahmen"><svg id="v3" role="img" aria-label="Eine liegende Schachtel mit einem Dreieck vorne. Das Dreieck ist 6 Zentimeter breit, die Dreieckshöhe ist 5 Zentimeter. Die Schachtel ist 20 Zentimeter lang."></svg></div>
+<div class="merke satz"><p>V = <span class="a">G</span> · <span class="h">h</span></p></div><p><strong class="a">G</strong> ist die Grundfläche: Sie wird geschoben.<br><strong class="h">h</strong> ist die Körperhöhe: So weit wird sie geschoben.</p><p>Ein <strong>Prisma</strong> ist ein Körper, der entsteht, wenn du eine Figur mit Ecken gerade schiebst. Eine Schachtel hat diese Form. Wie groß ist ihr Volumen?</p><div class="tafel" id="heft-v"></div>
+</article>
+<article class="seite" id="volumen-4" data-aufgabe>
+<h2>Wie viel Platz ist unter dem Dach?</h2>
+<div class="rahmen"><svg id="v4" role="img" aria-label="Ein Haus. Der Dachboden hat vorne ein Dreieck, 10 Meter breit, die Dreieckshöhe ist 3 Meter. Das Haus ist 12 Meter lang."></svg></div>
+<p>Der Dachboden ist ein Prisma. Vorne ist er ein Dreieck, 10 m breit und 3 m hoch. Das Haus ist 12 m lang.</p><div id="a-v4"></div>
+</article>
+</section>
+<section data-titel="Zylinder" hidden>
+<article class="seite" id="zylinder-1" data-aufgabe>
+<h2>Und bei der Dose?</h2>
+<div class="rahmen"><svg id="z1" role="img" aria-label="Eine Dose. Der Radius ist 3 Zentimeter, die Körperhöhe 10 Zentimeter. Das Volumen ist gesucht."></svg></div>
+<p>Auch die Dose entsteht durch Schieben. Darum gilt wieder V = G · h. Der Radius ist 3 cm, die Körperhöhe 10 cm.</p><div id="a-z1"></div>
+</article>
+<article class="seite" id="zylinder-2">
+<h2>So steht es im Heft: Zylinder</h2>
+<div class="rahmen"><svg id="z2" role="img" aria-label="Dieselbe Dose. Radius 3 Zentimeter, Körperhöhe 10 Zentimeter."></svg></div>
+<div class="merke satz"><p>V = <span class="a">π · r²</span> · <span class="h">h</span></p></div><div class="tafel" id="heft-z"></div><p class="neben">Kennst du nur den Durchmesser? Dann halbiere ihn zuerst.</p>
+</article>
+<article class="seite" id="zylinder-3" data-aufgabe>
+<h2>Wie viel passt in das Glas?</h2>
+<div class="rahmen"><svg id="z3" role="img" aria-label="Ein rundes Glas. Innen ist der Radius 4 Zentimeter, die Höhe 12 Zentimeter."></svg></div>
+<p>Das Glas ist oben und unten gleich weit. Innen ist der Radius 4 cm, die Körperhöhe 12 cm. Du füllst es bis zum Rand.</p><div id="a-z3"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+<article class="seite" id="doppelt-1" data-aufgabe>
+<h2>Doppelt so hoch oder doppelter Radius?</h2>
+<div class="rahmen"><svg id="d1" role="img" aria-label="Drei runde Gläser. Das kleine: Radius 5, Höhe 10 Zentimeter. Das hohe: Radius 5, Höhe 20. Das breite: Radius 10, Höhe 10."></svg></div>
+<p>Das hohe Glas ist doppelt so hoch wie das kleine und gleich weit. Darum passt das kleine 2-mal hinein. Das breite Glas ist so hoch wie das kleine, hat aber den doppelten Radius.</p><div id="a-d1"></div>
+</article>
+</section>
+<section data-titel="Liter" hidden>
+<article class="seite" id="liter-1" data-aufgabe>
+<h2>Wie viel ist ein Liter?</h2>
+<div class="rahmen"><svg id="l1" role="img" aria-label="Ein großer Würfel, 10 Zentimeter lang, breit und hoch. In der Ecke liegt ein kleiner Würfel mit 1 Zentimeter Kante."></svg></div>
+<p>Dieser große Würfel ist innen 10 cm lang, 10 cm breit und 10 cm hoch. Genau <strong>1 Liter</strong> Wasser passt hinein.</p><div id="a-l1"></div>
+</article>
+<article class="seite" id="rueck-1">
+<h2>So steht es im Heft: Höhe gesucht</h2>
+<div class="rahmen"><svg id="r1" role="img" aria-label="Ein runder Topf. Der Radius ist 10 Zentimeter, das Volumen 2512 Kubikzentimeter. Die Körperhöhe ist gesucht."></svg></div>
+<p>In einen runden Topf passen 2512 cm³. Innen ist der Radius 10 cm. Wie hoch ist der Topf innen?</p><div class="tafel" id="heft-r"></div><p>Wie viel Liter sind das? 1000 cm³ sind 1 Liter. In den Topf passen 2512 cm³, also ungefähr 2,5 Liter.</p>
+</article>
+<article class="seite" id="rueck-2" data-aufgabe>
+<h2>Wie hoch muss die Kanne sein?</h2>
+<div class="rahmen"><svg id="r2" role="img" aria-label="Eine runde Kanne. Der Radius ist 5 Zentimeter, das Volumen 1000 Kubikzentimeter. Die Körperhöhe ist gesucht."></svg></div>
+<p>In eine runde Kanne soll genau 1 Liter passen, also 1000 cm³. Sie ist oben und unten gleich weit. Innen ist der Radius 5 cm.</p><div id="a-r2"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+<section data-titel="Oberfläche" hidden>
+<article class="seite" id="mantel-1" data-aufgabe>
+<h2>Wie viel Papier ist das Etikett?</h2>
+<div class="rahmen"><svg id="m1" class="hell" role="img" aria-label="Eine Dose mit Etikett. Der Radius ist 5 Zentimeter, die Körperhöhe 10 Zentimeter."></svg></div>
+<p id="m1-text">Der Radius der Dose ist 5 cm, die Körperhöhe 10 cm. Das Etikett geht genau einmal herum und ist so hoch wie die Dose. Du schneidest es senkrecht auf und legst es flach hin. Dann ist es ein Rechteck.</p><div id="a-m1"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+<article class="seite" id="ober-1">
+<h2>So steht es im Heft: Oberfläche</h2>
+<div class="rahmen"><svg id="o1" role="img" aria-label="Eine aufgeklappte Dose: zwei Kreise und dazwischen ein Rechteck. Der Radius ist 3 Zentimeter, die Körperhöhe 10 Zentimeter."></svg></div>
+<p>Diese Dose ist aufgeklappt. Ihr Radius ist 3 cm, ihre Körperhöhe 10 cm.</p><p>Die ganze Außenhaut heißt <strong>Oberfläche O</strong>. Das sind Boden, Deckel und das Rechteck außen herum. Dieses Rechteck heißt <strong class="u">Mantel M</strong>.</p><div class="merke satz"><p>O = 2 · <span class="a">G</span> + <span class="u">M</span></p></div><div class="tafel" id="heft-o"></div><p class="neben">Beim Zelt gilt das auch: G ist das Dreieck, vorne und hinten. Der Mantel sind dann drei Rechtecke, nämlich zwei Planen und der Boden.</p>
+</article>
+<article class="seite" id="ober-2" data-aufgabe>
+<h2>Wie viel Blech braucht die Keksdose?</h2>
+<div class="rahmen"><svg id="o2" role="img" aria-label="Eine flache runde Keksdose. Der Radius ist 10 Zentimeter, die Körperhöhe 8 Zentimeter."></svg></div>
+<p id="o2-text">Eine runde Keksdose hat Boden, Deckel und Mantel aus Blech. Der Radius ist 10 cm, die Körperhöhe 8 cm.</p><div id="a-o2"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+<p class="neben" id="ueb-pi">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Ein liegendes Zelt. Das Dreieck vorne ist 4 Meter breit, die Dreieckshöhe ist 3 Meter. Das Zelt ist 5 Meter lang."></svg></div>
+<p>Ein Zelt ist vorne 4 m breit und 3 m hoch. Es ist 5 m lang. Der Professor rechnet aus, wie viele Kubikmeter Luft hineinpassen.</p><p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p><ol id="zeilen"></ol><p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie viel Luft passt wirklich in das Zelt?</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Dasselbe Zelt: vorne 4 Meter breit, die Dreieckshöhe ist 3 Meter, 5 Meter lang."></svg></div>
+<p>Das Zelt ist vorne 4 m breit und 3 m hoch. Es ist 5 m lang. Der Professor hat 60 m³ ausgerechnet. Das ist falsch. Rechne du es richtig.</p><div id="a-erwisch"></div>
+</article>
+</section>
+<section data-titel="Dose" hidden>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Wie breit muss das Etikett sein?</h2>
+<div class="rahmen"><svg id="x1" class="hell" role="img" aria-label="Die riesige Dose. Sie ist 1 Meter breit. Das Etikett ist zu schmal. Ein Pfeil geht einmal ganz um die Dose, seine Länge ist gesucht."></svg></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p>Das Etikett von Professor Daumen ist zu schmal. Das richtige soll genau einmal um die Dose reichen. Die Dose hat einen Durchmesser von 1 m.</p>
+<div id="a-ende"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+<div id="ende-merke" hidden><p>Was haben Dose und Zelt gemeinsam? Beide entstehen, wenn du eine Fläche gerade schiebst. Darum rechnest du bei beiden gleich:</p>
+<p class="kern"><span class="nowrap">V = <span class="a">G</span> · <span class="h">h</span></span><br><span class="nowrap">O = 2 · <span class="a">G</span> + <span class="u">M</span></span></p>
+<p>Such immer zuerst die Fläche, die geschoben wurde. Sie liegt nicht immer unten.</p></div>
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=c06166b1de"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/zylinder.js?v=d0908750a4"></script>
+</body>
+</html>
