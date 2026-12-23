@@ -216,7 +216,10 @@ $("winkel").oninput();
 
 /* ---------- 3 Namen und Regel ---------- */
 const NAMEN = { a: 5, b: 3.4, dreh: 205, ecken: ["P", "Q", "R"], farbig: false };
-dreieck($("n1"), NAMEN); dreieck($("n2"), { a: 4, b: 3, text: ["Kathete", "Kathete", "Hypotenuse"], hoehe: 400 });
+dreieck($("n1"), NAMEN); dreieck($("n2"), { a: 4, b: 3, text: ["Kathete", "Kathete", "Hypotenuse"], hoehe: 420 }); $("n2").setAttribute("viewBox", "0 30 720 425");
+// groß der Buchstabe aus dem Satz, klein darunter der Fachname
+$("n2").querySelectorAll("[data-kante]").forEach((s, i) => { const x = +s.getAttribute("x") + (i === 2 ? 34 : 0), name = s.textContent, y = +s.getAttribute("y") + [2, -14, -28][i];
+  s.setAttribute("y", y); s.replaceChildren(el("tspan", { x }, "abc"[i]), el("tspan", { x, dy: 34 }, name)); s.firstChild.style.fontSize = "44px"; });
 /* Nach der Antwort: Die Namen fliegen aus der Mitte an ihre Seite, die Seite blinkt dabei. Erst die Hypotenuse, dann die Katheten. */
 function benennen(svg) {
   dreieck(svg, { ...NAMEN, farbig: true, text: ["Kathete", "Kathete", "Hypotenuse"] }); if (ruhig) return;
@@ -256,11 +259,11 @@ aufgabe($("a-r4"), { frage: "Wie lang ist x?", einheit: "cm", wert: 12,
   sonst: "Probier aus: Deine Zahl mal sich selbst muss 144 ergeben.", hilfen: ["Welche Zahl mal sich selbst ergibt 144?", "11 · 11 = 121, das ist zu wenig. 13 · 13 = 169, das ist zu viel.", "12 · 12 = 144."] });
 dreieck($("r5"), { ...R1, text: ["8 cm", "6 cm", "x"], hoehe: 320 }); dreieck($("r6"), { ...R2, text: ["5 cm", "x", "13 cm"], hoehe: 320 });
 $("heft-1").innerHTML = heftSchritte([
-  ["x liegt gegenüber vom rechten Winkel, ist also die Hypotenuse. x² steht darum allein.", "x² = 8² + 6²"],
-  ["Rechne die Quadrate aus: 8 · 8 und 6 · 6.", "x² = 64 + 36"], ["Zähl zusammen.", "x² = 100"], ["Welche Zahl mal sich selbst ergibt 100? Das ist die Wurzel.", "x = √100 = 10"]]);
+  ["x liegt gegenüber vom rechten Winkel, ist also die Hypotenuse. x² steht darum allein.", "8² + 6² = x²"],
+  ["Rechne die Quadrate aus: 8 · 8 und 6 · 6.", "64 + 36 = x²"], ["Zähl zusammen.", "100 = x²"], ["Welche Zahl mal sich selbst ergibt 100? Das ist die Wurzel.", "x = √100 = 10"]]);
 $("heft-2").innerHTML = heftSchritte([
-  ["13 cm liegt gegenüber vom rechten Winkel, ist also die Hypotenuse. 13² steht darum allein.", "13² = 5² + x²"],
-  ["Rechne die Quadrate aus: 13 · 13 und 5 · 5.", "169 = 25 + x²"], ["Bei x² steht noch „25 +“. Zieh links und rechts vom Gleichheitszeichen 25 ab.", "144 = x²"], ["Welche Zahl mal sich selbst ergibt 144? Das ist die Wurzel.", "x = √144 = 12"]]);
+  ["13 cm liegt gegenüber vom rechten Winkel, ist also die Hypotenuse. 13² steht darum allein.", "5² + x² = 13²"],
+  ["Rechne die Quadrate aus: 13 · 13 und 5 · 5.", "25 + x² = 169"], ["Bei x² steht noch „25 +“. Zieh links und rechts vom Gleichheitszeichen 25 ab.", "x² = 144"], ["Welche Zahl mal sich selbst ergibt 144? Das ist die Wurzel.", "x = √144 = 12"]]);
 
 /* ---------- 5 Im Alltag ---------- */
 wiese($("w1"), {}); wiese($("w2"), { quer: "150 m" });

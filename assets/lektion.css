@@ -105,6 +105,7 @@ button[data-symbol],.eingabe button{display:inline-flex;align-items:center;justi
 .fragen{padding-left:2.4rem;font-weight:700}.fragen li+li{margin-top:.6rem}
 .hin{color:var(--klein);font-weight:700}.rueck{color:var(--gross);font-weight:700}
 .rechnung{font-size:1.35rem;margin:.5rem 0;white-space:normal}
+.merke.satz{font-size:1.9rem;text-align:center}
 .merke p{margin:.2rem 0}
 .merke{font-size:1.35rem;line-height:1.35;font-weight:700;padding:.8rem 1rem;margin:.8rem 0}
 .zurueck{margin:2rem 0 0}.zurueck button{border:0;background:none;padding-left:0;color:var(--leise)}
