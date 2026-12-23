@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheitelpunktform einfach erklärt: den Scheitel finden</title>
+<meta name="description" content="Scheitelpunktform verstehen: Scheitel einer Parabel finden, quadratische Ergänzung mit Bildern, höchster und tiefster Punkt. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/scheitel/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Den Scheitel finden: Wo ist der höchste Punkt?">
+<meta property="og:description" content="Scheitelpunktform verstehen: Scheitel einer Parabel finden, quadratische Ergänzung mit Bildern, höchster und tiefster Punkt. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/scheitel/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=5ae3ce39d3">
+<link rel="stylesheet" href="../assets/scheitel.css?v=cafb034f57">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Wie hängt das zusammen?","item":"https://mathe.herrseibert.de/zusammenhaenge/"},{"@type":"ListItem","position":3,"name":"Den Scheitel finden","item":"https://mathe.herrseibert.de/scheitel/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../zusammenhaenge/">Wie hängt das zusammen?</a></li><li><a href="./" id="pfad-lektion">Den Scheitel finden</a></li><li aria-current="page" id="pfad-hier">Der Wasserstrahl</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+<main>
+<section data-titel="Der Wasserstrahl" hidden>
+<article class="seite film" id="strahl-1" data-aufgabe>
+<h1>Wo ist der höchste Punkt?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="l1" class="nur-stab" role="img" aria-label="Ein Wasserstrahl kommt links aus einem Schlauch, steigt im Bogen nach oben und fällt wieder. Am Boden sind drei Stellen markiert: A, B und C. Rechts steht Professor Daumen, er ist nass."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Bei 2 m trifft ihn das Wasser.<strong>Wo ist der Strahl am höchsten?</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Der Professor will trocken unter dem Wasserstrahl stehen. Unter dem höchsten Punkt hat er am meisten Platz.</p>
+<p class="nur-film">In der Gleichung ist x der Abstand vom Schlauch und y die Höhe vom Wasser, beides in Metern.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Der Professor wollte trocken unter dem höchsten Punkt stehen. In der Gleichung hat er <span class="nowrap">+ 2x</span> gelesen und sich bei 2 m hingestellt. Dort hat ihn das Wasser getroffen. x ist der Abstand vom Schlauch, y die Höhe vom Wasser, beides in Metern.</p>
+<div id="a-film" class="nur-stab"></div>
+</article>
+</section>
+
+<section data-titel="Die Mitte" hidden>
+<article class="seite" id="mitte-1" data-aufgabe>
+<h2>Zwei gleich hohe Punkte</h2>
+<div class="rahmen"><svg id="m1" role="img" aria-label="Koordinatensystem mit einer nach oben offenen Parabel. Der untere Teil ist verdeckt. Zu sehen sind die Punkte A(3|6) und B(7|6)."></svg></div>
+<p>Erst üben wir an einer Parabel, die nach oben offen ist. A und B liegen darauf, beide 6 hoch. Der untere Teil der Parabel ist verdeckt. Dort liegt der Scheitel, hier der tiefste Punkt.</p>
+<div id="a-mitte"></div>
+</article>
+<article class="seite" id="mitte-2" data-aufgabe>
+<h2>Und wenn du nur die Gleichung hast?</h2>
+<div class="rahmen"><svg id="m2" role="img" aria-label="Tabelle. x: −6, −5, −4, −3, −2, −1, 0. y: 5, 0, drei fehlende Werte, 0, 5."></svg></div>
+<p class="kern gleichung">y = x² + 6x + 5</p>
+<p>Hier sieht man den Scheitel nicht. Eine Tabelle hilft. Beispiel für <span class="nowrap">x = −1</span>: <span class="nowrap">(−1)² + 6 · (−1) + 5</span> <span class="nowrap">= 1 − 6 + 5 = 0.</span> Die Werte bei „…“ brauchst du für die erste Frage nicht.</p>
+<div id="a-tab"></div>
+</article>
+</section>
+
+<section data-titel="Die Ecke" hidden>
+<article class="seite" id="ecke-1" data-aufgabe>
+<h2>Fast ein Quadrat</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Ein Quadrat mit der Seite x. Rechts und oben liegt je ein Streifen, 3 breit und x lang. In der Ecke fehlt ein Stück. Daneben liegen fünf kleine Quadrate."></svg></div>
+<p>Schneller als mit einer Tabelle geht es mit einem Bild von <span class="nowrap"><span class="t1">x²</span> + <span class="t3">6x</span> + 5.</span> x ist irgendeine Länge. <span class="t3">6x</span> liegt als zwei Streifen da, jeder 3 breit. Die 5 sind fünf kleine Quadrate, jedes 1 lang und 1 breit.</p>
+<div id="a-ecke"></div>
+</article>
+<article class="seite" id="ecke-2" data-aufgabe>
+<h2>Die Ecke ist aber gar nicht da</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Das Quadrat mit der Seite x + 3 ist voll, die lila Ecke besteht aus 9 kleinen Quadraten. Daneben liegen fünf kleine Quadrate."></svg></div>
+<p class="kern luecken" id="z-ecke"></p>
+<p>Mit der Ecke 9 wird aus <span class="nowrap">x² + 6x</span> das Quadrat <span class="nowrap">(x + 3)².</span> In der Gleichung steht aber keine 9. Für jedes x soll dasselbe y herauskommen wie vorher.</p>
+<div id="a-weg"></div>
+</article>
+<article class="seite" id="ecke-3" data-aufgabe>
+<h2>Links oder rechts?</h2>
+<div class="rahmen"><svg id="e3" role="img" aria-label="Koordinatensystem mit zwei gleichen Parabeln, beide 4 unter der x-Achse. Der Scheitel von A liegt 3 links, der von B 3 rechts von der y-Achse."></svg></div>
+<p class="kern gleichung">y = (x + 3)² − 4</p>
+<p>Das ist <span class="nowrap">y = x² + 6x + 5</span> in der neuen Form. Hinten steht − 4, weil <span class="nowrap">−9 + 5 = −4</span> ist. Die Gleichung gehört zu einer der beiden Parabeln. Am tiefsten ist y dort, wo die Klammer 0 ist. Kleiner als 0 wird ein Quadrat nie.</p>
+<div id="a-seite"></div>
+</article>
+</section>
+
+<section data-titel="Scheitelform" hidden>
+<article class="seite" id="regel-1">
+<h2>Ergänzen, bis es ein Quadrat ist</h2>
+<div class="rahmen"><svg id="r1" role="img" aria-label="Aus x² und zwei Streifen wird mit der Ecke ein Quadrat. In die Ecke passen 9 kleine Quadrate. Nur 5 sind da, 4 fehlen."></svg></div>
+<div class="merke"><p class="rechnung-gross"><span>y = <span class="t1">x²</span> + <span class="t3">6x</span> + 5</span><span>y = <span class="t1">x²</span> + <span class="t3">6x</span> <span class="t2">+ 9 − 9</span> + 5</span><span>y = (x + 3)² <span class="t2">− 9</span> + 5</span><span>y = (x + 3)² − 4</span></p></div>
+<p class="kern">Die Ecke: die Zahl vor dem x halbieren, dann hoch 2.</p>
+<p>Das heißt <strong>quadratische Ergänzung</strong>, weil du ein Stück ergänzt, bis ein Quadrat da ist. Heraus kommt die Scheitelform <span class="nowrap">y = a · (x − d)² + e</span> mit dem Scheitel <span class="nowrap">S(d|e).</span> a ist die Zahl vor x². Hier ist <span class="nowrap">a = 1,</span> <span class="nowrap">d = −3</span> und <span class="nowrap">e = −4,</span> also <span class="nowrap">S(−3|−4).</span></p>
+</article>
+<article class="seite" id="heft-seite">
+<h2>So steht es im Heft: <span class="nowrap">y = x² + 8x + 10</span></h2>
+<div class="rahmen"><svg id="h1" role="img" aria-label="Ein Quadrat mit der Seite x + 4. Die Felder heißen x², 4x, 4x und 16. Daneben steht + 10."></svg></div>
+<div class="tafel" id="heft-1"></div>
+</article>
+<article class="seite" id="selbst-1" data-aufgabe>
+<h2>Finde den Scheitel</h2>
+<div class="rahmen"><svg id="s1" role="img" aria-label="Ein Quadrat mit der Seite x, dazu zwei blaue Streifen. In der Ecke fehlt ein Stück. Daneben steht + 28."></svg></div>
+<p class="kern luecken" id="z-s1"></p>
+<p>Die beiden blauen Streifen sind gleich breit und zusammen <span class="nowrap">10x</span> groß.</p>
+<div id="a-s1"></div>
+</article>
+<article class="seite" id="selbst-2" data-aufgabe>
+<h2>Mit Minus vor dem x</h2>
+<div class="rahmen"><svg id="s2" role="img" aria-label="Ein Quadrat mit der Seite x. Rechts und oben liegt je ein Streifen, x lang und 7 breit. Beide Streifen liegen in der lila Ecke übereinander. Übrig bleibt (x − 7)²."></svg></div>
+<p class="kern luecken" id="z-s2"></p>
+<p>Vom Quadrat x² nehmen wir zwei Streifen <strong>weg</strong>, zusammen <span class="nowrap">14x.</span> Jeder ist x lang und 7 breit. Die lila Ecke steckt in beiden. Sie ist also einmal zu viel weg und kommt wieder dazu.</p>
+<p>Das kennst du von der 2. binomischen Formel: <span class="nowrap">(a − b)² = a² − 2ab + b².</span></p>
+<div id="a-s2"></div>
+</article>
+</section>
+
+<section data-titel="Zahl vor x²" hidden>
+<article class="seite" id="zwei-1" data-aufgabe>
+<h2>Eine 2 vor x²</h2>
+<div class="rahmen"><svg id="z1" role="img" aria-label="Zweimal dasselbe Bild nebeneinander: x² mit zwei Streifen, jeder 3 breit. In jeder Ecke fehlt ein Stück. Daneben steht + 5."></svg></div>
+<p class="kern luecken">y = 2x² + 12x + 5</p>
+<p>Zuerst klammern wir die 2 aus, nur bei den Teilen mit x: <span class="nowrap">2x² + 12x = 2 · (x² + 6x).</span> Die Fläche <span class="nowrap">x² + 6x</span> liegt also zweimal da. Die + 5 bleibt hinten stehen.</p>
+<p class="kern luecken" id="z-zwei"></p>
+<div id="a-zwei"></div>
+</article>
+<article class="seite" id="heft-seite-2">
+<h2>So steht es im Heft: <span class="nowrap">y = 3x² − 18x + 22</span></h2>
+<div class="rahmen"><svg id="h2" role="img" aria-label="Parabel, nach oben offen und schmaler als die Normalparabel. Ihr Scheitel ist S(3|−5)."></svg></div>
+<div class="tafel" id="heft-2"></div>
+</article>
+<article class="seite" id="hoch-1" data-aufgabe>
+<h2>Höchster oder tiefster Punkt?</h2>
+<div class="rahmen"><svg id="o1" role="img" aria-label="Koordinatensystem mit der Parabel y = x², gepunktet. Darunter ist der Punkt (1|−1) von y = −x² eingezeichnet."></svg></div>
+<p>Was macht ein Minus vor x²? Rechne mit <span class="nowrap"><strong>y = −x²</strong>:</span> zuerst hoch 2, dann das Minus davor. Beispiel für <span class="nowrap">x = 1:</span> <span class="nowrap">−(1 · 1) = −1.</span></p>
+<div id="a-hoch"></div>
+<div class="aufgabe" id="sorten-kasten" hidden><p>Schritt 4 von 4: Ist der Scheitel der höchste oder der tiefste Punkt? Tipp es bei jeder Gleichung an.</p><div class="sorten" id="sorten"></div><div class="antwort" id="t-sorten" role="status"></div></div>
+</article>
+<article class="seite" id="minus-1" data-aufgabe>
+<h2>Ein Minus vor x²</h2>
+<div class="rahmen"><svg id="n1" role="img" aria-label="Koordinatensystem mit einer nach unten offenen Parabel. Der obere Teil ist verdeckt."></svg></div>
+<p class="kern luecken" id="z-minus"></p>
+<p>Die Parabel ist nach unten offen. Der höchste Punkt ist verdeckt. Um ihn zu finden, klammere zuerst −1 aus. Denn −x² ist dasselbe wie <span class="nowrap">−1 · x².</span></p>
+<div id="a-minus"></div>
+</article>
+<article class="seite" id="zurueck-1" data-aufgabe>
+<h2>Der Rückweg: Klammer auflösen</h2>
+<div class="rahmen"><svg id="k1" role="img" aria-label="Parabel mit dem Scheitel S(1|−3). Gesucht ist, wo sie die y-Achse trifft."></svg></div>
+<p class="kern luecken" id="z-rueck"></p>
+<p>Ohne Klammer siehst du an der letzten Zahl, wo die Parabel die y-Achse trifft (lila Kreis). Zuerst das Quadrat: <span class="nowrap">(x − 1)² = x² − 2x + 1.</span></p>
+<div id="a-rueck"></div>
+</article>
+</section>
+
+<section data-titel="Alltag" hidden>
+<article class="seite" id="ball-1" data-aufgabe>
+<h2>Wie hoch fliegt der Volleyball?</h2>
+<div class="rahmen"><svg id="b1" role="img" aria-label="Links ein Volleyball, der senkrecht nach oben fliegt. Rechts die Höhe im Lauf der Zeit als Kurve. Der höchste Teil ist verdeckt."></svg></div>
+<p class="kern luecken" id="z-ball"></p>
+<p>Du schlägst einen Volleyball senkrecht nach oben, aus 2 m Höhe. x ist die Zeit in Sekunden, y die Höhe in Metern. Die Kurve ist nicht der Weg vom Ball: Nach rechts läuft die Zeit.</p>
+<div id="a-ball"></div>
+</article>
+<article class="seite" id="zaun-1" data-aufgabe>
+<h2>20 m Zaun für die Hühner</h2>
+<div class="rahmen"><svg id="w1" role="img" aria-label="Ein Rechteck aus Zaun von oben, darin zwei Hühner. Die linke Seite ist x Meter lang, die untere Seite ist gesucht."></svg></div>
+<p>Die Hühner sollen möglichst viel Platz haben. Du hast 20 m Zaun und baust daraus ein Rechteck. Der ganze Zaun wird gebraucht. Die linke Seite ist x Meter lang, die rechte auch.</p>
+<div id="a-seiten"></div>
+</article>
+<article class="seite" id="zaun-2" data-aufgabe>
+<h2>Bei welchem x haben die Hühner am meisten Platz?</h2>
+<div class="rahmen"><svg id="w2" role="img" aria-label="Koordinatensystem. Nach rechts die Seite x in Metern, nach oben die Fläche in Quadratmetern. Die Kurve ist eine nach unten offene Parabel, der obere Teil ist verdeckt."></svg></div>
+<p class="kern luecken">y = −x² + 10x</p>
+<p>Das ist die Fläche vom Rechteck aus 20 m Zaun: <span class="nowrap">x · (10 − x) = 10x − x².</span> x ist eine Seite in Metern, y die Fläche in Quadratmetern.</p>
+<div id="a-zaun"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="f1" role="img" aria-label="Zeichnung vom Professor: eine nach oben offene Parabel mit dem Scheitel S(1|4)."></svg></div>
+<p>Der Professor sucht den Scheitel von <span class="nowrap"><strong>y = 3x² − 6x + 5</strong>.</span> Das Bild hat er selbst gezeichnet. Es ist falsch.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wo liegt der Scheitel wirklich?</h2>
+<div class="rahmen"><svg id="f2" role="img" aria-label="Die falsche Parabel vom Professor mit dem Scheitel S(1|4), durchgestrichen."></svg></div>
+<p>Der Professor hat für <span class="nowrap">y = 3x² − 6x + 5</span> den Scheitel <span class="nowrap">S(1|4)</span> ausgerechnet. Das ist falsch, und auch sein Bild ist falsch. Bis hierhin stimmt seine Rechnung:</p>
+<p class="kern luecken">y = 3 · (x² − 2x + 1 − 1) + 5</p>
+<div id="a-erwisch"></div>
+</article>
+<article class="seite" id="ende" data-aufgabe>
+<h2 id="ende-titel">Wo ist der Strahl am höchsten?</h2>
+<div class="rahmen szene"><div class="bild"><svg id="sz" role="img" aria-label="Der Wasserschlauch ist noch aus. Professor Daumen steht rechts und wartet. Gesucht sind die Stelle und die Höhe vom höchsten Punkt."></svg></div><p class="blase" id="blase-ende" role="status" hidden></p></div>
+<p class="kern gleichung">y = −x² + 2x + 1</p>
+<p>So fliegt das Wasser. x ist der Abstand vom Schlauch, y die Höhe, beides in Metern. Der Professor ist 1,80 m groß. Er will genau unter dem höchsten Punkt stehen, dort hat er am meisten Platz.</p>
+<div id="a-ende"></div>
+<div id="ende-rest" hidden><p class="kern">Den Scheitel siehst du nicht in jeder Gleichung. Du kannst sie aber so umformen, dass du ihn siehst.</p>
+<p class="neben"><a href="../zusammenhaenge/">Zurück zu Wie hängt das zusammen?</a></p></div>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=c06166b1de"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/scheitel.js?v=a4a20d03a1"></script>
+</body>
+</html>
