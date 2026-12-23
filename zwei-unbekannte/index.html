@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zwei Unbekannte: Gleichungssysteme einfach erklärt</title>
+<meta name="description" content="Lineare Gleichungssysteme verstehen: abziehen, verdoppeln, einsetzen, gleichsetzen. Mit Bildern, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/zwei-unbekannte/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Zwei Unbekannte: Wie findet man zwei Zahlen auf einmal?">
+<meta property="og:description" content="Lineare Gleichungssysteme verstehen: abziehen, verdoppeln, einsetzen, gleichsetzen. Mit Bildern, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/zwei-unbekannte/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=5ae3ce39d3">
+<link rel="stylesheet" href="../assets/zwei-unbekannte.css?v=cc25f1a991">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Das Unbekannte","item":"https://mathe.herrseibert.de/unbekannte/"},{"@type":"ListItem","position":3,"name":"Zwei Unbekannte","item":"https://mathe.herrseibert.de/zwei-unbekannte/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../unbekannte/">Das Unbekannte</a></li><li><a href="./" id="pfad-lektion">Zwei Unbekannte</a></li><li aria-current="page" id="pfad-hier">Zwei Zettel</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Zwei Zettel" hidden>
+<article class="seite film" id="eis-1" data-aufgabe>
+<h1>Wie findet man zwei Zahlen auf einmal?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="e1" class="nur-stab" role="img"></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Der Professor weiß nicht, was ein Eis und was eine Limo kostet.<strong>Finde beide Preise!</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Das Preisschild ist in der Sonne verblasst. Der Professor hat nur zwei Kassenzettel.</p>
+<p class="nur-stab">Der Professor will wissen, was ein Eis und was eine Limo kostet. Auf seinen Kassenzetteln steht nur, was alles zusammen kostet. Das ist der erste Zettel. Beide Eis kosten gleich viel.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Stell Preise ein, die zu diesem Zettel passen. Finde zwei verschiedene Möglichkeiten.</p>
+<div class="nur-stab" id="steller"></div>
+<div id="steller-text" class="nur-stab" role="status"></div>
+</article>
+<article class="seite" id="eis-2" data-aufgabe>
+<h2>Was ist auf Zettel I mehr als auf Zettel II?</h2>
+<div class="rahmen"><svg id="e2" role="img"></svg></div>
+<p>Zettel I allein verrät die beiden Preise nicht, denn mehrere Möglichkeiten passen. Zum Glück hat der Professor noch einen zweiten. Ein Eis kostet auf beiden Zetteln gleich viel, eine Limo auch.</p>
+<div id="a-unterschied"></div>
+</article>
+<article class="seite" id="eis-3" data-aufgabe>
+<h2>Was kostet ein Eis, was kostet eine Limo?</h2>
+<div class="rahmen"><svg id="e3" role="img"></svg></div>
+<p>Auf Zettel I ist genau ein Eis mehr als auf Zettel II. Sonst steht auf beiden dasselbe. Ein Eis kostet auf beiden Zetteln gleich viel, eine Limo auch.</p>
+<div id="a-preise"></div>
+</article>
+</section>
+
+<section data-titel="x und y" hidden>
+<article class="seite" id="name-1" data-aufgabe>
+<h2>Die zwei Preise bekommen Namen.</h2>
+<div class="rahmen"><svg id="n1" role="img"></svg></div>
+<p>Bei diesen zwei Zetteln hast du die Preise schnell gesehen. Bei schwereren Zetteln geht das nicht mehr. Dann hilft Rechnen mit Gleichungen. Für jede unbekannte Zahl steht darin ein Buchstabe.</p>
+<p>Beim Eis suchst du die Zahl <b class="x">x</b>, bei der Limo die Zahl <b class="y">y</b>.</p>
+<div id="a-name"></div>
+</article>
+<article class="seite" id="name-2" data-aufgabe>
+<h2>Zu einer Gleichung passen viele Preise.</h2>
+<div class="rahmen"><svg id="n2" role="img"></svg></div>
+<p><b class="x">x</b> ist der Preis von einem Eis in Euro, <b class="y">y</b> der Preis von einer Limo in Euro. Auf Zettel I kosten 2 Eis und 1 Limo zusammen 7 €. Als Gleichung:</p>
+<p class="kern"><span class="nr">I</span> <span class="nowrap">2x + y = 7</span></p>
+<p>2x heißt 2 mal x. In der Tabelle stehen Preise, die zu Gleichung I passen.</p>
+<div id="a-tabelle"></div>
+</article>
+</section>
+
+<section data-titel="Abziehen" hidden>
+<article class="seite" id="ab-1" data-aufgabe>
+<h2>Darf man eine ganze Gleichung abziehen?</h2>
+<div class="rahmen"><svg id="w1" role="img"></svg></div>
+<p>x ist der Preis von einem Eis in Euro, y der Preis von einer Limo in Euro. Die Waage kennst du von den Gleichungen. Jeder blaue Block ist 1 €. Sie zeigt Zettel I: <span class="nowrap">2x + y = 7.</span></p>
+<p class="kern">Zettel II ist die zweite Gleichung: <span class="nowrap">x + y = 5</span></p>
+<div id="a-waage"></div>
+</article>
+<article class="seite" id="ab-2">
+<h2>So steht es im Heft: I − II</h2>
+<div class="rahmen"><svg id="h1" role="img" aria-label="Gleichung I: 2x + y = 7. Gleichung II: x + y = 5. I minus II: x = 2."></svg></div>
+<p>x ist der Preis von einem Eis in Euro, y der Preis von einer Limo in Euro.</p>
+<div class="merke"><p>I − II heißt: links minus links, rechts minus rechts.</p></div>
+<div class="tafel" id="heft-1"></div>
+<p>Hinter dem Strich <b class="um" style="margin:0">|</b> steht, was du als Nächstes auf beiden Seiten der Gleichung tust.</p>
+</article>
+<article class="seite" id="ab-3" data-aufgabe>
+<h2>Autoscooter: Was kostet eine Fahrt?</h2>
+<div class="rahmen"><svg id="r1" role="img"></svg></div>
+<p>Auf dem Volksfest zahlst du einmal Eintritt und dann jede Fahrt. 4 Fahrten kosten mit Eintritt 14 €. 2 Fahrten kosten mit Eintritt 8 €.</p>
+<p>x ist der Preis von einer Fahrt in Euro, y der Eintritt in Euro.</p>
+<div id="a-rummel"></div>
+</article>
+<article class="seite" id="ab-4" data-aufgabe>
+<h2>Wie fällt y hier weg?</h2>
+<div class="rahmen"><svg id="p1" role="img"></svg></div>
+<p>Hier sind x und y einfach zwei Zahlen. Beide Gleichungen gelten für dieselben zwei Zahlen. In Gleichung I steht + y, in Gleichung II steht − y.</p>
+<div id="a-plus"></div>
+<p id="plus-name" hidden>„Addieren“ heißt plusrechnen. Darum nennt man diesen Weg in der Schule <strong>Additionsverfahren</strong>. Das Abziehen gehört auch dazu.</p>
+</article>
+<article class="seite" id="ab-5" data-aufgabe>
+<h2>Vorsicht: Du ziehst ein Minus ab.</h2>
+<div class="rahmen"><svg id="m1" role="img"></svg></div>
+<p>Erst nur mit Zahlen: Ziehst du immer 1 weniger ab, kommt immer 1 mehr heraus.</p>
+<p class="kern"><span class="nowrap">3 − 1 = 2</span><br><span class="nowrap">3 − 0 = 3</span><br><span class="nowrap">3 − (−1) = 4</span></p>
+<p>Jetzt die zwei Gleichungen im Bild. Bei I − II fällt 2x weg. In II steht ein Minus vor dem&nbsp;y.</p>
+<div id="a-minus"></div>
+</article>
+</section>
+
+<section data-titel="Verdoppeln" hidden>
+<article class="seite" id="dopp-1" data-aufgabe>
+<h2>Was tun, wenn nichts wegfällt?</h2>
+<div class="rahmen"><svg id="d1" role="img"></svg></div>
+<p>Zwei Familien waren im Kino. Jedes Popcorn kostet gleich viel, jedes Wasser auch.</p>
+<p>Zieh in Gedanken Zettel II von Zettel I ab: Es bleiben 1 Popcorn und 3 Wasser für 11 €. Das sind immer noch zwei unbekannte Preise.</p>
+<div id="a-verdoppeln"></div>
+</article>
+<article class="seite" id="dopp-2">
+<h2>So steht es im Heft: II mal 2</h2>
+<div class="rahmen"><svg id="h2" role="img" aria-label="Gleichung I: 2x + 5y = 20. Gleichung II: x + 2y = 9. 2 mal II: 2x + 4y = 18. I minus 2 mal II: y = 2."></svg></div>
+<p>Im Kino kosten 2 Popcorn und 5 Wasser zusammen 20 €. 1 Popcorn und 2 Wasser kosten 9 €. x ist der Preis von einem Popcorn in Euro, y der Preis von einem Wasser in Euro.</p>
+<div class="tafel" id="heft-2"></div>
+</article>
+<article class="seite" id="dopp-3" data-aufgabe>
+<h2>Jetzt verdoppelst du.</h2>
+<div class="rahmen"><svg id="d3" role="img"></svg></div>
+<p>Gesucht sind zwei Zahlen x und y. Beide Gleichungen gelten für dieselben zwei Zahlen. In I steht 4y, in II nur 2y.</p>
+<div id="a-dopp"></div>
+</article>
+</section>
+
+<section data-titel="Einsetzen" hidden>
+<article class="seite" id="ein-1" data-aufgabe>
+<h2>Tausch die Karte um.</h2>
+<div class="rahmen"><svg id="t1" role="img"></svg></div>
+<p>Eintritt im Tierpark: 3 Kinderkarten und 1 Erwachsenenkarte kosten zusammen 30 €. Eine Erwachsenenkarte kostet doppelt so viel wie eine Kinderkarte.</p>
+<div id="a-karten"></div>
+</article>
+<article class="seite" id="ein-2">
+<h2>So steht es im Heft: einsetzen</h2>
+<div class="rahmen"><svg id="h3" role="img" aria-label="Gleichung I: y = x + 1. Gleichung II: 3x + 2y = 17. x + 1 wandert an die Stelle von y."></svg></div>
+<p>Im Tierpark hast du eine Erwachsenenkarte gegen zwei Kinderkarten getauscht. Das geht auch mit Buchstaben. x ist der Preis von einer Kinderkarte in Euro, y der Preis von einer Erwachsenenkarte in Euro.</p>
+<p>3 Kinderkarten und 1 Erwachsenenkarte kosten 30 €: <span class="nowrap">3x + y = 30.</span><br>Eine Erwachsenenkarte kostet doppelt so viel wie eine Kinderkarte: <span class="nowrap">y = 2x.</span><br>Also darfst du statt y auch 2x schreiben: <span class="nowrap">3x + 2x = 30.</span></p>
+<p class="kern">Statt y schreibst du, was y ist. Das heißt einsetzen.</p>
+<p>So geht es im Heft mit zwei neuen Zahlen x und y:</p>
+<div class="tafel" id="heft-3"></div>
+<p>In der Schule heißt das <strong>Einsetzungsverfahren</strong>.</p>
+</article>
+<article class="seite" id="ein-3" data-aufgabe>
+<h2>Jetzt setzt du ein.</h2>
+<div class="rahmen"><svg id="t3" role="img"></svg></div>
+<p>Gesucht sind zwei Zahlen x und y. Gleichung I sagt schon, was y ist.</p>
+<div id="a-ein"></div>
+</article>
+</section>
+
+<section data-titel="Zwei Geraden" hidden>
+<article class="seite" id="ger-1" data-aufgabe>
+<h2>Welcher Punkt passt zu beiden?</h2>
+<div class="rahmen"><svg id="g1" role="img"></svg></div>
+<p>Zwei Läden verleihen Fahrräder. <strong class="t3">Laden I:</strong> Startbetrag 5 €, jede Stunde 1 €. <strong class="tb">Laden II:</strong> Startbetrag 2 €, jede Stunde 2 €. x sind die Stunden, y ist der Preis in Euro.</p>
+<p class="kern"><span class="nr">I</span> <span class="nowrap">y = x + 5</span><br><span class="nr">II</span> <span class="nowrap">y = 2x + 2</span></p>
+<div id="a-punkt"></div>
+</article>
+<article class="seite" id="ger-2">
+<h2>So steht es im Heft: gleichsetzen</h2>
+<div class="rahmen"><svg id="g2" role="img" aria-label="Die Geraden y = x + 5 und y = 2x + 2 schneiden sich im Punkt (3|8)."></svg></div>
+<p>Zwei Läden verleihen Fahrräder. <strong class="t3">Laden I:</strong> Startbetrag 5 €, jede Stunde 1 €. <strong class="tb">Laden II:</strong> Startbetrag 2 €, jede Stunde 2 €. x sind die Stunden, y ist der Preis in Euro.</p>
+<p>Der <strong>Schnittpunkt</strong> ist der Punkt, an dem sich zwei Geraden treffen. Dort kosten beide Läden gleich viel. Im Bild kannst du ihn ablesen. Bei Kommazahlen wird das ungenau. Darum rechnest du ihn aus.</p>
+<div class="tafel" id="heft-4"></div>
+<p>In der Schule heißt das <strong>Gleichsetzungsverfahren</strong>.</p>
+</article>
+<article class="seite" id="ger-3" data-aufgabe>
+<h2>Zwei neue Gleichungen, zwei neue Geraden</h2>
+<div class="rahmen"><svg id="g3" role="img"></svg></div>
+<p class="kern"><span class="nr">I</span> <span class="nowrap">y = 2x + 4</span><br><span class="nr">II</span> <span class="nowrap">y = 2x + 1</span></p>
+<div id="a-parallel"></div>
+<p id="parallel-mehr" hidden>Es gibt noch einen Sonderfall: Beschreiben beide Gleichungen dieselbe Gerade, dann passt jeder Punkt darauf. Dann gibt es unendlich viele Lösungen.</p>
+</article>
+</section>
+
+<section data-titel="Im Alltag" hidden>
+<article class="seite" id="fest-1" data-aufgabe>
+<h2>Schulfest: Welche Gleichungen passen?</h2>
+<div class="rahmen"><svg id="a1" role="img"></svg></div>
+<p>Beim Schulfest wurden 40 Karten verkauft. Eine Schülerkarte kostet 2 €, eine Erwachsenenkarte 5 €. In der Kasse sind 110 € aus dem Verkauf.</p>
+<p class="kern"><span class="x">x</span> ist die Anzahl der Schülerkarten.<br><span class="y">y</span> ist die Anzahl der Erwachsenenkarten.</p>
+<div id="a-text"></div>
+</article>
+<article class="seite" id="fest-2" data-aufgabe>
+<h2>Schulfest: Wie viele von jeder Sorte?</h2>
+<div class="rahmen"><svg id="a2" role="img"></svg></div>
+<p>Beim Schulfest wurden 40 Karten verkauft. Eine Schülerkarte kostet 2 €, eine Erwachsenenkarte 5 €. In der Kasse sind 110 € aus dem Verkauf.</p>
+<p>x ist die Anzahl der Schülerkarten, y die Anzahl der Erwachsenenkarten.</p>
+<div id="a-fest"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="f1" role="img"></svg></div>
+<p>Der Professor sucht zwei Zahlen x und y. Die beiden Gleichungen im Bild stimmen. Dann rechnet er weiter.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="ende" data-aufgabe>
+<h2 id="ende-titel">Der Professor holt sich ein neues Eis.</h2>
+<div class="rahmen szene"><div class="bild"><svg id="sz" role="img"></svg></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p>Du hast es ausgerechnet: Ein Eis kostet 2 €, eine Limo 3 €. Jetzt kauft er 1 Eis und 2 Limos. Eine Limo ist für dich. Er zahlt mit einem 10-€-Schein.</p>
+<div id="a-ende"></div>
+<div id="ende-rest" hidden><div class="merke"><p>Merke: Für zwei Unbekannte brauchst du zwei Gleichungen. Mach daraus eine Gleichung, in der nur noch eine Unbekannte steht.</p></div>
+<p>Dafür kennst du drei Wege: zwei Gleichungen abziehen oder addieren, einsetzen, gleichsetzen. Die Probe machst du immer in beiden Gleichungen.</p>
+<p class="neben">Im Schulbuch heißt das Thema „lineare Gleichungssysteme“.</p>
+<p class="neben"><a href="../unbekannte/">Zurück zu Das Unbekannte</a></p></div>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=c06166b1de"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/zwei-unbekannte.js?v=e2dd0ffafc"></script>
+</body>
+</html>
