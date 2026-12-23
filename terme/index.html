@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Warum ist der Turm zu niedrig? Szene mit Professor Daumen aus der Lektion Terme aufräumen.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="stylesheet" href="../assets/lektion.css?v=dd72f06f6d">
+<link rel="stylesheet" href="../assets/lektion.css?v=54e3ff1db2">
 <link rel="stylesheet" href="../assets/terme.css?v=95fba2ebf5">
 <!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Terme aufräumen","alternateName":"Warum ist der Turm zu niedrig?","description":"Terme zusammenfassen verstehen: Was x bedeutet, warum 3x + 2 nicht 5x ist und warum x · x = x² ist. Mit Bildern, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/terme/","image":"https://mathe.herrseibert.de/assets/teilen/terme.jpg?v=2f763ed7","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT45M","about":{"@type":"Thing","name":"Terme aufräumen"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 7 bis 8","typicalAgeRange":"12-14"}</script><!-- /suche -->
 </head>
@@ -163,6 +163,20 @@
 <p>Die Quadrate liegen in einer Reihe. Zwei Quadrate nebeneinander teilen sich ein Streichholz.</p>
 <div id="a-holz"></div>
 </article>
+<!-- blatt:abzweigung --><article class="seite abzweigung" id="papier">
+<h2>Wie willst du üben?</h2>
+<p class="kern">Alles Neue kennst du jetzt. Ab hier übst du.</p>
+<div class="rahmen"><div class="wege-wahl">
+<button type="button" id="weg-schirm"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><rect class="papier" x="8" y="12" width="104" height="70" rx="8"/><path class="strich" d="M22 52V26L56 52Z"/><rect class="feld" x="66" y="28" width="34" height="14" rx="3"/><path class="haken" d="M70 60l8 8 16-17"/><path class="strich" d="M44 92H76"/></svg><b>Am Bildschirm</b><span>Hier geht es weiter</span></button>
+<button type="button" id="weg-papier" aria-expanded="false" aria-controls="papier-da"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path class="papier" d="M26 6H94V94H26Z"/><path class="kaestchen" d="M36 58H84M36 68H84M36 78H84M36 48V88M46 48V88M56 48V88M66 48V88M76 48V88M36 48H84V88H36Z"/><path class="strich" d="M36 38V16L66 38Z"/><path class="stift" d="M64 74L98 40L106 48L72 82L61 85Z"/></svg><b>Auf Papier</b><span>Arbeitsblatt, 2&nbsp;Seiten</span></button>
+</div></div>
+<div id="papier-da" role="status" hidden>
+<p><a class="knopf" href="terme-arbeitsblatt.pdf?v=3a1cb6b4e7" target="_blank" rel="noopener">Arbeitsblatt öffnen (PDF)</a></p>
+<p>Kein Drucker? Lass das Blatt offen und rechne im Heft.</p>
+<p>Zurück in den Kurs kommst du mit dem QR-Code unten auf Seite 2 oder <a href="#ueben" id="papier-weiter">hier zum Üben</a>.</p>
+</div>
+<p class="neben">Beide Wege üben dasselbe. Du kannst jederzeit wechseln.</p>
+</article><!-- /blatt:abzweigung -->
 </section>
 <section data-titel="Üben" hidden>
 <article class="seite" id="ueben" data-aufgabe>
@@ -221,13 +235,23 @@
 <p>Mit Klammer. Für x = −3 wird aus 2x + 7 die Rechnung 2 · (−3) + 7 = 1. <a href="#setz-2">Schritt für Schritt</a></p>
 </details><!-- /fragen -->
 <p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<!-- blatt:lehrkraft --><details class="lehrkraft" id="lehrkraefte"><summary>Für Lehrkräfte</summary>
+<p><strong>Ziel:</strong> Zahlen in Terme einsetzen, gleiche Sorten zusammenfassen und Terme zu Bildern aufstellen, einmal auch rückwärts. Mittelschule (M&#8209;Zug) Klasse 7–8 und Realschule Klasse 7, ungefähr 45 Minuten.</p>
+<div class="lk-code"><img src="terme-qr.svg" width="180" height="180" loading="lazy" alt="QR-Code zu dieser Lektion">
+<div><p><strong>QR-Code für den eigenen Unterricht</strong><br><a href="terme-qr.png" download>als PNG</a> <a href="terme-qr.svg" download>als SVG</a></p>
+<p><span class="lk-adresse">https://mathe.herrseibert.de/terme/</span><br><button type="button" id="lk-kopieren" data-adresse="https://mathe.herrseibert.de/terme/">Adresse kopieren</button></p></div></div>
+<p><strong>Zum Ausdrucken (PDF)</strong><br><a href="terme-arbeitsblatt.pdf?v=3a1cb6b4e7" target="_blank" rel="noopener">Arbeitsblatt</a> <a href="terme-loesung.pdf?v=5e9040b06a" target="_blank" rel="noopener">Lösung mit Rechenwegen</a></p>
+<p>Nach dem Abschnitt „Mal und Muster“ wählen alle selbst: am Bildschirm weiter üben oder auf dem Blatt.</p>
+<p class="neben">Die Lösung ist nur hier verlinkt. Sie ist aber öffentlich, auch Schülerinnen und Schüler können sie finden.</p>
+</details><!-- /blatt:lehrkraft -->
 <noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
 </main>
 <footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
-<script src="../assets/kurs.js?v=a209bd132b"></script>
+<script src="../assets/kurs.js?v=737c4bae85"></script>
 <script src="../assets/figuren.js?v=b357c52ff3"></script>
-<script src="../assets/professor.js?v=6a880008e9"></script>
+<script src="../assets/professor.js?v=7336924b78"></script>
 <script src="../assets/bewegung.js?v=88708ae0c8"></script>
 <script src="../assets/terme.js?v=35b913d22c"></script>
+<!-- blatt:skript --><script src="../assets/arbeitsblatt.js?v=ef3184b9b8"></script><!-- /blatt:skript -->
 </body>
 </html>
