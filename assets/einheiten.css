@@ -1,0 +1,39 @@
+/* Lektion Einheiten umrechnen. Gegeben orange, Stücke blau, gesucht lila. */
+:root{--stueck:#a9cdf0;--stueck2:#7fb2e2;--waerme:#f3c08c}
+@media (prefers-color-scheme:dark){:root{--stueck:#35608c;--stueck2:#4678aa;--waerme:#8a5a2c}}
+.hell{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--gut:#1d6b34;--linie:#d9d2c5;--leise:#625d55;--stueck:#a9cdf0;--stueck2:#7fb2e2}
+.heft b{white-space:nowrap}
+@media (max-width:400px){.heft>li>b{font-size:1.2rem}}
+.vorher{margin:.6rem 0;padding:.5rem .8rem;border-left:5px solid var(--gut);background:var(--gutbg)}
+.auftrag{display:block;font-size:1.2rem}
+.blase small{display:block;font-size:.9rem;font-weight:400}
+#film-blase,#blase-ende{width:100%}
+/* Dinge und Maße zusammenbringen */
+.dinge{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.2rem,1fr));gap:.5rem;padding:.6rem;grid-column:1/-1}
+.ding{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.4rem;text-align:center;font-size:1rem;line-height:1.3}
+.rahmen .ding svg{width:100%;max-width:6.2rem;height:auto}
+.ding span{flex:1}
+.ding b{display:grid;place-items:center;min-width:5rem;min-height:2.2rem;padding:0 .5rem;border:2px dashed var(--leise);border-radius:.5rem;font-size:1.2rem;color:var(--z)}
+.ding[aria-pressed=true]{border-color:var(--akzent);box-shadow:inset 0 0 0 2px var(--akzent)}
+.ding.fertig{border-color:var(--gut);cursor:default}
+.ding.fertig b{border-style:solid;border-color:var(--gut);color:var(--gut)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips button{font-weight:700;font-size:1.15rem;min-width:4rem}
+.chips button:disabled{opacity:.35;cursor:default}
+.chips button[aria-pressed=true],#l1-wahl button[aria-pressed=true]{border-color:var(--akzent);background:var(--akzent);color:var(--bg)}
+.prueftasten{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.prueftasten button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem}
+.ziehbar{touch-action:none;cursor:grab}
+/* Erste Seite: Die Tafel und „Überspringen“ stehen unter dem Bild, das Endbild bleibt frei */
+#fliesen-1 .zwischen{position:static;background:#1c1a17}
+#fliesen-1 .zwischen strong{margin:.2rem 0}
+#fliesen-1 .pfeil.nur-film,#fliesen-1 .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#fliesen-1:not(.film) .ecke{top:auto;bottom:.3rem;right:.3rem;left:auto}
+#fliesen-1.film .ecke{top:auto;bottom:.4rem;left:.4rem;right:auto}
+#fliesen-1.film .pfeil.nur-film:not(.bereit){height:2.75rem}
+.formeln{font-size:1.15rem}
+/* Wiederholknopf unten rechts, dort ist in allen Bildern Platz */
+:where(.seite:not(.film,#fliesen-1,#fliesen-2)) .ecke{top:auto!important;bottom:.3rem}
+#fliesen-2 .ecke{top:auto!important;bottom:.3rem;left:auto!important;right:.3rem}
+#treppe .ecke,#flaeche .ecke,#hektar .ecke,#zehntelstunde .ecke,#tempo .ecke{top:.3rem!important;bottom:auto!important}
+.rahmen svg.breit{grid-column:1/-1}
