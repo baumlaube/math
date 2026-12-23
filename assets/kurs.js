@@ -64,6 +64,8 @@ function geloest(ziel, antwort) {
     s.querySelector(".rahmen > .pfeil:not(.nur-film)")?.classList.add("weg"); } // immer nur ein Pfeil: Er wandert vom Bild zur Antwort
 }
 function starten() {
+  // Auftrag ohne Eingabefeld (antippen, schieben, legen): sieht aus wie eine Aufgabe, damit niemand auf den Pfeil wartet
+  seiten.filter(s => "aufgabe" in s.dataset && !s.classList.contains("film") && !s.querySelector('[id^="a-"]')).forEach(s => [...s.querySelectorAll(":scope > .kern:not(.gleichung,.zwei)")].pop()?.classList.add("dein-auftrag"));
   seiten.slice(0, -1).forEach(s => s.querySelector(".rahmen").append(pfeil(false)));
   // Stand überlebt nur das Neuladen in diesem Tab (history.state), gespeichert wird nichts
   (history.state?.fertig || []).forEach(i => seiten[i] && fertig.add(seiten[i]));

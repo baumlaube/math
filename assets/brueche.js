@@ -112,10 +112,15 @@ function mia(add, x, y, froh = false) {
 }
 /* Der Tisch von oben. wo: 0 = vor dem Tausch, 1 = danach. weg: so viele Stücke hat er gegessen. auf: wie weit die kleine Pizza auf der halben großen liegt. gabe: Weg der 2 Stücke von Mia */
 const C = 42, LINKS = 180, RECHTS = 530, OBEN = 212;
-function tisch(svg, { wo = 1, weg = 0, auf = 0, gabe = 0, haltung = "steht", froh = false, knurrt = 0, wackel = 0, schnitt = 0, namen = true, zahlen = false, olive = 0, rest = false } = {}) {
+function tisch(svg, { wo = 1, weg = 0, auf = 0, gabe = 0, haltung = "steht", froh = false, knurrt = 0, wackel = 0, schnitt = 0, namen = true, zahlen = false, olive = 0, rest = false, frage = 0, irrtum = 0 } = {}) {
   const add = leer(svg, 440); add(rechteck(0, 0, 720, 440, { fill: "#f7ead6" })); for (const i of bis(9)) add(rechteck(i * 80 + 30, 0, 26, 186, { fill: "#f1dfc3" }));
   if (profAn) figurProf(add, 95, 244, 1.18, haltung); mia(add, 632, 112, froh);
   if (knurrt > 0) { const t = add(gross(schrift([228, 150 - 6 * Math.sin(knurrt * 40)], "knurr"), 40)); t.setAttribute("transform", `rotate(${8 * Math.sin(knurrt * 30)} 228 150)`); }
+  const wolke = op => gedankenblase(add, { x: 178, y: 2, b: 372, h: 178, kopf: [142, 92], op });
+  if (frage > 0) { const g = wolke(frage), in_ = e => (g.append(e), e), c = 21; // Mathefrage: Was ist mehr?
+    blech(in_, 226, 70, 4 * c, 2 * c); pizza(in_, 226, 70, 4, 2, { c, wurst: () => false }); in_(gross(schrift([354, 92], "?", "t-z"), 66)); blech(in_, 392, 50, 6 * c, 4 * c); pizza(in_, 392, 50, 6, 2, { c, wurst: () => false }); }
+  if (irrtum > 0) { const g = wolke(irrtum), in_ = e => (g.append(e), e); // sein Denkfehler: vergleicht nur die Zahlen
+    in_(gross(schrift([290, 94], "1"), 66)); in_(gross(schrift([360, 94], ">"), 60)); zBruch(in_, [432, 92], 1, 2, { g: 46, farbig: false }); }
   add(rechteck(0, 184, 720, 256, { fill: "#c08a55" })); add(rechteck(0, 184, 720, 9, { fill: "#8f6035" })); for (const y of [262, 344, 424]) add(linie([0, y], [720, y], { stroke: "#ab7743", "stroke-width": 3 }));
   const gx = mix(LINKS, RECHTS, wo) - 3 * C, kx = mix(RECHTS, LINKS, wo) - 2 * C, y = OBEN + wackel, ky = y + 60 * Math.sin(Math.PI * wo);
   blech(add, gx, y, 6 * C, 4 * C); pizza(add, gx, y, 6, 2, { schnitt, ...(zahlen ? { wurst: () => false } : {}), da: i => gabe === 0 || (i !== 5 && i !== 11) });
@@ -130,17 +135,19 @@ function tisch(svg, { wo = 1, weg = 0, auf = 0, gabe = 0, haltung = "steht", fro
 const spricht = (blase, t) => { blase.innerHTML = `<small>Professor Daumen:</small> ${br(t)}`; blase.hidden = false; };
 async function szeneTausch(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, sagt = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen und Mia sitzen am Tisch. Er hat eine halbe große Pizza, sie eine ganze kleine. Er tauscht die Bleche. Dann isst er die kleine Pizza auf. Sein Blech ist leer und sein Bauch knurrt. Vor Mia liegt noch die halbe große Pizza."></svg>';
+  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen und Mia sitzen am Tisch. Er hat eine halbe große Pizza, sie eine ganze kleine. Er überlegt, welche mehr ist, und denkt: 1 ist mehr als ein Halbes. Er tauscht die Bleche. Dann isst er die kleine Pizza auf. Sein Blech ist leer und sein Bauch knurrt. Vor Mia liegt noch die halbe große Pizza."></svg>';
   const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  const schluss = () => { tisch(svg, { weg: 8, haltung: "verlegen", froh: true }); sagt("„Ich habe eine ganze Pizza gegessen. Und mein Bauch knurrt.“"); };
-  if (ruhig) { schluss(); return fertig(); }
-  tisch(svg, { wo: 0 }); sagt("„Ich habe nur eine halbe Pizza. Du hast eine ganze.“"); await warte(2300); if (alt()) return;
-  sagt("„1 ist mehr als 1/2. Tauschen wir?“"); await warte(1500); if (alt()) return;
+  const ENDE = { weg: 8, haltung: "verlegen", froh: true, frage: 1 }, DENKT = ["steht", { arm: [40, 150] }];
+  if (ruhig) { tisch(svg, ENDE); sagt("„Und mein Bauch knurrt.“"); return fertig(); }
+  tisch(svg, { wo: 0 }); await warte(700); if (alt()) return;
+  await lauf(300, u => tisch(svg, { wo: 0, haltung: DENKT, frage: u })); await warte(2800); if (alt()) return;
+  await lauf(250, u => tisch(svg, { wo: 0, haltung: DENKT, frage: 1 - u })); await lauf(250, u => tisch(svg, { wo: 0, haltung: DENKT, irrtum: u })); await warte(1700); if (alt()) return;
+  sagt("„Tauschen wir?“"); await warte(700); if (alt()) return;
   await lauf(1500, u => tisch(svg, { wo: u * u * (3 - 2 * u), namen: false, froh: true })); if (alt()) return;
-  tisch(svg, { haltung: "stolz", froh: true }); sagt("„Guter Tausch.“"); await warte(1500); if (alt()) return;
-  blase.hidden = true; await lauf(2000, u => tisch(svg, { weg: Math.floor(u * 8.01), haltung: ["steht", { arm: [40, 150, 1], gesicht: "freundlich", hals: `rotate(${3 * Math.sin(u * 50)} -1 -92)` }], froh: true })); if (alt()) return;
-  await lauf(1300, u => tisch(svg, { weg: 8, haltung: ["steht", { gesicht: "erschrocken" }], froh: true, knurrt: .01 + u, wackel: 3 * Math.sin(u * 60) * (1 - u) })); if (alt()) return;
-  schluss(); await warte(1900); if (!alt()) fertig();
+  tisch(svg, { haltung: "stolz", froh: true }); sagt("„Guter Tausch.“"); await warte(1000); if (alt()) return;
+  blase.hidden = true; await lauf(1900, u => tisch(svg, { weg: Math.floor(u * 8.01), haltung: ["steht", { arm: [40, 150, 1], gesicht: "freundlich", hals: `rotate(${3 * Math.sin(u * 50)} -1 -92)` }], froh: true })); if (alt()) return;
+  await lauf(1200, u => tisch(svg, { weg: 8, haltung: ["steht", { gesicht: "erschrocken" }], froh: true, knurrt: .01 + u, wackel: 3 * Math.sin(u * 60) * (1 - u) })); if (alt()) return;
+  sagt("„Und mein Bauch knurrt.“"); await lauf(300, u => tisch(svg, { ...ENDE, frage: u })); await warte(1700); if (!alt()) fertig();
 }
 let aufgelegt = false;
 $("schieb").oninput = () => { const e = $("schieb"), v = +e.value, da = v >= 96; if (aufgelegt) return; tisch($("k1"), { auf: da ? 1 : v / 100, haltung: "verlegen", froh: true, rest: da, namen: v < 4 }); if (!da) return;
@@ -173,8 +180,9 @@ function zweiFuenftel(t = null) {
   const o = add(gross(schrift([x, y - 46], "2", zahlSchritt === 2 ? "t-klein" : ""), g)), n = add(gross(schrift([x, y + 50], "5", zahlSchritt > 0 ? "t-gross" : ""), g));
   if (t !== null) { const Z = add(schrift([170, y - 42], "Zähler: 2 sind orange", "t-klein", "start")), N = add(schrift([170, y + 48], "Nenner: 5 Teile", "t-gross", "start")); nameFliegt(N, t, 200, [360, 70]); nameFliegt(Z, t, 1500, [150, 70]);
     if (t > 900) bis(5).forEach(i => { if (t > 900 + i * 90) add(schrift([88 + i * 136, 72], String(i + 1), t > 2200 && i < 2 ? "t-klein" : "t-gross")); }); return; }
-  for (const [e, w] of [[o, 2], [n, 5]]) { const r = add(rechteck(x - 60, w === 2 ? y - 92 : y + 8, 120, 84, { fill: "#000", "fill-opacity": 0, rx: 10 })); tippbar(r, `Zahl ${w}`, () => {
-    if (zahlSchritt === 2) return; if (zahlSchritt === 0) { if (w === 2) return sag("t2-text", "2 sind nur die orangen Teile. Zähl alle Teile vom Streifen, auch die weißen."); zahlSchritt = 1; zweiFuenftel(); $("t2-auftrag").textContent = "Tipp jetzt noch einmal: Welche Zahl zählt nur die orangen Teile?"; return sag("t2-text", "Ja. Der Streifen hat 5 gleich große Teile.", "ok"); }
+  if (zahlSchritt < 2) add(rechteck(20, 20, 680, 100, { fill: "#000", "fill-opacity": 0 })).onclick = () => sag("t2-text", "Zähl die Teile vom Streifen nur mit den Augen. Antippen musst du die Zahl darunter: die 2 oder die 5.");
+  for (const [e, w] of [[o, 2], [n, 5]]) { const r = add(rechteck(x - 60, w === 2 ? y - 92 : y + 10, 120, 82, { fill: MAG, "fill-opacity": .07, stroke: MAG, "stroke-width": 3, "stroke-dasharray": "9 7", rx: 12 })); tippbar(r, `Zahl ${w}`, () => {
+    if (zahlSchritt === 2) return; if (zahlSchritt === 0) { if (w === 2) return sag("t2-text", "2 sind nur die orangen Teile. Zähl alle Teile vom Streifen, auch die weißen."); zahlSchritt = 1; zweiFuenftel(); $("t2-auftrag").textContent = "Tipp jetzt die Zahl im Bruch an, die nur die orangen Teile zählt."; return sag("t2-text", "Ja. Der Streifen hat 5 gleich große Teile.", "ok"); }
     if (w === 5) return sag("t2-text", "5 sind alle Teile. Wie viele davon sind orange?"); zahlSchritt = 2; $("t2-auftrag").hidden = true; sag("t2-text", "<strong>Richtig.</strong> Unten steht, in wie viele gleich große Teile das Ganze geteilt ist. Diese Zahl heißt <strong class=\"t3\">Nenner</strong>. Oben steht, wie viele Teile gemeint sind. Diese Zahl heißt <strong class=\"t1\">Zähler</strong>.", "ok", true); danach("t2", 2900, zweiFuenftel); }); }
 }
 zweiFuenftel();

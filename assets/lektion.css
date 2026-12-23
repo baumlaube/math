@@ -189,3 +189,8 @@ body .haeufig+.lehrkraft{margin-top:0;border-top:0}
 .film.film3d-seite .rahmen .pfeil.nur-film{top:auto;bottom:.4rem;left:auto;right:.4rem;transform:none}
 .film.film3d-seite .rahmen:has(.zwischen:not([hidden])){padding-bottom:0}
 .film3d-seite .zwischen{position:static;background:#1c1a17}
+
+/* Auftrag ohne Eingabefeld: Kasten wie bei Aufgaben, Klasse setzt kurs.js */
+.dein-auftrag{margin:1rem 0;padding:.8rem 1rem 1rem;border:2px solid var(--gross);border-radius:.8rem;font-size:1.2rem}
+.dein-auftrag:before{content:"Deine Aufgabe";display:block;margin-bottom:.2rem;font-size:1rem;font-weight:400;color:var(--leise)}
+.dein-auftrag:empty,.dein-auftrag[hidden]{display:none}

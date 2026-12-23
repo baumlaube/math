@@ -24,12 +24,13 @@ svg [role=button]{cursor:pointer}
 svg [role=button]:focus-visible{outline:none;stroke:var(--z);stroke-width:8}
 .auftrag{display:block;font-size:1.2rem}
 .blase small{display:block;font-size:.9rem;font-weight:400}
-/* Erste Seite: Die Tafel und „Überspringen“ stehen unter dem Bild, das Endbild bleibt frei. Die Knöpfe sitzen zwischen den beiden Personen. */
+/* Erste Seite: Die Tafel und „Überspringen“ stehen unter dem Bild, das Endbild bleibt frei. Die Knöpfe auch, sonst verdecken sie die Denkblase. */
 #pizza-1 .zwischen{position:static;background:#1c1a17}
 #pizza-1 .zwischen strong{margin:.2rem 0}
 #pizza-1 .pfeil.nur-film,#pizza-1 .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
 #pizza-1 .ecke{left:50%;right:auto;transform:translateX(-50%)}
-.ohne-prof #pizza-1.film .ecke{transform:none}
+#pizza-1.film .ecke{top:auto;bottom:.4rem;left:.4rem;transform:none}
+.ohne-prof #pizza-1.film .ecke{position:absolute}
 #film-blase,#blase-ende{width:100%}
 /* Der Wiederholknopf sitzt unten rechts, dort ist in allen Bildern Platz. Am Ende steht dort das Blech von Mia. */
 .seite:not(.film):not(#pizza-1):not(#ende) .ecke{top:auto!important;bottom:.3rem}

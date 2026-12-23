@@ -183,6 +183,19 @@ function szeneEnde(ziel, blase, spruch) {
   blase.textContent = spruch; blase.hidden = false;
 }
 
+/* Denkblase ohne Worte für den Anfang jedes Films (docs/professor.md, „Mathefrage zuerst“). x, y, b, h = Kasten der Wolke, kopf = Punkt neben seinem Kopf, op = Deckkraft.
+   Gibt eine Gruppe zurück, in die der Inhalt gezeichnet wird. Innen sind rund 12 % Rand auf jeder Seite freizuhalten. */
+function gedankenblase(add, { x, y, b, h, kopf, op = 1 }) {
+  const g = el("g", { opacity: op }), D = "#24221f", mitte = [x + b / 2, y + h / 2], c = (p, q, r, a) => g.append(el("circle", { cx: p, cy: q, r, ...a }));
+  const n = Math.max(8, Math.round((b + h) / 45)), W = Array.from({ length: n }, (_, i) => { const w = 2 * Math.PI * i / n; return [mitte[0] + (b / 2 - h * .2) * Math.cos(w), mitte[1] + h * .3 * Math.sin(w), h * .2 * (1 + .12 * (i % 2))]; });
+  const rand = W.reduce((m, p) => Math.hypot(p[0] - kopf[0], p[1] - kopf[1]) < Math.hypot(m[0] - kopf[0], m[1] - kopf[1]) ? p : m), l = Math.hypot(rand[0] - kopf[0], rand[1] - kopf[1]) || 1, frei = Math.max(l - rand[2], 0);
+  for (const [u, r] of [[.25, 6], [.62, 10]]) c(kopf[0] + (rand[0] - kopf[0]) * frei * u / l, kopf[1] + (rand[1] - kopf[1]) * frei * u / l, r, { fill: "#fff", stroke: D, "stroke-width": 3 });
+  for (const [p, q, r] of W) c(p, q, r, { fill: "#fff", stroke: D, "stroke-width": 7 });
+  for (const [p, q, r] of W) c(p, q, r, { fill: "#fff" });
+  g.append(el("ellipse", { cx: mitte[0], cy: mitte[1], rx: b / 2 - h * .2, ry: h * .32, fill: "#fff" }));
+  add(g); return g;
+}
+
 /* Erste Seite einer Lektion: Auf derselben Bühne läuft erst der Film, dann ist der Schüler dran.
    Im HTML: .seite.film mit film-bild, film-blase, zwischen, film-weiter, film-nochmal, film-noch, prof-aus, film-auftrag. */
 let profAn = true;
