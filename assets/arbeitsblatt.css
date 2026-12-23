@@ -1,0 +1,29 @@
+/* Abzweigung „Bildschirm oder Papier?“ und „Für Lehrkräfte“. Beide Blöcke setzt tools/arbeitsblatt.py ein. */
+/* Zwei gleich große Wege. Kein runder Pfeil, die Knöpfe sind der Weg weiter. */
+.abzweigung .pfeil{display:none!important}
+.abzweigung .rahmen{display:block;border:0;background:none;overflow:visible}
+.wege-wahl{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.wege-wahl button{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.8rem .5rem 1rem;border-width:3px;border-radius:.8rem;line-height:1.3}
+.wege-wahl button[aria-expanded=true]{border-color:var(--akzent)}
+.wege-wahl svg{max-width:11rem}
+.wege-wahl b{font-size:clamp(1.15rem,4.7vw,1.35rem);white-space:nowrap}
+.wege-wahl span{font-size:1rem;color:var(--leise)}
+.wege-wahl .papier{fill:var(--bg);stroke:var(--text);stroke-width:3}
+.wege-wahl .kaestchen{fill:none;stroke:var(--leise);stroke-width:1}
+.wege-wahl .strich{fill:none;stroke:var(--gross);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.wege-wahl .stift{fill:var(--klein);stroke:var(--bg);stroke-width:2}
+.wege-wahl .feld{fill:none;stroke:var(--leise);stroke-width:3}
+.wege-wahl .haken{fill:none;stroke:var(--gut);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.knopf{display:inline-flex;align-items:center;min-height:2.75rem;padding:.45rem 1rem;border-radius:.6rem;background:var(--akzent);color:var(--bg);font-weight:700;text-decoration:none}
+/* Nur auf der ersten Seite der Lektion */
+body:not(.anfang) .lehrkraft{display:none}
+.lehrkraft{margin-top:2rem;border-block:2px solid var(--linie);font-size:1rem}
+.lehrkraft summary{display:flex;align-items:center;gap:.5rem;list-style:none;color:var(--leise);font-size:1rem}
+.lehrkraft summary::-webkit-details-marker{display:none}
+.lehrkraft summary:before{content:"";width:.5rem;height:.5rem;margin:0 .3rem;border:solid;border-width:0 3px 3px 0;transform:rotate(-45deg)}
+.lehrkraft[open] summary:before{transform:rotate(45deg)}
+.lehrkraft p{margin:.7rem 0}
+.lehrkraft p a{display:inline-flex;align-items:center;min-height:2.75rem;margin-right:1.2rem}
+.lk-code{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center}
+.lk-code img{display:block;border-radius:.4rem;background:#fff}
+.lk-adresse{overflow-wrap:anywhere}

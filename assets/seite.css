@@ -123,6 +123,13 @@ summary:hover .weg{text-decoration:underline;text-underline-offset:.15em}
 .zurueck a,.links a{display:inline-flex;align-items:center;min-height:2.75rem;gap:.35rem;padding-block:0}
 .zurueck{margin-top:1.5rem}
 
+/* Für Lehrkräfte: ganz unten auf der Startseite, zugeklappt */
+.lehrkraft{max-width:46rem;margin-top:3rem;border-block:2px solid var(--linie)}
+.lehrkraft summary{color:var(--leise)}
+.lehrkraft ul{list-style:none;margin:0 0 1rem;padding:0}
+.lehrkraft li{display:flex;flex-wrap:wrap;align-items:center;gap:0 .8rem}
+.lehrkraft li a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:700}
+
 footer{margin-top:2rem;border-top:1px solid var(--linie);color:var(--leise);font-size:1rem}
 footer p{margin:.4rem 0}
 .links{display:flex;flex-wrap:wrap;gap:0 1.4rem}
