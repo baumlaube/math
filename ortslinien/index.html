@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ortslinien und Thaleskreis einfach erklärt</title>
+<meta name="description" content="Ortslinien verstehen: Kreis, zwei Parallelen, Mittelsenkrechte, Winkelhalbierende und Thaleskreis. Punkte ziehen, Gebiete antippen, mit Zirkel und Geodreieck zeichnen. Mit Übungen und Hilfen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/ortslinien/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Ortslinien und Thaleskreis: Wo überall kann der Schatz liegen?">
+<meta property="og:description" content="Ortslinien verstehen: Kreis, zwei Parallelen, Mittelsenkrechte, Winkelhalbierende und Thaleskreis. Punkte ziehen, Gebiete antippen, mit Zirkel und Geodreieck zeichnen. Mit Übungen und Hilfen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/ortslinien/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/ortslinien.jpg?v=5f12237e">
+<meta property="og:image:alt" content="Wo überall kann der Schatz liegen? Szene mit Professor Daumen aus der Lektion Alle Punkte mit gleichem Abstand, Thaleskreis.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="../assets/lektion.css?v=dd72f06f6d">
+<link rel="stylesheet" href="../assets/ortslinien.css?v=fc84ed7590">
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Alle Punkte mit gleichem Abstand, Thaleskreis","alternateName":"Wo überall kann der Schatz liegen?","description":"Ortslinien verstehen: Kreis, zwei Parallelen, Mittelsenkrechte, Winkelhalbierende und Thaleskreis. Punkte ziehen, Gebiete antippen, mit Zirkel und Geodreieck zeichnen. Mit Übungen und Hilfen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/ortslinien/","image":"https://mathe.herrseibert.de/assets/teilen/ortslinien.jpg?v=5f12237e","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT50M","about":{"@type":"Thing","name":"Alle Punkte mit gleichem Abstand, Thaleskreis"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 7 bis 9","typicalAgeRange":"12-15"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Ortslinien</a></li><li aria-current="page" id="pfad-hier">Der Schatz</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Der Schatz" hidden>
+<article class="seite film" id="schatz-1" data-aufgabe>
+<h1>Wo überall kann der Schatz liegen?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="d1" class="nur-stab" role="img" aria-label="Der Plan von oben. In der Mitte steht ein Baum. 5 Meter rechts unten davon ist das Loch vom Professor."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Der Schatz liegt 5&nbsp;m vom Baum entfernt. An dieser einen Stelle war er nicht.<strong>Wo überall kann der Schatz liegen?</strong>Gleich findest du es heraus.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Auf dem Schatzplan steht nur: 5&nbsp;m vom Baum entfernt.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Das ist der Plan von oben. Der Professor hat nur an einer einzigen Stelle gegraben. Dort war nichts.</p>
+<div class="nur-stab"><div id="a-schatz"></div></div>
+</article>
+<article class="seite" id="ort-1" data-aufgabe>
+<h2>Welches Bild zeigt alle Punkte, die genau 2 cm von M entfernt sind?</h2>
+<div class="rahmen"><svg id="o1" role="img" aria-label="Vier Bilder mit einem Punkt M. Oben links ein einzelner oranger Punkt, oben rechts eine orange Kreisfläche, unten links ein halber Kreis, unten rechts ein ganzer Kreis."></svg></div>
+<div id="a-ort"></div>
+<div class="merke" id="ort-merke" hidden><p>Ortslinie: alle Punkte mit einer bestimmten Eigenschaft und keine anderen.</p></div>
+</article>
+</section>
+
+<section data-titel="Kreis und Gerade" hidden>
+<article class="seite" id="zaun-1" data-aufgabe>
+<h2>Wo überall kann der Schatz liegen?</h2>
+<div class="rahmen"><svg id="g1" role="img" aria-label="Ein langer, gerader Zaun von oben."></svg></div>
+<p>Ein anderer Schatzplan. Hier steht kein Baum, sondern ein langer, gerader Zaun. Den <b>Abstand</b> misst man immer auf dem kürzesten Weg, also <a href="../parallel/#weg-1">senkrecht</a> zum Zaun.</p>
+<div id="a-zaun"></div>
+</article>
+<article class="seite" id="par-1" data-aufgabe>
+<h2>Alle Punkte zeichnen, die 2 cm von g entfernt sind</h2>
+<div class="rahmen"><svg id="g2" role="img" aria-label="Eine schräge Gerade g und ein Geodreieck."></svg></div>
+<div id="a-par"></div>
+<p class="papierzeile"><b>Mach mit:</b> Zeichne eine schräge Gerade g auf dein Blatt. Auf dem Geodreieck laufen Hilfslinien parallel zur langen Kante. Meist sind es 0,5&nbsp;cm von einer zur nächsten. Für 2&nbsp;cm zählst du dann von der Kante aus vier Linien ab.</p>
+</article>
+</section>
+
+<section data-titel="Gleich weit" hidden>
+<article class="seite" id="mitte-1" data-aufgabe>
+<h2>Wo ist es zu A genauso weit wie zu B?</h2>
+<div class="rahmen"><svg id="m1" role="img" aria-label="Zwei Punkte A und B und ein Punkt P, der sich ziehen lässt."></svg></div>
+<div id="a-mitte"></div>
+<p class="neben" id="mitte-link" hidden>Die Mittelsenkrechte Schritt für Schritt: <a href="../konstruieren/#mitte-2">Mit Zirkel und Geodreieck konstruieren</a></p>
+</article>
+<article class="seite" id="winkel-1" data-aufgabe>
+<h2>Wo ist es zu g genauso weit wie zu h?</h2>
+<div class="rahmen"><svg id="w1" role="img" aria-label="Zwei Geraden g und h, die sich schneiden, und ein Punkt P, der sich ziehen lässt."></svg></div>
+<div id="a-winkel"></div>
+<p class="neben" id="winkel-link" hidden>Eine Winkelhalbierende mit dem Zirkel zeichnen: <a href="../konstruieren/#winkel-2">Winkel halbieren</a></p>
+</article>
+<article class="seite" id="karten-1" data-aufgabe>
+<h2>Welche Ortslinie passt?</h2>
+<div class="rahmen"><svg id="k1" role="img" aria-label="Sechs kleine Bilder mit grünen Linien oder Flächen."></svg></div>
+<p>Eine Linie aus allen passenden Punkten heißt <b>Ortslinie</b>. In jedem Bild ist etwas grün gezeichnet. Zwei Bilder bleiben übrig.</p>
+<div id="a-karten"></div>
+</article>
+</section>
+
+<section data-titel="Gebiete" hidden>
+<article class="seite" id="hund-1" data-aufgabe>
+<h2>Wo kann der Hund sein?</h2>
+<div class="rahmen"><svg id="f1" role="img" aria-label="Ein Baum von oben, darum ein Kreis mit 3 Metern Radius."></svg></div>
+<div id="a-hund"></div>
+</article>
+<article class="seite" id="gebiet-1" data-aufgabe>
+<h2>Welche Seite gehört dazu? Und der Rand?</h2>
+<div class="rahmen"><svg id="f2" role="img" aria-label="Ein Baum mit einem Kreis von 3 Metern Radius, danach zwei Punkte A und B."></svg></div>
+<div id="a-gebiet"></div>
+<div class="tafel gebiete" id="gebiet-merke" hidden><p><b>höchstens 3 cm</b> <span>3 cm oder weniger</span> <i>mit Rand</i></p><p><b>weniger als 3 cm</b> <span>näher als 3 cm</span> <i>ohne Rand</i></p><p><b>mindestens 3 cm</b> <span>3 cm oder mehr</span> <i>mit Rand</i></p><p><b>mehr als 3 cm</b> <span>weiter als 3 cm</span> <i>ohne Rand</i></p></div>
+</article>
+</section>
+
+<section data-titel="Zwei Hinweise" hidden>
+<article class="seite" id="zwei-1" data-aufgabe>
+<h2>Wo kann der Schatz liegen, wenn zwei Hinweise stimmen müssen?</h2>
+<div class="rahmen"><svg id="p1" role="img" aria-label="Der Plan von oben: ein Baum mit einem Kreis von 5 Metern Radius, links davon ein Brunnen."></svg></div>
+<p>Erster Hinweis: 5&nbsp;m vom Baum entfernt. Das ist der orange Kreis.</p>
+<div id="a-zwei"></div>
+</article>
+<article class="seite" id="anzahl-1" data-aufgabe>
+<h2>Kann es auch keinen Punkt geben?</h2>
+<div class="rahmen"><svg id="p2" role="img" aria-label="Die Punkte A und B sind 8 Zentimeter voneinander entfernt. Um A liegt ein Kreis mit 3 Zentimetern Radius."></svg></div>
+<p>In Mathe heißen solche Hinweise <b>Bedingungen</b>. Erste Bedingung: 3&nbsp;cm von A entfernt. Zweite Bedingung: der Abstand zu B, den du einstellst.</p>
+<div id="a-anz"></div>
+</article>
+<article class="seite" id="ordnen-1" data-aufgabe>
+<h2>In welcher Reihenfolge zeichnest du?</h2>
+<div class="rahmen"><svg id="p3" role="img" aria-label="Eine Gerade g und darauf der Punkt M. Die Zeichnung entsteht mit jedem richtigen Schritt."></svg></div>
+<div id="a-ordnen"></div>
+<p class="papierzeile"><b>Mach mit:</b> Zeichne jeden Schritt gleich auf dein Blatt.</p>
+</article>
+<article class="seite" id="drei-1" data-aufgabe>
+<h2>Wo ist es zu drei Punkten gleich weit?</h2>
+<div class="rahmen"><svg id="p4" role="img" aria-label="Drei Hütten A, B und C und ein Lagerfeuer F, das sich ziehen lässt."></svg></div>
+<div id="a-drei"></div>
+<p class="neben" id="umkreis-link" hidden>Den Umkreis mit dem Zirkel zeichnen: <a href="../konstruieren/#umkreis">Umkreis</a></p>
+</article>
+</section>
+
+<section data-titel="Thaleskreis" hidden>
+<article class="seite" id="thales-1" data-aufgabe>
+<h2>Was macht der Winkel, wenn C auf dem Halbkreis wandert?</h2>
+<div class="rahmen"><svg id="t1" role="img" aria-label="Eine Strecke A B mit einem Halbkreis darüber. Ein Punkt C auf dem Halbkreis ist mit A und B verbunden."></svg></div>
+<p>AB ist der Durchmesser. M ist die Mitte.</p>
+<div id="a-th1"></div>
+</article>
+<article class="seite" id="thales-2" data-aufgabe>
+<h2>Und wenn der Punkt nicht auf dem Kreis liegt?</h2>
+<div class="rahmen"><svg id="t2" role="img" aria-label="Ein Kreis mit dem Durchmesser A B. Ein Punkt P lässt sich ziehen, auch in den Kreis hinein und hinaus."></svg></div>
+<p>AB ist der Durchmesser vom Kreis. P ist mit A und B verbunden.</p>
+<div id="a-th2"></div>
+</article>
+<article class="seite" id="warum-1" data-aufgabe>
+<h2>Warum sind es bei C immer 90°?</h2>
+<div class="rahmen"><svg id="t3" role="img" aria-label="Ein Halbkreis über A B mit der Mitte M. Die Strecke M C teilt das Dreieck A B C in ein oranges und ein blaues Dreieck."></svg></div>
+<p>M ist der Mittelpunkt vom Kreis. Die Strecke MC teilt das Dreieck ABC in zwei Dreiecke.</p>
+<p>Zur Erinnerung: Sind in einem Dreieck zwei Seiten gleich lang, dann sind auch die Winkel an der dritten Seite gleich groß.</p>
+<div id="a-warum-1"></div>
+<div id="a-warum-2" hidden></div>
+<div id="a-warum-3" hidden></div>
+<div id="a-warum-4" hidden></div>
+<p class="neben">Winkel in gleichschenkligen Dreiecken: <a href="../winkelsumme/#gleich-1">Winkelsumme</a></p>
+</article>
+<article class="seite" id="satz-1" data-aufgabe>
+<h2>Wo ist der rechte Winkel?</h2>
+<div class="rahmen"><svg id="t4" role="img" aria-label="Ein Dreieck, dessen Ecken auf einem Kreis um M liegen. Eine Seite geht durch M."></svg></div>
+<div class="merke satz2"><p class="neben">Satz des Thales</p><p>Liegt C auf dem Kreis mit dem Durchmesser AB, dann ist bei C ein rechter Winkel.</p><p class="neben">Dieser Kreis heißt Thaleskreis über AB.</p></div>
+<div id="a-satz"></div>
+</article>
+</section>
+
+<section data-titel="Anwenden" hidden>
+<article class="seite" id="dreieck-1" data-aufgabe>
+<h2>Ein rechtwinkliges Dreieck zeichnen</h2>
+<div class="rahmen"><svg id="d2" role="img" aria-label="Die Strecke A B ist 8 Zentimeter lang. Darüber entsteht ein rechtwinkliges Dreieck."></svg></div>
+<p>Gegeben: <b>AB = 8&nbsp;cm, AC = 5&nbsp;cm, rechter Winkel bei C</b>. AB liegt dem rechten Winkel gegenüber. Diese Seite heißt <b>Hypotenuse</b>. Sie ist die längste.</p>
+<div id="a-dreieck"></div>
+<p class="papierzeile"><b>Mach mit:</b> Zeichne AB mit 8&nbsp;cm auf dein Blatt und mach jeden Schritt mit.</p>
+</article>
+<article class="seite" id="tangente-1" data-aufgabe>
+<h2>Eine Tangente von einem Punkt an einen Kreis</h2>
+<div class="rahmen"><svg id="d3" role="img" aria-label="Ein Kreis um M und rechts daneben ein Punkt P."></svg></div>
+<p>Von P aus soll eine Gerade den schwarzen Kreis genau berühren.</p>
+<div id="a-tang"></div>
+<p class="papierzeile"><b>Mach mit:</b> Zeichne einen Kreis mit 2&nbsp;cm Radius und einen Punkt P, 6&nbsp;cm von M entfernt.</p>
+</article>
+<article class="seite" id="anders-1" data-aufgabe>
+<h2>Wie groß ist der Winkel bei N?</h2>
+<div class="rahmen"><svg id="d4" role="img" aria-label="Ein Dreieck, dessen Ecken auf einem Kreis um M liegen. Eine Seite geht durch M."></svg></div>
+<p>M ist der Mittelpunkt vom Kreis. Alle Ecken vom Dreieck liegen auf dem Kreis.</p>
+<div id="a-anders-1"></div>
+<div id="a-anders-2" hidden></div>
+<div id="a-anders-3" hidden></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s1" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">Dein Ziel: 3 richtige Aufgaben.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Die Strecke A B ist 6 Zentimeter lang, M ist ihre Mitte. Um M liegt ein großer Halbkreis, der weit an A und B vorbeigeht. C liegt darauf."></svg></div>
+<p>Der Professor will ein Dreieck ABC mit einem rechten Winkel bei C zeichnen. AB soll 6&nbsp;cm lang sein. Bei C sind es aber viel weniger als 90° geworden.</p>
+<p class="kern">Tipp die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+<div id="a-erwisch" hidden></div>
+</article>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Wo liegt der Schatz vom Professor?</h2>
+<div class="rahmen"><svg id="z1" role="img" aria-label="Der Plan von oben: Kreis um den Baum, Kreis um den Brunnen, zwei Kreuze an den Schnittpunkten und unten ein Weg."></svg></div>
+<p>5&nbsp;m vom Baum (orange) und 4&nbsp;m vom Brunnen (blau): Beides stimmt nur an den zwei Kreuzen.</p>
+<div id="a-ende"></div>
+<div id="ende-danach" hidden>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase" id="blase-ende" role="status" hidden></p>
+<p class="kern">Geschafft. Das sind die Ortslinien:</p>
+<ul>
+<li><b>Fester Abstand zu einem Punkt:</b> Kreis</li>
+<li><b>Fester Abstand zu einer Geraden:</b> zwei Parallelen</li>
+<li><b>Gleich weit von zwei Punkten:</b> Mittelsenkrechte</li>
+<li><b>Gleich weit von zwei Geraden, die sich schneiden:</b> beide Winkelhalbierenden</li>
+<li><b>Rechter Winkel über AB:</b> Thaleskreis mit dem Durchmesser AB</li>
+<li><b>Zwei Bedingungen:</b> beide Ortslinien zeichnen, Schnittpunkte suchen</li>
+</ul>
+<p class="neben">Zum Weiterlesen: <a href="../konstruieren/">Konstruieren</a> · <a href="../winkelsumme/">Winkelsumme</a> · <a href="../kreis/">Kreis</a> · <a href="../parallel/">Parallel und senkrecht</a> · <a href="../massstab/">Maßstab</a></p>
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</div>
+</article>
+</section>
+
+<!-- fragen --><p class="pruefung">Kam in der Abschlussprüfung dran: <a href="../pruefung-realschule/#gruppe-2">Realschule II und III</a></p><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Was ist eine Ortslinie?</h3>
+<p>Eine Linie aus allen Punkten mit einer bestimmten Eigenschaft. Zum Beispiel sind alle Punkte, die 2 cm von M entfernt sind, ein Kreis um M. <a href="#ort-1">Schritt für Schritt</a></p>
+<h3>Welche Punkte haben einen festen Abstand zu einer Geraden?</h3>
+<p>Zwei Parallelen, auf jeder Seite eine. Die zweite wird oft vergessen. <a href="#zaun-1">Schritt für Schritt</a></p>
+<h3>Was besagt der Satz des Thales?</h3>
+<p>Liegt C auf dem Kreis mit dem Durchmesser AB, dann ist bei C ein rechter Winkel. <a href="#satz-1">Schritt für Schritt</a></p>
+<h3>Warum gilt der Satz des Thales?</h3>
+<p>Die Strecke von M nach C teilt das Dreieck in zwei gleichschenklige Dreiecke. Daraus folgt, dass der Winkel bei C halb so groß ist wie 180°, also 90°. <a href="#warum-1">Schritt für Schritt</a></p>
+<h3>Gehört der Rand bei „höchstens“ dazu?</h3>
+<p>Ja. Bei „höchstens“ und „mindestens“ gehört der Rand dazu, bei „weniger als“ und „mehr als“ nicht. <a href="#gebiet-1">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=a209bd132b"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=6a880008e9"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/ortslinien.js?v=4b96b2e7b8"></script>
+</body>
+</html>
