@@ -60,14 +60,31 @@ h2{font-size:clamp(1.45rem,5.2vw,1.9rem);line-height:1.2;margin:1.8em 0 .5em;tex
 .mass{fill:none;stroke:var(--zeichen);stroke-width:4}
 .motiv text{font:800 56px system-ui,sans-serif;fill:var(--zeichen)}
 
-/* Zeichnungen: Skizze oder bemalt */
+/* Zeichnungen: Skizze oder bemalt. Licht von links oben.
+   a = kräftig, b = blass, o/m/n = Fläche im Licht/halb/im Schatten, d = tiefer Schatten,
+   l = nur Linie, t = Achse, k = kräftige Linie, h = verdeckte Kante, r = Randfarbe, f = ohne Rand, x/q = helles Zeichen/Würfelauge, g = Glanz */
 .zeichnung{display:block;width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round;stroke-width:3;fill:none;stroke:var(--leise)}
-.zeichnung .h{stroke-width:2;stroke-dasharray:4 6}
-.skizze .p,.skizze .q{stroke-width:2}
-.bemalt{stroke:var(--land)}
-.bemalt .a{fill:var(--land)}
-.bemalt .b{fill:color-mix(in srgb,var(--land) var(--hell),var(--papier))}
-.bemalt .p{fill:var(--land);stroke:none}.bemalt .q{fill:var(--papier);stroke:none}
+.zeichnung .h{stroke-width:2;stroke-dasharray:4 5}
+.zeichnung .f{stroke:none}
+.skizze :is(.a,.b,.o,.m){fill:var(--papier)}
+.skizze :is(.n,.d){fill:color-mix(in srgb,var(--leise) 18%,var(--papier))}
+.skizze .r{fill:var(--leise)}
+.skizze .g{fill:none;stroke:none}
+.bemalt{--rand:color-mix(in srgb,var(--land) 72%,#000);--achse:var(--rand);--ta:100%;--tb:22%;--to:26%;--tm:58%;--tn:88%;--td:84%;--tief:#000;stroke:var(--rand)}
+@media (prefers-color-scheme:dark){.bemalt{--rand:var(--land);--achse:color-mix(in srgb,var(--land) 75%,var(--papier));--ta:88%;--tb:26%;--to:64%;--tm:44%;--tn:24%;--td:12%;--tief:var(--papier)}}
+.bemalt .a{fill:color-mix(in srgb,var(--land) var(--ta),var(--papier))}
+.bemalt .b{fill:color-mix(in srgb,var(--land) var(--tb),var(--papier))}
+.bemalt .o{fill:color-mix(in srgb,var(--land) var(--to),var(--papier))}
+.bemalt .m{fill:color-mix(in srgb,var(--land) var(--tm),var(--papier))}
+.bemalt .n{fill:color-mix(in srgb,var(--land) var(--tn),var(--papier))}
+.bemalt .d{fill:color-mix(in srgb,var(--land) var(--td),var(--tief))}
+.bemalt .r{fill:var(--rand)}
+.zeichnung .q{stroke-width:.2}
+.bemalt :is(.q,.x){stroke:#fff}
+.zeichnung :is(.k,.k2){stroke-width:4.5}
+.bemalt .t{stroke:var(--achse)}
+.bemalt .k{stroke:var(--land)}
+.bemalt .g{fill:#fff;fill-opacity:.45;stroke:none}
 
 /* Die sechs Länder */
 .stand .symbol,.aufbau .symbol,.neben .symbol{margin-right:.15em}
