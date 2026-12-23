@@ -1,0 +1,17 @@
+/* Lektion Zehnerpotenzen. Farben wie bei den Potenzen: Grundzahl orange, Hochzahl blau, Gesuchtes lila. */
+sub,sup{font-size:.66em;line-height:0}
+.aufgabe+.aufgabe,[id^="a-"]+[id^="a-"]{margin-top:0}
+/* Zwei Felder: vorn die Zahl, klein oben die Hochzahl */
+.kurzform .feld{display:inline-flex;align-items:center;gap:.4rem;font-size:1.4rem;font-weight:600;white-space:nowrap;padding-top:.7rem}
+.kurzform .vorn{width:6rem}
+.kurzform .hoch{width:4.2rem;position:relative;top:-.8rem;margin-left:-.2rem;border-color:var(--gross);color:var(--gross)}
+.vorsilben{border-collapse:collapse;margin:.4rem 0 .8rem}
+.vorsilben td{padding:.2rem .5rem .2rem 0}.vorsilben td:nth-child(2){padding-right:1.4rem}
+.beispiele{padding-left:1.2rem}.beispiele li+li{margin-top:.3rem}
+/* Im Film liegt unten der Boden: „Überspringen“ kommt an die Wand */
+#tafel-1 .pfeil:not(.nur-film){top:.4rem}
+#tafel-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
+/* Nach dem Film bleibt das Schlussbild sichtbar, die Tafel steht darunter */
+#tafel-1 .zwischen{position:static}
+.kurzform .feld:has(.hoch[hidden]){padding-top:0}
+.lang{white-space:nowrap}
