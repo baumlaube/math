@@ -1,0 +1,50 @@
+/* Lektion Koordinatensystem und Graphen. x (rechts, links) orange, y (oben, unten) blau, Punkte und Gesuchtes lila, Graphen grün. */
+.hell{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--gut:#1d6b34;--linie:#d9d2c5;--leise:#625d55}
+svg.hell{background:#fff}
+.t-gut{fill:var(--gut)!important}
+.schritt{display:block;font-size:1rem;font-weight:600;color:var(--leise)}
+.nowrap{white-space:nowrap}
+.auftrag{display:block;font-size:1.2rem}
+.heft>li>b{white-space:normal}
+/* Punkt eintippen: B(  |  ) */
+.vfeld,.wegfeld{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:1.3rem;font-weight:700;flex-basis:100%}
+.reihe{display:inline-flex;align-items:center;gap:.3rem}
+.eingabe.zwei input{width:4.8rem;text-align:center;font-weight:400}
+.eingabe.zwei .x{border-color:var(--klein)}.eingabe.zwei .y{border-color:var(--gross)}
+.wegfeld{gap:.6rem 1.4rem;font-size:1.15rem}.wegfeld label{display:inline-flex;align-items:center;gap:.5rem}.wegfeld input{width:4rem!important}
+.eingabe .minus{min-width:3.2rem;font-size:1.35rem;font-weight:700;line-height:1}
+.geloest .minus,.geloest .fein,.geloest .schieber+.neben{display:none}
+/* Antippen und ziehen */
+svg.tippen{cursor:pointer;touch-action:manipulation}
+svg .marke{touch-action:none;cursor:grab}
+.schieber{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.schieber button:not(.fein),.wahl-hilfe button{display:inline-flex;align-items:center;gap:.45rem}
+.schieber .fein{width:2.75rem;padding:0;font-weight:700;font-size:1.2rem}
+.wahl-hilfe{margin:.7rem 0 0}
+.auswahl.quer{grid-template-columns:repeat(4,1fr)}.auswahl.quer button{text-align:center;padding-inline:.2rem;font-weight:700}
+/* Zuordnen */
+.paare{display:grid;gap:.6rem;margin-bottom:.8rem}
+.paar{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;justify-content:space-between;padding:.6rem 0;border-top:1px solid var(--linie)}
+.paar>span:first-child{flex:1 1 15rem}
+.buchstaben{display:inline-flex;gap:.4rem}
+.buchstaben button{width:3rem;padding:0;font-weight:700;font-size:1.2rem}
+.buchstaben [aria-pressed=true]{background:var(--z);border-color:var(--z);color:var(--bg)}
+.buchstaben .sicher[aria-pressed=true]{background:var(--gut);border-color:var(--gut)}
+/* Wertetabelle */
+.werte-tab{border-collapse:collapse;margin:.4rem 0;font-size:1.15rem}
+.werte-tab th,.werte-tab td{border:2px solid var(--linie);padding:.3rem .5rem;text-align:center;min-width:2.9rem}
+.werte-tab th{text-align:left;font-weight:600}.werte-tab td{font-weight:700}
+.werte-tab .offen{color:var(--z)}.werte-tab .dran{background:var(--tipp);outline:3px solid var(--z);outline-offset:-3px}
+/* Erste Seite: Das Endbild bleibt frei, die dunkle Tafel steht darunter */
+.ohne-prof #blase-ende{display:none}
+#drohne-1 .zwischen{position:static;background:#1c1a17}
+#drohne-1 .zwischen strong{margin:.2rem 0}
+#drohne-1 .pfeil.nur-film,#drohne-1 .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#film-blase,#blase-ende{margin-left:0;margin-right:auto}
+/* Knöpfe sitzen oben rechts, dort ist in den Bildern Platz */
+.seite .ecke.ecke,.seite:not(.film) .ecke.ecke{left:auto!important;right:.3rem!important;top:.3rem!important}
+#fuellen-1 .ecke.ecke.ecke{top:46%!important}
+.ohne-prof #drohne-1 .ecke{position:absolute;padding:0}
+.rahmen:not(.wechsel){position:relative}
+.rahmen.klebt{position:sticky}
+@media (min-width:52rem){.rahmen:not(.wechsel)>svg:not(.symbol){max-width:32rem;margin:auto}.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding:.3rem .2rem;font-size:.86rem}}
