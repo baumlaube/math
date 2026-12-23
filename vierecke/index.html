@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vierecke und regelmäßige Vielecke einfach erklärt</title>
+<meta name="description" content="Quadrat, Rechteck, Raute, Parallelogramm, Drachenviereck und Trapez erkennen und ordnen. Dazu regelmäßige Vielecke: Mittelpunktswinkel, Innenwinkel und Winkelsumme. Mit Bewegung, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/vierecke/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Vierecke und Vielecke: Ist ein Quadrat ein Rechteck?">
+<meta property="og:description" content="Quadrat, Rechteck, Raute, Parallelogramm, Drachenviereck und Trapez erkennen und ordnen. Dazu regelmäßige Vielecke: Mittelpunktswinkel, Innenwinkel und Winkelsumme. Mit Bewegung, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/vierecke/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/vierecke.jpg?v=83cee996">
+<meta property="og:image:alt" content="Ist ein Quadrat ein Rechteck? Szene mit Professor Daumen aus der Lektion Vierecke.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="../assets/lektion.css?v=b6de40dcd2">
+<link rel="stylesheet" href="../assets/vierecke.css?v=646b8375b9">
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Vierecke","alternateName":"Ist ein Quadrat ein Rechteck?","description":"Quadrat, Rechteck, Raute, Parallelogramm, Drachenviereck und Trapez erkennen und ordnen. Dazu regelmäßige Vielecke: Mittelpunktswinkel, Innenwinkel und Winkelsumme. Mit Bewegung, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/vierecke/","image":"https://mathe.herrseibert.de/assets/teilen/vierecke.jpg?v=83cee996","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT45M","about":{"@type":"Thing","name":"Vierecke"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 6 bis 8","typicalAgeRange":"11-14"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Vierecke und Vielecke</a></li><li aria-current="page" id="pfad-hier">Die Tür</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Die Tür" hidden>
+<article class="seite film" id="tuer-1" data-aufgabe>
+<h1>Ist ein Quadrat ein Rechteck?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="d1" class="nur-stab" role="img" aria-label="Links eine quadratische Tür, 80 Zentimeter breit und 80 Zentimeter hoch. Rechts der Bestellzettel: 1 Tür, Rechteck, 80 Zentimeter breit."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Die Tür ist 80 cm breit und 80 cm hoch. Bestellt hat er ein Rechteck, 80 cm breit.<strong>Ist ein Quadrat ein Rechteck?</strong>Gleich findest du es heraus.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Der Professor hat eine Tür bestellt: ein Rechteck, 80 cm breit. Geliefert wird ein Quadrat.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Der Professor hat eine neue Haustür bestellt. Auf dem Zettel steht: Rechteck, 80 cm breit. Gekommen ist ein Quadrat. Das Loch in der Wand ist viel höher, ein Vogel fliegt einfach darüber. Der Professor sagt: „So breit wie hoch! Das ist kein Rechteck.“ Der Händler sagt: „Ich nehme die Tür nur zurück, wenn sie kein Rechteck ist.“</p>
+<div id="a-tuer" class="nur-stab"></div>
+</article>
+</section>
+
+<section data-titel="Namen" hidden>
+<article class="seite" id="parallel-1" data-aufgabe>
+<h2>Welche Seiten sind parallel?</h2>
+<div class="rahmen"><svg id="p1" role="group" aria-label="Ein Viereck, das schräg liegt"></svg></div>
+<p id="p1-text">Zwei Seiten sind <b>parallel</b>, wenn sie genau in dieselbe Richtung laufen. Ihr Abstand bleibt überall gleich, wie bei zwei Schienen.</p>
+<div id="a-p1"></div>
+</article>
+<article class="seite" id="quadrat-1" data-aufgabe>
+<h2>Wann wird aus dem Rechteck ein Quadrat?</h2>
+<div class="rahmen"><svg id="z1" role="group" aria-label="Ein Rechteck, 80 Zentimeter breit. Die obere Kante lässt sich verschieben."></svg></div>
+<p id="z1-text">Die Tür soll 80 cm breit bleiben. Nur die Höhe änderst du. Das kleine Quadrat mit Punkt in den Ecken heißt: Hier ist ein rechter Winkel, 90°.</p>
+<div id="a-z1"></div>
+</article>
+<article class="seite" id="raute-1" data-aufgabe>
+<h2>Drück ein Quadrat schief</h2>
+<div class="rahmen"><svg id="r1" role="group" aria-label="Ein Viereck aus vier gleich langen Holzstäben mit Gelenken an den Ecken"></svg></div>
+<p id="r1-text">Vier gleich lange Stäbe sind an den Ecken beweglich verbunden. Zuerst bilden sie ein Quadrat. Die kleinen Striche heißen: Diese Seiten sind gleich lang.</p>
+<div id="a-r1"></div>
+</article>
+<article class="seite" id="spitze-1" data-aufgabe>
+<h2>Ändert Drehen den Namen?</h2>
+<div class="rahmen"><svg id="dr1" role="group" aria-label="Ein Viereck mit vier gleich langen Seiten"></svg></div>
+<p>Die kleinen Striche heißen: Diese Seiten sind gleich lang.</p>
+<div id="a-s1"></div>
+</article>
+<article class="seite" id="drachen-1" data-aufgabe>
+<h2>Falte ein Viereck</h2>
+<div class="rahmen"><svg id="k1" role="group" aria-label="Ein Viereck wie ein Papierdrachen, in der Mitte eine Faltlinie"></svg></div>
+<p id="k1-text">So sieht ein Papierdrachen aus. Die grüne Linie ist die Faltlinie.</p>
+<div id="a-k1"></div>
+</article>
+<article class="seite" id="trapez-1" data-aufgabe>
+<h2>Welche Figuren sind Trapeze?</h2>
+<div class="rahmen"><svg id="t1" role="group" aria-label="Vier Vierecke auf Kästchen, nummeriert von 1 bis 4"></svg></div>
+<p id="t1-text"><b>Ein Trapez hat mindestens ein Paar paralleler Seiten.</b> Wie es liegt, ist egal.</p>
+<div id="a-t1"></div>
+</article>
+</section>
+
+<section data-titel="Familie" hidden>
+<article class="seite" id="familie-1" data-aufgabe>
+<h2>Die Familie der Vierecke</h2>
+<div class="rahmen"><svg id="f1" role="group" aria-label="Sechs Felder mit Namen von Vierecken. Linien führen von unten nach oben."></svg></div>
+<p><b>Parallelogramm:</b> zwei Paare paralleler Seiten.<br><b>Raute:</b> vier gleich lange Seiten.</p>
+<p>Ein Pfeil nach oben heißt „ist immer auch“. Der Pfeil vom Parallelogramm zum Trapez heißt also: Jedes Parallelogramm ist auch ein Trapez.</p>
+<div id="a-f1"></div>
+</article>
+<article class="seite" id="ziehen-1" data-aufgabe>
+<h2>Zieh, bis es einen neuen Namen hat</h2>
+<div class="rahmen"><svg id="v1" role="group" aria-label="Kästchenpapier mit den Ecken A, B und C. Die Ecke D lässt sich verschieben."></svg></div>
+<p id="v1-text"><b>Trapez:</b> mindestens ein Paar paralleler Seiten.<br>A, B und C bleiben fest. Zieh den orangen Punkt D, tipp auf eine Kreuzung im Gitter oder nimm die Pfeile unten.</p>
+<div id="a-v1"></div>
+</article>
+<article class="seite" id="immer-1" data-aufgabe>
+<h2>Stimmt das immer, manchmal oder nie?</h2>
+<div class="rahmen"><svg id="i1" role="group" aria-label="Zwei Vierecke zum Satz unten"></svg></div>
+<p><b>Immer</b> heißt: bei jeder solchen Figur. <b>Manchmal</b> heißt: bei einer ja, bei einer anderen nein. <b>Nie</b> heißt: Bei keiner einzigen stimmt es.</p>
+<div id="a-i1"></div>
+<div class="sortiert" id="i1-liste"></div>
+</article>
+<article class="seite" id="raetsel-1" data-aufgabe>
+<h2>Wer bin ich?</h2>
+<div class="rahmen"><svg id="q1" role="group" aria-label="Sechs Vierecke, alle verschieden gedreht"></svg></div>
+<p>In einer Figur heißen gleich viele kleine Striche: gleich lang. Ein Quadrat mit Punkt heißt: rechter Winkel.</p>
+<div id="a-q1"></div>
+</article>
+</section>
+
+<section data-titel="Diagonalen" hidden>
+<article class="seite" id="achsen-1" data-aufgabe>
+<h2>Wo kannst du falten?</h2>
+<div class="rahmen"><svg id="a1" role="group" aria-label="Ein Rechteck mit vier Linien durch die Mitte"></svg></div>
+<p id="a1-text">Faltest du an einer <b>Spiegelachse</b>, liegen beide Hälften genau aufeinander. Dieses Rechteck ist länger als breit.</p>
+<div id="a-a1"></div>
+</article>
+<article class="seite" id="diagonalen-1" data-aufgabe>
+<h2>Zwei Stäbe verraten die Figur</h2>
+<div class="rahmen"><svg id="g1" role="group" aria-label="Zwei Stäbe kreuzen sich. Ihre vier Enden sind die Ecken von einem Viereck."></svg></div>
+<div class="absatz" id="g1-text">Der orange und der blaue Stab sind gleich lang und in der Mitte zusammengesteckt. Sie sind die <b>Diagonalen</b>: die Linien von Ecke zu Ecke, quer durch das Viereck.</div>
+<div id="a-g1"></div>
+</article>
+</section>
+
+<section data-titel="Winkel" hidden>
+<article class="seite" id="winkel-1" data-aufgabe>
+<h2>Kennst du einen Winkel, kennst du alle vier</h2>
+<div class="rahmen"><svg id="w1" role="group" aria-label="Ein Parallelogramm mit den Ecken A, B, C und D"></svg></div>
+<p id="w1-text">Das ist ein Parallelogramm: Gegenüberliegende Seiten sind parallel. α (Alpha) ist der Winkel bei A.</p>
+<div id="a-w1"></div>
+</article>
+<article class="seite" id="heft-1">
+<h2>So steht es im Heft</h2>
+<div class="rahmen"><svg id="h1" role="img" aria-label="Parallelogramm A B C D. Der Winkel bei A hat 112 Grad."></svg></div>
+<p>Parallelogramm mit α = 112°. Gesucht sind β (Beta) bei B, γ (Gamma) bei C und δ (Delta) bei D.</p>
+<div class="merke"><p>Im Parallelogramm:<br>Gegenüber: gleich groß.<br>Nebeneinander: zusammen 180°.</p></div>
+<p><b>Warum 180°?</b> α und β kommen beide zweimal vor. Alle vier Winkel haben 360°. Einmal α und einmal β sind die Hälfte: 360° : 2 = 180°.</p>
+<div class="tafel" id="heft-a"></div>
+
+</article>
+<article class="seite" id="winkel-2" data-aufgabe>
+<h2>Wie groß ist der Winkel bei D?</h2>
+<div class="rahmen"><svg id="w2" role="group" aria-label="Ein Viereck mit den Ecken A, B, C und D. Der Winkel bei D ist gesucht."></svg></div>
+<p id="w2-text"></p>
+<div id="a-w2"></div>
+</article>
+</section>
+
+<section data-titel="Vielecke" hidden>
+<article class="seite" id="regel-1" data-aufgabe>
+<h2>Was heißt regelmäßig?</h2>
+<div class="rahmen"><svg id="e1" role="group" aria-label="Vier Figuren: Fünfeck, Raute, Rechteck, Sechseck"></svg></div>
+<p id="e1-text"><b>Ein Vieleck ist regelmäßig, wenn alle Seiten gleich lang und alle Winkel gleich groß sind.</b> Beides muss stimmen.</p>
+<p class="neben">In jeder Figur: Gleich viele Striche heißt gleich lang. Gleiche Farbe heißt gleich groß.</p>
+<div id="a-e1"></div>
+</article>
+<article class="seite" id="mitte-1" data-aufgabe>
+<h2>Winkel im regelmäßigen Fünfeck</h2>
+<div class="rahmen"><svg id="m1" role="group" aria-label="Ein regelmäßiges Fünfeck mit dem Mittelpunkt M."></svg></div>
+<p id="m1-text">M ist der Mittelpunkt vom Fünfeck. Ein <b>Innenwinkel</b> liegt an einer Ecke, zwischen zwei Seiten.</p>
+<div id="a-m1"></div>
+<div class="tafel" id="m1-heft" hidden><p><strong>So steht es im Heft,</strong> hier für ein regelmäßiges Neuneck:</p><div id="heft-b"></div></div>
+</article>
+<article class="seite" id="summe-1" data-aufgabe>
+<h2>Alle Winkel zusammen</h2>
+<div class="rahmen"><svg id="u1" role="group" aria-label="Ein Sechseck mit den Ecken A bis F, die Seiten sind verschieden lang"></svg></div>
+<p id="u1-text">Die drei Winkel im Dreieck sind zusammen 180°. <b>Winkelsumme</b> heißt: alle Innenwinkel zusammen. Für das Sechseck findest du sie mit Dreiecken.</p>
+<div class="merke" id="u1-regel" hidden><p>Winkelsumme = (n − 2) · 180°</p><p class="neben">n ist die Zahl der Ecken. Beim Sechseck: <span style="white-space:nowrap">(6 − 2) · 180° = 720°.</span></p></div>
+<div id="a-u1"></div>
+</article>
+<article class="seite" id="bienen-1" data-aufgabe>
+<h2>Warum bauen Bienen Sechsecke?</h2>
+<div class="rahmen"><svg id="b1" role="group" aria-label="Ein Punkt P. Rundherum kann man gleiche Vielecke anlegen."></svg></div>
+<p id="b1-text">Eine Wabe besteht aus vielen Zellen. Zwischen ihnen soll kein Platz verloren gehen. Welche Formen passen überhaupt?</p>
+<div id="a-b1"></div>
+</article>
+<article class="seite" id="sechseck-1" data-aufgabe>
+<h2>Zusatz: Wie groß ist die Fläche vom Sechseck?</h2>
+<p><b>Nur wenn du den <a href="../pythagoras/">Satz des Pythagoras</a> kennst.</b> Sonst überspring diese Seite. <button type="button" id="x1-weg" data-symbol="arrow-right">Überspringen</button></p>
+<div class="rahmen"><svg id="x1" role="group" aria-label="Links ein regelmäßiges Sechseck aus sechs gleichen Dreiecken, jede Seite 6 Zentimeter. Rechts ein Dreieck davon, größer gezeichnet."></svg></div>
+<p id="x1-text">Die Linien von M zu den Ecken sind alle gleich lang. Zwischen zwei Linien liegen 360° : 6 = 60°. Darum ist jedes der sechs Dreiecke gleichseitig: Alle Seiten haben 6 cm. Rechts siehst du eins davon größer.</p>
+<div id="a-x1"></div>
+<p class="neben">Du brauchst auch die <a href="../dreieck-trapez/">Fläche vom Dreieck</a>. Wie man ein Sechseck mit dem Zirkel zeichnet, steht in <a href="../konstruieren/">Konstruieren</a>.</p>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s1" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="y1" role="img" aria-label="Ein regelmäßiges Zehneck. Ein Innenwinkel ist gesucht."></svg></div>
+<p>Der Professor will wissen, wie groß ein Innenwinkel im regelmäßigen Zehneck ist. Er kommt auf 36°. Das ist falsch.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+<div id="a-y1" hidden></div>
+</article>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Was fehlt auf dem Bestellzettel?</h2>
+<div class="rahmen"><svg id="n1" role="img" aria-label="Links die Öffnung in der Wand, 80 Zentimeter breit und 200 Zentimeter hoch. Rechts der Bestellzettel. Die letzte Zeile ist noch offen."></svg></div>
+<p>Der Professor muss die quadratische Tür behalten, denn sie ist ein Rechteck. Jetzt bestellt er noch einmal. Die Tür soll die ganze Öffnung füllen.</p>
+<div id="a-n1"></div>
+<div id="n-danach" hidden>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase" id="blase-ende" role="status" hidden></p>
+<p class="kern">Das nimmst du mit:</p>
+<ul class="mit">
+<li><b>Rechteck:</b> vier rechte Winkel.</li>
+<li><b>Raute:</b> vier gleich lange Seiten.</li>
+<li><b>Quadrat:</b> beides. Es ist also immer auch ein Rechteck und eine Raute.</li>
+<li><b>Parallelogramm:</b> zwei Paare paralleler Seiten.</li>
+<li><b>Trapez:</b> mindestens ein Paar paralleler Seiten.</li>
+<li><b>Drachenviereck:</b> zwei Paare gleich langer Seiten, die aneinanderstoßen.</li>
+<li><b>Mittelpunktswinkel:</b> 360° : n</li>
+<li><b>Winkelsumme:</b> (n − 2) · 180°</li>
+</ul>
+<p class="neben">Zum Weiterlesen: <a href="../winkelsumme/">Winkel messen und Winkelsumme</a> · <a href="../umfang-flaeche/">Umfang und Fläche</a> · <a href="../dreieck-trapez/">Fläche von Dreieck und Trapez</a> · <a href="../sinus/">Sinus, Kosinus, Tangens</a></p>
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</div>
+</article>
+</section>
+
+<!-- fragen --><p class="pruefung">Kam in der Abschlussprüfung dran: <a href="../pruefung-realschule/#gruppe-1">Realschule I</a></p><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Ist ein Quadrat ein Rechteck?</h3>
+<p>Ja. Ein Rechteck braucht vier rechte Winkel, und die hat jedes Quadrat. Umgekehrt stimmt es nicht: Ein Rechteck ist nur dann ein Quadrat, wenn alle Seiten gleich lang sind. <a href="#immer-1">Schritt für Schritt</a></p>
+<h3>Was ist der Unterschied zwischen Raute und Parallelogramm?</h3>
+<p>Beide haben zwei Paare paralleler Seiten. Bei der Raute sind zusätzlich alle vier Seiten gleich lang. Jede Raute ist also ein Parallelogramm. <a href="#familie-1">Schritt für Schritt</a></p>
+<h3>Wie berechnet man die Winkel im Parallelogramm?</h3>
+<p>Gegenüberliegende Winkel sind gleich groß, benachbarte sind zusammen 180°. Ist einer 112°, dann sind die anderen 112°, 68° und 68°. <a href="#heft-1">Schritt für Schritt</a></p>
+<h3>Wie groß ist ein Innenwinkel im regelmäßigen Fünfeck?</h3>
+<p>108°. Der Mittelpunktswinkel ist 360° : 5 = 72°. Innenwinkel und Mittelpunktswinkel sind zusammen 180°. <a href="#mitte-1">Schritt für Schritt</a></p>
+<h3>Wie berechnet man die Winkelsumme im Vieleck?</h3>
+<p>Zieh von einer Ecke Linien zu den anderen. So entstehen zwei Dreiecke weniger, als das Vieleck Ecken hat. Beim Sechseck sind es 4 · 180° = 720°. <a href="#summe-1">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=d8f5d74f94"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=19cbcdf11b"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/vierecke.js?v=b4302f4b66"></script>
+</body>
+</html>
