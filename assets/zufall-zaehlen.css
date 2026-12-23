@@ -1,0 +1,33 @@
+/* Lektion Zufall und Möglichkeiten. Gezähltes orange, alle Versuche blau, Gesuchtes lila. */
+.hell{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--gut:#1d6b34;--linie:#d9d2c5;--leise:#625d55}
+svg.hell{background:#fff}
+svg .gr{font-size:46px;font-weight:800}
+/* Erste Seite: Nach dem Film bleibt das Endbild frei, die Tafel steht darunter */
+#bude-1 .zwischen{position:static;background:#1c1a17}
+#bude-1 .zwischen strong{margin:.2rem 0}
+#bude-1 .pfeil.nur-film:not(.bereit){top:auto;right:.4rem;left:auto;bottom:.4rem}
+#bude-1 .pfeil{top:.4rem;right:.4rem;bottom:auto}
+/* Knöpfe in den freien Himmel zwischen Schirm und Schild */
+#bude-1 .ecke{top:14%;left:43%;right:auto;bottom:auto}
+.ohne-prof #bude-1 .ecke{position:absolute;padding:0}
+#bude-1 .blase:before,#ende .blase:before{left:22%}
+.ohne-prof .prof-da{display:none}
+/* Drei Antworten je Zeile */
+.zeilenwahl{display:grid;gap:.9rem}
+.zeilenwahl p{margin:0 0 .3rem;font-weight:600}
+.zeilenwahl .drei{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.zeilenwahl button{padding:.4rem .2rem;font-size:1rem;line-height:1.25}
+.zeilenwahl button.ja{border-color:var(--gut);border-width:3px;background:var(--gutbg);font-weight:700}
+.zeilenwahl button:disabled:not(.ja){opacity:.55;color:inherit;cursor:default}
+.aufgabe>p.war{font-size:1.125rem;font-weight:400;margin:0 0 .6rem}
+.war+p{font-size:1.2rem;font-weight:700}
+.bruch{line-height:1.25;margin:.1em 0}
+.merksatz{display:block;margin-top:.6rem;font-size:1.25rem;line-height:1.35;font-weight:700}
+#ueb-gegeben{font-size:1.2rem;line-height:1.45}
+.tippbar{cursor:pointer}
+.tippbar:focus{outline:none}
+.tippbar:focus-visible{outline:4px solid var(--z);outline-offset:2px}
+#v1-knoepfe button.da{border-color:var(--gut)}
+/* Seiten ohne Aufgabe: Pfeil unter das Bild */
+#heft-1-seite .rahmen,#heft-2-seite .rahmen{grid-template-columns:minmax(0,1fr)}
+#heft-1-seite .rahmen>.pfeil,#heft-2-seite .rahmen>.pfeil{justify-self:end;margin:0 .6rem .6rem}

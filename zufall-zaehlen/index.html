@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zufall und Möglichkeiten zählen, einfach erklärt</title>
+<meta name="description" content="Zufall ausprobieren und Möglichkeiten zählen: Würfel ohne Gedächtnis, absolute und relative Häufigkeit, Baum und Malregel, Reihenfolgen, Händeschütteln. Mit echten Zufallsversuchen, Übungen und Hilfen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/zufall-zaehlen/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Fünfmal gewürfelt, keine Sechs. Kommt sie jetzt eher?">
+<meta property="og:description" content="Zufall ausprobieren und Möglichkeiten zählen: Würfel ohne Gedächtnis, absolute und relative Häufigkeit, Baum und Malregel, Reihenfolgen, Händeschütteln. Mit echten Zufallsversuchen, Übungen und Hilfen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/zufall-zaehlen/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/zufall-zaehlen.jpg?v=9f64bd55">
+<meta property="og:image:alt" content="Fünfmal gewürfelt, keine Sechs. Kommt sie jetzt eher? Szene mit Professor Daumen aus der Lektion Zufall ausprobieren.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=b6de40dcd2">
+<link rel="stylesheet" href="../assets/zufall-zaehlen.css?v=f1ba5d233e">
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Zufall ausprobieren","alternateName":"Fünfmal gewürfelt, keine Sechs. Kommt sie jetzt eher?","description":"Zufall ausprobieren und Möglichkeiten zählen: Würfel ohne Gedächtnis, absolute und relative Häufigkeit, Baum und Malregel, Reihenfolgen, Händeschütteln. Mit echten Zufallsversuchen, Übungen und Hilfen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/zufall-zaehlen/","image":"https://mathe.herrseibert.de/assets/teilen/zufall-zaehlen.jpg?v=9f64bd55","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT50M","about":{"@type":"Thing","name":"Zufall ausprobieren"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 8 bis 9","typicalAgeRange":"13-15"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../zufall/">Zufall und Daten</a></li><li><a href="./" id="pfad-lektion">Zufall und Möglichkeiten</a></li><li aria-current="page" id="pfad-hier">Die Bude</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Die Bude" hidden>
+<article class="seite film" id="bude-1" data-aufgabe>
+<h1>Fünfmal gewürfelt, keine Sechs. Kommt sie jetzt eher?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film hell" id="film-bild"></div>
+<svg id="b1" class="nur-stab hell" role="img" aria-label="Wurfbude auf dem Schulfest. Über dem Professor hängt ein Eimer mit Wasser. Er hält einen Regenschirm. Auf dem Schild steht: Sechs, ein Eis. Sonst: Wasser. Unten ist Platz für 6 Würfe."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Fünfmal kam keine Sechs. Der sechste Wurf war eine Fünf. Aber ein einziger Wurf beweist nichts.<strong>Kommt die Sechs leichter als sonst, wenn fünfmal keine kam?</strong>Gleich findest du es heraus.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Bei einer Sechs gibt es ein Eis. Bei jeder anderen Zahl kippt der Eimer um.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Würfle selbst 6‑mal für den Professor.</p>
+<div class="knoepfe nur-stab"><button type="button" class="haupt" id="b1-los">Würfeln</button></div>
+<p class="meldung nur-stab" id="b1-text" role="status"></p>
+<p class="nur-stab">Bei einer Sechs gibt es ein Eis. Bei jeder anderen Zahl kippt der Eimer um. Fünfmal kam keine Sechs. Da dachte der Professor: „Jetzt ist die Sechs dran.“ Er machte den Schirm zu und wurde nass.</p>
+</article>
+</section>
+<section data-titel="Kein Gedächtnis" hidden>
+<article class="seite" id="sicher-1" data-aufgabe>
+<h2>Unmöglich, möglich oder sicher?</h2>
+<div class="rahmen"><svg id="c1" role="img" aria-label="Ein offener Beutel mit 5 roten Kugeln und 1 blauen Kugel."></svg></div>
+<p>Im Beutel sind 5 rote Kugeln und 1 blaue. Du ziehst eine Kugel, ohne hinzusehen.</p>
+<p class="kern">Tipp in jeder Zeile an, was stimmt.</p>
+<div id="sicher-zeilen" class="zeilenwahl"></div>
+<p class="meldung" id="sicher-text" role="status"></p>
+</article>
+<article class="seite" id="ged-1" data-aufgabe>
+<h2>Was kommt nach fünf Würfen ohne Sechs?</h2>
+<div class="rahmen"><svg id="g1" role="img" aria-label="Oben fünf Würfel ohne Sechs, dann ein Fragezeichen. Darunter ein Säulendiagramm mit sechs Säulen: So oft kam beim nächsten Wurf die 1, 2, 3, 4, 5 oder 6."></svg></div>
+<p>Der Computer würfelt, bis 5‑mal hintereinander keine Sechs kam. Dann schreibt er nur den <strong>nächsten</strong> Wurf auf und fängt neu an. So macht er es, bis 6000 nächste Würfe aufgeschrieben sind.</p>
+<div id="g1-tipp"><p class="kern">Was vermutest du für den nächsten Wurf?</p>
+<div class="auswahl"><button type="button">Die Sechs kommt öfter als die anderen Zahlen</button><button type="button">Alle Zahlen kommen ungefähr gleich oft</button><button type="button">Die Sechs kommt seltener als die anderen Zahlen</button></div></div>
+<p class="meldung" id="g1-text" role="status"></p>
+<div class="knoepfe"><button type="button" class="haupt" id="g1-los" hidden>Ausprobieren</button></div>
+<div id="a-g1" hidden></div>
+</article>
+<article class="seite" id="folge-1" data-aufgabe>
+<h2>Wie sehen echte Würfe aus?</h2>
+<p>Der Professor sollte 30‑mal würfeln. Er war zu faul und hat sich die Zahlen ausgedacht. Gleich suchst du seine Liste. Vorher siehst du dir echte Würfe an.</p>
+<p class="kern">Würfle selbst 30‑mal.</p>
+<div class="rahmen"><svg id="f1" role="img" aria-label="30 Würfel in drei Reihen."></svg></div>
+<div class="knoepfe"><button type="button" class="haupt" id="f1-los">30‑mal würfeln</button></div>
+<p class="meldung" id="f1-text" role="status"></p>
+<div id="f2-teil" hidden><p>Hier sind zwei Listen mit je 30 Würfen. Eine kommt von einem echten Würfel. Die andere hat sich der Professor ausgedacht. Lies jede Reihe von links nach rechts.</p>
+<div class="rahmen"><svg id="f2" role="img" aria-label="Liste A und Liste B mit je 30 Würfen. In Liste A stehen nie zwei gleiche Zahlen hintereinander. In Liste B kommt das 6‑mal vor."></svg></div>
+<div id="a-f2"></div></div>
+</article>
+</section>
+<section data-titel="Wie oft?" hidden>
+<article class="seite" id="anteil-1" data-aufgabe>
+<h2>Wie oft kam die Vier?</h2>
+<div class="rahmen"><svg id="h1" role="group" aria-label="20 Würfel in vier Reihen zu je fünf."></svg></div>
+<p>Hier liegen 20 Würfe.</p>
+<p class="kern" id="h1-auftrag">Tipp alle Vieren an.</p>
+<p class="meldung" id="h1-text" role="status"></p>
+<div id="a-h1" hidden></div>
+<p class="neben">Zum Nachschauen: <a href="../durchschnitt/">Strichliste und Diagramme</a></p>
+</article>
+<article class="seite" id="heft-1-seite">
+<h2>So steht die relative Häufigkeit im Heft.</h2>
+<div class="rahmen"><svg id="h2" role="img" aria-label="40 Kreise für 40 Würfe auf den Korb. 8 davon sind ausgefüllt, das sind die Treffer."></svg></div>
+<p>Mia wirft 40‑mal auf den Korb. Sie trifft 8‑mal. Die <strong>relative Häufigkeit</strong> der Treffer ist ihr Anteil an allen Würfen. Wie groß ist sie?</p>
+<div class="tafel" id="heft-1"></div>
+<p>Die relative Häufigkeit darfst du als Bruch, als Kommazahl oder in Prozent schreiben. Alles gilt.</p>
+<p class="neben">Zum Nachschauen: <a href="../brueche-vergleichen/">Brüche</a> und <a href="../prozent/">Prozent</a></p>
+</article>
+<article class="seite" id="quote-1" data-aufgabe>
+<h2>Wer trifft besser, Ana oder Ben?</h2>
+<div class="rahmen"><svg id="h3" role="img" aria-label="Ana: 20 Würfe, 12 Treffer. Ben: 30 Würfe, 15 Treffer. Treffer sind ausgefüllte Kreise."></svg></div>
+<p>Ana wirft 20‑mal auf den Korb und trifft 12‑mal. Ben wirft 30‑mal und trifft 15‑mal. Ben sagt: „15 ist mehr als 12. Also treffe ich besser.“</p>
+<p>Prüf das mit der relativen Häufigkeit.</p>
+<div id="a-h3"></div>
+</article>
+</section>
+<section data-titel="Viele Würfe" hidden>
+<article class="seite" id="viele-1" data-aufgabe>
+<h2>Wann werden die Säulen fast gleich hoch?</h2>
+<div class="rahmen"><svg id="v1" role="img" aria-label="Säulendiagramm mit sechs Säulen für die Zahlen 1 bis 6. Nach oben steht der Anteil in Prozent, von 0 bis 60."></svg></div>
+<p>Jede Säule zeigt die relative Häufigkeit einer Zahl, also ihren Anteil an allen Würfen. Jeder Druck auf einen Knopf fängt neu an. Die alten Würfe zählen nicht mit.</p>
+<p class="kern">Drück jeden Knopf mindestens 2‑mal. Schau, wie stark sich die Säulen dabei ändern.</p>
+<div class="knoepfe" id="v1-knoepfe"><button type="button" data-n="10">10 Würfe</button><button type="button" data-n="100">100 Würfe</button><button type="button" data-n="1000">1000 Würfe</button></div>
+<p class="meldung" id="v1-text" role="status"></p>
+<div id="a-v1" hidden></div>
+</article>
+<article class="seite" id="viele-2" data-aufgabe>
+<h2>Wie weit ist Kopf von der Hälfte weg?</h2>
+<div class="rahmen"><svg id="v2" role="img" aria-label="Zwei gleich lange Balken. Oben 10 Münzwürfe: 6‑mal Kopf. Unten 1000 Münzwürfe: 510‑mal Kopf. Eine gestrichelte Linie zeigt die Hälfte."></svg></div>
+<p>Eine Münze zeigt Kopf oder Zahl. Bei 10 Würfen kam 6‑mal Kopf. Die Hälfte wäre 5. Das ist <strong>1 Kopf mehr</strong> als die Hälfte.</p>
+<p>Dann wurde 1000‑mal geworfen. Dabei kam 510‑mal Kopf.</p>
+<div id="a-v2"></div>
+</article>
+</section>
+<section data-titel="Ausprobieren" hidden>
+<article class="seite" id="becher-1" data-aufgabe>
+<h2>Wie oft bleibt der Becher liegen?</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Nach dem Wurf kann ein Pappbecher liegen, kopfüber stehen oder richtig herum stehen."></svg></div>
+<p>Du wirfst einen Becher. Danach liegt er, steht kopf oder steht richtig herum. Diese drei Lagen kommen nicht gleich leicht. Wie leicht jede kommt, findest du nur heraus, wenn du wirfst und zählst.</p>
+<div class="knoepfe"><button type="button" class="haupt" id="e1-los">10‑mal werfen</button></div>
+<p class="meldung" id="e1-text" role="status"></p>
+<div id="a-e1" hidden></div>
+<p class="neben">Mit einem echten Becher geht das auch. Er fällt aber etwas anders als dieser auf dem Bildschirm.</p>
+</article>
+<article class="seite" id="fair-1" data-aufgabe>
+<h2>Welcher Würfel ist wohl unfair?</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Roter Würfel: 10 Würfe, davon 4 Sechsen. Blauer Würfel: 600 Würfe, davon 190 Sechsen."></svg></div>
+<p>Ein Würfel ist <strong>fair</strong>, wenn alle sechs Zahlen gleich leicht kommen. Dann ist auf Dauer ungefähr jeder sechste Wurf eine Sechs. Mit dem roten Würfel wurde 10‑mal geworfen, mit dem blauen 600‑mal.</p>
+<div id="a-e2"></div>
+</article>
+<article class="seite" id="hoch-1" data-aufgabe>
+<h2>Wie viele Kinder kommen wohl mit dem Rad?</h2>
+<div class="rahmen"><svg id="e3" role="img" aria-label="Oben ein kurzer Balken: 40 gefragte Kinder, davon 14 mit dem Rad. Unten ein langer Balken: 600 Kinder in der ganzen Schule, mit dem Rad: Fragezeichen."></svg></div>
+<p>In einer Schule sind 600 Kinder. Niemand will alle fragen. Darum werden 40 ausgelost und gefragt. 14 von ihnen kommen mit dem Rad.</p>
+<p>Wir nehmen an: In der ganzen Schule ist der Anteil genauso groß.</p>
+<div id="a-e3"></div>
+</article>
+</section>
+<section data-titel="Kombinieren" hidden>
+<article class="seite" id="kleider-1" data-aufgabe>
+<h2>Wie viele Outfits ergeben 3 Hosen und 4 Shirts?</h2>
+<div class="rahmen"><svg id="k1" role="group" aria-label="Vier Shirts: rot, gelb, weiß, lila. Drei Hosen: blau, grau, beige. Daneben steht der Professor. Unten sammelst du die Outfits."></svg></div>
+<p>Der Professor braucht trockene Sachen. Ein Outfit ist <strong>eine</strong> Hose und <strong>ein</strong> Shirt. Jedes Shirt darf zu jeder Hose.</p>
+<p class="kern">Tipp eine Hose und ein Shirt an. Wechsle dann immer ein Teil.</p>
+<p class="meldung" id="k1-text" role="status"></p>
+<div id="a-k1"></div>
+</article>
+<article class="seite" id="liste-1" data-aufgabe>
+<h2>Was ist in der Liste doppelt, und was fehlt?</h2>
+<div class="rahmen"><svg id="k2" role="group" aria-label="Drei Karten mit den Ziffern 2, 5 und 7. Darunter die Liste vom Professor: 25, 72, 57, 25, 75, 52."></svg></div>
+<p>Der Professor legt aus den drei Karten zweistellige Zahlen. Jede Karte gibt es nur einmal, darum geht 55 nicht. Er schreibt alle Zahlen auf, die ihm einfallen.</p>
+<p class="kern" id="k2-auftrag">Eine Zahl steht zweimal in der Liste. Tipp eine der beiden an.</p>
+<p class="meldung" id="k2-text" role="status"></p>
+<div id="a-k2" hidden></div>
+</article>
+<article class="seite" id="baum-1" data-aufgabe>
+<h2>Wie viele Menüs gibt es?</h2>
+<div class="rahmen"><svg id="k3" role="group" aria-label="Ein Baum. Oben beginnt er, darunter stehen Suppe und Salat. Daran wachsen die Hauptgerichte Pizza, Nudeln und Reis."></svg></div>
+<p>Zu einem Menü gehören <strong>eine</strong> Vorspeise und <strong>ein</strong> Hauptgericht. Vorspeisen: Suppe, Salat. Hauptgerichte: Pizza, Nudeln, Reis.</p>
+<p class="kern" id="k3-auftrag">Tipp im Bild auf Suppe und auf Salat. Dann wachsen die Äste.</p>
+<div id="a-k3" hidden></div>
+</article>
+</section>
+<section data-titel="Reihenfolge" hidden>
+<article class="seite" id="schloss-1" data-aufgabe>
+<h2>Wie viele Einstellungen hat das Schloss?</h2>
+<div class="rahmen"><svg id="r1" role="group" aria-label="Ein kleines Zahlenschloss mit zwei Ringen. Jeder Ring zeigt eine Ziffer von 0 bis 9."></svg></div>
+<p>Der Professor hat seinen Schirm angeschlossen und die Einstellung vergessen. Sein Schloss hat 3 Ringe. Fang mit einem kleineren Schloss an: Es hat nur 2 Ringe.</p>
+<p>Auf jedem Ring stehen die Ziffern 0 bis 9. Auch 00 und 07 sind Einstellungen.</p>
+<p class="kern">Dreh an den Ringen. Überleg dann, wie viele Einstellungen es gibt.</p>
+<div id="a-r1"></div>
+</article>
+<article class="seite" id="reihe-1" data-aufgabe>
+<h2>Wie viele Reihenfolgen gibt es für 4 Kinder?</h2>
+<div class="rahmen"><svg id="r2" role="group" aria-label="Vier Kinder A, B, C und D. Darunter vier leere Plätze in einer Reihe."></svg></div>
+<p>Ali, Bea, Cem und Dana stellen sich in eine Reihe. Jedes Kind steht auf genau einem Platz.</p>
+<p class="kern">Stell sie auf: Tipp nacheinander die Kinder an.</p>
+<p class="meldung" id="r2-text" role="status"></p>
+<div class="knoepfe"><button type="button" id="r2-neu" hidden>Anders aufstellen</button></div>
+<div id="a-r2" hidden></div>
+</article>
+<article class="seite" id="hand-1" data-aufgabe>
+<h2>Wie oft werden Hände geschüttelt?</h2>
+<div class="rahmen"><svg id="r3" role="group" aria-label="Fünf Leute A, B, C, D und E stehen im Kreis."></svg></div>
+<p>5 Leute treffen sich. Jeder schüttelt jedem anderen genau einmal die Hand. Schütteln zwei sich die Hand, zählt das als <strong>ein</strong> Mal.</p>
+<p>Du darfst es im Bild ausprobieren: Tipp zwei Leute nacheinander an.</p>
+<p class="meldung" id="r3-text" role="status"></p>
+<div id="a-r3"></div>
+</article>
+</section>
+<section data-titel="Heft" hidden>
+<article class="seite" id="heft-2-seite">
+<h2>So stehen drei Zählaufgaben im Heft.</h2>
+<div class="rahmen"><svg id="m1" role="img" aria-label="Drei Bilder: Mützen und Schals. Bücher in einer Reihe. Vier Teams A, B, C und D, jedes mit jedem verbunden."></svg></div>
+<p>Schau zuerst, was gezählt wird. Dann weißt du, wie du rechnest. Die Nummern passen zum Bild.</p>
+<div class="tafel" id="heft-2"></div>
+</article>
+<article class="seite" id="podium-1" data-aufgabe>
+<h2>Wie viele Möglichkeiten gibt es für Gold, Silber und Bronze?</h2>
+<div class="rahmen"><svg id="m2" role="img" aria-label="Siegertreppe mit drei Plätzen: Gold, Silber, Bronze. Daneben sechs Kinder."></svg></div>
+<p>6 Kinder laufen um die Wette. Die ersten drei bekommen Gold, Silber und Bronze. Niemand kommt gleichzeitig an.</p>
+<div id="a-m2"></div>
+</article>
+</section>
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="w1" class="hell" role="img" aria-label="Auf dem Tisch: 4 Sorten Brot, 3 Sorten Belag und 2 Getränke. Daneben steht der Professor."></svg></div>
+<p>Ein Frühstück ist 1 Brot mit 1 Belag und 1 Getränk. Es gibt 4 Sorten Brot, 3 Sorten Belag und 2 Getränke. Alles darf man zusammen nehmen. Der Professor will jeden Tag ein anderes Frühstück. Er rechnet aus, wie viele verschiedene es gibt.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie viele Frühstücke sind es wirklich?</h2>
+<div class="rahmen"><svg id="w2" class="hell" role="img" aria-label="Auf dem Tisch: 4 Sorten Brot, 3 Sorten Belag und 2 Getränke. Daneben steht der Professor."></svg></div>
+<p>4 Sorten Brot, 3 Sorten Belag, 2 Getränke. Ein Frühstück ist 1 Brot mit 1 Belag und 1 Getränk. Der Professor hat zuerst 4 · 3 = 12 belegte Brote ausgerechnet. Das stimmt. Dann hat er 12 + 2 = 14 gerechnet. Das ist falsch.</p>
+<div id="a-w2"></div>
+</article>
+</section>
+<section data-titel="Der Schirm" hidden>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Schirm auf oder zu?</h2>
+<div class="rahmen"><svg id="z1" class="hell" role="img" aria-label="Der Professor steht wieder an der Wurfbude. Fünfmal kam keine Sechs. Der sechste Wurf ist noch offen. Der Schirm ist zu."></svg></div>
+<p>Der Professor ist wieder an der Bude. Bei einer Sechs gibt es ein Eis, bei jeder anderen Zahl kippt der Eimer um. Wieder kam 5‑mal keine Sechs. Der Würfel ist fair.</p>
+<div id="a-z1"></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<div id="ende-merke" hidden>
+<p class="kern">Der Würfel hat kein Gedächtnis.</p>
+<p>Bei vielen Versuchen wird die <strong>relative Häufigkeit</strong> ruhiger. Relative Häufigkeit = wie oft es passiert ist, geteilt durch alle Versuche. Aus wenigen Versuchen lernst du wenig.</p>
+<p class="kern">Aus jeder Gruppe eins: malnehmen.</p>
+<p>Steht jedes Ding nur einmal in der Reihe, wird die Auswahl bei jedem Platz um 1 kleiner. Zählst du Paare doppelt, teile durch 2.</p></div>
+<!-- weiter --><p><strong>Darauf baut auf:</strong> <a href="../wahrscheinlichkeit/">Wahrscheinlichkeit</a></p><!-- /weiter -->
+<p class="neben"><a href="../zufall/">Zurück zu Zufall und Daten</a></p>
+</article>
+</section>
+
+<!-- fragen --><p class="pruefung">Kam in der Abschlussprüfung dran: <a href="../pruefung-realschule/#gruppe-1">Realschule I</a></p><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Kommt nach fünf Würfen ohne Sechs eher eine Sechs?</h3>
+<p>Nein. Der Würfel hat kein Gedächtnis. Bei einem fairen Würfel kommt die Sechs bei jedem Wurf gleich leicht, egal was vorher kam. <a href="#ged-1">Schritt für Schritt</a></p>
+<h3>Wie berechnet man die relative Häufigkeit?</h3>
+<p>Teile die Treffer durch alle Versuche. Bei 8 Treffern in 40 Würfen: 8 : 40 = 0,2, also 20 %. <a href="#heft-1-seite">Schritt für Schritt</a></p>
+<h3>Wie viele Einstellungen hat ein Zahlenschloss mit 3 Ringen?</h3>
+<p>Jeder Ring hat 10 Ziffern, von 0 bis 9. Also 10 · 10 · 10 = 1000 Einstellungen. <a href="#schloss-1">Schritt für Schritt</a></p>
+<h3>Wie viele Reihenfolgen gibt es für 4 Kinder?</h3>
+<p>Für Platz 1 kommen 4 Kinder infrage, dann 3, dann 2, dann 1. Also 4 · 3 · 2 · 1 = 24 Reihenfolgen. <a href="#reihe-1">Schritt für Schritt</a></p>
+<h3>Wie viele Outfits ergeben 3 Hosen und 4 Shirts?</h3>
+<p>Zu jeder der 3 Hosen passen 4 Shirts. Also 3 · 4 = 12 Outfits. <a href="#kleider-1">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=d8f5d74f94"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=19cbcdf11b"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/zufall-zaehlen.js?v=a3770adb89"></script>
+</body>
+</html>
