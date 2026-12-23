@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadratische Gleichungen lösen einfach erklärt</title>
+<meta name="description" content="Was tun, wenn x und x² vorkommen? Quadratische Gleichungen lösen: quadratische Ergänzung am Bild, Lösungsformel, Ausklammern, zwei, eine oder keine Lösung. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/quadratische-gleichungen/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Was tun, wenn x und x² vorkommen?">
+<meta property="og:description" content="Was tun, wenn x und x² vorkommen? Quadratische Gleichungen lösen: quadratische Ergänzung am Bild, Lösungsformel, Ausklammern, zwei, eine oder keine Lösung. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/quadratische-gleichungen/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=5ae3ce39d3">
+<link rel="stylesheet" href="../assets/quadratische-gleichungen.css?v=9f88989b11">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Das Unbekannte","item":"https://mathe.herrseibert.de/unbekannte/"},{"@type":"ListItem","position":3,"name":"Quadratische Gleichungen lösen","item":"https://mathe.herrseibert.de/quadratische-gleichungen/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../unbekannte/">Das Unbekannte</a></li><li><a href="./" id="pfad-lektion">Quadratische Gleichungen</a></li><li aria-current="page" id="pfad-hier">Die Kegelbahn</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Die Kegelbahn" hidden>
+<article class="seite film" id="bahn-1" data-aufgabe>
+<h1>Wie groß ist seine Kegelbahn?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="l1" class="nur-stab" role="img" aria-label="Eine angezeichnete Kegelbahn auf dem Schulhof, 10 Meter lang und 4 Meter breit. Nur der Rand ist blau, die Mitte ist noch grau. Gesucht ist die Fläche der ganzen Bahn."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Die Farbe war für 16 m² gedacht.<strong>Wie groß ist seine Kegelbahn?</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Professor Daumen streicht eine Kegelbahn auf den Schulhof. Die ganze Fläche soll blau werden. Sie soll 6 m länger als breit sein. Seine Farbe reicht für 16 m².</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Professor Daumen streicht eine Kegelbahn auf den Schulhof. Die ganze Fläche soll blau werden. Sie soll 6 m länger als breit sein. Seine Farbe reicht für 16 m². Er hat √16 = 4 gerechnet und eine Bahn angezeichnet, die 4 m breit und 10 m lang ist. Er hat mit dem Rand angefangen, danach war die Farbe leer. Die Mitte ist noch grau.</p>
+<div id="a-bahn" class="nur-stab"></div>
+</article>
+<article class="seite" id="gleichung-1" data-aufgabe>
+<h2>Welche Gleichung passt zur Kegelbahn?</h2>
+<div class="rahmen"><svg id="g1" role="img" aria-label="Ein Rechteck. Es ist x hoch. Unten ist es in ein Stück x und ein Stück 6 Meter geteilt. Die ganze Bahn ist 16 Quadratmeter groß. Die passende Gleichung ist gesucht."></svg></div>
+<p>Die Bahn soll 6 m länger als breit sein und genau 16 m² groß. Die Breite in Metern kennen wir noch nicht, wir nennen sie x. Dann ist die Länge x + 6.</p>
+<div id="a-gleichung"></div>
+</article>
+</section>
+
+<section data-titel="Zum Quadrat" hidden>
+<article class="seite" id="allein-1" data-aufgabe>
+<h2><span class="nowrap">x² + 6x = 16</span>: Wie steht x allein?</h2>
+<div class="rahmen"><svg id="k1" role="img" aria-label="Die Gleichung x² + 6x = 16. Gesucht ist x."></svg></div>
+<p>Bisher hast du Gleichungen umgeformt, bis x allein auf einer Seite steht. Bei <span class="nowrap">x² = 16</span> hilft die Wurzel. Hier kommt x aber zweimal vor: in x² und in 6x.</p>
+<div id="a-allein"></div>
+</article>
+<article class="seite" id="ecke-1" data-aufgabe>
+<h2>Aus zwei Streifen wird fast ein Quadrat.</h2>
+<div class="rahmen"><svg id="q1" role="img" aria-label="Ein Quadrat mit der Seite x. Rechts und oben liegt je ein Streifen, 3 breit und x lang. Oben rechts fehlt eine Ecke. Ihre Fläche ist gesucht."></svg></div>
+<p>So sieht <span class="nowrap">x² + 6x = 16</span> als Fläche aus: Orange ist x². Blau ist 6x, ein Rechteck, 6 lang und x hoch. Es wird in zwei gleiche Streifen geschnitten, jeder 3 breit. Einer bleibt rechts, der andere kommt nach oben. x² und beide Streifen sind zusammen 16 groß. Zum großen Quadrat fehlt nur die Ecke.</p>
+<div id="a-ecke"></div>
+</article>
+<article class="seite" id="klammer-1" data-aufgabe>
+<h2>Welche Zahlen passen für x in <span class="nowrap">(x + 3)² = 25</span>?</h2>
+<div class="rahmen"><svg id="w1" role="img" aria-label="Die Gleichung (x + 3)² = 25. Gesucht ist zuerst, was x + 3 sein kann, dann x."></svg></div>
+<p>Aus <span class="nowrap">x² + 6x = 16</span> ist mit der Ecke <span class="nowrap">(x + 3)² = 25</span> geworden. Jetzt kommt x nur noch einmal vor. Eine Zahl, x + 3, wird mit sich selbst malgenommen, und es kommt 25 heraus.</p>
+<div id="a-klammer"></div>
+</article>
+<article class="seite" id="heft-seite">
+<h2>So steht es im Heft: <span class="nowrap">x² + 6x = 16</span></h2>
+<div class="rahmen"><svg id="h1" role="img" aria-label="Ein Quadrat mit der Seite x + 3. Es besteht aus x², zwei Streifen mit je 3x und der Ecke 9."></svg></div>
+<p>Du ergänzt die Ecke, die zum Quadrat fehlt. Darum heißt dieser Weg <strong>quadratische Ergänzung</strong>. Hinter dem Strich <b class="um" style="margin:0">|</b> steht, was du als Nächstes auf beiden Seiten der Gleichung tust.</p>
+<div class="tafel" id="heft-1"></div>
+
+</article>
+</section>
+
+<section data-titel="Die Formel" hidden>
+<article class="seite" id="formel-1">
+<h2>Die Lösungsformel</h2>
+<div class="rahmen"><svg id="f1" role="img" aria-label="Oben steht ax² + bx + c = 0. Darunter steht x² + 6x − 16 = 0. Also ist a = 1, b = 6 und c = −16."></svg></div>
+<p>Jedes Mal eine Ecke zu suchen dauert lange. Rechnet man den Weg einmal mit Buchstaben, bekommt man eine Formel. Dafür muss rechts 0 stehen. Das ist die <strong>geordnete Form</strong>:</p>
+<p class="kern gleichung"><span class="t1">a</span>x² + <span class="t3">b</span>x + <span class="t4">c</span> = 0</p>
+<div class="merke satz"><p>x₁,₂ = <span class="bruch"><i>−<span class="t3">b</span> ± √<span class="ol"><span class="t3">b</span>² − 4<span class="t1">a</span><span class="t4">c</span></span></i><i>2<span class="t1">a</span></i></span></p></div>
+<p><span class="t1">a</span> ist die Zahl vor x², <span class="t3">b</span> die Zahl vor x, <span class="t4">c</span> die Zahl ohne x. <span class="t1">a</span> ist nicht 0. <span class="nowrap">x₁,₂</span> steht für die Lösungen, hier sind es zwei:</p>
+<p class="kern"><span class="nowrap">x₁,₂ = <span class="bruch"><i>−6 ± √<span class="ol">6² − 4 · 1 · (−16)</span></i><i>2 · 1</i></span></span></p>
+<p class="kern"><span class="nowrap">x₁,₂ = <span class="bruch"><i>−6 ± 10</i><i>2</i></span></span></p>
+<p><span class="nowrap">x₁ = 4 : 2 = 2</span> und <span class="nowrap">x₂ = −16 : 2 = −8</span>, wie mit dem Quadrat.</p>
+<p class="neben">In manchen Büchern steht eine andere Form, die pq-Formel. Sie liefert dieselben Lösungen.</p>
+
+</article>
+<article class="seite" id="ordnen-1" data-aufgabe>
+<h2>Bring <span class="nowrap">x² = 3x + 10</span> auf „= 0“.</h2>
+<div class="rahmen"><svg id="o1" role="img" aria-label="Die Gleichung x² = 3x + 10. Gesucht ist die Form, bei der rechts 0 steht."></svg></div>
+<p>Für die Lösungsformel brauchst du die geordnete Form: <span class="nowrap"><span class="t1">a</span>x² + <span class="t3">b</span>x + <span class="t4">c</span> = 0</span>. Rechts steht also nur die 0. Bei <span class="nowrap">x² = 3x + 10</span> ist das noch nicht so.</p>
+<div id="a-ordnen"></div>
+</article>
+<article class="seite" id="ablesen-1" data-aufgabe>
+<h2>Lies a, b und c ab.</h2>
+<div class="rahmen"><svg id="a1" role="img" aria-label="Oben steht ax² + bx + c = 0. Darunter steht x² − 3x − 10 = 0. Gesucht sind a, b und c."></svg></div>
+<p>Vergleiche <span class="nowrap">x² − 3x − 10 = 0</span> mit <span class="nowrap"><span class="t1">a</span>x² + <span class="t3">b</span>x + <span class="t4">c</span> = 0</span>. Das ist die geordnete Form, dort stehen nur Pluszeichen. Steht vor einer Zahl ein Minus, gehört es zur Zahl.</p>
+<div id="a-ablesen"></div>
+</article>
+<article class="seite" id="heft-formel">
+<h2>So rechnest du mit der Formel: <span class="nowrap">2x² − 4x = 30</span></h2>
+<div class="rahmen"><svg id="h2" role="img" aria-label="Oben steht ax² + bx + c = 0. Darunter steht 2x² − 4x − 30 = 0. Also ist a = 2, b = −4 und c = −30."></svg></div>
+<div class="merke satz"><p>x₁,₂ = <span class="bruch"><i>−<span class="t3">b</span> ± √<span class="ol"><span class="t3">b</span>² − 4<span class="t1">a</span><span class="t4">c</span></span></i><i>2<span class="t1">a</span></i></span></p></div>
+<div class="tafel" id="heft-2"></div>
+
+</article>
+<article class="seite" id="loesen-1" data-aufgabe>
+<h2>Löse <span class="nowrap">x² − 3x − 10 = 0</span>.</h2>
+<div class="rahmen"><svg id="l2" role="img" aria-label="Die Gleichung x² − 3x − 10 = 0. Gesucht ist x."></svg></div>
+<p>Hier ist <span class="nowrap">a = 1</span>, <span class="nowrap">b = −3</span> und <span class="nowrap">c = −10</span>. Rechne auf Papier mit:</p>
+<p class="kern gleichung">x₁,₂ = <span class="bruch"><i>−<span class="t3">b</span> ± √<span class="ol"><span class="t3">b</span>² − 4<span class="t1">a</span><span class="t4">c</span></span></i><i>2<span class="t1">a</span></i></span></p>
+<div id="a-loesen"></div>
+</article>
+<article class="seite" id="loesen-2" data-aufgabe>
+<h2>Löse <span class="nowrap">2x² + 2x = 24</span>.</h2>
+<div class="rahmen"><svg id="l3" role="img" aria-label="Die Gleichung 2x² + 2x = 24. Gesucht ist x."></svg></div>
+<p>Diesmal steht vor x² eine 2, und rechts steht noch nicht 0. Nimm die Formel:</p>
+<p class="kern gleichung">x₁,₂ = <span class="bruch"><i>−<span class="t3">b</span> ± √<span class="ol"><span class="t3">b</span>² − 4<span class="t1">a</span><span class="t4">c</span></span></i><i>2<span class="t1">a</span></i></span></p>
+<div id="a-loesen2"></div>
+</article>
+</section>
+
+<section data-titel="Zwei, eine, keine" hidden>
+<article class="seite" id="treffer-1" data-aufgabe>
+<h2>Wann hat die Gleichung nur eine Lösung?</h2>
+<div class="rahmen"><svg id="p1" role="img" aria-label="Eine Parabel und die x-Achse. Mit dem Regler schiebst du die Parabel nach oben und unten."></svg></div>
+<p>Die Parabel zeigt <span class="nowrap">y = x² − 4x + <span class="t4">c</span></span>. Wo sie die x-Achse trifft, ist y = 0. Die Stelle x von jedem Treffer ist darum eine Lösung von <span class="nowrap">x² − 4x + <span class="t4">c</span> = 0</span>. Auf der x-Achse ist jeder Strich 1, auf der y-Achse 5.</p>
+<p class="kern">Schieb den Regler c, bis die Parabel die x-Achse genau einmal trifft. Lass dann los.</p>
+<label class="regler"><span class="neben">Regler c</span><input type="range" id="schub" min="-5" max="8" step="1" value="0"></label>
+<p class="meldung" id="schub-text" role="status"></p>
+<div class="merke" id="treffer-merke" hidden><p>D = b² − 4ac</p><p>D größer als 0: zwei Lösungen</p><p>D gleich 0: eine Lösung</p><p>D kleiner als 0: keine Lösung</p></div>
+
+</article>
+<article class="seite" id="anzahl-1" data-aufgabe>
+<h2>Wie viele Lösungen hat jede Gleichung?</h2>
+<div class="rahmen"><svg id="n3" role="img" aria-label="Drei Gleichungen: x² − 6x + 9 = 0, x² + 2x + 5 = 0 und x² − 2x − 8 = 0. Gesucht ist, wie viele Lösungen es gibt."></svg></div>
+<p>Du musst die Gleichungen nicht lösen. Es reicht die Zahl unter der Wurzel. Sie heißt Diskriminante, kurz D: <span class="nowrap">D = b² − 4ac</span>. Ist D größer als 0, gibt es zwei Lösungen. Bei D = 0 ist es eine. Ist D kleiner als 0, gibt es keine.</p>
+<div id="a-anzahl"></div>
+</article>
+</section>
+
+<section data-titel="Ohne Formel" hidden>
+<article class="seite" id="aus-1" data-aufgabe>
+<h2><span class="nowrap">x² + 5x = 0</span> geht leichter.</h2>
+<div class="rahmen"><svg id="m1" role="img" aria-label="x mal Klammer auf x + 5 Klammer zu gleich 0. Gesucht ist x."></svg></div>
+<p>Links steht keine Zahl ohne x. Schreib beide Teile als Mal-Aufgabe:</p>
+<p class="kern gleichung">x · x + 5 · x = 0</p>
+<p>In beiden Teilen steckt ein x. Dieses gemeinsame x kommt vor eine Klammer. Das heißt <strong>ausklammern</strong>:</p>
+<p class="kern gleichung">x · (x + 5) = 0</p>
+<p>Malnehmen ergibt nur dann 0, wenn eine der Zahlen 0 ist. Hier sind das die Zahlen x und (x + 5).</p>
+<div id="a-aus"></div>
+</article>
+</section>
+
+<section data-titel="Im Alltag" hidden>
+<article class="seite" id="ball-1" data-aufgabe>
+<h2>Wann landet der Ball?</h2>
+<div class="rahmen"><svg id="b1" role="img" aria-label="Ein Kind wirft einen Ball nach oben. Die Hand ist in 2 Metern Höhe. Der Ball fliegt im Bogen und landet auf dem Boden. Gesucht ist die Zeit t bis zur Landung."></svg></div>
+<p>Du wirfst einen Ball schräg nach oben. Deine Hand ist beim Loslassen 2 m über dem Boden. t ist die Zeit in Sekunden nach dem Loslassen. So hoch ist der Ball dann ungefähr:</p>
+<p class="kern">Höhe in Metern: <span class="nowrap">2 + 9t − 5t²</span></p>
+<p>2 m ist die Höhe am Anfang. 9t kommt vom Schwung nach oben. Die Schwerkraft zieht 5t² wieder ab. Die Luft bremst ein wenig, das lassen wir weg.</p>
+<div id="a-wurf"></div>
+</article>
+<article class="seite" id="ball-2" data-aufgabe>
+<h2>Wie lange fliegt der Ball?</h2>
+<div class="rahmen"><svg id="b2" role="img" aria-label="Der Ball fliegt im Bogen von der Hand in 2 Metern Höhe bis zum Boden. Gesucht ist die Flugzeit in Sekunden."></svg></div>
+<p><span class="nowrap">2 + 9t − 5t²</span> ist die Höhe vom Ball in Metern, t ist die Zeit in Sekunden nach dem Loslassen. Am Boden ist die Höhe 0: <span class="nowrap">2 + 9t − 5t² = 0</span>. Geordnet: <span class="nowrap">−5t² + 9t + 2 = 0</span>. Mit einem Minus ganz vorn verrechnet man sich leicht. Darum nehmen wir beide Seiten mal (−1). Dabei dreht sich jedes Vorzeichen um:</p>
+<p class="kern gleichung">5t² − 9t − 2 = 0</p>
+<p class="kern gleichung">t₁,₂ = <span class="bruch"><i>−<span class="t3">b</span> ± √<span class="ol"><span class="t3">b</span>² − 4<span class="t1">a</span><span class="t4">c</span></span></i><i>2<span class="t1">a</span></i></span></p>
+<div id="a-zeit"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+<p class="neben">Zum Nachsehen: <span class="nowrap"><span class="t1">a</span>x² + <span class="t3">b</span>x + <span class="t4">c</span> = 0</span>, <span class="nowrap">x₁,₂ = <span class="bruch"><i>−<span class="t3">b</span> ± √<span class="ol"><span class="t3">b</span>² − 4<span class="t1">a</span><span class="t4">c</span></span></i><i>2<span class="t1">a</span></i></span></span></p>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Die Gleichung x² − 5x − 14 = 0. Gesucht ist die erste falsche Zeile."></svg></div>
+<p>Der Professor sucht alle Lösungen von <span class="nowrap"><strong>x² − 5x − 14 = 0</strong></span>. Er nimmt die Lösungsformel.</p>
+<p class="kern gleichung">x₁,₂ = <span class="bruch"><i>−<span class="t3">b</span> ± √<span class="ol"><span class="t3">b</span>² − 4<span class="t1">a</span><span class="t4">c</span></span></i><i>2<span class="t1">a</span></i></span></p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Löse <span class="nowrap">x² − 5x − 14 = 0</span> richtig.</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Die Gleichung x² − 5x − 14 = 0. Gesucht ist x."></svg></div>
+<p>Der Professor hat bei dieser Gleichung einen Fehler gemacht. Rechne du sie von Anfang an richtig.</p>
+<p class="kern gleichung">x₁,₂ = <span class="bruch"><i>−<span class="t3">b</span> ± √<span class="ol"><span class="t3">b</span>² − 4<span class="t1">a</span><span class="t4">c</span></span></i><i>2<span class="t1">a</span></i></span></p>
+<div id="a-erwisch"></div>
+</article>
+<article class="seite" id="bahn-2" data-aufgabe>
+<h2>Die neue Kegelbahn</h2>
+<div class="rahmen"><svg id="z1" role="img" aria-label="Eine angezeichnete Kegelbahn auf dem Schulhof. Sie ist x breit und x + 6 lang. Daneben steht ein Eimer mit Farbe für 27 Quadratmeter. Die Breite ist gesucht."></svg></div>
+<p>Der Professor hat neue Farbe gekauft. Sie reicht für genau 27 m², und er will alles verbrauchen. Auch diese Bahn soll 6 m länger als breit sein. x ist die Breite in Metern. Diesmal fragt er zuerst dich. Stell eine Gleichung auf und löse sie.</p>
+<div id="a-bahn2"></div>
+</article>
+<article class="seite" id="ende">
+<h2>Geschafft. Die Farbe hat gereicht.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p>Die neue Bahn ist 3 m breit und 9 m lang: <span class="nowrap">3 · 9 = 27</span> m². Die erste Farbe reichte nur für 16 m². Dafür wäre eine Bahn richtig gewesen, die 2 m breit und 8 m lang ist: <span class="nowrap">2 · 8 = 16</span> m².</p>
+<p class="kern">Kommen x und x² vor, ordnest du auf „= 0“ und nimmst die Lösungsformel. Fehlt die Zahl ohne x, kannst du ausklammern.</p>
+<div class="merke satz"><p><span class="t1">a</span>x² + <span class="t3">b</span>x + <span class="t4">c</span> = 0</p><p>x₁,₂ = <span class="bruch"><i>−<span class="t3">b</span> ± √<span class="ol"><span class="t3">b</span>² − 4<span class="t1">a</span><span class="t4">c</span></span></i><i>2<span class="t1">a</span></i></span></p></div>
+<div class="merke"><p>1. a, b und c mit Vorzeichen ablesen.</p><p>2. Zuerst D = b² − 4ac ausrechnen, die Zahl unter der Wurzel.</p><p>3. Passen beide Lösungen zur Frage? Eine Länge ist nie negativ.</p></div>
+<p>Beim Ausklammern, wie bei <span class="nowrap">x² + 5x = 0</span>, ist eine Lösung immer 0. Fehlt das x allein, wie bei <a href="../x-quadrat/"><span class="nowrap">x² = 25</span></a>, genügt die Wurzel.</p>
+<p class="neben"><a href="../unbekannte/">Zurück zu Das Unbekannte</a></p>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=c06166b1de"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/quadratische-gleichungen.js?v=259494acc2"></script>
+</body>
+</html>

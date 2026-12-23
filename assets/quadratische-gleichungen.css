@@ -1,0 +1,41 @@
+/* Quadratische Gleichungen. Durchgehend: a und x² orange, b und die Streifen blau, c grün, Ecke und Lösungen lila. */
+.um{color:var(--klein);margin-left:1rem;white-space:nowrap}
+.heft b,.nowrap{white-space:nowrap}
+.x{color:var(--z)}
+.t4{color:var(--gut)}
+svg .t-gut{fill:var(--gut)}
+.gleichung{font-size:clamp(1.35rem,6.2vw,1.7rem);text-align:center;white-space:nowrap}
+.merke.satz{font-size:clamp(1.25rem,6.2vw,1.8rem)}
+.merke.satz p{white-space:nowrap}
+.bruch{line-height:1.25}
+.aufgabe .schon{display:block;font-size:1.125rem;font-weight:400;background:var(--gutbg);border-radius:.6rem;padding:.5rem .8rem;margin-bottom:.7rem}
+/* Eingabe mit eigenen Tasten, wie bei x² = 25 */
+.tasten{display:flex;gap:.4rem}
+.tasten button{min-width:2.9rem;padding:.3rem .7rem;font-size:1.25rem;font-weight:700}
+.eingabe .breit{width:10rem}
+.eingabe .hinweis-klein{flex-basis:100%;font-size:1rem;color:var(--leise)}
+.gefunden{flex-basis:100%;font-weight:700;color:var(--gut)}
+.wieviele{display:grid;gap:.7rem}
+.wieviele div{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,3.1rem);gap:.4rem;align-items:center}
+.wieviele b{font-size:1.15rem;white-space:nowrap}
+.wieviele button{padding:.3rem;font-size:1.2rem}
+.wieviele .ja{background:var(--gutbg);border-color:var(--gut)}
+.wieviele .nein{border-style:dashed;color:var(--leise)}
+.aufgabe.geloest>.hilfe{display:none}
+button.hilfe{display:inline-flex;align-items:center;gap:.45rem}
+.ohne-prof .prof-figur{display:none}
+/* Erste Seite: Unten liegt die Bahn, die Knöpfe kommen in den Himmel */
+#bahn-1 .pfeil:not(.nur-film){top:.4rem}
+#bahn-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
+#bahn-1 .zwischen{position:static}
+@media (max-width:420px){.heft>li>b{font-size:1.15rem}}
+@media (min-width:561px){.rahmen svg text{font-size:28px}}
+@media (min-width:52rem){.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:29rem;margin:auto}.rahmen.wechsel svg:not(.symbol),.rahmen.szene svg:not(.symbol){max-width:38rem;margin:auto}}
+.merke.satz p+p{margin-top:.8rem}
+/* Bunte Bilder beim Üben füllen den ganzen Rahmen */
+#ueben .rahmen>.pfeil:not(.bereit){display:none}
+/* Bewegung beim Öffnen: Hier klebt das Bild nicht, der Knopf sitzt trotzdem im Rahmen */
+.rahmen{position:relative}
+#formel-1 .rahmen.klebt{position:relative;top:0}
+/* Links oben steht ax², darum sitzt der Wiederholknopf rechts unten */
+#formel-1 .ecke,#ablesen-1 .ecke{left:auto!important;right:.4rem;top:auto!important;bottom:.05rem}
