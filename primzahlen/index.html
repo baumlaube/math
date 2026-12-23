@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teiler und Primzahlen einfach erklärt, mit ggT und kgV</title>
+<meta name="description" content="Teiler, Vielfache, Teilbarkeitsregeln, Primzahlen, Primfaktorzerlegung, ggT und kgV einfach erklärt. Mit Bildern, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/primzahlen/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Teiler und Primzahlen: Welche Zahlen lassen sich nicht aufteilen?">
+<meta property="og:description" content="Teiler, Vielfache, Teilbarkeitsregeln, Primzahlen, Primfaktorzerlegung, ggT und kgV einfach erklärt. Mit Bildern, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/primzahlen/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/primzahlen.jpg?v=78d52c71">
+<meta property="og:image:alt" content="Welche Zahlen lassen sich nicht aufteilen? Szene mit Professor Daumen aus der Lektion Teiler und Primzahlen.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=b6de40dcd2">
+<link rel="stylesheet" href="../assets/primzahlen.css?v=3efd7c5219">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Zahlen im Griff","item":"https://mathe.herrseibert.de/zahlen/"},{"@type":"ListItem","position":3,"name":"Teiler und Primzahlen","item":"https://mathe.herrseibert.de/primzahlen/"}]}</script>
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Teiler und Primzahlen","alternateName":"Welche Zahlen lassen sich nicht aufteilen?","description":"Teiler, Vielfache, Teilbarkeitsregeln, Primzahlen, Primfaktorzerlegung, ggT und kgV einfach erklärt. Mit Bildern, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/primzahlen/","image":"https://mathe.herrseibert.de/assets/teilen/primzahlen.jpg?v=78d52c71","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT50M","about":{"@type":"Thing","name":"Teiler und Primzahlen"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 5","typicalAgeRange":"10-11"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../zahlen/">Zahlen im Griff</a></li><li><a href="./" id="pfad-lektion">Teiler und Primzahlen</a></li><li aria-current="page" id="pfad-hier">Das Podest</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Das Podest" hidden>
+<article class="seite film" id="kisten-1" data-aufgabe>
+<h1>Welche Zahlen lassen sich nicht aufteilen?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="b-kisten-1" class="nur-stab" role="img"></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Mit 2, 3 oder 4 Reihen blieb immer eine Kiste übrig.<strong>Welche Zahlen lassen sich nicht aufteilen?</strong>Gleich findest du es heraus.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Professor Daumen will an die Lampe. Er baut ein Podest aus 13 Kisten: mehrere gleich lange Reihen, in jeder mindestens 2 Kisten.</p>
+<p class="nur-stab">Der Professor hat 13 Kisten. Er wollte daraus mehrere gleich lange Reihen bauen, in jeder mindestens 2 Kisten. Bei 2, 3 oder 4 Reihen blieb eine Kiste übrig. Er stellte sie obendrauf und fiel herunter.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Probier es mit 5 Reihen. Jede Reihe bekommt gleich viele Kisten, und zwar so viele wie möglich.</p>
+<div class="nur-stab" id="a-kisten-1"></div>
+</article>
+</section>
+
+<section data-titel="Teiler" hidden>
+<article class="seite" id="teiler-1" data-aufgabe>
+<h2>Wie lang darf eine Reihe sein?</h2>
+<p>Hier liegen 12 Punkte. Am Ende soll keiner übrig bleiben. Zieh den lila Griff nach links oder rechts. So stellst du ein, wie viele Punkte in jede Reihe kommen.</p>
+<div class="rahmen"><svg id="b-teiler-1" role="img"></svg></div>
+
+<div id="a-teiler-1"></div>
+</article>
+<article class="seite" id="heft-teiler">
+<h2>So findest du alle Teiler von 28</h2>
+<p>2 ist ein <strong>Teiler</strong> von 28, weil 28 : 2 ohne Rest aufgeht. Teiler findest du paarweise: 2 · 14 = 28, also ist auch 14 ein Teiler. Im Bild verbindet ein Bogen die beiden.</p>
+<div class="rahmen"><svg id="b-heft-teiler" role="img"></svg></div>
+<div class="tafel" id="heft-1"></div>
+</article>
+<article class="seite" id="teiler-3" data-aufgabe>
+<h2>Welche Teiler hat die 36?</h2>
+<p>Geh der Reihe nach vor: 1 mal wie viel ist 36? 2 mal wie viel ist 36? Schreib die Paare auf ein Blatt.</p>
+<div class="rahmen"><svg id="b-teiler-3" role="img"></svg></div>
+
+<div id="a-teiler-3"></div>
+</article>
+<article class="seite" id="vielfache" data-aufgabe>
+<h2>Was ist ein Vielfaches von 12?</h2>
+<p>Die Zahlen aus der Zwölferreihe heißen <strong>Vielfache</strong> von 12: 12, 24, 36, 48 und so weiter. Die Reihe hört nie auf.</p>
+<div class="rahmen"><svg id="b-vielfache" role="img"></svg></div>
+<div class="merke" id="regel-v" hidden><p>Ein Teiler von 12 passt in die 12 hinein. Er ist höchstens 12.</p><p>In ein Vielfaches von 12 passt die 12 hinein. Es ist mindestens 12.</p></div>
+<div id="a-vielfache"></div>
+</article>
+</section>
+
+<section data-titel="Schnell prüfen" hidden>
+<article class="seite" id="regel-10" data-aufgabe>
+<h2>Woran siehst du, ob eine Zahl durch 5 teilbar ist?</h2>
+<p>Eine Zahl ist <strong>durch 5 teilbar</strong>, wenn beim Teilen durch 5 kein Rest bleibt. Im Bild liegen 37 Perlen: 3 Zehner und 7 Einer.</p>
+<div class="rahmen"><svg id="b-regel-10" role="img"></svg></div>
+<div class="merke" id="regel-e" hidden><p>Schau auf die letzte Ziffer.</p><p>durch 2: Sie ist 0, 2, 4, 6 oder 8.</p><p>durch 5: Sie ist 0 oder 5.</p><p>durch 10: Sie ist 0.</p></div>
+<div id="a-regel-10"></div>
+</article>
+<article class="seite" id="regel-4" data-aufgabe>
+<h2>Woran siehst du, ob eine Zahl durch 4 teilbar ist?</h2>
+<p>Die letzte Ziffer reicht hier nicht: 14 und 24 enden beide auf 4. Aber nur 24 ist durch 4 teilbar. Woran liegt das?</p>
+<div class="rahmen"><svg id="b-regel-4" role="img"></svg></div>
+<div class="merke" id="regel-f" hidden><p>durch 4: Die letzten zwei Ziffern ergeben eine Zahl, die durch 4 teilbar ist.</p></div>
+<div id="a-regel-4"></div>
+</article>
+<article class="seite" id="regel-9" data-aufgabe>
+<h2>Woran siehst du, ob eine Zahl durch 9 teilbar ist?</h2>
+<p>Du packst Perlen immer zu neunt ein. Gefragt ist: Was bleibt übrig?</p>
+<div class="rahmen"><svg id="b-regel-9" role="img"></svg></div>
+<div class="merke" id="regel-g" hidden><p>Alle Ziffern zusammengezählt, das ist die Quersumme.</p><p>durch 9: Die Quersumme ist durch 9 teilbar.</p><p>durch 3: Die Quersumme ist durch 3 teilbar.</p></div>
+<div id="a-regel-9"></div>
+</article>
+<article class="seite" id="falle-4" data-aufgabe>
+<h2>Stimmt das, was Tom sagt?</h2>
+<p>Tom sagt: „Die Quersumme von 26 ist 2 + 6 = 8. Die 8 ist durch 4 teilbar, also auch die 26.“ Prüf es mit Perlen nach.</p>
+<div class="rahmen"><svg id="b-falle-4" role="img"></svg></div>
+<div id="regel-h" hidden><h3>Alle Regeln auf einen Blick</h3><ul class="regeln"><li><b>durch 2</b> letzte Ziffer 0, 2, 4, 6, 8</li><li><b>durch 5</b> letzte Ziffer 0 oder 5</li><li><b>durch 10</b> letzte Ziffer 0</li><li><b>durch 4</b> letzte zwei Ziffern durch 4 teilbar</li><li><b>durch 3</b> Quersumme durch 3 teilbar</li><li><b>durch 9</b> Quersumme durch 9 teilbar</li></ul></div>
+<div id="a-falle-4"></div>
+</article>
+</section>
+
+<section data-titel="Primzahlen" hidden>
+<article class="seite" id="prim-1" data-aufgabe>
+<h2>Geht es auch mit mehreren Reihen?</h2>
+<p>Links liegt jede Zahl in einer langen Reihe. Die 12 geht auch in 3 gleich langen Reihen, das siehst du rechts. In jeder Reihe sollen mindestens 2 Punkte liegen.</p>
+<div class="rahmen"><svg id="b-prim-1" role="img"></svg></div>
+<div class="merke" id="regel-p" hidden><p>Eine Primzahl hat genau zwei Teiler: die 1 und sich selbst.</p></div>
+<div id="a-prim-1"></div>
+</article>
+<article class="seite" id="eins-zwei" data-aufgabe>
+<h2>Sind 1 und 2 Primzahlen?</h2>
+<p>Eine Primzahl hat genau zwei Teiler. Zähl nach.</p>
+<div class="rahmen"><svg id="b-eins-zwei" role="img"></svg></div>
+
+<div id="a-eins-zwei"></div>
+</article>
+<article class="seite" id="sieb" data-aufgabe>
+<h2>Welche Primzahlen gibt es bis 60?</h2>
+<p>So hat es schon Eratosthenes gemacht, vor über 2000 Jahren. Er strich alles weg, was keine Primzahl ist.</p>
+<div id="sieb-text" class="meldung" role="status"></div>
+<div class="rahmen"><div id="sieb-feld" role="group" aria-label="Zahlen von 1 bis 60"></div></div>
+<p class="neben">Eingekreist: Primzahl. Durchgestrichen: keine Primzahl.</p>
+<button type="button" class="hilfe" id="sieb-hilfe" data-symbol="lightbulb">Hilf mir</button>
+</article>
+<article class="seite" id="verdaechtig" data-aufgabe>
+<h2>Sind 51 und 91 Primzahlen?</h2>
+<p>51 und 91 sind ungerade und stehen nicht im kleinen Einmaleins. Sie sehen aus wie Primzahlen. Eine Zahl ist aber keine Primzahl, sobald du <strong>einen</strong> Teiler findest, der nicht 1 und nicht die Zahl selbst ist.</p>
+<div class="rahmen"><svg id="b-verdaechtig" role="img"></svg></div>
+
+<div id="a-verdaechtig"></div>
+</article>
+</section>
+
+<section data-titel="Zerlegen" hidden>
+<article class="seite" id="baum-1" data-aufgabe>
+<h2>Aus welchen Primzahlen besteht die 60?</h2>
+<p>Zerlege die 60 in eine mal-Aufgabe, dann die Teile wieder, bis nur noch Primzahlen da sind. Sie werden grün. Das Bild verzweigt sich dabei wie ein <strong>Baum</strong>.</p>
+<div class="rahmen"><svg id="b-baum-1" role="img"></svg></div>
+
+<div id="a-baum-1"></div>
+</article>
+<article class="seite" id="heft-baum">
+<h2>So steht es im Heft: 84 zerlegen</h2>
+<p>Im Heft schreibst du Zeilen. Der Baum zeigt dasselbe. Du suchst immer den kleinsten Teiler, der eine Primzahl ist. Diese Zerlegung heißt <strong>Primfaktorzerlegung</strong>.</p>
+<div class="rahmen"><svg id="b-heft-baum" role="img"></svg></div>
+<div class="tafel" id="heft-2"></div>
+<p class="neben">2 · 2 schreibt man kurz als 2². Mehr dazu steht bei <a href="../potenzen/">Potenzen</a>.</p>
+</article>
+</section>
+
+<section data-titel="ggT und kgV" hidden>
+<article class="seite" id="tueten" data-aufgabe>
+<h2>Wie viele Tüten kannst du höchstens packen?</h2>
+<p>Du hast 18 Kekse und 24 Bonbons für ein Fest. In jeder Tüte soll genau dasselbe sein. Nichts darf übrig bleiben.</p>
+<div class="rahmen"><svg id="b-tueten" role="img"></svg></div>
+<div class="merke" id="regel-t" hidden><p>ggT heißt: größter gemeinsamer Teiler.</p><p>ggT(18; 24) = 6</p></div>
+<div id="a-tueten"></div>
+</article>
+<article class="seite" id="busse" data-aufgabe>
+<h2>Wann fahren wieder beide Busse gleichzeitig ab?</h2>
+<p>Der blaue Bus fährt alle 8 Minuten, der orange alle 12 Minuten. Gerade sind beide zusammen abgefahren. Mit den beiden Knöpfen siehst du die nächsten Abfahrten.</p>
+<div class="rahmen"><svg id="b-busse" role="img"></svg></div>
+<div class="knoepfe" id="bus-knoepfe"><button type="button" id="bus-a">Blauer Bus: nächste Abfahrt</button><button type="button" id="bus-b">Oranger Bus: nächste Abfahrt</button></div>
+<div class="merke" id="regel-b" hidden><p>kgV heißt: kleinstes gemeinsames Vielfaches.</p><p>kgV(8; 12) = 24</p></div>
+<div id="a-busse"></div>
+</article>
+<article class="seite" id="heft-ggt">
+<h2>So steht es im Heft: ggT und kgV von 12 und 20</h2>
+<p>T(12) heißt: alle Teiler von 12. In den Klammern { } steht die Liste. ggT(12; 20) heißt: größter gemeinsamer Teiler von 12 und 20. Beim kgV schaust du auf die Zwölferreihe und die Zwanzigerreihe.</p>
+<div class="rahmen"><svg id="b-heft-ggt" role="img"></svg></div>
+<div class="tafel" id="heft-3"></div>
+</article>
+<article class="seite" id="unterscheiden" data-aufgabe>
+<h2>Suchst du den ggT oder das kgV?</h2>
+<p>ggT heißt <strong>größter gemeinsamer Teiler</strong>, kgV heißt <strong>kleinstes gemeinsames Vielfaches</strong>. In Textaufgaben steht nicht dabei, was du brauchst. Vier kurze Geschichten: Entscheide jedes Mal.</p>
+<div class="rahmen"><svg id="b-unterscheiden" role="img"></svg></div>
+<div class="merke" id="regel-u" hidden><p>Etwas wird gleich aufgeteilt, die Teile sollen möglichst groß oder möglichst viele sein: ggT.</p><p>Etwas wiederholt sich, bis es wieder zusammen passt: kgV.</p></div>
+<div id="a-unterscheiden"></div>
+</article>
+<article class="seite" id="kuerzen" data-aufgabe>
+<h2>Wie kürzt du <span class="bruch"><i>28</i><i>42</i></span> mit einer einzigen Teilung?</h2>
+<p>Kürzen heißt: Zähler und Nenner durch dieselbe Zahl teilen. Der Wert bleibt gleich. Teilst du beide durch ihren größten gemeinsamen Teiler (ggT), reicht eine einzige Teilung.</p>
+<div class="rahmen"><svg id="b-kuerzen" role="img"></svg></div>
+<p class="neben">Was Zähler und Nenner sind, steht bei <a href="../brueche/">Brüche</a>. Wie Kürzen im Bild aussieht, steht bei <a href="../brueche-vergleichen/#kurz-1">Brüche vergleichen</a>.</p>
+<div id="a-kuerzen"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<p id="ueb-gegeben"></p>
+<div class="rahmen"><svg id="b-ueben" role="img"></svg></div>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<p>Professor Daumen verteilt 130 Stühle auf 4 Säle. In jeden Saal sollen gleich viele. Er prüft vorher, ob das aufgeht.</p>
+<div class="rahmen"><svg id="b-erwisch-1" role="img"></svg></div>
+<p class="kern">Tipp in seinem Rechenweg die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie viele Stühle bleiben wirklich übrig?</h2>
+<p>130 Stühle kommen in 4 Säle, in jeden gleich viele und so viele wie möglich. Der Professor sagt: Es bleibt kein Stuhl übrig. Das ist falsch.</p>
+<div class="rahmen"><svg id="b-erwisch-2" role="img"></svg></div>
+
+<div id="a-erwisch-2"></div>
+</article>
+</section>
+
+<section data-titel="Neues Podest" hidden>
+<article class="seite" id="ende" data-aufgabe>
+<h2 id="ende-titel">Warum klappte es mit 13 Kisten nicht?</h2>
+<p>Zurück zu den 13 Kisten. Der Professor will immer noch an die Lampe.</p>
+<div class="rahmen"><svg id="b-ende" role="img"></svg></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<div id="a-ende"></div>
+<div id="schluss" hidden>
+<h3>Das nimmst du mit</h3>
+<p class="kern">Primzahlen lassen sich nicht in mehrere gleich lange Reihen mit mindestens 2 Stück aufteilen: 2, 3, 5, 7, 11, 13, 17, 19 …</p>
+<p>Jede andere ganze Zahl ab 4 kannst du in Primzahlen zerlegen. Dabei kommen immer dieselben heraus.</p>
+<p>Den ggT brauchst du beim <a href="../brueche-vergleichen/#kurz-1">Kürzen</a>. Das kgV brauchst du beim <a href="../brueche-plus/#nenner-1">Plusrechnen mit Brüchen</a>. Bei 84 = 2 · 2 · 3 · 7 darfst du die Faktoren vertauschen. Wann die Reihenfolge wichtig ist, steht bei <a href="../punkt-vor-strich/">Punkt vor Strich</a>.</p>
+</div>
+<p class="neben"><a href="../zahlen/">Zurück zu Zahlen im Griff</a></p>
+</article>
+</section>
+
+<!-- fragen --><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Ist 1 eine Primzahl?</h3>
+<p>Nein. Eine Primzahl hat genau zwei Teiler, 1 und sich selbst. Die 1 hat nur einen Teiler. Die 2 ist die kleinste Primzahl und die einzige gerade. <a href="#eins-zwei">Schritt für Schritt</a></p>
+<h3>Ist 91 eine Primzahl?</h3>
+<p>Nein, 91 = 7 · 13. Auch 51 sieht nur so aus: 51 = 3 · 17. <a href="#verdaechtig">Schritt für Schritt</a></p>
+<h3>Warum funktioniert die Quersummenregel bei 9?</h3>
+<p>Packt man einen Zehner in Neuner, bleibt 1 übrig, bei einem Hunderter auch. Übrig bleibt also genau die Quersumme. Ist sie durch 9 teilbar, ist es auch die Zahl. <a href="#regel-9">Schritt für Schritt</a></p>
+<h3>Wann braucht man den ggT und wann das kgV?</h3>
+<p>Teilst du zwei Mengen in gleich große, möglichst große Teile auf, brauchst du den größten gemeinsamen Teiler. Fragst du, wann zwei Dinge wieder gleichzeitig passieren, brauchst du das kleinste gemeinsame Vielfache. <a href="#unterscheiden">Schritt für Schritt</a></p>
+<h3>Wie findet man alle Teiler einer Zahl?</h3>
+<p>Such Paare: 28 ist 1 · 28, 2 · 14 und 4 · 7. Sobald sich die Paare wiederholen, bist du fertig. <a href="#heft-teiler">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=d8f5d74f94"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=19cbcdf11b"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/primzahlen.js?v=a3deb60901"></script>
+</body>
+</html>

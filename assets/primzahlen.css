@@ -1,0 +1,50 @@
+/* Lektion Teiler und Primzahlen. Farben: Blau und Orange = volle Gruppen, Lila = übrig oder gesucht, Grün = Primzahl. */
+.hell{--text:#24221f;--papier:#fff;--z:#8a1660;--klein:#b84a00;--gross:#1259a8;--leise:#625d55}
+.schon{display:block;font-size:1.125rem;font-weight:400;background:var(--gutbg);border-radius:.6rem;padding:.5rem .8rem;margin-bottom:.7rem}
+.schon.offen{background:none;border:1px solid var(--linie)}
+.nr{display:block;font-size:1rem;font-weight:400;color:var(--leise)}
+.fuss-knoepfe{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.fuss-knoepfe button{display:inline-flex;align-items:center;gap:.45rem}
+#ueb-gegeben{font-size:1.25rem;line-height:1.4;font-weight:600}
+.merke{font-size:1.2rem}.merke p+p{margin-top:.45rem}
+/* Zahlen zum Antippen */
+.zahlen{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:.6rem 0}
+.zahlen button{font-weight:700;font-size:1.25rem;padding:.3rem;font-variant-numeric:tabular-nums}
+.zahlen .an{border-color:var(--z);border-width:3px;background:var(--papier);color:var(--z)}
+.zahlen .an:before{content:"✓ ";font-size:.8em}
+.zahlen .gut{border-color:var(--gut);background:var(--gutbg);color:inherit}
+.karte{display:block;text-align:center;font-size:2.2rem;font-weight:700;line-height:1.2;margin:.3rem 0}
+.karte.lang{font-size:1.25rem;font-weight:600;text-align:left;line-height:1.4}
+.karte.lang{margin:.3rem 0 .8rem}.arten{display:flex;flex-wrap:wrap;gap:.5rem}.arten button{flex:1 1 8rem;font-weight:700}
+/* Einstellen mit minus und plus */
+.stufen{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.6rem 0}
+.stufen .haupt,.stufen .hilfe{display:inline-flex;align-items:center;gap:.45rem}
+.stufen .zahl{min-width:3rem;font-size:1.5rem;font-weight:700;line-height:1;padding:.2rem}
+.stufen output{min-width:2.4rem;text-align:center;font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+.gefunden{font-size:1.25rem;font-weight:700;margin:.6rem 0 0}
+#b-teiler-1{touch-action:pan-y;cursor:ew-resize}
+/* Sieb */
+#sieb-feld{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding:.4rem}
+#sieb-feld button{position:relative;min-height:2.6rem;padding:0;border-width:1px;font-size:1.2rem;font-weight:700;font-variant-numeric:tabular-nums}
+#sieb-feld .prim{border:3px solid var(--gut);border-radius:1.4rem;background:var(--gutbg)}
+#sieb-feld .weg{color:var(--leise);font-weight:400;border-color:transparent;background:none}
+#sieb-feld .weg:after{content:"";position:absolute;left:22%;right:22%;top:50%;height:3px;background:var(--klein);transform:rotate(-28deg)}
+#sieb .rahmen{grid-template-columns:minmax(0,1fr)}#sieb .rahmen>.pfeil{display:none}
+#sieb-text{min-height:6.8em}
+#sieb-hilfe{display:inline-flex}
+/* Baum */
+.baum-knoten{cursor:pointer}
+.baum-knoten:focus-visible{outline:none}.baum-knoten:focus-visible circle{stroke-width:9}
+.regeln{list-style:none;padding:0;margin:.4rem 0}.regeln li{display:grid;grid-template-columns:6.2rem 1fr;padding:.35rem 0;border-top:1px solid var(--linie)}
+.tafel b{white-space:normal}
+h2 .bruch{font-size:.85em}
+/* Unter dem Film steht die Tafel, das Schlussbild bleibt frei */
+#kisten-1 .zwischen{position:static;background:#1c1a17}
+#kisten-1:not(.film) .ecke{left:auto;right:.3rem}
+#kisten-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
+#ende .rahmen,#prim-1 .rahmen{position:relative;top:0}
+#film-blase,#blase-ende{width:100%;box-sizing:border-box}
+#film-blase:before,#blase-ende:before{left:calc(var(--sp,78%) - .5rem)}
+.antwort button.weiter{margin-top:.5rem}
+#bus-a{border-color:var(--gross)}#bus-b{border-color:var(--klein)}
+@media (min-width:52rem){#sieb-text{min-height:3.6em}.rahmen:not(.wechsel)>svg:not(.symbol){max-width:34rem;margin:auto}.zahlen{grid-template-columns:repeat(8,1fr)}#ende .rahmen>svg:not(.symbol){max-width:none}}
