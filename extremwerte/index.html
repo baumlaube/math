@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extremwerte berechnen: größte Fläche, kleinster Wert, A max</title>
+<meta name="description" content="Extremwerte verstehen und berechnen: größte Fläche bei festem Umfang, Scheitel mit quadratischer Ergänzung oder über die Nullstellen, Maximum und Minimum. Mit Reglern, Übungen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/extremwerte/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Das Größte und das Kleinste: Bei welcher Länge ist der Platz im Seil am größten?">
+<meta property="og:description" content="Extremwerte verstehen und berechnen: größte Fläche bei festem Umfang, Scheitel mit quadratischer Ergänzung oder über die Nullstellen, Maximum und Minimum. Mit Reglern, Übungen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/extremwerte/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/extremwerte.jpg?v=5bc05ca1">
+<meta property="og:image:alt" content="Bei welcher Länge ist der Platz im Seil am größten? Szene mit Professor Daumen aus der Lektion Die größte und die kleinste Fläche.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=b6de40dcd2">
+<link rel="stylesheet" href="../assets/extremwerte.css?v=0329338244">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Zusammenhänge","item":"https://mathe.herrseibert.de/zusammenhaenge/"},{"@type":"ListItem","position":3,"name":"Das Größte und das Kleinste","item":"https://mathe.herrseibert.de/extremwerte/"}]}</script>
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Die größte und die kleinste Fläche","alternateName":"Bei welcher Länge ist der Platz im Seil am größten?","description":"Extremwerte verstehen und berechnen: größte Fläche bei festem Umfang, Scheitel mit quadratischer Ergänzung oder über die Nullstellen, Maximum und Minimum. Mit Reglern, Übungen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/extremwerte/","image":"https://mathe.herrseibert.de/assets/teilen/extremwerte.jpg?v=5bc05ca1","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT50M","about":{"@type":"Thing","name":"Die größte und die kleinste Fläche"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 8 bis 10","typicalAgeRange":"13-16"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../zusammenhaenge/">Zusammenhänge</a></li><li><a href="./" id="pfad-lektion">Das Größte und das Kleinste</a></li><li aria-current="page" id="pfad-hier">Das Seil</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Das Seil" hidden>
+<article class="seite film" id="seil-1" data-aufgabe>
+<h1>Bei welcher Länge ist der Platz im Seil am größten?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="b-seil-1" class="nur-stab" role="img" aria-label="Der Strand von oben. Professor Daumen liegt in einem Rechteck aus Seil. Zuerst ist es 8 Meter lang und 4 Meter breit, danach 11 Meter lang und 1 Meter breit."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Das Seil ist 24 m lang. Erst war der Platz 8 m lang und 4 m breit. Jetzt ist er 11 m lang und 1 m breit.<strong>Bei welcher Länge ist der Platz im Seil am größten?</strong>Gleich findest du es heraus.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Am Strand legt jeder ein Seil um seinen Platz. Es ist 24 m lang und liegt immer als Rechteck.</p>
+<p class="nur-stab">Professor Daumen hat ein Seil, 24 m lang. Er legt es als Rechteck in den Sand. Zuerst war sein Platz 8 m lang und 4 m breit. Dann hat er ihn länger gezogen, bis 11 m. Dabei wurde der Platz schmaler, nur noch 1 m breit.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Hat er jetzt mehr Platz? Rechne nach.</p>
+<div class="nur-stab" id="a-seil-1"></div>
+</article>
+<article class="seite" id="regler" data-aufgabe>
+<h2>Wann ist am meisten Platz im Seil?</h2>
+<p>Das Seil bleibt 24 m lang. Der Platz ist immer ein Rechteck. <strong>Zieh am Regler:</strong> x ist die Länge.</p>
+<div class="rahmen"><svg id="b-regler" role="img" aria-label="Der Platz im Seil von oben. Mit dem Regler wird er länger und schmaler."></svg></div>
+<div id="r-regler"></div>
+<div id="a-regler"></div>
+</article>
+</section>
+<section data-titel="Fläche mit x" hidden>
+<article class="seite" id="breite" data-aufgabe>
+<h2>Wie breit ist der Platz, wenn er x lang ist?</h2>
+<p>Der Platz ist ein Rechteck. Das Seil ist 24 m lang und liegt ringsum. Unten und oben liegt es gleich lang (orange), links und rechts auch (lila).</p>
+<div class="rahmen"><svg id="b-breite" role="img" aria-label="Rechteck aus Seil. Unten und oben ist die Länge angeschrieben, links ist die Breite gesucht."></svg></div>
+<div id="a-breite"></div>
+</article>
+<article class="seite" id="tabelle" data-aufgabe>
+<h2>Die Fläche für verschiedene x</h2>
+<p>Der Platz im 24-m-Seil hat die Fläche <strong class="ganz">A(x) = 12x − x²</strong>. x ist die Länge in Metern, A(x) die Fläche in Quadratmetern. A(2) heißt: die Fläche bei x = 2.</p>
+<div class="rahmen"><svg id="b-tabelle" role="img" aria-label="Wertetabelle für A von x gleich 12x minus x Quadrat. Die gesuchte Stelle ist mit einem Fragezeichen markiert."></svg></div>
+<div id="a-tabelle"></div>
+</article>
+</section>
+<section data-titel="Der Graph" hidden>
+<article class="seite" id="graph" data-aufgabe>
+<h2>Der höchste Punkt</h2>
+<p>Oben liegt das Seil. Unten gibt es zu jedem x einen Punkt: nach rechts die Länge x, nach oben die Fläche. Beim Ziehen entsteht so der Graph von <strong class="ganz">A(x) = 12x − x²</strong>.</p>
+<div class="rahmen"><svg id="b-graph" role="img" aria-label="Oben das Rechteck aus Seil, unten ein Koordinatensystem mit dem Punkt für dieses Rechteck."></svg></div>
+<div id="r-graph"></div>
+<div id="a-graph"></div>
+</article>
+<article class="seite" id="richtung" data-aufgabe>
+<h2>Maximum oder Minimum?</h2>
+<p>Nicht jede Parabel hat einen höchsten Punkt. <strong>Steht vor x² ein Minus, ist sie nach unten offen.</strong> Ihr Scheitel ist der höchste Punkt. Dort ist der Wert am größten: das <strong>Maximum</strong>. Steht dort kein Minus, ist sie nach oben offen. Ihr Scheitel ist der tiefste Punkt. Dort ist der Wert am kleinsten: das <strong>Minimum</strong>. Beide zusammen heißen <strong>Extremwerte</strong>.</p>
+<div class="rahmen"><svg id="b-richtung" role="img" aria-label="Zwei Parabeln. Links minus x Quadrat plus 12x, nach unten offen, mit dem höchsten Punkt. Rechts x Quadrat minus 12x plus 40, nach oben offen, mit dem tiefsten Punkt."></svg></div>
+<p class="kern">Hat der Term ein Maximum oder ein Minimum? Tipp in jeder Zeile an.</p>
+<ol class="paare lang" id="p-richtung"></ol>
+<div id="a-richtung" role="status"></div>
+</article>
+</section>
+<section data-titel="Scheitelform" hidden>
+<article class="seite" id="form" data-aufgabe>
+<h2>Warum gerade bei x = 6?</h2>
+<p>Die Fläche im Seil kann man auch so schreiben. Wie man darauf kommt, siehst du gleich in Schritt 5, „Ausrechnen“.</p>
+<p class="kern gleichung">A(x) = −(x − 6)² + 36</p>
+<p>Lies: Von 36 wird immer (x − 6)² abgezogen. Lila im Bild: so viel wird abgezogen.</p>
+<div class="rahmen"><svg id="b-form" role="img" aria-label="Graph der Fläche. Oben liegt gestrichelt die Höhe 36. Lila Striche zeigen, wie viel an jeder Stelle bis 36 fehlt."></svg></div>
+<div id="a-form"></div>
+</article>
+<article class="seite" id="ablesen" data-aufgabe>
+<h2>Zwei Zahlen ablesen</h2>
+<p>Ein anderes Rechteck hat die Fläche <span class="ganz">A(x) = −2 · (x − 3)² + 50</span>, in cm². Das ist die <strong>Scheitelform</strong>.</p>
+<div class="merke"><p>Such das x, bei dem die Klammer 0 wird.<br>Übrig bleibt die Zahl hinten: So groß ist der Wert dort.</p></div>
+<div class="rahmen"><svg id="b-ablesen" role="img" aria-label="Skizze einer Parabel mit ihrem Scheitel. Gesucht ist zuerst das x vom Scheitel."></svg></div>
+<div id="a-ablesen"></div>
+</article>
+</section>
+<section data-titel="Ausrechnen" hidden>
+<article class="seite" id="heft-1">
+<h2>So steht es im Heft: vom Term zum größten Wert</h2>
+<p>Der Platz im Seil: <span class="ganz">A(x) = 12x − x².</span> Den größten Wert siehst du hier noch nicht. In der Scheitelform siehst du ihn. Der Weg dorthin heißt <strong>quadratische Ergänzung</strong>.</p>
+<div class="rahmen"><svg id="b-heft-1" role="img" aria-label="Rechteck aus Seil, x lang und 12 minus x breit. Darin steht A von x."></svg></div>
+<div class="tafel" id="heft-a"></div>
+<p class="neben">Warum man ein Quadrat ergänzt, siehst du mit Bildern in <a href="../scheitel/">Den Scheitel finden</a>. Klammern wie (x − 6)² wiederholst du bei den <a href="../binome/">binomischen Formeln</a>.</p>
+</article>
+<article class="seite" id="selbst-1" data-aufgabe>
+<h2>Jetzt du: ein Minus vor x²</h2>
+<p>Ein Rechteck ist 3 cm lang und 13 cm hoch. Es wird um x cm länger und um x cm niedriger. Dann gilt: <strong class="ganz">A(x) = −x² + 10x + 39</strong>. Gesucht ist die größte Fläche.</p>
+<div class="rahmen"><svg id="b-selbst-1" role="img" aria-label="Die Rechnung Zeile für Zeile. Die gesuchte Stelle ist mit einem Fragezeichen markiert."></svg></div>
+<div id="a-selbst-1"></div>
+</article>
+<article class="seite" id="heft-2">
+<h2>So steht es im Heft: mit −2 vor x²</h2>
+<p>Ein Rechteck ist 2 cm lang und 7 cm hoch. Es wird um 2x cm länger und um x cm niedriger. Gesucht ist die größte Fläche.</p>
+<div class="rahmen"><svg id="b-heft-2" role="img" aria-label="Rechteck, unten 2 Zentimeter und ein angesetztes Stück 2x, links 7 Zentimeter, oben ist ein lila Streifen x abgeschnitten."></svg></div>
+<div class="tafel" id="heft-b"></div>
+</article>
+<article class="seite" id="selbst-2" data-aufgabe>
+<h2>Jetzt du: −2 vor x²</h2>
+<p>Ein Rechteck ist 2 cm lang und 9 cm hoch. Es wird um 2x cm länger und um x cm niedriger. Dann gilt: <strong class="ganz">A(x) = −2x² + 16x + 18</strong>. Gesucht ist die größte Fläche.</p>
+<div class="rahmen"><svg id="b-selbst-2" role="img" aria-label="Die Rechnung Zeile für Zeile. Die gesuchte Stelle ist mit einem Fragezeichen markiert."></svg></div>
+<div id="a-selbst-2"></div>
+</article>
+<article class="seite" id="nullstellen" data-aufgabe>
+<h2>Der zweite Weg: die Mitte</h2>
+<p>Das Rechteck von eben ist 2 cm lang und 9 cm hoch. Es wird um 2x cm länger und um x cm niedriger. Mit Klammern: <strong class="ganz">A(x) = (2 + 2x) · (9 − x)</strong>. Eine Parabel ist links und rechts vom Scheitel gleich. Darum liegt der Scheitel genau in der Mitte zwischen den beiden Stellen, an denen A(x) = 0 ist. Und 0 kommt heraus, sobald eine der Klammern 0 ist.</p>
+<div class="rahmen"><svg id="b-nullstellen" role="img" aria-label="Parabel, nach unten offen. Sie schneidet die x-Achse an zwei Stellen. Die Stellen sind gesucht."></svg></div>
+<div id="a-nullstellen"></div>
+</article>
+</section>
+<section data-titel="Die Antwort" hidden>
+<article class="seite" id="antwort" data-aufgabe>
+<h2>Der Antwortsatz</h2>
+<p>Ein Rechteck ist 2 cm lang und 8 cm hoch. Es wird um x cm länger und um x cm niedriger. Ausgerechnet ist schon: <strong class="ganz">A(x) = −(x − 3)² + 25</strong>, in cm².</p>
+<div class="rahmen"><svg id="b-antwort" role="img" aria-label="Rechteck, unten 2 Zentimeter und ein angesetztes Stück x, links 8 Zentimeter, oben ist ein Streifen x abgeschnitten."></svg></div>
+<div id="a-antwort"></div>
+</article>
+<article class="seite" id="bereich" data-aufgabe>
+<h2>Darf x diese Zahl sein?</h2>
+<p>Ein Rechteck ist 12 cm lang und 8 cm hoch, also 96 cm² groß. Es wird um x cm länger und um x cm niedriger. Darum muss x größer als 0 und kleiner als 8 sein. Ausgerechnet ist schon: <strong class="ganz">A(x) = −(x + 2)² + 100</strong>.</p>
+<div class="rahmen"><svg id="b-bereich" role="img" aria-label="Koordinatensystem. Der Bereich von 0 bis 8 ist grün. Dort fällt der Graph der Fläche. Links davon geht die Parabel gestrichelt weiter."></svg></div>
+<div id="a-bereich"></div>
+<p class="neben">Kurz schreibt man <span class="ganz">x ∈ ]0; 8[</span>. Das heißt: x liegt zwischen 0 und 8, die 0 und die 8 selbst gehören nicht dazu. Mehr dazu: <a href="../abhaengigkeit/#intervall">So schreibt man „zwischen“</a>.</p>
+</article>
+</section>
+<section data-titel="Aufgaben" hidden>
+<article class="seite" id="minimum" data-aufgabe>
+<h2>Wann ist das blaue Quadrat am kleinsten?</h2>
+<p>Das große Quadrat hat 6 cm lange Seiten. Geh gegen den Uhrzeigersinn außen herum: Immer x cm nach einer Ecke liegt ein Punkt. Die vier Punkte verbindet man. Innen entsteht wieder ein Quadrat (blau), in den Ecken bleiben vier gleiche Dreiecke (lila).</p>
+<div class="rahmen"><svg id="b-minimum" role="img" aria-label="Großes Quadrat, darin schräg ein blaues Quadrat. In den vier Ecken liegen gleiche rechtwinklige Dreiecke."></svg></div>
+<div id="a-minimum"></div>
+</article>
+<article class="seite" id="dreieck" data-aufgabe>
+<h2>Das größte Rechteck im Dreieck</h2>
+<p>Ein rechtwinkliges Dreieck ist unten 8 cm breit und links 16 cm hoch. In der Ecke mit dem rechten Winkel liegt ein Rechteck, x cm breit. Seine rechte obere Ecke liegt auf der schrägen Seite.</p>
+<div class="rahmen"><svg id="b-dreieck" role="img" aria-label="Rechtwinkliges Dreieck, darin ein Rechteck in der Ecke mit dem rechten Winkel."></svg></div>
+<div id="a-dreieck"></div>
+</article>
+<article class="seite" id="blatt" data-aufgabe>
+<h2>So steht es auf dem Aufgabenblatt</h2>
+<p>Auf dem Blatt klingt die Frage oft anders. Entscheide jedes Mal zuerst: Will man <strong>das x</strong> oder <strong>die Fläche</strong>?</p>
+<div class="rahmen"><svg id="b-blatt" role="img" aria-label="Zwei Parabeln, links mit höchstem Punkt, rechts mit tiefstem Punkt. Nach oben ist die Fläche abgetragen. Nach deinen Antworten steht das x jeweils unten an der Achse und die Fläche am Scheitel."></svg></div>
+<p class="kern">Was ist gesucht? Tipp in jeder Zeile an.</p>
+<ol class="paare lang" id="p-blatt"></ol>
+<div id="a-blatt" role="status"></div>
+</article>
+<article class="seite" id="strecke" data-aufgabe>
+<h2>Zusatz: die kürzeste Strecke</h2>
+<p>P liegt auf der Parabel p: <span class="ganz">y = x² − 5x + 12.</span> Q liegt senkrecht darunter auf der Geraden g: <span class="ganz">y = x − 1.</span> P und Q haben also immer dasselbe x. Auf beiden Achsen ist 1 Einheit 1 cm.</p>
+<div class="rahmen"><svg id="b-strecke" role="img" aria-label="Koordinatensystem mit einer Parabel und einer Geraden darunter. Eine senkrechte Strecke verbindet P auf der Parabel mit Q auf der Geraden."></svg></div>
+<div id="a-strecke"></div>
+</article>
+</section>
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<p id="ueb-gegeben"></p>
+<div class="rahmen"><svg id="b-ueben" role="img"></svg></div>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<p>Ein Rechteck ist 4 cm lang und 12 cm hoch. Es wird um 2x cm länger und um x cm niedriger. Der Professor sucht die größte Fläche.</p>
+<div class="rahmen"><svg id="b-erwisch-1" role="img" aria-label="Rechteck, unten 4 Zentimeter und ein angesetztes Stück 2x, links 12 Zentimeter, oben ist ein Streifen x abgeschnitten."></svg></div>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie groß ist die größte Fläche wirklich?</h2>
+<p>Dasselbe Rechteck, 4 cm lang und 12 cm hoch, um 2x cm länger und um x cm niedriger. Der Professor hat 23 cm² ausgerechnet. Das ist falsch. Die obere Zeile im Bild stimmt noch.</p>
+<div class="rahmen"><svg id="b-erwisch-2" role="img" aria-label="Die Rechnung Zeile für Zeile. Die gesuchte Stelle ist mit einem Fragezeichen markiert."></svg></div>
+<div id="a-erwisch-2"></div>
+</article>
+</section>
+<section data-titel="Am Wasser" hidden>
+<article class="seite" id="seil-2" data-aufgabe>
+<h2>Mehr Platz mit demselben Seil</h2>
+<p>Der Professor zieht ans Wasser um. Dort braucht er nur an drei Seiten Seil, die vierte Seite ist das Wasser. Das Seil ist wieder 24 m lang. Die Seiten links und rechts sind jetzt x Meter lang.</p>
+<div class="rahmen"><svg id="b-seil-2" role="img" aria-label="Der Strand von oben, unten ist das Wasser. Das Seil liegt links, rechts und an der langen Seite gegenüber vom Wasser."></svg></div>
+<div id="a-seil-2"></div>
+</article>
+<article class="seite" id="ende">
+<h2>Geschafft. Das war der größte Platz am Strand.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p class="kern">Das Größte oder Kleinste liegt am Scheitel, wenn dieses x erlaubt ist. Such das x, bei dem die Klammer 0 wird. Übrig bleibt die Zahl hinten.</p>
+<p>So gehst du vor. Das Beispiel ist der Platz vom Anfang, mit Seil an allen vier Seiten:</p>
+<ol class="fragen"><li>Fläche mit x aufschreiben.<small><span class="ganz">A(x) = x · (12 − x)</span> <span class="ganz">= −x² + 12x</span></small></li><li>Zeichen vor x² ansehen.<small>Minus: größter Wert. Plus: kleinster Wert.</small></li><li>Scheitel ausrechnen: quadratisch ergänzen oder die Mitte nehmen.<small><span class="ganz">A(x) = −(x − 6)² + 36</span></small></li><li>Prüfen, ob x erlaubt ist.<small><span class="ganz">x ∈ ]0; 12[</span></small></li><li>Antwortsatz mit beiden Zahlen.<small>Bei x = 6 ist die Fläche am größten, nämlich 36 m².</small></li></ol>
+<p class="neben">Im Schulbuch heißt das „Extremwerte“ oder „Extremwertaufgaben“.</p>
+<p class="neben">Zum Wiederholen: <a href="../abhaengigkeit/">Wenn die Form von x abhängt</a> · <a href="../scheitel/">Den Scheitel finden</a> · <a href="../parabeln/">Parabeln</a> · <a href="../binome/">Binomische Formeln</a> · <a href="../umfang-flaeche/">Umfang und Fläche</a></p>
+<p class="neben"><a href="../zusammenhaenge/">Zurück zu Zusammenhänge</a></p>
+</article>
+</section>
+
+<!-- fragen --><p class="pruefung">Kam in der Abschlussprüfung dran: <a href="../pruefung-realschule/#gruppe-1">Realschule I</a>, <a href="../pruefung-realschule/#gruppe-2">Realschule II und III</a></p><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Wie berechnet man einen Extremwert?</h3>
+<p>Schreib die Fläche als Term mit x und bring ihn in die Scheitelform. Bei A(x) = −(x − 6)² + 36 ist der größte Wert 36, und zwar bei x = 6. <a href="#heft-1">Schritt für Schritt</a></p>
+<h3>Woran erkennt man, ob es ein Maximum oder ein Minimum ist?</h3>
+<p>Am Zeichen vor x². Bei Minus ist die Parabel nach unten offen, es gibt ein Maximum. Bei Plus ist sie nach oben offen, es gibt ein Minimum. <a href="#richtung">Schritt für Schritt</a></p>
+<h3>Welches Rechteck hat bei gleichem Umfang den größten Flächeninhalt?</h3>
+<p>Das Quadrat. Bei 24 m Umfang sind das 6 m mal 6 m, also 36 m². <a href="#regler">Schritt für Schritt</a></p>
+<h3>Was bedeutet A max?</h3>
+<p>A max ist der größte Flächeninhalt, also die Zahl hinten in der Scheitelform. Fragt die Aufgabe nach x, brauchst du das x, bei dem die Klammer 0 wird. <a href="#blatt">Schritt für Schritt</a></p>
+<h3>Muss man prüfen, ob x erlaubt ist?</h3>
+<p>Ja. Liegt das x vom Scheitel außerhalb des erlaubten Bereichs, wird die Fläche dort gar nicht erreicht. <a href="#bereich">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=d8f5d74f94"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=19cbcdf11b"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/extremwerte.js?v=e0dc8186ee"></script>
+</body>
+</html>
