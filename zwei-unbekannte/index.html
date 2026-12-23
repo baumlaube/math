@@ -14,15 +14,15 @@
 <meta property="og:title" content="Zwei Unbekannte: Wie findet man zwei Zahlen auf einmal?">
 <meta property="og:description" content="Lineare Gleichungssysteme verstehen: abziehen, verdoppeln, einsetzen, gleichsetzen. Mit Bildern, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
 <meta property="og:url" content="https://mathe.herrseibert.de/zwei-unbekannte/">
-<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/zwei-unbekannte.jpg?v=4a077e84">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/zwei-unbekannte.jpg?v=c78de8d1">
 <meta property="og:image:alt" content="Wie findet man zwei Zahlen auf einmal? Szene mit Professor Daumen aus der Lektion Zwei Unbekannte.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/lektion.css?v=54e3ff1db2">
-<link rel="stylesheet" href="../assets/zwei-unbekannte.css?v=cc25f1a991">
+<link rel="stylesheet" href="../assets/zwei-unbekannte.css?v=57b8c630a7">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Das Unbekannte","item":"https://mathe.herrseibert.de/unbekannte/"},{"@type":"ListItem","position":3,"name":"Zwei Unbekannte","item":"https://mathe.herrseibert.de/zwei-unbekannte/"}]}</script>
-<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Zwei Unbekannte","alternateName":"Wie findet man zwei Zahlen auf einmal?","description":"Lineare Gleichungssysteme verstehen: abziehen, verdoppeln, einsetzen, gleichsetzen. Mit Bildern, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/zwei-unbekannte/","image":"https://mathe.herrseibert.de/assets/teilen/zwei-unbekannte.jpg?v=4a077e84","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT40M","about":{"@type":"Thing","name":"Zwei Unbekannte"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 9","typicalAgeRange":"14-15"}</script><!-- /suche -->
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Zwei Unbekannte","alternateName":"Wie findet man zwei Zahlen auf einmal?","description":"Lineare Gleichungssysteme verstehen: abziehen, verdoppeln, einsetzen, gleichsetzen. Mit Bildern, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/zwei-unbekannte/","image":"https://mathe.herrseibert.de/assets/teilen/zwei-unbekannte.jpg?v=c78de8d1","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT40M","about":{"@type":"Thing","name":"Zwei Unbekannte"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 9","typicalAgeRange":"14-15"}</script><!-- /suche -->
 </head>
 <body class="anfang">
 <header class="kopf">
@@ -41,8 +41,8 @@
 <div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
 <div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
 <p class="blase links nur-film" id="film-blase" role="status" hidden></p>
-<p class="kern nur-film">Das Preisschild ist in der Sonne verblasst. Der Professor hat nur zwei Kassenzettel.</p>
-<p class="nur-stab">Der Professor will wissen, was ein Eis und was eine Limo kostet. Auf seinen Kassenzetteln steht nur, was alles zusammen kostet. Das ist der erste Zettel. Beide Eis kosten gleich viel.</p>
+<p class="kern nur-film">Am Automaten gibt es Eis und Limo nur zusammen. Der Professor drückt dreimal dieselbe Taste. Ein Kind drückt die andere.</p>
+<p class="nur-stab">Der Professor will wissen, was ein Eis und was eine Limo kostet. Auf den Zetteln vom Automaten steht nur, was alles zusammen kostet. Das ist der erste Zettel. Beide Eis kosten gleich viel.</p>
 <p class="kern nur-stab" id="film-auftrag" tabindex="-1">Stell Preise ein, die zu diesem Zettel passen. Finde zwei verschiedene Möglichkeiten.</p>
 <div class="nur-stab" id="steller"></div>
 <div id="steller-text" class="nur-stab" role="status"></div>
@@ -229,10 +229,10 @@
 <p class="meldung" id="zeilen-text" role="status"></p>
 </article>
 <article class="seite" id="ende" data-aufgabe>
-<h2 id="ende-titel">Der Professor holt sich ein neues Eis.</h2>
+<h2 id="ende-titel">Der Professor geht jetzt zum Eisstand.</h2>
 <div class="rahmen szene"><div class="bild"><svg id="sz" role="img"></svg></div></div>
 <p class="blase links" id="blase-ende" role="status" hidden></p>
-<p>Du hast es ausgerechnet: Ein Eis kostet 2 €, eine Limo 3 €. Jetzt kauft er 1 Eis und 2 Limos. Eine Limo ist für dich. Er zahlt mit einem 10-€-Schein.</p>
+<p>Du hast es ausgerechnet: Ein Eis kostet 2 €, eine Limo 3 €. Jetzt kauft er dort 1 Eis und 2 Limos. Eine Limo ist für dich. Er zahlt mit einem 10-€-Schein.</p>
 <div id="a-ende"></div>
 <div id="ende-rest" hidden><div class="merke"><p>Merke: Für zwei Unbekannte brauchst du zwei Gleichungen. Mach daraus eine Gleichung, in der nur noch eine Unbekannte steht.</p></div>
 <p>Dafür kennst du drei Wege: zwei Gleichungen abziehen oder addieren, einsetzen, gleichsetzen. Die Probe machst du immer in beiden Gleichungen.</p>
@@ -262,6 +262,6 @@
 <script src="../assets/figuren.js?v=b357c52ff3"></script>
 <script src="../assets/professor.js?v=0f0b8c5f64"></script>
 <script src="../assets/bewegung.js?v=88708ae0c8"></script>
-<script src="../assets/zwei-unbekannte.js?v=8a38cc07b9"></script>
+<script src="../assets/zwei-unbekannte.js?v=a30887e136"></script>
 </body>
 </html>

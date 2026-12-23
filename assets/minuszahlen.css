@@ -18,9 +18,11 @@
 .karten{display:flex;flex-wrap:wrap;gap:.5rem}
 .karten button{min-width:3.4rem;font-size:1.4rem;font-weight:700}
 .karten .war{border-color:var(--gut);background:var(--gutbg)}
-/* Erste Seite: Nach dem Film bleibt das Endbild frei, die Tafel steht darunter */
+/* Erste Seite: Tafel und Knöpfe stehen unter dem Film, sonst verdecken sie Teile vom Bild. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
 #aufzug-1 .zwischen{position:static;background:#1c1a17}
-#aufzug-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:auto;bottom:.4rem}
+#aufzug-1.film .pfeil.nur-film,#aufzug-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#aufzug-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
+@media (min-width:52rem){#aufzug-1 .rahmen{max-width:clamp(22rem,calc((100vh - 30rem) * 1.5),38rem);margin-inline:auto}}
 /* Im Bild ist kein Platz frei: Nach dem Film stehen die Knöpfe darunter */
 #aufzug-1:not(.film) .ecke{position:static;padding:.4rem;justify-content:flex-end}
 .haus{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--leise:#625d55}

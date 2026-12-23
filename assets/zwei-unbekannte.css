@@ -12,10 +12,12 @@
 .steller button{width:3rem;font-size:1.4rem;line-height:1;padding:0;font-weight:700}
 .war{margin:.6rem 0;padding:.6rem .8rem;border-radius:.6rem;background:var(--gutbg)}
 .knoepfe button{display:inline-flex;align-items:center;gap:.45rem}
-/* Erste Seite: rechts steht die Eisdiele, unten im Boden ist Platz für den Knopf */
+/* Erste Seite: Unten im Boden ist Platz für den Knopf */
 #eis-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:auto;bottom:.4rem}
 /* Am PC kleiner, damit Bild und Aufgabe zusammen zu sehen sind */
 @media (min-width:52rem){.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:32rem;margin:auto}}
 .tb{color:var(--gut)}
 /* Eintrittskarten: oben liegen die Karten, der Wiederholknopf kommt nach unten */
 #ein-1 .ecke{top:auto;bottom:.4rem}
+/* Film: Oben stehen Denkblasen und Zettel, die runden Knöpfe kommen nach unten rechts */
+#eis-1.film .ecke{top:auto;bottom:.4rem}

@@ -100,10 +100,8 @@ function haus(add, { kabine = 0, prof = true } = {}) {
   if (kabine !== null) { const y = stock(kabine); add(linie([136, 8], [136, y - 16], { stroke: "#c9ccd4", "stroke-width": 3 })); add(el("rect", { x: 106, y: y - 16, width: 60, height: 32, rx: 3, fill: "#ffe9a8", stroke: "#24221f", "stroke-width": 3 }));
     if (prof) { const g = el("g", { transform: `translate(136 ${y + 15}) scale(-.185 .185)`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = PROFFIGUR.profBild("steht"); add(g); } }
 }
-function tasche(add, x, y, k = 1) { const g = el("g", { transform: `translate(${x} ${y}) scale(${k})` }); g.append(el("path", { d: "M-14 -42q0 -14 14 -14t14 14", fill: "none", stroke: "#5b3417", "stroke-width": 6 }), el("rect", { x: -34, y: -44, width: 68, height: 44, rx: 6, fill: "#8d4f22", stroke: "#4a2a12", "stroke-width": 3 }), el("path", { d: "M-34 -26H34M-6 -30h12v10h-12z", fill: "#f0c04a", stroke: "#4a2a12", "stroke-width": 3 })); return add(g); }
-function schirm(add, x, y, w = 0, k = 1) { const g = el("g", { transform: `translate(${x} ${y}) rotate(${w}) scale(${k})` }); g.append(el("path", { d: "M0 0V-20", stroke: "#24221f", "stroke-width": 5, "stroke-linecap": "round" }), el("path", { d: "M0 -14L-11 -88Q0 -98 11 -88Z", fill: "#b3261e", stroke: "#5e120d", "stroke-width": 3 }), el("path", { d: "M0 -92V-112q0 -11 11 -11t11 11", fill: "none", stroke: "#24221f", "stroke-width": 6, "stroke-linecap": "round" })); return add(g); }
-/* Er hält die Hand über die Augen und sucht */
-const SUCHT = { arm: [98, 168, 1.05], arm2: [-22, -8], hals: "rotate(-7 -1 -92)", vorn: true };
+/* mitBall: Der Ball vom Kind schaut heraus */
+function tasche(add, x, y, k = 1, mitBall = true) { const g = el("g", { transform: `translate(${x} ${y}) scale(${k})` }); if (mitBall) g.append(FILM.ball(17, -56, 16)); g.append(el("path", { d: "M-14 -42q0 -14 14 -14t14 14", fill: "none", stroke: "#5b3417", "stroke-width": 6 }), el("rect", { x: -34, y: -44, width: 68, height: 44, rx: 6, fill: "#8d4f22", stroke: "#4a2a12", "stroke-width": 3 }), el("path", { d: "M-34 -26H34M-6 -30h12v10h-12z", fill: "#f0c04a", stroke: "#4a2a12", "stroke-width": 3 })); return add(g); }
 function profFigur(add, x, y, k, w = 0, blick = 1, haltung = "steht") { const g = el("g", { transform: `translate(${x} ${y}) rotate(${w}) scale(${k * blick} ${k})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = PROFFIGUR.profBild(haltung); return add(g); }
 /* Dunkler Keller mit leerem Regal */
 function keller(add, x, y, b, h) {
@@ -112,55 +110,154 @@ function keller(add, x, y, b, h) {
   add(el("path", { d: `M${x} ${y + 34}Q${x + 22} ${y + 24} ${x + 34} ${y}M${x} ${y + 62}Q${x + 42} ${y + 44} ${x + 62} ${y}M${x} ${y}l46 46`, fill: "none", stroke: "#a9aebd", "stroke-width": 2 }));
 }
 /* Streifen unter dem Haus: Wo die Tasche steht, darf das Bild nicht andeuten */
-function taschenfrage(add) { add(el("rect", { y: 479, width: HAUSB, height: 91, fill: "#fff" })); add(linie([0, 480], [HAUSB, 480], { stroke: "#24221f", "stroke-width": 3 })); tasche(add, 60, 554, 1.05); text(add, 116, 510, "In welchem Stockwerk", 32, "t-z", "start"); text(add, 116, 548, "steht die Tasche?", 32, "t-z", "start"); }
-/* Endbild vom Film und Bild zur Schätzfrage */
-function fahrtbild(add) {
-  haus(add, { kabine: -6, prof: false });
-  const z = (y, t, kl = "") => { const e = text(add, 200, y, t, 29, kl, "start"); e.style.stroke = y < 250 ? "#cdeafc" : "#c9ad8c"; };
-  z(60, "Eingestiegen ist er"); z(98, "3 Minuten, bevor er"); z(136, "bei 0 war."); z(stock(0), "Bei 0 merkt er es."); taschenfrage(add); add(el("path", { d: "M194 236h-34m13 -10l-13 10l13 10", fill: "none", stroke: "#fff", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }));
-  add(el("path", { d: "M204 286V376m-13 -15l13 15l13 -15", fill: "none", stroke: KALT, "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round" })); const s = (y, t) => { const e = text(add, 228, y, t, 29, "", "start"); e.style.stroke = "#c9ad8c"; }; s(308, "2 Stockwerke"); s(344, "pro Minute");
-  keller(add, 432, 270, 156, 196); add(el("rect", { x: 432, y: 270, width: 156, height: 196, fill: "none", stroke: "#24221f", "stroke-width": 4 })); profFigur(add, 486, 452, .98, 0, 1, SUCHT); schirm(add, 556, 450, 8, .8);
-  add(el("path", { d: "M174 446H428", stroke: "#24221f", "stroke-width": 3, "stroke-dasharray": "8 8" })); const e = text(add, 210, 418, "Er sucht hier.", 29, "", "start"); e.style.stroke = "#c9ad8c";
-}
-async function szeneAufzug(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; };
-  blase.hidden = true;
-  ziel.innerHTML = `<svg class="haus" viewBox="0 0 ${HAUSB} 570" role="img" aria-label="Ein Haus mit Stockwerken von −6 bis 6. Professor Daumen fährt im Aufzug nach unten. Bei Stockwerk 0 merkt er, dass seine Tasche fehlt. Er rechnet falsch und fährt weiter bis −6. Dort ist es dunkel, im Regal liegt nichts. In welchem Stockwerk steht die Tasche?"></svg>`;
-  const svg = ziel.firstChild, zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  /* tuer: 0 zu, 1 offen. raum: kabine oder keller. x, w, blick: der Professor */
-  const PX = 200, PY = 12, PB = 388, PH = 454;
-  const bild = ({ k = 0, tuer = 1, raum = "kabine", x = 370, y = 440, w = 0, blick = 1, schirmX = null, dunkel = 0, h = "steht" }) => {
-    svg.replaceChildren(); const add = e => (svg.append(e), e); haus(add, { kabine: k }); add(el("rect", { y: 479, width: HAUSB, height: 91, fill: "#c9ad8c" })); // Streifen für „Überspringen“
-    if (raum === "kabine") { add(el("rect", { x: PX, y: PY, width: PB, height: PH, fill: "#d8c49a" })); for (let i = 1; i < 4; i++) add(linie([PX + i * PB / 4, PY + 84], [PX + i * PB / 4, 440], { stroke: "#b89f6d", "stroke-width": 3 })); add(el("rect", { x: PX, y: 440, width: PB, height: PY + PH - 440, fill: "#7d6a4a" })); }
-    else keller(add, PX, PY, PB, PH);
-    if (schirmX === null) schirm(add, x + 92 , y - 2, 6, 1.5); else schirm(add, schirmX, 440, 10, 1.5);
-    profFigur(add, x, y, 1.85, w, blick, h);
-    if (dunkel) add(el("rect", { x: PX, y: PY, width: PB, height: PH, fill: "#10131d", opacity: dunkel }));
-    if (tuer < 1) for (const r of [0, 1]) { const b = PB / 2 * (1 - tuer); add(el("rect", { x: r ? PX + PB - b : PX, y: PY, width: b, height: PH, fill: "#9aa3b2", stroke: "#5d6573", "stroke-width": 4 })); }
-    add(el("rect", { x: PX + 60, y: PY + 10, width: 124, height: 62, rx: 8, fill: "#15171c", stroke: "#8f8f8f", "stroke-width": 4 })); const e = text(add, PX + 122, PY + 43, Z(Math.round(k)), 50); e.style.cssText += ";fill:#ffb03a;stroke:none";
-    add(el("rect", { x: PX, y: PY, width: PB, height: PH, fill: "none", stroke: "#24221f", "stroke-width": 5 }));
-  };
-  const ENDE = () => { svg.replaceChildren(); fahrtbild(e => (svg.append(e), e)); };
-  if (ruhig) { ENDE(); sag("„Hier ist keine Tasche.“"); return fertig(); }
-  bild({ k: 2 }); await warte(500); if (alt()) return;
-  await zeit(2200, u => bild({ k: 2 - 2 * u, y: 440 + Math.sin(u * 40) })); if (alt()) return;
-  bild({ h: "erschrickt" }); sag("„Meine Tasche ist weg!“"); await warte(900); if (alt()) return;
-  await zeit(1500, u => bild({ blick: Math.floor(u * 4) % 2 ? -1 : 1, h: SUCHT })); if (alt()) return;
-  sag("„Vor 3 Minuten bin ich eingestiegen. Da stand sie neben mir.“"); bild({ h: "verlegen" }); await warte(2300); if (alt()) return;
-  sag("„(−3) · (−2): zweimal minus. Das ist bestimmt tief unten.“"); bild({ h: "stolz" }); await warte(2300); if (alt()) return;
-  await zeit(500, u => bild({ tuer: 1 - u, h: "stolz" })); if (alt()) return;
-  await zeit(2600, u => bild({ k: -6 * weich(u, 0, 1), tuer: 0 })); if (alt()) return;
-  blase.hidden = true;
-  await zeit(700, u => bild({ k: -6, tuer: u, raum: "keller", x: 300, h: "stolz" })); if (alt()) return;
-  await zeit(1500, u => bild({ k: -6, raum: "keller", x: 300 + 60 * u, schirmX: 300 + 92, y: 440 - 5 * Math.abs(Math.sin(u * 12)), blick: -1, h: Math.floor(u * 6) % 2 ? "geht" : "steht" })); if (alt()) return;
-  await zeit(1400, u => bild({ k: -6, raum: "keller", x: 360, schirmX: 392, blick: Math.floor(u * 4) % 2 ? 1 : -1, w: 4 * Math.sin(u * 12), h: SUCHT })); if (alt()) return;
-  bild({ k: -6, raum: "keller", x: 360, schirmX: 392, h: "verlegen" }); sag("„Hier ist keine Tasche.“"); await warte(1500); if (alt()) return;
-  for (const d of [.75, .1, .85]) { bild({ k: -6, raum: "keller", x: 360, schirmX: 392, blick: -1, dunkel: d, h: "erschrickt" }); await warte(d === .85 ? 900 : 170); if (alt()) return; }
-  sag("„Und jetzt ist auch kein Licht.“"); await warte(1700); if (alt()) return;
-  ENDE(); fertig();
-}
-{ const svg = $("b-start"); svg.classList.add("haus"); svg.setAttribute("viewBox", `0 0 ${HAUSB} 570`); svg.setAttribute("aria-label", "Ein Haus mit Stockwerken von −6 bis 6. Der Aufzug fährt 2 Stockwerke pro Minute nach unten. Bei Stockwerk 0 merkt der Professor, dass die Tasche fehlt. Eingestiegen ist er 3 Minuten, bevor er bei 0 war. Er sucht im Stockwerk −6. In welchem Stockwerk steht die Tasche?"); fahrtbild(e => (svg.append(e), e)); }
-beimZeigen["aufzug-1"] = einmal(filmBuehne($("aufzug-1"), szeneAufzug));
+function taschenfrage(add) { add(el("rect", { y: 479, width: HAUSB, height: 91, fill: "#fff" })); add(linie([0, 480], [HAUSB, 480], { stroke: "#24221f", "stroke-width": 3 })); tasche(add, 60, 558, .98); text(add, 116, 510, "In welchem Stockwerk", 32, "t-z", "start"); text(add, 116, 548, "steht die Tasche?", 32, "t-z", "start"); }
+/* ---------- Der Film: gezeichnet nach entwurf/drehbuecher/minuszahlen.md, Bild 390 × 260 ----------
+   Jedes Bild ist eine Funktion (b, t): b(teil) zeichnet, t sind Millisekunden seit Bildanfang. Lila sind nur der Weg des Aufzugs und die Zeit.
+   Nie zu sehen: Stockwerk 4 oder 6, die Rechnung, das Stockwerk beim Einsteigen. Ab Stockwerk 3 liegt der Schacht im Dunkeln. */
+const FILM = (() => {
+  const LILA = "#8a1660", RAND = "#3b2c21", TINTE = "#24221f", GELB = "#ffd84a";
+  const gruppe = (attr, ...teile) => { const g = el("g", attr); g.append(...teile.filter(Boolean)); return g; };
+  const flaeche = (d, fill, mehr = {}) => el("path", { d, fill, ...mehr }), kasten = (x, y, b, h, fill, mehr = {}) => el("rect", { x, y, width: b, height: h, fill, ...mehr });
+  const zug = (d, stroke = RAND, w = 2, mehr = {}) => el("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...mehr });
+  const wort = (x, y, t, gr = 16, farbe = TINTE, anker = "middle") => { const e = el("text", { x, y, "text-anchor": anker, "dominant-baseline": "central" }, t); e.style.cssText = `font-size:${gr}px;font-weight:700;fill:${farbe};stroke:none`; return e; };
+  const pfeil = (d, ende, winkel, farbe, w = 4) => gruppe({}, zug(d, farbe, w), flaeche("M0 0L-11-7.5V7.5Z", farbe, { transform: `translate(${ende}) rotate(${winkel}) translate(6 0) scale(${w / 4})`, stroke: farbe, "stroke-width": 1, "stroke-linejoin": "round" }));
+  /* senkrechter Pfeil, die Spitze endet genau bei y2 */
+  const lot = (x, y1, y2, farbe = LILA, w = 5) => { const r = Math.sign(y2 - y1), l = 1.5 * w; return Math.abs(y2 - y1) < l + 1 ? null : pfeil(`M${x} ${y1}V${y2 - r * l * 1.2}`, [x, y2 - r * 1.5 * w], 90 * r, farbe, w); };
+  const bogen = (cx, cy, r, von, bis) => { const P = w => [cx + r * Math.sin(w * Math.PI / 180), cy - r * Math.cos(w * Math.PI / 180)].map(v => v.toFixed(1)).join(" "); return `M${P(von)}A${r} ${r} 0 ${Math.abs(bis - von) > 180 ? 1 : 0} ${bis > von ? 1 : 0} ${P(bis)}`; };
+  const kreispfeil = (cx, cy, r, von, bis, farbe, w) => { const a = bis * Math.PI / 180; return pfeil(bogen(cx, cy, r, von, bis - Math.sign(bis - von) * 4), [cx + r * Math.sin(a), cy - r * Math.cos(a)], bis > von ? bis : bis + 180, farbe, w); };
+
+  /* greift: Punkt im Bild, dorthin geht die vordere Hand */
+  Object.assign(PROFFIGUR.GESICHT, (() => { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, br = d => s(d, "#8f8779", 2.6), a = x => `<ellipse cx="${x}" cy="-116.5" rx="4.3" ry="5" fill="#fff" stroke="${R}" stroke-width="1.1"/>`; return {
+    augenhoch: a(-9.8) + a(3.8) + '<circle cx="-9.6" cy="-119.4" r="2"/><circle cx="4" cy="-119.4" r="2"/>' + br("M-13.6-124.6q3-2 6-.8M.6-125.2q4-2.4 7.2.4") + s("M-6-98H1.6", R, 1.7),
+    staunt: a(-9.8) + a(3.8) + '<circle cx="-11" cy="-116" r="1.9"/><circle cx="2.6" cy="-116" r="1.9"/>' + br("M-14.6-127.6q3.4-3.4 6.8-1.4M.4-129q4-3 7.8 0") + s("M-6.4-97.6Q-2.8-99.6 1-97.6", R, 1.8) }; })());
+  function professor({ x, y, gr = 150, gesicht, greift, spiegel = false }) {
+    const m = gr / 160, o = { ...PROFFIGUR.HALTUNG.steht }; if (gesicht) o.gesicht = gesicht;
+    if (greift) { const dx = (greift[0] - x) / m + 10, dy = (greift[1] - y) / m + 86, w = Math.atan2(-dx, dy) * 180 / Math.PI; o.arm = [w - 6, w + 6, Math.hypot(dx, dy) / 43.8]; }
+    const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = PROFFIGUR.profBild(o); return g;
+  }
+  /* Das Kind. zeigt: Arm nach rechts oben, 0 bis 1. haelt: beide Arme nach vorn */
+  function kind({ x, y, gr = 88, zeigt = 0, spiegel = false, mund = "froh", haelt = false }) {
+    const m = gr / 102, z = 24 + 12 * zeigt, h = 42 + 42 * zeigt, k = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m})`, "stroke-linecap": "round", "stroke-linejoin": "round", stroke: RAND, "stroke-width": 1.6 });
+    k.append(zug("M-7 0V-34M7 0V-34", "#2f4870", 9), flaeche("M-14-36Q-14-68 0-70Q14-68 14-36Z", "#2f9c57"), zug(`M-11-60L${haelt ? "2-46L30-52" : "-24-42"}M11-60L${haelt ? "32-58" : `${z}-${h}`}`, "#f2c6a0", 7), el("circle", { cy: -84, r: 15, fill: "#f2c6a0" }), flaeche("M-15-86Q-14-103 0-102Q14-103 15-86Q0-95-15-86Z", "#2b211b"));
+    for (const p of [-5, 5]) k.append(el("circle", { cx: p + (zeigt ? 2 : 0), cy: -82, r: 1.7, fill: "#1d1a19", stroke: "none" }));
+    k.append(zug({ froh: "M-5-75.5Q0-72 5-75.5", ernst: "M-4-75H5", offen: "M-1-75.5a2.4 2.6 0 1 0 3 0z" }[mund], RAND, 1.6)); return k;
+  }
+  /* Denkblase, Kasten und Kopf in Bildpunkten */
+  function denkblase({ x, y, b, h, kopf, op = 1 }, ...inhalt) { const g = el("g", { opacity: op }); gedankenblase(t => g.append(gruppe({ transform: "scale(.5)" }, t)), { x: x * 2, y: y * 2, b: b * 2, h: h * 2, kopf: kopf.map(v => v * 2) }); g.append(...inhalt.filter(Boolean)); return g; }
+
+  /* Stoppuhr mit 6 Minuten. feld: [von, bis] färbt Minuten ein. zurueck: Pfeil außen rückwärts, vor: vorwärts */
+  function uhr({ x, y, r = 26, minute = 0, feld, zurueck, vor }) {
+    const g = gruppe({}, kasten(x - r * .14, y - r * 1.3, r * .28, r * .4, "#6b6459"), el("circle", { cx: x, cy: y, r, fill: "#fff", stroke: TINTE, "stroke-width": Math.max(2, r * .1) }));
+    if (feld && feld[1] - feld[0] > .01) g.append(flaeche(bogen(x, y, r * .9, feld[0] * 60, feld[1] * 60).replace("M", `M${x} ${y}L`) + "Z", LILA, { opacity: .32 }));
+    for (let i = 0; i < 6; i++) { const w = i * Math.PI / 3; g.append(wort(x + r * .68 * Math.sin(w), y - r * .68 * Math.cos(w), i, r * .46)); }
+    const w = minute * Math.PI / 3; g.append(linie([x, y], [x + r * .5 * Math.sin(w), y - r * .5 * Math.cos(w)], { stroke: "#d6402b", "stroke-width": r * .13 }), el("circle", { cx: x, cy: y, r: r * .1, fill: "#d6402b" }));
+    if (zurueck) g.append(kreispfeil(x, y, r * 1.32, 125, 15, LILA, r * .14)); if (vor) g.append(kreispfeil(x, y, r * 1.32, 100, 172, LILA, r * .14)); return g;
+  }
+  /* Aufzugschacht im Schnitt. null0: y von Stockwerk 0, st: Höhe je Stockwerk, wo: Kabine, geist: blasse Kabinen, leer: niemand in der Kabine, alle: auch ungerade Stockwerke beschriften, hoch: Höhe der Kabine in Stockwerken */
+  function schacht({ x, null0 = 122, st = 17, b = 84, wo, geist = [], dunkelAb = 3, frage = 38, von = -6, leer = false, alle = false, hoch = 1.4, gr = 18 }) {
+    const Y = n => null0 - n * st, unten = Y(von) + st / 2 + 3, g = gruppe({}, kasten(x, 0, b, unten, "#f3ede0", { stroke: "#6b6459", "stroke-width": 3 }), kasten(x + b * .5, 0, b * .43, unten - 2, "#4b5160"));
+    for (let n = von; n < dunkelAb; n++) { g.append(linie([x, Y(n) - st / 2], [x + b, Y(n) - st / 2], { stroke: "#b8b0a1", "stroke-width": 1 })); if (alle || n % 2 === 0) g.append(wort(x + b * .25, Y(n) + .5, Z(n), gr, n < 0 ? "#1259a8" : n ? "#b84a00" : TINTE)); }
+    const kab = (n, op) => gruppe({ opacity: op }, linie([x + b * .715, 0], [x + b * .715, Y(n)], { stroke: "#c9ccd4", "stroke-width": 1.6 }), kasten(x + b * .53, Y(n) - st * hoch * .52, b * .37, st * hoch, "#ffe9a8", { rx: 2, stroke: TINTE, "stroke-width": 1.8 }));
+    for (const n of geist) g.append(kab(n, .4));
+    if (wo !== undefined) { g.append(kab(wo, 1)); if (!leer) g.append(professor({ x: x + b * .715, y: Y(wo) + st * hoch * .44, gr: st * hoch * .92, spiegel: true })); }
+    const d = Y(dunkelAb) + st / 2; g.append(kasten(x - 1.5, 0, b + 3, d, "#1b2030")); if (frage) g.append(wort(x + b / 2, d / 2, "?", frage, GELB)); return g;
+  }
+  const anzeige = (x, y, z, gr = 1) => gruppe({}, kasten(x - 34 * gr, y - 19 * gr, 68 * gr, 38 * gr, "#15171c", { rx: 5, stroke: "#8f8f8f", "stroke-width": 2.5 }), wort(x, y + 1, typeof z === "number" ? Z(Math.round(z)) : z, 28 * gr, "#ffb03a"));
+  /* Kabine von innen */
+  function kabine({ x, y = 6, b, h = 248 }) { const g = gruppe({}, kasten(x, y, b, h, "#d8c49a", { stroke: TINTE, "stroke-width": 3 })); for (let i = 1; i < 4; i++) g.append(linie([x + i * b / 4, y + 62], [x + i * b / 4, y + h - 20], { stroke: "#b89f6d", "stroke-width": 2 })); g.append(kasten(x + 1.5, y + h - 22, b - 3, 20.5, "#7d6a4a")); return g; }
+  const ball = (x, y, r = 11) => gruppe({}, el("circle", { cx: x, cy: y, r, fill: "#fff", stroke: RAND, "stroke-width": 1.6 }), flaeche(`M${x - r} ${y}A${r} ${r} 0 0 1 ${x} ${y - r}V${y}ZM${x + r} ${y}A${r} ${r} 0 0 1 ${x} ${y + r}V${y}Z`, "#e2453b", { stroke: RAND, "stroke-width": 1.2 }));
+  /* Tasche mit Ball, x, y = Mitte am Boden. fehlt: dasselbe Bild blass und gestrichelt, hier steht sie nicht */
+  function tasche({ x, y, m = 1, mitBall = true, fehlt = false }) {
+    const g = el("g", { transform: `translate(${x} ${y}) scale(${m})` }), voll = gruppe(fehlt ? { opacity: .3 } : {});
+    if (mitBall) voll.append(ball(17, -56, 16));
+    voll.append(zug("M-14-42q0-14 14-14t14 14", "#5b3417", 5), kasten(-34, -44, 68, 44, "#8d4f22", { rx: 6, stroke: "#4a2a12", "stroke-width": 2.5 }), flaeche("M-34-26H34M-6-30h12v10h-12z", "#f0c04a", { stroke: "#4a2a12", "stroke-width": 2.5 })); g.append(voll);
+    if (fehlt) { const s = { "stroke-dasharray": "5 5" }; g.append(zug("M4.5-46A16 16 0 1 1 29.5-46", LILA, 2.8, s), zug("M-14-45q0-12 14-12", LILA, 2.8, s), kasten(-34, -44, 68, 44, "none", { rx: 6, stroke: LILA, "stroke-width": 2.8, ...s })); } return g;
+  }
+  const ente = (x, y, m = 1) => gruppe({ transform: `translate(${x} ${y}) scale(${m})`, stroke: RAND, "stroke-width": 1.4, "stroke-linejoin": "round" }, flaeche("M-14-9Q-16 0-4 0H8Q18-2 17-14Q11-9 4-11Q8-24-3-25Q-13-25-12-15Z", "#f7c600"), flaeche("M-12-19l-8 2.4l8 3z", "#e8730c"), el("circle", { cx: -6, cy: -19, r: 1.6, fill: "#1d1a19", stroke: "none" }), zug("M0-7q6 4 11-1", RAND, 1.3));
+  /* Regal mit Fundsachen, keine davon ist eine Tasche */
+  function fundregal({ x, y, b = 170, h = 190 }) {
+    const g = gruppe({}, kasten(x, y, b, h, "#5c4d39")), f = h / 3; for (let i = 0; i < 4; i++) g.append(kasten(x - 4, y + i * f - (i ? 4 : 0), b + 8, 6, "#a5865a", { stroke: "#3f3323", "stroke-width": 1 })); const B = i => y + (i + 1) * f - 4, st = { stroke: RAND, "stroke-width": 1.6, "stroke-linejoin": "round" }, kreis = (cx, cy, r, fill, a = st) => el("circle", { cx: x + cx, cy, r, fill, ...a });
+    g.append(flaeche(`M${x + 12} ${B(0)}V${B(0) - 34}h15v18q14 2 15 16z`, "#2f9c57", st), flaeche(`M${x + 50} ${B(0)}q0-24 22-24t22 24z`, "#3f8fd2", st), zug(`M${x + 50} ${B(0) - 2}h56`, "#3f8fd2", 5), kreis(138, B(0) - 17, 16, "#fff"), zug(`M${x + 138} ${B(0) - 28}v11h8`)); // Stiefel, Mütze, Wecker
+    g.append(flaeche(`M${x + 14} ${B(1)}l5-30h22l5 30z`, "#e88f98", st), zug(`M${x + 20} ${B(1) - 26}q-12 2-4 18M${x + 42} ${B(1) - 22}l12-8`, RAND, 3), zug(`M${x + 66} ${B(1) - 4}L${x + 104} ${B(1) - 36}`, "#b3261e", 9), zug(`M${x + 104} ${B(1) - 36}q8-8 12 0`, RAND, 3)); // Kanne, Schirm
+    g.append(el("ellipse", { cx: x + 136, cy: B(1) - 15, rx: 9, ry: 14, fill: "#c98a2c", ...st }), kreis(129, B(1) - 42, 3.6, "#c98a2c"), kreis(143, B(1) - 42, 3.6, "#c98a2c"), kreis(136, B(1) - 34, 9, "#c98a2c"), kreis(133, B(1) - 35, 1.3, RAND, {}), kreis(139, B(1) - 35, 1.3, RAND, {})); // Teddy
+    g.append(flaeche(`M${x + 12} ${B(2)}v-24h30v24z`, "#4aa85a", st), flaeche(`M${x + 16} ${B(2) - 24}v-10h24v10z`, "#b04a9c", st), flaeche(`M${x + 62} ${B(2)}q-6-22 6-34h20q12 12 6 34z`, "#8fcdb0", st), zug(`M${x + 78} ${B(2) - 34}V${B(2) - 50}M${x + 72} ${B(2) - 44}q-6-2-6-8M${x + 84} ${B(2) - 44}q6-2 6-8`, "#2f7d46", 3), zug(`M${x + 118} ${B(2) - 10}h32`, "#e8730c", 5), kreis(122, B(2) - 7, 6, "#37312e", {}), kreis(146, B(2) - 7, 6, "#37312e", {})); return g; // Bücher, Vase, Rollbrett
+  }
+
+  const lauf = (t, ab, ms) => Math.min(Math.max((t - ab) / ms, 0), 1), grund = b => b(kasten(0, 0, 390, 260, "#efe7d8")), RUECK = "M-2-10v20l-14-10zM14-10v20l-14-10z";
+  /* Schacht groß, mit der letzten Minute: u = 0 bei Stockwerk 2 und Minute 2, u = 1 bei Stockwerk 0 und Minute 3 */
+  const NAH = { null0: 158, st: 34, b: 104, von: -2, alle: true, hoch: .94, gr: 24, frage: 40 };
+  const keller = b => { b(kasten(0, 0, 390, 260, "#454a5c")); b(kasten(0, 240, 390, 20, "#353948")); };
+
+  const BILDER = [
+    [1700, (b, t) => { // 1 Die Tür geht zu, die Tasche bleibt draußen
+      const w = 14 + 70 * weich(t, 500, 900);
+      b(kasten(0, 0, 390, 260, "#f6efe2")); b(kasten(0, 232, 390, 28, "#b98a5a")); b(kabine({ x: 186, y: 34, b: 168, h: 202 })); b(uhr({ x: 234, y: 76, r: 24 })); b(professor({ x: 284, y: 226, gr: 138 }));
+      for (const x of [186, 354 - w]) b(kasten(x, 34, w, 202, "#9aa3b2", { stroke: "#5d6573", "stroke-width": 2.5 }));
+      b(kasten(236, 3, 68, 28, "#15171c", { rx: 5 })); b(wort(270, 18, "?", 24, GELB)); b(tasche({ x: 94, y: 246, m: 1.2 }));
+    }],
+    [2900, (b, t) => { // 2 Die letzte Minute: 1 Minute, 2 Stockwerke
+      const u = lauf(t, 600, 1600), k = 2 - 2 * u, Y = n => NAH.null0 - n * NAH.st;
+      grund(b); b(schacht({ x: 6, ...NAH, wo: k, geist: u ? [2] : [] })); b(lot(126, Y(2), Y(k))); if (u > .3) b(wort(136, Y(1), "1 min", 19, LILA, "start"));
+      b(kabine({ x: 196, b: 188 })); b(anzeige(240, 36, k, 1.1)); b(uhr({ x: 326, y: 56, r: 36, minute: 2 + u, feld: [2, 2 + u] })); b(professor({ x: 290, y: 246, gr: 136 }));
+    }],
+    [1700, (b, t) => { // 3 Bei 0 ist die Tasche nicht da
+      const u = weich(t, 200, 400);
+      b(kasten(0, 0, 390, 260, "#cdeafc")); b(kasten(0, 232, 150, 28, "#8cc36c")); b(kabine({ x: 150, b: 234 })); b(anzeige(196, 36, 0)); b(uhr({ x: 262, y: 42, r: 25, minute: 3 }));
+      b(denkblase({ x: 4, y: 26, b: 122, h: 92, kopf: [66, 150] }, ball(65, 72, 23))); b(kind({ x: 74, y: 250, gr: 96, zeigt: 1, mund: "offen" }));
+      if (t > 300) b(tasche({ x: 218, y: 246, m: 1.1, fehlt: true })); b(professor({ x: 322, y: 246, gr: 150, gesicht: u ? "erschrocken" : "freundlich", greift: [300 - 46 * u, 210 - 18 * u] }));
+    }],
+    [2400, (b, t) => { // 4 Vor 3 Minuten war sie noch da. Wo war das?
+      const u = weich(t, 350, 1000), da = lauf(t, 1350, 200), g = gruppe({ opacity: da }, pfeil("M140 72H158", [160, 72], 0, TINTE, 5), tasche({ x: 204, y: 104, m: .95 }), wort(256, 74, "?", 50, LILA));
+      grund(b); b(kabine({ x: 6, b: 378 })); b(denkblase({ x: 14, y: 6, b: 280, h: 136, kopf: [294, 132], op: lauf(t, 0, 250) }, uhr({ x: 92, y: 68, r: 30, minute: 3 - 3 * u, feld: [3 - 3 * u, 3], zurueck: true }), wort(92, 113, "3 min", 17, LILA), g));
+      b(professor({ x: 326, y: 246, gr: 148, gesicht: "augenhoch" })); b(kind({ x: 62, y: 246, mund: "ernst" }));
+    }],
+    [3400, (b, t) => { // 5 Er denkt: zurück heißt runter. Dann drückt er die Taste nach unten.
+      const op = lauf(t, 0, 200) * (1 - lauf(t, 1750, 200)), h = weich(t, 1700, 350), an = t > 2050, k = -6 * weich(t, 2300, 1000), Y = n => 122 - 17 * n;
+      grund(b); b(schacht({ x: 6, wo: k, geist: [0, -2, -4].filter(n => k < n - .5) })); b(lot(105, Y(0), Y(k), LILA, 6)); b(kabine({ x: 122, b: 262 }));
+      b(kasten(134, 118, 60, 122, "#c9ccd4", { rx: 6, stroke: "#5d6573", "stroke-width": 2.5 })); b(anzeige(164, 138, k, .72));
+      for (const [y, r] of [[174, -1], [212, 1]]) { const w = an && r > 0; b(el("circle", { cx: 164, cy: y, r: 15, fill: w ? GELB : "#fff", stroke: w ? "#b84a00" : "#5d6573", "stroke-width": w ? 4 : 2.5 })); b(flaeche(`M155 ${y - 4 * r}h18l-9 ${11 * r}z`, TINTE)); }
+      b(kind({ x: 350, y: 246, gr: 84, spiegel: true, mund: "ernst" })); b(professor({ x: 252, y: 246, gr: 132, gesicht: t < 1750 ? "freundlich" : "stolz", greift: [230 - 48 * h, 196 + 14 * h] }));
+      if (op > 0) b(denkblase({ x: 124, y: 3, b: 262, h: 108, kopf: [292, 128], op }, uhr({ x: 196, y: 59, r: 27, zurueck: true }), wort(264, 56, "=", 38), lot(316, 26, 90, TINTE, 9)));
+    }],
+    [1700, (b, t) => { // 6 Lauter fremde Sachen. Ist die Ente vielleicht die Tasche?
+      const u = weich(t, 150, 550), hand = [236 + 10 * u, 176 - 54 * u];
+      keller(b); b(anzeige(46, 28, -6)); b(fundregal({ x: 12, y: 58, b: 166, h: 184 })); b(professor({ x: 306, y: 252, gr: 208, gesicht: u > .6 ? "peilt" : "freundlich", greift: hand })); b(ente(hand[0] - 8, hand[1] - 6, 1.6)); b(kind({ x: 364, y: 252, spiegel: true, mund: "ernst" }));
+    }],
+    [2500, (b, t) => { // 7 Das Kind spult den Film zurück. Der echte Aufzug steht daneben still.
+      const an = t > 400, u = lauf(t, 600, 1400), k = 2 * u, X = 128, O = 14, B = 196, H = 142, Y = n => 96 - n * 24;
+      keller(b); b(schacht({ x: 6, wo: -6, leer: true }));
+      b(kasten(X + 60, O + H, 76, 14, "#15171c")); b(kasten(X - 11, O - 11, B + 22, H + 22, "#15171c", { rx: 10, stroke: "#c9ccd4", "stroke-width": 2 }));
+      const g = gruppe({ transform: `translate(${X} ${O})`, "clip-path": "url(#mz-schirm)" }, kasten(0, 0, B, H, "#cdeafc"), schacht({ x: 0, null0: 96, st: 24, b: 78, von: -2, alle: true, hoch: .94, gr: 18, frage: 26, wo: k, geist: u ? [0] : [] }), lot(92, Y(0), Y(k)), uhr({ x: 148, y: 88, r: 32, minute: 3 - u, feld: [3 - u, 3], zurueck: an }));
+      if (an) g.append(kasten(150, 6, 40, 26, "#15171c", { rx: 5 }), flaeche(RUECK, "#fff", { transform: "translate(171 19) scale(.8)" })); const c = el("clipPath", { id: "mz-schirm" }); c.append(kasten(0, 0, B, H, "#000", { rx: 3 })); b(c); b(g);
+      b(kind({ x: 146, y: 254, gr: 78, zeigt: 1 })); b(kasten(168, 176, 50, 30, an ? GELB : "#fff", { rx: 6, stroke: TINTE, "stroke-width": 2.5 })); b(flaeche(RUECK, LILA, { transform: "translate(194 191)" }));
+      b(professor({ x: 359, y: 254, gr: 114, gesicht: "staunt" }));
+    }],
+    [700, b => ende(b)]
+  ];
+  /* 8 Oben im Dunkeln: Wo steht die Tasche? Der Weg zurück beginnt bei 0, denn von dort sind es 3 Minuten. */
+  function ende(b) {
+    b(kasten(0, 0, 390, 260, "#454a5c")); b(kasten(0, 0, 390, 109, "#1b2030")); b(kasten(0, 240, 390, 20, "#353948"));
+    b(schacht({ x: 10, null0: 146, st: 15, wo: -6, geist: [0], leer: true, frage: 0 })); b(lot(108, 146, 74, "#d873ae", 6));
+    b(tasche({ x: 178, y: 96, m: 1.15 })); b(wort(262, 54, "?", 88, GELB)); b(uhr({ x: 172, y: 164, r: 29, feld: [0, 3] })); b(kreispfeil(172, 164, 38, 125, 15, "#d873ae", 4.5)); b(wort(172, 212, "3 min", 18, "#fff"));
+    b(professor({ x: 318, y: 254, gr: 138, gesicht: "augenhoch" })); b(kind({ x: 246, y: 254, gr: 84 }));
+  }
+  const TEXT = "Professor Daumen steht im Aufzug, die Tür geht zu. Draußen bleibt seine Tasche stehen, darin steckt ein Ball. Der Aufzug fährt nach unten, in 1 Minute 2 Stockwerke. Bei Stockwerk 0 will ein Kind seinen Ball, aber die Tasche ist nicht da. Vor 3 Minuten war sie noch da. Der Professor denkt: Zurück heißt nach unten. Er fährt zum Stockwerk −6. Dort liegen nur fremde Sachen. Das Kind spult einen Film vom Aufzug zurück: Darin fährt der Aufzug nach oben. Über den beiden ist es dunkel. In welchem Stockwerk steht die Tasche?";
+  async function szene(ziel, blase, fertig = () => {}) {
+    const lauf = ++filmLauf, alt = () => lauf !== filmLauf; blase.hidden = true; ziel.innerHTML = `<svg class="haus" viewBox="0 0 390 260" role="img" aria-label="${TEXT}"></svg>`;
+    const svg = ziel.firstChild, male = (f, t) => { svg.replaceChildren(); f(e => e && svg.append(e), t); };
+    if (ruhig) { male(ende); return fertig(); }
+    for (const [ms, f] of BILDER) { await new Promise(g => { let t = 0, vor = null; male(f, 0); requestAnimationFrame(function s(jetzt) { if (alt()) return g(); if (vor !== null) t += Math.min(jetzt - vor, 100); vor = jetzt; male(f, Math.min(t, ms)); t < ms ? requestAnimationFrame(s) : g(); }); }); if (alt()) return; }
+    fertig();
+  }
+  /* Bild zur Schätzfrage: das Schlussbild, darunter die zwei Angaben */
+  function standbild(svg) {
+    svg.classList.add("haus"); svg.setAttribute("viewBox", "0 0 390 330"); svg.replaceChildren(); const b = e => e && svg.append(e); ende(b);
+    b(kasten(0, 260, 390, 70, "#fff")); b(lot(24, 266, 292, LILA, 4)); b(wort(44, 279, "2 Stockwerke pro Minute nach unten", 17, TINTE, "start")); b(uhr({ x: 24, y: 312, r: 10, minute: 3 })); b(wort(44, 312, "Eingestiegen: 3 Minuten, bevor er bei 0 war", 15.5, TINTE, "start"));
+  }
+  return { szene, standbild, TEXT, kind, ball, ente, fundregal };
+})();
+{ const svg = $("b-start"); FILM.standbild(svg); svg.setAttribute("aria-label", "Ein Aufzugschacht. Der Aufzug steht im Stockwerk −6. Er fuhr 2 Stockwerke pro Minute nach unten. Eingestiegen ist der Professor 3 Minuten, bevor er bei Stockwerk 0 war. Über Stockwerk 2 ist es dunkel, dort stehen die Tasche mit dem Ball und ein Fragezeichen. In welchem Stockwerk steht die Tasche?"); }
+beimZeigen["aufzug-1"] = einmal(filmBuehne($("aufzug-1"), FILM.szene));
 let tipp = "";
 { const ziel = $("a-tipp"); ziel.innerHTML = '<div class="aufgabe"><p>Was schätzt du: In welchem Stockwerk steht die Tasche?</p><div class="auswahl"></div><div class="antwort" role="status"></div></div>'; const aus = ziel.querySelector(".antwort");
   ["Stockwerk 6", "Stockwerk 1", "Stockwerk −1", "Stockwerk −5"].forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t;
@@ -454,8 +551,8 @@ function hausBild(id, { teil, wo = -6, zeit = null, los = false, da = false }) {
   const svg = $(id); svg.classList.add("haus"); svg.setAttribute("viewBox", `0 0 ${HAUSB} ${teil === 1 && zeit === null ? 570 : 480}`); svg.replaceChildren(); const add = e => (svg.append(e), e); haus(add, { kabine: wo });
   const t = (x, y, s, kl = "", g = 30) => { const e = text(add, x, y, s, g, kl, "start"); e.style.stroke = y < 250 ? "#cdeafc" : "#c9ad8c"; return e; };
   if (teil === 1) { add(el("path", { d: "M212 268V356m-13 -15l13 15l13 -15", fill: "none", stroke: KALT, "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round" })); t(236, 292, "2 Stockwerke"); t(236, 328, "pro Minute nach unten"); t(212, 226, "Bei 0 merkt er es."); t(212, stock(-6), "Hier sucht er.");
-    if (zeit === null) { t(212, 50, "Eingestiegen ist er"); t(212, 88, "3 Minuten, bevor er"); t(212, 126, "bei 0 war."); taschenfrage(add); } else for (let i = 1; i <= zeit; i++) t(212, stock(2 * i), `${i} ${i > 1 ? "Minuten" : "Minute"} vorher: ${2 * i}`, i === 3 ? "t-z" : ""); if (zeit === 3) tasche(add, 556, stock(6) + 19, .7); return; }
-  tasche(add, 226, stock(6) + 17, .7); t(268, stock(6), "Hier steht die Tasche."); if (!los) t(212, stock(-6), "Hier steht er.");
+    if (zeit === null) { t(212, 50, "Eingestiegen ist er"); t(212, 88, "3 Minuten, bevor er"); t(212, 126, "bei 0 war."); taschenfrage(add); } else for (let i = 1; i <= zeit; i++) t(212, stock(2 * i), `${i} ${i > 1 ? "Minuten" : "Minute"} vorher: ${2 * i}`, i === 3 ? "t-z" : ""); if (zeit === 3) tasche(add, 556, stock(6) + 19, .58); return; }
+  tasche(add, 226, stock(6) + 17, .55); t(268, stock(6), "Hier steht die Tasche."); if (!los) t(212, stock(-6), "Hier steht er.");
   if (!los) { add(el("path", { d: `M200 ${stock(6) + 34}h20V${stock(-6) - 20}h-20`, fill: "none", stroke: LILA, "stroke-width": 5 })); t(240, 192, "Wie viele", "t-z", 34); t(240, 232, "Stockwerke?", "t-z", 34); }
   else { const b = Math.min(wo, 0), y = (a, c, s, f) => { add(el("path", { d: `M212 ${stock(a)}V${stock(c) + 6}`, fill: "none", stroke: f, "stroke-width": 9, "stroke-linecap": "round" })); if (s) t(236, (stock(a) + stock(c)) / 2 + 10, s, f === KALT ? "t-gross" : "t-klein", 32); }; if (b > -6) y(-6, b, b === 0 ? "6 bis zur 0" : "", KALT); if (wo > .3) y(0, Math.min(wo, 5.2), da ? "noch 6" : "", WARM); if (da) t(236, stock(-4.6), "6 + 6 = 12", "t-z", 40); }
 }
@@ -472,9 +569,9 @@ rechne($("a-erw2"), { frage: "Schritt 3 von 3: Der Professor steht im Stockwerk 
 $("a-erw1").hidden = $("a-erw2").hidden = true;
 
 beimZeigen.ende = () => { const o = $("schaetzung"); if (tipp && o) o.textContent = `Geschätzt hattest du: ${tipp}.`; };
-{ const svg = $("szene-ende").appendChild(el("svg", { class: "haus", viewBox: `0 0 ${HAUSB} 480`, role: "img", "aria-label": "Professor Daumen steht im Stockwerk 6 neben seiner Tasche. Sein Schirm steht im Stockwerk −6." })), add = e => (svg.append(e), e);
-  haus(add, { kabine: 6 }); add(el("path", { d: `M174 ${stock(6)}H206`, stroke: "#24221f", "stroke-width": 3 })); add(el("rect", { x: 206, y: 14, width: 380, height: 216, fill: "#fff4d9", stroke: "#24221f", "stroke-width": 4 })); add(el("rect", { x: 208, y: 208, width: 376, height: 20, fill: "#b98a5a" })); profFigur(add, 350, 210, 1.15, 0, -1, "stolz"); tasche(add, 452, 210, 1.25);
-  add(el("path", { d: `M174 ${stock(-6)}H206`, stroke: "#24221f", "stroke-width": 3 })); keller(add, 206, 290, 380, 176); add(el("rect", { x: 206, y: 290, width: 380, height: 176, fill: "none", stroke: "#24221f", "stroke-width": 4 })); schirm(add, 350, 446, 8, 1.15);
+{ const svg = $("szene-ende").appendChild(el("svg", { class: "haus", viewBox: `0 0 ${HAUSB} 480`, role: "img", "aria-label": "Professor Daumen steht im Stockwerk 6 neben seiner Tasche, auf dem Kopf ein gelbes Entchen. Das Kind hat seinen Ball wieder. Im Stockwerk −6 steht das Regal mit den fremden Sachen." })), add = e => (svg.append(e), e);
+  haus(add, { kabine: 6 }); add(el("path", { d: `M174 ${stock(6)}H206`, stroke: "#24221f", "stroke-width": 3 })); add(el("rect", { x: 206, y: 14, width: 380, height: 216, fill: "#fff4d9", stroke: "#24221f", "stroke-width": 4 })); add(el("rect", { x: 208, y: 208, width: 376, height: 20, fill: "#b98a5a" })); profFigur(add, 330, 210, .98, 0, -1, "stolz"); add(FILM.ente(327, 62, 1.5)); tasche(add, 424, 210, 1.1, false); add(FILM.kind({ x: 500, y: 212, gr: 128, haelt: true })); add(FILM.ball(545, 134, 21));
+  add(el("path", { d: `M174 ${stock(-6)}H206`, stroke: "#24221f", "stroke-width": 3 })); keller(add, 206, 290, 380, 176); add(el("rect", { x: 206, y: 290, width: 380, height: 176, fill: "none", stroke: "#24221f", "stroke-width": 4 })); add(el("g", { transform: "translate(300 298) scale(.76)" })).append(FILM.fundregal({ x: 0, y: 0 }));
   const e = text(add, 226, 44, "6", 38, "", "start"), f = text(add, 566, 318, "−6", 38, "", "end"); e.style.cssText += ";stroke:#fff4d9;fill:#b84a00"; f.style.cssText += ";stroke:none;fill:#fff";
-  $("blase-ende").textContent = "Professor Daumen: „Die Tasche habe ich. Wo ist mein Schirm?“"; $("blase-ende").hidden = false; }
+  $("blase-ende").textContent = "Professor Daumen: „Die Tasche habe ich. Das Entchen habe ich auch behalten.“"; $("blase-ende").hidden = false; }
 starten();

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiegeln: Achsenspiegelung einfach erklärt</title>
+<meta name="description" content="Achsenspiegelung einfach erklärt: Punkte und Figuren an einer Achse spiegeln, mit Geodreieck, auf Kästchen und mit dem Zirkel. Achse finden, Symmetrieachsen zählen. Mit Übungen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/spiegeln/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Spiegeln: Wo steht dein Spiegelbild?">
+<meta property="og:description" content="Achsenspiegelung einfach erklärt: Punkte und Figuren an einer Achse spiegeln, mit Geodreieck, auf Kästchen und mit dem Zirkel. Achse finden, Symmetrieachsen zählen. Mit Übungen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/spiegeln/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/spiegeln.jpg?v=07c8a684">
+<meta property="og:image:alt" content="Wo steht dein Spiegelbild? Szene mit Professor Daumen aus der Lektion Spiegeln.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=54e3ff1db2">
+<link rel="stylesheet" href="../assets/spiegeln.css?v=e172be5d86">
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Spiegeln","alternateName":"Wo steht dein Spiegelbild?","description":"Achsenspiegelung einfach erklärt: Punkte und Figuren an einer Achse spiegeln, mit Geodreieck, auf Kästchen und mit dem Zirkel. Achse finden, Symmetrieachsen zählen. Mit Übungen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/spiegeln/","image":"https://mathe.herrseibert.de/assets/teilen/spiegeln.jpg?v=07c8a684","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT45M","about":{"@type":"Thing","name":"Spiegeln"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 6","typicalAgeRange":"11-12"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Spiegeln</a></li><li aria-current="page" id="pfad-hier">Der Spiegel</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Der Spiegel" hidden>
+<article class="seite film film3d-seite" id="spiegelbild-1" data-aufgabe>
+<h1>Wo steht dein Spiegelbild?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="d1" class="nur-stab" role="img" aria-label="Von der Seite: Professor Daumen steht rechts von einem Spiegel. Sein Spiegelbild ist links zu sehen. Mit dem Schieber änderst du seinen Abstand zum Spiegel."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Der Professor wollte seinem Spiegelbild die Hand geben. Er ging los, es kam ihm entgegen, und er stieß mit der Nase an das Glas. Jetzt sitzt er da. Von seiner Körpermitte bis zum Spiegel sind es 1,2&nbsp;m.<strong>Wie weit ist sein Spiegelbild von ihm entfernt?</strong>Gleich findest du es heraus.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Professor Daumen will seinem Spiegelbild die Hand geben. Dafür muss er wissen, wie weit es von ihm entfernt ist.</p>
+<p class="nur-stab">Der Professor wollte seinem Spiegelbild die Hand geben. Er ging los, es kam ihm entgegen, und er stieß mit der Nase an das Glas.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Stell ihn so hin, dass er und sein Spiegelbild genau 3&nbsp;m voneinander entfernt sind.</p>
+<div class="nur-stab" id="a-platz"><label class="regler"><span>Sein Abstand zum Spiegel: <span class="wert" id="platz-wert">2&nbsp;m</span></span><input type="range" id="platz" min="0.5" max="3" step="0.25" value="2"></label>
+<p class="neben">Du kannst auch am runden lila Griff im Bild ziehen. Jede Diele am Boden ist einen halben Meter breit.</p>
+<div class="knoepfe"><button type="button" class="haupt" id="platz-los">Nachmessen</button></div>
+<div class="antwort" id="platz-text" role="status"></div></div>
+</article>
+</section>
+<section data-titel="Spiegeln" hidden>
+<article class="seite" id="falten-1" data-aufgabe>
+<h2>Wo druckt sich der Klecks ab?</h2>
+<div class="rahmen"><svg id="b-falten" role="group" aria-label="Karopapier mit einer senkrechten grünen Linie in der Mitte. Links davon liegt der Punkt P, 3 Kästchen entfernt."></svg></div>
+<p>P ist ein Klecks aus nasser Farbe. Klappst du das Blatt um, druckt er sich ab. Das heißt <b>spiegeln</b>. Die grüne Linie heißt <b>Achse a</b>. Der Abdruck heißt <b>P′</b>, das liest man „P Strich“.</p>
+<div id="a-falten"></div>
+</article>
+<article class="seite" id="senk-1" data-aufgabe>
+<h2>Wie liegen P und P′ zur Achse?</h2>
+<div class="rahmen"><svg id="b-senk" role="group" aria-label="Eine schräge grüne Achse a, links davon der Punkt P, rechts davon sein Bildpunkt P′."></svg></div>
+<p>P wurde an der Achse a gespiegelt. Die Achse liegt jetzt schräg.</p>
+<div id="a-senk-1"></div>
+<div id="a-senk-2"></div>
+<div class="merke" id="senk-merke" hidden><p>P und P′ sind gleich weit von der Achse entfernt.</p><p>Die Strecke PP′ steht senkrecht auf der Achse.</p></div>
+</article>
+<article class="seite" id="lage-1" data-aufgabe>
+<h2>Wo liegt P′?</h2>
+<div class="rahmen"><svg id="b-lage" role="group" aria-label="Eine schräge Achse a und links davon der Punkt P. Drei Stellen sind zur Auswahl markiert."></svg></div>
+<div id="a-lage"></div>
+<p class="neben">Abstand und rechter Winkel noch mal: <a href="../parallel/#abstand-1">Wie weit ist ein Punkt von einer Geraden entfernt?</a></p>
+</article>
+<article class="seite" id="achse-1" data-aufgabe>
+<h2>Bleibt beim Spiegeln etwas liegen?</h2>
+<div class="rahmen"><svg id="b-achse" role="group" aria-label="Eine senkrechte Achse a. Das Dreieck A B C liegt links davon, die Ecke A liegt auf der Achse."></svg></div>
+<div id="a-achse"></div>
+</article>
+</section>
+<section data-titel="Auf Kästchen" hidden>
+<article class="seite" id="kaestchen-1" data-aufgabe>
+<h2>So spiegelst du ein Dreieck auf Kästchen</h2>
+<div class="rahmen"><svg id="b-kaestchen" role="group" aria-label="Karopapier mit einer senkrechten Achse a und einem blauen Dreieck A B C links davon."></svg></div>
+<div id="a-kaestchen"></div>
+</article>
+<article class="seite" id="schraeg-1" data-aufgabe>
+<h2>Und wenn die Achse schräg liegt?</h2>
+<div class="rahmen"><svg id="b-schraeg" role="group" aria-label="Karopapier mit einer Achse a, die schräg durch die Ecken der Kästchen geht."></svg></div>
+<div id="a-schraeg"></div>
+</article>
+</section>
+<section data-titel="Zeichnen" hidden>
+<article class="seite" id="geo-1" data-aufgabe>
+<h2>So spiegelst du mit dem Geodreieck</h2>
+<div class="rahmen"><svg id="b-geo" role="group" aria-label="Eine schräge Achse a und der Punkt P. Mit dem Geodreieck entsteht P′."></svg></div>
+<p>P soll an der Achse a gespiegelt werden. Sieh dir erst alle fünf Schritte an. Danach bist du dran.</p>
+<div id="a-geo"></div>
+</article>
+<article class="seite" id="heft-1">
+<h2>So steht es im Heft: Punkt spiegeln</h2>
+<div class="rahmen"><svg id="b-heft" role="group" aria-label="Fertige Zeichnung: P und P′ liegen beide 3 Zentimeter von der Achse a entfernt."></svg></div>
+<div class="tafel" id="heft"></div>
+<p>Zeichne es auf Papier nach. ⊥ heißt „steht senkrecht auf“. Die zwei kleinen Striche auf beiden Hälften heißen: Diese Strecken sind gleich lang.</p>
+<p>Bei einer Figur machst du das mit jeder Ecke. Dann verbindest du die Bildpunkte.</p>
+<p>Kontrolle: Falte das Blatt an der Achse und halte es gegen das Licht. P und P′ liegen dann genau aufeinander.</p>
+</article>
+<article class="seite" id="geo-2" data-aufgabe>
+<h2>Jetzt du: Spiegle den Punkt P</h2>
+<div class="rahmen"><svg id="b-geo2" role="group" aria-label="Eine schräge Achse a, der Punkt P und ein Geodreieck."></svg></div>
+<div id="a-geo2"></div>
+</article>
+<article class="seite" id="zirkel-1" data-aufgabe>
+<h2>Spiegeln mit Zirkel und Lineal</h2>
+<div class="rahmen"><svg id="b-zirkel" role="group" aria-label="Eine leicht schräge Achse a und darüber der Punkt P. Mit dem Zirkel entsteht P′."></svg></div>
+<p>Manchmal heißt es: „Nur mit Zirkel und Lineal“. Dann darfst du nichts messen.</p>
+<div id="a-zirkel"></div>
+<h3>So steht es im Heft</h3>
+<div class="tafel" id="heft-z"></div>
+<p class="neben">Mehr mit dem Zirkel: <a href="../konstruieren/">Konstruieren</a></p>
+</article>
+</section>
+<section data-titel="Vergleichen" hidden>
+<article class="seite" id="bleibt-1" data-aufgabe>
+<h2>Was bleibt gleich, was ändert sich?</h2>
+<div class="rahmen"><svg id="b-bleibt" role="group" aria-label="Ein blaues Dreieck A B C und rechts von der Achse a sein oranges Spiegelbild A′ B′ C′. In beiden zeigt ein Pfeil den Umlaufsinn."></svg></div>
+<p>Blau ist das Dreieck, orange sein Spiegelbild. Der <b>Umlaufsinn</b> ist die Richtung, in der du von A über B nach C läufst. Die kleinen Pfeile zeigen ihn.</p>
+<div id="a-bleibt"></div>
+</article>
+<article class="seite" id="umlauf-1" data-aufgabe>
+<h2>Gedreht oder umgeklappt?</h2>
+<div class="rahmen"><svg id="b-umlauf" role="group" aria-label="Eine blaue Figur wie der Buchstabe L und darunter vier orange Figuren in verschiedenen Lagen."></svg></div>
+<p><b>Seitenverkehrt</b> heißt: Die Figur passt nur durch Umklappen auf die blaue, nicht durch Drehen allein.</p>
+<div id="a-umlauf"></div>
+</article>
+<article class="seite" id="finden-1" data-aufgabe>
+<h2>Wo war die Achse?</h2>
+<div class="rahmen"><svg id="b-finden" role="group" aria-label="Ein blaues Dreieck A B C und sein oranges Spiegelbild A′ B′ C′. Die Achse fehlt."></svg></div>
+<p>Das blaue Dreieck wurde gespiegelt, das orange ist sein Spiegelbild. Jemand hat vergessen, die Achse einzuzeichnen.</p>
+<div id="a-finden"></div>
+<p class="neben" id="finden-link" hidden>Mit Zirkel und Lineal: <a href="../konstruieren/#mitte-2">Mittelsenkrechte zeichnen</a></p>
+</article>
+</section>
+<section data-titel="Symmetrie" hidden>
+<article class="seite" id="rechteck-1" data-aufgabe>
+<h2>Wo kannst du das Rechteck falten?</h2>
+<div class="rahmen"><svg id="b-rechteck" role="group" aria-label="Ein Rechteck mit vier gestrichelten Linien durch die Mitte: senkrecht, waagrecht und die beiden Diagonalen."></svg></div>
+<p>Passen beim Falten beide Hälften genau aufeinander, heißt die Figur <b>achsensymmetrisch</b>. Die Faltlinie ist ihre <b>Spiegelachse</b>. Oft heißt sie auch Symmetrieachse.</p>
+<div id="a-rechteck"></div>
+</article>
+<article class="seite" id="zahl-1" data-aufgabe>
+<h2>Wie viele Spiegelachsen?</h2>
+<div class="rahmen"><svg id="b-zahl" role="group" aria-label="Eine Figur, bei der die Spiegelachsen gezählt werden sollen."></svg></div>
+<div id="a-zahl-1"></div>
+<div id="a-zahl-2"></div>
+<div id="a-zahl-3"></div>
+<p class="neben" id="zahl-link" hidden>Mehr über Quadrat und Parallelogramm: <a href="../vierecke/">Vierecke</a></p>
+</article>
+<article class="seite" id="buchstaben-1" data-aufgabe>
+<h2>Welche Buchstaben kannst du falten?</h2>
+<div class="rahmen"><svg id="b-buchstaben" role="group" aria-label="Sechs Buchstaben: A, F, E, N, H und Z."></svg></div>
+<p>Gesucht sind Buchstaben, bei denen beim Falten beide Hälften genau aufeinander liegen.</p>
+<div id="a-buchstaben"></div>
+</article>
+</section>
+<section data-titel="Anwenden" hidden>
+<article class="seite" id="koord-1" data-aufgabe>
+<h2>Spiegeln im Koordinatensystem</h2>
+<div class="rahmen"><svg id="b-koord" role="group" aria-label="Koordinatensystem mit dem Punkt P bei 3, 2. Die y-Achse ist grün hervorgehoben."></svg></div>
+<div id="a-koord"></div>
+<div class="merke" id="koord-merke" hidden><p>An der y-Achse: x bekommt das andere Vorzeichen.</p><p>An der x-Achse: y bekommt das andere Vorzeichen.</p></div>
+<p class="neben">Punkte ablesen und eintragen: <a href="../koordinaten/">Koordinaten</a></p>
+</article>
+<article class="seite" id="bande-1" data-aufgabe>
+<h2>Der kürzeste Weg, bei dem du die Wand berührst</h2>
+<div class="rahmen"><svg id="b-bande1" role="group" aria-label="Von oben gesehen: unten eine Wand, darüber links der Start und rechts das Ziel."></svg></div>
+<p>Du schaust von oben auf eine Sporthalle.</p>
+<div id="a-bande1"></div>
+</article>
+<article class="seite" id="bande-2" data-aufgabe>
+<h2>Minigolf: Triff das Loch über die Bande</h2>
+<div class="rahmen"><svg id="b-bande2" role="group" aria-label="Eine Minigolfbahn von oben mit einer Bande rechts, einer Kugel links unten und einem Loch oben."></svg></div>
+<p>Die Kugel soll zuerst rechts an die Bande und von dort ins Loch rollen. Der Trick: Spiegle das Loch und ziele geradeaus auf Loch′. Die Spiegelachse ist die dünne grüne Linie an der linken Kante der Bande.</p>
+<div id="a-bande2"></div>
+</article>
+</section>
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s1" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">Dein Ziel: 3 richtige Aufgaben.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="b-erwisch" role="group" aria-label="Karopapier mit einer senkrechten Achse a, links das blaue Dreieck A B C, rechts das orange Dreieck vom Professor. Es ist nicht seitenverkehrt."></svg></div>
+<p>Der Professor soll das blaue Dreieck an der Achse a spiegeln. Orange ist, was er gezeichnet hat. Es ist falsch.</p>
+<p class="kern">Tipp die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wo liegt B′ wirklich?</h2>
+<div class="rahmen"><svg id="b-erwisch2" role="group" aria-label="Karopapier mit der Achse a, dem blauen Dreieck A B C, dem Punkt A′ und dem falschen Punkt B′ vom Professor."></svg></div>
+<p>Das Dreieck ABC soll an der Achse a gespiegelt werden. A′ stimmt schon. <span id="prof-b">Das orange B′ ist vom Professor und liegt falsch.</span></p>
+<div id="a-erwisch2"></div>
+</article>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Klappt es diesmal mit der Hand?</h2>
+<div class="rahmen mit-ecke"><svg id="b-ende" role="img" aria-label="Der Professor steht mit ausgestreckter Hand 2,2 Meter vor dem Spiegel. Ein Pfeil zeigt: Er geht 1,5 Meter auf den Spiegel zu. Gesucht ist danach der Abstand zwischen ihm und seinem Spiegelbild."></svg></div>
+<p>Der Professor steht 2,2&nbsp;m vor dem Spiegel. Diesmal geht er langsam. Nach 1,5&nbsp;m bleibt er stehen. Alle Abstände sind von Körpermitte zu Körpermitte oder bis zum Spiegel gemessen.</p>
+<div id="a-ende"></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<div id="ende-danach" hidden>
+<p class="kern">Geschafft. Dein Spiegelbild steht genauso weit hinter dem Spiegel wie du davor.</p>
+<ul>
+<li><b>Spiegeln:</b> P und P′ sind gleich weit von der Achse entfernt. PP′ steht senkrecht auf der Achse.</li>
+<li><b>Zeichnen:</b> Mittellinie vom Geodreieck auf die Achse, dann auf beiden Seiten gleich weit messen.</li>
+<li><b>Bleibt gleich:</b> Längen, Winkel, Flächen. <b>Ändert sich:</b> der Umlaufsinn.</li>
+<li><b>Achse finden:</b> die Mitten von AA′ und BB′ verbinden.</li>
+<li><b>Symmetrie:</b> Rechteck 2 Achsen, Quadrat 4, Parallelogramm mit schrägen Seiten keine.</li>
+</ul>
+<p class="neben">Zum Weiterlesen: <a href="../drehen/">Drehen</a> · <a href="../vierecke/">Vierecke</a> · <a href="../konstruieren/">Konstruieren</a> · <a href="../koordinaten/">Koordinaten</a></p>
+<!-- weiter --><p><strong>Darauf baut auf:</strong> <a href="../drehen/">Drehen</a></p><!-- /weiter -->
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</div>
+</article>
+</section>
+
+<!-- fragen --><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Wie spiegle ich einen Punkt an einer Achse?</h3>
+<p>Zeichne durch den Punkt eine Linie senkrecht zur Achse. Miss den Abstand bis zur Achse und trage ihn auf der anderen Seite genauso weit ab. <a href="#geo-1">Schritt für Schritt</a></p>
+<h3>Wie spiegle ich an einer schrägen Achse auf Kästchen?</h3>
+<p>Geh vom Punkt senkrecht auf die Achse zu, also schräg über die Kästchenecken. Zähle die Diagonalen und geh dahinter gleich viele weiter. <a href="#schraeg-1">Schritt für Schritt</a></p>
+<h3>Wie finde ich die Spiegelachse zwischen zwei Figuren?</h3>
+<p>Verbinde einen Punkt mit seinem Bildpunkt. Die Achse geht senkrecht durch die Mitte dieser Strecke. <a href="#finden-1">Schritt für Schritt</a></p>
+<h3>Wie viele Symmetrieachsen hat ein Rechteck?</h3>
+<p>Zwei. Die Diagonalen gehören nicht dazu, denn beim Falten liegen die Hälften nicht aufeinander. <a href="#rechteck-1">Schritt für Schritt</a></p>
+<h3>Was passiert mit den Koordinaten beim Spiegeln an der y-Achse?</h3>
+<p>Der x-Wert wechselt das Vorzeichen, der y-Wert bleibt gleich. <a href="#koord-1">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=737c4bae85"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=0f0b8c5f64"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/spiegeln.js?v=0c873658e4"></script>
+</body>
+</html>

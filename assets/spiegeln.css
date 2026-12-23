@@ -1,0 +1,35 @@
+/* Spiegeln */
+.t-h{fill:var(--gut)!important}
+.schritt{display:block;font-size:1rem;font-weight:600;color:var(--leise)}
+.baustelle>p:first-child{margin-bottom:.5rem}
+.baustelle .knoepfe{margin:.7rem 0 0;align-items:center}
+.baustelle .werk .regler{margin:.2rem 0}
+.baustelle .werk .knoepfe{margin:.3rem 0 0}
+.baustelle button.vor{flex-direction:row-reverse}
+.baustelle button:disabled{opacity:.4;cursor:default}
+.baustelle button:has(.symbol){display:inline-flex;align-items:center;justify-content:center;gap:.45rem}
+.baustelle .zur,.baustelle .noch{width:2.75rem;padding:.3rem}
+.baustelle .schluss:empty{display:none}
+button.naechste{margin-top:.6rem;width:fit-content}
+.wert{font-variant-numeric:tabular-nums;font-weight:700}
+.steuer{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.3rem 0 .6rem}
+.steuer button{min-width:3rem;font-size:1.3rem;font-weight:700;padding:.2rem}
+svg .griff{cursor:grab;touch-action:none}
+svg.tippbar{cursor:pointer;touch-action:manipulation}
+svg .ziel:focus{outline:none}
+svg .ziel:focus-visible{stroke:var(--z);stroke-width:6}
+@media (prefers-reduced-motion:no-preference){svg .winkt{animation:winkt 1s ease-in-out infinite alternate}@keyframes winkt{from{stroke-width:4}to{stroke-width:11}}}
+.zeile2{display:grid;gap:.4rem;padding:.7rem 0;border-top:1px solid var(--linie)}
+.zeile2>span{display:flex;flex-wrap:wrap;gap:.5rem}
+.zeile2 b{font-weight:600}
+.zeile2.fertig2 button{opacity:.45;cursor:default}
+.zeile2.fertig2 .gewaehlt{opacity:1;border-color:var(--gut);background:var(--gutbg);font-weight:700}
+.zwischen p{max-width:26rem}
+#ueben .rahmen{display:block}
+#ueben .rahmen>.pfeil{margin:.3rem .4rem .4rem auto}
+#ueben .rahmen>.pfeil:not(.bereit){display:none}
+#d1,#b-ende,#film-bild svg{--papier:#fff}
+#d1{touch-action:pan-y}
+#d1 .griff{touch-action:none}
+#spiegelbild-1:not(.film) .ecke,#ende .ecke{left:auto!important;right:.3rem!important}
+.steuer+.neben{margin:0 0 .5rem}

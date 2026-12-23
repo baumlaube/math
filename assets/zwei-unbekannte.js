@@ -116,49 +116,141 @@ function graf(svg, { xm = 6, ym = 10, zy = 50, xn = "x", yn = "y", geraden = [],
 }
 
 /* ---------- Der Eisstand ----------
-   prof: { x, w }, eis: 1 = ganze Kugel, 0 = weg, tropfen: [[x, y]], pfuetze: 0 bis 1, kugel: [x, y] fliegt, zettel: 0 bis 1 aus der Tasche, preise: lesbares Schild */
+   Nur auf der letzten Seite. prof: { x, w }, eis: 1 = ganze Kugel, 0 = weg, pfuetze: 0 bis 1, kugel: [x, y] fliegt, limos: auf der Theke, bon: Rückgeld auf dem Kassenzettel */
 const BODEN = 440, PF = 1.5;
 function kleinerZettel(add, x, y, titel, zeilen, w = 196, s = 1) {
   const h = 46 + zeilen.length * 36, g = el("g", { transform: `translate(${x} ${y}) scale(${s})` }); g.append(el("rect", { width: w, height: h, rx: 4, fill: "#fff", stroke: "#625d55", "stroke-width": 3 }));
   g.append(gross([w / 2, 22], titel, "", "middle", 28)); zeilen.forEach(([a, b], i) => { g.append(gross([12, 58 + i * 36], a, "", "start", 28)); if (b) g.append(gross([w - 12, 58 + i * 36], b, "t-gross", "end", 28)); }); add(g);
 }
-function eisstand(svg, { prof = {}, eis = 1, tropfen = [], pfuetze = 0, kugel, zettel: zt = 0, preise = false, limos = 0, bon, pause = true, tief = 480 }) {
-  const add = leer(svg, tief, true), { x = 290, w = 0 } = prof;
-  add(el("rect", { width: 720, height: tief, fill: "#cdeafc" })); add(el("circle", { cx: 660, cy: 40, r: 26, fill: "#ffd23f" })); add(el("rect", { y: BODEN - 12, width: 720, height: 140, fill: "#d8c9a8" }));
+function eisstand(svg, { prof = {}, eis = 1, pfuetze = 0, kugel, limos = 0, bon }) {
+  const add = leer(svg, 480, true), { x = 290, w = 0 } = prof;
+  add(el("rect", { width: 720, height: 480, fill: "#cdeafc" })); add(el("circle", { cx: 660, cy: 40, r: 26, fill: "#ffd23f" })); add(el("rect", { y: BODEN - 12, width: 720, height: 140, fill: "#d8c9a8" }));
   // Stand: Pfosten, Theke, Dach
   for (const q of [446, 692]) add(el("rect", { x: q - 5, y: 130, width: 10, height: 306, fill: "#a5793f" }));
   add(el("rect", { x: 440, y: 290, width: 258, height: 148, fill: "#e9f3ee", stroke: "#2c7a5b", "stroke-width": 4 })); add(el("rect", { x: 430, y: 276, width: 278, height: 16, rx: 4, fill: "#2c7a5b" }));
   for (let i = 0; i < 8; i++) add(el("path", { d: `M${424 + i * 36} 150L${440 + i * 32} 86h32L${460 + i * 36} 150q-18 22 -36 0z`, fill: i % 2 ? "#fff" : "#e2557d", stroke: "#a83f63", "stroke-width": 2 }));
-  if (pause) { add(el("rect", { x: 480, y: 194, width: 190, height: 82, rx: 6, fill: "#fff", stroke: "#625d55", "stroke-width": 3 })); add(gross([575, 220], "Bin gleich", "", "middle", 30)); add(gross([575, 254], "zurück", "", "middle", 30)); }
-  else for (let i = 0; i < limos; i++) add(ding("limo", 520 + i * 70, 238, 1.1));
-  [["Eis", "2 €"], ["Limo", "3 €"]].forEach(([a, b], i) => { const y = 332 + i * 60, g = el("g", { opacity: preise ? 1 : .3 }); g.append(gross([462, y], a, "", "start", 36)); if (preise) g.append(gross([676, y], b, "t-gross", "end", 36)); else g.append(el("path", { d: `M600 ${y - 6}q12 -10 24 2t26 0t22 -2M606 ${y + 8}q14 -8 28 0t32 0`, fill: "none", stroke: "#24221f", "stroke-width": 6, "stroke-linecap": "round" })); add(g); });
+  for (let i = 0; i < limos; i++) add(ding("limo", 520 + i * 70, 238, 1.1));
+  [["Eis", "2 €"], ["Limo", "3 €"]].forEach(([a, b], i) => { const y = 332 + i * 60; add(gross([462, y], a, "", "start", 36)); add(gross([676, y], b, "t-gross", "end", 36)); });
   if (pfuetze) add(el("ellipse", { cx: x - 84, cy: BODEN + 6, rx: 34 * pfuetze, ry: 8 * pfuetze, fill: "#f59ab5" }));
   const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", class: "prof-figur", transform: `translate(${x} ${BODEN}) rotate(${w}) scale(${PF})` })); p.innerHTML = profBild(["steht", { arm: [107, 107], gesicht: prof.gesicht || (eis > 0 || !kugel ? "freundlich" : "erschrocken") }]); p.querySelector(".arm").lastElementChild.remove();
   const tuete = el("g", { transform: "translate(-53 -118) scale(.85)", "stroke-width": 2.5 }); tuete.innerHTML = '<path d="M-14 -6L0 34L14 -6Z" fill="#d9a05b" stroke="#7a4b20"/><path d="M-9 8L4 -6M-4 22L11 2" stroke="#7a4b20" stroke-width="1.5"/>';
   if (eis > 0) tuete.prepend(el("ellipse", { cy: -6 - 10 * eis, rx: 9 + 9 * eis, ry: 17 * eis, fill: "#f59ab5", stroke: "#a83f63" })); p.querySelector(".arm").append(tuete); const hand = p.querySelectorAll(".arm circle")[0]; p.querySelector(".arm").append(hand);
-  for (const [a, b] of tropfen) add(el("path", { d: `M${a} ${b - 9}q8 12 0 16q-8 -4 0 -16z`, fill: "#e2557d" }));
   if (kugel) add(el("ellipse", { cx: kugel[0], cy: kugel[1], rx: kugel[2] || 22, ry: kugel[3] || 22, fill: "#f59ab5", stroke: "#a83f63", "stroke-width": 3 }));
-  if (zt) [["Zettel I", "2 Eis", "7 €", 6], ["Zettel II", "1 Eis", "5 €", 214]].forEach(([t, a, s, zx]) => { const von = [x + 20, 330]; kleinerZettel(add, von[0] + (zx - von[0]) * zt, von[1] + (6 - von[1]) * zt, t, [[a], ["1 Limo"], ["zus.", s]], 200, .15 + .85 * zt); });
   if (bon) kleinerZettel(add, 8, 6, "Kassenzettel", [["1 Eis, 2 Limos", ""], ["gegeben", "10 €"], ["zurück", bon]], 300);
 }
 const verlauf = (ms, f, alt = () => false) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
 const EIS_X = 290 - 53 * PF, EIS_Y = BODEN - 118 * PF;
 const fall = (u, von = EIS_Y + 20) => von + (BODEN - von) * u * u;
-async function szeneEis(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht mit einem Eis in der Hand vor einem Eisstand. Das Preisschild ist verblasst, der Verkäufer macht Pause. Der Professor hat zwei Kassenzettel. Zettel I: 2 Eis und 1 Limo, zusammen 7 Euro. Zettel II: 1 Eis und 1 Limo, zusammen 5 Euro. Während er rechnet, schmilzt sein Eis und fällt auf den Boden."></svg>';
-  const svg = ziel.firstChild, B = o => eisstand(svg, { tief: 552, ...o }), ende = "„Ich brauche ein neues Eis. Und eine Limo zum Trost. Was kostet was?“", liegt = { prof: { gesicht: "verlegen" }, eis: 0, zettel: 1, pfuetze: 1.2, kugel: [EIS_X - 4, BODEN - 2, 26, 9] };
-  if (ruhig) { B(liegt); sag(ende); return fertig(); }
-  // Das Eis wird die ganze Zeit kleiner und tropft
-  const schmilzt = (ms, a, b, z) => verlauf(ms, u => { const e = a + (b - a) * u, n = ms / 900, v = u * n % 1; B({ eis: e, zettel: typeof z === "function" ? z(u) : z, pfuetze: 1.1 * (1 - e), tropfen: e < .97 && v < .75 ? [[EIS_X + (Math.floor(u * n) % 2 ? 12 : -12), fall(v / .75)]] : [] }); }, alt);
-  B({}); sag("„Was kosten hier eigentlich Eis und Limo?“"); await warte(1900); if (alt()) return;
-  sag("„Das steht bestimmt auf meinen Zetteln.“"); await schmilzt(2200, 1, .9, u => weich(u, 0, .5)); if (alt()) return;
-  sag("„Hm. Da steht nur, was alles zusammen kostet.“"); await schmilzt(2900, .9, .72, 1); if (alt()) return;
-  sag("„Ganz ruhig. Ich habe Zeit.“"); await schmilzt(2700, .72, .5, 1); if (alt()) return;
-  blase.hidden = true; await verlauf(420, u => B({ eis: .5, zettel: 1, pfuetze: .6, prof: { w: -3 * u } }), alt); if (alt()) return;
-  await verlauf(520, u => B({ eis: 0, zettel: 1, pfuetze: .6 + .6 * (u > .9), prof: { w: -3 - 2 * u }, kugel: [EIS_X - 4, fall(u, EIS_Y - 10), 20, 16] }), alt); if (alt()) return;
-  await verlauf(500, u => B({ ...liegt, prof: { w: -5 * (1 - u) } }), alt); if (alt()) return;
-  await warte(700); if (alt()) return; sag(ende); await warte(1900); if (!alt()) fertig();
+
+/* ---------- Film: Der Automat ----------
+   Drehbuch: entwurf/drehbuecher/zwei-unbekannte.md. Gezeichnet in 390 × 299 Punkten, unten bleiben rund 40 für die Knöpfe frei.
+   Dieselbe Taste gibt immer denselben Zettel: 2 Eis + 1 Limo, 7 €. Die andere: 1 Eis + 1 Limo, 5 €. Einzelpreise kommen nie vor. */
+const automatBild = (() => {
+  const R = "#3b2c21", D = "#24221f", LI = "#8a1660", E = 252, m0 = 720 / 390;
+  Object.assign(PROFFIGUR.GESICHT, (() => { const r = PROFFIGUR.PF.rand, st = PROFFIGUR.strich, br = d => st(d, "#8f8779", 2.6), a = (x, g = 1) => `<ellipse cx="${x}" cy="-116.5" rx="${4.3 * g}" ry="${5 * g}" fill="#fff" stroke="${r}" stroke-width="1.1"/>`;
+    return { staunt: a(-9.8, 1.15) + a(4, 1.15) + '<circle cx="-11" cy="-117" r="1.9"/><circle cx="2.8" cy="-117" r="1.9"/>' + br("M-15-129q3.6-4 7-1.6M.4-130.6q4-3.6 8 0") + `<ellipse cx="-3" cy="-96.8" rx="2.6" ry="2.1" fill="#6b1d1d" stroke="${r}" stroke-width="1.1"/>`,
+      nachoben: a(-9.8) + a(3.8) + '<circle cx="-10.6" cy="-119.2" r="2"/><circle cx="3" cy="-119.2" r="2"/>' + br("M-13.6-124.6q3-2 6-.8M.6-125.2q4-2.4 7.2.4") + st("M-6-98H1.6", r, 1.7) }; })());
+  const G = (attr, ...t) => { const g = el("g", attr); g.append(...t); return g; }, F = (d, fill, a = {}) => el("path", { d, fill, ...a }), Z = (d, st = R, w = 2, a = {}) => el("path", { d, fill: "none", stroke: st, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...a });
+  const K = (x, y, b, h, fill, a = {}) => el("rect", { x, y, width: b, height: h, fill, ...a }), T = (x, y, t, gr, f = D) => { const e = el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central" }, t); e.style.cssText = `font-size:${gr}px;font-weight:700;fill:${f};stroke:none`; return e; };
+  const mix = (a, b, u) => a + (b - a) * u, weg = (a, b, u, hoch = 0) => [mix(a[0], b[0], u), mix(a[1], b[1], u) - hoch * Math.sin(Math.PI * u)];
+  const limo = (x, y, m) => ding("limo", x, y, m);
+  /* rutsch: 0 = Kugel sitzt, 1 = sie hängt seitlich über dem Rand. ohne: nur die Tüte */
+  const eis = (x, y, m, { dreh = 0, rutsch = 0, ohne = false } = {}) => { const g = G({ transform: `translate(${x} ${y}) rotate(${dreh}) scale(${m})` }, F("M-14-6L0 34L14-6Z", "#d9a05b", { stroke: "#7a4b20", "stroke-width": 2.5 }), Z("M-9 8L4-6M-4 22L11 2M9 8L-4-6", "#7a4b20", 1.5)); if (!ohne) g.append(rutsch ? F("M-16-14a16 15 0 0 1 32 0q1 9-4 8q-1 14-4 14t-3-12q-3 0-4 2q0 8-3 8t-3-10q-4 0-5 4t-4 0q-2-6-2-14z", "#f59ab5", { stroke: "#a83f63", "stroke-width": 2.5, transform: `translate(${7 * rutsch} ${4 * rutsch}) rotate(${24 * rutsch})` }) : el("circle", { cy: -15, r: 17, fill: "#f59ab5", stroke: "#a83f63", "stroke-width": 2.5 })); return g; };
+  const ware = (x, y, e, l, m, w = 42) => G({}, ...Array.from({ length: e + l }, (_, i) => { const X = x + (i - (e + l - 1) / 2) * w * m; return i < e ? eis(X, y, m) : limo(X, y, m); }));
+  const muenze = (x, y, r = 8) => G({}, el("circle", { cx: x, cy: y, r, fill: "#f0c04a", stroke: "#8a6414", "stroke-width": 1.6 }), T(x, y + .5, "€", r * 1.3, "#6b4a08"));
+  /* dreht: −1 bis 1, bei negativen Werten sieht man die leere Rückseite */
+  function bon({ x, y, b = 74, e = 2, summe = "7 €", dreht = 1 }) {
+    const h = b * .92; let z = ""; for (let i = 1; i <= 10; i++) z += `L${b - i * b / 10} ${h - (i % 2 ? b * .04 : 0)}`;
+    const g = G({ transform: `translate(${x + b / 2} ${y}) scale(${Math.max(Math.abs(dreht), .04)} 1) translate(${-b / 2} 0)` }, F(`M0 0H${b}V${h}${z}Z`, dreht < 0 ? "#efeae0" : "#fff", { stroke: "#625d55", "stroke-width": 1.8, "stroke-linejoin": "round" }));
+    if (dreht >= 0) g.append(ware(b / 2, h * .32, e, 1, b / 155, 46), Z(`M${b * .08} ${h * .6}H${b * .92}`, D, 2), T(b / 2, h * .79, summe, b * .27, "#1259a8")); return g;
+  }
+  const KNOPF = [[122, 88], [122, 142]], SCHLITZ = [122, 178], FACH = [70, 204];
+  function automat(taste) {
+    const g = G({}, K(18, 230, 16, 22, "#37312e"), K(112, 230, 16, 22, "#37312e"), K(8, 14, 130, 222, "#e2557d", { rx: 9, stroke: "#7d2442", "stroke-width": 3 }));
+    for (let i = 0; i < 6; i++) g.append(F(`M${4 + i * 23} 18h23v14q-11.5 12-23 0z`, i % 2 ? "#fff" : "#2c7a5b", { stroke: "#7d2442", "stroke-width": 1.5 }));
+    g.append(K(36, 50, 74, 6, "#37312e", { rx: 3 }));
+    KNOPF.forEach(([x, y], i) => { const an = taste === i + 1; g.append(K(15, y - 23, 118, 47, an ? "#fff3b0" : "#fff", { rx: 8, stroke: an ? "#e8a200" : "#7d2442", "stroke-width": an ? 4.5 : 2.5 }), ware(60, y, i ? 1 : 2, 1, .54, 44), el("circle", { cx: x - 2, cy: y, r: 9, fill: an ? "#e8a200" : "#b3261e", stroke: "#5e120d", "stroke-width": 2 })); });
+    g.append(K(108, 169, 24, 18, "#c9ccd4", { rx: 3, stroke: "#7d2442", "stroke-width": 1.5 }), K(118, 172, 4, 12, "#24221f", { rx: 1.5 }), K(18, 190, 86, 38, "#7d2442", { rx: 6 }), K(23, 195, 76, 28, "#4a1226", { rx: 4 })); return g;
+  }
+  function prof({ x, y = E, gr = 158, hand, hand2, gesicht, dreh = 0 }) {
+    const m = gr / 160, o = { ...PROFFIGUR.HALTUNG.steht, gesicht: gesicht || "freundlich" }, arm = (z, sx) => { const r = dreh * Math.PI / 180, p = (z[0] - x) / m, q = (z[1] - y) / m, dx = p * Math.cos(r) + q * Math.sin(r) - sx, dy = -p * Math.sin(r) + q * Math.cos(r) + 86, w = Math.atan2(-dx, dy) * 180 / Math.PI, l = Math.hypot(dx, dy) / 44, k = Math.acos(Math.min(1, l)) * 180 / Math.PI, s = sx < 0 ? 1 : -1; return [w - k * s, w + k * s, Math.max(1, l)]; };
+    if (hand) o.arm = arm(hand, -10); if (hand2) o.arm2 = arm(hand2, 12);
+    const g = G({ class: "prof-figur", transform: `translate(${x} ${y}) rotate(${dreh}) scale(${m})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(o); return g;
+  }
+  /* mund: froh, ernst, offen, schleckt. hand: Punkt für die linke Hand, beide: beide Hände dorthin */
+  function kind({ x, y = E, gr = 96, hand, beide = false, mund = "froh", zunge = 0 }) {
+    const m = gr / 102, l = hand ? [(hand[0] - x) / m, (hand[1] - y) / m] : [-24, -42], r = beide ? l : [24, -42];
+    const g = G({ transform: `translate(${x} ${y}) scale(${m})`, "stroke-linecap": "round", "stroke-linejoin": "round", stroke: R, "stroke-width": 1.6 }, Z("M-7 0V-34M7 0V-34", "#2f4870", 9), F("M-14-36Q-14-68 0-70Q14-68 14-36Z", "#e8730c"));
+    g.append(el("circle", { cy: -84, r: 15, fill: "#f2c6a0" }), F("M-15-86Q-14-103 0-102Q14-103 15-86Q0-95-15-86Z", "#6d431a"));
+    if (mund === "schleckt") g.append(Z("M-8-83q2.6-3 5.2 0M2.8-83q2.6-3 5.2 0", R, 1.7), Z("M-9-76Q-3-71 4-75", R, 1.6), F(`M-9-76q-${3 + 4 * zunge}-2-${4 + 5 * zunge} 1q2 4 7 2z`, "#e2557d", { stroke: "#a83f63", "stroke-width": .8 }));
+    else g.append(el("circle", { cx: -5, cy: -83, r: 1.7, fill: "#1d1a19", stroke: "none" }), el("circle", { cx: 5, cy: -83, r: 1.7, fill: "#1d1a19", stroke: "none" }), Z({ froh: "M-5-75.5Q0-72 5-75.5", ernst: "M-4-75H5", offen: "M-2-75.5a2.2 2.4 0 1 0 4 0z" }[mund], R, 1.6));
+    g.append(Z(`M-11-60L${l}M11-60L${r}`, "#f2c6a0", 7)); return g;
+  }
+  function blase({ x, y, b, h, kopf, op = 1 }, ...inhalt) { const g = G({ opacity: op }); gedankenblase(e => g.append(G({ transform: "scale(.5)" }, e)), { x: 2 * x, y: 2 * y, b: 2 * b, h: 2 * h, kopf: kopf.map(v => 2 * v) }); g.append(...inhalt); return g; }
+  const EL = (x, y, m, px, w) => [eis(x, y, m), T(x + 32 * m + px * .2, y, "?", px, LI), limo(x + w, y + 2, m), T(x + w + 32 * m + px * .2, y, "?", px, LI)];
+  const BP = [180, E], WAND = i => [146 + i * 80, 5], LIMO = [[262, 242], [287, 242], [312, 242]];
+  /* z: was gerade zu sehen ist
+     wunsch, frage, nur: Deckkraft der Denkblasen (Kind: ein Eis, Professor: Eis ? Limo ?, Professor: ein Eis ?)
+     taste, hand, gesicht · muenzen: 0 bis 1, von: woher sie kommen · kauf: wie oft er schon gekauft hat, neu: 0 bis 1, wie weit der letzte Kauf heraus ist
+     pruef: 0 bis 1, er hält den ersten Zettel und dreht ihn um · tropf: Zeit seit dem Tauen in ms · kind: Angaben für kind(), kiste, zwei: 0 bis 1, der Zettel mit 5 € */
+  function szene(svg, z) {
+    const add0 = leer(svg, 552, true), g = add0(G({ transform: `scale(${m0})` })), add = e => (g.append(e), e), { kauf = 0, neu = 1, tropf = 0, pruef = null, kd = {} } = z;
+    add(K(0, 0, 390, 300, "#cdeafc")); add(K(0, 226, 390, 74, "#d8c9a8")); add(automat(z.taste || 0));
+    for (let i = 0; i < kauf; i++) { const u = i === kauf - 1 ? neu : 1, ziel = pruef !== null && !i ? [136, 14] : WAND(i), p = weg([36, 50], ziel, weich(u, 0, .8)); if (u > 0) add(bon({ x: p[0], y: p[1], b: pruef !== null && !i ? mix(74, 88, u) : 74, dreht: pruef !== null && !i ? Math.cos(2 * Math.PI * weich(pruef, .3, .6)) : 1 })); }
+    if (z.stapel) { for (const i of [2, 1, 0]) add(bon({ x: 292 + i * 7, y: 6 + i * 5 })); add(el("ellipse", { cx: 330, cy: 250, rx: 50, ry: 6, fill: "#f59ab5" })); for (const x of [262, 287, 376]) add(limo(x, 242, .56)); }
+    if (z.zwei) { const p = weg([36, 50], [150, 5], weich(z.zwei, 0, .8)); add(bon({ x: p[0], y: p[1], b: 98, e: 1, summe: "5 €" })); }
+    const kaufH = Math.min(kauf, 2), PX = z.px || BP[0], h1 = z.hand || (kauf > 2 ? [PX - 54, 178] : null), h2 = kauf ? [PX + 56, 176] : null, m = .6, stange = (hx, hy, i, n) => { const w = (i - (n - 1) / 2) * (n > 3 ? 26 : 32), r = w * Math.PI / 180, q = 46 * m; return [hx + Math.sin(r) * q, hy - 6 - Math.cos(r) * q, w]; };
+    if (z.kiste) add(G({}, K(140, 238, 50, 16, "#d9a05b", { rx: 2, stroke: "#5c3f20", "stroke-width": 2 }), Z("M142 246H188", "#5c3f20", 1.5)));
+    add(prof({ x: PX, hand: h1, hand2: h2, gesicht: z.gesicht, dreh: z.dreh || 0 }));
+    /* Vier Eis in der hinteren Hand, die vom dritten Kauf in der vorderen */
+    const n2 = 2 * kaufH, n1 = kauf > 2 ? 2 : 0, alle = [...Array(n2)].map((_, i) => [...stange(h2[0], h2[1], i, n2), kauf < 3 && i >= n2 - 2]).concat([...Array(n1)].map((_, i) => [...stange(h1[0], h1[1], i, n1), true]));
+    alle.forEach(([x, y, w, frisch], i) => { const u = frisch ? weich(neu, .15, .85) : 1; if (!u) return; const p = weg(FACH, [x, y], u, 26), rutsch = tropf ? Math.min(1, tropf / 900 + (i % 3) * .12) : 0, ab = i === 3 && tropf > 1100; add(eis(p[0], p[1], m * mix(.5, 1, u), { dreh: w * u, rutsch, ohne: ab }));
+      if (ab) { const f = Math.min(1, (tropf - 1100) / 420), q = mix(y - 8, 247, f * f); add(f < 1 ? el("circle", { cx: x + 6, cy: q, r: 10, fill: "#f59ab5", stroke: "#a83f63", "stroke-width": 1.5 }) : el("ellipse", { cx: x + 6, cy: 249, rx: 19, ry: 5.5, fill: "#f59ab5", stroke: "#a83f63", "stroke-width": 1.4 })); }
+      if (tropf) for (const k of [0, 1, 2]) { const t = tropf - 150 * i % 400 - k * 330; if (t < 0) continue; const v = (t % 760) / 760, yy = mix(y + 6, 246, v * v); add(F(`M${x + (k - 1) * 7} ${yy - 5}q5.5 8 0 10q-5.5-2 0-10z`, "#f59ab5", { stroke: "#a83f63", "stroke-width": 1.1 })); } });
+    if (tropf) for (const [x, r] of [[PX - 54, 24], [PX + 56, 30]]) add(el("ellipse", { cx: x, cy: 250, rx: r * Math.min(1, tropf / 1500), ry: 5 * Math.min(1, tropf / 1500), fill: "#f59ab5", opacity: .9 }));
+    for (let i = 0; i < kauf; i++) { const u = i === kauf - 1 ? weich(neu, .15, .85) : 1; if (u) { const p = weg(FACH, LIMO[i], u, 20); add(limo(p[0], p[1], .56 * mix(.7, 1, u))); } }
+    if (z.limoKind) { const p = weg(FACH, [150, 226], z.limoKind, 14); add(limo(p[0], p[1], .56)); }
+    add(kind({ x: 354, ...kd })); if (z.eisKind) { const p = weg(FACH, z.eisZiel, z.eisKind, 20); add(eis(p[0], p[1], .72)); if (kd.beide) add(el("circle", { cx: z.eisZiel[0], cy: z.eisZiel[1] + 13, r: 4.4, fill: "#f2c6a0", stroke: R, "stroke-width": 1.2 })); }
+    if (z.halt) add(muenze(...z.halt, 9));
+    if (z.muenzen !== undefined) for (let i = 0; i < z.anzahl; i++) { const u = weich(z.muenzen, i * .6 / z.anzahl, .4); if (u < 1) { const p = weg(z.von, SCHLITZ, u, 12); add(muenze(p[0], p[1], mix(8, 5, u))); } }
+    if (z.wunsch) add(blase({ x: 274, y: 4, b: 112, h: 98, kopf: [350, 146], op: z.wunsch }, eis(330, 49, .95)));
+    if (z.frage) add(blase({ x: 192, y: 2, b: 194, h: 92, kopf: [200, 122], op: z.frage }, ...EL(232, 50, .8, 38, 80)));
+    if (z.nur) add(blase({ x: 234, y: 2, b: 116, h: 78, kopf: [206, 106], op: z.nur }, eis(278, 39, .7), T(312, 41, "?", 38, LI)));
+  }
+  /* Schlussbild: zwei Zettel, zwei Fragezeichen. Das Kind hat, was es wollte. */
+  function schluss(svg, t = 0) {
+    const g = leer(svg, 552, true)(G({ transform: `scale(${m0})` })), add = e => g.append(e), z = Math.sin(t / 170) * .5 + .5;
+    add(K(0, 0, 390, 300, "#cdeafc")); add(K(0, 226, 390, 74, "#d8c9a8")); add(bon({ x: 8, y: 8, b: 122 })); add(bon({ x: 138, y: 8, b: 122, e: 1, summe: "5 €" }));
+    add(blase({ x: 2, y: 122, b: 236, h: 118, kopf: [320, 126] }, ...EL(58, 181, 1, 52, 100)));
+    add(prof({ x: 348, gr: 158, gesicht: "nachoben", hand: [328, 152] })); const e = [264, 184]; add(kind({ x: 285, gr: 84, hand: [e[0], e[1] + 12], beide: true, mund: "schleckt", zunge: z })); add(eis(e[0], e[1] - 1 + z, .64)); add(el("circle", { cx: e[0], cy: e[1] + 13, r: 4.4, fill: "#f2c6a0", stroke: R, "stroke-width": 1.2 }));
+  }
+  return { szene, schluss, KNOPF, SCHLITZ };
+})();
+const AUTOMATTEXT = "Ein Automat mit zwei Tasten: 2 Eis und 1 Limo, oder 1 Eis und 1 Limo. Ein Kind möchte nur ein Eis. Professor Daumen fragt sich, was ein Eis und was eine Limo kostet. Er drückt dreimal dieselbe Taste und bekommt dreimal denselben Zettel: 7 Euro. Das Eis tropft. Das Kind drückt die andere Taste: 5 Euro. Es schleckt sein Eis, der Professor rätselt über den beiden Zetteln.";
+async function szeneAutomat(ziel, blase, fertig = () => {}) {
+  const lauf = ++filmLauf, alt = () => lauf !== filmLauf; blase.hidden = true; ziel.innerHTML = `<svg role="img" aria-label="${AUTOMATTEXT}"></svg>`;
+  const svg = ziel.firstChild, { szene, schluss, KNOPF, SCHLITZ } = automatBild; if (ruhig) { schluss(svg); return fertig(); }
+  let z = { kd: { hand: [326, 196], beide: true }, halt: [326, 194] }; const V = (ms, f) => verlauf(ms, (u) => szene(svg, { ...z, ...f(u, u * ms) }), alt), auf = u => weich(u, 0, .12) * (1 - weich(u, .93, .07));
+  await V(2300, u => ({ wunsch: auf(u) })); if (alt()) return;
+  await V(2700, u => ({ frage: auf(u), gesicht: "nachoben" })); if (alt()) return;
+  z.kd = { ...z.kd, mund: "ernst" };
+  /* Einmal kaufen: Münzen hinein, drücken, Zettel und Ware kommen heraus */
+  const RUHE = [150, 190], kaufen = async (nr, ms) => {
+    await V(ms * .5, u => ({ kauf: nr - 1, hand: [142, 184], muenzen: u, anzahl: 4, von: [142, 182] })); if (alt()) return;
+    await V(ms * .22, u => ({ kauf: nr - 1, hand: [142 + (KNOPF[0][0] - 142) * weich(u, 0, .7), 184 + (KNOPF[0][1] - 184) * weich(u, 0, .7)], dreh: -4 * weich(u, 0, .7), taste: u > .7 ? 1 : 0 })); if (alt()) return;
+    await V(ms * .42, u => ({ kauf: nr, neu: u, hand: [KNOPF[0][0] + (RUHE[0] - KNOPF[0][0]) * u, KNOPF[0][1] + (RUHE[1] - KNOPF[0][1]) * u], dreh: -4 * (1 - u), taste: 1, ...(nr === 1 ? { pruef: 0 } : {}), ...(nr === 3 ? { px: 180 + 46 * weich(u, .2, .8), hand: [KNOPF[0][0] + 50 * u, KNOPF[0][1] + 90 * u], gesicht: "staunt" } : {}) }));
+  };
+  await kaufen(1, 1400); if (alt()) return;
+  await V(1700, u => ({ kauf: 1, hand: [150, 98], pruef: u, gesicht: "nachoben", nur: auf(u) })); if (alt()) return;
+  await kaufen(2, 1000); if (alt()) return; await V(350, () => ({ kauf: 2 })); if (alt()) return;
+  await kaufen(3, 700); if (alt()) return;
+  await V(2100, (u, t) => ({ kauf: 3, px: 226, tropf: t + 1, gesicht: "staunt" })); if (alt()) return;
+  /* Das Kind geht zur anderen Taste, er tritt mit seinen Zetteln zur Seite */
+  z = { px: 330, gesicht: "nachoben", kiste: true, stapel: true };
+  await V(650, u => ({ kd: { x: 164, y: 239, hand: [144, 184], mund: "ernst" }, muenzen: u, anzahl: 3, von: [144, 182] })); if (alt()) return;
+  await V(500, u => ({ kd: { x: 164, y: 239, hand: [144 - 20 * weich(u, 0, .6), 184 - 42 * weich(u, 0, .6)], mund: "ernst" }, taste: u > .6 ? 2 : 0 })); if (alt()) return;
+  await V(1000, u => ({ kd: { x: 164, y: 239, hand: [142, 166], beide: u > .5 }, taste: 2, zwei: u, eisKind: weich(u, .25, .6), eisZiel: [142, 156], limoKind: weich(u, .35, .6) })); if (alt()) return;
+  await verlauf(2300, u => schluss(svg, u * 2300), alt); if (!alt()) fertig();
 }
 
 /* ---------- 1 Zwei Zettel ---------- */
@@ -181,7 +273,7 @@ function probierZettel() {
   const [a, b] = d.querySelectorAll("button"), z = () => { d.querySelector("b").textContent = lesen() + " €"; a.disabled = lesen() <= 1; b.disabled = lesen() >= max; };
   a.onclick = () => { setzen(lesen() - 1); z(); probierZettel(); }; b.onclick = () => { setzen(lesen() + 1); z(); probierZettel(); }; z(); $("steller").append(d);
 });
-probierZettel(); beimZeigen["eis-1"] = einmal(filmBuehne($("eis-1"), szeneEis));
+probierZettel(); beimZeigen["eis-1"] = einmal(filmBuehne($("eis-1"), szeneAutomat));
 
 const ZWEI = "Zettel I: 2 Eis und 1 Limo, zusammen 7 Euro. Zettel II: 1 Eis und 1 Limo, zusammen 5 Euro.";
 function beide(svg, { ohne = 0, unten = 0, titel = ["Zettel I", "Zettel II"], a = I_EIS, b = II_EIS, sa = "7 €", sb = "5 €" } = {}) {
@@ -523,11 +615,11 @@ alsBild("f1", falsch(null));
 erwisch([["Ich rechne I − II. Dann fällt 3x weg.", "Diese Zeile stimmt. 3x steht in beiden Gleichungen, und 3x − 3x = 0."], ["Rechts: 18 − 9 = 9.", "Diese Zeile stimmt. Rechts minus rechts ist 9."], ["Links bleibt bei I − II: y.", null], ["Also ist y = 9.", "y = 9 ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
   { tipp: "Schau genau auf die Vorzeichen in Gleichung II.", ok: "In Gleichung II steht − y. Beim Abziehen wird daraus plus: 2y − (−y) = 3y. Richtig ist also 3y = 9 und y = 3. Aus II folgt 3x − 3 = 9, also x = 4." });
 $("zeilen").querySelectorAll("button")[2].addEventListener("click", () => { if (!$("f1").dataset.fertig) { $("f1").dataset.fertig = 1; verrechnen($("f1"), falsch(2), 0, 1, 0, 3); } });
-const E = o => eisstand($("sz"), { preise: true, pause: false, limos: 2, bon: "? €", ...o });
-E(); $("sz").setAttribute("aria-label", "Professor Daumen steht mit einem neuen Eis vor dem Eisstand. Auf dem Preisschild steht: Eis 2 Euro, Limo 3 Euro. Auf der Theke stehen 2 Limos. Kassenzettel: 1 Eis, 2 Limos, gegeben 10 Euro, zurück: gesucht.");
+const E = o => eisstand($("sz"), { limos: 2, bon: "? €", ...o });
+E(); $("sz").setAttribute("aria-label", "Professor Daumen steht mit einem Eis vor einem Eisstand. Auf dem Preisschild steht: Eis 2 Euro, Limo 3 Euro. Auf der Theke stehen 2 Limos. Kassenzettel: 1 Eis, 2 Limos, gegeben 10 Euro, zurück: gesucht.");
 async function nochEins() {
   const sag = t => { $("blase-ende").textContent = t; $("blase-ende").hidden = false; }, liegt = { bon: "2 €", eis: 0, pfuetze: 1, kugel: [EIS_X - 4, BODEN - 2, 28, 10] };
-  $("ende-titel").textContent = "Geschafft. Zwei Zahlen auf einmal."; $("ende-rest").hidden = false; $("sz").setAttribute("aria-label", "Das neue Eis von Professor Daumen ist auf den Boden gefallen. Er hat noch 2 Euro Rückgeld.");
+  $("ende-titel").textContent = "Geschafft. Zwei Zahlen auf einmal."; $("ende-rest").hidden = false; $("sz").setAttribute("aria-label", "Das Eis von Professor Daumen ist auf den Boden gefallen. Er hat noch 2 Euro Rückgeld.");
   const ende = "„2 € zurück. Genau so viel kostet ein Eis!“";
   if (ruhig) { E(liegt); return sag(ende); }
   E({ bon: "2 €" }); $("sz").closest(".rahmen").classList.add("klebt"); await warte(1500); sag("„Danke! Darauf eine Verbeugung.“"); await warte(900);
