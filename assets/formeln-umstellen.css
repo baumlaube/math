@@ -9,11 +9,12 @@
 #eimer-1 .zwischen strong{margin:.2rem 0}
 #eimer-1 .ecke{left:auto;right:.3rem}
 .ohne-prof #eimer-1 .ecke{position:absolute;padding:0}
-#eimer-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
+/* Film: Oben stehen Denkblasen, alle Knöpfe kommen nach unten */
+#eimer-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:auto;bottom:.4rem}
+#eimer-1.film .ecke{top:auto;bottom:.4rem}
+#eimer-1.film .rahmen:has(.zwischen:not([hidden])) .ecke{top:.3rem;bottom:auto}
 #eimer-1 .pfeil:not(.nur-film){top:.4rem;left:.4rem;right:auto}
 .zwischen p{max-width:25rem}
-#film-blase,#blase-ende{margin-left:auto;margin-right:.5rem}
-#film-blase:before,#blase-ende:before{left:auto;right:15%}
 /* Umformen: Zeile für Zeile, rechts der Umformungsstrich */
 .um-heft{display:grid;grid-template-columns:auto auto auto 1fr;gap:.45rem .45rem;align-items:center;font-size:1.3rem;font-weight:600;margin:.4rem 0 .9rem;white-space:nowrap}
 .um-heft .li{text-align:right}

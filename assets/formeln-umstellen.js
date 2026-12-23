@@ -118,12 +118,12 @@ function einheitbild(svg) {
   [[115, "Länge", "cm"], [355, "Fläche", "cm²"], [575, "Volumen", "cm³"]].forEach(([x, a, b]) => { add(schrift([x, y + 30], a)); add(schrift([x, y + 68], b, "t-gross")); });
 }
 
-/* ---------- Der Hof: Pfosten, Schnur, Kreis, Eimer, Professor. r in Meter, 85 Punkte sind 1 m ---------- */
+/* ---------- Die Manege: Pfosten, Schnur, Kreis, Eimer, Professor. r in Meter, 85 Punkte sind 1 m ---------- */
 const HOF = { m: 85, k: .35, x: 298, y: 246, ex: 660, ey: 318 };
-/* rot: gestrichener Anteil vom Kreis (0 bis 1). voll: Farbe im Eimer (0 bis 1). prof: [Haltung, x, y, gespiegelt]. winkel: wo die Schnur hinzeigt. imEimer: Er steht im Eimer. */
-function hof(svg, { r, rot = 1, voll, prof = null, winkel = 0, text = "", imEimer = false, spritz = 0, soll = 0 }) {
+/* rot: gestrichener Anteil vom Kreis (0 bis 1). voll: Farbe im Eimer (0 bis 1). prof: [Haltung, x, y, gespiegelt]. winkel: wo die Schnur hinzeigt. */
+function hof(svg, { r, rot = 1, voll, prof = null, winkel = 0, text = "", soll = 0 }) {
   const { m, k, x, y, ex, ey } = HOF, add = blatt(svg, 370), R = r * m, P = w => [x + R * Math.cos(w), y + R * k * Math.sin(w)];
-  add(el("rect", { width: 720, height: 110, fill: "#cdeafc" })); add(el("rect", { y: 110, width: 720, height: 260, fill: "#c9ccd1" })); add(el("rect", { y: 96, width: 720, height: 16, fill: "#8cc36c" }));
+  add(el("rect", { width: 720, height: 110, fill: "#f7dfb0" })); for (let i = 0; i < 8; i++) add(el("path", { d: `M${i * 96 - 14} 0h48l${(i - 3.5) * 5} 96h-48z`, fill: "#e98b6d", opacity: .55 })); add(el("rect", { y: 106, width: 720, height: 264, fill: "#ecd2a0" })); add(el("rect", { y: 90, width: 720, height: 20, fill: "#b3261e" })); for (let i = 0; i < 15; i++) add(el("circle", { cx: 24 + i * 48, cy: 100, r: 5, fill: "#f0c04a" }));
   if (rot >= .999) add(el("ellipse", { cx: x, cy: y, rx: R, ry: R * k, fill: "#d9482f" }));
   else if (rot > 0) { const e = P(-rot * 2 * Math.PI); add(el("path", { d: `M${x} ${y}L${x + R} ${y}A${R} ${R * k} 0 ${rot > .5 ? 1 : 0} 0 ${e}Z`, fill: "#d9482f" })); }
   if (r) add(el("ellipse", { cx: x, cy: y, rx: R, ry: R * k, fill: "none", stroke: "#fff", "stroke-width": 4, "stroke-dasharray": rot >= .999 ? "none" : "10 8" }));
@@ -131,37 +131,137 @@ function hof(svg, { r, rot = 1, voll, prof = null, winkel = 0, text = "", imEime
   const pfosten = () => { add(linie([x, y], [x, y - 62], { stroke: "#5b3a1e", "stroke-width": 15, "stroke-linecap": "butt" })); add(el("ellipse", { cx: x, cy: y - 62, rx: 7.5, ry: 3.5, fill: "#a8683a" })); };
   if (soll) { const w = 2.5, S = soll * m, q = [x + S * Math.cos(w), y + S * k * Math.sin(w)], z = { stroke: "#8a1660", "stroke-width": 5, "stroke-dasharray": "12 9" };
     add(el("ellipse", { cx: x, cy: y, rx: S, ry: S * k, fill: "none", ...z })); add(linie([x, y - 5], q, z)); const e = add(schrift([q[0] + 8, q[1] + 32], "r = ?")); e.style.fill = "#8a1660"; e.style.stroke = "#fff"; }
-  const hinten = prof && !imEimer && prof[2] < y; if (hinten) mann();
+  const hinten = prof && prof[2] < y; if (hinten) mann();
   const s = P(winkel); if (r) { add(linie([x, y - 5], s, { stroke: "#24221f", "stroke-width": 8 })); add(linie([x, y - 5], s, { stroke: "#ffe08a", "stroke-width": 4 })); }
-  pfosten(); if (prof && !hinten && !imEimer) mann();
-  /* Eimer: hinten, Farbe, Mann, vorne */
+  pfosten(); if (prof && !hinten) mann();
+  /* Eimer: hinten, vorne, Farbe */
   const o = 43, u = 32, h = 74, b = f => u + (o - u) * f, hell = "#e8edf2";
-  add(el("ellipse", { cx: ex, cy: ey - h, rx: o, ry: 10, fill: "#9aa4b1", stroke: "#3c4450", "stroke-width": 3 })); if (imEimer) mann();
+  add(el("ellipse", { cx: ex, cy: ey - h, rx: o, ry: 10, fill: "#9aa4b1", stroke: "#3c4450", "stroke-width": 3 }));
   add(el("path", { d: `M${ex - o} ${ey - h}L${ex - u} ${ey}Q${ex} ${ey + 9} ${ex + u} ${ey}L${ex + o} ${ey - h}Q${ex} ${ey - h + 20} ${ex - o} ${ey - h}Z`, fill: hell, stroke: "#3c4450", "stroke-width": 3 }));
   if (voll > .02) { const f = voll * .84, t = ey - h * f; add(el("path", { d: `M${ex - b(f) + 3} ${t}L${ex - u + 2} ${ey - 1}Q${ex} ${ey + 7} ${ex + u - 2} ${ey - 1}L${ex + b(f) - 3} ${t}Q${ex} ${t + 13} ${ex - b(f) + 3} ${t}Z`, fill: "#d9482f" })); }
-  if (spritz) for (const [a, c, g] of [[-62, -20, 8], [-48, -58, 6], [52, -50, 7], [58, -8, 6], [-72, 12, 6]]) add(el("circle", { cx: Math.min(ex + a * spritz, 712), cy: ey - h + c * spritz, r: g, fill: "#d9482f" }));
   const t = (X, Y, s, f = "#24221f", an) => { const e = add(schrift([X, Y], s, "", an)); e.style.fill = f; e.style.stroke = "#fff"; };
-  if (text) t(x + Math.max(R / 2, 62) + 12, y - 27, text, /\?/.test(text) ? "#8a1660" : "#24221f"); t(713, ey + 31, "für 28\u00a0m²", "#24221f", "end");
+  if (text) t(x + Math.max(R / 2, 62) + 12, y - 27, text, /\?/.test(text) ? "#8a1660" : "#24221f"); t(713, ey + 31, "voll: 28\u00a0m²", "#24221f", "end");
 }
 const REST = 1 - Math.PI * 1.7 ** 2 / 28; // was nach dem kleinen Kreis im Eimer bleibt
-const IMEIMER = [["verlegen", { gesicht: "erschrocken" }], HOF.ex + 2, HOF.ey - 10];
-async function szeneHof(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
-  blase.hidden = true;
-  ziel.innerHTML = '<svg class="hell" role="img" aria-label="Professor Daumen geht mit einer 1,7 Meter langen Schnur um einen Pfosten und streicht einen roten Kreis. Danach geht er rückwärts, um ihn anzusehen, und tritt in den Eimer. Der ist noch gut halb voll."></svg>';
-  const svg = ziel.firstChild, r = 1.7, R = r * HOF.m, schluss = { r, voll: REST, prof: IMEIMER, imEimer: true, text: "1,7\u00a0m" };
-  if (ruhig) { hof(svg, { ...schluss, spritz: 1 }); sag("„Oh. Im Eimer ist ja noch Farbe.“"); return fertig(); }
-  const lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  const ort1 = w => [HOF.x + (R + 16) * Math.cos(w), HOF.y + (R + 16) * HOF.k * Math.sin(w) + 2];
-  hof(svg, { r, rot: 0, voll: 1, prof: ["steht", ...ort1(0)], text: "1,7\u00a0m" }); sag("„Der Eimer reicht für 28\u00a0m². Also 1,7\u00a0m Schnur.“"); await warte(3000); if (alt()) return;
-  blase.hidden = true;
-  await lauf(4600, (u, t) => { const w = -u * 2 * Math.PI; hof(svg, { r, rot: u, voll: 1 - (1 - REST) * u, winkel: w, prof: [["steht", { schritt: t / 95 }], ...ort1(w), Math.sin(w) > 0] }); }); if (alt()) return;
-  hof(svg, { r, voll: REST, prof: ["stolz", ...ort1(0)], text: "1,7\u00a0m" }); sag("„Fertig. Jetzt ist der Eimer leer.“"); await warte(1900); if (alt()) return;
-  sag("„Von weiter weg sieht man den Kreis besser …“");
-  const a = ort1(0); await lauf(2000, (u, t) => hof(svg, { r, voll: REST, prof: [["steht", { schritt: -t / 95 }], a[0] + (HOF.ex - 40 - a[0]) * u, a[1] + (HOF.ey - 8 - a[1]) * u], text: "1,7\u00a0m" })); if (alt()) return;
-  blase.hidden = true; await lauf(420, u => hof(svg, { ...schluss, prof: ["erschrickt", HOF.ex - 40 + 42 * u, HOF.ey - 10 - 90 * Math.sin(u * Math.PI)] })); if (alt()) return;
-  await lauf(350, u => hof(svg, { ...schluss, spritz: .3 + .7 * u })); if (alt()) return;
-  sag("„Oh. Im Eimer ist ja noch Farbe.“"); await warte(1700); if (!alt()) fertig();
+/* ---------- Film: Der Elefant ----------
+   Drehbuch: entwurf/drehbuecher/formeln-umstellen.md. Gezeichnet in 390 × 299 Punkten, unten bleiben rund 50 für die Knöpfe frei.
+   36 Punkte sind 1 m für Kreis, Schnur und Elefant. Farbe im Eimer = 1 − π · r² : 28, gerechnet. Nie zu sehen: die richtige Länge. */
+const zirkus = (() => {
+  const RAND = "#3b2c21", D = "#24221f", LILA = "#8a1660", P = 36, EM = P / 40, CX = 276, CY = 184, HEIM = [112, 232], REST = r => 1 - Math.PI * r * r / 28;
+  const gruppe = (attr, ...t) => { const g = el("g", attr); g.append(...t); return g; }, flaeche = (d, fill, a = {}) => el("path", { d, fill, ...a }), zug = (d, st = RAND, w = 2, a = {}) => el("path", { d, fill: "none", stroke: st, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...a });
+  const kasten = (x, y, b, h, fill, a = {}) => el("rect", { x, y, width: b, height: h, fill, ...a }), schrift2 = (x, y, t, gr = 16, f = D, anker = "middle") => { const e = el("text", { x, y, "text-anchor": anker, "dominant-baseline": "central" }, t); e.style.cssText = `font-size:${gr}px;font-weight:700;fill:${f};stroke:none`; return e; };
+  const mix = (a, b, u) => a + (b - a) * u, rot2 = (a, b, u) => "#" + [1, 3, 5].map(i => Math.round(mix(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), u)).toString(16).padStart(2, "0")).join("");
+{ const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, br = d => s(d, "#8f8779", 2.6), a = x => `<ellipse cx="${x}" cy="-116.5" rx="4.3" ry="5" fill="#fff" stroke="${R}" stroke-width="1.1"/>`; PROFFIGUR.GESICHT.augenhoch = a(-9.8) + a(3.8) + `<circle cx="-9.6" cy="-119.4" r="2"/><circle cx="4" cy="-119.4" r="2"/>` + br("M-13.6-124.6q3-2 6-.8M.6-125.2q4-2.4 7.2.4") + s("M-6-98H1.6", R, 1.7); }
+function professor({ x, y, gr = 160, haltung = "steht", gesicht, greift, greift2, spiegel = false, dreh = 0, um = [0, 0], mehr = {} }) {
+  const m = gr / 160, o = { ...(typeof haltung === "string" ? PROFFIGUR.HALTUNG[haltung] : haltung), ...mehr }; if (gesicht) o.gesicht = gesicht;
+  const arm = (ziel, sx) => { const r = dreh * Math.PI / 180, px = (ziel[0] - x) / m * (spiegel ? -1 : 1) - um[0], py = (ziel[1] - y) / m - um[1], qx = px * Math.cos(r) + py * Math.sin(r) + um[0], qy = -px * Math.sin(r) + py * Math.cos(r) + um[1], dx = qx - sx, dy = qy + 86, w = Math.atan2(-dx, dy) * 180 / Math.PI; return [w - 6, w + 6, Math.hypot(dx, dy) / 43.8]; };
+  if (greift) o.arm = arm(greift, -10); if (greift2) o.arm2 = arm(greift2, 12);
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m}) rotate(${dreh} ${um[0]} ${um[1]})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(o); return g;
+}
+/* ---- Zirkuselefant, Blick nach links, x, y = Boden, m = 1: 40 Punkte je Meter. Er ist immer gleich groß:
+   5,8 m mit ausgestrecktem Rüssel, 5,2 m mit eingezogenem, 4,9 m mit eingezogenem Rüssel und Bauch.
+   ruessel: aus, ein, pustet. luft: 0 oder 1 (Bauch eingezogen, Backen dick, Zehenspitzen). eng: wie dicht die Beine stehen (1 = normal).
+   blick, lid: Augen. backen: wie dick, blau: 0 bis 1, die Backen laufen an. dehn: [breit, hoch]. zitter: Punkte, um die die Beine zittern ---- */
+function elefant({ x, y, m = 1, ruessel = "aus", luft = 0, eng = 1, blick = [-.5, 0], lid = .3, mund = "ernst", spiegel = false, backen = 1, blau = 0, dehn = [1, 1], dreh = 0, zitter = 0 }) {
+  const L = luft > 0, H = L ? -9 : 0, G = "#a3b3c4", D = "#8696a9", S = "#2f3a47", B = rot2("#a3b3c4", "#8d7fd0", blau), R = { stroke: S, "stroke-width": 2.6, "stroke-linejoin": "round", "stroke-linecap": "round" }, hinten = L ? 92 : 100, kx = L ? -68 : -72;
+  const g = el("g", { transform: `translate(${x} ${y}) rotate(${dreh}) scale(${(spiegel ? -m : m) * dehn[0]} ${m * dehn[1]})` });
+  const bein = (p, f) => { const X = 14 + (p - 14) * eng + (p % 4 ? zitter : -zitter), d = L ? `M${X - 15} -66L${X - 10} -14L${X - 7} 0H${X + 5}L${X + 10} -14L${X + 15} -66` : `M${X - 15} -52V-4Q${X - 15} 0 ${X - 11} 0H${X + 11}Q${X + 15} 0 ${X + 15} -4V-52`; return gruppe({}, flaeche(d + `Q${X} -84 ${X - 15} ${L ? -66 : -52}Z`, f), zug(d, S, 2.6), ...(L ? [] : [zug(`M${X - 10} -1v-5M${X - 3} -1v-6M${X + 4} -1v-5`, S, 1.6)])); };
+  g.append(zug(`M${hinten - 6} ${-104 + H}q6 14-4 30`, S, 6), zug(`M${hinten - 6} ${-104 + H}q6 14-4 30`, G, 2.6), zug(`M${hinten - 10} ${-74 + H}l-3 9M${hinten - 10} ${-74 + H}l3 9`, S, 2.6), bein(-22, D), bein(58, D));
+  g.append(flaeche(L ? `M-46 -122Q18 -152 66 -134Q${hinten} -120 ${hinten} -84Q${hinten - 2} -54 ${hinten - 18} -50Q58 -66 20 -67Q-18 -67 -38 -52Q-60 -80 -46 -122Z` : `M-46 -112Q18 -146 70 -126Q${hinten} -112 ${hinten} -72Q${hinten} -42 ${hinten - 14} -36Q40 -20 -34 -38Q-60 -70 -46 -112Z`, G, R), bein(-46, G), bein(80, G));
+  if (L) g.append(zug("M0-73q22-6 44 0M8-81q14-4 28 0", S, 1.8));
+  g.append(flaeche(`M-8 ${-132 + H}Q22 ${-143 + H} 48 ${-134 + H}L52 ${-88 + H}Q22 ${-78 + H} -10 ${-88 + H}Z`, "#c22a22", { ...R, stroke: "#5e120d" }), zug(`M-9 ${-94 + H}Q22 ${-84 + H} 51 ${-94 + H}`, "#f0c04a", 4)); // Decke
+  const k = el("g", { transform: `translate(${kx} ${-94 + H})` });
+  const T = { aus: "M-22 8C-48 22-34 52-48 82", ein: L ? "M-24 8C-34 28-31 46-20 49C-9 51-8 40-15 38" : "M-20 12C-28 34-26 50-12 54C2 56 4 38-8 38", pustet: "M-22 4C-40 8-52 0-68-10" }[ruessel];
+  k.append(el("circle", { r: 36, fill: G, ...R })); if (L) k.append(el("circle", { cx: -28, cy: 24, r: 11 * backen, fill: B, ...R }), el("circle", { cx: 4, cy: 27, r: 24 * backen, fill: B, ...R }), el("circle", { cx: 5, cy: 29, r: 14 * backen, fill: rot2("#e59aa4", "#6f5fc0", blau), opacity: .75 }), zug("M-6 17q10-8 20 0", "#fff", 3, { opacity: .7 }));
+  k.append(zug(T, S, L ? 18 : 23), zug(T, G, L ? 13 : 18)); if (L) k.append(el("circle", { cx: -20, cy: 4, r: 7, fill: G })); k.append(zug({ aus: "M-42 40l9 2M-41 54l9 2M-46 68l9 3", ein: "M-32 32l9-2M-31 44l9-4", pustet: "M-40-4l3 11M-54-9l1 11" }[ruessel], S, 1.7));
+  if (!L) k.append(zug(mund === "froh" ? "M-14 22Q-2 34 12 22" : mund === "traurig" ? "M-12 30Q-2 20 10 29" : "M-12 26H8", S, 2.6), flaeche("M-12 14Q-22 20-24 30Q-14 28-6 20Z", "#fffbe9", { ...R, "stroke-width": 1.8 }));
+  k.append(flaeche("M14-22Q40-40 50-14Q56 20 34 40Q22 34 16 14Q10-6 14-22Z", "#b8c6d5", R), flaeche("M22-12Q38-22 42-6Q44 14 32 26Q24 12 22-12Z", "#d9a9ae", { opacity: .8 }));
+  const er = L ? 10.5 : 7.4; for (const ex of [-21, L ? 1 : -4]) { k.append(el("ellipse", { cx: ex, cy: -10, rx: er * .86, ry: er, fill: "#fff", stroke: S, "stroke-width": 1.8 }), el("circle", { cx: ex + blick[0] * er * .45, cy: -10 + blick[1] * er * .5, r: L ? 3 : 3.1, fill: "#1d1a19" })); if (lid && !L) k.append(flaeche(`M${ex - er} -10Q${ex - er} ${-11 - er} ${ex} ${-11 - er}Q${ex + er} ${-11 - er} ${ex + er} -10L${ex + er} ${-10 - er + 2 * er * lid}H${ex - er}Z`, D, { stroke: S, "stroke-width": 1.4 })); }
+  k.append(L ? zug("M-34-23q6-8 14-9M-3-32q9 1 14 9", S, 3) : mund === "traurig" ? zug("M-30-20l12-5M-8-25l12 5", S, 2.6) : zug("M-28-22q6-4 11-1M-9-24q6-2 11 2", S, 2.6));
+  k.append(flaeche("M-14-34L0-60L14-33Q0-28-14-34Z", "#c22a22", { ...R, stroke: "#5e120d" }), el("circle", { cx: 0, cy: -61, r: 5, fill: "#f0c04a", stroke: "#5e120d", "stroke-width": 1.6 }), zug("M-9-42q8 5 18 0", "#f0c04a", 3)); // Hütchen
+  g.append(k); return g;
+}
+/* Kreis am Boden von schräg oben, r in Meter, p = Punkte je Meter */
+const rotkreis = (x, y, r, p = 40, k = .3) => el("ellipse", { cx: x, cy: y, rx: r * p, ry: r * p * k, fill: "#d9482f", stroke: "#fff", "stroke-width": 3 });
+/* Farbeimer mit geraden Wänden, damit die Höhe der Farbe der Menge entspricht. x, y = Mitte am Boden, 60 × 66 bei m = 1. voll: 0 bis 1. fuer: Text auf dem Schild */
+function farbeimer({ x, y, m = 1, voll = 1, fuer = "28 m²" }) {
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${m})` }), h = 58 * voll, S = { stroke: "#3c4450", "stroke-width": 2.6, "stroke-linejoin": "round" };
+  g.append(zug("M-29-60C-26-88 26-88 29-60", "#625d55", 3), flaeche("M-30-62V-3Q0 7 30-3V-62Z", "#eef3f7"), flaeche(`M-30 ${-3 - h}V-3Q0 7 30-3V${-3 - h}Z`, "#d9482f"), el("ellipse", { cx: 0, cy: -3 - h, rx: 30, ry: 6, fill: "#ee7a60", stroke: "#a52f1b", "stroke-width": 1.4 }), flaeche("M-30-62V-3Q0 7 30-3V-62", "none", S), el("ellipse", { cx: 0, cy: -62, rx: 30, ry: 6, fill: "none", ...S }));
+  if (fuer) g.append(kasten(-37, 9, 74, 23, "#fff", { rx: 4, stroke: "#24221f", "stroke-width": 2 }), schrift2(0, 21, fuer, 17)); return g;
+}
+/* Schnur vom Mittelpunkt nach links bis zum Rand, liegt als Maßlinie vor dem Kreis. */
+const schnur = (x, y, l, text) => gruppe({}, linie([x, y], [x - l, y], { stroke: "#5b3a1e", "stroke-width": 5 }), linie([x, y], [x - l, y], { stroke: "#f0d9a8", "stroke-width": 2.6, "stroke-dasharray": "5 4" }), linie([x - l, y - 7], [x - l, y + 7], { stroke: "#5b3a1e", "stroke-width": 4 }), el("circle", { cx: x, cy: y, r: 5, fill: "#5b3a1e" }), schrift2(x + 12, y + .5, text, 21, /\?/.test(text) ? LILA : "#24221f", "start"));
+  function denkblase({ x, y, b, h, kopf, op = 1 }, ...t) { const g = gruppe({ opacity: op }); gedankenblase(e => g.append(gruppe({ transform: "scale(.5)" }, e)), { x: 2 * x, y: 2 * y, b: 2 * b, h: 2 * h, kopf: kopf.map(v => 2 * v) }); g.append(...t); return g; }
+  const manege = () => { const g = gruppe({}, kasten(0, 0, 390, 150, "#f7dfb0")); for (let i = 0; i < 8; i++) g.append(flaeche(`M${i * 52 - 10} 0h26l${(i - 3.5) * 4} 128h-26z`, "#e98b6d", { opacity: .55 })); g.append(kasten(0, 128, 390, 172, "#ecd2a0"), kasten(0, 118, 390, 16, "#b3261e")); for (let i = 0; i < 14; i++) g.append(el("circle", { cx: 14 + i * 28, cy: 126, r: 3.4, fill: "#f0c04a" })); return g; };
+  /* Was ein voller Eimer ist, zeigt der Strich am oberen Rand */
+  const eimer = voll => gruppe({}, farbeimer({ x: 52, y: 184, voll, fuer: "" }), zug("M88 123H12V193", D, 2.2), kasten(4, 193, 92, 39, "#fff", { rx: 5, stroke: D, "stroke-width": 2 }), schrift2(50, 204, "voller Eimer", 13), schrift2(50, 220.5, "= 28 m²", 16));
+  /* voller Eimer → Kreis mit Schnur „? m“ */
+  const frage = (x, y, m = 1) => gruppe({ transform: `translate(${x} ${y}) scale(${m})` }, farbeimer({ x: 0, y: 24, m: .7, fuer: "" }), zug("M27 3H42", D, 5), flaeche("M55 3l-15-9v18z", D), el("circle", { cx: 92, cy: 2, r: 31, fill: "#d9482f" }), linie([92, 2], [123, 2], { stroke: "#fff", "stroke-width": 4 }), el("circle", { cx: 92, cy: 2, r: 4, fill: "#fff" }), schrift2(148, 2, "? m", 21, LILA));
+  const prof = o => { const g = professor({ gr: 124, spiegel: true, ...o }); g.classList.add("prof-figur"); return g; };
+  /* Wie weit er übersteht, zeigt der Boden: sein Schatten und ein Doppelpfeil vom Rand des Kreises bis zum Ende vom Po */
+  const VORN = { aus: -132, ein: -108, pustet: -118 }, HINT = 100;
+  const schatten = t => { const m = t.m || EM, a = t.x + VORN[t.ruessel || "aus"] * m, b = t.x + (t.luft ? 92 : HINT) * m, y = (t.boden || t.y) - 2 * m; return el("ellipse", { cx: (a + b) / 2, cy: y, rx: (b - a) / 2, ry: 9 * m, fill: "#3a2417", opacity: .42 }); };
+  function ueberstand(r, t, op) { const a = CX + r * P, b = t.x + HINT * EM, y = CY + 27, k = Math.min(7, (b - a) / 2.3), l = { stroke: D, "stroke-width": 2, "stroke-dasharray": "4 3" }; return gruppe({ opacity: op }, linie([a, CY], [a, y + 6], l), linie([b, CY - 62], [b, y + 6], l), linie([a + 2, y], [b - 2, y], { stroke: D, "stroke-width": 3 }), flaeche(`M${a} ${y}l${k}-5v10zM${b} ${y}l${-k}-5v10z`, D)); }
+  const tropfen = (x, y, m, op) => flaeche("M0-7Q6 1 6 4A6 6 0 0 1-6 4Q-6 1 0-7Z", "#a9dcf5", { stroke: "#3f8fd2", "stroke-width": 1.4, opacity: op, transform: `translate(${x} ${y}) scale(${m})` });
+  const lager = {};
+  function buehne(svg, nah = 0) { svg.setAttribute("viewBox", "0 0 720 552"); const k = 1 + .25 * nah, g = gruppe({ transform: `scale(${720 / 390}) scale(${k}) translate(${-76 * nah} ${-10 * nah})` }), add = e => (g.append(e), e); svg.replaceChildren(g); add(lager.m ||= manege()); return add; }
+  const TIER = { m: EM, x: CX + 6, y: CY + 6 };
+  return {
+    CX, CY, P, TIER, REST, prof,
+    schweiss: t => [0, 1, 2].map(i => { const v = (t / 700 + i / 3) % 1; return tropfen(202 - 14 * v - i * 5, 62 + i * 10 + 44 * v * v, .8, 1 - v * v); }),
+    wunsch(svg, op1, op2, t = 0) {
+      const add = buehne(svg); add(elefant({ x: 286, y: 226, m: .7, mund: "froh", blick: [-.8, -.2], lid: .15 })); add(eimer(1)); add(prof({ x: 134, y: 232, gesicht: "augenhoch" }));
+      add(denkblase({ x: 246, y: 2, b: 138, h: 90, kopf: [246, 114], op: op1 }, el("ellipse", { cx: 315, cy: 66, rx: 54, ry: 13, fill: "#d9482f" }), elefant({ x: 319, y: 68, m: .27, mund: "froh", dreh: 2 * Math.sin(t / 200) }))); if (op2) add(denkblase({ x: 4, y: 2, b: 232, h: 98, kopf: [146, 116], op: op2 }, frage(50, 48)));
+    },
+    /* r: fertiger Kreis, neu: { r, u } wird gerade gestrichen. tier: Elefant, pfeil: 0 bis 1, zeigt den Überstand. mann: Professor. nah: 0 bis 1 */
+    bild(svg, { r = 0, neu = null, tier = {}, pfeil = 0, mann = {}, nah = 0, davor = [], text = "" }) {
+      const add = buehne(svg, nah), T = { ...TIER, ...tier }, hinten = T.y < CY - 10, k = .3, E = (R, w) => [CX + R * P * Math.cos(w), CY + R * P * k * Math.sin(w)], voll = neu ? mix(r ? REST(r) : 1, REST(neu.r), neu.u) : r ? REST(r) : 1;
+      if (hinten) { add(schatten({ ...T, boden: Math.max(T.y, CY - 32) })); add(elefant(T)); } if (r) add(rotkreis(CX, CY, r, P, k));
+      if (neu) { const w = Math.PI + neu.u * 2 * Math.PI, R = neu.r * P, e = E(neu.r, w); if (neu.u > .99) add(rotkreis(CX, CY, neu.r, P, k)); else if (neu.u > 0) add(flaeche(`M${CX} ${CY}L${E(neu.r, Math.PI)}A${R} ${R * k} 0 ${neu.u > .5 ? 1 : 0} 1 ${e}Z`, "#d9482f")); if (r && neu.u < .99) add(rotkreis(CX, CY, r, P, k)); add(linie([CX, CY], e, { stroke: "#5b3a1e", "stroke-width": 5 })); add(linie([CX, CY], e, { stroke: "#f0d9a8", "stroke-width": 2.6 })); add(el("circle", { cx: CX, cy: CY, r: 5, fill: "#5b3a1e" })); }
+      add(eimer(voll)); if (!hinten) { add(schatten({ ...T, boden: CY + 6 })); add(elefant(T)); if (pfeil) add(ueberstand(r, T, pfeil)); }
+      if (text && nah < .5) add(schnur(CX, 229, (neu || { r }).r * P, text)); if (mann) add(prof({ x: HEIM[0] + 14, y: HEIM[1], ...mann })); for (const e of davor) add(e);
+    },
+    laufort: (r, u) => { const w = Math.PI + u * 2 * Math.PI; return { x: CX + (r * P + 9) * Math.cos(w), y: CY + (r * P + 9) * .3 * Math.sin(w) + 6, spiegel: Math.sin(w) < 0 }; }, // hinten herum nach rechts, vorn herum nach links
+    luft(u) { // Die Luft strömt vom Rüssel nach links
+      const g = []; for (let i = 0; i < 9; i++) { const v = (u * 2.2 + i / 9) % 1, x = 160 - v * 175, y = 84 + 62 * v + (i % 3 - 1) * (8 + 26 * v), s = 6 + 16 * v; g.push(el("circle", { cx: x, cy: y, r: s, fill: "#fff", opacity: .95 * (1 - v * v) })); if (i % 2) g.push(zug(`M${x + 40} ${y + 7}h${-26 - 14 * v}`, "#fff", 3.4, { opacity: .95 - .5 * v })); } return g;
+    },
+    atem: u => [0, 1, 2, 3, 4].map(i => { const v = (u * 1.7 + i * .23) % 1, q = 1 - v; return zug(`M${182 - q * 62} ${112 + (i - 2) * 15 * q}l15 ${-(i - 2) * 3}`, "#fff", 3.2, { opacity: Math.min(1, 3 * v) * .95 }); }),
+    schluss(svg, op = 1, t = 480) { // Der Farbrest leuchtet: Da geht noch mehr
+      const add = buehne(svg), T = { ...TIER, x: CX + 16, mund: "traurig", blick: [-.8, .8], lid: .2 }, g = Math.sin(Math.PI * Math.min(t, 1440) / 960) ** 2, h = 58 * REST(2.5), y = 181 - h; add(rotkreis(CX, CY, 2.5, P)); add(schatten(T));
+      add(eimer(REST(2.5))); add(gruppe({ opacity: g }, flaeche(`M22 ${y}V181Q52 191 82 181V${y}Q52 ${y - 8} 22 ${y}Z`, "#ff8a5c", { stroke: "#ffe14d", "stroke-width": 5, "stroke-linejoin": "round" }), zug(`M91 ${y - 4}l12-7M93 ${y + 9}h14M91 ${y + 20}l12 7`, "#fff", 4))); add(elefant(T)); add(ueberstand(2.5, T, 1));
+      add(denkblase({ x: 4, y: 4, b: 190, h: 84, kopf: [186, 104], op }, frage(36, 44, .82)));
+    },
+    ende(svg) { const add = buehne(svg); svg.setAttribute("viewBox", "0 0 720 450"); add(rotkreis(CX - 6, CY, 3, P)); add(eimer(0)); add(schatten({ ...TIER, x: CX + 8 })); add(elefant({ ...TIER, x: CX + 8, mund: "froh", blick: [-.8, .3], lid: .55 })); add(schnur(CX - 6, 230, 3 * P, "r ≈ 3 m")); add(prof({ x: 128, y: 234, gesicht: "stolz" })); }
+  };
+})();
+async function szeneElefant(ziel, blase, fertig = () => {}) {
+  const nr = ++filmLauf, alt = () => nr !== filmLauf; blase.hidden = true;
+  ziel.innerHTML = '<svg class="hell" role="img" aria-label="Zirkusmanege. Ein Elefant möchte einen roten Kreis, auf den er ganz passt. Professor Daumen hat einen vollen Eimer Farbe für 28 Quadratmeter und fragt sich, wie lang die Schnur sein muss. Er probiert 1,7 Meter, 2,1 Meter und 2,5 Meter. Jedes Mal ragt der Elefant über den Rand, und im Eimer bleibt Farbe. Beim dritten Mal hält der Elefant die Luft an und passt gerade so. Dann atmet er aus und pustet den Professor weg. Am Ende steht da: voller Eimer, Pfeil, Kreis mit einer Schnur, Fragezeichen Meter."></svg>'; const svg = ziel.firstChild, Z = zirkus;
+  if (ruhig) { Z.schluss(svg); return fertig(); }
+  const lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), mix = (a, b, u) => a + (b - a) * u;
+  const HINTEN = { y: Z.CY - 32, lid: .1, mund: "froh" };
+  await lauf(3100, (u, t) => Z.wunsch(svg, weich(t, 0, 250), weich(t, 900, 250), t)); if (alt()) return;
+  /* Ein Versuch: Der Elefant hüpft nach hinten, der Professor läuft mit der Schnur herum, der Elefant hüpft auf den Kreis */
+  const versuch = async (r, alter, ms, vorher, nachher) => {
+    const text = zahl(r, 1) + " m"; await lauf(ms, (u, t) => { const a = weich(t, 0, 260), l = weich(t, 200, ms - 380), o = Z.laufort(r, l), h = Math.max(weich(t, 0, 200) - weich(t, ms - 180, 180), 0), im = l > 0 && l < 1;
+      Z.bild(svg, { r: alter, neu: { r, u: l }, text, tier: { ...HINTEN, x: Z.TIER.x, y: mix(alter ? Z.TIER.y : HINTEN.y, HINTEN.y, a) - (alter ? 26 * Math.sin(Math.PI * a) : 0) }, mann: { x: mix(126, o.x, h), y: mix(232, o.y, h), spiegel: im ? o.spiegel : l === 0, gr: 124 - 22 * h, haltung: im ? { ...PROFFIGUR.HALTUNG.steht, schritt: t / 60 } : "steht", gesicht: "freundlich" } }); }); if (alt()) return;
+    await lauf(330, u => { const y = mix(HINTEN.y, Z.TIER.y, u) - 30 * Math.sin(Math.PI * u), q = u > .85 ? .95 : 1; Z.bild(svg, { r, text, tier: { ...HINTEN, x: mix(Z.TIER.x, nachher.x || Z.TIER.x, u), y, dehn: [2 - q, q], eng: nachher.eng }, mann: { gesicht: "stolz" } }); });
+  };
+  const EINS = { eng: .62, blick: [-.8, .4], lid: .4 }, ZWEI = { x: Z.CX + 20, ruessel: "ein", eng: .62, blick: [.3, .5], lid: .5 }, DREI = { x: Z.CX + 11, ruessel: "ein", eng: .8, blick: [-.6, .3], lid: .3 };
+  await versuch(1.7, 0, 1700, {}, EINS); if (alt()) return;
+  await lauf(1150, (u, t) => Z.bild(svg, { r: 1.7, text: "1,7 m", tier: EINS, pfeil: weich(t, 100, 200), mann: { gesicht: "stolz" } })); if (alt()) return;
+  await versuch(2.1, 1.7, 1200, EINS, ZWEI); if (alt()) return;
+  await lauf(1000, (u, t) => Z.bild(svg, { r: 2.1, text: "2,1 m", tier: ZWEI, pfeil: weich(t, 100, 200), mann: { gesicht: "freundlich" } })); if (alt()) return;
+  await versuch(2.5, 2.1, 1100, ZWEI, DREI); if (alt()) return;
+  await lauf(500, (u, t) => Z.bild(svg, { r: 2.5, text: "2,5 m", tier: { ...DREI, blick: [-.6, .8] }, nah: weich(u, 0, 1), mann: { gesicht: "freundlich" } })); if (alt()) return;
+  /* Einatmen, dann schnellt der Bauch nach innen */
+  await lauf(650, u => { const e = weich(u, .1, .8); Z.bild(svg, { r: 2.5, nah: 1, tier: { ...DREI, blick: [-.2, -.6], lid: .05, dehn: [1 + .05 * e, 1 + .05 * e] }, mann: { gesicht: "freundlich" }, davor: Z.atem(u) }); }); if (alt()) return;
+  await lauf(2700, (u, t) => { const s = Math.exp(-t / 90), w = t > 700 ? 1.6 * Math.sin(t / 45) * weich(t, 700, 1500) : 0, nickt = -6 * (Math.sin(Math.PI * weich(t, 1150, 300)) + Math.sin(Math.PI * weich(t, 1550, 300)));
+    Z.bild(svg, { r: 2.5, nah: 1, tier: { ruessel: "ein", luft: 1, eng: .8, backen: Math.min(1, t / 160) + .12 * weich(t, 1300, 1200), dehn: [1 + .1 * s * Math.cos(t / 40), 1 - .12 * s * Math.cos(t / 40)], blau: weich(t, 500, 1500), zitter: t > 700 ? 1.7 * Math.sin(t / 26) * weich(t, 700, 1200) : 0, dreh: .4 * w, blick: t < 900 ? [-.2, -.7] : [-1, .15] }, mann: { gesicht: t > 1100 ? "freundlich" : "steht", dreh: nickt }, davor: t > 900 ? Z.schweiss(t) : [] }); }); if (alt()) return;
+  /* Pffff */
+  await lauf(1500, (u, t) => { const s = Math.exp(-t / 170), f = weich(t, 260, 620), z = Math.min(t / 260, 1), nah = 1 - weich(t, 0, 260);
+    Z.bild(svg, { r: 2.5, nah, text: "2,5 m", tier: { x: Z.CX + 16, ruessel: t < 1150 ? "pustet" : "aus", lid: 1, mund: "froh", dehn: [1 + .16 * s * Math.cos(t / 60), 1 - .1 * s * Math.cos(t / 60)] }, pfeil: weich(t, 800, 200), mann: f < 1 ? { x: 126 - 190 * f, y: 232 - 70 * f, dreh: 12 * z + 75 * f, haltung: "erschrickt" } : null, davor: t < 1150 ? Z.luft(t / 1000) : [] }); }); if (alt()) return;
+  await lauf(1800, (u, t) => Z.schluss(svg, weich(u, 0, .15), t)); if (!alt()) fertig();
 }
 
 /* ---------- Aufgabenteile ----------
@@ -248,7 +348,7 @@ $("schnur").oninput = () => {
   $("schnur").setAttribute("aria-valuetext", genau ? "passt genau" : r < 3 ? "zu kurz" : "zu lang"); if (genau) fertigMit($("eimer-1"));
 };
 $("schnur").oninput();
-beimZeigen["eimer-1"] = einmal(filmBuehne($("eimer-1"), szeneHof));
+beimZeigen["eimer-1"] = einmal(filmBuehne($("eimer-1"), szeneElefant));
 
 /* ---------- 2 Formeln lesen ---------- */
 function obenbild(A, r) { // Farbkreis von oben
@@ -486,7 +586,7 @@ beimZeigen.ueben = einmal(ueben);
 window.pruefLoesung = () => soll; // für tools/pruefen.mjs
 
 /* ---------- 10 Erwisch ihn ---------- */
-hof($("e1"), { r: 1.7, voll: REST, prof: IMEIMER, imEimer: true, text: "1,7\u00a0m" });
+hof($("e1"), { r: 1.7, voll: REST, prof: ["stolz", 540, 330], text: "1,7\u00a0m" });
 erwisch([["Der Eimer reicht für 28\u00a0m². Also ist A = 28.", "Diese Zeile stimmt. 28\u00a0m² ist die Fläche vom Kreis."], ["Für den Kreis gilt A = π · r². Also 28 = π · r².", "Diese Zeile stimmt. Das ist die richtige Formel mit A = 28."], ["Ich ziehe die Wurzel. Dann gilt √28 = π · r.", null], ["√28 ≈ 5,3, und 5,3 : π ≈ 1,7. Also 1,7\u00a0m Schnur.", "1,7\u00a0m ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
   { tipp: "Was kam in der Formel zuletzt dazu und muss zuerst weg?", ok: "Er hat die Wurzel zu früh gezogen. Aus r² ist r geworden, aber π steht noch ganz da. Zuerst muss π weg, dann kommt die Wurzel." });
 const E2 = () => hof($("e2"), { r: 1.7, voll: REST, text: "1,7\u00a0m", soll: 3 });
@@ -494,8 +594,8 @@ kette("a-e2", [
   zahlT({ bild: E2, frage: "Zwischenschritt: Wie groß ist r²? Runde auf eine Stelle nach dem Komma.", einheit: "m²", wert: 8.91, tol: .06, ok: "28 : π ≈ 8,9.", fehler: [[5.29, "Das ist √28. So hat der Professor angefangen. Zuerst muss π weg.", .05], [87.96, "Du hast mal π gerechnet. Weg geht es mit geteilt durch π.", .2], [1.7, "Das hat auch der Professor. Er hat die Wurzel zu früh gezogen.", .05], [14, "Du hast durch 2 geteilt. Teile durch π."], [24.86, "Du hast π abgezogen. Zwischen π und r² steht mal.", .1]], sonst: "28 = π · r². Was muss zuerst weg?", hilfen: ["28 = π · r². Teile beide Seiten durch π.", "28 : 3,14 ≈ 8,9."], ende: { wert: 2.985, tol: .05, einheit: "m" } }),
   zahlT({ frage: "Wie lang muss die Schnur sein? Runde auf eine Stelle nach dem Komma.", einheit: "m", wert: 2.985, tol: .05, auch: 3, ok: "√8,9 ≈ 3,0. Mit 3 m Schnur wird der Eimer leer.", dann: () => bewegung($("e2"), 4200, t => { const u = weich(t, 600, 3000), r = 1.7 + 1.3 * u; hof($("e2"), { r, voll: u === 1 ? 0 : Math.max(1 - PI * r * r / 28, 0), text: u === 1 ? "r ≈ 3\u00a0m" : "", prof: [t > 600 && t < 3600 ? ["steht", { schritt: -t / 95 }] : t < 700 ? "steht" : "stolz", HOF.x + r * HOF.m + 14, HOF.y + 3] }); }, 6),
     fehler: [[4.45, "Du hast halbiert. Gesucht ist die Wurzel: Welche Zahl mal sich selbst ist ungefähr 8,9?", .06], [8.91, "Das ist r². Jetzt fehlt noch die Wurzel.", .06], [1.7, "Das ist das Ergebnis vom Professor. Damit bleibt Farbe übrig.", .05], [79.4, "Du hast hoch 2 gerechnet. Du brauchst die Wurzel.", .5]], sonst: "Welche Zahl mal sich selbst ist ungefähr 8,9?", hilfen: ["r² ≈ 8,9. Die Wurzel macht hoch 2 rückgängig.", "√8,9 ≈ 3,0."] })]);
-{ const svg = $("szene-ende").appendChild(el("svg", { class: "hell", role: "img", "aria-label": "Der rote Kreis ist fertig, die Schnur ist 3 Meter lang. Professor Daumen steht wieder im Eimer. Diesmal ist der Eimer leer." }));
-  hof(svg, { r: 3, voll: 0, prof: ["stolz", HOF.ex + 2, HOF.ey - 10], imEimer: true, text: "r ≈ 3\u00a0m" }); $("blase-ende").textContent = "„Diesmal ist der Eimer leer. Ich habe selbst nachgesehen.“"; $("blase-ende").hidden = false; }
+zirkus.ende($("szene-ende").appendChild(el("svg", { class: "hell", role: "img", "aria-label": "Der Elefant steht zufrieden und ganz auf dem roten Kreis. Die Schnur ist rund 3 Meter lang, der Eimer ist leer. Professor Daumen steht stolz daneben." })));
+$("blase-ende").textContent = "„Er passt darauf. Und er darf dabei atmen.“"; $("blase-ende").hidden = false;
 /* Der Professor schaut als Gast herein */
 nachAntwort("a-u2", { gesicht: "verlegen", satz: "„Ich hätte nur das U geteilt.“" });
 nachHilfe("a-z2", { seite: "links" });
