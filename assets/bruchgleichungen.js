@@ -7,7 +7,7 @@ const gross = (e, px = 44) => { e.style.fontSize = px + "px"; return e; };
 const Z = id => $("z-" + id);
 
 /* Schreibweise im Quelltext: {90/x = 15} wird zu einer Gleichung mit Bruchstrich und lila x, die nicht umbricht */
-const formel = s => s.replace(/([\w?·]+)\/(\([^)]*\)|[\w?]+)/g, (_, o, u) => bruch(o, u.replace(/[()]/g, ""))).replace(/(?<![a-zäöü"])x(?![a-zäöü])/g, xb);
+const formel = s => s.replace(/([\w?·²]+|\([^)]*\))\/(\([^)]*\)|[\w?]+)/g, (_, o, u) => bruch(o.replace(/^\(|\)$/g, ""), u.replace(/[()]/g, ""))).replace(/(?<![a-zäöü"])x(?![a-zäöü])/g, xb);
 const nb = s => s.replace(/(\w) ([·:]) (?=\w)/g, "$1\u00a0$2\u00a0").replace(/ = (?=[\d−(])/g, " =\u00a0");
 const T = s => nb(s.replace(/\{([^{}]+)\}/g, (_, g) => `<span class="nowrap">${formel(g)}</span>`)).replace(/≠/g, '<span style="font-family:sans-serif">≠</span>'); // in manchen system-ui-Schriften ist ≠ kaputt
 const zahlFrage = (ziel, o) => aufgabe(ziel, { ...o, frage: T(o.frage), ok: T(o.ok), sonst: T(o.sonst), hilfen: o.hilfen.map(T), fehler: o.fehler.map(f => ({ ...f, text: T(f.text) })) });
@@ -271,6 +271,182 @@ wahl($("a-schein"), { frage: "Stimmt x = 4?", dann: () => glBild(Z("verbot-2"), 
   ["Nein, die Lösung ist x = 0.", false, "Setz 0 ein: Links steht dann 0 : (−4), das ist 0. Rechts steht 8 : (−4), das ist −2. Das ist nicht gleich."],
   ["Nein, die Gleichung hat keine Lösung.", true, "4 − 4 = 0. Unten steht dann 0, also ist 4 verboten. Eine andere Zahl kam nicht heraus. Die Gleichung hat <b>keine Lösung</b>. Darum gehört die Probe immer dazu."]] });
 
+/* ---------- 5b Definitionsmenge, Lösungsmenge und Gleichungen mit x² ---------- */
+/* Mengen: Die geschweiften Klammern stehen als Zeichencode da, sonst hält T() sie für eine Formel */
+const kl = l => `&#123;${l.length ? l.map(v => zahl(v)).join("; ") : "&nbsp;"}&#125;`, auf = l => [...l].sort((a, b) => a - b);
+const DM = l => `<span class="nowrap">D = <span class="mz">ℝ</span> \\ ${kl(l)}</span>`, LM = l => `<span class="nowrap">L = ${kl(auf(l))}</span>`;
+const glied = (n, was = "") => n === 0 ? "" : ` ${n < 0 ? "−" : "+"} ${Math.abs(n) === 1 && was ? "" : zahl(Math.abs(n))}${was}`;
+const quad = (a, b, c) => `${a === 1 ? "" : a}x²${glied(b, "x")}${glied(c)}`, unten = p => `x ${p < 0 ? "+" : "−"} ${Math.abs(p)}`, neg = n => n < 0 ? `(${zahl(n)})` : zahl(n);
+
+/* Eine oder mehrere Zahlen eintippen, wie bei den quadratischen Gleichungen: „6 und −2“, „-2; 6“, „x₁ = 6, x₂ = −2“, „L = {−2; 6}“ */
+function liesZahlen(t) {
+  const s = t.replace(/[−–—‐‑]/g, "-").replace(/[a-z]\s*_?[12₁₂]?\s*=/gi, " ").replace(/(\d)\.(\d)/g, "$1,$2");
+  return [...new Set([...s.matchAll(/([-+])?\s*(\d+(?:,\d+)?)/g)].map(m => +m[2].replace(",", ".") * (m[1] === "-" ? -1 : 1) + 0))];
+}
+let offenJetzt = null; // die noch gesuchte Zahl beim Üben, für tools/pruefen.mjs
+/* soll: alle richtigen Zahlen. fehler: [{ wert, text }]. probe(v): Satz zu jeder anderen falschen Zahl. fehlt(da): Satz, wenn noch eine Zahl fehlt. */
+function zahlen(ziel, { frage, soll, mehrere = soll.length > 1, ok, fehler = [], probe, fehlt, hilfen, dann, offen = false }) {
+  ziel.hidden = false;
+  ziel.innerHTML = `<div class="aufgabe"><p>${frage}</p><form class="eingabe"><span class="gefunden" hidden></span><input type="text" class="${mehrere ? "breit" : ""}" inputmode="decimal" autocomplete="off" aria-label="Deine Antwort">
+    <span class="tasten"><button type="button" aria-label="Minus einfügen">−</button>${mehrere ? '<button type="button">und</button>' : ""}</span>
+    ${mehrere ? '<span class="hinweis-klein">Mehrere Zahlen trennst du mit „und“.</span>' : ""}<button class="haupt">${symbol("check")}Prüfen</button><button type="button" class="hilfe">${symbol("lightbulb")}<span>Hilf mir</span></button></form><div class="antwort" role="status"></div></div>`;
+  const box = ziel.firstChild, aus = box.querySelector(".antwort"), h = box.querySelector(".hilfe"), da = [], schon = box.querySelector(".gefunden"), passt = v => soll.find(s => nahe(s, v, .001)), z = v => `<span class="nowrap">${zahl(v)}</span>`;
+  let feld = box.querySelector("input"), versuche = 0, stufe = 0, zu = false; if (ziel.id === "a-ueben") offenJetzt = () => soll.find(s => !da.includes(s));
+  const zeig = (html, art) => { aus.className = "antwort " + art; aus.innerHTML = html; inSicht(aus); }, hilfeText = () => hilfen.slice(0, stufe).map(t => `<p>${T(t)}</p>`).join("");
+  const mehr = () => { stufe = Math.min(stufe + 1, hilfen.length); if (stufe === hilfen.length) h.hidden = true; else h.lastChild.textContent = "Noch ein Schritt"; };
+  h.onclick = () => { mehr(); zeig(hilfeText(), "hinweis"); };
+  box.querySelectorAll(".tasten button").forEach(b => { b.onpointerdown = e => e.preventDefault(); // das Feld behält den Cursor, die Tastatur bleibt offen
+    b.onclick = () => { if (zu) return; feld.focus({ preventScroll: true }); feld.setRangeText(b.textContent === "und" ? " und " : b.textContent, feld.selectionStart, feld.selectionEnd, "end"); }; });
+  box.querySelector("form").onsubmit = e => {
+    e.preventDefault(); if (zu) return;
+    if (/√|wurzel/i.test(feld.value)) return zeig("<p>Rechne die Wurzel noch aus. Tipp die Zahl ein.</p>", "hinweis");
+    const n = liesZahlen(feld.value); if (!n.length) return zeig("<p>Tipp bitte eine Zahl ein, zum Beispiel 8 oder −8.</p>", "hinweis");
+    const gut = n.map(passt).filter(v => v !== undefined), falsch = n.filter(v => passt(v) === undefined);
+    if (!falsch.length) {
+      const neu = gut.filter(v => !da.includes(v)); da.push(...neu);
+      if (da.length === soll.length) {
+        schon.hidden = true; feld.value = da.map(v => zahl(v)).join(" und "); zu = true; feld.readOnly = true; box.classList.add("geloest"); box.querySelector(".haupt").hidden = h.hidden = box.querySelector(".tasten").hidden = true; box.querySelector(".hinweis-klein")?.remove();
+        zeig(`<p><strong>Richtig.</strong> ${T(ok)}</p>`, "ok"); if (!offen) geloest(ziel, aus); dann && dann(versuche, stufe); return;
+      }
+      const leer = feld.cloneNode(); leer.value = ""; feld.replaceWith(leer); feld = leer; schon.hidden = false; schon.textContent = `Gefunden: ${da.map(v => zahl(v)).join(" und ")}`; feld.focus({ preventScroll: true });
+      return zeig(`<p>${z(da[0])} ${neu.length ? "stimmt. Es fehlt aber noch eine Zahl." : "hast du schon gefunden. Es fehlt noch eine andere Zahl."} ${T(fehlt(da[0]))}</p>`, "hinweis");
+    }
+    versuche++; const v = falsch[0], f = fehler.find(x => nahe(v, x.wert, .02));
+    let t = `<p>${gut.length ? `${z(gut[0])} stimmt. ${z(v)} stimmt nicht. ` : ""}${T(f ? f.text : probe(v))}</p>`;
+    if (versuche >= 2) { mehr(); t += "<p><strong>Wir gehen es zusammen durch:</strong></p>" + hilfeText(); }
+    zeig(t, "hinweis"); feld.select();
+  };
+}
+/* Mehrere Schritte an derselben Stelle, Zahlen oder Auswahl. s.bild zeichnet, was dieser Schritt fragt. Nur der letzte Schritt schließt die Seite ab. */
+function kette(ziel, liste, i = 0, vorher = "") {
+  const s = liste[i], letzter = i === liste.length - 1, offen = !letzter || s.offen; s.bild?.();
+  const frage = `${vorher ? `<span class="schon"><strong>Richtig.</strong> ${T(vorher)}</span>` : ""}${liste.length > 1 ? `Schritt ${i + 1} von ${liste.length}: ` : ""}${T(s.frage)}`;
+  const weiter = (v, h) => { s.dann?.(v, h); if (letzter) return; kette(ziel, liste, i + 1, s.ok); ziel.querySelector("input")?.focus({ preventScroll: true }); inSicht(ziel.firstChild); };
+  if (!s.antworten) return zahlen(ziel, { ...s, frage, offen, dann: weiter });
+  ziel.hidden = false; ziel.innerHTML = `<div class="aufgabe"><p>${frage}</p><div class="auswahl"></div><div class="antwort" role="status"></div></div>`; const box = ziel.firstChild, aus = box.querySelector(".antwort");
+  for (const [t, stimmt, r] of s.antworten) { const b = document.createElement("button"); b.type = "button"; b.innerHTML = T(t); box.querySelector(".auswahl").append(b);
+    b.onclick = () => { if (box.classList.contains("geloest")) return; aus.className = "antwort " + (stimmt ? "ok" : "hinweis"); aus.innerHTML = `<p>${stimmt ? "<strong>Richtig.</strong> " : ""}${T(stimmt ? s.ok : r)}</p>`; inSicht(aus);
+      if (stimmt) { box.classList.add("geloest"); b.style.borderColor = "var(--gut)"; if (!offen) geloest(ziel, aus); weiter(0, 0); } }; }
+}
+
+/* Zahlenstrahl. loch: verbotene Zahlen, pkt: Ergebnisse. zahlen: beschriftete Stellen, sonst alle. faellt: 0 bis 1, so weit ist das Ergebnis über dem Loch schon durchgefallen */
+function strahl(add, y, von, bis, { loch = [], pkt = [], alle = true, faellt = 0, da = 1 } = {}) {
+  const P = v => 50 + (v - von) / (bis - von) * 600; add(linie([24, y], [682, y], { stroke: "var(--text)", "stroke-width": 4 })); add(el("path", { d: `M700 ${y}l-18-10v20z`, fill: "var(--text)" }));
+  for (let v = von; v <= bis; v++) { const wichtig = loch.includes(v) || pkt.includes(v); add(linie([P(v), y - 9], [P(v), y + 9], { stroke: "var(--text)", "stroke-width": 3 })); if (alle || wichtig || v === 0) add(schrift([P(v), y + 42], zahl(v), wichtig && da === 1 ? "t-z" : "")); }
+  for (const v of loch) if (da) { const r = 15 * da; add(el("circle", { cx: P(v), cy: y, r, fill: "var(--papier)", stroke: "var(--z)", "stroke-width": 5 })); }
+  const frei = loch.filter(v => !pkt.includes(v)), nah = frei.length > 1 && Math.abs(P(frei[0]) - P(frei[1])) < 130; // zwei Löcher nah beieinander teilen sich das Wort
+  if (da === 1) for (const x of nah ? [(P(frei[0]) + P(frei[1])) / 2] : frei.map(P)) add(gross(schrift([Math.max(x, 66), y - 36], "verboten", "t-z"), 26));
+  for (const v of pkt) { const u = loch.includes(v) ? faellt : 0; add(el("circle", { cx: P(v), cy: y + 190 * u * u, r: 12, fill: "var(--gut)", opacity: u > .6 ? (1 - u) / .4 : 1 })); }
+}
+/* Schritt „verbotene Zahlen“. mitNull: Unter einem Bruchstrich steht x allein */
+const verbotSchritt = (p, mitNull, mehr = {}) => ({ frage: mitNull ? "Welche zwei Zahlen sind für x verboten?" : "Welche Zahl ist für x verboten?", soll: mitNull ? [0, p] : [p],
+  ok: `${mitNull ? "Bei x = 0 ist der Nenner x gleich 0. " : ""}Bei x = ${zahl(p)} ist der Nenner {${unten(p)}} gleich 0. Also ${DM(mitNull ? [0, p] : [p])}.`,
+  fehler: [{ wert: -p, text: `Setz ${zahl(-p)} in {${unten(p)}} ein: Das ist ${zahl(-2 * p)}, nicht 0. Achte auf das Vorzeichen.` }, ...(mitNull ? [] : [{ wert: 0, text: `0 ist hier erlaubt: Setzt du 0 in {${unten(p)}} ein, ist der Nenner ${zahl(-p)}.` }])],
+  probe: v => `Setz ${zahl(v)} ein: {${unten(p)}} ist dann ${zahl(v - p)}. Unten kommt also nicht 0 heraus. Gesucht sind Zahlen, bei denen ein Nenner 0 wird.`, fehlt: d => d ? "Schau auf den anderen Bruch: Dort steht nur x unten." : `Schau auf den anderen Bruch: Wann ist {${unten(p)}} gleich 0?`,
+  hilfen: [...(mitNull ? ["Unter dem ersten Bruchstrich steht nur x. Also darf x nicht 0 sein."] : []), `Wann ist {${unten(p)} = 0}?`, `Bei x = ${zahl(p)}. ${mitNull ? `Verboten sind 0 und ${zahl(p)}.` : `Verboten ist ${zahl(p)}.`}`], ...mehr });
+/* Schritt „alle Lösungen“: [a, b, c] ist die geordnete Gleichung, vor: Hilfen bis dahin, tabu: verbotene Zahlen */
+function loesSchritt([a, b, c], vor, tabu, mehr = {}) {
+  const w = Math.sqrt(b * b - 4 * a * c), n = 2 * a, x = [(-b + w) / n, (-b - w) / n], L = x.filter(v => !tabu.includes(v)), weg = x.filter(v => tabu.includes(v)), g = `{${quad(a, b, c)} = 0}`;
+  const schluss = weg.length ? `${zahl(weg[0])} ist verboten, also streichst du ${zahl(weg[0])}. ${LM(L)}` : `Beide Zahlen sind erlaubt. ${LM(L)}`, formelZ = `{x₁,₂ = (${zahl(-b)} ± ${w})/${n}}`;
+  return { frage: "Rechne auf Papier. Welche Zahlen sind Lösungen der Gleichung? Gib alle an, die erlaubt sind.", soll: L, mehrere: true, ok: `Geordnet: ${g}. ${formelZ}, also ${zahl(x[0])} und ${zahl(x[1])}. ${schluss}.`,
+    fehler: [...weg.map(v => ({ wert: v, text: `Bei ${zahl(v)} wird ein Nenner 0. ${zahl(v)} ist also verboten und gehört nicht zu den Lösungen.` })), ...tabu.map(v => ({ wert: v, text: `${zahl(v)} ist verboten, dann wird ein Nenner 0.` })), ...[(b + w) / n, (b - w) / n].map(v => ({ wert: v, text: `Achte auf −b in der Lösungsformel: Geordnet heißt die Gleichung ${g}. b ist ${zahl(b)}, also ist −b = ${zahl(-b)}.` })), ...[-b + w, -b - w].map(v => ({ wert: v, text: `Teile am Ende noch durch 2a, also durch ${n}.` }))].filter((f, i, l) => !L.includes(f.wert) && l.findIndex(q => q.wert === f.wert) === i),
+    probe: v => `Setz ${zahl(v)} zur Probe in die geordnete Gleichung ${g} ein: Links kommt ${zahl(a * v * v + b * v + c)} heraus, nicht 0.`, fehlt: () => "In der Lösungsformel steht ±: Rechne einmal mit plus, einmal mit minus.",
+    hilfen: [...vor, `Bring alles auf eine Seite: ${g}.`, `Lösungsformel mit a = ${a}, b = ${zahl(b)} und c = ${zahl(c)}: ${formelZ}.`, `Das sind ${zahl(x[0])} und ${zahl(x[1])}. ${schluss}.`], ...mehr };
+}
+
+const GD = [{ o: "6", u: X }, "=", { o: "4", u: "x − 5" }];
+const defBild = (t = null) => { const { add } = glBild(Z("def-1"), GD, { h: 330 }); strahl(add, 252, -2, 8, t === null ? {} : { loch: [0, 5], da: weich(t, 300, 900) }); };
+defBild();
+kette($("a-def"), [verbotSchritt(5, true),
+  { frage: `Wie schreibst du die Definitionsmenge auf? Ein Beispiel: Sind 2 und 7 verboten, schreibst du ${DM([2, 7])}.`, ok: `${DM([0, 5])} heißt: alle Zahlen ohne 0 und ohne 5. Im Zahlenstrahl sind an diesen zwei Stellen Löcher.`, dann: () => bewegung(Z("def-1"), 1300, defBild), antworten: [
+    ["<span class=\"nowrap\">D = &#123;0; 5&#125;</span>", false, "Das hieße: Nur 0 und 5 sind erlaubt. Genau diese zwei sind aber verboten."],
+    [DM([5]), false, "Die 5 stimmt. Unter dem ersten Bruchstrich steht aber x allein. Welche Zahl ist darum auch verboten?"],
+    [DM([0, 5]), true]] }]);
+
+/* Terrasse: Nach der Antwort stehen unter der Gleichung die zwei neuen Zeilen */
+function terrasse(t = null) {
+  const { add, ort } = glBild(Z("quadrat-1"), [{ o: "15", u: X }, "=", { z: "x − 2" }], { h: t === null ? 400 : 330 });
+  if (t === null) { add(el("rect", { x: 210, y: 200, width: 260, height: 140, fill: "var(--gross)", "fill-opacity": .18, stroke: "var(--gross)", "stroke-width": 5 })); add(gross(schrift([340, 270], "15 m²", "t-gross"), 38)); add(gross(schrift([340, 372], "x m", "t-z"), 38)); add(gross(schrift([490, 270], "(x − 2) m", "t-z", "start"), 38)); return; }
+  [["15 = x · (x − 2)", 300, 222], ["15 = x² − 2x", 1500, 292]].forEach(([s, ab, y]) => { const u = weich(t, ab, 600); if (u) { const e = add(gross(schrift([360, y], s), 52)); e.setAttribute("opacity", u); } });
+}
+terrasse();
+kette($("a-quadrat1"), [{ frage: "Nimm beide Seiten der Gleichung mal x. Was steht dann da?", dann: () => bewegung(Z("quadrat-1"), 2300, terrasse), ok: "Rechts wird jedes Glied mal x genommen, und x · x ist x². Jetzt kommt x² vor. Alles auf eine Seite: {x² − 2x − 15 = 0}. Die Lösungsformel gibt 5 und −3. Eine Länge ist nie negativ: Die Terrasse ist 5 m lang und 3 m breit.", antworten: [
+  ["{15 = x² − 2}", false, "Das x wurde mal x genommen, die 2 aber nicht. Setz um x − 2 eine Klammer: {x · (x − 2)}."],
+  ["{15 = x² − 2x}", true],
+  ["{15 = 2x − 2x}", false, "2x ist x + x. Hier steht aber x mal x, und das ist x²."]] }]);
+
+/* Hauptnenner x · (x − 3): Unter jedem Glied steht, was daraus wird. zeilen: Texte unter den drei Gliedern, "" bleibt leer */
+function malBeide(zeilen, t = 1e6) {
+  const { add, ort } = glBild(Z("quadrat-2"), [{ o: "4", u: X }, "+", { o: "1", u: "x − 3" }, "=", { z: "1" }], { h: 390 }), y = 344, M = [140, 366, 576];
+  add(gross(schrift([360, 196], "jedes Glied mal x · (x − 3)", "t-klein"), 36));
+  zeilen.forEach((s, i) => { const a = ort[i * 2], ab = 200 + i * 900, u = weich(t, ab, 500); if (!s || t < ab) return; const p = [a + (M[i] - a) * .2, 224], q = [p[0] + (M[i] - p[0]) * u, 224 + 78 * u];
+    add(linie(p, q, { stroke: "var(--klein)", "stroke-width": 5 })); if (u === 1) { add(el("circle", { cx: q[0], cy: q[1], r: 6, fill: "var(--klein)" })); add(gross(schrift([M[i], y], s, "t-z"), s === "?" ? 56 : 42)); } });
+  if (zeilen.every(s => s && s !== "?") && t > 2300) { add(gross(schrift([274, y], "+"), 42)); add(gross(schrift([446, y], "="), 42)); }
+}
+kette($("a-quadrat2"), [
+  { frage: "Was wird aus {4/x}, wenn du es mal {x · (x − 3)} nimmst?", bild: () => malBeide(["?", "", ""]), ok: "„Geteilt durch x“ und „mal x“ heben sich auf. Übrig bleibt mal {(x − 3)}. Beim zweiten Bruch hebt sich x − 3 auf, dort bleibt {1 · x}.", antworten: [
+    ["{4 · x}", false, "Unten steht x. Also hebt sich das x auf, nicht die Klammer. Was bleibt vom Hauptnenner übrig?"],
+    ["{4}", false, "Das x hebt sich auf. Aber mal {(x − 3)} musst du auch noch nehmen."],
+    ["{4 · (x − 3)}", true]] },
+  { frage: "Rechts steht die 1, ohne Bruch. Was wird aus ihr?", bild: () => malBeide(["4 · (x − 3)", "1 · x", "?"]), dann: () => bewegung(Z("quadrat-2"), 2900, t => malBeide(["4 · (x − 3)", "1 · x", "x · (x − 3)"], t)), ok: "Auch die 1 wird malgenommen: {1 · x · (x − 3)}. Jetzt ist kein Bruch mehr da: {4 · (x − 3) + 1 · x = x · (x − 3)}. Rechts entsteht wieder x². Wie es weitergeht, steht auf der nächsten Seite.", antworten: [
+    ["{1}", false, "Dann wäre links alles malgenommen, rechts aber nicht. Die Gleichung stimmt nur, wenn du jedes Glied malnimmst."],
+    ["{x · (x − 3)}", true],
+    ["{x − 3}", false, "Bei der 1 steht kein x unten, das sich aufheben könnte. Der ganze Hauptnenner bleibt stehen."]] }]);
+
+glBild(Z("quadrat-3"), [{ o: "3", u: X }, "+", { o: "2", u: "x − 2" }, "=", { z: "1" }]);
+const WURZEL = s => `√<span class="ol">${s}</span>`;
+heft("heft-6", [
+  ["Schreib zuerst die Definitionsmenge auf. Unten stehen x und x − 2. Verboten sind also 0 und 2.", DM([0, 2])],
+  ["Der Hauptnenner ist {x · (x − 2)}. Nimm jedes Glied damit mal.", "3/x + 2/(x − 2) = 1", "· x · (x − 2)"],
+  ["Beim ersten Bruch hebt sich x auf, beim zweiten x − 2. Die 1 wird auch malgenommen.", "3 · (x − 2) + 2 · x = x · (x − 2)"],
+  ["Löse die Klammern auf. x · x ist x².", "3x − 6 + 2x = x² − 2x"]]);
+heft("heft-7", [
+  ["Zähl links die x zusammen: 3x und 2x sind 5x.", "5x − 6 = x² − 2x", "− 5x + 6"],
+  ["Bring alles auf eine Seite, auf der anderen bleibt 0. Rechts: −2x − 5x = −7x.", "0 = x² − 7x + 6"],
+  ["Lies ab: a = 1, b = −7, c = 6. Setz in die Lösungsformel ein. −b ist 7.", `x₁,₂ = ${bruch("7 ± " + WURZEL("(−7)² − 4 · 1 · 6"), "2 · 1")}`],
+  ["Unter der Wurzel steht 49 − 24 = 25. Die Wurzel aus 25 ist 5.", `x₁,₂ = ${bruch("7 ± 5", "2")}`],
+  ["Einmal mit plus: 12 : 2. Einmal mit minus: 2 : 2.", "x₁ = 6, x₂ = 1"],
+  ["Vergleich mit D: 6 und 1 sind nicht verboten. Probe mit 6 in der Gleichung vom Anfang:", "3/6 + 2/4 = 1"],
+  ["Probe mit 1: Der zweite Nenner ist 1 − 2 = −1, also 3 − 2 = 1. Es stimmt. Schreib die Lösungsmenge auf.", LM([1, 6])]]);
+
+const GJ = [{ o: "4", u: X }, "+", { o: "3", u: "x + 3" }, "=", { z: "1" }];
+/* Nach der Lösung: die Gleichung, darunter der Zahlenstrahl mit Löchern und Lösungen */
+const mitStrahl = (svg, teile, loch, pkt, mehr = {}) => { const alle = [0, ...loch, ...pkt], von = Math.min(...alle) - 1, bis = Math.max(...alle) + 1, { add } = glBild(svg, teile, { h: 330 }); strahl(add, 252, von, bis, { loch, pkt, alle: bis - von < 11, ...mehr }); };
+glBild(Z("quadrat-4"), GJ);
+kette($("a-quadrat4"), [verbotSchritt(-3, true),
+  { frage: "Der Hauptnenner ist {x · (x + 3)}. Was steht da, wenn jedes Glied damit malgenommen ist?", ok: "{4 · (x + 3) + 3x = x · (x + 3)}. Kein Bruch mehr.", antworten: [
+    ["{4 · (x + 3) + 3x = 1}", false, "Links stimmt es. Aber auch die 1 rechts wird mal {x · (x + 3)} genommen."],
+    ["{4x + 3 · (x + 3) = x · (x + 3)}", false, "Links ist etwas vertauscht. Bei {4/x} hebt sich x auf. Was bleibt vom Hauptnenner übrig?"],
+    ["{4 · (x + 3) + 3x = x · (x + 3)}", true]] },
+  loesSchritt([1, -4, -12], ["Klammern auflösen: {4x + 12 + 3x = x² + 3x}."], [0, -3], { dann: () => mitStrahl(Z("quadrat-4"), GJ, [0, -3], [6, -2]) })]);
+
+const GS = [{ o: "x²", u: "x − 3" }, "=", { o: "x + 6", u: "x − 3" }];
+const scheinBild = (t = null, pkt = []) => { const { add } = glBild(Z("quadrat-5"), GS, { h: 380 }); strahl(add, 262, -4, 5, { loch: t === null ? [] : [3], pkt, faellt: t === null ? 0 : weich(t, 1100, 1100) }); };
+scheinBild();
+kette($("a-quadrat5"), [verbotSchritt(3, false),
+  { ...loesSchritt([1, -1, -6], ["Nimm beide Seiten der Gleichung mal {(x − 3)}: {x² = x + 6}."], []), bild: () => scheinBild(0), frage: "Nimm beide Seiten der Gleichung mal {(x − 3)}. Dann steht da {x² = x + 6}. Welche zwei Zahlen kommen für x heraus?", ok: "Geordnet: {x² − x − 6 = 0}. {x₁,₂ = (1 ± 5)/2}, also 3 und −2.",
+    hilfen: ["Bring alles auf eine Seite: {x² − x − 6 = 0}.", "Lösungsformel mit a = 1, b = −1 und c = −6: {x₁,₂ = (1 ± 5)/2}.", "6 : 2 = 3 und −4 : 2 = −2."] },
+  { frage: `Herausgekommen sind 3 und −2. Am Anfang stand: ${DM([3])}. Was ist die Lösungsmenge?`, bild: () => scheinBild(0, [3, -2]), dann: () => bewegung(Z("quadrat-5"), 2400, t => scheinBild(t, [3, -2])), ok: `Die 3 ist verboten, sie fällt weg. Nur −2 bleibt: ${LM([-2])}. Probe mit −2: Links 4 : (−5), rechts 4 : (−5). Es stimmt.`, antworten: [
+    [LM([-2, 3]), false, "Vergleich mit D: Ist jede der beiden Zahlen erlaubt?"],
+    [LM([-2]), true],
+    [LM([3]), false, "Setz 3 in den Nenner x − 3 ein. Was kommt heraus?"],
+    [LM([]), false, "Die leere Klammer heißt: keine Lösung. Prüf beide Zahlen einzeln: Ist auch −2 verboten?"]] }]);
+
+/* Üben mit x². x2: a/x + b/(x − p) = c, beide Lösungen erlaubt. schein: x²/(x − p) = (mx + n)/(x − p), eine Lösung ist verboten */
+const X2 = []; for (let p = -5; p <= 5; p++) if (p) for (let a = 1; a <= 12; a++) for (let b = 1; b <= 10; b++) for (const c of [1, 2]) { const B = -(c * p + a + b), C = a * p, w = Math.sqrt(B * B - 4 * c * C), l = [(-B + w) / 2 / c, (-B - w) / 2 / c]; if (w > 0 && B && l.every(v => Number.isInteger(v) && Math.abs(v) <= 9) && Math.max(0, p, ...l) - Math.min(0, p, ...l) < 12 && ![[3, 2, 2, 1], [4, 1, 3, 1], [4, 3, -3, 1]].some(q => q.join() === [a, b, p, c].join())) X2.push([a, b, p, c, B, C, l]); }
+const SCHEIN = []; for (let p = -6; p <= 6; p++) for (let s = -6; s <= 6; s++) if (p * s < 0 && p + s > 0 && !(p === 3 && s === -2)) SCHEIN.push([p, s]);
+function stelleX2(art) {
+  const text = "Löse die Bruchgleichung. ";
+  if (art === "schein") {
+    const [p, s] = wuerfel(SCHEIN), m = p + s, n = -p * s, u = unten(p), r = `${m === 1 ? "" : m}x + ${n}`, teile = [{ o: "x²", u }, "=", { o: r, u }];
+    return { art, x: `s${p},${s}`, text: `${text}{x²/(${u}) = (${r})/(${u})}`, frage: "", malen: v => v === undefined ? glBild($("s7"), teile) : mitStrahl($("s7"), teile, [p], [s]),
+      kette: [verbotSchritt(p, false), loesSchritt([1, -m, -n], [`Beide Nenner sind gleich. Nimm beide Seiten der Gleichung mal {(${u})}: {x² = ${r}}.`], [p])] };
+  }
+  const c2 = Math.random() < .3 ? 2 : 1, [a, b, p, c, B, C, l] = wuerfel(X2.filter(q => q[3] === c2)), u = unten(p), teile = [{ o: String(a), u: X }, "+", { o: String(b), u }, "=", { z: String(c) }];
+  return { art, x: `q${a},${b},${p},${c}`, text: `${text}{${a}/x + ${b}/(${u}) = ${c}}`, frage: "", malen: v => v === undefined ? glBild($("s7"), teile) : mitStrahl($("s7"), teile, [0, p], l),
+    kette: [verbotSchritt(p, true), loesSchritt([c, B, C], [`Der Hauptnenner ist {x · (${u})}. Nimm jedes Glied damit mal: {${a} · (${u}) + ${b} · x = ${c === 1 ? "" : c + " · "}x · (${u})}.`, `Klammern auflösen: {${a === 1 ? "" : a}x${glied(-a * p)} + ${b === 1 ? "" : b}x = ${c === 1 ? "" : c}x²${glied(-c * p, "x")}}.`], [0, p])] };
+}
+
 /* ---------- 6 Im Alltag ---------- */
 function laden(svg, x = X) {
   const add = neu(svg, 250), L = 40, a = 100, W = 640;
@@ -286,9 +462,10 @@ wahl($("a-laden"), { frage: "Welche Gleichung passt?", dann: () => laden(Z("allt
 
 /* ---------- 7 Üben ---------- */
 const zf = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-const PLAN = ["unten", "nenner", "rueck", "plus", "klammer"];
+const PLAN = ["unten", "nenner", "rueck", "x2", "plus", "klammer", "schein"];
 /* Jede Aufgabe: text, frage, x (Lösung), malen(x), hilfen (letzte = Lösung), fehler [[Wert, Text]], dazu schritt: { frage, wert, hilfen, fehler, dann } für die geführten */
 function stelle(art) {
+  if (art === "x2" || art === "schein") return stelleX2(art);
   if (art === "unten" || art === "komma") {
     const rad = art === "komma" || Math.random() < .5; let x, b, text, einheit, frage;
     if (art === "komma") { [x, b] = wuerfel([[4.5, 4], [3.5, 4], [4.5, 2], [5.5, 2], [5.5, 4], [3.5, 2]]); text = `Eine Wanderung ist ${x * b} km lang und dauert ${b} Stunden. x ist das Tempo in km/h. Das Ergebnis ist eine Kommazahl.`; }
@@ -326,10 +503,10 @@ function stelle(art) {
 /* Nur Irrwege, die nicht zufällig richtig sind und nicht doppelt vorkommen */
 const irrwege = (liste, x) => liste.filter(([w], i) => w > 0 && Math.abs(w - x) > .02 && !liste.slice(0, i).some(([v]) => Math.abs(v - w) < .02)).map(([wert, text]) => ({ wert, text, tol: .01 }));
 let richtig = 0, nr = 0, fig = null;
-function ueben() {
-  const art = PLAN[nr] || wuerfel([...PLAN, ...(nr > 5 ? ["komma"] : [])]), gefuehrt = nr < 2, vorher = fig?.x; nr++;
+function ueben(wunsch = "") { // wunsch: Aufgabenart über den Knopf „Aufgabe mit x²“
+  const art = wunsch || PLAN[nr] || wuerfel([...PLAN, ...(nr > 5 ? ["komma"] : [])]), gefuehrt = !wunsch && nr < 2, vorher = fig?.x; if (!wunsch) nr++;
   do fig = { ...stelle(art), nun: 0 }; while (fig.x === vorher || gefuehrt && fig.schritt.wert === fig.x);
-  const f = fig, z = zahl(f.x), ziel = $("a-ueben");
+  const f = fig, z = f.kette ? "" : zahl(f.x), ziel = $("a-ueben");
   f.malen(); $("s7").setAttribute("aria-label", f.text.replace(/\{.*?\}/g, "") + " " + f.frage); $("ueb-neu").classList.remove("haupt"); $("ueb-gegeben").innerHTML = T(f.text.replace(/ (\{[^{}]+\})$/, '<br><b>$1</b>'));
   const fertigDann = (alle, stufe) => {
     f.malen(z);
@@ -337,6 +514,8 @@ function ueben() {
     richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`;
     if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt");
   };
+  if (f.kette) { let hilfe = false; // mehrere Schritte: erst die verbotenen Zahlen, dann alle Lösungen
+    return kette(ziel, f.kette.map((s, i) => ({ ...s, offen: true, dann: (_, stufe) => { hilfe ||= stufe >= s.hilfen.length; if (i === f.kette.length - 1) fertigDann(1, hilfe ? 1 : 0); } }))); }
   const lang = () => { const hilfen = f.nun ? f.hilfen.slice(-1) : f.hilfen; if (f.nun && hilfen.length < 2) hilfen.unshift("Bring die Zahl vor dem x weg. Sie wird malgenommen, also teilst du.");
     zahlFrage(ziel, { offen: true, frage: (f.nun ? "Schritt 2 von 2: " : "") + f.frage, einheit: f.einheit, wert: f.x, tol: .004, ok: `${f.hilfen.join(" ")} Probe: ${f.probe}.`, hilfen, fehler: irrwege(f.fehler, f.x), sonst: f.nun ? hilfen[0] : f.hilfen[0], dann: (_, stufe) => fertigDann(hilfen.length, stufe) }); };
   if (!gefuehrt) return lang();
@@ -354,8 +533,9 @@ function ueben() {
     } });
 }
 $("ueb-neu").onclick = () => { ueben(); $("s7").scrollIntoView({ block: "center" }); };
-beimZeigen.ueben = einmal(ueben);
-window.pruefLoesung = () => fig.nun === 1 ? fig.schritt.wert : fig.x; // für tools/pruefen.mjs
+$("ueb-x2").onclick = () => { ueben(fig?.art === "x2" ? wuerfel(["x2", "schein"]) : "x2"); $("s7").scrollIntoView({ block: "center" }); };
+beimZeigen.ueben = einmal(() => ueben());
+window.pruefLoesung = () => fig.kette ? offenJetzt() : fig.nun === 1 ? fig.schritt.wert : fig.x; // für tools/pruefen.mjs
 
 /* ---------- 8 Erwisch ihn ---------- */
 const ZAUN = x => ({ zaun: true, einheit: "m", tage: ["Mo", "Di"], x });

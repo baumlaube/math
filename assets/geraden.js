@@ -7,24 +7,26 @@ const gross = (p, t, kl = "", anker = "middle", px = 38) => { const e = schrift(
 /* ---------- Koordinatensystem ----------
    xm, ym: Ende der Achsen, dy: Wert je Kästchen nach oben, ly: Abstand der Zahlen an der y-Achse, zy: Höhe eines Kästchens.
    geraden: [{ m, t, farbe, name, strich, anteil }], anteil: 0 bis 1, so weit ist sie schon gezeichnet, punkte: [[x, y, Farbe, Text]], ringe: ebenso, drei: { x, dx, m, t, tx, ty } = Steigungsdreieck,
+   yu: unteres Ende der y-Achse, wenn es negative Werte gibt,
    marke: [x, y] mit Hilfslinien zu den Achsen, weg: dasselbe mit Pfeilen, vor/nach: eigene Zeichnung hinter/vor den Linien. */
 function koord(svg, o) {
-  const { xm = 6, ym = 10, dy = 1, ly = dy, zy = 50, xn = "x-Achse", yn = "y-Achse", geraden = [], punkte: ps = [], ringe = [], drei, marke } = o;
-  const X0 = 92, T = 74, zx = (720 - X0 - 62) / xm, Y0 = T + ym / dy * zy, H = Y0 + 92, P = (a, b) => [X0 + a * zx, Y0 - b / dy * zy];
+  const { xm = 6, ym = 10, yu = 0, dy = 1, ly = dy, zy = 50, xn = "x-Achse", yn = "y-Achse", geraden = [], punkte: ps = [], ringe = [], drei, marke } = o;
+  const X0 = 92, T = 74, zx = (720 - X0 - 62) / xm, Y0 = T + ym / dy * zy, H = Y0 + (yu ? 40 - yu / dy * zy : 92), P = (a, b) => [X0 + a * zx, Y0 - b / dy * zy];
   svg.setAttribute("viewBox", `0 0 720 ${H}`); svg.replaceChildren(); svg._k = { X0, Y0, zx, zy, dy, xm, ym };
   const add = e => svg.append(e);
-  for (let i = 0; i <= xm; i++) add(linie(P(i, 0), P(i, ym), { stroke: "var(--linie)", "stroke-width": 2 }));
-  for (let j = 0; j <= ym; j += dy) add(linie(P(0, j), P(xm, j), { stroke: "var(--linie)", "stroke-width": 2 }));
+  for (let i = 0; i <= xm; i++) add(linie(P(i, yu), P(i, ym), { stroke: "var(--linie)", "stroke-width": 2 }));
+  for (let j = yu; j <= ym; j += dy) add(linie(P(0, j), P(xm, j), { stroke: "var(--linie)", "stroke-width": 2 }));
   if (o.halb) { const f = { stroke: "var(--linie)", "stroke-width": 1.5, opacity: .8 }; for (let i = .5; i < xm; i++) add(linie(P(i, 0), P(i, ym), f)); for (let j = .5; j < ym; j++) add(linie(P(0, j), P(xm, j), f)); }
   o.vor?.(add, P);
   const a = { stroke: "var(--text)", "stroke-width": 4 };
-  add(linie(P(0, 0), [P(xm, 0)[0] + 34, Y0], a)); add(linie(P(0, 0), [X0, T - 26], a));
+  add(linie(P(0, 0), [P(xm, 0)[0] + 34, Y0], a)); add(linie(P(0, yu), [X0, T - 26], a));
   add(el("path", { d: `M${P(xm, 0)[0] + 46} ${Y0}l-18 -10v20zM${X0} ${T - 38}l-10 18h20z`, fill: "var(--text)" }));
   for (let i = 0; i <= xm; i++) add(schrift([P(i, 0)[0], Y0 + 28], i));
   for (let j = ly; j <= ym; j += ly) add(schrift([X0 - 24, P(0, j)[1] + 2], j, "", "end"));
-  add(schrift([X0 + 26, 24], yn, "", "start")); add(schrift([712, Y0 + 70], xn, "", "end"));
+  for (let j = -ly; j >= yu; j -= ly) add(schrift([X0 - 24, P(0, j)[1] + 2], zahl(j), "", "end"));
+  add(schrift([X0 + 26, 24], yn, "", "start")); add(schrift([712, yu ? Y0 - 30 : Y0 + 70], yu ? "x" : xn, "", "end"));
   for (const g of geraden) {
-    const yb = ym + .3 * dy, xe = xm + .25, bis = (g.m > 0 ? Math.min(xe, (yb - g.t) / g.m) : g.m < 0 ? Math.min(xe, -g.t / g.m) : xe) * (g.anteil ?? 1);
+    const yb = ym + .3 * dy, xe = xm + .25, bis = (g.m > 0 ? Math.min(xe, (yb - g.t) / g.m) : g.m < 0 ? Math.min(xe, ((yu && yu - .3 * dy) - g.t) / g.m) : xe) * (g.anteil ?? 1);
     add(linie(P(0, g.t), P(bis, g.m * bis + g.t), { stroke: g.farbe || BL, "stroke-width": 6, ...(g.strich ? { "stroke-dasharray": "4 15" , "stroke-width": 9 } : {}) }));
     if (g.name) { const [q, dxx, dyy] = g.name.slice(1), e = P(q, g.m * q + g.t), s = gross([e[0] + dxx, e[1] + dyy], g.name[0], "", "middle", 34); s.style.fill = g.farbe || BL; add(s); }
   }
@@ -247,6 +249,50 @@ regen({ drei: { x: 2, dx: 2, m: .5, t: 3, tx: "2 Stunden", ty: "1 cm" } }); aufg
   fehler: [{ wert: 2, text: "Du hast 2 : 1 gerechnet, also andersherum. In 2 Stunden steigt es nur um 1 cm. In 1 Stunde ist es weniger als 1 cm." }, { wert: 1, text: "1 cm sind es in 2 Stunden. Wie viel ist es in 1 Stunde?" }, { wert: 3, text: "3 cm hoch steht das Wasser am Anfang. Gefragt ist, wie viel in 1 Stunde dazukommt." }, { wert: 3.5, text: "So hoch steht das Wasser nach 1 Stunde. Gefragt ist nur, wie viel dazukommt." }],
   sonst: "In 2 Stunden steigt das Wasser um 1 cm. 1 Stunde ist die Hälfte davon.", hilfen: ["Schau auf das Dreieck: In 2 Stunden steigt das Wasser um 1 cm.", "1 Stunde ist halb so lang wie 2 Stunden. Also steigt es halb so viel.", "Die Hälfte von 1 cm: 1 : 2 = 0,5."] });
 
+/* ---------- 5b Nullstelle und nach y umstellen ---------- */
+/* Mehrere Zahlenfragen an derselben Stelle. s.bild zeichnet, was dieser Schritt fragt. Nur die letzte schließt die Seite ab. */
+function folge(ziel, liste, i = 0, vorher = "") {
+  const s = liste[i], letzter = i === liste.length - 1; s.bild?.();
+  aufgabe(ziel, { ...s, offen: !letzter, frage: `${vorher ? `<span class="schon"><strong>Richtig.</strong> ${vorher}</span>` : ""}Schritt ${i + 1} von ${liste.length}: ${s.frage}`,
+    dann: (...a) => { s.dann?.(...a); if (letzter) return; folge(ziel, liste, i + 1, s.ok); ziel.querySelector("input").focus({ preventScroll: true }); inSicht(ziel.firstChild); } });
+}
+const nw = t => `<span class="nowrap">${t}</span>`, mx = m => (m === 1 ? "" : m === -1 ? "−" : zahl(m)) + "x", plus = t => t ? ` ${t > 0 ? "+" : "−"} ${zahl(Math.abs(t))}` : "";
+/* Die ganze x-Achse leuchtet: Hier liegt die Nullstelle */
+const xAchse = xm => (add, P) => add(el("rect", { x: P(0, 0)[0], y: P(0, 0)[1] - 13, width: P(xm, 0)[0] - P(0, 0)[0], height: 26, rx: 12, fill: LI, opacity: .3 }));
+const ringText = (x, t, oben = true) => (add, P) => { const e = gross([P(x, 0)[0] + 20, P(x, 0)[1] - (oben ? 34 : -70)], t, "t-z", "start", 36); e.style.strokeWidth = "9px"; add(e); };
+const kerzen3 = (add, P) => { for (let i = 0; i < 4; i++) { const [x, y] = P(i, 12 - 3 * i), u = P(0, 0)[1]; add(el("rect", { x: x - 17, y, width: 34, height: u - y, fill: "#f3c96b", opacity: .55, rx: 3 })); add(el("path", { d: `M${x} ${y - 32}q12 16 0 24q-12 -8 0 -24z`, fill: "#e8730c", opacity: .55 })); } };
+const KERZE = { xm: 6, ym: 12, zy: 42, ly: 2, xn: "x: Stunden", yn: "y: Höhe in cm", vor: kerzen3 };
+/* u: so weit ist die Gerade, .75 = bis 3 Stunden. name: Ring an der Nullstelle mit Schrift */
+const aus = (svg, u, name = "") => koord(svg, { ...KERZE, geraden: [{ m: -3, t: 12, anteil: u }], ...(name ? { ringe: [[4, 0, LI]], nach: ringText(4, name) } : {}) });
+koord($("n1"), { ...KERZE, geraden: [{ m: -3, t: 12, anteil: .75 }], nach: (add, P) => { add(gross(P(4.2, 9.5), "Ganz weg nach", "t-z", "middle", 36)); add(gross(P(4.2, 8.3), "? Stunden", "t-z", "middle", 36)); } });
+aufgabe($("a-null1"), { frage: "Nach wie vielen Stunden ist die Kerze ganz abgebrannt?", einheit: "Stunden", wert: 4, dann: () => bewegung($("n1"), 2700, t => { aus($("n1"), .75 + .25 * weich(t, 200, 1100), t > 1500 ? "Nullstelle" : ""); if (t > 1500) blinkt($("n1").querySelector(`circle[stroke="${LI}"]`), t, 1600); }, 60),
+  ok: `Nach 4 Stunden ist die Kerze 0 cm hoch, also ${nw("y = 0")}. Dort trifft die Gerade die x‑Achse. Diese Stelle heißt <strong>Nullstelle</strong>. Hier ist sie bei ${nw("x = 4")}.`,
+  fehler: [{ wert: 12, text: "12 cm ist die Höhe am Anfang. Gefragt ist die Zeit, die Stunden stehen unten." }, { wert: 0, text: "Bei 0 Stunden ist die Kerze noch 12 cm hoch. Wann ist die Höhe 0?" }, { wert: 3, text: "Nach 3 Stunden ist sie noch 3 cm hoch." }], sonst: "Ganz abgebrannt heißt: Die Höhe ist 0. Wo trifft die Gerade die Achse unten?", hilfen: ["Ganz abgebrannt heißt: Die Höhe y ist 0.", "Geh auf der Geraden nach unten, bis sie die Achse mit den Stunden trifft.", "Dort steht 4."] });
+aus($("n2"), 1, "Nullstelle");
+$("heft-null").innerHTML = heftSchritte([["An der Nullstelle ist y = 0. Setz 0 für y ein.", "0 = −3x + 12"], ["Zieh auf beiden Seiten der Gleichung 12 ab.", "−12 = −3x"], ["Teile beide Seiten durch −3. Minus geteilt durch minus ergibt plus.", "4 = x"], ["Mach die Probe: 4 einsetzen, es muss 0 herauskommen.", "−3 · 4 + 12 = 0 ✓"]]);
+const N2 = { xm: 7, ym: 4, yu: -10, dy: 2, zy: 60 };
+koord($("n3"), { ...N2, vor: xAchse(7), ringe: [[0, -10]], nach: (add, P) => { ringText(3.2, "x = ?")(add, P); const s = gross([P(0, -10)[0] + 28, P(0, -10)[1] - 22], "t = −10", "t-klein", "start", 34); s.style.strokeWidth = "9px"; add(s); } });
+aufgabe($("a-null2"), { frage: `Wo hat die Gerade ${nw("y = 2x − 10")} ihre Nullstelle?`, einheit: "", wert: 5, dann: () => bewegung($("n3"), 2400, t => koord($("n3"), { ...N2, ringe: [[0, -10], ...(t > 1500 ? [[5, 0, LI]] : [])], geraden: [{ m: 2, t: -10, anteil: weich(t, 200, 1300) }], nach: t > 1500 ? ringText(5, "x = 5", false) : null }), 60),
+  ok: "0 = 2x − 10. Plus 10: 10 = 2x. Geteilt durch 2: x = 5. Bei x = 5 trifft die Gerade die x-Achse. Als Punkt: (5|0).",
+  fehler: [{ wert: -10, text: "−10 ist der Startwert t: Dort trifft die Gerade die y-Achse. Gesucht ist die Stelle auf der x-Achse." }, { wert: -5, text: "In 0 = 2x − 10 rechnest du auf beiden Seiten plus 10. Dann steht links 10, nicht −10." }, { wert: 10, text: "10 = 2x stimmt. Teile noch durch 2." }, { wert: 8, text: "Du hast 2 abgezogen. 2x heißt aber 2 mal x, also teilst du." }, { wert: 20, text: "10 = 2x: Hier wird geteilt, nicht malgenommen." }, { wert: 0, text: "Null ist y, nicht x. Setz 0 für y ein und rechne x aus." }],
+  sonst: "Setz 0 für y ein und rechne x aus.", hilfen: ["An der Nullstelle ist y = 0: 0 = 2x − 10.", "Rechne auf beiden Seiten plus 10: 10 = 2x.", "Teile durch 2: x = 5."] });
+
+/* Oben die Gleichung, wie sie gegeben ist, darunter die Form y = mx + t mit Platz für m und t */
+function karte(svg, gl, m = "?", t = "?", x = "") {
+  const h = x ? 330 : 250; svg.setAttribute("viewBox", `0 0 720 ${h}`); svg.replaceChildren(); const add = e => (svg.append(e), e);
+  add(gross([360, 56], gl, "", "middle", 56)); add(linie([360, 96], [360, 138], { stroke: "var(--leise)", "stroke-width": 5 })); add(el("path", { d: "M346 130l14 18l14-18", fill: "none", stroke: "var(--leise)", "stroke-width": 5, "stroke-linecap": "round" })); add(gross([384, 122], "nach y umstellen", "", "start", 28));
+  const e = add(gross([360, 200], "", "", "middle", 56)), teil = (s, f) => { const u = el("tspan", {}, s); if (f) u.style.fill = f; e.append(u); }, neg = String(t).startsWith("−"); e.setAttribute("xml:space", "preserve");
+  teil("y = "); teil(m, LI); teil(`x ${neg ? "−" : "+"} `); teil(neg ? t.slice(1) : t, OR); if (x) add(gross([360, 284], x, "t-z", "middle", 44));
+}
+karte($("u1"), "3y + 6x = 12");
+$("heft-um").innerHTML = heftSchritte([["Schreib die Gleichung ab. y soll am Ende allein links stehen.", "3y + 6x = 12"], ["6x muss weg. Zieh auf beiden Seiten der Gleichung 6x ab. Schreib −6x vor die 12.", "3y = −6x + 12"], ["Vor dem y steht noch 3. Teile durch 3, und zwar jedes Glied: −6x und auch 12.", "y = −2x + 4"], ["Jetzt kannst du ablesen.", "m = −2, t = 4"]]);
+const U2 = "2y − 6x = 8";
+folge($("a-um"), [
+  { frage: "Stell nach y um. Welche Zahl steht dann vor dem x? Das ist m.", bild: () => karte($("u2"), U2), einheit: "", wert: 3, tol: .01, ok: "Plus 6x: 2y = 6x + 8. Dann durch 2: Aus 6x wird 3x, also m = 3.",
+    fehler: [{ wert: 6, text: "2y = 6x + 8 stimmt. Vor dem y steht aber noch 2. Teile jedes Glied durch 2." }, { wert: -6, text: "−6x muss auf die andere Seite: Rechne plus 6x. Und teile dann durch 2." }, { wert: -3, text: "Achte auf das Vorzeichen: −6x bringst du mit plus 6x weg. Rechts steht dann +6x." }, { wert: 4, text: "4 ist schon t. Gefragt ist die Zahl vor dem x." }, { wert: 12, text: "Vor dem y steht mal 2. Das hebst du mit geteilt durch 2 auf." }, { wert: 8, text: "8 steht ohne x da. Gefragt ist die Zahl vor dem x." }], sonst: "Bring zuerst −6x auf die andere Seite, dann teile durch die Zahl vor dem y.", hilfen: ["Rechne auf beiden Seiten plus 6x: 2y = 6x + 8.", "Teile jedes Glied durch 2.", "6x : 2 = 3x. Also m = 3."] },
+  { frage: "Und welche Zahl steht hinten? Das ist t.", bild: () => karte($("u2"), U2, "3"), einheit: "", wert: 4, tol: .01, dann: () => karte($("u2"), U2, "3", "4"), ok: `8 : 2 = 4. Die Gleichung heißt ${nw("y = 3x + 4")}. Jetzt kannst du sie zeichnen oder die Nullstelle ausrechnen.`,
+    fehler: [{ wert: 8, text: "Auch die 8 musst du durch 2 teilen, nicht nur 6x." }, { wert: 6, text: "Du hast 2 abgezogen. Teile durch 2." }, { wert: -4, text: "Die 8 stand schon rechts. Ihr Vorzeichen ändert sich nicht." }, { wert: 16, text: "Teile durch 2, nicht mal 2." }], sonst: "Was wird aus der 8, wenn du jedes Glied durch 2 teilst?", hilfen: ["2y = 6x + 8. Jedes Glied wird durch 2 geteilt, auch die 8.", "8 : 2 = 4."] }]);
+
 /* ---------- 6 Tarife ---------- */
 const TAR = { xm: 8, ym: 28, dy: 2, ly: 4, zy: 38, xn: "Minuten", yn: "Preis in €", geraden: [{ m: 2, t: 10, name: ["A", 7.6, 0, 34] }, { m: 4, t: 0, farbe: GR, name: ["B", 6.6, -36, 4] }] };
 const SCHNITT = (add, P) => add(schrift([P(5.2, 0)[0], P(0, 17.4)[1]], "Schnittpunkt", "t-z", "start"));
@@ -269,13 +315,13 @@ auswahl($("a-ab"), { frage: "Bei welcher Dauer ist Tarif A günstiger?", antwort
 /* ---------- 7 Üben ---------- */
 const DINGE = [["Fahrrad leihen", "jede Stunde", "Stunden"], ["Taxi", "jeder Kilometer", "Kilometer"], ["Bowling", "jede Stunde", "Stunden"], ["E-Roller", "jeder Kilometer", "Kilometer"], ["Hüpfburg", "jede Stunde", "Stunden"]];
 // Die ersten drei: rückwärts rechnen, Tarife, Bruch
-const PLAN = ["x", "schnitt", "bruch", "neg", "y", "graph", "yneg"];
+const PLAN = ["x", "schnitt", "bruch", "null", "um", "neg", "y", "graph", "yneg"];
 const zwischen = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), zm = m => zahl(m, 2);
 let richtig = 0, nr = 0, fig = null;
 /* Gleiche Zahl wie die Lösung oder doppelt: weg damit */
 const sauber = (alle, l) => alle.filter((f, i) => Math.abs(f.wert - l) > .06 && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < .06));
-function ueben() {
-  const alt = fig, art = PLAN[nr] || wuerfel([...PLAN, "graph"].filter(a => a !== alt?.art)), gefuehrt = nr < 3, svg = $("s7"); nr++; $("ueb-neu").classList.remove("haupt");
+function ueben(wunsch = "") { // wunsch: Aufgabenart über den Knopf „Nullstelle und Umstellen“
+  const alt = fig, art = wunsch || PLAN[nr] || wuerfel([...PLAN, "graph"].filter(a => a !== alt?.art)), gefuehrt = !wunsch && nr < 3, svg = $("s7"); if (!wunsch) nr++; $("ueb-neu").classList.remove("haupt");
   let m, t, n, l, schritte, geg = "", titel = "";
   const letzte = (o, i, alle) => aufgabe($("a-ueben"), { offen: true, ...o, fehler: sauber(o.fehler, o.wert), dann: (v, stufe) => {
     o.nach?.(); fig.hilfe ||= stufe >= o.hilfen.length;
@@ -302,6 +348,16 @@ function ueben() {
     bild({}); geg = "Zwei Tarife zum Ausleihen."; titel = `Zwei Geraden A und B. Sie schneiden sich bei (${xs}|${ys}).`;
     schritte = [{ frage: "Nach wie vielen Stunden kosten A und B gleich viel?", einheit: "Stunden", wert: xs, nach: () => bild({ ringe: [[xs, ys, LI]] }), ok: `Die Geraden schneiden sich bei ${xs} Stunden und ${ys} €. Davor ist B günstiger, danach A.`,
       fehler: [{ wert: ys, text: `${ys} € ist der Preis an dieser Stelle. Die Stunden stehen unten.` }, { wert: t1, text: "Bei diesem Preis beginnt Tarif A. Such die Stelle, an der sich beide Geraden treffen." }, { wert: 0, text: "Am Anfang ist B billiger. Such die Stelle, an der sich beide Geraden treffen." }], sonst: "Such den Schnittpunkt und geh von dort gerade nach unten.", hilfen: ["Gleich viel heißt: Die Geraden schneiden sich.", `Geh vom Schnittpunkt gerade nach unten. Dort steht ${xs}.`] }];
+  } else if (art === "null" || art === "um") {
+    let x0; do { m = zwischen(2, 5) * wuerfel([1, -1]); x0 = zwischen(1, 6) * (art === "um" && Math.random() < .3 ? -1 : 1); if (m % 2 === 0 && Math.random() < .3) x0 += .5; t = -m * x0; } while (Math.abs(t) > 16 || !x0 || Math.abs(t) === Math.abs(x0) || t === m || (m === 2 && t === -10) || (m === -3 && t === 12) || (alt?.m === m && alt?.t === t)); n = x0;
+    const g = `y = ${mx(m)}${plus(t)}`, dazu = t > 0 ? `minus ${t}` : `plus ${-t}`, dy = Math.abs(t) > 9 ? 2 : 1, a = Math.ceil(Math.abs(t) / dy) * dy, bild = da => koord(svg, { xm: 7, ym: t > 0 ? a : 2 * dy, yu: t > 0 ? -2 * dy : -a, dy, ly: a / dy > 6 ? 2 * dy : dy, zy: 400 / (a / dy + 2), ...(da ? { geraden: [{ m, t }], ringe: [[0, t], [x0, 0, LI]], nach: ringText(x0, zahl(x0), t > 0) } : { vor: xAchse(7), ringe: [[0, t]], nach: ringText(3.2, "x = ?") }) });
+    const nullFrage = { frage: `Rechne die Nullstelle aus. Bei welchem x ist y = 0?`, einheit: "", wert: x0, tol: .01, ok: `0 = ${mx(m)}${plus(t)}, ${dazu}: ${zahl(-t)} = ${mx(m)}. Geteilt durch ${zahl(m)}: x = ${zahl(x0)}.`,
+      fehler: [{ wert: t, text: "Das ist der Startwert t. Dort trifft die Gerade die y-Achse. Gesucht ist die Stelle auf der x-Achse." }, { wert: -x0, text: `Prüf das Vorzeichen. In 0 = ${mx(m)}${plus(t)} rechnest du auf beiden Seiten ${dazu}.` }, { wert: -t, text: `${zahl(-t)} = ${mx(m)} stimmt. Teile noch durch ${zahl(m)}.` }, { wert: 1 / x0, tol: .01, text: "Du hast andersherum geteilt. Teile durch die Zahl vor dem x." }, { wert: -t - m, text: `${mx(m)} heißt ${zahl(m)} mal x. Also teilst du durch ${zahl(m)}.` }, { wert: 0, text: "0 ist y, nicht x. Setz 0 für y ein und rechne x aus." }], sonst: "Setz 0 für y ein und rechne x aus.", hilfen: [`Setz y = 0 ein: 0 = ${mx(m)}${plus(t)}.`, `Rechne auf beiden Seiten ${dazu}: ${zahl(-t)} = ${mx(m)}.`, `Teile durch ${zahl(m)}: x = ${zahl(x0)}.`] };
+    if (art === "null") { bild(false); geg = `Die Gerade hat die Gleichung ${g}.`; titel = `Koordinatensystem mit dem Startwert ${zahl(t)} auf der y-Achse. Gesucht ist die Nullstelle.`; schritte = [{ ...nullFrage, nach: () => bild(true) }]; }
+    else { const k = zwischen(2, 4), hoch = -k * m, gl = `${k}y ${hoch < 0 ? "−" : "+"} ${Math.abs(hoch)}x = ${zahl(k * t)}`, weg = `${hoch < 0 ? "plus" : "minus"} ${Math.abs(hoch)}x`, zwei = `${k}y = ${mx(k * m)}${plus(k * t)}`; karte(svg, gl); geg = `Die Gleichung einer Geraden ist ${gl.replace(/ /g, "\u00a0")}. Bring sie in die Form y = mx + t.`; titel = geg;
+      schritte = [{ frage: "Wie groß ist m, die Zahl vor dem x?", einheit: "", wert: m, tol: .01, nach: () => karte(svg, gl, zahl(m)), ok: `${weg}: ${zwei}. Durch ${k}: m = ${zahl(m)}.`, fehler: [{ wert: k * m, text: `Vor dem y steht noch ${k}. Teile jedes Glied durch ${k}.` }, { wert: hoch, text: `Bring zuerst den Teil mit x auf die andere Seite: ${weg}.` }, { wert: -m, text: `Achte auf das Vorzeichen: Rechne auf beiden Seiten ${weg}.` }, { wert: t, text: "Das ist schon t. Gefragt ist die Zahl vor dem x." }], sonst: `Rechne auf beiden Seiten ${weg}. Teile dann durch ${k}.`, hilfen: [`Rechne auf beiden Seiten ${weg}: ${zwei}.`, `Teile jedes Glied durch ${k}. m = ${zahl(m)}.`] },
+        { frage: "Wie groß ist t, die Zahl ohne x?", einheit: "", wert: t, tol: .01, nach: () => karte(svg, gl, zahl(m), zahl(t), "Nullstelle: x = ?"), ok: `${zahl(k * t)} : ${k} = ${zahl(t)}. Die Gleichung heißt ${nw(g)}.`, fehler: [{ wert: k * t, text: `Auch diese Zahl teilst du durch ${k}.` }, { wert: -t, text: `${zahl(k * t)} stand schon rechts. Das Vorzeichen bleibt.` }, { wert: k * t - k, text: `Teile durch ${k}, nicht minus ${k}.` }], sonst: `Teile ${zahl(k * t)} durch ${k}.`, hilfen: [`Jedes Glied wird durch ${k} geteilt: ${zahl(k * t)} : ${k} = ${zahl(t)}.`] },
+        { ...nullFrage, nach: () => karte(svg, gl, zahl(m), zahl(t), `Nullstelle: x = ${zahl(x0)}`) }]; }
   } else if (art === "yneg") {
     do { m = zwischen(2, 5); n = zwischen(3, 7); t = wuerfel([20, 24, 25, 30, 36, 40]); } while (m * n >= t - 1); l = t - m * n;
     const bild = r => schild(svg, "Kerze", [["am Anfang", `${t} cm`, "t-klein"], ["jede Stunde", `${m} cm weniger`, "t-z"], [`nach ${n} Stunden`, r, "t-gross"]]); bild("? cm"); titel = `Eine Kerze ist ${t} cm hoch. Jede Stunde wird sie ${m} cm kürzer.`; geg = "Eine Kerze brennt ab.";
@@ -324,7 +380,8 @@ function ueben() {
   svg.setAttribute("aria-label", titel); $("ueb-gegeben").textContent = geg; letzte(schritte[0], 0, schritte);
 }
 $("ueb-neu").onclick = () => { ueben(); $("s7").scrollIntoView({ block: "center" }); };
-beimZeigen.ueben = einmal(ueben);
+$("ueb-null").onclick = () => { ueben(fig.art === "null" ? "um" : "null"); $("s7").scrollIntoView({ block: "center" }); };
+beimZeigen.ueben = einmal(() => ueben());
 window.pruefLoesung = () => fig.loes[fig.nr]; // für tools/pruefen.mjs
 
 /* ---------- 8 Erwisch ihn, Ende ---------- */

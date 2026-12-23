@@ -12,3 +12,4 @@
 .knoepfe button{display:inline-flex;align-items:center;gap:.45rem}
 /* Am PC kleiner, damit Bild und Aufgabe zusammen zu sehen sind */
 @media (min-width:52rem){.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:30rem;margin:auto}}
+.aufgabe .schon{display:block;font-size:1.125rem;font-weight:400;background:var(--gutbg);border-radius:.6rem;padding:.5rem .8rem;margin-bottom:.7rem}

@@ -24,3 +24,8 @@ button.hilfe{display:inline-flex;align-items:center;gap:.45rem}
 @media (min-width:561px){.rahmen svg text{font-size:28px}}
 @media (min-width:52rem){.schritte ol{flex-wrap:wrap}.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:28rem;margin:auto}.rahmen.wechsel svg:not(.symbol),.rahmen.szene svg:not(.symbol){max-width:36rem;margin:auto}}
 @media (max-width:420px){.heft>li>b{font-size:1.2rem}.tafel{padding-inline:.5rem}}
+
+/* Die Drehung läuft beim Öffnen: Hier klebt das Bild nicht */
+#recht-1 .rahmen.klebt{position:relative;top:0}
+.tasten{display:flex;gap:.4rem}
+.tasten button{min-width:2.9rem;padding:.3rem .7rem;font-size:1.25rem;font-weight:700}

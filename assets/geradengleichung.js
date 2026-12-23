@@ -41,6 +41,12 @@ function koord(svg, o) {
   const xs = y0 < 0 ? [712, Y0 - 26] : [712, Y0 + 70]; add(schrift(xs, xn, "", "end")); voll.push(kasten(...xs, xn, "end"));
   const enden = ({ m, t }) => { const o1 = y1 + .3 * sy, u = y0 - (y0 < 0 ? .3 * sy : 0), l0 = x0 < 0 ? x0 - .3 : 0, r0 = x1 + .25; if (!m) return [l0, r0]; const [p, q] = [(u - t) / m, (o1 - t) / m].sort((g, h) => g - h); return [Math.max(l0, p), Math.min(r0, q)]; };
   for (const g of [...(o.geraden || []), ...(o.still || [])]) { const [l0, r] = enden(g), l = Math.max(l0, g.von ?? l0); weg(P(l, g.m * l + g.t), P(r, g.m * r + g.t)); }
+  // ausweichen: Läuft eine Gerade durch eine Zahl an der Achse, wechselt die Zahl die Seite. Ist dort auch kein Platz, fehlt sie. true oder Liste weiterer Geraden
+  if (o.ausweichen) { const alt = wege.length; for (const g of [...(o.geraden || []).filter(g => (g.anteil ?? 1) > .15), ...(o.ausweichen === true ? [] : o.ausweichen)]) { const [l, r] = enden(g); weg(P(l, g.m * l + g.t), P(r, g.m * r + g.t)); }
+    const linien = wege.splice(alt), ps = (o.punkte || []).map(([p, q]) => P(p, q)), stoert = b => linien.some(w => w[0] > b[0] && w[0] < b[2] && w[1] > b[1] + 4 && w[1] < b[3] - 4);
+    for (const s of striche) { const [z, k0] = s, b = breit(z.textContent), unten = z.getAttribute("text-anchor") === "middle", k = [k0[0] + 1, k0[1], k0[2] - 1, k0[3]]; if (!stoert(k)) continue;
+      const eigen = voll.indexOf(k0), frei = (unten ? [[0, -56], [12, 0], [-12, 0], [12, -56], [-12, -56], [20, 0], [-20, 0]] : [[b + 38, 0]]).map(([dx, dy]) => [dx, dy, [k[0] + dx, k[1] + dy, k[2] + dx, k[3] + dy]]).find(([, , n]) => !stoert(n) && !voll.some((v, i) => i !== eigen && n[0] < v[2] && v[0] < n[2] && n[1] < v[3] && v[1] < n[3]) && !ps.some(p => p[0] > n[0] - 14 && p[0] < n[2] + 14 && p[1] > n[1] - 14 && p[1] < n[3] + 14));
+      if (!frei) { z.remove(); voll[eigen] = s[1] = [-9, -9, -9, -9]; continue; } z.setAttribute("x", +z.getAttribute("x") + frei[0]); z.setAttribute("y", +z.getAttribute("y") + frei[1]); voll[eigen] = s[1] = frei[2]; } }
   const namen = [];
   for (const g of o.geraden || []) {
     const [l0, r] = enden(g), l = Math.max(l0, g.von ?? l0), e = l + (r - l) * (g.anteil ?? 1), f = g.farbe || BL; if (e > l) add(linie(P(l, g.m * l + g.t), P(e, g.m * e + g.t), { class: "gerade", stroke: f, "stroke-width": g.breite || 7, ...(g.strich ? { "stroke-dasharray": "2 17" } : {}), opacity: g.o ?? 1 }));
@@ -68,10 +74,11 @@ const zieh = (id, o, g, mehr = {}) => { const svg = typeof id === "string" ? $(i
 
 /* ---------- Eingabe: ein Feld oder mehrere getrennte, jedes für sich geprüft ----------
    felder: [{ vor, wert, auch, tol, einheit, name, fehler: [{ wert, text }], sonst }]. auch: Wer schon weiter ist, liegt nicht falsch. ziel.loesung(): Wert im ersten offenen Feld. */
-function felder(ziel, { frage, felder: fs, nach = "", ok, hilfen, dann, offen = false }) {
+const TASTEN = ["−", "/"];
+function felder(ziel, { frage, felder: fs, nach = "", ok, hilfen, dann, offen = false, tasten = [] }) {
   const ein = (f, i) => `<input type="text" inputmode="decimal" autocomplete="off" data-i="${i}" aria-label="${f.name || f.vor || "Deine Antwort"}${f.einheit ? " in " + f.einheit : ""}">`;
   ziel.hidden = false;
-  ziel.innerHTML = `<div class="aufgabe"><p>${fest(frage)}</p><form class="eingabe"><span class="paar${nach ? " punkt" : ""}">${fs.map((f, i) => nw(`${f.vor || ""} ${ein(f, i)}${f.einheit ? ` ${f.einheit}` : ""}${i === fs.length - 1 ? nach : ""}`)).join("")}</span>
+  ziel.innerHTML = `<div class="aufgabe"><p>${fest(frage)}</p><form class="eingabe"><span class="paar${nach ? " punkt" : ""}">${fs.map((f, i) => nw(`${f.vor || ""} ${ein(f, i)}${f.einheit ? ` ${f.einheit}` : ""}${i === fs.length - 1 ? nach : ""}`)).join("")}</span>${tasten.length ? `<span class="tasten">${tasten.map(t => `<button type="button" aria-label="${t === "/" ? "Bruchstrich" : "Minus"} einfügen">${t}</button>`).join("")}</span>` : ""}
     <button class="haupt">${symbol("check")}Prüfen</button><button type="button" class="hilfe">${symbol("lightbulb")}<span>Hilf mir</span></button></form><div class="antwort" role="status"></div></div>`;
   const box = ziel.firstChild, aus = box.querySelector(".antwort"), h = box.querySelector(".hilfe"), da = fs.map(() => false), feld = i => box.querySelector(`input[data-i="${i}"]`);
   let versuche = 0, stufe = 0, zu = false, zusatz = ""; ziel.zusatz = "";
@@ -79,6 +86,9 @@ function felder(ziel, { frage, felder: fs, nach = "", ok, hilfen, dann, offen = 
   const zeig = (html, art) => { aus.className = "antwort " + art; aus.innerHTML = fest(html); inSicht(aus); }, hilfeText = () => hilfen.slice(0, stufe).map(t => `<p>${t}</p>`).join("");
   const mehr = () => { stufe = Math.min(stufe + 1, hilfen.length); if (stufe === hilfen.length) h.hidden = true; else h.lastChild.textContent = "Noch ein Schritt"; };
   h.onclick = () => { mehr(); zeig(hilfeText(), "hinweis"); };
+  let zuletzt = null; box.querySelectorAll("input").forEach(e => { e.onfocus = () => { zuletzt = e; }; });
+  box.querySelectorAll(".tasten button").forEach(b => { b.onpointerdown = e => e.preventDefault(); // das Feld behält den Cursor, die Tastatur bleibt offen
+    b.onclick = () => { const e = zuletzt?.isConnected ? zuletzt : box.querySelector("input"); if (zu || !e) return; e.focus({ preventScroll: true }); e.setRangeText(b.textContent, e.selectionStart, e.selectionEnd, "end"); }; });
   const passt = (n, f) => nahe(n, f.wert, f.tol ?? .006) || (f.auch !== undefined && nahe(n, f.auch, .006));
   box.querySelector("form").onsubmit = e => {
     e.preventDefault(); if (zu) return;
@@ -88,7 +98,7 @@ function felder(ziel, { frage, felder: fs, nach = "", ok, hilfen, dann, offen = 
     let falsch = null; const gut = [];
     for (const i of voll) { const n = lies(feld(i).value); if (passt(n, fs[i])) { da[i] = true; if (fs[i].gerundet && !nahe(n, fs[i].wert, fs[i].tol ?? .006)) zusatz = ziel.zusatz = fs[i].gerundet; gut.push(i); if (fs.length > 1) { const b = document.createElement("b"); b.className = "fest"; b.textContent = zahl(fs[i].wert); feld(i).replaceWith(b); } } else falsch ??= [i, n]; }
     if (da.every(Boolean)) {
-      zu = true; box.classList.add("geloest"); h.hidden = box.querySelector(".haupt").hidden = true; box.querySelectorAll("input").forEach(i => { i.readOnly = true; });
+      zu = true; box.classList.add("geloest"); h.hidden = box.querySelector(".haupt").hidden = true; box.querySelector(".tasten")?.remove(); box.querySelectorAll("input").forEach(i => { i.readOnly = true; });
       zeig(`<p><strong>${zusatz || "Richtig."}</strong> ${ok}</p>`, "ok"); if (!offen) geloest(ziel, aus); dann && dann(versuche, stufe); return;
     }
     const lob = gut.length ? `<strong>${zahl(fs[gut[0]].wert)} stimmt.</strong> ` : "";
@@ -325,7 +335,7 @@ kette($("a-kerze"), [
 
 /* ---------- 8 Üben ---------- */
 // Die ersten drei: ein Punkt und m, zwei Punkte in Schritten, rückwärts von der Steigung zum Punkt
-const PLAN = ["punkt", "zwei", "rueck", "fall", "alltag", "bruch", "neg", "parallel", "probe"];
+const PLAN = ["punkt", "zwei", "rueck", "senk", "fall", "alltag", "bruch", "neg", "parallel", "probe", "senkprobe"];
 const WEG = ["2,1", "3,5", "4,2", "2,5", "3,4", "-2,11", "2,3", "4,3", "3,1", "3,-4", "2,7", "-3,24", "3,-2", "5,-5", "2,-3", "2,-1"]; // Geraden von den Seiten davor
 const LEIH = [["Fahrrad leihen", "Stunden", "Stunde"], ["Kanu leihen", "Stunden", "Stunde"], ["E-Roller", "Minuten", "Minute"], ["Go-Kart", "Runden", "Runde"]];
 const zwischen = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), ohne0 = (a, b) => { let n; do n = zwischen(a, b); while (!n); return n; };
@@ -336,6 +346,9 @@ function platz(ps, mehr = {}) {
   return { x: [x0 < 0 ? x0 - 1 : 0, x1], lx: x1 - x0 > 9 ? 2 : 1, y: [u, y1], sy, ly: sy * ((y1 - u) / sy > 9 ? 2 : 1), zy: Math.min(56, 520 / ((y1 - u) / sy)), ...mehr };
 }
 const einsetzen = (z, n, x) => `${frei(z, n)} · ${kl(x)}`, glT = (z, n) => nw(`y = ${n > 1 ? frei(z, n) + "x" : mx(z)} + t`), glV = (z, n, t) => nw(`y = ${n > 1 ? frei(z, n) + "x" : mx(z)}${plus(t)}`);
+/* Zwei Gleichungen untereinander, g grün und h blau. Text mit Schrägstrich, weil im Bild kein Bruchstrich steht */
+const glText = (z, n, t) => `y = ${n > 1 ? text1(z, n) + " · x" : mx(z)}${plus(t)}`;
+const gleichungen2 = (svg, g, h) => { const add = leeren(svg, 250, `g: ${g}. h: ${h}.`); [[`g: ${g}`, GR, 80], [`h: ${h}`, BL, 170]].forEach(([s, f, y]) => { add(gross([360, y], s, "", "middle", 48)).style.fill = f; }); };
 /* Schritt „m aus zwei Punkten“ */
 function schrittM(z, n, a, b, bild) {
   const dy = b[1] - a[1], dx = b[0] - a[0], m = z / n;
@@ -351,8 +364,8 @@ function schrittT(z, n, t, p, name, bild, { frage, andere = [], nachsatz = "" } 
     fehler: sauber([...andere, { wert: p[1], text: `${zahl(p[1])} ist das y von ${name} bei x = ${zahl(p[0])}. t gehört zu x = 0.` }, { wert: p[1] + mal, text: mal > 0 ? `Du hast ${zahl(mal)} dazugezählt. Zieh ${zahl(mal)} ab.` : `Du hast ${zahl(-mal)} abgezogen. Rechne auf beiden Seiten der Gleichung plus ${zahl(-mal)}.` }, { wert: p[0] - z * p[1] / n, tol: .01, text: `Du hast x und y vertauscht. Bei ${pkt(name, p)} ist x = ${zahl(p[0])} und y = ${zahl(p[1])}.` }, { wert: -t, text: "Die Zahl stimmt, aber das Vorzeichen nicht." }, { wert: z / n, tol: .004, text: "Das ist die Steigung m. Gesucht ist der Startwert t." }], t),
     sonst: `Setz ${name} ein: x = ${zahl(p[0])} und y = ${zahl(p[1])}.`, hilfen: [`Setz ${pkt(name, p)} ein: ${zahl(p[1])} = ${einsetzen(z, n, p[0])} + t.`, `${zahl(p[1])} = ${zahl(mal)} + t. Rechne auf beiden Seiten der Gleichung ${dazu}.`, `Also t = ${zahl(t)}.`] });
 }
-function ueben() {
-  const alt = fig, art = PLAN[nr] || wuerfel(PLAN.filter(a => a !== alt.art)), svg = $("s7"); nr++; $("ueb-neu").classList.remove("haupt"); svg.closest(".rahmen").classList.remove("klebt"); svg.closest(".rahmen").querySelector(".ecke")?.remove(); laeufe.set(svg, (laeufe.get(svg) || 0) + 1);
+function ueben(wunsch = "") { // wunsch: Aufgabenart über den Knopf „Senkrechte Geraden“
+  const alt = fig, art = wunsch || PLAN[nr] || wuerfel(PLAN.filter(a => a !== alt.art)), svg = $("s7"); if (!wunsch) nr++; $("ueb-neu").classList.remove("haupt"); svg.closest(".rahmen").classList.remove("klebt"); svg.closest(".rahmen").querySelector(".ecke")?.remove(); laeufe.set(svg, (laeufe.get(svg) || 0) + 1);
   let schritte, geg, z, n = 1, t, a, b, hilfe = false; const y = x => z * x / n + t, neu = () => !WEG.includes(`${z},${t}`) && !(z === alt.z && t === alt.t);
   const K = o => koord(svg, o), fertigBild = (o, mehr = {}) => () => zieh(svg, o, { m: z / n, t }, { start: [t, `t = ${zahl(t)}`], ...mehr });
   if (art === "punkt") {
@@ -382,6 +395,16 @@ function ueben() {
     const o = { ...platz([a, [0, t], [0, t1]]), geraden: [{ m: z, t: t1, farbe: GR }], punkte: [[...a, pkt("P", a)]], still: [{ m: z, t }], titel: `Die Gerade g mit y = ${lin(z, t1)} und der Punkt ${pkt("P", a)}.` }; geg = `Die grüne Gerade g hat die Gleichung y = ${lin(z, t1)}. Die Gerade h ist parallel zu g und geht durch ${pkt("P", a)}.`;
     schritte = [ein({ frage: "Welche Steigung m hat h?", bild: () => K(o), vor: "m =", wert: z, ok: `h ist parallel zu g, also gleich steil: m = ${zahl(z)}.`, fehler: sauber([{ wert: t1, text: "Das ist der Startwert von g. Die Steigung steht vor dem x." }, { wert: -z, text: "Achte auf das Vorzeichen. h geht in dieselbe Richtung wie g." }], z), sonst: "Parallele Geraden sind gleich steil.", hilfen: ["Parallele Geraden haben dieselbe Steigung.", `In y = ${lin(z, t1)} ist die Steigung ${zahl(z)}.`] }),
       { ...schrittT(z, 1, t, a, "P", () => K({ ...o, wo: "t = ?" }), { frage: `h hat die Form ${glT(z, 1)}. Wie groß ist t?`, andere: [{ wert: t1, text: "Das ist der Startwert von g. h liegt an einer anderen Stelle." }] }), ende: fertigBild(o) }];
+  } else if (art === "senk") {
+    let z1, n1, t1, sx, sy, ys; do { [z1, n1] = wuerfel([[2, 1], [-2, 1], [3, 1], [-3, 1], [4, 1], [-4, 1], [1, 2], [-1, 2], [1, 3], [-1, 3], [3, 2], [-2, 3]]); z = z1 > 0 ? -n1 : n1; n = Math.abs(z1); t = zwischen(-2, 6); t1 = zwischen(-3, 6); a = [n * zwischen(1, Math.floor(6 / n))]; a[1] = y(a[0]); sx = (t - t1) / (z1 / n1 - z / n); sy = z * sx / n + t; ys = [0, a[1], t, sy]; }
+    while (!neu() || !t || !t1 || t === t1 || sx < -.5 || sx > 7 || Math.abs(sx - a[0]) < 1.5 || Math.max(...ys) - Math.min(...ys) > 6 || a[1] === t || Math.abs(sx) < .4 || z1 === t1 || (z1 === 3 && t1 === -1) || (z1 === -2 && t1 === 6));
+    const m1 = z1 / n1, o = { ausweichen: true, x: [-1, 8], y: [Math.floor(Math.min(...ys)) - 1, Math.ceil(Math.max(...ys)) + 1], zy: QUADRAT, geraden: [{ m: m1, t: t1, farbe: GR }], still: [{ m: z / n, t }], punkte: [[...a, pkt("P", a)]], titel: `Die Gerade g und der Punkt ${pkt("P", a)}.` }; geg = `Die grüne Gerade g hat die Gleichung ${glV(z1, n1, t1)}. Die Gerade h steht senkrecht auf g und geht durch ${pkt("P", a)}.`;
+    schritte = [schrittSenk(z1, n1, t1, z, n, () => K(o)), { ...schrittT(z, n, t, a, "P", () => K({ ...o, wo: "t = ?" }), { frage: `h hat die Form ${glT(z, n)}. Wie groß ist t?`, andere: [{ wert: t1, text: "Das ist der Startwert von g. h trifft die y‑Achse an einer anderen Stelle." }] }), tasten: TASTEN, ende: () => senkEnde(svg, o, m1, t1, z / n, t) }];
+  } else if (art === "senkprobe") {
+    const g = zwischen(2, 5) * wuerfel([1, -1]), ja = Math.random() < .5, [p, q] = ja ? [g > 0 ? -1 : 1, Math.abs(g)] : wuerfel([[g > 0 ? 1 : -1, Math.abs(g)], [-g, 1]]), t1 = zwischen(-3, 5) || 6; t = -t1 + 1 || 2; z = p; n = q; const pr = g * p / q, h = p < 0 ? `(${frei(p, q)})` : frei(p, q);
+    const o = { x: [-3, 6], y: [-3, 5], zy: QUADRAT, titel: "Ein leeres Koordinatensystem. Rechne, statt zu zeichnen." }; geg = `g: ${glV(g, 1, t1)}<br>h: ${glV(p, q, t)}<br>Stehen g und h senkrecht aufeinander?`;
+    schritte = [ein({ frage: "Nimm beide Steigungen miteinander mal. Was kommt heraus?", bild: () => gleichungen2(svg, glText(g, 1, t1), glText(p, q, t)), tasten: TASTEN, wert: pr, ok: `${nw(`${zahl(g)} · ${h} = ${zahl(pr)}`)}.`, fehler: sauber([{ wert: -pr, text: "Die Zahl stimmt. Prüf das Vorzeichen: Gleiche Vorzeichen ergeben plus, verschiedene minus." }, { wert: t1 * t, text: "Das sind die Startwerte. Die Steigungen stehen vor dem x." }, { wert: g + p / q, tol: .02, text: "Du hast zusammengezählt. Hier wird malgenommen." }], pr), sonst: "Die Steigung steht vor dem x. Nimm die beiden Steigungen mal.", hilfen: [`g hat die Steigung ${zahl(g)}, h hat die Steigung ${frei(p, q)}.`, `${nw(`${zahl(g)} · ${h} = ${zahl(pr)}`)}.`] }),
+      { frage: "Stehen g und h senkrecht aufeinander?", hilfen: [`Senkrecht heißt: Die Steigungen ergeben malgenommen −1. Hier kommt ${zahl(pr)} heraus.`], ende: () => spiel(svg, 1500, u => koord(svg, { ...o, titel: `Beide Geraden im Koordinatensystem. Sie stehen ${ja ? "" : "nicht "}senkrecht aufeinander.`, geraden: [{ m: g, t: t1, farbe: GR }, { m: p / q, t, anteil: weich(u, 100, 1000) }], nach: (add, P) => { const s = (t - t1) / (g - p / q); if (ja && u > 1100 && s > -3 && s < 6) winkelZeichen(add, P, [s, g * s + t1], g); } })), antworten: [["ja", ja, ja ? "Malgenommen ergeben die Steigungen genau −1." : `Es kommt ${zahl(pr)} heraus. Welche Zahl muss es bei einem rechten Winkel sein?`], ["nein", !ja, ja ? "Es kommt −1 heraus. Was heißt das für den Winkel?" : `Es kommt ${zahl(pr)} heraus, nicht −1.`]] }];
   } else if (art === "probe") {
     let ab; do { z = zwischen(2, 6); t = zwischen(1, 9); ab = wuerfel([0, 0, -1, 1, -2, 2]); a = [zwischen(7, 12)]; a[1] = y(a[0]) + ab; } while (!neu() || z === t);
     const o = { ...platz([a]), geraden: [{ m: z, t }], punkte: [[...a, pkt("C", a), OR]], titel: `Die Gerade y = ${lin(z, t)} und der Punkt ${pkt("C", a)}.` }, soll = y(a[0]); geg = `Eine Gerade hat die Gleichung y = ${lin(z, t)}. Liegt der Punkt ${pkt("C", a)} auf ihr?`;
@@ -403,8 +426,47 @@ function ueben() {
   kette($("a-ueben"), schritte);
 }
 $("ueb-neu").onclick = () => { ueben(); $("ueb-gegeben").scrollIntoView({ block: "center" }); };
-beimZeigen.ueben = einmal(ueben);
+$("ueb-senk").onclick = () => { ueben(fig.art === "senk" ? wuerfel(["senk", "senkprobe"]) : "senk"); $("ueb-gegeben").scrollIntoView({ block: "center" }); };
+beimZeigen.ueben = einmal(() => ueben());
 window.pruefLoesung = () => $("a-ueben").loesung(); // für tools/pruefen.mjs
+
+/* ---------- 8b Senkrecht zu einer Geraden: Auf beiden Achsen ist ein Kästchen gleich lang, sonst sieht der rechte Winkel schief aus ---------- */
+const QUADRAT = 602 / 9, m2 = nw("m₂"), DR90 = { ausweichen: [{ m: 2, t: -5 }], x: [-1, 8], y: [-1, 6], zy: QUADRAT, titel: "Die Gerade g geht durch A(4|3), ihr Steigungsdreieck geht 1 nach rechts und 2 nach oben. Gerade und Dreieck sind im Uhrzeigersinn um A um 90 Grad gedreht. Die gedrehte Gerade heißt h." };
+/* Rechter Winkel am Punkt s zwischen den Geraden mit den Steigungen m und −1/m */
+function winkelZeichen(add, P, s, m) { const p = P(...s), l = Math.hypot(1, m), a = [-26 / l, 26 * m / l], b = [-26 * m / l, -26 / l]; add(el("path", { d: `M${p[0] + a[0]} ${p[1] + a[1]}l${b[0]} ${b[1]}l${-a[0]} ${-a[1]}`, fill: "none", stroke: TX, "stroke-width": 4 })); add(el("circle", { cx: p[0] + (a[0] + b[0]) / 2, cy: p[1] + (a[1] + b[1]) / 2, r: 3.5, fill: TX })); }
+let drehTexte = ["?", "?"]; // so weit geht das gedrehte Dreieck nach unten und nach rechts
+function drehBild(t = 1e6) {
+  const w = weich(t, 700, 2200), r = w * Math.PI / 2;
+  koord($("r1"), { ...DR90, nach: (add, P) => {
+    const [ax, ay] = P(4, 3), q = QUADRAT, dreh = (x, y) => [ax + q * (x * Math.cos(r) + y * Math.sin(r)), ay - q * (y * Math.cos(r) - x * Math.sin(r))], s = { "stroke-width": 7 }, wort = (p, t, f, anker) => { const e = add(gross(p, t, "", anker)); e.style.fill = f; e.style.strokeWidth = "8px"; };
+    add(linie(P(2, -1), P(5.6, 6.2), { ...s, class: "gerade", stroke: GR })); add(linie(dreh(-2 / 1.118 * w - 1 * (1 - w), (-2 / 1.118 * w - 1 * (1 - w)) * 2), dreh(1.45, 2.9), { ...s, class: "gerade", stroke: BL }));
+    for (const [d, o] of [[(x, y) => P(4 + x, 3 + y), w ? .45 : 1], [dreh, 1]]) { add(linie(d(0, 0), d(1, 0), { ...s, stroke: TX, opacity: o })); add(linie(d(1, 0), d(1, 2), { ...s, stroke: LI, opacity: o })); }
+    wort(P(4.7, 3.3), "1", TX); wort(P(5.18, 4), "2", LI, "start"); wort(P(5.05, 5.75), "g", GR);
+    if (w > .3) wort(dreh(.8, 2.6), "h", BL);
+    if (w === 1) { wort(P(4.2, 2.32), drehTexte[0], TX, "start"); wort(P(5, 1.55), drehTexte[1], LI); winkelZeichen(add, P, [4, 3], 2); }
+    add(el("circle", { cx: ax, cy: ay, r: 11, fill: OR })); wort([ax - 16, ay + (w === 1 ? -44 : -30)], "A", OR, "end"); } });
+}
+kette($("a-recht1"), [
+  { frage: "Das gedrehte Dreieck beginnt auch bei A. Wie weit geht es von A aus nach unten, wie weit dann nach rechts?", bild: () => { drehTexte = ["?", "?"]; drehBild(); }, ok: "1 nach unten, 2 nach rechts.", felder: [
+    { vor: "nach unten:", wert: 1, auch: -1, fehler: [{ wert: 2, text: "Schau auf die schwarze Strecke. Beim Drehen bleibt sie gleich lang." }], sonst: "Zähl die Kästchen neben der schwarzen Strecke." },
+    { vor: "nach rechts:", wert: 2, fehler: [{ wert: 1, text: "Schau auf die lila Strecke. Beim Drehen bleibt sie gleich lang." }], sonst: "Zähl die Kästchen über der lila Strecke." }],
+    hilfen: ["Beim Drehen bleiben die Strecken gleich lang. Die schwarze war 1 lang, die lila 2.", "Die schwarze zeigt jetzt nach unten: 1. Die lila zeigt nach rechts: 2."] },
+  ein({ frage: "Wie groß ist die Steigung von h? Achte auf das Vorzeichen. Du darfst einen Bruch eintippen.", bild: () => { drehTexte = ["1", "2"]; drehBild(); }, tasten: TASTEN, vor: "m =", wert: -.5, ok: `h geht 1 nach unten und dabei 2 nach rechts: −1 : 2 = −${bruch(1, 2)}.`, fehler: [{ wert: .5, text: "Die Zahl stimmt. Aber h fällt: Nach rechts geht es nach unten. Was fehlt vor der Zahl?" }, { wert: -2, text: "Du hast andersherum geteilt. „Nach unten“ wird durch „nach rechts“ geteilt." }, { wert: 2, text: "2 ist die Steigung von g. h fällt aber und ist flacher." }], sonst: "Teile „nach unten“ durch „nach rechts“. Weil es nach unten geht, kommt ein Minus davor.", hilfen: ["Es geht 1 nach unten, also −1. Dabei geht es 2 nach rechts.", "−1 : 2 = −1/2. Du kannst auch −0,5 eintippen."] }),
+  ein({ frage: `g hat die Steigung 2, h hat die Steigung −${bruch(1, 2)}. Nimm beide miteinander mal. Was kommt heraus?`, tasten: TASTEN, wert: -1, ok: `2 · (−${bruch(1, 2)}) = −1. Beim Drehen um 90° werden „nach oben“ und „nach rechts“ vertauscht, und das Vorzeichen wechselt. Darum kommt immer −1 heraus. Nur bei einer waagrechten Geraden geht das nicht: Die Senkrechte dazu hat keine Steigung.`, fehler: [{ wert: 1, text: "Plus mal minus ergibt minus." }, { wert: 1.5, text: "Du hast zusammengezählt. Hier wird malgenommen." }, { wert: -4, text: "Du hast geteilt. Hier wird malgenommen." }], sonst: "Rechne 2 mal ein halb. Plus mal minus ergibt minus.", hilfen: ["2 mal ein halb ist 1.", "Plus mal minus ergibt minus: −1."], dann: () => { $("recht-formel").hidden = false; } })]);
+beimZeigen["recht-1"] = einmal(() => spiel($("r1"), 3000, drehBild));
+
+/* g grün mit Steigung m und Startwert t, danach läuft die Senkrechte h durch P */
+const senkEnde = (svg, o, m, t, mh, th, name) => { const s = (th - t) / (m - mh); spiel(svg, 2700, u => koord(svg, { ...o, wo: null, geraden: [...o.geraden, { m: mh, t: th, anteil: weich(u, 200, 1500), ...(u > 1700 && name ? { name } : {}) }], zeit: u, blink: [1900], start: [th, `t = ${zahl(th)}`], nach: (add, P) => { if (u > 1700) winkelZeichen(add, P, [s, m * s + t], m); } })); };
+koord($("r2"), { ausweichen: true, x: [-1, 8], y: [-1, 7], zy: QUADRAT, geraden: [{ m: -2, t: 6, farbe: GR, name: ["g", 2.5, 34, 0] }, { m: .5, t: 3, name: ["h", 7, 0, -34] }], punkte: [[4, 5, "P(4|5)"]], start: [3, "t"], nach: (add, P) => winkelZeichen(add, P, [1.2, 3.6], -2), titel: "Die fallende Gerade g mit der Steigung −2 und die steigende Gerade h durch P(4|5). Sie treffen sich im rechten Winkel." });
+$("heft-3").innerHTML = heftFest([["Lies die Steigung von g ab. Sie heißt m₁.", "m₁ = −2"], ["h steht senkrecht auf g. Beide Steigungen malgenommen ergeben −1.", `−2 · m₂ = −1 ${um(": (−2)")}`], ["Teile durch −2. Minus geteilt durch minus ergibt plus.", `m₂ = (−1) : (−2) = ${bruch(1, 2)}`], ["Jetzt geht es weiter wie immer. Setz die Steigung von h ein.", `y = ${bruch(1, 2)}x + t`], ["Setz P ein: x = 4 und y = 5.", `5 = ${bruch(1, 2)} · 4 + t`], ["Die Hälfte von 4 ist 2.", "5 = 2 + t"], [gl + "minus 2.", "3 = t"], ["Schreib die Gleichung von h auf.", `y = ${bruch(1, 2)}x + 3`]]);
+/* Schritt „Steigung der Senkrechten“: g hat die Steigung z1/n1 und den Startwert t1, h die Steigung z/n */
+const schrittSenk = (z1, n1, t1, z, n, bild) => { const m = z1 / n1, h = z / n; return ein({ frage: `h steht senkrecht auf g. Wie groß ist die Steigung ${m2} von h?${n > 1 ? " Tipp sie als Bruch ein." : ""}`, bild, tasten: TASTEN, vor: "m₂ =", wert: h, tol: .0004, ...(n > 1 ? { auch: rund(h, 3), gerundet: Math.abs(h - rund(h, 3)) > 1e-6 ? GERUNDET : undefined } : {}),
+  ok: `${nw(`m₁ = ${frei(z1, n1)}`)}, ${nw(`m₂ = ${frei(z, n)}`)}. Probe: ${nw(`${frei(z1, n1)} · ${z < 0 ? `(${frei(z, n)})` : frei(z, n)} = −1`)}.`,
+  fehler: sauber([{ wert: m, text: "Das ist die Steigung von g. Dann wäre h parallel zu g." }, { wert: -h, text: `Der Bruch stimmt, das Vorzeichen nicht. ${m > 0 ? "g steigt, also muss h fallen." : "g fällt, also muss h steigen."}` }, { wert: -m, text: "Du hast nur das Vorzeichen gewechselt. Dreh auch den Bruch um." }, { wert: t1, text: "Das ist der Startwert von g. Die Steigung steht vor dem x." }, { wert: h, tol: .04, text: "Das ist schon nah dran, aber stark gerundet. Tipp die Steigung als Bruch ein." }].filter(f => Math.abs(f.wert - h) > .001 || f.tol), 1e9), sonst: `Beide Steigungen malgenommen müssen −1 ergeben.`,
+  hilfen: [`g hat die Steigung ${frei(z1, n1)}. Gesucht ist die Zahl, die damit malgenommen −1 ergibt.`, `Bruch umdrehen: Aus ${bruch(Math.abs(z1), n1)} wird ${bruch(n1, Math.abs(z1))}.`, `Vorzeichen wechseln: ${nw(`m₂ = ${frei(z, n)}`)}.${n > 1 ? ` Tipp ${text1(z, n)} ein.` : ""}`] }); };
+const R3 = { ausweichen: true, x: [-1, 8], y: [-2, 6], zy: QUADRAT, geraden: [{ m: 3, t: -1, farbe: GR, name: ["g", 2, 34, 8] }], still: [{ m: -1 / 3, t: 3 }], punkte: [[6, 1, "P(6|1)"]], titel: "Die steile Gerade g mit y = 3x − 1 und rechts davon der Punkt P(6|1)." };
+kette($("a-recht3"), [schrittSenk(3, 1, -1, -1, 3, () => koord($("r3"), R3)),
+  { ...schrittT(-1, 3, 3, [6, 1], "P", () => koord($("r3"), { ...R3, wo: "t = ?" }), { frage: `h hat die Form ${glT(-1, 3)} und geht durch P(6|1). Wie groß ist t?`, andere: [{ wert: -1, text: "In 1 = −2 + t rechnest du auf beiden Seiten der Gleichung plus 2, nicht minus 2." }] }), tasten: TASTEN, dann: () => senkEnde($("r3"), R3, 3, -1, -1 / 3, 3, ["h", 4, 0, -32]) }]);
 
 /* ---------- 9 Erwisch ihn, Ende ---------- */
 const E1 = { x: [0, 5], y: [0, 12], zy: 42, still: [{ m: 3, t: 1 }], punkte: [[1, 4, "A(1|4)"], [3, 10, "B(3|10)"]], titel: "Zwei Punkte A(1|4) und B(3|10)." };

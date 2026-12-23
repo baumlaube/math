@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/lektion.css?v=e77ad2ff5f">
-<link rel="stylesheet" href="../assets/bruchgleichungen.css?v=bd490a087a">
+<link rel="stylesheet" href="../assets/bruchgleichungen.css?v=3afa34f957">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Das Unbekannte","item":"https://mathe.herrseibert.de/unbekannte/"},{"@type":"ListItem","position":3,"name":"Gleichungen mit Brüchen","item":"https://mathe.herrseibert.de/bruchgleichungen/"}]}</script>
 <!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Gleichungen mit Brüchen","alternateName":"Was tun, wenn x unter dem Bruchstrich steht?","description":"Bruchgleichungen verstehen: x aus dem Nenner holen, mit dem Hauptnenner malnehmen, verbotene Zahlen erkennen, Probe machen. Mit Übungen und Lösungen, kostenlos.","url":"https://mathe.herrseibert.de/bruchgleichungen/","image":"https://mathe.herrseibert.de/assets/teilen/bruchgleichungen.jpg?v=b85d449a","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT35M","about":{"@type":"Thing","name":"Gleichungen mit Brüchen"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 8 bis 10","typicalAgeRange":"13-16"}</script><!-- /suche -->
 </head>
@@ -149,6 +149,53 @@
 <p>In dieser Gleichung steht auf beiden Seiten x − 4 unten. Jemand rechnet so:</p><div class="tafel" id="heft-5"></div><p class="kern">Probe heißt: einsetzen und nachrechnen. Setz 4 für x in die erste Zeile ein.</p>
 <div id="a-schein"></div>
 </article>
+<article class="seite" id="def-1" data-aufgabe>
+<h2>Welche Zahlen sind verboten?</h2>
+<div class="rahmen"><svg id="z-def-1" role="img" aria-label="6 durch x gleich 4 durch x minus 5. Darunter ein Zahlenstrahl. Welche zwei Zahlen sind für x verboten?"></svg></div>
+<p>Alle erlaubten Zahlen zusammen heißen <b>Definitionsmenge</b>, kurz D. In <span class="nowrap"><span class="bruch"><i>12</i><i><span class="x">x</span> − 3</i></span></span> ist nur die 3 verboten. Das schreibst du so:</p>
+<div class="merke satz"><p><span class="nowrap">D = <span class="mz">ℝ</span> \ {3}</span></p></div>
+<p><span class="mz">ℝ</span> steht für alle Zahlen auf dem Zahlenstrahl. Der Strich \ heißt „ohne“. Du liest: alle Zahlen ohne 3.</p>
+<p>In der Gleichung oben im Bild steht x zweimal unter einem Bruchstrich. Keiner der beiden Nenner darf 0 werden.</p>
+<div id="a-def"></div>
+</article>
+</section>
+
+<section data-titel="Mit x²" hidden>
+<article class="seite" id="quadrat-1" data-aufgabe>
+<h2>Mal x: Was passiert rechts?</h2>
+<div class="rahmen"><svg id="z-quadrat-1" role="img" aria-label="Eine Terrasse, 15 Quadratmeter groß, x Meter lang und x minus 2 Meter breit. Darüber die Gleichung 15 durch x gleich x minus 2."></svg></div>
+<p>Eine Terrasse ist 15 m² groß und x m lang. In der Breite misst sie 2 m weniger, also <span class="nowrap">x − 2</span>. Fläche geteilt durch Länge ist die Breite:</p><p class="kern"><span class="nowrap"><span class="bruch"><i>15</i><i><span class="x">x</span></i></span> = <span class="x">x</span> − 2</span></p>
+<div id="a-quadrat1"></div>
+</article>
+<article class="seite" id="quadrat-2" data-aufgabe>
+<h2>Zwei Nenner mit x: mal beide</h2>
+<div class="rahmen"><svg id="z-quadrat-2" role="img" aria-label="4 durch x plus 1 durch x minus 3 gleich 1. Jedes Glied wird mal x mal Klammer auf x minus 3 Klammer zu genommen. Was wird daraus?"></svg></div>
+<p>Du weißt schon: <span class="nowrap"><span class="bruch"><i>4</i><i><span class="x">x</span></i></span> · <span class="x">x</span> = 4</span>. „Geteilt durch x“ und „mal x“ heben sich auf.</p>
+<p>Hier stehen unten x und x − 3. Du suchst wieder einen Hauptnenner, in dem beide stecken. Nimm sie einfach miteinander mal:</p><p class="kern">Hauptnenner: <span class="nowrap"><span class="x">x</span> · (<span class="x">x</span> − 3)</span></p>
+<p>Nimm jedes Glied mal <span class="nowrap"><span class="x">x</span> · (<span class="x">x</span> − 3)</span>. 0 und 3 sind verboten.</p>
+<div id="a-quadrat2"></div>
+</article>
+<article class="seite" id="quadrat-3">
+<h2>So steht es im Heft: Bruchgleichung mit x²</h2>
+<div class="rahmen"><svg id="z-quadrat-3" role="img" aria-label="Die Gleichung 3 durch x plus 2 durch x minus 2 gleich 1. Gesucht ist x."></svg></div>
+<div class="tafel" id="heft-6"></div>
+<p>Jetzt kommt x² vor. Da hilft die <a href="../quadratische-gleichungen/#formel-1">Lösungsformel</a>. Dafür muss auf einer Seite 0 stehen:</p><p class="kern"><span class="nowrap">ax² + bx + c = 0</span></p><p class="kern"><span class="nowrap">x₁,₂ = <span class="bruch"><i>−b ± √<span class="ol">b² − 4ac</span></i><i>2a</i></span></span></p>
+<div class="tafel" id="heft-7"></div>
+<p>L heißt <b>Lösungsmenge</b>. In die Klammer kommen alle Lösungen, mit Strichpunkt getrennt. Gibt es keine, bleibt die Klammer leer: <span class="nowrap">L = { }</span>.</p>
+<p class="neben">Bei den quadratischen Gleichungen heißt auch b² − 4ac kurz D. Das ist etwas anderes als die Definitionsmenge.</p>
+</article>
+<article class="seite" id="quadrat-4" data-aufgabe>
+<h2>Jetzt du: Bruchgleichung mit x²</h2>
+<div class="rahmen"><svg id="z-quadrat-4" role="img" aria-label="Die Gleichung 4 durch x plus 3 durch x plus 3 gleich 1. Gesucht ist x."></svg></div>
+<p>Löse diese Gleichung auf Papier und tipp die Zwischenschritte ein:</p><p class="kern"><span class="nowrap"><span class="bruch"><i>4</i><i><span class="x">x</span></i></span> + <span class="bruch"><i>3</i><i><span class="x">x</span> + 3</i></span> = 1</span></p>
+<div id="a-quadrat4"></div>
+</article>
+<article class="seite" id="quadrat-5" data-aufgabe>
+<h2>Zwei gleiche Nenner</h2>
+<div class="rahmen"><svg id="z-quadrat-5" role="img" aria-label="Die Gleichung x² durch x minus 3 gleich x plus 6 durch x minus 3. Darunter ein Zahlenstrahl."></svg></div>
+<p>Löse diese Gleichung in drei Schritten. Beide Nenner sind gleich, darum ist der Hauptnenner einfach x − 3.</p><p class="kern"><span class="nowrap"><span class="bruch"><i><span class="x">x</span>²</i><i><span class="x">x</span> − 3</i></span> = <span class="bruch"><i><span class="x">x</span> + 6</i><i><span class="x">x</span> − 3</i></span></span></p>
+<div id="a-quadrat5"></div>
+</article>
 </section>
 
 <section data-titel="Im Alltag" hidden>
@@ -167,7 +214,7 @@
 <p id="ueb-gegeben"></p>
 <div id="a-ueben"></div>
 <p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
-<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button><button type="button" id="ueb-x2" data-symbol="shuffle">Aufgabe mit x²</button></div>
 </article>
 </section>
 
@@ -194,7 +241,7 @@
 <h2>Geschafft. x steht nicht mehr unten.</h2>
 <div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
 <p class="blase links" id="blase-ende" role="status" hidden></p>
-<ol class="weg"><li>Schau, für welche Zahl unten 0 herauskommt. Die ist für x verboten.</li><li>Nimm jedes Glied mal den Nenner, bei mehreren mal den Hauptnenner. Vergiss die Zahl ohne Bruch nicht.</li><li>Rechne x aus.</li><li>Mach die Probe in der Gleichung vom Anfang.</li></ol>
+<ol class="weg"><li>Schau, für welche Zahl unten 0 herauskommt. Die ist für x verboten.</li><li>Nimm jedes Glied mal den Nenner, bei mehreren mal den Hauptnenner. Vergiss die Zahl ohne Bruch nicht.</li><li>Rechne x aus. Kommt x² vor, bring alles auf eine Seite und nimm die Lösungsformel.</li><li>Streich verbotene Zahlen und mach die Probe in der Gleichung vom Anfang.</li></ol>
 <div class="merke satz"><p><span class="nowrap"><span class="bruch"><i>a</i><i><span class="x">x</span></i></span> = b</span></p><p><span class="nowrap">a = b · <span class="x">x</span></span></p></div>
 <p>Du hast zwei gleiche Brüche und suchst eine Zahl? Dann hilft auch: <a href="../verhaeltnisgleichungen/">Verhältnisgleichungen</a></p>
 <p class="neben"><a href="../unbekannte/">Zurück zu Das Unbekannte</a></p>
@@ -212,6 +259,8 @@
 <p>Nimm jeden Teil mal den Hauptnenner. Bei x/2 + x/5 = 14 ist das 10. Dann steht da 5x + 2x = 140, also 7x = 140 und x = 20. <a href="#nenner-3">Schritt für Schritt</a></p>
 <h3>Kann eine Bruchgleichung keine Lösung haben?</h3>
 <p>Ja. Manchmal kommt beim Rechnen genau die Zahl heraus, die unter dem Bruchstrich 0 ergibt und darum verboten ist. Deshalb setzt du dein Ergebnis zur Probe in die erste Zeile ein. <a href="#verbot-2">Schritt für Schritt</a></p>
+<h3>Wie löst man eine Bruchgleichung, in der x² vorkommt?</h3>
+<p>Nimm jedes Glied mal den Hauptnenner, löse die Klammern auf und bring alles auf eine Seite. Dann hilft die Lösungsformel. Zum Schluss streichst du verbotene Zahlen. <a href="#quadrat-3">Schritt für Schritt</a></p>
 </details><!-- /fragen -->
 <p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
 <noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
@@ -221,6 +270,6 @@
 <script src="../assets/figuren.js?v=b357c52ff3"></script>
 <script src="../assets/professor.js?v=19cbcdf11b"></script>
 <script src="../assets/bewegung.js?v=88708ae0c8"></script>
-<script src="../assets/bruchgleichungen.js?v=6c4e4b2555"></script>
+<script src="../assets/bruchgleichungen.js?v=d05951913d"></script>
 </body>
 </html>

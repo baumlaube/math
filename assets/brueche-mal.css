@@ -1,0 +1,37 @@
+/* Lektion Brüche mal und geteilt. Zähler und gefärbte Teile orange, Nenner und Schnitte blau. Die Rechtecke sind gelb, damit Orange dort nur den Zähler meint. */
+:root{--farbe:#f3a45c;--feld:#f6d860}
+@media (prefers-color-scheme:dark){:root{--farbe:#b86a28;--feld:#7d6a1c}}
+.hell{--farbe:#f3a45c;--feld:#f6d860;--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--gut:#1d6b34;--linie:#d9d2c5;--leise:#625d55}
+svg.hell{background:#fff}
+.bruch{line-height:1.2;margin:.08em .1em;white-space:nowrap}
+.bruch i{padding:0 .2em}
+h1 .bruch,h2 .bruch{font-size:.85em}
+.ganze{margin-right:-.02em}
+.merke .bruch{margin:.2rem .1rem}
+.auswahl .bruch,#zeilen .bruch,.reihen .bruch{margin:.1rem .12rem}
+.heft b,.nowrap{white-space:nowrap}
+@media (max-width:400px){.heft>li>b{font-size:1.2rem}}
+/* Bruch eintippen: zwei Felder, dazwischen der Bruchstrich */
+.bruchfeld{display:inline-grid;gap:.3rem}
+.bruchfeld input{width:5rem;text-align:center}
+.bruchfeld hr{width:100%;border:0;border-top:3px solid var(--text);margin:0}
+/* Schätzen: je Zeile zwei Knöpfe */
+.reihen{list-style:none;margin:0;padding:0}
+.reihen li{padding:.6rem 0}.reihen li+li{border-top:1px solid var(--linie)}
+.reihen div{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.reihen button{font-size:1.3rem}
+.reihen .stimmt{border-color:var(--gut);background:var(--gutbg)}
+.reihen small{display:block;font-size:1rem;margin-top:.35rem}
+.auftrag{display:block;font-size:1.2rem}
+.blase small{display:block;font-size:.9rem;font-weight:400}
+/* Erste Seite: Die Tafel und „Überspringen“ stehen unter dem Bild, das Endbild bleibt frei */
+#fass-1 .zwischen{position:static;background:#1c1a17}
+#fass-1 .zwischen strong{margin:.2rem 0}
+#fass-1 .pfeil{top:auto;bottom:.5rem;right:.4rem}
+#fass-1 .pfeil.nur-film,#fass-1 .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#fass-1:not(.film) .ecke{left:auto;right:.3rem}
+#film-blase{width:100%}
+/* Der Wiederholknopf sitzt unten rechts, dort ist in allen Bildern Platz. Am Ende steht dort der Professor. */
+.seite:not(.film):not(#fass-1):not(#ende) .ecke{top:auto!important;bottom:.3rem}
+@media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding:.3rem .25rem;font-size:.92rem}}
+.reihen b{display:block;font-size:1.35rem;margin-bottom:.4rem}

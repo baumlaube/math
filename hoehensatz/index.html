@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Höhensatz und Kathetensatz einfach erklärt</title>
+<meta name="description" content="Höhensatz und Kathetensatz verstehen: Warum h² = p · q ist, welcher Abschnitt zu welcher Kathete gehört und welcher Satz wann passt. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/hoehensatz/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Höhensatz und Kathetensatz: Wie lang muss die Stütze sein?">
+<meta property="og:description" content="Höhensatz und Kathetensatz verstehen: Warum h² = p · q ist, welcher Abschnitt zu welcher Kathete gehört und welcher Satz wann passt. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/hoehensatz/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/hoehensatz.jpg?v=be1236dc">
+<meta property="og:image:alt" content="Wie lang muss die Stütze unter dem Dach sein? Szene mit Professor Daumen aus der Lektion Höhensatz und Kathetensatz.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="../assets/lektion.css?v=e77ad2ff5f">
+<link rel="stylesheet" href="../assets/hoehensatz.css?v=6527bfdc64">
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Höhensatz und Kathetensatz","alternateName":"Wie lang muss die Stütze unter dem Dach sein?","description":"Höhensatz und Kathetensatz verstehen: Warum h² = p · q ist, welcher Abschnitt zu welcher Kathete gehört und welcher Satz wann passt. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/hoehensatz/","image":"https://mathe.herrseibert.de/assets/teilen/hoehensatz.jpg?v=be1236dc","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT45M","about":{"@type":"Thing","name":"Höhensatz und Kathetensatz"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 10","typicalAgeRange":"15-16"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Höhensatz und Kathetensatz</a></li><li aria-current="page" id="pfad-hier">Die Stütze</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Die Stütze" hidden>
+<article class="seite film" id="stuetze-1" data-aufgabe>
+<h1>Wie lang muss die Stütze unter dem Dach sein?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="d1" class="nur-stab" role="img" aria-label="Ein Dach steht auf einer langen Stütze hoch über dem Boden. Der Regen weht darunter hinein. Am Boden sind es links von der Stütze 2 Meter, rechts 4,5 Meter. Oben am Dach ist ein rechter Winkel."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>2&nbsp;m + 4,5&nbsp;m = 6,5&nbsp;m: Das ist die Rechnung vom Professor. Sie ist falsch, das Dach hängt in der Luft.<strong>Wie lang muss die Stütze sein?</strong>Gleich findest du es heraus.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Das Dach soll am Boden stehen, dann bleibt es darunter trocken. Unter die Spitze kommt eine Stütze. Mit der roten Kurbel macht man sie länger.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Kurble zurück, bis das Dach am Boden steht und die Stütze genau darunter passt.</p>
+<label class="regler nur-stab"><span class="neben">Kurbel: links kürzer, rechts länger</span><input type="range" id="kurbel" min="1.2" max="6.5" step="0.1" value="6.5"></label>
+<p class="meldung nur-stab" id="kurbel-text" role="status"></p>
+<p class="nur-stab">Der Professor hat 2&nbsp;m + 4,5&nbsp;m = 6,5&nbsp;m gerechnet. Das ist falsch. Jetzt hebt die Stütze das ganze Dach in die Luft, und er wird nass.</p>
+</article>
+</section>
+
+<section data-titel="Drei Dreiecke" hidden>
+<article class="seite" id="teile-1" data-aufgabe>
+<h2>Jedes Stück bekommt einen Namen</h2>
+<div class="rahmen"><svg id="t1" role="img" aria-label="Ein rechtwinkliges Dreieck mit den Katheten a und b und der Hypotenuse c. Eine Linie h geht vom rechten Winkel senkrecht zur Hypotenuse und teilt sie in Stück 1 und Stück 2. Stück 1 liegt links an der Seite b, Stück 2 rechts an der Seite a."></svg></div>
+<p>Das Dach und der Boden bilden ein rechtwinkliges Dreieck. Die beiden Seiten am rechten Winkel sind die Katheten <b class="t1">a</b> und <b class="t2">b</b>. Die Stütze ist die Höhe <b class="th">h</b>. Sie beginnt am rechten Winkel und trifft die Hypotenuse <b class="t3">c</b> senkrecht.</p>
+<p>Dabei teilt sie c in zwei Stücke, die Hypotenusenabschnitte. Jeder Abschnitt berührt eine Kathete:</p>
+<p class="kern"><span class="t1">p liegt an a</span>, <span class="t2">q liegt an b</span>.</p>
+<div id="a-t1"></div>
+</article>
+<article class="seite" id="teile-2" data-aufgabe>
+<h2>Wie groß ist der Winkel oben im linken Dreieck?</h2>
+<div class="rahmen"><svg id="t2" role="img" aria-label="Ein rechtwinkliges Dreieck A B C, der rechte Winkel ist bei C. Die Höhe von C trifft die Seite A B bei H. Bei A sind es 55 Grad. Gesucht ist im linken Dreieck A H C der Winkel bei C."></svg></div>
+<p>Die Höhe teilt das Dreieck ABC in zwei kleine Dreiecke. Das linke heißt AHC. Bei H ist ein rechter Winkel. Alle drei Winkel in einem Dreieck sind zusammen 180°.</p>
+<div id="a-t2"></div>
+</article>
+<article class="seite" id="teile-3" data-aufgabe>
+<h2>Wir drehen das linke Dreieck.</h2>
+<div class="rahmen"><svg id="t3" role="img" aria-label="Ein rechtwinkliges Dreieck, von der Höhe h in zwei kleine Dreiecke geteilt. Links liegt q unten, rechts liegt p unten. Der Drehpunkt H ist dort, wo die Höhe die Hypotenuse trifft. Rechts außen liegt die Seite a. Ein Pfeil zeigt die Drehung nach rechts."></svg></div>
+<p>Gleiche Farbe am Bogen heißt gleicher Winkel. Beide Dreiecke haben dieselben Winkel, also sind sie ähnlich: gleiche Form, nur verschieden groß.</p>
+<p>Wir drehen das linke um den Punkt H, eine Vierteldrehung nach rechts, wie der Pfeil zeigt.</p>
+<div id="a-t3"></div>
+</article>
+<article class="seite" id="teile-4" data-aufgabe>
+<h2>Wie lang ist p?</h2>
+<div class="rahmen"><svg id="t4" role="img" aria-label="Zwei rechtwinklige Dreiecke in derselben Lage. Das kleine ist 4 Zentimeter hoch, das ist q, und 6 Zentimeter breit, das ist h. Das große ist 6 Zentimeter hoch, das ist h, und unbekannt breit, das ist p."></svg></div>
+<p>Hier stehen die beiden kleinen Dreiecke nebeneinander. Das linke ist schon gedreht. Die Höhe h gehört zu beiden, darum kommen die 6&nbsp;cm zweimal vor.</p>
+<p><b>Ähnlich heißt:</b> Du nimmst alle Seiten vom kleinen Dreieck mit derselben Zahl mal und bekommst die Seiten vom großen. Mehr dazu steht in <a href="../aehnlichkeit/">Vergrößern und Ähnlichkeit</a>.</p>
+<div id="a-t4-1"></div>
+<div id="a-t4-2" hidden></div>
+</article>
+</section>
+
+<section data-titel="Höhensatz" hidden>
+<article class="seite" id="hoehe-1" data-aufgabe>
+<h2>Wie viele Kästchen hat das Rechteck?</h2>
+<div class="rahmen"><svg id="h1" role="img" aria-label="Oben das Dreieck mit der Höhe h gleich 6, dem Abschnitt p gleich 9 und dem Abschnitt q gleich 4. Darunter ein Quadrat mit der Seite h und ein Rechteck mit den Seiten p und q. Die Zahl der Kästchen im Rechteck ist gesucht."></svg></div>
+<p>Unten links liegt ein Quadrat. Seine Seite ist so lang wie die Höhe h. Rechts daneben liegt ein Rechteck. Seine Seiten sind so lang wie die beiden Abschnitte p und q.</p>
+<div id="a-h1"></div>
+</article>
+<article class="seite" id="hoehe-2">
+<h2>Der Höhensatz</h2>
+<div class="rahmen"><svg id="h2" role="img" aria-label="Oben das Dreieck mit h gleich 6, p gleich 9 und q gleich 4. Darunter das Quadrat mit der Seite h und das Rechteck mit den Seiten p und q. Beide haben 36 Kästchen."></svg></div>
+<div class="merke satz"><p><span class="th">h²</span> = <span class="t1">p</span>&nbsp;·&nbsp;<span class="t2">q</span></p></div>
+<p>Das Quadrat an h hat 6&nbsp;·&nbsp;6 = 36 Kästchen. Das Rechteck aus p und q hat 9&nbsp;·&nbsp;4 = 36 Kästchen. Beide sind gleich groß, und zwar in jedem rechtwinkligen Dreieck.</p>
+<h3>Warum gilt das immer?</h3><div id="warum-h"></div>
+<p class="kern">So steht es im Heft: h gesucht</p>
+<div class="tafel"><svg id="h2h" role="img" aria-label="Rechtwinkliges Dreieck mit den Hypotenusenabschnitten p gleich 16 Zentimeter und q gleich 4 Zentimeter. Die Höhe h ist gesucht."></svg><div id="heft-1"></div></div>
+</article>
+<article class="seite" id="hoehe-3" data-aufgabe>
+<h2>Jetzt du: Rechne mit dem Höhensatz.</h2>
+<div class="rahmen"><svg id="h3" role="img" aria-label="Rechtwinkliges Dreieck mit der Höhe h und den Hypotenusenabschnitten 5 Zentimeter und 20 Zentimeter. Die Höhe h ist gesucht."></svg></div>
+<p class="kern"><span class="th">h²</span> = <span class="t1">p</span>&nbsp;·&nbsp;<span class="t2">q</span></p>
+<p id="h3-text">Zwei Aufgaben: Zuerst ist die Höhe h gesucht, danach ein Abschnitt.</p>
+<div id="a-h3-1"></div>
+<div id="a-h3-2" hidden></div>
+<div id="a-r1-1"></div>
+<div id="a-r1-2" hidden></div>
+</article>
+</section>
+
+<section data-titel="Kathetensatz" hidden>
+<article class="seite" id="kathete-1" data-aufgabe>
+<h2>Ist auch das ganze Dreieck ähnlich?</h2>
+<div class="rahmen"><svg id="k1" role="img" aria-label="Ein großes rechtwinkliges Dreieck. Die Hypotenuse c ist 12 Zentimeter lang, die Kathete a 6 Zentimeter. Das rechte kleine Dreieck darin ist farbig. Seine längste Seite ist a, seine Seite p ist gesucht."></svg></div>
+<p>Auch das <b class="t3">ganze Dreieck</b> hat dieselben Winkel wie seine beiden Teile. Also ist es ihnen ähnlich. Wir vergleichen es mit dem <b class="t1">orangen</b>. Diese Seiten gehören zusammen:</p>
+<p>Längste Seite: im ganzen Dreieck <b class="t3">c</b>, im orangen <b class="t1">a</b>.<br>Kürzeste Seite: im ganzen Dreieck <b class="t1">a</b>, im orangen <b class="t1">p</b>.</p>
+<div id="a-k1"></div>
+</article>
+<article class="seite" id="kathete-2">
+<h2>Der Kathetensatz</h2>
+<div class="rahmen mit-ecke"><svg id="k2" role="img" aria-label="Oben das Dreieck mit den Katheten a gleich 6 und b, den Abschnitten p gleich 3 und q gleich 9 und der Hypotenuse c gleich 12. Darunter ein Quadrat mit der Seite a, es hat 36 Kästchen, und ein Rechteck mit den Seiten c und p, es hat auch 36 Kästchen."></svg></div>
+<p>Das Quadrat an a ist so groß wie das Rechteck aus c und p: 6&nbsp;·&nbsp;6 = 12&nbsp;·&nbsp;3. Auf der anderen Seite geht es genauso, mit b und q.</p>
+<div class="merke satz"><p><span class="t1">a²</span> = <span class="t3">c</span>&nbsp;·&nbsp;<span class="t1">p</span></p><p><span class="t2">b²</span> = <span class="t3">c</span>&nbsp;·&nbsp;<span class="t2">q</span></p></div>
+<p class="kern">Nimm immer den Abschnitt, der die Kathete berührt. Und c ist die ganze Hypotenuse.</p>
+<h3>Warum gilt das immer?</h3><div id="warum-k"></div>
+</article>
+<article class="seite" id="kathete-3">
+<h2>So steht es im Heft: Kathete gesucht</h2>
+<div class="rahmen"><svg id="k3" role="img" aria-label="Rechtwinkliges Dreieck. Die Hypotenuse c ist 18 Zentimeter lang. Der Abschnitt p an der Kathete a ist 8 Zentimeter lang. Die Kathete a ist gesucht."></svg></div>
+<div class="tafel" id="heft-2"></div>
+</article>
+<article class="seite" id="kathete-4" data-aufgabe>
+<h2>Wie lang ist die Kathete a?</h2>
+<div class="rahmen"><svg id="k4" role="img" aria-label="Rechtwinkliges Dreieck. Der Abschnitt p an der Kathete a ist 5 Zentimeter lang, der Abschnitt q an der Kathete b ist 15 Zentimeter lang. Die Kathete a ist gesucht."></svg></div>
+<p class="kern"><span class="t1">a²</span> = <span class="t3">c</span>&nbsp;·&nbsp;<span class="t1">p</span></p>
+<p>Diesmal steht c nicht dabei.</p>
+<div id="a-k4-1"></div>
+<div id="a-k4-2" hidden></div>
+<div id="a-k4-3" hidden></div>
+</article>
+<article class="seite" id="rueck" data-aufgabe>
+<h2>Rückwärts: Wie lang ist die Hypotenuse?</h2>
+<div class="rahmen"><svg id="r1" role="img" aria-label="Rechtwinkliges Dreieck. Die Kathete b ist 15 Zentimeter lang, der Abschnitt q an b ist 9 Zentimeter lang. Die ganze Hypotenuse c ist gesucht."></svg></div>
+<p class="kern"><span class="t2">b²</span> = <span class="t3">c</span>&nbsp;·&nbsp;<span class="t2">q</span></p>
+<div id="a-r2-1"></div>
+<div id="a-r2-2" hidden></div>
+</article>
+</section>
+
+<section data-titel="Anwenden" hidden>
+<article class="seite" id="wahl-1" data-aufgabe>
+<h2>Welcher Satz passt?</h2>
+<div class="rahmen"><svg id="w1" role="img" aria-label="Rechtwinkliges Dreieck mit Höhe. Zwei Längen sind bekannt, eine ist gesucht."></svg></div>
+<p>Alle vier Gleichungen stimmen. Aber nur mit einer bist du in einem Schritt fertig.</p>
+<p><b>Achtung:</b> Die Dreiecke liegen ab jetzt auch gedreht. p kann also auch links sein. Es bleibt dabei: p berührt a, q berührt b.</p>
+<div id="a-w1"></div>
+</article>
+<article class="seite" id="buchstaben" data-aufgabe>
+<h2>Und wenn die Buchstaben anders stehen?</h2>
+<div class="rahmen"><svg id="b1" role="img" aria-label="Rechtwinkliges Dreieck. Die Höhe auf der längsten Seite heißt hier c. Sie teilt die längste Seite in zwei Stücke: a ist 4 Zentimeter, b ist 9 Zentimeter lang."></svg></div>
+<p>Auf Aufgabenblättern sind die Strecken manchmal anders beschriftet als in der Formelsammlung. So wie hier. Dann zählt nicht der Buchstabe, sondern die Lage.</p>
+<div id="a-b1"></div>
+</article>
+<article class="seite" id="gleichungen" data-aufgabe>
+<h2>Stimmt die Gleichung?</h2>
+<div class="rahmen"><svg id="g1" role="img" aria-label="Rechtwinkliges Dreieck mit fremden Buchstaben. Die Katheten heißen e und f, die Hypotenuse g. Die Höhe k teilt g in m und n. m liegt an e, n liegt an f."></svg></div>
+<p>In diesem Dreieck kommt kein Buchstabe aus der Formelsammlung vor. Geh nach der Lage.</p>
+<div id="a-g1"></div>
+</article>
+<article class="seite" id="halbkreis" data-aufgabe>
+<h2>Welche Fläche hat das Dreieck im Halbkreis?</h2>
+<div class="rahmen"><svg id="m1" role="img" aria-label="Ein Halbkreis über der Strecke A B mit Mittelpunkt M. Von M bis B sind es 5 Zentimeter. Der Punkt C liegt auf dem Halbkreis. Die Höhe von C trifft A B bei H. Von H bis B sind es 2 Zentimeter."></svg></div>
+<p>Über der Strecke AB liegt ein Halbkreis, C liegt auf dem Bogen. Dann ist bei C immer ein rechter Winkel. Das heißt Satz des Thales.</p>
+<p class="kern">Gesucht ist die Fläche vom Dreieck ABC.</p>
+<p>Fläche vom Dreieck = Grundseite&nbsp;·&nbsp;Höhe : 2</p>
+<div id="a-m1-1"></div>
+<div id="a-m1-2" hidden></div>
+<div id="a-m1-3" hidden></div>
+<div id="a-m1-4" hidden></div>
+</article>
+<article class="seite" id="alltag" data-aufgabe>
+<h2>Wie lang ist das Klettergerüst am Boden?</h2>
+<div class="rahmen"><svg id="p1" role="img" aria-label="Ein Klettergerüst von der Seite. Links eine 3 Meter lange Leiter, rechts eine Rutsche. Beide treffen sich oben im rechten Winkel. In der Mitte steht ein Pfosten. Von der Leiter bis zum Pfosten sind es am Boden 1,8 Meter. Gesucht ist die Länge am Boden vom Fuß der Leiter bis zum Ende der Rutsche."></svg></div>
+<p>Leiter und Rutsche treffen sich oben im rechten Winkel. Von dort geht ein Pfosten senkrecht zum Boden.</p>
+<p>Gesucht ist die Länge am Boden: vom Fuß der Leiter bis zum Ende der Rutsche. Wir nennen sie kurz „Boden“.</p>
+<div id="a-p1-1"></div>
+<div id="a-p1-2" hidden></div>
+<div id="a-p1-3" hidden></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s1" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Das Dach hängt auf einer 6,5 Meter langen Stütze in der Luft. Oben ist ein rechter Winkel. Links von der Stütze sind es am Boden 2 Meter, rechts 4,5 Meter."></svg></div>
+<p>Mit dieser Rechnung kam der Professor auf 6,5&nbsp;m. Darum hängt sein Dach in der Luft.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<p>Das Dach soll am Boden stehen. Dann gilt:</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie lang muss die Stütze wirklich sein?</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Das Dach hängt noch auf der falschen, 6,5 Meter langen Stütze in der Luft. Links von der Stütze sind es am Boden 2 Meter, rechts 4,5 Meter. Die richtige Länge ist gesucht."></svg></div>
+<p>Der Professor hat 6,5&nbsp;m ausgerechnet. Das ist falsch, das Dach hängt in der Luft. Es soll am Boden stehen. Dann ist die Stütze die Höhe h im Dreieck aus Dach und Boden.</p>
+<div id="a-e2-1"></div>
+<div id="a-e2-2" hidden></div>
+</article>
+<article class="seite" id="ende">
+<h2>Geschafft. Das Dach steht am Boden.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p class="kern">Such zuerst den rechten Winkel, dann die Höhe, dann die beiden Abschnitte. Geh nach der Lage, nicht nach dem Buchstaben.</p>
+<div class="rahmen"><svg id="z1" role="img" aria-label="Rechtwinkliges Dreieck mit den Katheten a und b, der Hypotenuse c, der Höhe h und den Abschnitten p an a und q an b."></svg></div>
+<div class="merke satz"><p><span class="th">h²</span> = <span class="t1">p</span>&nbsp;·&nbsp;<span class="t2">q</span></p><p><span class="t1">a²</span> = <span class="t3">c</span>&nbsp;·&nbsp;<span class="t1">p</span></p><p><span class="t2">b²</span> = <span class="t3">c</span>&nbsp;·&nbsp;<span class="t2">q</span></p></div>
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</article>
+</section>
+
+<!-- fragen --><p class="pruefung">Kam in der Abschlussprüfung dran: <a href="../pruefung-mittelschule/">Mittelschule</a></p><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Was sagt der Höhensatz?</h3>
+<p>h² = p · q. Das Quadrat an der Höhe ist so groß wie das Rechteck aus den beiden Hypotenusenabschnitten. Das gilt nur im rechtwinkligen Dreieck. <a href="#hoehe-2">Schritt für Schritt</a></p>
+<h3>Was sagt der Kathetensatz?</h3>
+<p>a² = c · p und b² = c · q. Du nimmst die ganze Hypotenuse mal den Abschnitt, der die Kathete berührt. <a href="#kathete-2">Schritt für Schritt</a></p>
+<h3>Welcher Hypotenusenabschnitt ist p und welcher q?</h3>
+<p>p berührt die Kathete a, q berührt die Kathete b. Wo links und rechts ist, spielt keine Rolle. <a href="#teile-1">Schritt für Schritt</a></p>
+<h3>Wie berechnet man die Höhe im rechtwinkligen Dreieck?</h3>
+<p>Sind beide Abschnitte bekannt, nimm den Höhensatz. Für p = 20 cm und q = 5 cm ist h² = 100, also h = 10 cm. <a href="#hoehe-3">Schritt für Schritt</a></p>
+<h3>Wann nimmt man Höhensatz, Kathetensatz oder Pythagoras?</h3>
+<p>Such die Gleichung, in der die gesuchte und zwei bekannte Strecken vorkommen. Bei p, q und h ist das der Höhensatz. <a href="#wahl-1">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=d8f5d74f94"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=19cbcdf11b"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/hoehensatz.js?v=968fc5a329"></script>
+</body>
+</html>

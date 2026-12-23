@@ -17,3 +17,17 @@
 /* Kleines Boot zum Einstellen: Oben steht der Preis, die Knöpfe kommen in den freien Himmel darunter */
 #boot-1:not(.film) .ecke{top:34%}
 #boot-1:not(.film) .pfeil{top:34%}
+
+/* Definitionsmenge und Lösungsmenge: ℝ fehlt in manchen Schriften */
+.mz{font-family:"DejaVu Sans","Cambria Math","STIX Two Math",sans-serif}
+.merke.satz p{white-space:nowrap}
+/* Mehrere Schritte und Eingabe mit eigenen Tasten, wie bei den quadratischen Gleichungen */
+.aufgabe .schon{display:block;font-size:1.125rem;font-weight:400;background:var(--gutbg);border-radius:.6rem;padding:.5rem .8rem;margin-bottom:.7rem}
+.tasten{display:flex;gap:.4rem}
+.tasten button{min-width:2.9rem;padding:.3rem .7rem;font-size:1.25rem;font-weight:700}
+.eingabe .breit{width:10rem}
+.eingabe .hinweis-klein{flex-basis:100%;font-size:1rem;color:var(--leise)}
+.gefunden{flex-basis:100%;font-weight:700;color:var(--gut)}
+#heft-7 .heft{counter-reset:s 4}
+:is(#heft-6,#heft-7) .um{margin-left:.6rem}
+@media (max-width:420px){:is(#heft-6,#heft-7) .heft>li>b{font-size:1.15rem}#a-quadrat4 .auswahl button,#a-quadrat2 .auswahl button{padding-inline:.5rem}}

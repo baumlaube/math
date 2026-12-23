@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brüche malnehmen und teilen: Warum ist 6 : ½ gleich 12?</title>
+<meta name="description" content="Brüche malnehmen und teilen: Teil vom Teil am Bild, vorher kürzen, Kehrwert verstehen, gemischte Zahlen. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/brueche-mal/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Brüche mal und geteilt: Warum ist 6 : ½ gleich 12?">
+<meta property="og:description" content="Brüche malnehmen und teilen: Teil vom Teil am Bild, vorher kürzen, Kehrwert verstehen, gemischte Zahlen. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/brueche-mal/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/brueche-mal.jpg?v=e1c66ca6">
+<meta property="og:image:alt" content="Wie viele Flaschen braucht er? Szene mit Professor Daumen aus der Lektion Brüche mal und geteilt.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=e77ad2ff5f">
+<link rel="stylesheet" href="../assets/brueche-mal.css?v=a7945cd23c">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Teile vom Ganzen","item":"https://mathe.herrseibert.de/teile/"},{"@type":"ListItem","position":3,"name":"Brüche mal und geteilt","item":"https://mathe.herrseibert.de/brueche-mal/"}]}</script>
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Brüche mal und geteilt","alternateName":"Wie viele Flaschen braucht er?","description":"Brüche malnehmen und teilen: Teil vom Teil am Bild, vorher kürzen, Kehrwert verstehen, gemischte Zahlen. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/brueche-mal/","image":"https://mathe.herrseibert.de/assets/teilen/brueche-mal.jpg?v=e1c66ca6","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT45M","about":{"@type":"Thing","name":"Brüche mal und geteilt"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 6","typicalAgeRange":"11-12"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../teile/">Teile vom Ganzen</a></li><li><a href="./" id="pfad-lektion">Brüche mal und geteilt</a></li><li aria-current="page" id="pfad-hier">Fass</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Fass" hidden>
+<article class="seite film" id="fass-1" data-aufgabe>
+<h1>Wie viele Flaschen braucht er?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film hell" id="film-bild"></div>
+<svg id="k1" class="nur-stab hell" role="img" aria-label="Links ein Fass mit Apfelsaft, rechts leere und volle Flaschen. Mit dem Regler stellst du ein, wie viele Flaschen dastehen."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Seine Rechnung stimmt nicht: 3 Flaschen sind voll, der Saft läuft weiter.<strong>Wie viele Flaschen braucht er für das ganze Fass?</strong>Probier es gleich aus. Am Ende rechnest du es selbst aus.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Im Fass sind 6 Liter Apfelsaft. In jede Flasche passt 1/2 Liter. Der Professor rechnet 6 : 1/2 und denkt: „Geteilt, also wird es weniger.“ Er holt 3 Flaschen. Das stimmt nicht.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Stell so viele Flaschen hin, dass der ganze Saft hineinpasst und keine leer bleibt.</p>
+<label class="regler nur-stab"><span class="neben" id="flaschen-zahl">3 Flaschen</span><input type="range" id="flaschen" min="1" max="14" step="1" value="3" aria-label="Zahl der Flaschen"></label>
+<p class="meldung nur-stab" id="flaschen-text" role="status"></p>
+<p class="nur-stab">Im Fass sind 6 Liter Apfelsaft, in jede Flasche passt 1/2 Liter. Professor Daumen hat 6 : 1/2 gerechnet und gedacht: „Geteilt, also wird es weniger.“ Er hat nur 3 Flaschen geholt. Das war falsch. Dann ist der Griff vom Hahn abgebrochen, und der Saft lief weiter.</p>
+</article>
+</section>
+<section data-titel="Mehrmals" hidden>
+<article class="seite" id="mal-1" data-aufgabe>
+<h2>Wie lang sind 3 Stücke mit je 2/7 Meter?</h2>
+<div class="rahmen"><svg id="b1" role="img" aria-label="Drei gleich lange Stücke Band, jedes zwei Siebtel Meter lang. Darunter ein leerer Streifen, genau 1 Meter lang, in 7 gleiche Teile geteilt."></svg></div>
+<p>Du hast 3 gleich lange Stücke Band. Jedes ist 2/7 Meter lang. Du legst sie ohne Lücke aneinander. Das sind 3-mal 2/7 Meter, kurz 3 · 2/7.</p>
+<div id="a-b1"></div>
+</article>
+<article class="seite" id="mal-2" data-aufgabe>
+<h2>Wie viel Zucker brauchst du für 5 Kuchen?</h2>
+<div class="rahmen"><svg id="b2" role="img" aria-label="Fünf gleich große Becher. In jedem ist Zucker bis zum zweiten von drei Teilen."></svg></div>
+<p>Für einen Kuchen brauchst du 2/3 Becher Zucker. Du backst 5 Kuchen.</p>
+<div id="a-b2"></div>
+</article>
+</section>
+<section data-titel="Teil vom Teil" hidden>
+<article class="seite" id="teil-1" data-aufgabe>
+<h2>Welcher Bruch vom ganzen Blech ist dein Stück?</h2>
+<div class="rahmen"><svg id="c1" class="hell" role="img" aria-label="Ein Kuchenblech, in vier gleiche Teile geteilt. Auf drei Teilen liegt Kuchen, ein Teil ist leer."></svg></div>
+<p>Auf dem Blech sind noch 3/4 vom Kuchen. Du bekommst genau die Hälfte von diesem Rest, also 1/2 von 3/4.</p>
+<div id="a-c1"></div>
+</article>
+<article class="seite" id="teil-2" data-aufgabe>
+<h2>Wie viel ist 2/3 · 4/5?</h2>
+<div class="rahmen"><svg id="c2" role="img" aria-label="Ein Rechteck mit fünf gleich breiten Spalten, vier sind gefärbt. Davon sind zwei Drittel gesucht."></svg></div>
+<p>Eben hattest du 1/2 <strong>von</strong> 3/4. Dafür schreibt man <strong>mal</strong>: 1/2 · 3/4 = 3/8.</p><p>Warum mal? 2 · 3/4 heißt: zweimal 3/4. Und 1/2 · 3/4 heißt: nur ein halbes Mal 3/4.</p><p class="kern">2/3 · 4/5 heißt also: 2/3 von 4/5.</p>
+<div id="a-c2"></div>
+</article>
+<article class="seite" id="teil-3">
+<h2>So steht es im Heft: Bruch mal Bruch</h2>
+<div class="rahmen"><svg id="c3" role="img" aria-label="Das Rechteck von eben: drei Reihen mit je fünf Stücken. Zwei Reihen mit je vier gefärbten Stücken sind markiert, das sind 8 von 15."></svg></div>
+<p>Im Bild siehst du noch einmal 2/3 · 4/5. Lila umrandet sind 2 Reihen mit je 4 Stücken, also 8. Das ganze Rechteck hat 3 Reihen mit je 5 Stücken, also 15. So geht es immer: <strong class="t1">Zähler mal Zähler</strong>, <strong class="t3">Nenner mal Nenner</strong>.</p><div class="merke"><p><span class="bruch"><i>a</i><i>b</i></span> · <span class="bruch"><i>c</i><i>d</i></span> = <span class="bruch"><i>a · c</i><i>b · d</i></span></p></div><p>a und c sind die beiden Zähler, b und d die beiden Nenner. Im Bild: <span class="nowrap">a&nbsp;=&nbsp;2,</span> <span class="nowrap">b&nbsp;=&nbsp;3,</span> <span class="nowrap">c&nbsp;=&nbsp;4,</span> <span class="nowrap">d&nbsp;=&nbsp;5.</span></p><p>Jetzt eine neue Aufgabe, 3/5 · 2/7:</p>
+<div class="tafel" id="heft-c"></div>
+<div class="rahmen"><svg id="c3b" role="img" aria-label="Das Rechteck hat jetzt fünf Reihen mit je sieben Stücken. Drei Reihen mit je zwei Stücken sind markiert, das sind 6 von 35."></svg></div>
+</article>
+<article class="seite" id="teil-4" data-aufgabe>
+<h2>Ben sagt: 1/5 · 3/5 = 3/5. Stimmt das?</h2>
+<div class="rahmen"><svg id="c4" role="img" aria-label="Ein Rechteck mit fünf gleich breiten Spalten, drei sind gefärbt. Davon ist ein Fünftel gesucht."></svg></div>
+<p>Ben sagt: „Beide Brüche sind Fünftel. Also bleibt der Nenner 5, und oben rechne ich 1 · 3 = 3.“</p><p>Denk daran: 1/5 · 3/5 heißt 1/5 von 3/5.</p>
+<div id="a-c4"></div>
+</article>
+</section>
+<section data-titel="Kniffe" hidden>
+<article class="seite" id="kuerz-1">
+<h2>So steht es im Heft: erst kürzen, dann malnehmen</h2>
+<div class="rahmen"><svg id="d1" role="img" aria-label="Die Aufgabe vier Neuntel mal drei Achtel auf einem einzigen Bruchstrich: oben 4 mal 3, unten 9 mal 8. Eine Linie verbindet die 4 mit der 8, beide werden durch 4 geteilt. Eine zweite verbindet die 3 mit der 9, beide werden durch 3 geteilt."></svg></div>
+<p>4/9 · 3/8 kannst du sofort malnehmen. Leichter wird es, wenn du vorher kürzt. Dann bleiben die Zahlen klein.</p><p class="kern">Nimm immer eine Zahl von oben und eine von unten. Teile beide ohne Rest durch dieselbe Zahl.</p>
+<div class="tafel" id="heft-d"></div>
+<p class="neben">Das geht nur, wenn zwischen den Brüchen ein Mal steht. Bei Plus und Minus darfst du nicht über Kreuz kürzen.</p>
+</article>
+<article class="seite" id="kuerz-2" data-aufgabe>
+<h2>Rechne 5/6 · 9/10. Kürze so weit wie möglich.</h2>
+<div class="rahmen"><svg id="d2" role="img" aria-label="Die Aufgabe fünf Sechstel mal neun Zehntel auf einem einzigen Bruchstrich: oben 5 mal 9, unten 6 mal 10."></svg></div>
+<p>Nimm ein Blatt. Such zuerst Paare: eine Zahl von oben und eine von unten, die du beide ohne Rest durch dieselbe Zahl teilen kannst.</p>
+<div id="a-d2"></div>
+</article>
+<article class="seite" id="gem-1" data-aufgabe>
+<h2>Wie viele Quadratmeter Stoff sind das?</h2>
+<div class="rahmen"><svg id="d3" role="img" aria-label="Ein rechteckiges Stück Stoff, zweieinhalb Meter lang und ein ein Drittel Meter breit."></svg></div>
+<p>Das Stück Stoff ist 2_1/2 m lang und 1_1/3 m breit. 2_1/2 ist eine <strong>gemischte Zahl</strong>: 2 Ganze und noch 1/2.</p><p>Jedes gestrichelte Feld im Bild ist 1 m lang und 1 m breit, also 1 Quadratmeter. Die Fläche ist Länge mal Breite.</p><p class="kern">Mach aus jeder gemischten Zahl zuerst einen einzigen Bruch.</p>
+<div id="a-d3"></div>
+</article>
+</section>
+<section data-titel="Geteilt" hidden>
+<article class="seite" id="gtl-1" data-aufgabe>
+<h2>3 Kinder teilen sich 4/5 vom Blech. Wie viel bekommt jedes?</h2>
+<div class="rahmen"><svg id="e1" class="hell" role="img" aria-label="Ein Kuchenblech, in fünf gleiche Teile geteilt. Auf vier Teilen liegt Kuchen, ein Teil ist leer."></svg></div>
+<p>Auf dem Blech sind noch 4/5 vom Kuchen. 3 Kinder teilen ihn gerecht. Du rechnest 4/5 : 3.</p>
+<div id="a-e1"></div>
+</article>
+<article class="seite" id="gtl-2" data-aufgabe>
+<h2>Wie lang ist jedes Stück Band?</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Ein Streifen, 1 Meter lang und in sieben gleiche Teile geteilt. Das Band darauf ist sechs Siebtel Meter lang."></svg></div>
+<p>Ein Band ist 6/7 Meter lang. Du schneidest es in 3 gleich lange Stücke. Du rechnest 6/7 : 3.</p>
+<div id="a-e2"></div>
+</article>
+</section>
+<section data-titel="Passt hinein" hidden>
+<article class="seite" id="hin-1" data-aufgabe>
+<h2>Du teilst, und es wird mehr. Wie kann das sein?</h2>
+<div class="rahmen"><svg id="f1" role="img" aria-label="Ein Streifen aus sechs gleich langen Teilen, jeder steht für 1 Liter. Darunter ein gleich hohes, aber nur halb so langes Stück für einen halben Liter."></svg></div>
+<p>6 : 2 fragt: Wie oft passt 2 in die 6? Genau 3-mal.</p><p class="kern">6 : 1/2 fragt: Wie oft passt 1/2 in die 6?</p>
+<div id="a-f1"></div>
+</article>
+<article class="seite" id="hin-2" data-aufgabe>
+<h2>Wie viele Taschen kannst du nähen?</h2>
+<div class="rahmen"><svg id="f2" role="img" aria-label="Ein Streifen Stoff, 4 Meter lang, in vier Meter geteilt. Darunter ein kurzes Stück für eine Tasche, zwei Drittel Meter lang."></svg></div>
+<p>Du hast 4 Meter Stoff. Für jede Tasche brauchst du ein Stück, das 2/3 Meter lang ist. Du rechnest 4 : 2/3, denn du fragst: Wie oft passt 2/3 in die 4?</p>
+<div id="a-f2"></div>
+</article>
+<article class="seite" id="kehr-0" data-aufgabe>
+<h2>Wie wird aus geteilt ein Mal?</h2>
+<div class="rahmen"><svg id="f2b" role="img" aria-label="Drei gleich lange Streifen. Oben 4 Meter Stoff. In der Mitte derselbe Stoff in 12 Dritteln, daneben steht mal 3. Unten derselbe Stoff in 6 Stücken für Taschen, daneben steht geteilt durch 2."></svg></div>
+<p>Du hattest 4 Meter Stoff, jede Tasche brauchte 2/3 Meter. Im Bild siehst du deine beiden Schritte:</p><p><strong>mal 3</strong>: Aus 4 Metern werden 12 Drittel.<br><strong>durch 2</strong>: Aus 12 Dritteln werden 6 Taschen.</p><p class="kern">Beide Schritte zusammen kannst du als einen einzigen Bruch schreiben.</p>
+<div id="a-f2b"></div>
+</article>
+<article class="seite" id="kehr-1" data-aufgabe>
+<h2>Welche Malaufgabe passt zu 5/6 : 3/7?</h2>
+<div class="rahmen"><svg id="f3" role="img" aria-label="Die Aufgabe fünf Sechstel geteilt durch drei Siebtel."></svg></div>
+<p>Eben hast du statt durch 2/3 mal 3/2 gerechnet. 3/2 ist der umgedrehte Bruch von 2/3. Er heißt <strong>Kehrwert</strong>.</p><p>Das geht auch, wenn vorne ein Bruch steht. In 1 Ganzes passt 2/3 genau 3/2-mal. In 1/2 passt es nur halb so oft:</p><p class="rechnung">1/2 : 2/3 = 1/2 · 3/2</p><div class="merke"><p>Statt durch einen Bruch zu teilen, nimmst du mal seinen Kehrwert.</p></div>
+<div id="a-f3"></div>
+</article>
+<article class="seite" id="kehr-2">
+<h2>So steht es im Heft: durch einen Bruch teilen</h2>
+<div class="rahmen"><svg id="f4" role="img" aria-label="Zwei gleich lange Streifen. Oben sind drei Viertel gefärbt, unten zwei Fünftel. Gefragt ist, wie oft das untere Stück in das obere passt."></svg></div>
+<p>3/4 : 2/5 fragt: Wie oft passt 2/5 in 3/4?</p>
+<div class="tafel" id="heft-f"></div>
+<div class="rahmen"><svg id="f4b" role="img" aria-label="Unter den drei Vierteln liegt ein ganzes Stück von zwei Fünfteln und daneben noch sieben Achtel von so einem Stück."></svg></div>
+<p>Mit Buchstaben sieht die Regel so aus:</p><div class="merke"><p><span class="bruch"><i>a</i><i>b</i></span> : <span class="bruch"><i>c</i><i>d</i></span> = <span class="bruch"><i>a</i><i>b</i></span> · <span class="bruch"><i>d</i><i>c</i></span></p></div>
+<p>Hinten steht der Kehrwert von dem Bruch, durch den du teilst. Eben war a&nbsp;=&nbsp;3, b&nbsp;=&nbsp;4, c&nbsp;=&nbsp;2 und d&nbsp;=&nbsp;5.</p>
+</article>
+<article class="seite" id="schaetz" data-aufgabe>
+<h2>Kommt mehr oder weniger als 8 heraus?</h2>
+<div class="rahmen"><svg id="f5" role="img" aria-label="Ein Zahlenstrahl von 0 bis 12. Darüber ein Balken, der bis zur 8 reicht."></svg></div>
+<p>Du musst nichts genau ausrechnen. Überleg nur: Wird aus der 8 mehr oder weniger?</p>
+<ol class="reihen" id="reihen"></ol>
+<p class="meldung" id="reihen-text" role="status"></p>
+</article>
+<article class="seite" id="alltag-1" data-aufgabe>
+<h2>Welche Rechnung passt zu den Flaschen?</h2>
+<div class="rahmen"><svg id="g1" class="hell" role="img" aria-label="Ein Krug mit viereinhalb Litern Sirup. Daneben eine leere Flasche, in die drei Viertel Liter passen."></svg></div>
+<p>Im Krug sind 4_1/2 Liter Himbeersirup. In jede Flasche passen 3/4 Liter. Du willst wissen, wie viele Flaschen du damit füllen kannst.</p>
+<div id="a-g1"></div>
+</article>
+<article class="seite" id="alltag-2" data-aufgabe>
+<h2>Wie viele Flaschen werden voll?</h2>
+<div class="rahmen"><svg id="g2" class="hell" role="img" aria-label="Ein Krug mit viereinhalb Litern Sirup. Daneben eine leere Flasche, in die drei Viertel Liter passen."></svg></div>
+<p>Im Krug sind 4_1/2 Liter Himbeersirup. In jede Flasche passen 3/4 Liter. Du rechnest 4_1/2 : 3/4.</p>
+<div id="a-g2"></div>
+</article>
+</section>
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="h1" class="hell" role="img" aria-label="Ein Zettel mit dem Rezept: drei Viertel Kilogramm Mehl. Der Professor will nur zwei Drittel vom Rezept backen."></svg></div>
+<p>Im Rezept für einen Kuchen stehen 3/4 kg Mehl. Der Professor will einen kleineren Kuchen backen, nur 2/3 vom Rezept. Er rechnet aus, wie viel Mehl er braucht.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<p>Umständlich ist nicht falsch: Such die Zeile, in der er etwas Falsches rechnet.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie viel Mehl braucht er wirklich?</h2>
+<div class="rahmen"><svg id="h2" class="hell" role="img" aria-label="Ein Zettel mit dem Rezept: drei Viertel Kilogramm Mehl. Der Professor will nur zwei Drittel vom Rezept backen."></svg></div>
+<p>Im Rezept stehen 3/4 kg Mehl. Der Professor braucht nur 2/3 davon. Er rechnete 8/12 · 9/12 = 72/12, und 72 : 12 = 6. Die 12 unten hätte er nicht stehen lassen dürfen. 6 kg sind viel zu viel. Rechne du es richtig.</p>
+<div id="a-h2"></div>
+</article>
+</section>
+<section data-titel="Abfüllen" hidden>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Wie viele Flaschen braucht er? Und was war sein Fehler?</h2>
+<div class="rahmen"><svg id="k2" class="hell" role="img" aria-label="Ein Fass mit 6 Litern Apfelsaft. Daneben stehen 3 leere Flaschen, in jede passt ein halber Liter."></svg></div>
+<p>Das Fass ist wieder voll: 6 Liter Apfelsaft. In jede Flasche passt 1/2 Liter. Der Professor rechnete 6 : 1/2 und bekam 3.</p>
+<div id="a-k2"></div>
+<div id="ende-merke" hidden><p class="kern">Mal: <span class="bruch"><i>a</i><i>b</i></span> · <span class="bruch"><i>c</i><i>d</i></span> = <span class="bruch"><i>a · c</i><i>b · d</i></span><br>Geteilt: <span class="bruch"><i>a</i><i>b</i></span> : <span class="bruch"><i>c</i><i>d</i></span> = <span class="bruch"><i>a</i><i>b</i></span> · <span class="bruch"><i>d</i><i>c</i></span></p>
+<p>Gemischte Zahlen machst du vorher zu einem einzigen Bruch. Geteilt durch eine Zahl zwischen 0 und 1 wird es mehr: Das kleine Stück passt öfter hinein.</p></div>
+<!-- weiter --><p><strong>Darauf baut auf:</strong> <a href="../mehrmals-ziehen/">Mehrmals ziehen</a></p><!-- /weiter -->
+<p class="neben"><a href="../teile/">Zurück zu Teile vom Ganzen</a></p>
+</article>
+</section>
+
+<!-- fragen --><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Wie multipliziert man zwei Brüche?</h3>
+<p>Zähler mal Zähler, Nenner mal Nenner: 2/3 · 4/5 = 8/15. Einen gemeinsamen Nenner brauchst du dafür nicht. <a href="#teil-3">Schritt für Schritt</a></p>
+<h3>Wie teilt man durch einen Bruch?</h3>
+<p>Statt zu teilen nimmst du mal den Kehrwert: 3/4 : 2/5 = 3/4 · 5/2 = 15/8. <a href="#kehr-2">Schritt für Schritt</a></p>
+<h3>Warum kommt beim Teilen durch einen Bruch mehr heraus?</h3>
+<p>6 : 1/2 fragt, wie oft 1/2 in die 6 passt. In jedes Ganze passt 1/2 zweimal, also 12-mal. <a href="#hin-1">Schritt für Schritt</a></p>
+<h3>Was ist der Kehrwert?</h3>
+<p>Der umgedrehte Bruch: Zähler und Nenner tauschen die Plätze. Der Kehrwert von 2/3 ist 3/2. <a href="#kehr-1">Schritt für Schritt</a></p>
+<h3>Wie kürzt man über Kreuz?</h3>
+<p>Nimm eine Zahl von oben und eine von unten und teile beide durch dieselbe Zahl. 4/9 · 3/8 wird so zu 1/3 · 1/2 = 1/6. <a href="#kuerz-1">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=d8f5d74f94"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=19cbcdf11b"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/brueche-mal.js?v=82902a998b"></script>
+</body>
+</html>

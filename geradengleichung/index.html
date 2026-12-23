@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/lektion.css?v=e77ad2ff5f">
-<link rel="stylesheet" href="../assets/geradengleichung.css?v=b9fa5597c8">
+<link rel="stylesheet" href="../assets/geradengleichung.css?v=93f18052ca">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Wie hängt das zusammen?","item":"https://mathe.herrseibert.de/zusammenhaenge/"},{"@type":"ListItem","position":3,"name":"Geradengleichung finden","item":"https://mathe.herrseibert.de/geradengleichung/"}]}</script>
 <!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Geradengleichung finden","alternateName":"Welche Gerade geht genau durch diese zwei Punkte?","description":"Geradengleichung aus zwei Punkten aufstellen: Steigung m und Startwert t berechnen, Probe machen. Mit Brüchen, Minuszahlen, Parallelen, Übungen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/geradengleichung/","image":"https://mathe.herrseibert.de/assets/teilen/geradengleichung.jpg?v=c9d41571","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT40M","about":{"@type":"Thing","name":"Geradengleichung finden"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 8 bis 10","typicalAgeRange":"13-16"}</script><!-- /suche -->
 </head>
@@ -156,6 +156,31 @@
 </article>
 </section>
 
+<section data-titel="Rechter Winkel" hidden>
+<article class="seite" id="recht-1" data-aufgabe>
+<h2>Senkrecht zu g: Wie groß ist die Steigung?</h2>
+<div class="rahmen"><svg id="r1" role="img"></svg></div>
+<p>Zwei Geraden stehen <strong>senkrecht aufeinander</strong>, wenn sie sich im rechten Winkel schneiden. Die grüne Gerade g hat die Steigung 2. Wir drehen sie mit ihrem Steigungsdreieck im Uhrzeigersinn um den Punkt A, genau um 90°. So entsteht die blaue Gerade h.</p>
+<div id="a-recht1"></div>
+<div id="recht-formel" hidden><div class="merke"><p class="gleichung"><span class="t2">m₁</span> · <span class="t2">m₂</span> = −1</p></div>
+<p>m₁ ist die Steigung von g, m₂ die Steigung von h. Hier: <span class="nowrap">2 · (−<span class="bruch"><i>1</i><i>2</i></span>) = −1</span>.</p></div>
+</article>
+<article class="seite" id="recht-2">
+<h2>So steht es im Heft: senkrecht zu g durch P</h2>
+<div class="rahmen"><svg id="r2" role="img"></svg></div>
+<p>Die grüne Gerade g hat die Gleichung <span class="nowrap"><strong>y = −2x + 6</strong></span>. Gesucht ist die Gerade h. Sie steht senkrecht auf g und geht durch <strong>P(4|5)</strong>.</p>
+<div class="tafel" id="heft-3"></div>
+<p class="kern">Kurz: Bruch umdrehen, Vorzeichen wechseln.</p>
+<p>Aus −2, also −<span class="bruch"><i>2</i><i>1</i></span>, wird <span class="bruch"><i>1</i><i>2</i></span>.</p>
+</article>
+<article class="seite" id="recht-3" data-aufgabe>
+<h2>Jetzt du: senkrecht zu g durch P</h2>
+<div class="rahmen"><svg id="r3" role="img"></svg></div>
+<p>Die grüne Gerade g hat die Gleichung <span class="nowrap"><strong>y = 3x − 1</strong></span>. Die Gerade h steht senkrecht auf g und geht durch <strong>P(6|1)</strong>. Finde die Gleichung von h.</p>
+<div id="a-recht3"></div>
+</article>
+</section>
+
 <section data-titel="Alltag" hidden>
 <article class="seite" id="taxi-1" data-aufgabe>
 <h2>Aus zwei Taxirechnungen eine Regel finden</h2>
@@ -178,7 +203,7 @@
 <p id="ueb-gegeben"></p>
 <div id="a-ueben"></div>
 <p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
-<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button><button type="button" id="ueb-senk" data-symbol="shuffle">Senkrechte Geraden</button></div>
 </article>
 </section>
 
@@ -220,6 +245,8 @@
 <p>Setz x vom Punkt in die Gleichung ein und schau, ob y herauskommt. Der Punkt (10|21) liegt auf y = 2x + 1, denn 2 · 10 + 1 = 21. <a href="#punkt-1">Schritt für Schritt</a></p>
 <h3>Welche Steigung hat eine waagrechte Gerade?</h3>
 <p>Die Steigung 0, denn es geht weder nach oben noch nach unten. Ihre Gleichung ist zum Beispiel y = 4. Eine senkrechte Gerade hat keine Steigung, ihre Gleichung heißt zum Beispiel x = 3. <a href="#sonder-1">Schritt für Schritt</a></p>
+<h3>Welche Steigung hat eine senkrechte Gerade zu einer anderen Geraden?</h3>
+<p>Beide Steigungen malgenommen ergeben −1. Zu m = −2 gehört also m = 1/2. <a href="#recht-2">Schritt für Schritt</a></p>
 </details><!-- /fragen -->
 <p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
 <noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
@@ -229,6 +256,6 @@
 <script src="../assets/figuren.js?v=b357c52ff3"></script>
 <script src="../assets/professor.js?v=19cbcdf11b"></script>
 <script src="../assets/bewegung.js?v=88708ae0c8"></script>
-<script src="../assets/geradengleichung.js?v=944bcb1146"></script>
+<script src="../assets/geradengleichung.js?v=a44a680ad8"></script>
 </body>
 </html>
