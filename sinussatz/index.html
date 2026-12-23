@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinussatz und Kosinussatz einfach erklärt</title>
+<meta name="description" content="Rechnen im Dreieck ohne rechten Winkel: Sinussatz und Kosinussatz selbst entdecken, Seiten und Winkel berechnen und den passenden Satz erkennen. Mit Übungen und Hilfen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/sinussatz/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Sinussatz und Kosinussatz: Wie lang muss das Brett sein?">
+<meta property="og:description" content="Rechnen im Dreieck ohne rechten Winkel: Sinussatz und Kosinussatz selbst entdecken, Seiten und Winkel berechnen und den passenden Satz erkennen. Mit Übungen und Hilfen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/sinussatz/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/sinussatz.jpg?v=74549592">
+<meta property="og:image:alt" content="Wie lang muss das Brett sein? Szene mit Professor Daumen aus der Lektion Sinussatz und Kosinussatz.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="../assets/lektion.css?v=e77ad2ff5f">
+<link rel="stylesheet" href="../assets/sinussatz.css?v=9c23dcf9ee">
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Sinussatz und Kosinussatz","alternateName":"Wie lang muss das Brett sein?","description":"Rechnen im Dreieck ohne rechten Winkel: Sinussatz und Kosinussatz selbst entdecken, Seiten und Winkel berechnen und den passenden Satz erkennen. Mit Übungen und Hilfen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/sinussatz/","image":"https://mathe.herrseibert.de/assets/teilen/sinussatz.jpg?v=74549592","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT50M","about":{"@type":"Thing","name":"Sinussatz und Kosinussatz"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 10","typicalAgeRange":"15-16"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Sinussatz und Kosinussatz</a></li><li aria-current="page" id="pfad-hier">Das Brett</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Das Brett" hidden>
+<article class="seite film" id="brett-1" data-aufgabe>
+<h1>Wie lang muss das Brett sein?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="b1" class="nur-stab" role="img" aria-label="Von oben: ein Baum und zwei Pfosten. Vom Baum sind es 3 Meter zum linken Pfosten und 5 Meter zum rechten. Vom linken Pfosten aus liegt das Brett in Richtung des rechten Pfostens. Den Winkel am Baum kannst du verstellen."></svg>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Das Brett soll von Pfosten zu Pfosten reichen. Es ist zu kurz. Oben links siehst du den Plan: Am Baum hat der Professor 90° eingezeichnet. Der Winkel dort ist aber größer.<strong>Wie lang muss das Brett sein? Am Ende der Lektion rechnest du es aus.</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<p class="kern nur-film">Ein Brett soll über den Teich führen, von Pfosten zu Pfosten. Durchs Wasser kann der Professor nicht messen. Darum misst er vom Baum aus.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Stell den Winkel am Baum so ein, dass das Brett genau von Pfosten zu Pfosten reicht.</p>
+<label class="regler nur-stab"><span class="neben">Winkel am Baum</span><input type="range" id="ecke" min="60" max="130" step="1" value="120"></label>
+<p class="meldung nur-stab" id="ecke-text" role="status"></p>
+<p class="nur-stab">Der Professor hat vom Baum aus gemessen: 3 m zum linken Pfosten, 5 m zum rechten. Dann hat er mit <a href="../pythagoras/">Pythagoras</a> gerechnet: 3² + 5² = 34 und √34 ≈ 5,8. Sein Brett ist also 5,8 m lang. Am Teich war es zu kurz.</p>
+</article>
+<article class="seite" id="brett-2" data-aufgabe>
+<h2>Welche Seite ist hier die Hypotenuse?</h2>
+<div class="rahmen"><svg id="b2" role="img" aria-label="Ein Dreieck mit den Winkeln 50 Grad, 60 Grad und 70 Grad."></svg></div>
+<p>Pythagoras kennst du schon. Auch diese Regel kennst du: <a href="../sinus/">Sinus</a> = Gegenkathete : Hypotenuse. Beide brauchen eine Hypotenuse. Prüf, ob dieses Dreieck eine hat.</p>
+<div id="a-b2"></div>
+</article>
+</section>
+
+<section data-titel="Paare" hidden>
+<article class="seite" id="paar-1" data-aufgabe>
+<h2>Welche Seite liegt gegenüber vom Winkel?</h2>
+<div class="rahmen"><svg id="p1" role="img" aria-label="Ein Dreieck mit den Winkeln Alpha, Beta und Gamma. Die drei Seiten kannst du antippen."></svg></div>
+<p>Winkel bekommen griechische Buchstaben: <strong class="t1">α</strong> (Alpha), <strong class="t2">β</strong> (Beta), <strong class="t3">γ</strong> (Gamma).</p>
+<p class="kern" id="p1-auftrag" role="status"></p>
+<p class="meldung" id="p1-text" role="status"></p>
+</article>
+<article class="seite" id="hoehe-1" data-aufgabe>
+<h2>Wie lang ist die Seite a?</h2>
+<div class="rahmen"><svg id="h1" role="img" aria-label="Ein Dreieck ohne rechten Winkel. Die Seite b ist 10 Zentimeter lang. Unten links sind 30 Grad, unten rechts 50 Grad. Eine senkrechte Linie h teilt es in zwei Dreiecke."></svg></div>
+<p>Dieses Dreieck hat keinen rechten Winkel. Die gestrichelte Linie h steht senkrecht auf der unteren Seite. So entstehen links und rechts zwei Dreiecke <strong>mit</strong> rechtem Winkel. In denen kannst du schon <a href="../sinus/">mit dem Sinus rechnen</a>.</p>
+<p>Du kennst b = 10 cm, α = 30° und β = 50°. Die Seite a liegt gegenüber von <span class="t1">α</span>, die Seite b gegenüber von <span class="t2">β</span>.</p>
+<div id="a-hoehe"></div><div id="a-hoehe-b" hidden></div>
+</article>
+</section>
+
+<section data-titel="Sinussatz" hidden>
+<article class="seite" id="satz-1">
+<h2>Der Sinussatz: Beide Teildreiecke haben dieselbe Höhe h.</h2>
+<div class="rahmen"><svg id="s1" role="img" aria-label="Ein Dreieck mit den Seiten a, b und c. Die Höhe h teilt es in zwei Dreiecke. Beide haben dieselbe Höhe."></svg></div><p class="nochmal"><button type="button" id="s1-nochmal" data-symbol="arrow-clockwise">Noch mal ansehen</button></p>
+<p>Eben waren b = 10 cm, α = 30° und β = 50° bekannt. Über die Höhe h hast du a gefunden. Mit Buchstaben geht das ein für alle Mal:</p>
+<div class="tafel" id="heft-s1"></div>
+<div class="merke satz"><p><span class="bruch t1"><i>a</i><i>sin α</i></span> = <span class="bruch t2"><i>b</i><i>sin β</i></span> = <span class="bruch t3"><i>c</i><i>sin γ</i></span></p></div>
+<p>Für c und γ geht es genauso, mit einer anderen Höhe. Der Satz gilt in jedem Dreieck, auch wenn ein Winkel größer als 90° ist.</p>
+<p class="kern">Unter jeder Seite steht der Sinus vom Winkel gegenüber.</p>
+</article>
+<article class="seite" id="heft-1">
+<h2>So steht es im Heft: Seite mit dem Sinussatz</h2>
+<div class="rahmen"><svg id="g1" role="img" aria-label="Ein Dreieck. Die Seite b ist 7 Zentimeter lang, der Winkel gegenüber hat 62 Grad. Die Seite a ist gesucht, der Winkel gegenüber hat 48 Grad."></svg></div>
+<p>Eine Seite und der Winkel gegenüber sind ein <strong>Paar</strong>. Kennst du beide, hast du ein <strong>ganzes Paar</strong>.</p>
+<p>Gegeben: b = 7 cm, β = 62°, α = 48°. Gesucht: a.</p>
+<div class="tafel" id="heft-g1"></div>
+<p class="neben">Umstellen geübt wird in der Lektion <a href="../verhaeltnisgleichungen/">Verhältnisgleichungen</a>.</p>
+</article>
+<article class="seite" id="boot" data-aufgabe>
+<h2>Wie weit ist das Boot vom Turm A weg?</h2>
+<div class="rahmen"><svg id="m1" role="img" aria-label="Von oben: ein Strand mit zwei Türmen A und B, 150 Meter voneinander entfernt. Auf dem Meer liegt ein Boot. Bei A sind 65 Grad, bei B 55 Grad. Gesucht ist die Strecke von A zum Boot."></svg></div>
+<p>Am Strand stehen zwei Rettungstürme A und B, 150 m voneinander entfernt. Von beiden aus wird der Winkel zum Boot gemessen: 65° bei A, 55° bei B. Du siehst alles von oben.</p>
+<div id="a-boot"></div><div id="a-boot-b" hidden></div>
+</article>
+<article class="seite" id="heft-2">
+<h2>So steht es im Heft: Winkel mit dem Sinussatz</h2>
+<div class="rahmen"><svg id="g2" role="img" aria-label="Ein Dreieck. Die Seite b ist 8 Zentimeter lang, der Winkel gegenüber hat 75 Grad. Die Seite a ist 5 Zentimeter lang, der Winkel gegenüber ist gesucht."></svg></div>
+<p>Gegeben: a = 5 cm, b = 8 cm, β = 75°. Gesucht: α.</p>
+<div class="tafel" id="heft-g2"></div>
+<p class="neben">Was sin⁻¹ bedeutet, steht in der Lektion <a href="../winkel/#rechner-3">Winkel berechnen</a>.</p>
+</article>
+<article class="seite" id="segel" data-aufgabe>
+<h2>Wie groß ist der Winkel am Sonnensegel?</h2>
+<div class="rahmen"><svg id="m2" role="img" aria-label="Ein dreieckiges Sonnensegel. Eine Kante ist 6 Meter lang, gegenüber sind 110 Grad. Eine andere Kante ist 4 Meter lang, der Winkel gegenüber ist gesucht."></svg></div>
+<p>Ein Sonnensegel ist ein Dreieck aus Stoff. Zwei Kanten sind 6 m und 4 m lang. Gegenüber von der 6 m langen Kante ist ein Winkel von 110°. Gesucht ist der Winkel α gegenüber von der 4 m langen Kante.</p>
+<p>Bisher hattest du den Sinus nur bei Winkeln unter 90°. Der Rechner kennt ihn auch darüber: sin 110° ≈ 0,94. Das ist genauso viel wie sin 70°, denn 180° − 110° = 70°. Setz einfach sin 110° ein.</p>
+<div id="a-segel"></div>
+</article>
+<article class="seite" id="zwei" data-aufgabe>
+<h2>Wie groß ist β?</h2>
+<div class="rahmen"><svg id="z1" role="img" aria-label="Ein Dreieck. Links sind 40 Grad, die Seite b ist 8 Zentimeter lang, die Seite a 6 Zentimeter. Der Winkel Beta liegt unten zwischen a und der unteren Seite."></svg></div>
+<p>Das blaue Dreieck hat b = 8 cm, a = 6 cm und α = 40°. Gesucht ist β. Der Sinussatz gibt sin β = 8 · sin 40° : 6 ≈ 0,857. Mit sin⁻¹ zeigt der Rechner 59°.</p>
+<p id="zwei-text" hidden>Eine 6 cm lange Seite passt auch weiter rechts hin. Dort sind es die 59°. Die beiden 6 cm langen Strecken bilden ein <strong>gleichschenkliges Dreieck</strong>: zwei gleich lange Seiten, also unten zwei gleiche Winkel, beide 59°.</p>
+<div id="a-zwei"></div><div id="a-zwei-b" hidden></div>
+</article>
+</section>
+
+<section data-titel="Kosinussatz" hidden>
+<article class="seite" id="korr-1" data-aufgabe>
+<h2>Um wie viel weicht a² von b² + c² ab?</h2>
+<div class="rahmen"><svg id="k1" role="img" aria-label="Ein Dreieck mit den Seiten b gleich 5 Zentimeter und c gleich 4 Zentimeter. Der Winkel dazwischen ist verstellbar. Darunter zwei Balken: b Quadrat plus c Quadrat und a Quadrat."></svg></div>
+<p class="kern" id="k1-auftrag"></p>
+<label class="regler"><span class="neben">Winkel α zwischen b und c</span><input type="range" id="winkel" min="40" max="140" step="1" value="90"></label>
+<p class="meldung" id="k1-text" role="status"></p>
+<p>b = 5 cm und c = 4 cm bleiben gleich lang. Also bleibt auch b² + c² = 25 cm² + 16 cm² = 41 cm². Die Seite a ändert sich mit dem Winkel.</p>
+</article>
+<article class="seite" id="korr-2" data-aufgabe>
+<h2>Was macht der Kosinus bei großen Winkeln?</h2>
+<div class="rahmen"><svg id="k2" role="img" aria-label="Zwei Dreiecke. Links ist der Winkel 60 Grad, darunter steht: Kosinus 60 Grad gleich 0,5. Rechts ist der Winkel 120 Grad, der Kosinus ist gesucht."></svg></div>
+<p>Bei 60° war a² um 20 cm² kleiner als b² + c², bei 120° um 20 cm² größer. So kommt die 20 zustande: 2 · b · c = 2 · 5 · 4 = 40, und 40 · cos 60° = 40 · 0,5 = 20.</p>
+<p>Jetzt der große Winkel: Stell deinen Rechner auf Grad (DEG) und tipp cos 120 ein.</p>
+<div id="a-k2"></div>
+</article>
+<article class="seite" id="satz-2">
+<h2>Der Kosinussatz: Pythagoras mit Korrektur</h2>
+<div class="rahmen"><svg id="s2" role="img" aria-label="Ein Dreieck mit den Seiten a, b und c. Der Winkel Alpha liegt gegenüber von a, zwischen b und c. Beta liegt gegenüber von b, Gamma gegenüber von c."></svg></div>
+<div class="merke lang"><p><span class="t1">a²</span> = b² + c² − 2 · b · c · cos <span class="t1">α</span></p></div>
+<p>b² + c² kennst du von Pythagoras. Der Rest ist die Korrektur. Mit den Zahlen von eben, b = 5 cm, c = 4 cm und α = 60°:</p>
+<p class="rechnung">a² = 41 − 40 · 0,5 = 21</p>
+<p class="kern">Links steht die Seite gegenüber vom Winkel. Rechts stehen die beiden Seiten am Winkel.</p>
+<p>Genauso für die anderen Winkel:</p>
+<div class="merke lang"><p><span class="t2">b²</span> = a² + c² − 2 · a · c · cos <span class="t2">β</span></p><p><span class="t3">c²</span> = a² + b² − 2 · a · b · cos <span class="t3">γ</span></p></div>
+<details><summary>Für Neugierige: Warum stimmt das?</summary><svg id="s2b" role="img" aria-label="Das Dreieck mit der Höhe h. Sie teilt die untere Seite c in b mal Kosinus Alpha und den Rest."></svg><div class="tafel" id="heft-s2"></div></details>
+</article>
+<article class="seite" id="heft-3">
+<h2>So steht es im Heft: Seite mit dem Kosinussatz</h2>
+<div class="rahmen"><svg id="g3" role="img" aria-label="Ein Dreieck. Die Seiten b gleich 6 Zentimeter und c gleich 9 Zentimeter schließen einen Winkel von 50 Grad ein. Die Seite a ist gesucht."></svg></div>
+<p>Gegeben: b = 6 cm, c = 9 cm und der Winkel dazwischen, α = 50°. Gesucht: a.</p>
+<div class="tafel" id="heft-g3"></div>
+</article>
+<article class="seite" id="tunnel" data-aufgabe>
+<h2>Wie lang wird der Tunnel?</h2>
+<div class="rahmen"><svg id="m3" role="img" aria-label="Von oben: ein Berg. Vom Dorf A führen zwei gerade Straßen zu den Enden des Tunnels, 8 Kilometer und 15 Kilometer lang. Dazwischen sind 60 Grad. Gesucht ist die Länge des Tunnels."></svg></div>
+<p>Ein gerader Tunnel soll durch den Berg führen, von B nach C. Vom Dorf A gehen zwei gerade Straßen dorthin: 8 km nach B und 15 km nach C. Dazwischen sind 60°. Das geht ohne Taschenrechner, denn cos 60° = 0,5.</p>
+<div id="a-tunnel"></div><div id="a-tunnel-b" hidden></div>
+</article>
+<article class="seite" id="namen-1" data-aufgabe>
+<h2>Und wenn keine Buchstaben a, b, c dastehen?</h2>
+<div class="rahmen"><svg id="n1" role="img" aria-label="Ein Dreieck mit den Ecken D, E und F. Von D nach E sind es 7 Zentimeter, von E nach F 4 Zentimeter. Bei E sind 110 Grad. Gesucht ist die Strecke von D nach F."></svg></div>
+<p>In Prüfungen heißen die Seiten oft nach ihren Ecken: |<span class="ol">DF</span>| ist die Länge der Strecke von D nach F.</p>
+<p class="kern">Welche Strecke kommt im Kosinussatz an welche Stelle?</p>
+<div class="merke lang"><p><span class="t1">a²</span> = b² + c² − 2 · b · c · cos <span class="t1">α</span></p></div>
+<div id="a-namen"></div><div id="a-namen-b" hidden></div>
+</article>
+<article class="seite" id="heft-4">
+<h2>So steht es im Heft: Winkel aus drei Seiten</h2>
+<div class="rahmen"><svg id="g4" role="img" aria-label="Ein Dreieck mit den Seiten a gleich 7, b gleich 5 und c gleich 6 Zentimeter. Der Winkel Alpha gegenüber von a ist gesucht."></svg></div>
+<p>Gegeben: a = 7 cm, b = 5 cm, c = 6 cm. Gesucht: α. Links steht wieder die Seite gegenüber vom Winkel, also a.</p>
+<div class="tafel" id="heft-g4"></div>
+</article>
+<article class="seite" id="rahmen" data-aufgabe>
+<h2>Wie groß ist der Winkel im Sandkasten?</h2>
+<div class="rahmen"><svg id="m4" role="img" aria-label="Ein dreieckiger Sandkasten von oben. Die Bretter sind 4 Meter, 6 Meter und 8 Meter lang. Gesucht ist der Winkel zwischen dem 4 Meter und dem 6 Meter langen Brett."></svg></div>
+<p>Der Sandkasten besteht aus drei Brettern. Innen sind sie 4 m, 6 m und 8 m lang. Du siehst ihn von oben. Gesucht ist der Winkel α zwischen dem 4 m und dem 6 m langen Brett.</p>
+<div id="a-rahmen"></div>
+</article>
+</section>
+
+<section data-titel="Welcher Satz?" hidden>
+<article class="seite" id="welcher" data-aufgabe>
+<h2>Sinussatz oder Kosinussatz?</h2>
+<div class="rahmen"><svg id="w1" role="img" aria-label="Ein Dreieck mit bekannten Seiten und Winkeln."></svg></div>
+<p>Eine Seite und der Winkel gegenüber sind ein Paar.</p>
+<p class="kern">Kennst du ein ganzes Paar? Dann nimm den Sinussatz. Sonst den Kosinussatz.</p>
+<p>Kein Paar, aber zwei Winkel und eine Seite? Dann rechne zuerst den dritten Winkel aus: 180° minus die beiden. Jetzt hast du ein Paar.</p>
+<div id="a-welcher"></div>
+</article>
+<article class="seite" id="flaeche" data-aufgabe>
+<h2>Und wie groß ist die Fläche?</h2>
+<div class="rahmen"><svg id="f1" role="img" aria-label="Ein Dreieck. Die Seite a liegt unten und ist 8 Zentimeter lang, die Seite b ist 5 Zentimeter lang. Dazwischen sind 30 Grad. Die Höhe h auf a ist gestrichelt."></svg></div>
+<p>Zwei Seiten und der Winkel dazwischen: Damit findest du nicht nur die dritte Seite, sondern auch die Fläche.</p>
+<p>Von diesem Dreieck kennst du a = 8 cm, b = 5 cm und den Winkel dazwischen, γ = 30°. Für die <a href="../dreieck-trapez/">Dreiecksfläche</a> brauchst du die Grundseite a und die Höhe h.</p>
+<div id="a-flaeche"></div><div id="a-flaeche-b" hidden></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Der Plan vom Professor, von oben: Vom Haus sind es 6 Meter zum linken Pfosten und 7 Meter zum rechten. Dazwischen sind 40 Grad. Zwischen den Pfosten ist die Wäscheleine. Daneben steht der Professor."></svg></div>
+<p>Der Professor spannt eine Wäscheleine zwischen zwei Pfosten. Dazwischen liegt ein kleiner Teich, darum misst er von einem Punkt an der Hauswand aus: 6 m zum einen Pfosten, 7 m zum anderen, dazwischen 40°. Er nennt die Länge der Leine a.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie lang muss die Wäscheleine sein?</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Von oben: Vom Haus sind es 6 Meter zum linken Pfosten und 7 Meter zum rechten, dazwischen 40 Grad. Gesucht ist der Abstand der Pfosten."></svg></div>
+<p>Die Leine soll von Pfosten zu Pfosten reichen. Der Professor hat 0,9 m ausgerechnet. Das ist falsch. Rechne du es richtig. Vom Punkt an der Hauswand sind es 6 m und 7 m, dazwischen sind 40°.</p>
+<div id="a-erwisch"></div>
+</article>
+</section>
+
+<section data-titel="Über den Teich" hidden>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Wie lang muss das Brett sein?</h2>
+<div class="rahmen"><svg id="x1" role="img" aria-label="Von oben: der Teich mit zwei Pfosten. Vom Baum sind es 3 Meter zum linken und 5 Meter zum rechten Pfosten, dazwischen 120 Grad. Gesucht ist der Abstand der Pfosten."></svg><p class="blase links" id="blase-ende" role="status" hidden></p></div>
+<p id="ende-text">Das Brett soll von Pfosten zu Pfosten reichen. Vom Baum aus sind es 3 m und 5 m. Jetzt ist auch der Winkel am Baum gemessen: 120°. Der Professor hatte mit 90° gerechnet, sein Brett war zu kurz.</p>
+<div id="a-ende"></div><div id="a-ende-b" hidden></div>
+<div id="ende-merke" hidden><p>So rechnest du ohne rechten Winkel:</p>
+<p class="kern">Ein ganzes Paar bekannt: Sinussatz. Sonst: Kosinussatz.</p></div>
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</article>
+</section>
+
+<!-- fragen --><p class="pruefung">Kam in der Abschlussprüfung dran: <a href="../pruefung-realschule/#gruppe-1">Realschule I</a>, <a href="../pruefung-realschule/#gruppe-2">Realschule II und III</a></p><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Wann nimmt man den Sinussatz und wann den Kosinussatz?</h3>
+<p>Kennst du eine Seite und den Winkel gegenüber, nimm den Sinussatz. Kennst du nur zwei Seiten und den Winkel dazwischen oder alle drei Seiten, nimm den Kosinussatz. <a href="#welcher">Schritt für Schritt</a></p>
+<h3>Wie lautet der Sinussatz?</h3>
+<p>a : sin α = b : sin β = c : sin γ. Jede Seite steht beim Sinus des Winkels, der ihr gegenüberliegt. <a href="#satz-1">Schritt für Schritt</a></p>
+<h3>Wie lautet der Kosinussatz?</h3>
+<p>a² = b² + c² − 2 · b · c · cos α. Links steht die Seite gegenüber vom Winkel, rechts stehen die beiden Seiten am Winkel. <a href="#satz-2">Schritt für Schritt</a></p>
+<h3>Wie berechnet man einen Winkel, wenn man drei Seiten kennt?</h3>
+<p>Setz die Seiten in den Kosinussatz ein und löse nach cos α auf. Für a = 7, b = 5 und c = 6 ist cos α = 0,2, also α ≈ 78°. <a href="#heft-4">Schritt für Schritt</a></p>
+<h3>Warum hat der Sinussatz manchmal zwei Lösungen?</h3>
+<p>Weil sin β und sin (180° − β) gleich groß sind. Der Rechner zeigt nur den spitzen Winkel. Ob der stumpfe gemeint ist, siehst du an der Zeichnung. <a href="#zwei">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=d8f5d74f94"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=19cbcdf11b"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/sinussatz.js?v=359a55919a"></script>
+</body>
+</html>

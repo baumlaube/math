@@ -1,0 +1,32 @@
+/* Sinussatz und Kosinussatz. Rechts oben im Himmel ist Platz für die Knöpfe. */
+#brett-1 .pfeil{right:.4rem;top:auto;bottom:.4rem}
+#brett-1 .pfeil.nur-film:not(.bereit){right:3.6rem;top:.4rem;bottom:auto}
+#brett-1 .ecke{left:auto;right:.3rem;flex-direction:column}
+.ohne-prof #brett-1 .pfeil.nur-film:not(.bereit){right:3.6rem;top:.4rem;bottom:auto}
+#brett-1 .ecke{position:absolute;padding:0}
+/* Die Tafel nach dem Film steht unter dem Bild, damit man das Endbild sieht. Die Blasenspitze zeigt auf den Professor. */
+#zwischen{position:static;border-radius:.8rem;margin:.6rem 0}
+.film:has(#zwischen:not([hidden])) .rahmen .pfeil{display:none}
+#film-blase{min-width:12rem;margin-top:0}
+#film-blase:before{left:calc(var(--spitze,.2)*min(100vw - 1.5rem,44rem) - .5rem)}
+.nochmal{margin:-.4rem 0 .8rem}
+/* Seiten zum Antippen */
+.tippbar{cursor:pointer;stroke:transparent}
+.tippbar:hover,.tippbar:focus-visible{stroke:var(--akzent);stroke-opacity:.25;outline:none}
+.merke.satz .bruch{vertical-align:middle}
+#satz-1 .merke.satz p{white-space:nowrap;font-size:clamp(1.3rem,6vw,1.9rem)}
+.lang{font-size:clamp(1.1rem,5.1vw,1.7rem)}.lang p{white-space:nowrap}.lang p+p{margin-top:.5rem}
+.zweier{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.zweier button{font-size:1.15rem;font-weight:600;padding-inline:.4rem}
+.auswahl .ol{padding:0}
+.auswahl button{line-height:1.5}
+/* Merksatz in einer Rückmeldung */
+.formel{display:block;font-size:1.6rem;font-weight:700;text-align:center;margin:.6rem 0 .2rem}
+/* Das Bild füllt den Rahmen, der Pfeil liegt in der Ecke */
+#ueben .rahmen,#korr-1 .rahmen,#paar-1 .rahmen{position:relative;display:block}
+:is(#ueben,#korr-1,#paar-1) .rahmen>.pfeil{position:absolute;right:.4rem;top:.4rem;margin:0}
+:is(#korr-1,#paar-1) .rahmen.klebt{position:sticky}
+/* Am Ende steht die Blase im Himmel über dem Professor, denn das Bild klebt oben am Bildschirm */
+#ende .rahmen{display:block}#ende .rahmen:not(.klebt){position:relative}
+#blase-ende{position:absolute;left:3.6rem;right:.5rem;top:.5rem;width:auto;margin:0;padding:.4rem .8rem;line-height:1.35;z-index:1}
+#blase-ende:before{top:auto;bottom:-.6rem;left:auto;right:11%;transform:rotate(225deg)}
