@@ -1,0 +1,22 @@
+/* Lektion Wahrscheinlichkeit. Günstig / Gewinn orange, alle blau, gesucht lila, Niete grau. */
+#los-1 .pfeil{right:auto;left:.4rem;top:.4rem;bottom:auto}
+#los-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
+#los-1 .ecke{left:auto;right:.3rem}
+.ohne-prof #los-1 .ecke{position:absolute;padding:0}
+.formel p+p{margin-top:.5rem}
+.grenzen{list-style:none;padding:0;display:grid;gap:.4rem}
+.grenzen li{display:grid;grid-template-columns:1.6rem 1fr;gap:.6rem;align-items:baseline}
+.grenzen b{font-size:1.35rem;color:var(--gross)}
+.schreib{margin:.6rem 0 0;font-size:1rem;color:var(--leise)}
+#ueb-gegeben{font-size:1.2rem;line-height:1.45}
+svg .gr{font-size:46px;font-weight:800}
+svg .nt{fill:var(--leise)}
+/* Der Losstand bleibt auch im Dunkelmodus hell */
+.stand{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--leise:#625d55}
+.ohne-prof #l1 .p{display:none}
+.ohne-prof .prof-da{display:none}
+/* Pfeil unter das Bild, nicht neben die Würfelreihe */
+#wurf-1 .rahmen,#regel-2 .rahmen{grid-template-columns:minmax(0,1fr)}
+#wurf-1 .rahmen>.pfeil,#regel-2 .rahmen>.pfeil{justify-self:end;margin:0 .6rem .6rem}
+#t1-wieder{margin:.4rem 0}
+.aufgabe>p.war{font-size:1.125rem;font-weight:400;margin:0 0 .6rem}.war+p{font-size:1.2rem;font-weight:700}

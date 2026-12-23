@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wahrscheinlichkeit einfach erklärt</title>
+<meta name="description" content="Wahrscheinlichkeit verstehen: würfeln, Lose ziehen und ehrlich nachrechnen. Mit Simulation, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/wahrscheinlichkeit/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Wahrscheinlichkeit: Lohnt sich das Los?">
+<meta property="og:description" content="Wahrscheinlichkeit verstehen: würfeln, Lose ziehen und ehrlich nachrechnen. Mit Simulation, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/wahrscheinlichkeit/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=d6220dd320">
+<link rel="stylesheet" href="../assets/wahrscheinlichkeit.css?v=d31a9ca332">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Zufall und Daten","item":"https://mathe.herrseibert.de/zufall/"},{"@type":"ListItem","position":3,"name":"Wahrscheinlichkeit","item":"https://mathe.herrseibert.de/wahrscheinlichkeit/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../zufall/">Zufall und Daten</a></li><li><a href="./" id="pfad-lektion">Wahrscheinlichkeit</a></li><li aria-current="page" id="pfad-hier">Das Los</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Das Los" hidden>
+<article class="seite film" id="los-1" data-aufgabe>
+<h1>Lohnt sich das Los?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="l1" class="nur-stab" role="img" aria-label="Losstand auf dem Schulfest. Der Professor steckt kopfüber in der Lostrommel. Auf dem Schild steht: 1 Los 2 Euro, 100 Lose, 20 Gewinne. Vorne ist Platz für deine 10 Lose."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>5 Lose, 10 € bezahlt, nichts gewonnen.<strong>Lohnt sich das Los? Am Ende kannst du es ausrechnen.</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Losstand auf dem Schulfest: Am Anfang waren 100 Lose in der Trommel, davon 20 Gewinne. Ein Los kostet 2 €.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Zieh zuerst selbst 10 Lose.</p>
+<div class="knoepfe nur-stab"><button type="button" class="haupt" id="ziehen">Ein Los ziehen</button></div>
+<p class="meldung nur-stab" id="ziehen-text" role="status">Ein Los kostet 2 €. Am Anfang waren 100 Lose in der Trommel, davon 20 Gewinne. Die anderen heißen Nieten: Damit gewinnst du nichts.</p>
+</article>
+</section>
+
+<section data-titel="Ausprobieren" hidden>
+<article class="seite" id="wurf-1" data-aufgabe>
+<h2>Wie viele Sechsen kommen bei 10 Würfen?</h2>
+<div class="rahmen"><svg id="w1" role="img" aria-label="Zehn Würfel. Darunter eine Linie von 0 bis 10 Sechsen. Für jede Runde kommt ein Punkt dazu."></svg></div>
+<p>Das Los kommt am Ende wieder dran. Erst üben wir mit einem Würfel.</p>
+<p class="kern">Würfle 5 Runden mit je 10 Würfen. Kommen immer gleich viele Sechsen?</p>
+<div class="knoepfe"><button type="button" class="haupt" id="w1-los">10-mal würfeln</button></div>
+<p class="meldung" id="w1-text" role="status"></p>
+</article>
+<article class="seite" id="wurf-2" data-aufgabe>
+<h2>Und bei 1000 Würfen?</h2>
+<div class="rahmen"><svg id="w2" role="img" aria-label="Diagramm. Nach rechts: Zahl der Würfe von 0 bis 1000. Nach oben: Anteil der Sechsen von 0 bis 100 Prozent."></svg></div>
+<p>Die Linie zeigt nach jedem Wurf den Anteil der Sechsen. Anteil heißt: Zahl der Sechsen geteilt durch Zahl der Würfe. 50 % ist die Hälfte: Dann wäre jeder zweite Wurf eine Sechs.</p>
+<div class="knoepfe"><button type="button" class="haupt" id="w2-los">1000-mal würfeln</button></div>
+<p class="meldung" id="w2-text" role="status">Der Computer würfelt für dich. Mach das 3-mal und schau auf die Linien.</p>
+<div id="a-linie" hidden></div>
+</article>
+<article class="seite" id="wurf-3" data-aufgabe>
+<h2>Kommt die Sechs jetzt eher?</h2>
+<div class="rahmen"><svg id="w3" role="img" aria-label="Fünf Würfel zeigen 2, 4, 1, 5 und 3. Der sechste Würfel zeigt ein Fragezeichen."></svg></div>
+<p>Du hast 5-mal gewürfelt. Es war keine Sechs dabei. Jetzt würfelst du noch einmal mit demselben Würfel.</p>
+<div id="a-gedaechtnis"></div>
+</article>
+</section>
+
+<section data-titel="Die Regel" hidden>
+<article class="seite" id="regel-1" data-aufgabe>
+<h2>Du willst eine 5 oder eine 6.</h2>
+<div class="rahmen"><svg id="g1" role="img" aria-label="Die sechs Seiten eines Würfels, von 1 bis 6."></svg></div>
+<div id="a-seiten"></div>
+</article>
+<article class="seite" id="regel-2">
+<h2>So rechnest du eine Chance aus.</h2>
+<div class="rahmen"><svg id="g2" role="img" aria-label="Die sechs Seiten eines Würfels. Die 5 und die 6 sind orange umrandet."></svg></div>
+<p>Du willst eine 5 oder eine 6 würfeln. Das klappt bei 2 von 6 Seiten. Die Zahl für so eine Chance heißt <strong>Wahrscheinlichkeit</strong>.</p>
+<div class="merke formel"><p>Wahrscheinlichkeit =</p><p><span class="bruch"><i class="t1">günstige Ergebnisse</i><i class="t3">alle Ergebnisse</i></span></p></div>
+<p class="kern">„Günstig“ heißt: Das suchst du. Hier: <span class="bruch"><i class="t1">2</i><i class="t3">6</i></span></p>
+<p>Ergebnisse sind hier die 6 Seiten vom Würfel. Günstig sind die 5 und die 6.</p>
+<p>Das gilt nur, wenn alle Ergebnisse gleich wahrscheinlich sind. Beim Würfel passt es: Jede Seite kommt gleich leicht.</p>
+</article>
+<article class="seite" id="regel-3" data-aufgabe>
+<h2>Ein Glücksrad mit 3 Feldern</h2>
+<div class="rahmen"><svg id="g3" role="img" aria-label="Glücksrad mit drei verschieden großen Feldern. Das Feld Gewinn ist viel kleiner als die beiden Felder Niete. Oben ist ein Zeiger."></svg></div>
+<p>Das Glücksrad dreht sich und bleibt irgendwo stehen. Es gilt das Feld am Zeiger.</p>
+<div id="a-rad3"></div>
+</article>
+<article class="seite" id="regel-4" data-aufgabe>
+<h2>Wir teilen das Rad in gleich große Stücke.</h2>
+<div class="rahmen"><svg id="g4" role="img" aria-label="Dasselbe Glücksrad, jetzt mit Linien in 10 gleich große Stücke geteilt. Der Gewinn ist ein Stück."></svg></div>
+<p>Es ist dasselbe Rad. Jetzt sind alle Stücke gleich groß, also gleich wahrscheinlich.</p>
+<div id="a-rad10"></div>
+</article>
+</section>
+
+<section data-titel="Rechnen" hidden>
+<article class="seite" id="rechnen-1">
+<h2>So steht es im Heft.</h2>
+<div class="rahmen"><svg id="r1" role="img" aria-label="Lostrommel mit 2 Gewinnen und 3 Nieten."></svg></div>
+<p class="kern">Du ziehst ein Los, ohne hinzusehen. Wie wahrscheinlich ist ein Gewinn?</p>
+<div class="tafel" id="heft-1"></div>
+<p class="neben">Alle drei Schreibweisen sind richtig: 2/5, 0,4 und 40 %. Ab jetzt darfst du dir eine aussuchen.</p>
+</article>
+<article class="seite" id="rechnen-2" data-aufgabe>
+<h2>Wie wahrscheinlich ist ein Gewinn?</h2>
+<div class="rahmen"><svg id="r2" role="img" aria-label="Lostrommel mit 1 Gewinn und 3 Nieten."></svg></div>
+<p>Du ziehst ein Los, ohne hinzusehen.</p>
+<div id="a-r2"></div>
+</article>
+<article class="seite" id="rechnen-3" data-aufgabe>
+<h2>Von unmöglich bis sicher</h2>
+<div class="rahmen"><svg id="r3" role="img" aria-label="Linie von 0 bis 1. Bei 0 steht unmöglich, bei 1 steht sicher."></svg></div>
+<ul class="grenzen"><li><b>0</b><span>Mit einem normalen Würfel eine 7 würfeln: Das geht nie.</span></li><li><b>1</b><span>Eine Zahl unter 7 würfeln: Das klappt immer.</span></li></ul>
+<div id="a-r3"></div>
+</article>
+<article class="seite" id="rechnen-4" data-aufgabe>
+<h2>Und wie wahrscheinlich ist eine Niete?</h2>
+<div class="rahmen"><svg id="r4" role="img" aria-label="Ein Balken für alle Lose, zusammen 100 Prozent. Ein Stück davon ist Gewinn mit 15 Prozent, der Rest ist Niete mit einem Fragezeichen."></svg></div>
+<p>Jedes Los ist entweder ein Gewinn oder eine Niete. Der ganze Balken sind alle Lose, also 100 %.</p>
+<div id="a-r4"></div>
+</article>
+<article class="seite" id="rechnen-5" data-aufgabe>
+<h2>Wie wahrscheinlich ist keine Sechs?</h2>
+<div class="rahmen"><svg id="r5" role="img" aria-label="Die sechs Seiten eines Würfels. Die Sechs ist orange umrandet."></svg></div>
+<p>Du würfelst einmal mit einem normalen Würfel.</p>
+<div id="nicht" hidden>
+<p>Alle 6 Seiten zusammen sind 100 %. Als Zahl ist das 1. Darum geht es auch so:</p>
+<div class="merke"><p>Wahrscheinlichkeit für „passiert nicht“</p><p>= 1 − Wahrscheinlichkeit für „passiert“</p></div>
+<p class="neben">Das heißt Gegenwahrscheinlichkeit.</p>
+</div>
+<div id="a-r5"></div>
+</article>
+</section>
+
+<section data-titel="Vergleichen" hidden>
+<article class="seite" id="trommel-1" data-aufgabe>
+<h2>Zwei gleiche Trommeln werden eine.</h2>
+<div class="rahmen"><svg id="t1" role="img" aria-label="Oben zwei kleine Trommeln, in jeder 10 Lose, davon 3 Gewinne. Darunter eine große leere Trommel, in die alle 20 Lose kommen. Die Zahl der Gewinne darin ist gesucht."></svg></div>
+<div class="knoepfe" id="t1-wieder" hidden><button type="button" id="t1-noch" data-symbol="arrow-clockwise">Noch mal ansehen</button></div>
+<div id="a-t1"></div>
+</article>
+<article class="seite" id="trommel-2" data-aufgabe>
+<h2>Welche Trommel nimmst du?</h2>
+<div class="rahmen"><svg id="t2" role="img" aria-label="Trommel A: 10 Lose, davon 3 Gewinne. Trommel B: 20 Lose, davon 5 Gewinne."></svg></div>
+<p>Eben hast du gesehen: 3 Gewinne von 10 Losen sind genauso gut wie 6 Gewinne von 20 Losen.</p>
+<p>Du darfst ein einziges Los ziehen, ohne hinzusehen. Alle Gewinne sind gleich viel wert.</p>
+<div id="a-t2"></div>
+</article>
+</section>
+
+<section data-titel="Im Alltag" hidden>
+<article class="seite" id="alltag-1" data-aufgabe>
+<h2>Wie viele Gewinne sind zu erwarten?</h2>
+<div class="rahmen"><svg id="a1" role="img" aria-label="Glücksrad. 10 Prozent sind Gewinn. Es wird 200-mal gedreht. Gesucht ist die Zahl der Gewinne."></svg></div>
+<p>Deine Klasse baut für das Schulfest ein Glücksrad. Die Wahrscheinlichkeit für einen Gewinn ist 10 %. Das heißt: ungefähr 10 Gewinne bei je 100 Drehungen. Das Rad wird 200-mal gedreht.</p>
+<div id="a-a1"></div>
+</article>
+<article class="seite" id="alltag-2" data-aufgabe>
+<h2>Was heißt „30 % Regen“?</h2>
+<div class="rahmen"><svg id="a2" role="img" aria-label="Wetterbericht für morgen: Wolke mit Regen, 30 Prozent."></svg></div>
+<p>Im Wetterbericht steht: „Regenwahrscheinlichkeit morgen: 30 %.“</p>
+<div id="a-a2"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Lostrommel mit 7 Gewinnen und 13 Nieten. Daneben steht der Professor."></svg></div>
+<p>In dieser Trommel sind 7 Gewinne und 13 Nieten. Du ziehst ein Los, ohne hinzusehen. Der Professor rechnet aus, wie wahrscheinlich ein Gewinn ist.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie wahrscheinlich ist ein Gewinn wirklich?</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Lostrommel mit 7 Gewinnen und 13 Nieten. Daneben steht der Professor."></svg></div>
+<p>In der Trommel sind 7 Gewinne und 13 Nieten. Du ziehst ein Los, ohne hinzusehen. Der Professor hat rund 54 % ausgerechnet. Das ist falsch. Rechne du es richtig.</p>
+<div id="a-erwisch"></div>
+</article>
+<article class="seite" id="lohnt" data-aufgabe>
+<h2>Lohnt sich das Los vom Anfang?</h2>
+<div class="rahmen"><svg id="p1" role="img" aria-label="Tafel vom Losstand mit 100 Losen: 1 Kopfhörer für 50 Euro, 4 Bälle für je 10 Euro, 15 Stifte für je 2 Euro, 80 Nieten für 0 Euro. Daneben steckt der Professor kopfüber in der Lostrommel."></svg></div>
+<p id="lohnt-text">„Lohnt sich“ heißt hier: Ist ein Los im Schnitt mehr wert, als es kostet? Dafür nehmen wir alle 100 Lose zusammen. Ein Los kostet 2 €.</p>
+<div id="a-lohnt"></div>
+</article>
+<article class="seite" id="ende">
+<h2>Geschafft. Der Professor ist aus der Trommel.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p class="kern">Das Los lohnt sich nicht. Im Schnitt ist es nur 1,20 € wert, kostet aber 2 €.</p>
+<p>100 Lose kosten zusammen 200 €. Die Gewinne darin sind zusammen nur 120 € wert. Mit einem einzelnen Los kannst du trotzdem Glück haben.</p>
+<p><strong>Das nimmst du mit:</strong> Wahrscheinlichkeit = günstige Ergebnisse geteilt durch alle Ergebnisse. Das gilt, wenn alle Ergebnisse gleich wahrscheinlich sind.</p>
+<p class="neben"><a href="../zufall/">Zurück zu Zufall und Daten</a></p>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=121aa28d80"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/wahrscheinlichkeit.js?v=4d0b35b08a"></script>
+</body>
+</html>
