@@ -1,0 +1,24 @@
+/* Lektion Zinsen. Farben wie bei Prozent: Euro orange, Prozent blau, Gesuchtes lila. Neu dazu: Zeit grün. */
+.stube{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--leise:#625d55}
+.t-zeit{fill:var(--gut)!important}.t4{color:var(--gut)}
+.drei{list-style:none;padding:0;margin:.8rem 0;display:grid;gap:.6rem}
+.drei li{display:grid;grid-template-columns:3.4rem 1fr;gap:.2rem .7rem;align-items:baseline}
+.drei b{font-size:1.5rem}
+#ueb-gegeben{font-size:1.25rem;line-height:1.4;font-weight:600}
+.story{font-size:1.25rem;line-height:1.4;font-weight:400;display:block;margin-bottom:.6rem}
+.antwort button.weiter{margin-top:.5rem}
+.merke.satz.lang{font-size:clamp(1.3rem,6vw,1.9rem);white-space:nowrap;padding-inline:.4rem}
+/* Die Zeichnungen haben dunkle Linien: im Dunkelmodus ein heller Grund dahinter */
+.hell{fill:none}
+@media (prefers-color-scheme:dark){.hell{fill:#e9e4d8}}
+/* Erste Seite: „Überspringen“ steht unten rechts auf dem Boden, die Blase zeigt auf den Professor */
+#sofa-1 .blase,#ende .blase{width:100%}
+#sofa-1 .blase:before{left:calc(72% - .5rem)}#ende .blase:before{left:calc(42% - .5rem)}
+/* Die Tafel steht unter dem Bild, das Endbild bleibt frei */
+#sofa-1 .zwischen{position:static;background:#1c1a17}
+#sofa-1 .zwischen strong{margin:.2rem 0}
+/* Nach dem Film stehen die Knöpfe auf der leeren Wand zwischen Tisch und Sofa, nicht auf dem Schild */
+#sofa-1:not(.film) .ecke{left:21%;top:auto;bottom:.5rem}
+.ohne-prof #sofa-1 .ecke{left:.3rem}
+/* Wiederholknopf in der freien Ecke unten rechts */
+.rahmen.unten .ecke{top:auto!important;bottom:.3rem;left:auto!important;right:.3rem}
