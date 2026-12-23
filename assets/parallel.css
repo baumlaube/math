@@ -1,0 +1,50 @@
+/* Parallel und senkrecht. Geraden blau, Ergebnis grün, der Punkt P lila, wichtige Linien am Geodreieck orange. */
+.t-h{fill:var(--gut)!important}.th{color:var(--gut)}.blau{color:var(--kante)}
+:root{--kante:#1f6d8c}
+@media (prefers-color-scheme:dark){:root{--kante:#7cc6e2}}
+.schritt{display:block;font-size:1rem;font-weight:600;color:var(--leise)}
+.weiter-frage{margin-top:.4rem}
+/* Geodreieck: Knöpfe zum Drehen und Schieben */
+.griffe{display:grid;grid-template-columns:repeat(6,minmax(0,4rem));gap:.35rem;margin:.2rem 0 .7rem}
+.griffe button{min-width:0;padding:.2rem;font-size:1.5rem;line-height:1;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.griffe .dreh{background:var(--tipp)}
+svg .fass{cursor:grab;touch-action:none}
+svg .fass:active{cursor:grabbing}
+svg:focus{outline:none}
+svg:focus-visible{outline:3px solid var(--z);outline-offset:-3px}
+svg .ziel{cursor:pointer;touch-action:manipulation}
+svg .ziel:focus{outline:none}
+svg .ziel:focus-visible{stroke:var(--z);stroke-opacity:.35}
+.nur-maus{display:none}
+@media (hover:hover) and (pointer:fine){.nur-maus{display:block}}
+.aufgabe .knoepfe{margin:.6rem 0 0}
+button.hilfe,.knoepfe .haupt{display:inline-flex;align-items:center;gap:.45rem}
+/* Sätze beurteilen */
+.saetze{list-style:none;padding:0;margin:.6rem 0;display:grid;gap:.5rem}
+.saetze li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem;padding:.5rem .8rem;border:2px solid var(--linie);border-radius:.8rem}
+.saetze li.fertig{border-color:var(--gut)}
+.saetze b{font-size:1.35rem;white-space:nowrap}
+.saetze span{display:flex;gap:.4rem}.saetze button{padding:.3rem .7rem}
+.saetze .an{background:var(--gutbg);border-color:var(--gut)}
+.weiter{padding-left:1.2rem}.weiter li{padding:.35rem 0}
+/* Erste Seite: Tafel unter dem Endbild, Knöpfe in die freien Ecken */
+#matsch-1 .zwischen{position:static;background:#1c1a17;border-radius:.8rem}
+#matsch-1 .zwischen strong{margin:.2rem 0}
+.zwischen p{max-width:24rem;margin:auto}
+#matsch-1 .pfeil{top:auto;bottom:.4rem}
+#matsch-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
+#matsch-1 .ecke{left:auto;right:.3rem}
+.ohne-prof #matsch-1 .ecke{position:absolute;padding:0}
+#film-blase,#blase-ende{margin-left:auto;margin-right:auto;min-width:14rem}
+#film-blase:before{left:55%;right:auto}
+/* Am Ende steht die Blase über dem Bild, die Spitze zeigt auf den Professor. Ihr Platz ist von Anfang an frei. */
+#ende #blase-ende{width:auto;margin:.6rem 0 .9rem;text-align:center}#ende #blase-ende[hidden]{display:block!important;visibility:hidden}.ohne-prof #ende #blase-ende{display:none!important}
+#ende #blase-ende:before{left:calc(36% - .5rem);top:auto;bottom:-.6rem;border-width:0 2px 2px 0}
+/* Im Heftbild laufen die Geraden unter dem Pfeil weiter bis zum Bildrand */
+#heft-s .rahmen svg:not(.symbol),#heft-m .rahmen svg:not(.symbol),#heft-p .rahmen svg:not(.symbol),#heft-d .rahmen svg:not(.symbol){overflow:visible}
+[id^=heft-] .pfeil{position:relative;z-index:1}
+svg .papierecke{touch-action:none}
+#ueben .rahmen{display:block}
+#ueben .rahmen>.pfeil{margin:.3rem .4rem .4rem auto}
+#ueben .rahmen>.pfeil:not(.bereit){display:none}
+.ganz{white-space:nowrap}

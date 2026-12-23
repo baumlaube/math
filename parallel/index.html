@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallel und senkrecht einfach erklärt, mit Geodreieck</title>
+<meta name="description" content="Parallel und senkrecht verstehen: kürzester Weg und Abstand, mit dem Geodreieck Senkrechte und Parallelen zeichnen, Strecke, Strahl und Gerade. Mit Bewegung, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/parallel/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Parallel und senkrecht: Wie weit ist es auf dem kürzesten Weg?">
+<meta property="og:description" content="Parallel und senkrecht verstehen: kürzester Weg und Abstand, mit dem Geodreieck Senkrechte und Parallelen zeichnen, Strecke, Strahl und Gerade. Mit Bewegung, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/parallel/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/parallel.jpg?v=1382f44c">
+<meta property="og:image:alt" content="Wie weit ist es auf dem kürzesten Weg? Szene mit Professor Daumen aus der Lektion Parallel und senkrecht.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="../assets/lektion.css?v=b6de40dcd2">
+<link rel="stylesheet" href="../assets/parallel.css?v=c98e96c066">
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Parallel und senkrecht","alternateName":"Wie weit ist es auf dem kürzesten Weg?","description":"Parallel und senkrecht verstehen: kürzester Weg und Abstand, mit dem Geodreieck Senkrechte und Parallelen zeichnen, Strecke, Strahl und Gerade. Mit Bewegung, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/parallel/","image":"https://mathe.herrseibert.de/assets/teilen/parallel.jpg?v=1382f44c","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT50M","about":{"@type":"Thing","name":"Parallel und senkrecht"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 5","typicalAgeRange":"10-11"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Parallel und senkrecht</a></li><li aria-current="page" id="pfad-hier">Der Matsch</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Der Matsch" hidden>
+<article class="seite film" id="matsch-1" data-aufgabe>
+<h1>Wie weit ist es auf dem kürzesten Weg?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="d1" class="nur-stab" role="group" aria-label="Eine Karte von oben. Unten ist eine Haustür. Die Straße läuft schräg durch das Bild. Dazwischen ist Matsch. An den Straßenrand kannst du eine Fahne stellen."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Alle 4 Bretter liegen. Bis zur Straße reichen sie nicht.<strong>Wie weit ist es auf dem kürzesten Weg?</strong>Gleich findest du es heraus.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Das ist eine Karte von oben. Die ganze braune Fläche ist Matsch. Der Professor will von der Haustür zur Straße, ohne in den Matsch zu treten. Er hat 4 Bretter.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Wo ist die Straße am nächsten an der Haustür? Rate: Zieh die Fahne an diese Stelle.</p>
+<div class="nur-stab" id="a-d1"></div>
+<p class="nur-stab">Der Professor ist auf der Karte gerade nach oben gegangen. Er hatte 4 Bretter, jedes 2&nbsp;m lang. Sie haben nicht gereicht. Jetzt stecken seine Schuhe im Matsch.</p>
+</article>
+</section>
+<section data-titel="Linien" hidden>
+<article class="seite" id="linien-1" data-aufgabe>
+<h2>Wo hören die Linien auf?</h2>
+<div class="rahmen"><svg id="l1" role="img" aria-label="Drei Linien laufen durch das ganze Bild. Ihre Enden sind noch nicht zu sehen."></svg></div>
+<p id="l1-text">Noch siehst du es nicht, du bist zu nah dran. Geh mit dem Regler weiter weg.</p>
+<div id="a-l1z"></div><div id="a-l1" hidden></div>
+</article>
+</section>
+<section data-titel="Senkrecht" hidden>
+<article class="seite" id="falten-1" data-aufgabe>
+<h2>Falte dir eine ganz gerade Ecke</h2>
+<div class="rahmen"><svg id="f1" role="img" aria-label="Ein Blatt Papier mit krummem Rand. Es wird zweimal gefaltet."></svg></div>
+<p>Nimm irgendein Blatt, auch ein abgerissenes. Am Ende hat es eine ganz gerade Ecke wie ein Heft. Falte mit.</p>
+<div id="a-f1z"></div><div id="a-f1" hidden></div>
+</article>
+<article class="seite" id="ecke-1" data-aufgabe>
+<h2>Wo passt die gefaltete Ecke?</h2>
+<div class="rahmen"><svg id="k1" role="group" aria-label="Vier Stellen, an denen sich zwei Linien kreuzen. Sie heißen 1 bis 4. In der Mitte liegt die gefaltete Ecke aus Papier."></svg></div>
+<p>Passt die gefaltete Ecke genau zwischen zwei Linien, dann ist dort ein rechter Winkel. Man sagt: Die Linien stehen <b>senkrecht</b> aufeinander.</p>
+<div id="a-k1"></div>
+</article>
+<article class="seite" id="hang-1" data-aufgabe>
+<h2>Schief oder nicht?</h2>
+<div class="rahmen"><svg id="s1h" role="group" aria-label="Ein schräger Hang. Darauf stehen ein Baum und ein Schild. Der Baum zeigt gerade nach oben. Das Schild ist schief."></svg></div>
+<p>Den Baum hat niemand gepflanzt, er wächst zum Himmel. Das Schild hat der Professor in den Hang geschlagen.</p>
+<div id="a-hang"></div>
+</article>
+<article class="seite" id="geo-1" data-aufgabe>
+<h2>Das ist ein Geodreieck</h2>
+<div class="rahmen"><svg id="g1" role="group" aria-label="Ein leeres Geodreieck. Unten liegt eine lange Kante, links und rechts zwei kürzere."></svg></div>
+<p>Auf einem echten Geodreieck sind viele Linien und Zahlen. Du brauchst zuerst nur zwei Dinge davon.</p>
+<div id="a-geo"></div>
+</article>
+<article class="seite" id="heft-s">
+<h2>So zeichnest du eine Senkrechte</h2>
+<div class="rahmen"><svg id="hs" role="img" aria-label="Ein Geodreieck wandert auf die Gerade g. Dann schiebt es sich bis zum Punkt P. Ein Stift zieht die Linie h."></svg></div>
+<p>g ist eine Gerade. P ist ein Punkt auf ihr. Du willst eine neue Linie h zeichnen: Sie soll durch P gehen und senkrecht auf g stehen. Dafür brauchst du die <b class="blau">lange Kante</b> und die <b class="t1">Mittellinie</b>.</p>
+<div class="tafel" id="heft-1"></div>
+</article>
+<article class="seite" id="auf-1" data-aufgabe>
+<h2>P liegt auf der Geraden: Zeichne die Senkrechte</h2>
+<div class="rahmen"><svg id="z1" role="application" aria-label="Eine schräge Gerade g mit dem Punkt P darauf. Daneben liegt ein Geodreieck. Du kannst es drehen und schieben."></svg></div>
+<p class="neben nur-maus">Mit Tasten: Klick ins Bild. Die Pfeiltasten schieben, L und R drehen nach links und rechts.</p>
+<div id="a-z1"></div>
+</article>
+<article class="seite" id="neben-1" data-aufgabe>
+<h2>P liegt neben der Geraden: Zeichne die Senkrechte</h2>
+<div class="rahmen"><svg id="z2" role="application" aria-label="Eine schräge Gerade g. Der Punkt P liegt daneben. Du kannst das Geodreieck drehen und schieben."></svg></div>
+
+<div id="a-z2"></div>
+</article>
+</section>
+<section data-titel="Abstand" hidden>
+<article class="seite" id="weg-1" data-aufgabe>
+<h2>Welcher Weg von P zu g ist am kürzesten?</h2>
+<div class="rahmen"><svg id="w1" role="group" aria-label="Ein Punkt P und eine schräge Gerade g. Eine Strecke geht von P zum Punkt F auf g. F lässt sich verschieben."></svg></div>
+<p>Zieh den Punkt F auf der Geraden g hin und her. Die Zahl zeigt dir, wie weit es von P bis F ist.</p>
+<div id="a-w1a"></div><div id="a-w1b" hidden></div>
+</article>
+<article class="seite" id="abstand-1" data-aufgabe>
+<h2>Welche Strecke zeigt den Abstand?</h2>
+<div class="rahmen"><svg id="w2" role="group" aria-label="Der Punkt P und die schräge Gerade g. Drei Strecken gehen von P zu g. Die linke zeigt gerade nach unten, die rechte liegt ganz schräg."></svg></div>
+<div class="merke"><p>Der <span class="th">Abstand</span> von einem Punkt zu einer Geraden ist die Länge des kürzesten Weges. Dieser Weg steht senkrecht auf der Geraden.</p></div>
+<div id="a-w2"></div>
+</article>
+<article class="seite" id="heft-m">
+<h2>So misst du einen Abstand</h2>
+<div class="rahmen"><svg id="hm" role="img" aria-label="Das Geodreieck wandert mit der Mittellinie auf die Gerade g. Dann schiebt es sich bis zum Punkt P. Von der 0 bis P sind es 2 Zentimeter."></svg></div>
+<p>An der langen Kante stehen Zentimeter. Die 0 ist in der Mitte. Gesucht ist der Abstand von P zu g.</p>
+<div class="tafel" id="heft-3"></div>
+</article>
+<article class="seite" id="messen-1" data-aufgabe>
+<h2>Miss den Abstand mit dem Geodreieck</h2>
+<div class="rahmen"><svg id="w3" role="application" aria-label="Ein Punkt P und eine Gerade g. Das Geodreieck hat Zahlen an der langen Kante. Du kannst es drehen und schieben."></svg></div>
+<p>Jetzt misst du selbst. Die Zahlen an der langen Kante sind Zentimeter.</p>
+<div id="a-w3a"></div><div id="a-w3b" hidden></div>
+</article>
+</section>
+<section data-titel="Parallel" hidden>
+<article class="seite" id="treffen-1" data-aufgabe>
+<h2>Treffen sich g und h?</h2>
+<div class="rahmen"><svg id="p1" role="img" aria-label="Zwei Geraden g und h. Links ist h 3 Zentimeter von g entfernt, rechts 2 Zentimeter. Im Bild schneiden sie sich nicht."></svg></div>
+<p>g und h sind Geraden. Sie gehen auch außerhalb vom Bild weiter.</p>
+<div id="a-p1"></div>
+</article>
+<article class="seite" id="parallel-1" data-aufgabe>
+<h2>Wann treffen sie sich nie?</h2>
+<div class="rahmen"><svg id="p2" role="group" aria-label="Die Geraden g und h. Links ist h 3 Zentimeter von g entfernt. Rechts ändert sich das, wenn man h dreht."></svg></div>
+<p>Kommt h nach rechts immer näher an g, treffen sie sich rechts. Kommt h nach links immer näher, treffen sie sich links.</p>
+<div id="a-p2a"></div><div id="a-p2b" hidden></div>
+</article>
+<article class="seite" id="heft-p">
+<h2>So zeichnest du eine Parallele</h2>
+<div class="rahmen"><svg id="hp" role="img" aria-label="Ein Geodreieck wandert auf die Gerade g, bis seine Hilfslinie mit der 2 auf g liegt. Ein Stift zieht die Linie h."></svg></div>
+<p>Du willst eine Linie h zeichnen. Sie soll parallel zu g sein, im Abstand 2&nbsp;cm. Dafür hat das Geodreieck <b class="t1">Hilfslinien</b>. Sie sind parallel zur langen Kante. Die kleine Zahl sagt, wie viele Zentimeter es bis zur langen Kante sind.</p>
+<div class="tafel" id="heft-2"></div>
+</article>
+<article class="seite" id="drei-1" data-aufgabe>
+<h2>Zeichne eine Parallele im Abstand 3&nbsp;cm</h2>
+<div class="rahmen"><svg id="z3" role="application" aria-label="Eine schräge Gerade g. Das Geodreieck hat Hilfslinien mit den Zahlen 1, 2 und 3. Du kannst es drehen und schieben."></svg></div>
+<p>Die kleinen Zahlen 1, 2 und 3 am Geodreieck sind Zentimeter.</p>
+<div id="a-z3"></div>
+</article>
+<article class="seite" id="heft-d">
+<h2>So geht die Parallele durch einen Punkt</h2>
+<div class="rahmen"><svg id="hd" role="img" aria-label="Ein Geodreieck dreht sich, bis seine Hilfslinien genauso laufen wie die Gerade g. Dann schiebt es sich mit der langen Kante an den Punkt P. Ein Stift zieht die Linie h."></svg></div>
+<p>Diesmal ist kein Abstand angegeben. Dafür muss die neue Linie h durch den Punkt P gehen.</p>
+<div class="tafel" id="heft-4"></div>
+</article>
+<article class="seite" id="durch-1" data-aufgabe>
+<h2>Zeichne die Parallele durch P</h2>
+<div class="rahmen"><svg id="z4" role="application" aria-label="Eine schräge Gerade g und ein Punkt P daneben. Du kannst das Geodreieck drehen und schieben."></svg></div>
+<p>Erst drehen, dann nur noch schieben.</p>
+<div id="a-z4a"></div><div id="a-z4b" hidden></div>
+</article>
+<article class="seite" id="auge-1" data-aufgabe>
+<h2>Sind die zwei blauen Linien parallel?</h2>
+<div class="rahmen"><svg id="o1" role="group" aria-label="Zwei blaue Linien laufen durch das Bild. Auf jeder sitzen viele kurze schräge Striche. Ein oranger Messstrich zwischen den Linien lässt sich verschieben."></svg></div>
+<p>Schau zuerst nur hin. Miss danach mit dem orangen Messstrich an mehreren Stellen.</p>
+<div id="a-o1z"></div><div id="a-auge"></div>
+</article>
+</section>
+<section data-titel="Figuren" hidden>
+<article class="seite" id="figur-1" data-aufgabe>
+<h2>Rechteck und Parallelogramm</h2>
+<div class="rahmen"><svg id="q1" role="img" aria-label="Links ein gedrehtes Rechteck A B C D. Rechts ein Parallelogramm E F G H."></svg></div>
+<p>Links liegt ein Rechteck, rechts ein Parallelogramm. AB ist die Seite von A nach B. Kurz geschrieben: ⊥ heißt „ist senkrecht zu“, ∥ heißt „ist parallel zu“.</p>
+<div id="a-q1"></div>
+</article>
+<article class="seite" id="quader-1" data-aufgabe>
+<h2>Kanten an der Kiste</h2>
+<div class="rahmen"><svg id="q2" role="group" aria-label="Eine Kiste, gezeichnet als Quader mit den Ecken A bis H. Die Kante A B vorne unten ist orange."></svg></div>
+<p>Wo zwei Seiten der Kiste zusammenstoßen, ist eine <b>Kante</b>. Eine Kiste hat 12 Kanten. Gestrichelte Kanten sind verdeckt. An jeder Ecke sind rechte Winkel, auch wenn sie im Bild schräg aussehen.</p>
+<div id="a-q2"></div>
+</article>
+<article class="seite" id="alltag-1" data-aufgabe>
+<h2>Parallel, senkrecht oder keins von beidem?</h2>
+<div class="rahmen"><svg id="q3" role="img" aria-label="Ein Ding aus dem Alltag. Zwei Linien daran sind orange."></svg></div>
+<p>Es geht immer um die zwei <b class="t1">orangen</b> Linien.</p>
+<div id="a-q3"></div>
+</article>
+</section>
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s1" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Karte von oben. Von der Haustür gehen 4 Bretter gerade nach oben. Die Straße läuft schräg. Die Bretter enden vor dem Straßenrand."></svg></div>
+<p>So hat er seine Bretter gelegt. Sie haben nicht gereicht. Unten steht sein Plan.</p>
+<p class="kern">Welcher Satz ist der erste falsche? Tipp ihn an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie weit ist es wirklich auf dem kürzesten Weg?</h2>
+<div class="rahmen"><svg id="e2" role="group" aria-label="Karte von oben mit Haustür, Matsch und schräger Straße. Das Ende vom Weg lässt sich am Straßenrand verschieben."></svg></div>
+<p>Der Professor ist auf der Karte gerade nach oben gegangen. Das war nicht der kürzeste Weg. Er hat 4 Bretter, jedes ist 2&nbsp;m lang.</p>
+<div id="a-e2a"></div><div id="a-e2b" hidden></div>
+</article>
+<article class="seite" id="ende">
+<h2>Geschafft. Die Bretter reichen.</h2>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p id="ende-fahne"></p>
+<div class="merke"><p>Der kürzeste Weg steht <span class="th">senkrecht</span> auf der Geraden. Der Abstand ist die Länge dieses Weges.</p><p>Parallele Geraden haben überall den <span class="th">gleichen Abstand</span>.</p></div>
+<p>Wie geht es weiter?</p>
+<ul class="weiter"><li><a href="../konstruieren/">Mit Zirkel und Geodreieck konstruieren</a></li><li><a href="../winkelsumme/">Winkel messen und berechnen</a></li><li><a href="../vierecke/">Vierecke und ihre Namen</a></li><li><a href="../umfang-flaeche/">Umfang und Fläche</a></li><li><a href="../winkel/">Wie steil ist die Rampe?</a> (für später)</li></ul>
+<!-- weiter --><p><strong>Darauf baut auf:</strong> <a href="../winkelsumme/">Winkel</a></p><!-- /weiter -->
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</article>
+</section>
+<!-- fragen --><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Was heißt senkrecht?</h3>
+<p>Zwei Linien stehen senkrecht aufeinander, wenn sie einen rechten Winkel bilden. Das geht auch schräg, zum Beispiel an einem Hang. <a href="#hang-1">Schritt für Schritt</a></p>
+<h3>Wie zeichnet man eine Senkrechte mit dem Geodreieck?</h3>
+<p>Leg die Mittellinie auf die Gerade, schieb die lange Kante an den Punkt und zieh dort den Strich. <a href="#heft-s">Schritt für Schritt</a></p>
+<h3>Was ist der Abstand von einem Punkt zu einer Geraden?</h3>
+<p>Die Länge des kürzesten Weges. Dieser Weg steht senkrecht auf der Geraden. <a href="#abstand-1">Schritt für Schritt</a></p>
+<h3>Wann sind zwei Geraden parallel?</h3>
+<p>Wenn sie überall den gleichen Abstand haben. Dann treffen sie sich nie, auch nicht außerhalb vom Bild. <a href="#parallel-1">Schritt für Schritt</a></p>
+<h3>Wie zeichnet man eine Parallele durch einen Punkt?</h3>
+<p>Dreh das Geodreieck, bis die Hilfslinien so laufen wie die Gerade. Schieb dann die lange Kante an den Punkt und zieh den Strich. <a href="#heft-d">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=d8f5d74f94"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=19cbcdf11b"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/parallel.js?v=785fb2147a"></script>
+</body>
+</html>
