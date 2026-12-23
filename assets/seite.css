@@ -162,3 +162,23 @@ p.logo+.pfad{padding-top:0}
 .pruefungsseite li .stand{grid-column:2;white-space:normal}
 .aufbau{margin:.8rem 0}.aufbau dt{font-weight:700}.aufbau dd{margin:0 0 .7rem}
 .tipps li{margin:.5rem 0}
+/* Artikel (tools/artikel.py) */
+.artikel{--land:var(--akzent)}
+.artikel main p,.artikel main li{hyphens:auto}
+.artikel li{margin:.5rem 0}
+.artikel table{width:100%;border-collapse:collapse;margin:1.2rem 0;hyphens:manual}
+.artikel th,.artikel td{padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--linie);text-align:left;vertical-align:top;font-weight:400;line-height:1.35}
+.artikel thead th{border-bottom:2px solid var(--text);font-weight:700}
+.artikel .zahlen{max-width:22rem}.artikel .zahlen :is(td,th:last-child){text-align:right}.artikel .zahlen tbody th{text-align:left}
+.artikel figure{margin:1.2rem 0;max-width:36rem}.artikel figure svg{display:block;width:100%}
+.artikel figcaption{font-size:1rem;color:var(--leise)}
+.artikel svg text{font:700 19px system-ui,sans-serif;text-anchor:middle;fill:var(--text)}
+.artikel svg .name{text-anchor:start}.artikel svg .jahr{font-weight:400}
+.artikel svg .achse{stroke:var(--linie);stroke-width:2}
+.artikel svg polyline{fill:none;stroke-width:4}
+.artikel svg polyline.by{stroke:var(--akzent)}.artikel svg polyline.de{stroke:var(--b)}
+.artikel svg :is(circle,text).by{fill:var(--akzent)}.artikel svg :is(circle,text).de{fill:var(--b)}
+.quellen{margin-top:2.5rem;border-block:2px solid var(--linie)}
+body .quellen a{padding-block:.3rem}
+.quellen summary{min-height:3rem;padding-top:.7rem;font-weight:700;cursor:pointer}
+@media print{.artikel h2{break-after:avoid}.artikel :is(table,figure,li){break-inside:avoid}}

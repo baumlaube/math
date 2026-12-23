@@ -1,0 +1,25 @@
+/* Lektion Terme. Farben durchgehend: x und Kisten lila, einzelne Zahlen und Blöcke blau, x² orange, y grün. */
+.hell{--text:#24221f;--papier:#fff;--z:#8a1660;--gross:#1259a8;--klein:#b84a00;--linie:#d9d2c5;--leise:#625d55;--gut:#1d6b34}
+.x{color:var(--z)}.k{color:var(--gross)}.q{color:var(--klein)}
+.nowrap,.heft>li>b{white-space:nowrap}
+[id^="a-"]>.aufgabe{margin-top:1rem}
+.teil-nr{display:block;font-size:1rem;font-weight:400;color:var(--leise)}
+/* Rückmeldung vom Teil davor, steht über der nächsten Frage */
+.vorab{background:var(--gutbg);padding:.6rem .8rem;border-radius:.6rem;margin:1rem 0 -.4rem}
+.vorab p{margin:0}
+/* Term eintippen: eigene Tasten, damit am Handy kein x² fehlt und nichts die Aufgabe verdeckt */
+.eingabe input.term{width:100%;max-width:18rem;font-weight:600}
+.tasten{flex-basis:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem;max-width:18rem}
+.eingabe .tasten button{padding:.2rem;font-size:1.3rem;font-weight:700;touch-action:manipulation}
+.tasten .buchstabe{color:var(--z);border-color:var(--z)}
+/* Karten zum Antippen */
+.karten{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.karten button{font-size:1.35rem;font-weight:700;white-space:nowrap;padding:.4rem .3rem}
+.karten .war{border-color:var(--gut);background:var(--gutbg)}
+/* Erste Seite: Nach dem Film bleibt das Endbild frei, die Tafel steht darunter */
+#turm-1 .zwischen{position:static;background:#1c1a17}
+#turm-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
+#turm-1.film .ecke{right:.3rem;left:auto}
+#turm-1:not(.film) .ecke{position:static;padding:.4rem;justify-content:flex-end}
+#ueb-gegeben:empty,#ueb-gleichung:empty{display:none}
+#zeilen-start{font-size:1.35rem;font-weight:700;margin:.5rem 0}
