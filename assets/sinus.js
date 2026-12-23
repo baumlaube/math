@@ -23,10 +23,10 @@ function rechtsZeichen(add, R, P, Q, farbe = "var(--text)", r = 26) {
 }
 
 /* Rechtwinkliges Dreieck auf Papier. Der Winkel w liegt bei P, der rechte bei R, oben ist Q. ecken: Namen an [P, R, Q].
-   Mit kasten [x, y, breite, hoehe] passt es in einen Teil vom Bild, sonst füllt es das Bild. */
-function dreieck(svg, { w, dreh = 0, spiegel = false, text = {}, ecken = [], farbig = true, winkelText = w + "°", hoehe = 380, kasten = null, dazu = false }) {
+   rand: Platz für die Schrift. Mit kasten [x, y, breite, hoehe] passt es in einen Teil vom Bild, sonst füllt es das Bild. */
+function dreieck(svg, { w, dreh = 0, spiegel = false, text = {}, ecken = [], farbig = true, winkelText = w + "°", hoehe = 380, kasten = null, dazu = false, rand = Object.values(text).some(t => String(t).length > 7) ? 270 : 190 }) {
   const g = dreh * RAD, um = ([x, y]) => { if (spiegel) x = -x; return [x * Math.cos(g) - y * Math.sin(g), x * Math.sin(g) + y * Math.cos(g)]; };
-  const roh = [[0, 0], [F.cos(w), 0], [F.cos(w), -F.sin(w)]].map(um), xs = roh.map(p => p[0]), ys = roh.map(p => p[1]), [kx, ky, kb, kh] = kasten || [0, 0, 720, hoehe], rand = Object.values(text).some(t => String(t).length > 7) ? 270 : 190;
+  const roh = [[0, 0], [F.cos(w), 0], [F.cos(w), -F.sin(w)]].map(um), xs = roh.map(p => p[0]), ys = roh.map(p => p[1]), [kx, ky, kb, kh] = kasten || [0, 0, 720, hoehe];
   const m = Math.min((kb - rand) / (Math.max(...xs) - Math.min(...xs)), (kh - 120) / (Math.max(...ys) - Math.min(...ys))), mx = (Math.min(...xs) + Math.max(...xs)) / 2, my = (Math.min(...ys) + Math.max(...ys)) / 2;
   const [P, R, Q] = roh.map(p => [kx + kb / 2 + (p[0] - mx) * m, ky + kh / 2 + (p[1] - my) * m]), M = [(P[0] + R[0] + Q[0]) / 3, (P[1] + R[1] + Q[1]) / 3];
   if (!dazu) { svg.setAttribute("viewBox", `0 0 720 ${hoehe}`); svg.replaceChildren(); } const add = e => svg.append(e);
@@ -43,13 +43,22 @@ function dreieck(svg, { w, dreh = 0, spiegel = false, text = {}, ecken = [], far
 }
 
 /* Zwei Papierdreiecke nebeneinander, gleicher Winkel: 2 cm und 5 cm Abstand */
-function modelle(svg, antwort) {
+function modelle(svg, antwort, versatz = 16) {
   svg.setAttribute("viewBox", "0 0 720 430"); svg.replaceChildren(); const add = e => svg.append(e), m = 33, b = 365;
   for (const [x, a, h, t] of [[70, 2, 4, "4 cm"], [370, 5, 10, antwort || "?"]]) {
     const P = [x, b], R = [x + a * m, b], Q = [x + a * m, b - h * m];
     add(el("polygon", { points: punkte([P, R, Q]), fill: "var(--gross)", opacity: .07 })); bogen(add, P, R, Q, { r: 34 }); rechtsZeichen(add, R, P, Q, "var(--text)", 20);
     add(linie(P, Q, { stroke: "var(--gross)", "stroke-width": 5 })); add(linie(P, R, { stroke: FARBE.an, "stroke-width": 6 })); add(linie(R, Q, { stroke: FARBE.gegen, "stroke-width": 6 }));
-    add(schrift([x + a * m / 2, b + 36], a + " cm", TON.an)); add(schrift([R[0] + 16, b - h * m / 2], t, TON.gegen, "start"));
+    add(schrift([x + a * m / 2, b + 36], a + " cm", TON.an)); add(schrift([R[0] + versatz, b - h * m / 2], t, TON.gegen, "start"));
+  }
+}
+/* Der Abstand klappt hoch und passt genau 2-mal in die Höhe, in beiden Dreiecken gleichzeitig. Maße wie in modelle. */
+function abstandHoch(svg, t) {
+  modelle(svg, "10 cm", 30); const u = weich(t, 400, 1300), v = weich(t, 1900, 900), neben = 13;
+  for (const [x, a] of [[70, 2], [370, 5]]) {
+    const R = [x + a * 33, 365], l = a * 33, s = { stroke: FARBE.an, "stroke-width": 9, "stroke-linecap": "butt" };
+    if (u) svg.append(el("g", { transform: `translate(${neben * u} 0) rotate(${90 * u} ${R[0]} ${R[1]})` })), svg.lastChild.append(linie(R, [R[0] - l, R[1]], s));
+    if (v) svg.append(linie([R[0] + neben, R[1] - l * v], [R[0] + neben, R[1] - l * v - l], s)); if (v === 1) svg.append(linie([R[0] + neben - 6, R[1] - l], [R[0] + neben + 6, R[1] - l], { stroke: "var(--papier)", "stroke-width": 3 }));
   }
 }
 /* Wachsendes Dreieck, 31° */
@@ -104,6 +113,17 @@ function zweiTuerme(svg) {
   for (const [d, b, n] of [[240, 54, "klein"], [480, 96, "groß"]]) { zinnen(add, x0 + d, boden - d * t, b, d * t, n === "groß" ? "#c9b79a" : "#dcb59a"); add(bunt([x0 + d + b / 2, boden + 34], n, "#24221f")); }
   add(linie([x0, boden], [x0 + 500, boden - 500 * t], { stroke: FEST.winkel, "stroke-width": 5 })); for (const d of [240, 480]) add(el("circle", { cx: x0 + d, cy: boden - d * t, r: 8, fill: FEST.winkel }));
   bogen(add, [x0, boden], [x0 + 9, boden], [x0 + 10, boden - 10 * t], { r: 66, text: "35°", hell: true, weit: 118 }); kasten(add, x0 - 26, boden - 14, 30, 14, "#24221f");
+}
+/* Die zwei Messungen rücken zusammen: beide Messgeräte an dieselbe Stelle, beide Türme gleich stark vergrößert. u: 0 = getrennt, 1 = wie zweiTuerme */
+function zusammenstellen(svg, u) {
+  if (u === 1) return zweiTuerme(svg);
+  const boden = 400, t = F.tan(35), k = .52 + .48 * u; svg.setAttribute("viewBox", "0 0 720 460"); svg.replaceChildren(); const add = e => (svg.append(e), e);
+  kasten(add, 0, 0, 720, 460, "#cdeafc"); kasten(add, 0, boden, 720, 62, "#8cc36c"); add(linie([352, 0], [352, 460], { stroke: "#fff", "stroke-width": 8, opacity: Math.max(0, 1 - 3 * u) }));
+  for (const [x, d, b, n, f, wx, wy] of [[46, 240, 54, "klein", "#dcb59a", 6, -62], [398, 480, 96, "groß", "#c9b79a", 72, -20]]) {
+    const x0 = x + (60 - x) * u, g = add(el("g", { transform: `translate(${x0} ${boden}) scale(${k})` })), E = [x0 + d * k, boden - d * k * t]; zinnen(e => g.append(e), d, -d * t, b, d * t, f);
+    add(bunt([x0 + (d + b / 2) * k, boden + 34], n, "#24221f")); add(linie([x0, boden], E, { stroke: FEST.winkel, "stroke-width": 5 })); add(el("circle", { cx: E[0], cy: E[1], r: 8, fill: FEST.winkel }));
+    bogen(add, [x0, boden], [x0 + 9, boden], [x0 + 10, boden - 10 * t], { r: 42 + 24 * u }); add(bunt([x0 + wx + (112 - wx) * u, boden + wy + (-35 - wy) * u], "35°", FEST.winkel, u < .5 ? "start" : "middle")); kasten(add, x0 - 26, boden - 14, 30, 14, "#24221f");
+  }
 }
 
 /* Dieselben zwei Türme, aber getrennt gemessen */
@@ -199,11 +219,11 @@ zweiMessungen($("t2"));
 auswahl($("a-t2"), { frage: "Welchen Winkel zeigt das Messgerät beim großen Turm?", antworten: [
   ["Weniger als 35°", false, "Vergleiche die beiden roten Strahlen. Ist der rechte flacher?"],
   ["Auch 35°", true, "Beide Strahlen sind gleich steil. Stellt man beide Türme zusammen auf, liegen ihre oberen Ecken sogar auf einem Strahl. Gleicher Winkel, aber verschiedene Höhen: Der Winkel allein verrät die Höhe also nicht. Du brauchst noch eine Länge, zum Beispiel den Abstand."],
-  ["Mehr als 35°", false, "Der große Turm ist doppelt so hoch, aber auch doppelt so weit weg. Vergleiche die beiden roten Strahlen. Ist der rechte steiler?"]], dann: () => zweiTuerme($("t2")) });
+  ["Mehr als 35°", false, "Der große Turm ist doppelt so hoch, aber auch doppelt so weit weg. Vergleiche die beiden roten Strahlen. Ist der rechte steiler?"]], dann: () => bewegung($("t2"), 3000, t => zusammenstellen($("t2"), weich(t, 700, 2000))) });
 
 /* ---------- 2 Entdecken ---------- */
 modelle($("d1"));
-aufgabe($("a-d1"), { frage: "Wie hoch ist das große Dreieck?", einheit: "cm", wert: 10, dann: () => modelle($("d1"), "10 cm"),
+aufgabe($("a-d1"), { frage: "Wie hoch ist das große Dreieck?", einheit: "cm", wert: 10, dann: () => bewegung($("d1"), 3000, t => abstandHoch($("d1"), t)),
   ok: "Die Höhe ist beide Male doppelt so lang wie der Abstand: 4 : 2 = 2 und 10 : 5 = 2. Bei gleichem Winkel sind die Dreiecke ähnlich, also gleich geformt.",
   fehler: [{ wert: 7, text: "5 cm ist 3 cm mehr als 2 cm. Darum hast du wohl auch bei der Höhe 3 cm dazugezählt. Dann wäre der Winkel aber kleiner. Schau ins kleine Dreieck: Wie viel mal so lang wie der Abstand ist dort die Höhe?" }, { wert: 2.5, text: "Du hast halbiert. Die Höhe ist hier aber länger als der Abstand." }, { wert: 8, text: "Du hast die 4 cm verdoppelt. Der große Abstand ist aber mehr als doppelt so lang: 5 cm statt 2 cm." }, { wert: 20, text: "Du hast 4 · 5 gerechnet. Schau zuerst beim kleinen Dreieck: Wie passen 2 cm und 4 cm zusammen?" }],
   sonst: "Schau zuerst beim kleinen Dreieck: Wie viel mal so lang wie der Abstand ist die Höhe?", hilfen: ["Beim kleinen Dreieck: Der Abstand ist 2 cm, die Höhe 4 cm. Die Höhe ist doppelt so lang.", "Das große Dreieck hat denselben Winkel, ist also gleich geformt. Auch dort ist die Höhe doppelt so lang wie der Abstand.", "5 · 2 = 10."] });
@@ -230,22 +250,35 @@ $("winkel").oninput = () => {
 $("winkel").oninput();
 
 /* ---------- 3 Tangens ---------- */
-const N1 = { w: 36, dreh: 155, winkelText: "", hoehe: 400 };
+const N1 = { w: 36, dreh: 155, winkelText: "", hoehe: 400, rand: 270 };
+/* Namen finden: die Texte und Seiten eines Dreiecks in der Reihenfolge gegen, an, hyp */
+const textVon = (svg, t) => [...svg.querySelectorAll("text")].filter(e => e.textContent === t), seiteVon = (svg, n) => [...svg.querySelectorAll(`line[stroke="${FARBE[n]}"]`)];
 dreieck($("n1"), { ...N1, farbig: false, ecken: ["A", "C", "B"] });
 auswahl($("a-n1"), { frage: "Bei A ist der Winkel rot markiert. Welche Seite liegt ihm gegenüber?", antworten: [
   ["AB", false, "AB beginnt bei A. Sie liegt am roten Winkel, nicht gegenüber."], ["AC", false, "AC beginnt bei A. Sie liegt am roten Winkel, nicht gegenüber."],
   ["BC", true, "BC berührt den Winkel bei A nicht. Diese Seite heißt Gegenkathete, weil sie dem Winkel gegenüberliegt. AC liegt zwischen dem roten und dem rechten Winkel. Diese Seite heißt Ankathete."]],
-  dann: () => dreieck($("n1"), { ...N1, ecken: ["A", "C", "B"] }) });
+  dann: () => bewegung($("n1"), 3000, t => {
+    const s = $("n1"); dreieck(s, { ...N1, ecken: ["A", "C", "B"], text: { gegen: "Gegenkathete", an: "Ankathete" } });
+    nameFliegt(textVon(s, "Gegenkathete")[0], t, 300, [360, 210], seiteVon(s, "gegen")); nameFliegt(textVon(s, "Ankathete")[0], t, 1400, [360, 210], seiteVon(s, "an"));
+  }) });
 function vonBeiden(fertig) {
   const s = $("n2"), o = { hoehe: 780, winkelText: "", farbig: true }, namen = { gegen: "Gegenkathete", an: "Ankathete", hyp: "Hypotenuse" };
   dreieck(s, { ...o, w: 34, kasten: [-85, 35, 720, 335], text: namen, ecken: ["A", "C", "B"] });
   s.append(schrift([30, 28], "Von A aus:", "", "start"), linie([30, 384], [690, 384], { stroke: "var(--linie)", "stroke-width": 3 }), schrift([30, 416], fertig ? "Von B aus:" : "Von B aus: Gegenkathete?", "", "start"));
-  dreieck(s, { ...o, w: 56, dreh: -90, spiegel: true, kasten: [-85, 435, 720, 335], dazu: true, farbig: fertig, text: fertig ? namen : {}, ecken: ["B", "C", "A"] });
+  dreieck(s, { ...o, w: 56, dreh: -90, spiegel: true, kasten: [-85, 435, 720, 335], dazu: true, farbig: fertig, text: fertig ? namen : {}, rand: 270, ecken: ["B", "C", "A"] });
+}
+/* Die Namen ziehen vom oberen Dreieck ins untere um. Gegenkathete und Ankathete landen dabei auf der anderen Seite. */
+function umziehen(t) {
+  const s = $("n2"); vonBeiden(true);
+  [["gegen", "Gegenkathete"], ["an", "Ankathete"], ["hyp", "Hypotenuse"]].forEach(([n, name], i) => {
+    const [oben, unten] = textVon(s, name), seite = seiteVon(s, n)[1], ab = 400 + i * 1200; if (t < ab + 800) seite.setAttribute("stroke", "var(--text)");
+    nameFliegt(unten, t, ab, [+oben.getAttribute("x"), +oben.getAttribute("y")], [seite]);
+  });
 }
 vonBeiden(false);
 auswahl($("a-n2"), { frage: "Unten ist der Winkel bei B rot markiert. Welche Seite ist jetzt die Gegenkathete?", antworten: [
   ["BC", false, "BC liegt zwischen dem roten Winkel bei B und dem rechten Winkel. Von B aus ist sie die Ankathete."], ["AC", true, "Von B aus liegt AC gegenüber. Anderer Winkel, also haben die beiden Katheten ihre Namen getauscht. Die Hypotenuse bleibt AB."],
-  ["AB", false, "AB liegt gegenüber vom rechten Winkel. Sie ist die Hypotenuse, egal von wo du schaust."]], dann: () => vonBeiden(true) });
+  ["AB", false, "AB liegt gegenüber vom rechten Winkel. Sie ist die Hypotenuse, egal von wo du schaust."]], dann: () => bewegung($("n2"), 4500, umziehen, 92) });
 dreieck($("h1"), { w: 50, text: { gegen: "x", an: "20 cm" }, hoehe: 420 });
 $("heft-1").innerHTML = heftSchritte([
   ["x liegt gegenüber vom Winkel: Gegenkathete. 20 cm liegt zwischen dem Winkel und dem rechten Winkel: Ankathete. Zu diesen beiden passt der Tangens.", `tan 50° = ${bruch("x", "20")}`],

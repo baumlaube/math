@@ -6,7 +6,7 @@ const gross = (p, t, kl = "", anker = "middle", px = 38) => { const e = schrift(
 
 /* ---------- Koordinatensystem ----------
    xm, ym: Ende der Achsen, dy: Wert je Kästchen nach oben, ly: Abstand der Zahlen an der y-Achse, zy: Höhe eines Kästchens.
-   geraden: [{ m, t, farbe, name, strich }], punkte: [[x, y, Farbe, Text]], ringe: ebenso, drei: { x, dx, m, t, tx, ty } = Steigungsdreieck,
+   geraden: [{ m, t, farbe, name, strich, anteil }], anteil: 0 bis 1, so weit ist sie schon gezeichnet, punkte: [[x, y, Farbe, Text]], ringe: ebenso, drei: { x, dx, m, t, tx, ty } = Steigungsdreieck,
    marke: [x, y] mit Hilfslinien zu den Achsen, weg: dasselbe mit Pfeilen, vor/nach: eigene Zeichnung hinter/vor den Linien. */
 function koord(svg, o) {
   const { xm = 6, ym = 10, dy = 1, ly = dy, zy = 50, xn = "x-Achse", yn = "y-Achse", geraden = [], punkte: ps = [], ringe = [], drei, marke } = o;
@@ -24,12 +24,12 @@ function koord(svg, o) {
   for (let j = ly; j <= ym; j += ly) add(schrift([X0 - 24, P(0, j)[1] + 2], j, "", "end"));
   add(schrift([X0 + 26, 24], yn, "", "start")); add(schrift([712, Y0 + 70], xn, "", "end"));
   for (const g of geraden) {
-    const yb = ym + .3 * dy, xe = xm + .25, bis = g.m > 0 ? Math.min(xe, (yb - g.t) / g.m) : g.m < 0 ? Math.min(xe, -g.t / g.m) : xe;
+    const yb = ym + .3 * dy, xe = xm + .25, bis = (g.m > 0 ? Math.min(xe, (yb - g.t) / g.m) : g.m < 0 ? Math.min(xe, -g.t / g.m) : xe) * (g.anteil ?? 1);
     add(linie(P(0, g.t), P(bis, g.m * bis + g.t), { stroke: g.farbe || BL, "stroke-width": 6, ...(g.strich ? { "stroke-dasharray": "4 15" , "stroke-width": 9 } : {}) }));
     if (g.name) { const [q, dxx, dyy] = g.name.slice(1), e = P(q, g.m * q + g.t), s = gross([e[0] + dxx, e[1] + dyy], g.name[0], "", "middle", 34); s.style.fill = g.farbe || BL; add(s); }
   }
   if (drei) {
-    const { x, dx, m, t, tx, ty } = drei, y = m * x + t, A = P(x, y), B = P(x + dx, y), C = P(x + dx, y + m * dx), s = { "stroke-width": 7 };
+    const { x, dx, m, t, tx, ty, hoch = 1 } = drei, y = m * x + t, A = P(x, y), B = P(x + dx, y), C = P(x + dx, y + m * dx * hoch), s = { "stroke-width": 7 };
     add(linie(A, B, { ...s, stroke: "var(--text)" })); add(linie(B, C, { ...s, stroke: LI }));
     if (tx) add(tx.length > 2 ? schrift([A[0] + 16, A[1] + 28], tx, "", "start") : schrift([(A[0] + B[0]) / 2, A[1] + (m < 0 ? -26 : 28)], tx)); if (ty) add(schrift([B[0] + 14, (B[1] + C[1]) / 2], ty, "t-z", "start"));
   }
@@ -81,7 +81,7 @@ function tippen(ziel, svg, basis, schritte) {
       cur = null; n++;
       if (n < schritte.length) { start(); return zeig(`<p><strong>Richtig.</strong> ${s.ok}</p>`, "ok"); }
       zu = true; box.classList.add("geloest"); pr.parentNode.hidden = true; svg.classList.remove("tippbar"); svg.removeAttribute("tabindex"); koord(svg, { ...basis, ...s.nachher });
-      zeig(`<p><strong>Richtig.</strong> ${s.ok}</p>`, "ok"); geloest(ziel, aus); return;
+      zeig(`<p><strong>Richtig.</strong> ${s.ok}</p>`, "ok"); geloest(ziel, aus); s.dann?.(); return;
     }
     versuche++; const f = s.fehler.find(q => q[0] === x && q[1] === y); let t = `<p>${f ? f[2] : typeof s.sonst === "function" ? s.sonst(x, y) : s.sonst}</p>`;
     if (versuche >= 2) { mehr(); t += "<p><strong>Wir gehen es zusammen durch:</strong></p>" + hilfe(); }
@@ -164,7 +164,10 @@ tippen($("a-p2"), $("p2"), { ...HB, punkte: vier }, [{ frage: "Wo liegt der näc
   fehler: [[4, 16, "16 € kosten schon 3 Minuten. Eine Minute mehr kostet auch mehr."], [4, 8, "Du hast den Startbetrag vergessen: 4 · 2 = 8, aber es geht bei 10 € los."], [4, 20, "Ein Kästchen nach oben sind hier schon 2 €. Lies an der y-Achse ab."]],
   sonst: (x, y) => x !== 4 ? `Dein Punkt steht über ${x} ${x === 1 ? "Minute" : "Minuten"}. Gesucht sind 4 Minuten. Die Minuten stehen unten.` : `Dein Punkt heißt: 4 Minuten kosten ${y} €. 3 Minuten kosten 16 €. Wie viel kommt dazu?`,
   hilfen: ["Geh unten auf der Achse bis zur 4.", "3 Minuten kosten 16 €. Jede Minute kommen 2 € dazu.", "16 + 2 = 18. Geh von der 4 nach oben, bis links 18 steht."], ok: "4 Minuten kosten 18 €. Verbindest du die Punkte, entsteht eine Linie ohne Knick, weil in jeder Minute gleich viel dazukommt. Diese Linie heißt <strong>Gerade</strong>.",
-  nachher: { geraden: [{ m: 2, t: 10 }], punkte: [...vier, [4, 18], [5, 20]] } }]);
+  nachher: { punkte: [...vier, [4, 18]] }, dann: () => bewegung($("p2"), 4300, t => { // Die Linie läuft durch alle Punkte, dann bekommt sie ihren Namen
+    const u = weich(t, 400, 2300), name = P => schrift([P(2.75, 0)[0], P(0, 13.4)[1]], "Gerade", "t-gross", "start");
+    koord($("p2"), { ...HB, geraden: u ? [{ m: 2, t: 10, anteil: u }] : [], punkte: [...vier, [4, 18], ...(5.25 * u >= 5 ? [[5, 20]] : [])], nach: (add, P) => { const e = name(P); add(e); nameFliegt(e, t, 2800, [560, 360], [$("p2").querySelector(`line[stroke="${BL}"]`)].filter(Boolean)); } });
+  }, 60) }]);
 
 /* ---------- 2 m und t ---------- */
 const ZIEL = { m: 2, t: 3 };
@@ -179,7 +182,9 @@ const regler = () => {
 $("rt").oninput = $("rm").oninput = regler; regler();
 const KL = { xm: 5, ym: 10, xn: "Stunden", yn: "Preis in €", geraden: [{ m: 3, t: 1 }] }, KD = { x: 1, dx: 1, m: 3, t: 1, tx: "1 Stunde" };
 const steig = ty => koord($("g2"), { ...KL, drei: { ...KD, ty }, punkte: [[1, 4], [2, 7]] });
-steig("? €"); aufgabe($("a-steig"), { frage: "Du kletterst 1 Stunde länger. Wie viel Euro kommen dazu?", einheit: "€", wert: 3, dann: () => steig("3 €"),
+steig("? €"); aufgabe($("a-steig"), { frage: "Du kletterst 1 Stunde länger. Wie viel Euro kommen dazu?", einheit: "€", wert: 3, dann: () => bewegung($("g2"), 4000, t => { // von 4 € auf 7 €, Kästchen für Kästchen, dann der Name
+    const u = weich(t, 400, 1900); koord($("g2"), { ...KL, drei: { ...KD, hoch: u, ty: Math.floor(3 * u + .001) + " €" }, punkte: [[1, 4], [2, 7]], nach: (add, P) => { const e = schrift([P(2, 0)[0] + 14, P(0, 4.75)[1]], "Steigung", "t-z", "start"); add(e); nameFliegt(e, t, 2500, [560, 420], [$("g2").querySelector(`line[stroke="${LI}"]`)]); } });
+  }, 92),
   ok: "Von 4 € auf 7 € sind es 3 €. So viel kommt in jeder Stunde dazu. Das ist die <strong>Steigung</strong>. Je mehr dazukommt, desto steiler ist die Gerade.",
   fehler: [{ wert: 7, text: "7 € kosten 2 Stunden insgesamt. Gefragt ist nur, wie viel dazukommt." }, { wert: 4, text: "4 € kostet 1 Stunde insgesamt, mit Startbetrag. Gefragt ist nur, wie viel in der nächsten Stunde dazukommt." }, { wert: 1, text: "Bei 1 € beginnt die Gerade. Gefragt ist die lila Strecke: Wie lang ist sie?" }, { wert: 1 / 3, tol: .04, text: "Du hast das Dreieck andersherum gelesen. Gefragt ist, wie weit es nach oben geht." }],
   sonst: "Wie viele Kästchen geht die lila Strecke nach oben?", hilfen: ["Such 1 Stunde: Dort steht die Gerade bei 4 €.", "Such 2 Stunden: Dort steht die Gerade bei 7 €.", "7 − 4 = 3."] });
@@ -235,17 +240,23 @@ kerze("m = ?"); aufgabe($("a-minus"), { frage: "Wie groß ist die Steigung m?", 
   sonst: "Geh 1 nach rechts. Wie viele Kästchen geht es nach unten?", hilfen: ["Nach 2 Stunden ist die Kerze 6 cm hoch, nach 3 Stunden 4 cm.", "In 1 Stunde kommen 2 cm weg.", "Es wird weniger, also kommt vor die Zahl ein Minus: m = −2."] });
 const tonne = (add, P) => { for (let i = 0; i <= 8; i += 2) { const [x, y] = P(i, .5 * i + 3), u = P(0, 0)[1], o = P(0, 8)[1]; add(el("rect", { x: x - 15, y, width: 30, height: u - y, fill: "#4a9ad0", opacity: .4 })); add(el("path", { d: `M${x - 15} ${o}V${u}H${x + 15}V${o}M${x - 15} ${o}h30M${x - 15} ${P(0, 7)[1]}h30`, fill: "none", stroke: "#8a5a2b", "stroke-width": 4, opacity: .6 })); } };
 const regen = o => koord($("m2"), { xm: 8, ym: 8, zy: 60, xn: "Stunden", yn: "Höhe in cm", vor: tonne, geraden: [{ m: .5, t: 3 }], punkte: [[2, 4], [4, 5]], ...o });
-regen({ drei: { x: 2, dx: 2, m: .5, t: 3, tx: "2 Stunden", ty: "1 cm" } }); aufgabe($("a-bruch"), { frage: "In 2 Stunden steigt das Wasser um 1 cm. Teile das auf die 2 Stunden auf: Um wie viele cm steigt es in 1 Stunde?", einheit: "cm", wert: .5, tol: .01,
+regen({ drei: { x: 2, dx: 2, m: .5, t: 3, tx: "2 Stunden", ty: "1 cm" } }); aufgabe($("a-bruch"), { frage: "In 2 Stunden steigt das Wasser um 1 cm. Teile das auf die 2 Stunden auf: Um wie viele cm steigt es in 1 Stunde?", einheit: "cm", wert: .5, tol: .01, dann: () => bewegung($("m2"), 2600, t => { // dieselbe Gerade, das Dreieck wird halb so breit und halb so hoch
+    const u = weich(t, 500, 1700); regen({ drei: { x: 2, dx: 2 - u, m: .5, t: 3, tx: u === 0 ? "2 Stunden" : u < 1 ? "" : "1 Stunde", ty: u === 0 ? "1 cm" : u < 1 ? "" : "0,5 cm" } });
+  }, 61),
   ok: `1 cm verteilt sich auf 2 Stunden: 1 : 2 = ${bruch(1, 2)}. Also <span class="nowrap">m = ${bruch(1, 2)}</span>. Du kannst jedes Steigungsdreieck nehmen: „nach oben“ geteilt durch „nach rechts“.`,
   fehler: [{ wert: 2, text: "Du hast 2 : 1 gerechnet, also andersherum. In 2 Stunden steigt es nur um 1 cm. In 1 Stunde ist es weniger als 1 cm." }, { wert: 1, text: "1 cm sind es in 2 Stunden. Wie viel ist es in 1 Stunde?" }, { wert: 3, text: "3 cm hoch steht das Wasser am Anfang. Gefragt ist, wie viel in 1 Stunde dazukommt." }, { wert: 3.5, text: "So hoch steht das Wasser nach 1 Stunde. Gefragt ist nur, wie viel dazukommt." }],
   sonst: "In 2 Stunden steigt das Wasser um 1 cm. 1 Stunde ist die Hälfte davon.", hilfen: ["Schau auf das Dreieck: In 2 Stunden steigt das Wasser um 1 cm.", "1 Stunde ist halb so lang wie 2 Stunden. Also steigt es halb so viel.", "Die Hälfte von 1 cm: 1 : 2 = 0,5."] });
 
 /* ---------- 6 Tarife ---------- */
 const TAR = { xm: 8, ym: 28, dy: 2, ly: 4, zy: 38, xn: "Minuten", yn: "Preis in €", geraden: [{ m: 2, t: 10, name: ["A", 7.6, 0, 34] }, { m: 4, t: 0, farbe: GR, name: ["B", 6.6, -36, 4] }] };
-const farbig = (svg, an) => koord($(svg), { ...TAR, ...(an > 1 ? { vor: (add, P) => { const [x, y] = P(5, 28), u = P(0, 0)[1]; add(el("rect", { x: P(0, 0)[0], y, width: x - P(0, 0)[0], height: u - y, fill: GR, opacity: .13 })); add(el("rect", { x, y, width: P(8, 0)[0] - x, height: u - y, fill: BL, opacity: .13 })); },
-  nach: (add, P) => { const a = schrift([P(2.5, 0)[0], P(0, 26)[1]], "B günstiger"), b = schrift([P(6.55, 0)[0], P(0, 3)[1]], "A günstiger"); a.style.fill = GR; b.style.fill = BL; add(a); add(b); } } : {}), ...(an ? { ringe: [[5, 20, LI]] } : {}) });
+const SCHNITT = (add, P) => add(schrift([P(5.2, 0)[0], P(0, 17.4)[1]], "Schnittpunkt", "t-z", "start"));
+const farbig = (svg, an) => koord($(svg), { ...TAR, nach: an ? SCHNITT : null, ...(an > 1 ? { vor: (add, P) => { const [x, y] = P(5, 28), u = P(0, 0)[1]; add(el("rect", { x: P(0, 0)[0], y, width: x - P(0, 0)[0], height: u - y, fill: GR, opacity: .13 })); add(el("rect", { x, y, width: P(8, 0)[0] - x, height: u - y, fill: BL, opacity: .13 })); },
+  nach: (add, P) => { const a = schrift([P(2.5, 0)[0], P(0, 26)[1]], "B günstiger"), b = schrift([P(6.55, 0)[0], P(0, 3)[1]], "A günstiger"); a.style.fill = GR; b.style.fill = BL; add(a); add(b); SCHNITT(add, P); } } : {}), ...(an ? { ringe: [[5, 20, LI]] } : {}) });
 farbig("t1", 0); farbig("t2", 1);
-aufgabe($("a-gleich"), { frage: "Nach wie vielen Minuten kosten beide Tarife gleich viel?", einheit: "Minuten", wert: 5, dann: () => farbig("t1", 1),
+aufgabe($("a-gleich"), { frage: "Nach wie vielen Minuten kosten beide Tarife gleich viel?", einheit: "Minuten", wert: 5, dann: () => bewegung($("t1"), 3700, t => { // Beide Preise laufen Minute für Minute mit, bis sie gleich hoch sind
+    const u = weich(t, 400, 2700), x = 5 * u, da = u === 1; koord($("t1"), { ...TAR, ...(da ? { marke: [5, 20], ringe: [[5, 20, LI]] } : { punkte: [[x, 2 * x + 10], [x, 4 * x, GR]], vor: (add, P) => add(linie(P(x, 2 * x + 10), P(x, 4 * x), { stroke: LI, "stroke-width": 5 })) }) });
+    if (da) for (const e of $("t1").querySelectorAll("circle")) blinkt(e, t, 3100 - 300);
+  }, 60),
   ok: "Dort schneiden sich die Geraden. Nach 5 Minuten kosten beide Tarife 20 €.",
   fehler: [{ wert: 20, text: "20 € ist der Preis an dieser Stelle. Gefragt sind die Minuten. Sie stehen unten." }, { wert: 10, text: "Bei 10 € beginnt Tarif A. Such die Stelle, an der sich beide Geraden treffen." }, { wert: 0, text: "Am Anfang kostet A schon 10 €, B noch nichts. Such die Stelle, an der sich beide Geraden treffen." }],
   sonst: "Such die Stelle, an der sich beide Geraden treffen. Geh von dort gerade nach unten.", hilfen: ["Gleich teuer heißt: Beide Geraden sind auf derselben Höhe. Das ist da, wo sie sich schneiden.", "Geh von dieser Stelle gerade nach unten zur x-Achse.", "Unten steht 5."] });

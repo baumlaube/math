@@ -85,6 +85,30 @@ function waage(svg, o) {
   (function s(t) { if (svg._lauf !== lauf) return; const u = Math.min(Math.max((t - t0) / 900, 0), 1); zeichneWaage(svg, o, u < 1 ? ziel + (von - ziel) * Math.exp(-5 * u) * Math.cos(9 * u) * (1 - u) : ziel); if (u < 1) requestAnimationFrame(s); })(t0);
 }
 
+/* Umformen als Bewegung: Auf beiden Seiten geht gleichzeitig dasselbe weg, der Rest rückt zusammen. Die Waage bleibt dabei gerade.
+   schritte: [[{ l, r } danach, "− 4"], …], der Text steht so lange hinter beiden Seiten der Gleichung. */
+const SCHRITT = 2300;
+function waagenTeile(svg, o) { // erst links, dann rechts: Kisten (je 3 Teile), Blöcke
+  const alle = [...svg.children], k = alle.flatMap((e, i) => e.getAttribute("fill") === "#c99a5b" ? [alle.slice(i, i + 3)] : []), b = alle.filter(e => e.getAttribute("fill") === "#3b7fc4").map(e => [e]);
+  const ort = a => ({ a, x: +a[0].getAttribute("x"), y: +a[0].getAttribute("y") }), lx = o.l.x || 0, lk = o.l.k || 0;
+  return [k.slice(0, lx), k.slice(lx), b.slice(0, lk), b.slice(lk)].map(g => g.map(ort));
+}
+function umformen(svg, o, schritte) {
+  const stand = [{ wert: 1, ...o }, ...schritte.map(([s]) => ({ wert: 1, ...o, ...s }))], ziele = stand.map(s => { const h = el("svg"); zeichneWaage(h, s, 0); return waagenTeile(h, s); });
+  bewegung(svg, 300 + schritte.length * SCHRITT, t => {
+    svg._lauf = (svg._lauf || 0) + 1; const n = Math.floor((t - 300) / SCHRITT), v = t - 300 - n * SCHRITT; // _lauf: ein altes Schwingen hört auf
+    if (n < 0 || n >= schritte.length) return zeichneWaage(svg, stand[n < 0 ? 0 : n], 0);
+    const s = stand[n], tun = schritte[n][1]; zeichneWaage(svg, { ...s, gleichung: ["", ""] }, 0);
+    [[s.l, 150], [s.r, 570]].forEach(([seite, x]) => { const e = schrift([x, 386], ""); e.classList.add("gl"); term(seite, s).forEach(([a, kl], i) => { if (i) e.append(el("tspan", {}, " + ")); e.append(el("tspan", { class: kl }, a)); }); e.append(el("tspan", { class: "t-klein" }, " " + tun)); svg.append(e); });
+    const gleich = schrift([360, 386], "="); gleich.classList.add("gl"); svg.append(gleich);
+    const weg = weich(v, 600, 900), rueck = weich(v, 1500, 600);
+    waagenTeile(svg, s).forEach((gruppe, g) => gruppe.forEach((q, i) => {
+      const z = ziele[n + 1][g][i];
+      for (const e of q.a) if (z) e.setAttribute("transform", `translate(${(z.x - q.x) * rueck} ${(z.y - q.y) * rueck})`); else { e.setAttribute("transform", `translate(0 ${-120 * weg})`); e.setAttribute("opacity", 1 - weg); }
+    }));
+  });
+}
+
 /* Aufgabe an einer Waage: Eine falsche Zahl wird aufgelegt, dann kippt die Waage sichtbar. Beim Tippen geht sie zurück. */
 function probieren(ziel, svg, o) {
   const f = ziel.querySelector("form"), ding = o.ding || (Math.max(o.l.x || 0, o.r.x || 0) > 1 ? "jede Kiste" : "die Kiste"); let anders = false;
@@ -97,7 +121,7 @@ function probieren(ziel, svg, o) {
 }
 function waagenAufgabe(id, bild, o, a) {
   waage($(bild), o);
-  aufgabe($(id), { einheit: "kg", tol: .04, ...a, dann: () => waage($(bild), a.nachher) }); probieren($(id), $(bild), o);
+  aufgabe($(id), { einheit: "kg", tol: .04, ...a, dann: () => a.schritte ? umformen($(bild), o, a.schritte) : waage($(bild), a.nachher) }); probieren($(id), $(bild), o);
 }
 
 /* Hin und zurück: x, dann Rechenschritte bis zum Ergebnis. zurueck: Text an den unteren Pfeilen. */
@@ -184,7 +208,12 @@ auswahl($("a-schreiben"), { frage: "Welche Zeile sagt dasselbe wie das Bild?", a
   ["2x = 9", false, "2x heißt: 2 mal x, also zwei Kisten. Links stehen aber nur eine Kiste und 2 Blöcke."],
   ["x + 2 = 9", true, "Links die Kiste und 2 kg, rechts 9 kg. Dazwischen steht =, denn beide Seiten sind gleich schwer. So eine Zeile heißt Gleichung."],
   ["x = 9 + 2", false, "Das heißt: Die Kiste allein ist so schwer wie 11 kg. Schau, auf welcher Seite die 2 Blöcke liegen."]],
-  dann: () => waage($("w2"), W2) });
+  dann: () => bewegung($("w2"), 4300, t => { // Jede Schale wird zu einer Seite der Gleichung, die gerade Waage zum =
+    const svg = $("w2"); zeichneWaage(svg, { ...W2, rand: ["", ""] }, 0); const [l, r, ist] = [...svg.querySelectorAll(".gl")].filter(e => e.textContent);
+    nameFliegt(l, t, 300, [150, 250]); nameFliegt(r, t, 1100, [570, 250]); nameFliegt(ist, t, 1900, [360, 62], [svg.querySelector("circle")]);
+    const u = weich(t, 2800, 500), name = schrift([360, 444], "Gleichung"); name.classList.add("gl"); if (u) svg.append(linie([360 - 280 * u, 414], [360 + 280 * u, 414], { stroke: "var(--text)", "stroke-width": 3 }));
+    svg.append(name); nameFliegt(name, t, 3100, [360, 250]);
+  }) });
 
 const GRIFFE = [["Links 2 kg wegnehmen", -2, 0], ["Auf beiden Seiten 2 kg wegnehmen", -2, -2], ["Rechts 2 kg wegnehmen", 0, -2], ["Auf beiden Seiten 3 kg dazulegen", 3, 3]], gefunden = new Set();
 waage($("w3"), W2);
@@ -202,11 +231,11 @@ GRIFFE.forEach(([text, l, r], i) => {
 waage($("w4"), { ...W2, l: { x: 1, k: 2, weg: 2 }, r: { k: 9, weg: 2 }, rand: ["− 2", "− 2"] });
 
 /* ---------- 2 Ein Schritt ---------- */
-waagenAufgabe("a-plus", "s1", { wert: 7, l: { x: 1, k: 4 }, r: { k: 11 } }, { frage: "Wie schwer ist die Kiste?", wert: 7, nachher: { wert: 7, l: { x: 1 }, r: { k: 7 } },
+waagenAufgabe("a-plus", "s1", { wert: 7, l: { x: 1, k: 4 }, r: { k: 11 } }, { frage: "Wie schwer ist die Kiste?", wert: 7, schritte: [[{ l: { x: 1 }, r: { k: 7 } }, "− 4"]],
   ok: "Du nimmst auf beiden Seiten 4 kg weg. Links bleibt die Kiste, rechts bleiben 11 − 4 = 7 kg. Also x = 7.",
   fehler: [{ wert: 15, text: "Du hast 11 + 4 gerechnet. Die 4 Blöcke sollen aber links weg, also auch rechts wegnehmen." }, { wert: 11, text: "11 kg wiegen die Kiste und die 4 Blöcke zusammen. Du hast die 4 kg nur links weggenommen." }, { wert: 4, text: "4 kg wiegen die Blöcke neben der Kiste. Gesucht ist die Kiste." }],
   sonst: "Was muss links weg, damit die Kiste allein steht? Dasselbe tust du rechts.", hilfen: ["Links stören die 4 Blöcke. Nimm sie weg.", "Rechts nimmst du auch 4 Blöcke weg.", "11 − 4 = 7."] });
-waagenAufgabe("a-mal", "s2", { wert: 5, l: { x: 2 }, r: { k: 10 } }, { frage: "Wie schwer ist eine Kiste?", wert: 5, nachher: { wert: 5, l: { x: 1 }, r: { k: 5 } },
+waagenAufgabe("a-mal", "s2", { wert: 5, l: { x: 2 }, r: { k: 10 } }, { frage: "Wie schwer ist eine Kiste?", wert: 5, schritte: [[{ l: { x: 1 }, r: { k: 5 } }, ": 2"]],
   ok: "Zwei gleiche Kisten wiegen zusammen 10 kg. Eine wiegt die Hälfte: 10 : 2 = 5. Du hast beide Seiten durch 2 geteilt.",
   fehler: [{ wert: 8, text: "Du hast 10 − 2 gerechnet, als stünde da 2 + x. 2x heißt aber 2 mal x: zwei Kisten." }, { wert: 20, text: "Du hast 10 · 2 gerechnet. 10 kg wiegen aber schon beide Kisten zusammen." }, { wert: 10, text: "10 kg wiegen beide Kisten zusammen. Gesucht ist eine." }, { wert: 12, text: "Du hast 10 + 2 gerechnet. 2x heißt aber 2 mal x: zwei Kisten." }],
   sonst: "Zwei gleich schwere Kisten wiegen zusammen 10 kg. Wie viel ist das für jede?", hilfen: ["Beide Kisten sind gleich schwer.", "Verteil die 10 Blöcke gleich auf 2 Kisten.", "10 : 2 = 5."] });
@@ -230,7 +259,7 @@ auswahl($("a-zuerst"), { frage: "Links sollen nur noch die 2 Kisten stehen, und 
   ["Die Kisten und die 11 kg halbieren, die 3 Blöcke liegen lassen", false, "Links liegen immer noch die 3 Blöcke, und die Waage kippt. Wer zuerst teilt, muss auch die 3 Blöcke teilen."]] });
 { let zu = false; const bilder = [{ x: 2, k: 0, r: 11 }, { x: 2, k: 0, r: 8 }, { x: 1, k: 3, r: 5.5 }];
   $("a-zuerst").querySelectorAll(".auswahl button").forEach((b, i) => b.addEventListener("click", () => { if (zu) return; zu = i === 1; const s = bilder[i]; waage($("z1"), { wert: 4, l: { x: s.x, k: s.k }, r: { k: s.r } }); })); }
-waagenAufgabe("a-zwei", "z2", { wert: 4, l: { x: 3, k: 2 }, r: { k: 14 } }, { frage: "Wie schwer ist eine Kiste?", wert: 4, nachher: { wert: 4, l: { x: 1 }, r: { k: 4 } },
+waagenAufgabe("a-zwei", "z2", { wert: 4, l: { x: 3, k: 2 }, r: { k: 14 } }, { frage: "Wie schwer ist eine Kiste?", wert: 4, schritte: [[{ l: { x: 3 }, r: { k: 12 } }, "− 2"], [{ l: { x: 1 }, r: { k: 4 } }, ": 3"]],
   ok: "Zuerst auf beiden Seiten 2 kg weg: 3x = 12. Dann beide Seiten durch 3: x = 4.",
   fehler: [{ wert: 12, text: "12 kg wiegen alle 3 Kisten zusammen. Jetzt fehlt noch das Teilen." }, { wert: 5.33, tol: .05, text: "Du hast die 2 kg rechts dazugelegt. Links nimmst du sie weg, also auch rechts wegnehmen." }, { wert: 16, text: "Du hast die 2 kg rechts dazugelegt. Links nimmst du sie weg, also auch rechts wegnehmen." }, { wert: 4.67, tol: .05, text: "Du hast 14 : 3 gerechnet. In den 14 kg stecken aber auch die 2 Blöcke neben den Kisten. Nimm sie zuerst weg." }, { wert: 2.67, tol: .05, text: "Du hast zuerst 14 : 3 gerechnet und dann 2 abgezogen. Nimm zuerst die 2 Blöcke weg und teil danach." }, { wert: 9, text: "Du hast 3x wie 3 + x gelesen. 3x heißt aber 3 mal x: drei Kisten." }],
   sonst: "Nimm zuerst die einzelnen Blöcke weg. Dann verteil den Rest auf die 3 Kisten.", hilfen: ["Links liegen 2 einzelne Blöcke. Nimm auf beiden Seiten 2 kg weg.", "Rechts bleiben 14 − 2 = 12 kg für 3 Kisten.", "12 : 3 = 4."] });

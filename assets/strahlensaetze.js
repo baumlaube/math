@@ -58,15 +58,31 @@ aufgabe($("a-schatten"), {
 
 /* ---------- 3 Zwei Wege ---------- */
 mitFrage("s3-1", { bis: 20, lang: "20 m", kurz: true });
+/* Der Schatten vom Stab passt 4-mal in den Schatten vom Baum. In der Szene von der Seite ist 1 m = 27 Pixel, die Schattenspitze liegt bei 65. */
+const BODEN = x => 65 + 27 * x;
+function schattenAnlegen(t) {
+  const svg = $("s3-1"), k = { stroke: "var(--klein)", "stroke-width": 5 }, orte = [], da = anlegen(t, 4, 400, 900, (i, wo) => orte.push(wo));
+  mitFrage("s3-1", { bis: 20, lang: "20 m", kurz: true }, da);
+  for (const wo of orte) {
+    const [a, b] = [BODEN(wo * 5), BODEN(wo * 5 + 5)]; svg.append(linie([a, 318], [b, 318], k)); for (const x of [a, b]) svg.append(linie([x, 309], [x, 327], k));
+    if (wo && Number.isInteger(wo)) svg.append(schrift([(a + b) / 2, 342], "5 m", "t-klein"));
+  }
+}
+/* Der Stab passt 4-mal übereinander in die Höhe vom Baum. */
+function staebeStapeln(t) {
+  const svg = $("s3-1b"), f = i => weich(t, 400 + i * 800, 750), fertig = f(3) === 1;
+  mitFrage("s3-1b", { bis: 20, lang: "20 m", baum: fertig ? "8 m" : "?", kurz: true, stapel: fertig ? 4 : -1 }); // -1: noch kein Stab, aber schon Platz dafür
+  if (!fertig) for (let i = 0; i < 4; i++) if (f(i)) { const [x, y] = misch([BODEN(5), 258], [BODEN(20) + 56, 258 - 54 * i], f(i)); svg.append(linie([x, y - 22], [x, y + 22], { stroke: "var(--klein)", "stroke-width": 10 })); }
+}
 aufgabe($("a-oft"), {
   frage: "Der Schatten vom Baum ist so viel Mal so lang wie der Schatten vom Stab:", einheit: "mal", wert: 4,
-  ok: "5 m passen 4-mal in 20 m: 20 : 5 = 4.", dann: () => mitFrage("s3-1", { bis: 20, lang: "20 m", kurz: true }, 4),
+  ok: "5 m passen 4-mal in 20 m: 20 : 5 = 4.", dann: () => bewegung($("s3-1"), 3300, schattenAnlegen),
   fehler: [{ wert: 15, text: "Du hast minus gerechnet. Gefragt ist: Wie oft passen 5 m in 20 m?" }, { wert: 3, text: "Du hast mit 15 m gerechnet. Der ganze Schatten ist 20 m lang." }, { wert: .25, text: "Du hast andersherum geteilt. Gefragt ist: Wie oft passen 5 m in 20 m?" }, { wert: 100, text: "Du hast malgenommen. Gefragt ist: Wie oft passen 5 m in 20 m?" }, { wert: 10, text: "Du hast mit der Höhe vom Stab gerechnet. Vergleiche hier nur die beiden Schatten: 5 m und 20 m." }],
   sonst: "Vergleiche nur die beiden Schatten: 5 m und 20 m. Wie oft passt der kleine in den großen?",
   hilfen: ["Der Schatten vom Stab ist 5 m lang, der vom Baum 20 m.", "Zähl in 5er-Schritten bis 20: 5, 10, 15, 20.", "Das sind 4 Schritte: 20 : 5 = 4."]
 });
 mitFrage("s3-1b", { bis: 20, lang: "20 m", baum: "?", kurz: true });
-auswahl($("a-hoch"), { frage: "Was gilt dann für die Höhe vom Baum?", dann: () => mitFrage("s3-1b", { bis: 20, lang: "20 m", baum: "8 m", kurz: true, stapel: 4 }), antworten: [
+auswahl($("a-hoch"), { frage: "Was gilt dann für die Höhe vom Baum?", dann: () => bewegung($("s3-1b"), 3700, staebeStapeln), antworten: [
   ["Er ist 4 m höher als der Stab.", false, "Dann wäre er 6 m hoch. Der Schatten ist aber nicht 4 m länger, sondern 4-mal so lang."],
   ["Er ist 4-mal so hoch wie der Stab.", true, "Schatten 4-mal so lang, Höhe 4-mal so hoch. Du nimmst die Höhe vom Stab einfach mal 4: 4 · 2 m = 8 m."],
   ["Er ist 4-mal so hoch wie sein Schatten.", false, "Dann wäre er 80 m hoch. Vergleiche den Baum mit dem Stab, nicht mit seinem Schatten."]] });
@@ -146,7 +162,12 @@ auswahl($("a-schief"), {
 /* ---------- 5 Buchstaben ---------- */
 const s5 = (id, baum, gross = false) => figur($(id), { gross, za: 5, zc: 20, zb: Math.sqrt(29), ab: 2, baum, text: { ZA: "5", AC: "15", AB: "2", CD: "8" } });
 s5("s5-1", true); s5("s5-2", true); s5("s5-3", false); s5("s5-4", false, true);
-auswahl($("a-buch1"), { frage: "Welcher Buchstabe steht an der Schattenspitze?",
+function zentrum(t) {
+  const svg = $("s5-1"), Z = s5("s5-1", true).Z, name = schrift([14, Z[1] - 52], "Zentrum", "t-z", "start"); svg.append(name);
+  nameFliegt(name, t, 300, [300, 80], [svg.querySelector('circle[fill="var(--z)"]')]);
+  for (const l of svg.querySelectorAll('line[stroke="var(--text)"]')) blinkt(l, t, 2100); // dort beginnen beide Linien
+}
+auswahl($("a-buch1"), { frage: "Welcher Buchstabe steht an der Schattenspitze?", dann: () => bewegung($("s5-1"), 3000, zentrum),
   antworten: [["A", false, "Bei A steht der Stab auf dem Boden."], ["Z", true, "Z steht für Zentrum. Dort beginnen beide Linien."], ["D", false, "D ist ganz oben, an der Spitze vom Baum."]] });
 auswahl($("a-buch2"), { frage: "Welche Strecke ist der Baum?",
   antworten: [["AB", false, "AB ist kurz und steht näher bei Z. Das ist der Stab."], ["ZD", false, "ZD ist die lange schräge Linie, der Sonnenstrahl."], ["CD", true, "C ist unten am Boden, D ist die Spitze."]] });
@@ -163,7 +184,13 @@ aufgabe($("a-zc"), { frage: "Wie lang ist die untere Seite vom großen Dreieck, 
     sonst: "Fahr mit dem Finger von Z bis C. An welchen zwei Zahlen kommst du vorbei?",
     hilfen: ["Fahr mit dem Finger von Z nach rechts bis C.", "Du kommst an zwei Stücken vorbei: 4 und 8.", "4 + 8 = 12."] });
 aufgabe($("a-k"), { frage: "ZC ist so viel Mal so lang wie ZA:", einheit: "mal", wert: 3,
-    ok: "4 passt 3-mal in 12: 12 : 4 = 3.",
+    ok: "4 passt 3-mal in 12: 12 : 4 = 3.", dann: () => bewegung($("s6-1"), 2600, t => {
+      const svg = $("s6-1"), p = bild("s6-1", { ZA: "4", ZC: "12" }, true), d = [p.A[0] - p.Z[0], p.A[1] - p.Z[1]], l = Math.hypot(...d), n = [-d[1] / l, d[0] / l], ort = q => [p.Z[0] + d[0] * q, p.Z[1] + d[1] * q];
+      const da = anlegen(t, 3, 400, 1000, (i, q) => {
+        svg.append(linie(ort(q), ort(q + 1), { stroke: "var(--klein)", "stroke-width": 11, "stroke-linecap": "butt" })); if (i && Number.isInteger(q)) svg.append(schrift([ort(q + .5)[0] + n[0] * 32, ort(q + .5)[1] + n[1] * 32], "4"));
+      });
+      for (const q of [1, 2]) if (q < da) naht(e => svg.append(e), ort(q), n);
+    }),
     fehler: [{ wert: 2, text: "Du hast 8 : 4 gerechnet. 8 ist nur das Stück von A bis C. ZC ist 12 lang." }, { wert: 8, text: "Du hast minus gerechnet. Gefragt ist: Wie oft passt 4 in 12?" }],
     sonst: "ZA ist 4 und ZC ist 12. Wie oft passt 4 in 12?",
     hilfen: ["ZA ist die untere Seite vom kleinen Dreieck, ZC die vom großen.", "Wie oft passt 4 in 12?", "12 : 4 = 3."] });

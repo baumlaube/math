@@ -156,16 +156,20 @@ aufgabe($("a-hundert"), { frage: "30 % sind farbig. Wie viel Prozent sind leer?"
   fehler: [{ wert: 30, text: "30 % sind farbig. Gefragt ist der leere Teil." }, { wert: 7, text: "7 große Abschnitte sind leer. Jeder hat aber 10 kleine Stücke." }, { wert: 100, text: "100 % ist der ganze Balken. Ein Stück davon ist aber farbig." }],
   sonst: "Beide Teile zusammen sind 100 %.", hilfen: ["Der ganze Balken ist 100 %.", "Davon sind 30 % farbig. Der Rest ist leer.", "100 − 30 = 70."] });
 
+/* Gleiche Stücke mit je p Prozent, eins rutscht aus dem anderen. text steht in jedem Stück. */
+const stuecke = (svg, t, n, p, text, ms) => anlegen(t, n, 400, ms, (i, wo) => { const x = px(wo * p); svg.append(el("rect", { x, y: 92, width: p / 100 * BREIT, height: 100, fill: "var(--klein)", "fill-opacity": .12, stroke: "var(--text)", "stroke-width": 4 }), schrift([x + p / 200 * BREIT, 118], Number.isInteger(wo) ? text : "", "sp t-klein")); });
 const V = (x, y) => ({ fuell: 25, teile: 4, marken: [{ p: 25, oben: x, unten: "25 %" }, { p: 50, oben: "40 €", unten: "50 %" }, { p: 100, oben: "80 €", unten: "100 %" }] });
 balken($("b3"), V("?"));
-aufgabe($("a-viertel"), { frage: "Ein Kopfhörer kostet 80 €. Die Hälfte vom Preis ist 50 %, das sind 40 €. Wie viel Euro sind 25 %?", einheit: "€", wert: 20, dann: () => balken($("b3"), V("20 €")),
+aufgabe($("a-viertel"), { frage: "Ein Kopfhörer kostet 80 €. Die Hälfte vom Preis ist 50 %, das sind 40 €. Wie viel Euro sind 25 %?", einheit: "€", wert: 20, dann: () => bewegung($("b3"), 3200, t => { // Das Stück mit 25 % passt 4-mal in den ganzen Preis
+    balken($("b3"), { ...V("20 €"), name: "", sag: "Balken, oben Euro, unten Prozent. Das Stück mit 25 % passt 4-mal hinein, jedes Mal sind es 20 €. 50 % sind 40 €, 100 % sind 80 €." }); stuecke($("b3"), t, 4, 25, "20 €", 900);
+  }, 70),
   ok: "25 % ist die Hälfte von 50 %. Also auch die Hälfte von 40 €: 20 €. 25 % ist immer ein Viertel vom Ganzen: 80 : 4 = 20.",
   fehler: [{ wert: 40, text: "40 € sind 50 %. Gefragt sind 25 %." }, { wert: 10, text: "Du hast einmal zu oft halbiert. 25 % ist die Hälfte von 50 %." }, ...irrwege("teil", { G: 80, W: 20, p: 25 })],
   sonst: "Vergleich 25 % mit 50 %.", hilfen: ["50 % sind 40 €.", "25 % ist die Hälfte von 50 %. Also nimm auch von den Euro die Hälfte.", "40 : 2 = 20."] });
 
 const Z = (x, m = []) => ({ fuell: 30, teile: 10, marken: [...m, { p: 30, oben: x, unten: "30 %" }, { p: 100, oben: "70 €", unten: "100 %" }] });
 balken($("b4"), Z("?"));
-aufgabe($("a-zehn"), { frage: "Ein Pulli kostet 70 €. Der Balken hat 10 gleiche Stücke, jedes ist 10 %. Wie viel Euro sind 30 %?", einheit: "€", wert: 21, dann: () => balken($("b4"), Z("21 €", [{ p: 10, oben: "7 €", unten: "10 %" }])),
+aufgabe($("a-zehn"), { frage: "Ein Pulli kostet 70 €. Der Balken hat 10 gleiche Stücke, jedes ist 10 %. Wie viel Euro sind 30 %?", einheit: "€", wert: 21, dann: () => bewegung($("b4"), 2600, t => { balken($("b4"), Z(t < 2150 ? "?" : "21 €", [{ p: 10, oben: "7 €", unten: "10 %" }])); stuecke($("b4"), t, 3, 10, "7 €", 1000); }, 57),
   ok: "10 % sind 70 € : 10 = 7 €. 30 % sind 3 solche Stücke: 3 · 7 € = 21 €.",
   fehler: irrwege("teil", { G: 70, W: 21, p: 30 }).map(f => f.wert === 7 ? { ...f, text: "7 € sind erst 10 %. Du brauchst 3 solche Stücke." } : f),
   sonst: "Wie viel Euro ist ein Stück? Wie viele Stücke brauchst du?", hilfen: ["Alle 10 Stücke zusammen sind 70 €.", "Ein Stück ist 70 € : 10 = 7 €. Das sind 10 %.", "30 % sind 3 Stücke: 3 · 7 = 21."] });
@@ -237,8 +241,16 @@ $("heft-3").innerHTML = heftSchritte([
   ["28 € sind 4 Stücke. Du suchst eins davon, also 1 %. Rechne 28 € : 4.", "1 % sind 28 € : 4 = 7 €"],
   ["Das Ganze ist 100 %. Nimm mal 100.", "100 % sind 7 € · 100 = 700 €"],
   ["Prüf nach: 4 % sind viel weniger als 100 %. Also muss der Preis viel mehr sein als 28 €. 700 € passt.", "Der Preis ist 700 €."]]);
-balken($("n1"), { name: "Kinder", fuell: 25, marken: [{ p: 25, oben: "Prozentwert W", unten: "Prozentsatz p %" }, { p: 100, oben: "Grundwert G", unten: "100 %" }] });
-const NAMEN = ["Grundwert G", "Prozentwert W", "Prozentsatz p %"], heisst = (z, i, ok, f) => ({ text: "Zum Training kommen 20 von 80 Kindern. Das sind 25 %.", frage: `Wie heißt hier ${z}?`, antworten: NAMEN.map((n, j) => [n, j === i, j === i ? ok : f[j]]) });
+const NAMENBILD = () => balken($("n1"), { name: "Kinder", fuell: 25, marken: [{ p: 25, oben: "Prozentwert W", unten: "Prozentsatz p %" }, { p: 100, oben: "Grundwert G", unten: "100 %" }] });
+NAMENBILD();
+/* Nach jeder Antwort fliegt die Zahl unter ihren Namen, und das Stück vom Balken, das so heißt, blinkt. */
+const ZAHLEN = [["20", 12.5, 118, "t-klein", 25, 92], ["80", 92, 118, "t-klein", 100, 92], ["25 %", 12.5, 168, "t-gross", 25, 142]];
+const zahlFliegt = n => () => bewegung($("n1"), 2000, t => {
+  NAMENBILD(); ZAHLEN.slice(0, n + 1).forEach(([z, p, y, kl, bis, oben], i) => {
+    const e = schrift([px(p), y], z, kl); if (i === n) { const r = el("rect", { x: X0, y: oben, width: bis / 100 * BREIT, height: 50, fill: "none", stroke: kl === "t-klein" ? "var(--klein)" : "var(--gross)", "stroke-width": 3 }); $("n1").append(r, e); nameFliegt(e, t, 300, [360, 270], [r]); } else $("n1").append(e);
+  });
+}, 57);
+const NAMEN = ["Grundwert G", "Prozentwert W", "Prozentsatz p %"], heisst = (z, i, ok, f) => ({ text: "Zum Training kommen 20 von 80 Kindern. Das sind 25 %.", frage: `Wie heißt hier ${z}?`, nach: zahlFliegt(["die Zahl 20", "die Zahl 80", "die Angabe 25 %"].indexOf(z)), antworten: NAMEN.map((n, j) => [n, j === i, j === i ? ok : f[j]]) });
 reihe($("a-namen"), [
   heisst("die Zahl 20", 1, "20 Kinder kommen. Das ist der Teil von allen, also der Prozentwert W.", ["Der Grundwert ist das Ganze, also alle Kinder.", "", "Der Prozentsatz hat das Zeichen %. 20 sind aber Kinder."]),
   heisst("die Zahl 80", 0, "80 Kinder sind alle, also das Ganze: der Grundwert G.", ["", "Der Prozentwert ist der Teil. 80 sind aber alle Kinder.", "Der Prozentsatz hat das Zeichen %. 80 sind aber Kinder."]),

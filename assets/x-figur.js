@@ -15,7 +15,10 @@ const hRechnen = (id, wand) => huette($(id), { punkte: [0, 6], bild: 0, dreiecke
 hRechnen("h2", "?"); hRechnen("e3", "2 m");
 aufgabe($("a-bild"), {
   frage: "Das Bild an der Wand ist so hoch:", wert: 2,
-  ok: "15 : 5 = 3. Der Baum ist 3-mal so weit weg wie die Wand. Also ist er 3-mal so hoch wie sein Bild: 6 : 3 = 2.", dann: () => hRechnen("h2", "2 m"),
+  ok: "15 : 5 = 3. Der Baum ist 3-mal so weit weg wie die Wand. Also ist er 3-mal so hoch wie sein Bild: 6 : 3 = 2.", dann: () => bewegung($("h2"), 3200, t => { // Das Bild passt 3-mal in die Höhe vom Baum. 1 m = 31 Pixel, Boden bei 320.
+    hRechnen("h2", "2 m"); const svg = $("h2");
+    for (let i = 0; i < 3; i++) { const u = weich(t, 400 + i * 900, 850); if (!u) continue; const [x, y] = misch([60, 320], [689, 320 - 62 * i], u); svg.append(linie([x, y], [x, y - 62], { stroke: "#b84a00", "stroke-width": 9, "stroke-linecap": "butt" })); if (i && u === 1) svg.append(linie([x - 7, y], [x + 7, y], { stroke: "#fff", "stroke-width": 3 })); }
+  }),
   fehler: [{ wert: 18, text: "Du hast malgenommen. Das Bild ist in der Hütte, im kleinen Dreieck. Also muss es kleiner sein als der Baum." },
     { wert: 3, text: "3 ist ein guter Zwischenschritt: Der Baum ist 3-mal so hoch wie sein Bild. Wie hoch ist dann das Bild?" },
     { wert: 1.2, text: "Du hast vielleicht durch 5 geteilt. Vergleiche zuerst die beiden Abstände vom Loch: 15 m und 5 m." }],
@@ -41,14 +44,23 @@ const umStart = () => {
 };
 $("um-noch").onclick = umStart;
 xfigur($("u2"), { ...F1, geist: true, hell: ["ZA"] }); xfigur($("u3"), { ...F1, geist: true, hell: ["ZB"] }); xfigur($("u4"), F1);
-auswahl($("a-um2"), { frage: "Das kleine Dreieck macht eine halbe Drehung um Z. Auf welcher Strecke liegt dann ZA?", dann: () => xfigur($("u2"), { ...F1, geist: true, hell: ["ZA", "ZC"] }), antworten: [
+/* Eine Kopie vom kleinen Dreieck dreht sich um Z, bis die Strecke auf ihrem Partner liegt. Dann bekommen beide ihren Namen. */
+const partner = (id, klein, gross) => t => {
+  const svg = $(id), u = weich(t, 400, 1800), a = "Z" + klein, b = "Z" + gross, da = u === 1;
+  const p = xfigur(svg, { ...F1, geist: true, hell: da ? [a, b] : [a], text: da ? { [a]: "Partner", [b]: "Partner" } : {} });
+  if (!da) {
+    const g = el("g", { transform: `rotate(${180 * u} ${p.Z[0]} ${p.Z[1]})` }); svg.append(g);
+    g.append(el("polygon", { points: punkte([p.Z, p.A, p.B]), fill: "var(--klein)", "fill-opacity": .3, stroke: "var(--klein)", "stroke-width": 4 }), linie(p.Z, p[klein], { stroke: "var(--z)", "stroke-width": 9 }));
+  } else [...svg.querySelectorAll("text")].filter(e => e.textContent === "Partner").forEach((e, i) => { e.setAttribute("class", "t-z"); if (klein === "A" && !i) e.setAttribute("y", e.getAttribute("y") - 32); nameFliegt(e, t, 2200 + i * 300, p.Z); }); // neben dem A ist es eng, der erste Name rückt höher
+};
+auswahl($("a-um2"), { frage: "Das kleine Dreieck macht eine halbe Drehung um Z. Auf welcher Strecke liegt dann ZA?", dann: () => bewegung($("u2"), 3600, partner("u2", "A", "C")), antworten: [
   ["ZD", false, "Schau auf die Linie, auf der A liegt. Sie geht durch Z hindurch und weiter. Wo kommt sie an?"],
   ["ZC", true, "A, Z und C liegen auf einer Linie. ZA und ZC nennen wir Partner."],
   ["CD", false, "CD beginnt nicht bei Z. ZA dreht sich um Z, also beginnt auch der Partner bei Z."]] });
-auswahl($("a-um3"), { frage: "Auf welcher Strecke liegt ZB nach der halben Drehung um Z?", dann: () => xfigur($("u3"), { ...F1, geist: true, hell: ["ZB", "ZD"] }), antworten: [
+auswahl($("a-um3"), { frage: "Auf welcher Strecke liegt ZB nach der halben Drehung um Z?", dann: () => bewegung($("u3"), 3600, partner("u3", "B", "D")), antworten: [
   ["ZC", false, "Auf ZC liegt schon ZA. Geh von B aus durch Z hindurch geradeaus weiter."],
   ["CD", false, "Auf CD liegt AB. ZB beginnt bei Z, also beginnt auch die gedrehte Strecke bei Z."],
-  ["ZD", true, "B, Z und D liegen auf einer Linie."]] });
+  ["ZD", true, "B, Z und D liegen auf einer Linie. Auch ZB und ZD sind Partner."]] });
 
 /* ---------- 3 x und y ---------- */
 xfigur($("x1"), { ...F1, text: { ZA: "4", ZC: "8" } }); xfigur($("x2"), { ...F1, text: { AB: "3", CD: "x" } }); xfigur($("x3"), { ...F1, text: { ZB: "5", ZD: "y" } });

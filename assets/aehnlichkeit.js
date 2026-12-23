@@ -171,7 +171,7 @@ function strecken(svg, { za, ecken, k, text = {}, gross = true }) {
   P.forEach((p, i) => punkt(p, namen[i], ALT, "t-klein", i ? (mitB ? [28, 10] : i === 1 ? [24, -26] : [-14, -26]) : mitB ? [30, -16] : [0, 30]));
   Q.forEach((p, i) => { if (gross || !i) punkt(p, namen[i] + "′", NEU, "t-gross", i ? (mitB ? [34, 10] : i === 1 ? [26, -30] : [-14, -26]) : mitB ? [36, -16] : [4, 30]); });
   const A = P[0], A2 = Q[0], u = (p, d) => [p[0], p[1] + d], f = t => t === "?" || t === "x" ? { farbe: LILA, kl: "t-z" } : null;
-  const tief = mitB ? 0 : 34;
+  const tief = mitB ? 0 : 34; svg._ecken = { Z, P, Q };
   if (text.ZA) mass(add, u(Z, 30 + tief), u(A, 30 + tief), text.ZA, f(text.ZA) || { farbe: ALT, kl: "t-klein" });
   if (text.AA) mass(add, u(A, 30 + tief), u(A2, 30 + tief), text.AA, f(text.AA) || {});
   if (text.ZA2) mass(add, u(Z, 105 + tief), u(A2, 105 + tief), text.ZA2, { wo: "drauf", ...(f(text.ZA2) || { farbe: NEU, kl: "t-gross" }) });
@@ -257,7 +257,12 @@ auswahl($("a-foto"), { frage: "Auf welchem Bild sieht der Hund genauso aus wie v
   ["Bild A", false, "Schau dir den Hund an: Er ist breit geworden. Vergleiche die Breite mit vorher: aus 4 cm wurden 14 cm."],
   ["Bild B", true, "Hier wurde beides mal 2 genommen: 4 · 2 = 8 und 10 · 2 = 20. Bei Bild A kamen überall 10 cm dazu: 4 + 10 = 14 und 10 + 10 = 20. Das verzerrt."]] });
 aufgabe($("a-winkel"), { frage: "Im orangen Dreieck ist der Winkel links unten 50° groß. Wie groß ist der Winkel links unten im blauen Dreieck?", einheit: "Grad", wert: 50,
-  ok: "Das orange Dreieck passt genau in die Ecke vom blauen. Die Seiten werden länger, aber der Winkel bleibt gleich.", dann: () => winkelbild($("g2"), "50°", true),
+  ok: "Das orange Dreieck passt genau in die Ecke vom blauen. Die Seiten werden länger, aber der Winkel bleibt gleich.", dann: () => bewegung($("g2"), 2600, t => {
+    const u = weich(t, 400, 1700); winkelbild($("g2"), u < 1 ? "?" : "50°", u === 1); if (u === 1) return;
+    const g = el("g", { transform: `translate(${270 * u} 0)` }), w = 50 * Math.PI / 180, f = { stroke: ALT, "stroke-width": 4 }; // dieselben Maße wie in winkelbild
+    g.append(el("polygon", { points: punkte([[60, 320], [225, 320], [60 + 150 * Math.cos(w), 320 - 150 * Math.sin(w)]]), fill: ALT, "fill-opacity": .25, ...f, "stroke-dasharray": "9 8", "stroke-linejoin": "round" }), el("path", { d: `M148 320A88 88 0 0 0 ${60 + 88 * Math.cos(w)} ${320 - 88 * Math.sin(w)}`, fill: "none", ...f }));
+    $("g2").append(g);
+  }),
   fehler: [{ wert: 100, text: "Du hast den Winkel mal 2 genommen. Mal 2 gilt aber nur für die Längen. Bei 100° wäre die Ecke viel weiter offen. Vergleiche die Ecken im Bild." }, { wert: 25, text: "Du hast halbiert. Dann wäre die Ecke viel spitzer. Vergleiche die Ecken im Bild." }, { wert: 52, text: "Du hast 2 dazugezählt. Vergleiche die Ecken im Bild: Ist die blaue weiter offen?" }],
   sonst: "Vergleiche die beiden Ecken im Bild. Welche ist weiter offen?", hilfen: ["Stell dir vor, du schiebst das orange Dreieck in die linke Ecke vom blauen.", "Es passt genau hinein. Keine Ecke ist weiter offen als die andere.", "Also sind es auch im blauen Dreieck 50°."] });
 
@@ -266,7 +271,16 @@ const F0 = { b: 5, h: 3.5, k: 4 }, F1 = { b: 6, h: 4, k: 2.5 }, F2 = { b: 7, h: 
 const rechnung = (...t) => `<span class="teile">${t.map(([z, w, kl = ""]) => w ? `<span class="teil ${kl}"><b>${z}</b><small>${w}</small></span>` : `<span class="op">${z}</span>`).join("")}</span>`;
 paar($("r1"), { ...F0, text: { b: "5 cm", B: "20 cm" }, p: ["mal ?"] }); paar($("r2"), { b: 8, h: 6, k: 1.5, text: { b: "8 cm", h: "6 cm", B: "12 cm", H: "x" }, p: ["· k"], hoch: 230 });
 paar($("r3"), { ...F1, text: { b: "6 cm", h: "4 cm", B: "15 cm", H: "?" }, p: ["· k"] }); paar($("r4"), { ...F2, text: { h: "?", H: "36 cm" }, p: ["· 4"], zurueck: "zurück" }); paar($("r5"), { ...F3, text: { b: "20 cm", B: "5 cm" }, p: ["· ?"] });
-aufgabe($("a-k"), { frage: "Wie viel Mal so lang ist die neue Breite wie die alte?", einheit: "mal", wert: 4, tol: .01, dann: () => paar($("r1"), { ...F0, text: { b: "5 cm", B: "20 cm" }, p: ["· 4"] }),
+/* Die alte Breite passt 4-mal unter das neue Foto, dann bekommt die Zahl am Pfeil ihren Namen. */
+function streckfaktor(t) {
+  const svg = $("r1"), da = t >= 2800; paar(svg, { ...F0, text: { b: "5 cm", B: "20 cm" }, p: da ? ["· 4", "k = 4"] : ["mal ?"] });
+  const [a, n] = ["var(--klein)", "var(--gross)"].map(f => { const r = svg.querySelector(`rect[stroke="${f}"]`), z = k => +r.getAttribute(k); return { x: z("x"), y: z("y") + z("height"), b: z("width") }; });
+  for (let i = 0; i < 4; i++) { const u = weich(t, 300 + i * 600, 580); if (!u) continue; const [x, y] = misch([a.x, a.y], [n.x + i * a.b, n.y], u); svg.append(linie([x, y], [x + a.b, y], { stroke: ALT, "stroke-width": 11, "stroke-linecap": "butt" })); if (i && u === 1) naht(e => svg.append(e), [x, y], [0, 1]); }
+  if (!da) return;
+  const zahl = [...svg.querySelectorAll("text")].find(e => e.textContent === "· 4"), name = schrift([135, +zahl.getAttribute("y") - 62], "Streckfaktor", "t-z"); zahl.setAttribute("class", "t-z"); svg.append(name);
+  nameFliegt(name, t, 2900, [135, 60]); [...svg.querySelectorAll('line[stroke="var(--text)"], path[stroke="var(--text)"]')].forEach(e => blinkt(e, t, 3700));
+}
+aufgabe($("a-k"), { frage: "Wie viel Mal so lang ist die neue Breite wie die alte?", einheit: "mal", wert: 4, tol: .01, dann: () => bewegung($("r1"), 4700, streckfaktor),
   ok: `5 cm passen 4‑mal in 20 cm. Das findest du mit Teilen, neu durch alt: ${rechnung(["20 cm", "neu", "t-gross"], [":"], ["5 cm", "alt", "t-klein"], ["="], ["4", "Streckfaktor", "t-z"])} Die Zahl am Pfeil heißt Streckfaktor, kurz k. Hier ist k = 4.`,
   fehler: [{ wert: 15, text: "15 cm ist der Unterschied. Gefragt ist: Wie oft passen 5 cm in 20 cm?" }, { wert: .25, text: "Du hast 5 : 20 gerechnet, also alt durch neu. Teile neu durch alt." }, { wert: 100, text: "Du hast malgenommen. Gefragt ist: Wie oft passen 5 cm in 20 cm?" }],
   sonst: "Wie oft passen 5 cm in 20 cm?", hilfen: ["2‑mal 5 cm sind 10 cm. Das reicht noch nicht bis 20 cm.", "Wie oft passen 5 cm in 20 cm? Das findest du mit Teilen.", "20 : 5 = 4."] });
@@ -290,7 +304,12 @@ $("heft-1").innerHTML = heftSchritte([
 /* ---------- 4 Zeichnen ---------- */
 const Z1 = { za: 4, ecken: [[6.4, .9], [4.2, 3]], k: 3 }, Z3 = { za: 2, ecken: [[3.3, .45], [2.1, 1.5]], k: 4 };
 strecken($("z1"), { ...Z1, text: { ZA: "4 cm", ZA2: "?" }, gross: false }); strecken($("z3"), { ...Z3, text: { ZA: "2 cm", AA: "6 cm" } });
-aufgabe($("a-z1"), { frage: "Z und A sind 4 cm voneinander entfernt. Du vergrößerst mit k = 3. Wie weit ist A′ von Z entfernt?", einheit: "cm", wert: 12, dann: () => strecken($("z1"), { ...Z1, text: { ZA: "4 cm", ZA2: "12 cm" } }),
+aufgabe($("a-z1"), { frage: "Z und A sind 4 cm voneinander entfernt. Du vergrößerst mit k = 3. Wie weit ist A′ von Z entfernt?", einheit: "cm", wert: 12, dann: () => bewegung($("z1"), 4400, t => { // Das Dreieck wächst auf den Linien von Z aus, dann bekommt Z seinen Namen
+    const svg = $("z1"), u = weich(t, 400, 2200); strecken(svg, { ...Z1, text: { ZA: "4 cm", ZA2: "12 cm" }, gross: u === 1 }); const { Z, P, Q } = svg._ecken;
+    if (u < 1) return svg.append(el("polygon", { points: punkte(P.map((p, i) => misch(p, Q[i], u))), fill: NEU, "fill-opacity": .13, stroke: NEU, "stroke-width": 6, "stroke-linejoin": "round" }));
+    const name = schrift([14, Z[1] - 190], "Streckzentrum", "t-z", "start"), strich = linie([Z[0] - 8, Z[1] - 164], [Z[0] - 1, Z[1] - 18], { stroke: LILA, "stroke-width": 3, opacity: weich(t, 3500, 300) }); svg.append(strich, name);
+    nameFliegt(name, t, 2700, [400, 60], [svg.querySelector(`circle[fill="${LILA}"]`)]);
+  }),
   ok: "4 · 3 = 12. Gemessen wird ab Z, nicht ab A. Mit B und C machst du es genauso. Dann ist das ganze Dreieck vergrößert. Das heißt „zentrische Streckung“, und Z heißt Streckzentrum.",
   fehler: [{ wert: 7, text: "Du hast 3 dazugezählt. Der Streckfaktor sagt aber: mal 3." }, { wert: 16, text: "Du hast 12 cm ab A gemessen. Miss die 12 cm schon ab Z." }, { wert: 8, text: "8 cm sind es von A bis A′. Gefragt ist die ganze Strecke ab Z." }],
   sonst: "Bei k = 3 nimmst du den Abstand von Z mal 3.", hilfen: ["Von Z bis A sind es 4 cm.", "Jeden Abstand von Z nimmst du mal 3.", "4 · 3 = 12."] });
@@ -330,7 +349,10 @@ bauen(0);
 /* ---------- 5 Fläche ---------- */
 const TM = { b: "30 cm", h: "70 cm", B: "90 cm", H: "210 cm" }, S2 = { b: 5, h: 3.4, k: 2, form: "rechteck", flaeche: true, hoch: 260 };
 raster($("f1"), { text: TM }); paar($("f2"), { ...S2, text: { b: "3 Tuben", B: "? Tuben" }, p: ["Längen", "· 2"] }); flaechenregel($("f3"));
-aufgabe($("a-f1"), { frage: "Du willst die neue Tür ganz mit Hundetüren bedecken. Wie viele brauchst du?", einheit: "Stück", wert: 9, dann: () => raster($("f1"), { kacheln: [0, 1, 2].flatMap(r => [0, 1, 2].map(s => [s, r])), text: TM }),
+aufgabe($("a-f1"), { frage: "Du willst die neue Tür ganz mit Hundetüren bedecken. Wie viele brauchst du?", einheit: "Stück", wert: 9, dann: () => bewegung($("f1"), 3900, t => { // neun Hundetüren fliegen einzeln an ihren Platz, Maße wie in raster
+    const alle = [0, 1, 2].flatMap(r => [0, 1, 2].map(s => [s, r])), f = i => weich(t, 400 + i * 340, 700); raster($("f1"), { kacheln: alle.filter((_, i) => f(i) === 1), text: TM });
+    alle.forEach(([s, r], i) => { const u = f(i); if (!u || u === 1) return; const [x, y] = misch([150, 385], [400 + (s + .5) * 46.5, 385 - r * 108.5], u); $("f1").append(tuer(x, y, 46.5, 108.5, ORANGE)); });
+  }),
   ok: "3 nebeneinander und 3 übereinander: 3 · 3 = 9. Die Höhe ist nur 3‑mal so lang. Die Fläche ist aber 9‑mal so groß, denn sie wächst in zwei Richtungen. ",
   fehler: [{ wert: 3, text: "3 Hundetüren sind erst eine Reihe. Wie viele Reihen brauchst du?" }, { wert: 6, text: "Du hast 3 + 3 gerechnet. Es sind aber 3 Reihen mit je 3 Hundetüren." }],
   sonst: "Wie viele passen nebeneinander? Und wie viele Reihen brauchst du übereinander?", hilfen: ["Nebeneinander passen 3 Hundetüren, denn 3 · 30 cm = 90 cm.", "Übereinander sind es 3 Reihen, denn 3 · 70 cm = 210 cm.", "3 Reihen mit je 3 Hundetüren: 3 · 3 = 9."] });
