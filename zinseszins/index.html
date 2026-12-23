@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zinseszins einfach erklärt</title>
+<meta name="description" content="Zinseszins verstehen und berechnen: Jahr für Jahr mit Balken, dann in einem Schritt mit der Formel. Auch rückwärts, mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/zinseszins/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Warum werden Schulden immer schneller mehr?">
+<meta property="og:description" content="Zinseszins verstehen und berechnen: Jahr für Jahr mit Balken, dann in einem Schritt mit der Formel. Auch rückwärts, mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/zinseszins/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=5ae3ce39d3">
+<link rel="stylesheet" href="../assets/zinseszins.css?v=c6c08fef0d">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Teile vom Ganzen","item":"https://mathe.herrseibert.de/teile/"},{"@type":"ListItem","position":3,"name":"Zinseszins","item":"https://mathe.herrseibert.de/zinseszins/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../teile/">Teile vom Ganzen</a></li><li><a href="./" id="pfad-lektion">Zinseszins</a></li><li aria-current="page" id="pfad-hier">Der Stapel</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Der Stapel" hidden>
+<article class="seite film" id="stapel-1" data-aufgabe>
+<h1>Warum werden Schulden immer schneller mehr?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="b1" class="nur-stab" role="img"></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Der Kopf vom Professor steckt in der Lampe.<strong>Wie hoch sind die Schulden nach 10 Jahren?</strong>Erst vermutest du es.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Der Professor hat 1000 € Schulden. Jedes Jahr kommen 10 % Zinsen dazu. 10 Jahre lang zahlt er nichts zurück.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Professor Daumen hat 1000 € Schulden. Jedes Jahr kommen 10 % Zinsen dazu. 10 Jahre lang zahlt er nichts zurück. Er erwartet am Ende 2000 €. Dann würde sein Kopf genau unter die Lampe passen.</p>
+<div class="nur-stab" id="a-tipp"></div>
+</article>
+<article class="seite" id="stapel-2" data-aufgabe>
+<h2>Das erste Jahr</h2>
+<div class="rahmen"><svg id="b2" role="img"></svg></div>
+<p>Was man für geliehenes Geld bezahlt, heißt <strong>Zinsen</strong>. Der <strong>Zinssatz</strong> sagt, wie viel Prozent der Schulden das in einem Jahr sind.</p>
+<div id="a-eins"></div>
+</article>
+<article class="seite" id="stapel-3" data-aufgabe>
+<h2>Das zweite Jahr</h2>
+<div class="rahmen"><svg id="b3" role="img"></svg></div>
+<div id="a-zwei"></div>
+</article>
+<article class="seite" id="stapel-4" data-aufgabe>
+<h2>Das dritte Jahr</h2>
+<div class="rahmen"><svg id="b4" role="img"></svg></div>
+<div id="a-drei"></div>
+</article>
+<article class="seite" id="stapel-5" data-aufgabe>
+<h2>Was hat der Professor übersehen?</h2>
+<div class="rahmen"><svg id="b5" role="img"></svg></div>
+<p>Der Professor dachte: 10 % von 1000 € sind 100 €. Also kommen jedes Jahr 100 € dazu. So kam er nach 10 Jahren auf 2000 €.</p>
+<div id="a-gleich"></div>
+</article>
+</section>
+
+<section data-titel="In einem Schritt" hidden>
+<article class="seite" id="schritt-1" data-aufgabe>
+<h2>Jedes Jahr mal dieselbe Zahl</h2>
+<div class="rahmen"><svg id="s1" role="img"></svg></div>
+<div id="a-faktor"></div>
+</article>
+<article class="seite" id="formel">
+<h2>Eine Formel für alle Jahre</h2>
+<div class="rahmen mit-ecke"><svg id="n1" role="img"></svg></div>
+<p>Nimm den Anfang mal q, das Ergebnis wieder mal q, für jedes Jahr einmal. So sind die Zinsen auf die Zinsen schon dabei. Zinsen auf Zinsen heißen <strong>Zinseszins</strong>. Im Bild sind es 3 Jahre: q · q · q = q³.</p>
+<div class="merke satz"><p><span class="t1">K<sub>n</sub></span> = <span class="t1">K<sub>0</sub></span> · <span class="t3">q<sup>n</sup></span></p></div>
+<ul class="drei"><li><b class="t1">K<sub>0</sub></b><span>„K null“: das <strong>Kapital am Anfang</strong>. Kapital heißt das Geld, von dem die Zinsen gerechnet werden. Schulden zählen hier auch dazu.</span></li><li><b class="t3">q</b><span><strong>Zinsfaktor</strong>, die Zahl zum Malnehmen. Bei Preisen hieß sie Prozentfaktor.</span></li><li><b class="t3">n</b><span>Zahl der Jahre. q<sup>n</sup> liest man „q hoch n“: q steht n-mal da, mit Malzeichen dazwischen.</span></li><li><b class="t1">K<sub>n</sub></b><span>„K n“: das Kapital nach n Jahren</span></li></ul>
+<p class="neben">Die Formel heißt Zinseszinsformel. Sie gilt, wenn der Zinssatz gleich bleibt und niemand etwas einzahlt, abhebt oder zurückzahlt.</p>
+
+</article>
+<article class="seite" id="zinsfaktor" data-aufgabe>
+<h2>So bekommst du q.</h2>
+<div class="rahmen"><svg id="n2" role="img"></svg></div>
+<p>Der Zinssatz heißt kurz p %. Bei 10 % ist p = 10. Nach einem Jahr sind es 100 % + 10 % = 110 %, und 110 % = 110 : 100 = 1,1.</p>
+<p>Einzeln gerechnet kommt dasselbe heraus: 100 : 100 = 1 und 10 : 100 = 0,1, zusammen 1,1. Darum gilt für jeden Zinssatz:</p>
+<div class="merke"><p>q = 1 + <span class="bruch"><i>p</i><i>100</i></span></p></div>
+<div id="a-q"></div>
+</article>
+<article class="seite" id="taste" data-aufgabe>
+<h2>Die Taste für „hoch“</h2>
+<div class="rahmen"><svg id="s2" role="img"></svg></div>
+<p>1,05 · 1,05 · 1,05 kannst du einzeln eintippen. Für 20 Jahre dauert das lange. Darum hat der Taschenrechner eine Taste für „hoch“. Sie sieht nicht überall gleich aus.</p>
+<div id="a-taste"></div>
+</article>
+<article class="seite" id="heft">
+<h2>So steht es im Heft: Kapital nach n Jahren</h2>
+<div class="rahmen"><svg id="s3" role="img"></svg></div>
+<p>Bis jetzt ging es um Schulden. Beim Sparen leihst du der Bank Geld, dann bekommst du die Zinsen.</p>
+<p>Mia legt 500 € an und lässt das Geld 4 Jahre liegen. Der Zinssatz ist 3 % im Jahr. Die Zinsen bleiben auf dem Konto und werden mitverzinst. Wie viel Geld hat sie dann?</p>
+<div class="tafel" id="heft-1"></div>
+<p><strong>Runde erst am Ende auf Cent.</strong> Wer nach jedem Jahr rundet, liegt manchmal ein paar Cent daneben. Das ist hier nicht falsch.</p>
+
+</article>
+<article class="seite" id="sparen" data-aufgabe>
+<h2>Wie viel Geld hat Emre nach 5 Jahren?</h2>
+<div class="rahmen"><svg id="s4" role="img"></svg></div>
+<p>Emre legt 600 € an. Der Zinssatz ist 2 % im Jahr. Die Zinsen bleiben auf dem Konto und werden mitverzinst. Er hebt nichts ab und zahlt nichts ein.</p>
+<div id="a-sparen"></div>
+</article>
+</section>
+
+<section data-titel="Rückwärts" hidden>
+<article class="seite" id="rueck-1" data-aufgabe>
+<h2>Wie viel war es am Anfang?</h2>
+<div class="rahmen"><svg id="r1" role="img"></svg></div>
+<p>Ein Kiosk hat sich Geld geliehen, für 10 % Zinsen im Jahr. Am Jahresende kommen die Zinsen zu den Schulden dazu. 2 Jahre lang hat er nichts zurückgezahlt. Jetzt sind es 605 € Schulden.</p>
+<div id="a-anfang"></div>
+</article>
+<article class="seite" id="rueck-2">
+<h2>So steht es im Heft: Kapital am Anfang</h2>
+<div class="rahmen"><svg id="r2" role="img"></svg></div>
+<p>Ada will in 5 Jahren 2000 € haben. Der Zinssatz ist 2 % im Jahr. Die Zinsen bleiben auf dem Konto und werden mitverzinst. Wie viel muss sie heute anlegen?</p>
+<div class="tafel" id="heft-2"></div>
+
+</article>
+<article class="seite" id="rueck-3" data-aufgabe>
+<h2>Um wie viel Prozent jedes Jahr?</h2>
+<div class="rahmen"><svg id="r3" role="img"></svg></div>
+<p>So wachsen auch andere Dinge, nicht nur Geld. Ein Kletterverein hatte 500 Mitglieder. 2 Jahre später sind es 720. In beiden Jahren ist er um gleich viel Prozent gewachsen.</p>
+<div id="a-satz"></div>
+</article>
+<article class="seite" id="jahre" data-aufgabe>
+<h2>Wie viele Jahre dauert das?</h2>
+<div class="rahmen"><svg id="r4" role="img"></svg></div>
+<p>Eine Werkstatt hat 2000 € Schulden. Der Zinssatz ist 5 % im Jahr. Am Jahresende kommen die Zinsen zu den Schulden dazu. Sie zahlt nichts zurück. Hier hilft Probieren: Setz für n eine Zahl ein, rechne und schau, ob es mehr als 2500 € sind.</p>
+<div id="a-jahre"></div>
+</article>
+<article class="seite" id="doppelt" data-aufgabe>
+<h2>Wann hat es sich verdoppelt?</h2>
+<div class="rahmen"><svg id="r5" role="img"></svg></div>
+<div id="a-doppelt"></div>
+</article>
+</section>
+
+<section data-titel="Im Alltag" hidden>
+<article class="seite" id="konto" data-aufgabe>
+<h2>Das Konto ist überzogen</h2>
+<div class="rahmen"><svg id="k1" role="img"></svg></div>
+<p>Wer mehr Geld ausgibt, als auf dem Konto ist, überzieht es. Das ist geliehenes Geld. Dafür verlangen Banken meist hohe Zinsen.</p>
+<div id="a-konto"></div>
+</article>
+<article class="seite" id="teich" data-aufgabe>
+<h2>Pflanzen auf dem Teich</h2>
+<div class="rahmen"><svg id="k2" role="img"></svg></div>
+<p>Ein Teich ist 96 m² groß. Darauf wachsen Wasserpflanzen. Heute bedecken sie 3 m². Jede Woche verdoppelt sich die bedeckte Fläche. Jedes Blatt im Bild steht für 1 m².</p>
+<div id="a-teich"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<p id="ueb-gegeben"></p>
+<div class="rahmen"><svg id="u1" role="img"></svg></div>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img"></svg></div>
+<p>Der Professor hat 1000 € Schulden. Jedes Jahr kommen 10 % Zinsen dazu, 10 Jahre lang zahlt er nichts. Er rechnet noch einmal, diesmal mit der Formel. Er bekommt 11&nbsp;000 €. Das ist falsch.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie hoch sind die Schulden wirklich?</h2>
+<div class="rahmen"><svg id="e2" role="img"></svg></div>
+<p>Der Professor hat 1000 € Schulden. Jedes Jahr kommen 10 % Zinsen dazu. 10 Jahre lang zahlt er nichts zurück. Erst hat er 2000 € ausgerechnet, dann 11&nbsp;000 €. Beides ist falsch.</p>
+<div id="a-stapel"></div>
+</article>
+<article class="seite" id="ende">
+<h2>Geschafft. Der Professor ist aus der Lampe heraus.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p>2 Jahre später hat er alles bezahlt. Ohne Schulden kommen auch keine Zinsen mehr dazu.</p>
+<p class="kern">Schulden werden immer schneller mehr, weil auch alle früheren Zinsen Zinsen kosten, solange man nichts zurückzahlt.</p>
+<div class="merke satz"><p><span class="t1">K<sub>n</sub></span> = <span class="t1">K<sub>0</sub></span> · <span class="t3">q<sup>n</sup></span></p></div>
+<p>Beim Sparen ist es genauso, nur bekommst du dort die Zinsen. Rückwärts: Für den Anfang teilst du durch q<sup>n</sup>. Den Zinssatz findest du bei 2 Jahren mit der Wurzel, die Zahl der Jahre durch Probieren.</p>
+<p class="neben"><a href="../teile/">Zurück zu Teile vom Ganzen</a></p>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=c06166b1de"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/zinseszins.js?v=d0ee322fcd"></script>
+</body>
+</html>

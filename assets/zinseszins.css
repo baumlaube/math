@@ -1,0 +1,18 @@
+/* Lektion Zinseszins. Farben wie bei Prozent: Euro orange, Prozent und Zinsfaktor blau, Gesuchtes lila. */
+.stube{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--leise:#625d55}
+.drei{list-style:none;padding:0;margin:.8rem 0;display:grid;gap:.6rem}
+.drei li{display:grid;grid-template-columns:3.4rem 1fr;gap:.2rem .7rem;align-items:baseline}
+.drei b{font-size:1.5rem}
+#ueb-gegeben{font-size:1.25rem;line-height:1.4;font-weight:600}
+.story{font-size:1.25rem;line-height:1.4;font-weight:400;display:block;margin-bottom:.6rem}
+.antwort button.weiter{margin-top:.5rem}
+sub,sup{font-size:.62em;line-height:0}
+/* Wiederholknopf bei zwei Balken: rechts zwischen den Balken, dort ist nichts gezeichnet */
+.rahmen.mitte .ecke{top:calc(50% - 1.375rem)!important}
+/* Erste Seite: „Überspringen“ oben links, die Blase zeigt auf den Professor */
+#stapel-1 .pfeil.nur-film:not(.bereit){top:.4rem;left:.4rem;bottom:auto;right:auto}
+#stapel-1 .blase,#ende .blase{width:100%}
+#stapel-1 .blase:before,#ende .blase:before{left:calc(60% - .5rem)}
+/* Die Tafel steht unter dem Bild, das Endbild bleibt frei */
+#stapel-1 .zwischen{position:static;background:#1c1a17}
+#stapel-1 .zwischen strong{margin:.2rem 0}
