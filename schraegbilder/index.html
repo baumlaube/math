@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schrägbilder zeichnen einfach erklärt: Würfel, Quader, Pyramide</title>
+<meta name="description" content="Schrägbilder zeichnen: Würfel, Quader, Prisma und Pyramide Schritt für Schritt, mit 45° und halber Länge, Schrägbildachse, q und ω. Dazu Raumdiagonale, Seitenhöhe und Neigungswinkel. Mit Übungen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/schraegbilder/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Schrägbilder: Wie zeichnet man einen Würfel auf Papier?">
+<meta property="og:description" content="Schrägbilder zeichnen: Würfel, Quader, Prisma und Pyramide Schritt für Schritt, mit 45° und halber Länge, Schrägbildachse, q und ω. Dazu Raumdiagonale, Seitenhöhe und Neigungswinkel. Mit Übungen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/schraegbilder/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/schraegbilder.jpg?v=fd4ad107">
+<meta property="og:image:alt" content="Wie zeichnet man einen Würfel auf Papier? Szene mit Professor Daumen aus der Lektion Schrägbilder.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="../assets/lektion.css?v=e77ad2ff5f">
+<link rel="stylesheet" href="../assets/schraegbilder.css?v=43e978b163">
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Schrägbilder","alternateName":"Wie zeichnet man einen Würfel auf Papier?","description":"Schrägbilder zeichnen: Würfel, Quader, Prisma und Pyramide Schritt für Schritt, mit 45° und halber Länge, Schrägbildachse, q und ω. Dazu Raumdiagonale, Seitenhöhe und Neigungswinkel. Mit Übungen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/schraegbilder/","image":"https://mathe.herrseibert.de/assets/teilen/schraegbilder.jpg?v=fd4ad107","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT45M","about":{"@type":"Thing","name":"Schrägbilder"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 5 bis 9","typicalAgeRange":"10-15"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Schrägbilder</a></li><li aria-current="page" id="pfad-hier">Hocker</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Hocker" hidden>
+<article class="seite film" id="hocker-1" data-aufgabe>
+<h1>Wie zeichnet man einen Würfel auf Papier?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="d1" class="nur-stab" role="img" aria-label="Ein Würfel genau von vorn. Zu sehen ist nur ein Quadrat. Mit dem Regler dreht er sich."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Der Hocker sollte ein Würfel werden. Auf dem Plan ist nur ein Quadrat. Darum wurde er ein Brett.<strong>Wie zeichnet man einen Würfel auf Papier?</strong>Gleich findest du es heraus.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Der Professor baut einen Hocker. Er soll ein Würfel werden, jede Kante 40&nbsp;cm lang.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Dreh den Würfel, bis du drei Flächen gut siehst.</p>
+<label class="regler nur-stab"><span class="neben">Links: genau von vorn. Nach rechts: drehen</span><input type="range" id="dreher" min="0" max="100" step="1" value="0"></label>
+<p class="meldung nur-stab" id="dreher-text" role="status"></p>
+<p class="nur-stab">Der Professor hat seinen Hocker genau von vorn gezeichnet. Da sieht ein Würfel aus wie ein Quadrat. Darum wurde aus dem Hocker ein Brett.</p>
+</article>
+</section>
+
+<section data-titel="Trick" hidden>
+<article class="seite" id="trick-1" data-aufgabe>
+<h2>Welche Fläche bleibt auf dem Papier ein Quadrat?</h2>
+<div class="rahmen"><svg id="t1" role="img" aria-label="Ein Würfel, schräg gezeichnet. Fläche 1 ist vorn, Fläche 2 oben, Fläche 3 rechts."></svg></div>
+<p>Papier ist flach, ein Würfel nicht. Darum muss jedes Bild ein wenig schummeln. Ein Bild wie dieses heißt <b>Schrägbild</b>.</p>
+<p>Am echten Würfel sind alle Flächen Quadrate.</p>
+<div id="a-t1"></div>
+</article>
+<article class="seite" id="trick-2" data-aufgabe>
+<h2>Wie lang zeichnet man die Kanten nach hinten?</h2>
+<div class="rahmen mit-ecke"><svg id="t2" role="img" aria-label="Ein Schrägbild. Vorn ist ein Quadrat. Die Kanten nach hinten sind lila. Ihre Länge stellst du mit dem Regler ein."></svg></div>
+<p class="kern">Schieb, bis das Bild aussieht wie ein Würfel.</p>
+<label class="regler"><span class="neben">So lang zeichnest du die lila Kanten. Regler nach links: kürzer</span><input type="range" id="tiefe" min="10" max="120" step="1" value="100"></label>
+<div id="tiefe-text" role="status"></div>
+</article>
+</section>
+
+<section data-titel="Zeichnen" hidden>
+<article class="seite" id="zeichnen-1" data-aufgabe>
+<h2>Wo enden die Kanten nach hinten?</h2>
+<div class="rahmen"><svg id="z1" role="img" aria-label="Kästchenpapier. Das vordere Quadrat vom Würfel ist gezeichnet, 4 Kästchen breit und 4 Kästchen hoch."></svg></div>
+<p>Der Würfel ist 4&nbsp;Kästchen breit, 4&nbsp;Kästchen hoch und in echt auch 4&nbsp;Kästchen tief. Das vordere Quadrat steht schon da.</p>
+<p>Nach hinten gehst du schräg nach rechts oben, von Ecke zu Ecke durch die Kästchen. Und du nimmst nur <b>halb so viele</b> Kästchen.</p>
+<p class="neben">Das ist eine Faustregel für Kästchenpapier. Genau halb so lang werden die Kanten damit nicht, sondern etwas länger. Für eine Skizze reicht das.</p>
+<div id="a-z1"></div>
+</article>
+<article class="seite" id="zeichnen-2" data-aufgabe>
+<h2>Welche 3 Kanten sieht man bei Holz nicht?</h2>
+<div class="rahmen"><svg id="z2" role="img" aria-label="Das Schrägbild vom Würfel. Alle 12 Kanten sind durchgezogen. Du schaust von rechts oben darauf."></svg></div>
+<p>Ein Würfel hat 12&nbsp;Kanten. Hier sind alle durchgezogen, als wäre er aus Glas. Die blaue Fläche ist vorn, und du schaust ein wenig von rechts oben.</p>
+<p>Jetzt ist der Würfel aus Holz. Kanten, die man dann nicht sieht, zeichnet man gestrichelt.</p>
+<div id="a-z2"></div>
+</article>
+<article class="seite" id="zeichnen-3" data-aufgabe>
+<h2>Zeichne einen Quader.</h2>
+<div class="rahmen"><svg id="z3" role="img" aria-label="Kästchenpapier. Nur der Punkt A ist eingetragen, vorn links unten."></svg></div>
+<ul class="masse"><li class="t3">5 Kästchen breit</li><li class="t1">3 hoch</li><li class="t2">4 tief</li></ul>
+<p>Die Ecken heißen unten A, B, C, D und darüber E, F, G, H. Setz sie der Reihe nach. A steht schon da.</p>
+<p><b class="t2">Tief</b> heißt nach hinten: schräg nach rechts oben und halb so viele Kästchen.</p>
+<div id="a-z3"></div>
+</article>
+<article class="seite" id="zeichnen-4" data-aufgabe>
+<h2>Jetzt auf Papier: Zeichne diesen Quader.</h2>
+<div class="rahmen"><svg id="z4" role="img" aria-label="Die echten Längen vom Quader: 6 Zentimeter breit, 4 Zentimeter hoch, 4 Zentimeter tief."></svg></div>
+<p>Nimm Kästchenpapier, Bleistift und Lineal. 2&nbsp;Kästchen sind 1&nbsp;cm. Zeichne einen Schritt, dann deck das Kontrollbild auf.</p>
+<p>Nach hinten darfst du wählen: halb so viele Kästchen schräg, oder du misst mit dem Lineal die halbe Länge.</p>
+<ul class="masse"><li class="t3">6&nbsp;cm breit</li><li class="t1">4&nbsp;cm hoch</li><li class="t2">4&nbsp;cm tief</li></ul>
+<div id="a-z4"></div>
+</article>
+</section>
+
+<section data-titel="q und ω" hidden>
+<article class="seite" id="regel-1" data-aufgabe>
+<h2>Wie lang zeichnest du BC?</h2>
+<div class="rahmen"><svg id="q1" role="img" aria-label="Schrägbild von einem Quader. Die Kante AB liegt auf der Schrägbildachse. BC geht nach hinten, der Winkel zur Achse ist 45 Grad. BC ist in echt 7 Zentimeter lang."></svg></div>
+<p>In Aufgaben steht oft: „AB liegt auf der Schrägbildachse, q&nbsp;=&nbsp;0,5, ω&nbsp;=&nbsp;45°.“ Das sagt dir, was du tun sollst:</p>
+<ul class="liste"><li><b class="t3">Schrägbildachse</b>: Zeichne sie waagrecht. Was auf ihr liegt, bleibt so lang wie in echt.</li>
+<li><b class="t2">ω&nbsp;=&nbsp;45°</b> (sprich: Omega): Miss an der Achse 45° ab. In diese Richtung geht es nach hinten.</li>
+<li><b class="t2">q&nbsp;=&nbsp;0,5</b>: Nimm die echte Länge nach hinten mal 0,5. q heißt Verzerrungsmaßstab.</li></ul>
+<div id="a-q1"></div>
+<p class="neben">Und die Kästchen? Eine Kante ist in echt 4&nbsp;cm tief. Mit q&nbsp;=&nbsp;0,5 zeichnest du 2&nbsp;cm. Halb so viele Kästchen schräg sind aber 2,8&nbsp;cm. Steht q in der Aufgabe, zählst du also keine Kästchen, sondern misst mit Lineal und Geodreieck.</p>
+</article>
+<article class="seite" id="regel-2" data-aufgabe>
+<h2>Wie groß ist q?</h2>
+<div class="rahmen"><svg id="q2" role="img" aria-label="Schrägbild von einem Quader. BC ist im Bild 3 Zentimeter lang und in echt 5 Zentimeter. Gesucht ist q."></svg></div>
+<p class="kern">Länge im Bild = q&nbsp;·&nbsp;echte Länge</p>
+<p id="q2-text">Das gilt für Strecken, die genau nach hinten gehen. q ist nicht immer 0,5. Auf Papier misst man hier für BC 3&nbsp;cm. Der echte Quader ist 5&nbsp;cm tief.</p>
+<div id="a-q2-1"></div>
+<div id="a-q2-2"></div>
+</article>
+<article class="seite" id="regel-3" data-aufgabe>
+<h2>Welche Kante bleibt gleich lang?</h2>
+<div class="rahmen"><svg id="q3" role="img" aria-label="Schrägbild von einem Quader mit den Ecken A, B, C, D unten und E, F, G, H oben."></svg></div>
+<p>Dieser Quader ist mit q&nbsp;=&nbsp;0,5 und ω&nbsp;=&nbsp;45° und ohne Verkleinerung gezeichnet. Vergleiche das Bild mit dem echten Quader.</p>
+<div id="a-q3"></div>
+<div class="merke" id="q3-merke" hidden><p>Wie in echt: alles, was in der vorderen Fläche liegt oder dazu parallel ist.</p><p>Alles andere rechnest du aus. Miss es nicht im Bild.</p></div>
+</article>
+</section>
+
+<section data-titel="Körper" hidden>
+<article class="seite" id="koerper-1" data-aufgabe>
+<h2>Welche Körper sind Prismen?</h2>
+<div class="rahmen"><svg id="k1" role="img" aria-label="Drei Körper als Schrägbild. Körper 1 hat sechs Rechtecke. Körper 2 hat ein Rechteck als Boden und eine Spitze. Körper 3 hat unten und oben ein gleiches Dreieck."></svg></div>
+<p><b>Prisma:</b> Zwei Flächen sind genau gleich und parallel. Dazwischen sind lauter Rechtecke.</p>
+<p><b>Pyramide:</b> Sie hat einen Boden, die Grundfläche. Alle anderen Flächen sind Dreiecke und treffen sich in der Spitze.</p>
+<div id="a-k1"></div>
+</article>
+<article class="seite" id="netz-1" data-aufgabe>
+<h2>Aus welchem Netz wird ein Würfel?</h2>
+<div class="rahmen"><svg id="n1" role="img" aria-label="Drei Netze aus je sechs Quadraten. Netz 1 ist ein Block, 3 breit und 2 hoch. Netz 2 ist eine Reihe aus 4 Quadraten, dazu eins darüber und eins darunter. Netz 3 ist eine Reihe aus 4 Quadraten und zwei darüber."></svg></div>
+<p>Schneid einen Karton an den Kanten auf und leg ihn flach hin. Das ist sein <b>Netz</b>. Aus dem Netz kannst du den Körper wieder falten.</p>
+<p>Alle drei haben 6&nbsp;Quadrate. Nur aus einem wird ein geschlossener Würfel.</p>
+<div id="a-n1"></div>
+</article>
+<article class="seite" id="prisma-1" data-aufgabe>
+<h2>Zeichne ein Zelt.</h2>
+<div class="rahmen"><svg id="p1" role="img" aria-label="Kästchenpapier. Das vordere Dreieck vom Zelt ist gezeichnet, 6 Kästchen breit und 5 Kästchen hoch."></svg></div>
+<p>Das Zelt ist ein liegendes Prisma. Das vordere Dreieck siehst du genau von vorn, darum bleibt es, wie es ist. In echt ist das Zelt <b class="t2">4&nbsp;Kästchen tief</b>. Auf Kästchenpapier heißt das: schräg nach rechts oben, von Ecke zu Ecke, und halb so viele Kästchen.</p>
+<div id="a-p1"></div>
+</article>
+<article class="seite" id="pyramide-1" data-aufgabe>
+<h2>Wo steht die Spitze der Pyramide?</h2>
+<div class="rahmen"><svg id="y1" role="img" aria-label="Kästchenpapier. Der Boden der Pyramide ist als Schrägbild gezeichnet, ein Rechteck mit den Ecken A, B, C, D."></svg></div>
+<p>Der Boden ist ein Rechteck und schon gezeichnet. Die Spitze S liegt in echt genau über der Mitte vom Boden. Die Pyramide ist <b class="t1">5&nbsp;Kästchen hoch</b>.</p>
+<p>Die Mitte von einem Rechteck findest du mit den Diagonalen, den Linien von Ecke zu Ecke gegenüber. Das klappt auch, wenn es schräg gezeichnet ist.</p>
+<div id="a-y1"></div>
+</article>
+<article class="seite" id="pyramide-2" data-aufgabe>
+<h2>Jetzt auf Papier: Zeichne diese Pyramide.</h2>
+<div class="rahmen"><svg id="y2" role="img" aria-label="Die echten Längen: AB 7 Zentimeter, BC 4 Zentimeter, Höhe MS 5 Zentimeter."></svg></div>
+<p>Der Boden ABCD ist ein Rechteck. Die Spitze S liegt über seiner Mitte M. <b>AB liegt auf der Schrägbildachse, q&nbsp;=&nbsp;0,5, ω&nbsp;=&nbsp;45°.</b></p>
+<p>Du brauchst Lineal und Geodreieck. ω ist der Winkel zwischen der Achse und den Strecken nach hinten. Mit q nimmst du ihre echte Länge mal.</p>
+<ul class="masse"><li class="t3">AB&nbsp;=&nbsp;7&nbsp;cm</li><li class="t2">BC&nbsp;=&nbsp;4&nbsp;cm</li><li class="t1">MS&nbsp;=&nbsp;5&nbsp;cm</li></ul>
+<div id="a-y2"></div>
+</article>
+<article class="seite" id="pyramide-3" data-aufgabe>
+<h2>Und wenn die Achse mitten durch den Boden geht?</h2>
+<div class="rahmen"><svg id="y3" role="img" aria-label="Eine Raute von oben mit den Ecken A, B, C, D. Die Diagonale AC ist 8 Zentimeter lang und liegt auf der Schrägbildachse. BD ist 6 Zentimeter lang. Die Diagonalen schneiden sich in M."></svg></div>
+<p>In Prüfungen liegt oft eine Diagonale auf der Achse. Hier ist der Boden eine Raute, im Bild von oben: AC&nbsp;=&nbsp;8&nbsp;cm, BD&nbsp;=&nbsp;6&nbsp;cm. Die Diagonalen halbieren sich in M und stehen senkrecht aufeinander.</p>
+<p><b>AC liegt auf der Schrägbildachse, q&nbsp;=&nbsp;0,5, ω&nbsp;=&nbsp;60°.</b> Also bleibt AC, wie es ist. Von M aus geht es nach hinten zu D und nach vorn zu B. q gilt in beide Richtungen.</p>
+<div id="a-y3-1"></div>
+<div id="a-y3-2"></div>
+</article>
+</section>
+
+<section data-titel="Rechnen" hidden>
+<article class="seite" id="boden-1" data-aufgabe>
+<h2>Wie lang ist BD in echt?</h2>
+<div class="rahmen"><svg id="r1" role="img" aria-label="Schrägbild von einem Quader. AB ist 8 Zentimeter, BC 6 Zentimeter lang. Auf dem Boden ist das Dreieck ABD grün. Gesucht ist BD."></svg></div>
+<p>BD läuft schräg über den Boden. Diese Länge kannst du im Bild nicht messen. Such am echten Quader ein Dreieck mit rechtem Winkel, in dem BD vorkommt: das grüne Dreieck ABD. AD ist so lang wie BC.</p>
+<div id="a-r1-0"></div>
+<div id="a-r1-1"></div>
+<div id="a-r1-2"></div>
+<p class="neben">Dafür brauchst du den <a href="../pythagoras/">Satz des Pythagoras</a>.</p>
+</article>
+<article class="seite" id="raum-1" data-aufgabe>
+<h2>Passt ein 16 cm langer Stift in die Schachtel?</h2>
+<div class="rahmen"><svg id="r2" role="img" aria-label="Schrägbild von einer Schachtel. AB ist 12 Zentimeter, BC 9 Zentimeter, CG 8 Zentimeter lang. Ein Stift soll von A nach G liegen."></svg></div>
+<p>Der längste Platz geht von der Ecke A unten vorn zur Ecke G oben hinten. AG heißt <b>Raumdiagonale</b>. Dafür brauchst du zwei Dreiecke nacheinander: erst eins auf dem Boden, dann eins, das darauf steht. Beide Male rechnest du mit dem <a href="../pythagoras/">Satz des Pythagoras</a>.</p>
+<div id="a-r2-1"></div>
+<div id="a-r2-2"></div>
+<div id="a-r2-3"></div>
+</article>
+<article class="seite" id="seitenhoehe-1" data-aufgabe>
+<h2>Höhe, Seitenhöhe, Seitenkante: Welche ist welche?</h2>
+<div class="rahmen"><svg id="r3" role="img" aria-label="Schrägbild von einer Pyramide. Der Boden ist ein Quadrat mit 10 Zentimeter langen Seiten. Von der Spitze S gehen drei Strecken aus: zu M in der Mitte vom Boden, zu N in der Mitte von BC und zur Ecke C."></svg></div>
+<p>Der Boden ist ein Quadrat mit der Mitte M. N ist die Mitte von BC. Von der Spitze S gehen drei Strecken nach unten: <b>SM</b>, <b>SN</b> und <b>SC</b>.</p>
+<ul class="liste"><li><b>Höhe</b>: steht senkrecht auf dem Boden.</li><li><b>Seitenhöhe</b>: liegt auf einer Seitenfläche und steht senkrecht auf der Kante am Boden.</li><li><b>Seitenkante</b>: Dort treffen sich zwei Seitenflächen.</li></ul>
+<div id="a-r3-0"></div>
+<div id="a-r3-1"></div>
+<div id="a-r3-2"></div>
+<p class="neben">Dafür brauchst du den <a href="../pythagoras/">Satz des Pythagoras</a>. Mehr zur Pyramide: <a href="../kegel/">Pyramide und Kegel</a>.</p>
+</article>
+<article class="seite" id="winkel-1" data-aufgabe>
+<h2>Wie steil steht die Kante CS?</h2>
+<div class="rahmen"><svg id="r4" role="img" aria-label="Schrägbild von einer Pyramide mit rechteckigem Boden. Die Diagonale AC ist 10 Zentimeter lang, die Höhe MS 9 Zentimeter. Gesucht ist der Winkel bei C zwischen CM und CS."></svg></div>
+<p class="neben"><b>Für diese Seite brauchst du den Tangens.</b> Kennst du ihn noch nicht? Er steht in <a href="../sinus/">Sinus, Kosinus, Tangens</a> und die Taste tan⁻¹ in <a href="../winkel/">Winkel berechnen</a>. Du kannst diese Seite auch überspringen: Tipp oben auf die 7.</p>
+<p>Der Boden ist ein Rechteck, S liegt genau über seiner Mitte M. Gesucht ist der Winkel MCS. Der mittlere Buchstabe sagt, wo der Winkel sitzt: bei C.</p>
+<div id="a-r4-1"></div>
+<div id="a-r4-2"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s1" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Schrägbild vom Hocker, einem Würfel mit 40 Zentimeter langen Kanten. Unten geht eine grüne Strecke von B nach D."></svg></div>
+<p>Der neue Hocker ist ein Würfel, aber er wackelt. Unten soll eine Leiste hinein, von der Ecke B zur Ecke D. Der Professor sägt sie zu. Sie fällt durch.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie lang muss die Leiste wirklich sein?</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Schrägbild vom Hocker, einem Würfel mit 40 Zentimeter langen Kanten. Die Leiste vom Professor ist zu kurz. Gesucht ist die echte Länge von B nach D."></svg></div>
+<p>Der Professor hat die Leiste auf 29&nbsp;cm gesägt. Das ist zu kurz. Sie soll am Boden vom Hocker von der Ecke B bis zur Ecke D reichen. Jede Kante vom Hocker ist 40&nbsp;cm lang.</p>
+<div id="a-e2-1"></div>
+<div id="a-e2-2"></div>
+</article>
+<article class="seite" id="ende">
+<h2>Geschafft. Der Hocker steht.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<div class="merke"><p>Vorn bleibt alles, wie es ist.</p><p>Nach hinten: schräg und mal&nbsp;q.</p><p>Verdeckte Kanten: gestrichelt.</p></div>
+<p class="kern">Längen, die nach hinten oder quer durch den Körper gehen, misst du nicht im Bild. Such ein Dreieck mit rechtem Winkel, zeichne es einzeln und rechne.</p>
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</article>
+</section>
+
+<!-- fragen --><p class="pruefung">Kam in der Abschlussprüfung dran: <a href="../pruefung-realschule/#gruppe-1">Realschule I</a>, <a href="../pruefung-realschule/#gruppe-2">Realschule II und III</a></p><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Wie zeichnet man ein Schrägbild von einem Würfel?</h3>
+<p>Zeichne vorn ein Quadrat in echter Größe. Die Kanten nach hinten gehen schräg nach rechts oben und werden verkürzt. Verbinde dann die hinteren Ecken. Verdeckte Kanten zeichnest du gestrichelt. <a href="#zeichnen-1">Schritt für Schritt</a></p>
+<h3>Was bedeuten q und ω beim Schrägbild?</h3>
+<p>ω ist der Winkel zwischen der Schrägbildachse und den Kanten nach hinten. q sagt, wie stark sie verkürzt werden: Bei q = 0,5 zeichnest du 7 cm nur 3,5 cm lang. <a href="#regel-1">Schritt für Schritt</a></p>
+<h3>Welche Kanten zeichnet man gestrichelt?</h3>
+<p>Alle Kanten, die man von außen nicht sieht. Beim Würfel sind das drei. Sie treffen sich in der verdeckten Ecke. <a href="#zeichnen-2">Schritt für Schritt</a></p>
+<h3>Wie zeichnet man das Schrägbild einer Pyramide?</h3>
+<p>Zeichne zuerst den Boden als Schrägbild. Die Diagonalen treffen sich in der Mitte. Von dort gehst du die Höhe senkrecht nach oben zur Spitze und verbindest sie mit den Ecken. <a href="#pyramide-2">Schritt für Schritt</a></p>
+<h3>Wie berechnet man die Raumdiagonale von einem Quader?</h3>
+<p>Mit dem Satz des Pythagoras in zwei Schritten: erst die Diagonale am Boden, dann das Dreieck, das darauf steht. Für 12 cm, 9 cm und 8 cm kommen 17 cm heraus. <a href="#raum-1">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=d8f5d74f94"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=19cbcdf11b"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/schraegbilder.js?v=61652fc254"></script>
+</body>
+</html>

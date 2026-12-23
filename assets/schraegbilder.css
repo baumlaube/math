@@ -1,0 +1,22 @@
+/* Schrägbilder. Farben: Breite blau, Höhe orange, Tiefe lila, Hilfsdreieck und gesuchte Strecke grün. */
+.t-h{fill:var(--gut)!important}.th{color:var(--gut)}
+.schritt{display:block;font-size:1rem;font-weight:600;color:var(--leise)}
+.weiter-frage{margin-top:.4rem}
+svg.tippen{cursor:crosshair;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+svg.tippen:focus-visible{outline-offset:-4px}
+.masse{list-style:none;padding:0;margin:.6rem 0;display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;font-size:1.25rem;font-weight:700}
+.liste{padding-left:1.2rem;margin:.6rem 0}.liste li{margin:.35rem 0}
+.heftweg{margin:0;padding:0}.heftweg li small{grid-column:2;font-size:1rem;color:var(--leise)}
+.heftweg li.fertig:before{content:"✓";background:var(--gutbg)}
+#hocker-1 .pfeil{right:auto;left:.4rem;top:.4rem;bottom:auto}
+#hocker-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:auto;bottom:.4rem}
+#hocker-1 .ecke{left:auto;right:.3rem}
+.ohne-prof #hocker-1 .ecke{position:absolute;padding:0}
+#film-blase,#blase-ende{margin-left:auto;margin-right:auto;min-width:14rem}
+#film-blase:before,#blase-ende:before{left:55%;right:auto}
+.zwischen p{max-width:24rem}
+/* Nach dem Film bleibt das Endbild frei, die dunkle Tafel steht darunter */
+#hocker-1 .zwischen{position:static;background:#1c1a17}
+#hocker-1 .zwischen strong{margin:.2rem 0}
+@media (min-width:52rem){.schritte ol{flex-wrap:wrap}.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:34rem;margin:auto}}
+.aufgabe>p>.hilfe{display:inline-flex;align-items:center;gap:.45rem}
