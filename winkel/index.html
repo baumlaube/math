@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winkel berechnen mit Sinus, Kosinus und Tangens einfach erklärt</title>
+<meta name="description" content="Aus zwei Seiten den Winkel berechnen: selbst entdecken, was sin⁻¹, cos⁻¹ und tan⁻¹ bedeuten, und welche Taste passt. Mit Übungen und Hilfen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/winkel/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Winkel berechnen: Wie steil ist die Rampe?">
+<meta property="og:description" content="Aus zwei Seiten den Winkel berechnen: selbst entdecken, was sin⁻¹, cos⁻¹ und tan⁻¹ bedeuten, und welche Taste passt. Mit Übungen und Hilfen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/winkel/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=5ae3ce39d3">
+<link rel="stylesheet" href="../assets/winkel.css?v=d0b109b057">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Formen und Räume","item":"https://mathe.herrseibert.de/formen/"},{"@type":"ListItem","position":3,"name":"Winkel berechnen","item":"https://mathe.herrseibert.de/winkel/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Winkel berechnen</a></li><li aria-current="page" id="pfad-hier">Die Rampe</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Die Rampe" hidden>
+<article class="seite film" id="rampe-1" data-aufgabe>
+<h1>Wie steil ist die Rampe?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="r1" class="nur-stab" role="img" aria-label="Rechts ist eine Tür, 0,6 Meter über dem Boden. Das Brett beginnt 1 Meter davor am Boden. Seinen Winkel kannst du verstellen."></svg>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Die Rampe ist viel zu steil. Der Wagen ist zurückgerollt.<strong>Hier lernst du, wie man aus zwei Längen den Winkel ausrechnet.</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<p class="kern nur-film">Aylin kommt mit dem Rollstuhl zu Besuch. Der Professor hat dafür eine Rampe gebaut. Er testet sie mit einem Einkaufswagen.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Stell das Brett so ein, dass es genau an der Kante vor der Tür endet.</p>
+<label class="regler nur-stab"><span class="neben">Winkel zwischen Boden und Brett</span><input type="range" id="brett" min="15" max="45" step="1" value="18"></label>
+<p class="meldung nur-stab" id="brett-text" role="status"></p>
+<p class="nur-stab">Der Professor hat für Aylins Rollstuhl eine Rampe gebaut und sie mit einem Einkaufswagen getestet. Der Wagen ist samt Professor zurückgerollt. Die Tür liegt 0,6 m über dem Boden. Das Brett beginnt 1 m davor.</p>
+</article>
+<article class="seite" id="rampe-2" data-aufgabe>
+<h2>Welche Rampe ist steiler: A oder B?</h2>
+<div class="rahmen"><svg id="r2" role="img" aria-label="Zwei Rampen von der Seite. Rampe A ist 1 Meter hoch und waagrecht 4 Meter lang. Rampe B ist 2 Meter hoch und waagrecht 10 Meter lang."></svg></div>
+<p>Die Rampe vom Professor war viel zu steil: rund 31°. Hier sind zwei andere. Rampe A ist 1 m hoch und waagrecht 4 m lang. Rampe B ist 2 m hoch und waagrecht 10 m lang. „Waagrecht“ heißt: am Boden gemessen, nicht auf der Schräge.</p>
+<div id="a-r2"></div>
+</article>
+</section>
+<section data-titel="Entdecken" hidden>
+<article class="seite" id="entdecken-1" data-aufgabe>
+<h2>Bei welchem Winkel ist die Gegenkathete 3 cm lang?</h2>
+<div class="rahmen"><svg id="d1" role="img" aria-label="Rechtwinkliges Dreieck. Die Ankathete ist 4 Zentimeter lang. Den Winkel links unten kannst du verstellen. Ein senkrechter Maßpfeil zeigt das Ziel: 3 Zentimeter hoch."></svg></div>
+<div class="teile" id="d1-rechnung"></div>
+<p class="kern">Gesucht ist der Winkel, bei dem Gegenkathete : Ankathete = 3 : 4 = 0,75 ist. Stell ihn ein.</p>
+<label class="regler"><span class="neben">Winkel</span><input type="range" id="winkel" min="20" max="50" step="1" value="24"></label>
+<p class="meldung" id="winkel-text" role="status"></p>
+<p>Du kennst: tan Winkel = <span class="t1">Gegenkathete</span> : <span class="t2">Ankathete</span>. Bisher war der Winkel bekannt. Jetzt suchst du ihn. Das Dreieck hat rechts unten einen rechten Winkel.</p>
+</article>
+<article class="seite" id="entdecken-2" data-aufgabe>
+<h2>Wie groß ist der Winkel?</h2>
+<div class="rahmen"><svg id="d2" role="img" aria-label="Rechtwinkliges Dreieck. Die Gegenkathete ist 7 Zentimeter lang, die Ankathete 10 Zentimeter. Der Winkel ist gesucht."></svg></div>
+<p>Diesmal ohne Regler, dafür mit einer Tabelle:</p>
+<table class="wertetafel" aria-label="Tangens für sechs Winkel, gerundet"><tbody><tr><th scope="row">Winkel</th><td>25°</td><td>30°</td><td>35°</td></tr><tr><th scope="row">tan ≈</th><td>0,47</td><td>0,58</td><td>0,70</td></tr><tr><th scope="row">Winkel</th><td>40°</td><td>45°</td><td>50°</td></tr><tr><th scope="row">tan ≈</th><td>0,84</td><td>1</td><td>1,19</td></tr></tbody></table>
+<div id="a-d2"></div>
+</article>
+</section>
+<section data-titel="Rechner" hidden>
+<article class="seite" id="rechner-1" data-aufgabe>
+<h2>Hol deinen Taschenrechner. Rechnet er in Grad?</h2>
+<div class="rahmen"><div class="rechner" role="img" aria-label="Anzeige von einem Taschenrechner. Oben steht DEG, darunter sinus 30. Das Ergebnis ist noch offen."><div class="anzeige"><small>DEG</small><span>sin(30)</span><b>?</b></div></div></div>
+<p>Auf dieser Seite gibt es keinen Taschenrechner. Nimm deinen eigenen. Auf dem Handy geht die Taschenrechner-App: Dreh das Handy quer, dann kommen meist sin, cos und tan dazu.</p>
+<p>DEG in der Anzeige heißt Grad, vom englischen Wort „degree“. Auf manchen Rechnern steht nur D. Ob deiner so eingestellt ist, merkst du an einer Probe.</p>
+<p class="kern">Tipp sin 30 ein.</p>
+<div id="a-c1"></div>
+</article>
+<article class="seite" id="rechner-2" data-aufgabe>
+<h2>Die Taste tan⁻¹ sucht den Winkel für dich.</h2>
+<div class="rahmen"><svg id="c2" role="img" aria-label="Oben ein Pfeil von 35 Grad nach 0,70, daran steht tan. Unten ein Pfeil zurück von 0,70 nach 35 Grad, daran steht tan hoch minus 1."></svg></div>
+<p><strong>tan</strong> macht aus dem Winkel das Verhältnis <span class="t1">Gegenkathete</span> : <span class="t2">Ankathete</span>. <strong>tan⁻¹</strong> geht rückwärts: Aus dem Verhältnis wird der Winkel. Genau das hast du mit der Tabelle gemacht.</p>
+<p>So kommst du hin: erst SHIFT oder 2nd drücken, dann tan. Auf manchen Rechnern heißt die Taste arctan oder atan, auf manchen Handys drückst du zuerst INV.</p>
+<div id="a-c2"></div>
+</article>
+<article class="seite" id="rechner-3" data-aufgabe>
+<h2>Was bedeutet das kleine ⁻¹ bei tan⁻¹?</h2>
+<div class="rahmen"><svg id="c3" role="img" aria-label="Oben ein Pfeil von 45 Grad nach 1, daran steht tan. Unten ein Pfeil zurück von 1, daran steht tan hoch minus 1. Das Ziel ist gesucht."></svg></div>
+<p>Du weißt schon: tan 45° = 1. Das ist die obere Zeile im Bild. Unten steht tan⁻¹.</p>
+<div id="a-c3"></div>
+</article>
+</section>
+<section data-titel="Winkel" hidden>
+<article class="seite" id="heft-seite">
+<h2>So steht es im Heft: Winkel ausrechnen</h2>
+<div class="rahmen"><svg id="h1" role="img" aria-label="Rechtwinkliges Dreieck. Die Gegenkathete ist 5 Zentimeter lang, die Ankathete 8 Zentimeter. Der Winkel heißt Alpha."></svg></div>
+<p>Der gesuchte Winkel braucht einen Namen. Winkel bekommen oft griechische Buchstaben. Dieser heißt <strong>α</strong>, sprich: Alpha.</p>
+<div class="tafel" id="heft-1"></div>
+</article>
+<article class="seite" id="rutsche" data-aufgabe>
+<h2>Wie steil ist die Rutsche?</h2>
+<div class="rahmen"><svg id="m1" role="img" aria-label="Eine gerade Rutsche von der Seite. Sie ist 2 Meter hoch und waagrecht 2,5 Meter lang. Der Winkel am Boden ist gesucht."></svg></div>
+<p>Die Rutsche ist gerade und 2 m hoch. Am Boden gemessen ist sie 2,5 m lang. Zwischen Boden und Höhe ist ein rechter Winkel. Nimm deinen Taschenrechner.</p>
+<div id="a-m1"></div>
+</article>
+<article class="seite" id="rolltreppe" data-aufgabe>
+<h2>Wie steil ist die Rolltreppe?</h2>
+<div class="rahmen"><svg id="m2" role="img" aria-label="Eine Rolltreppe von der Seite. Die Schräge ist 12 Meter lang, der Höhenunterschied ist 6 Meter. Der Winkel unten ist gesucht."></svg></div>
+<p>Die Rolltreppe ist 12 m lang, auf der Schräge gemessen. Sie führt 6 m nach oben. Zwischen der Waagrechten und der Höhe ist ein rechter Winkel.</p>
+<div id="a-m2"></div><div id="a-m2b" hidden></div>
+</article>
+<article class="seite" id="leiter" data-aufgabe>
+<h2>Wie steil steht die Leiter?</h2>
+<div class="rahmen"><svg id="m3" role="img" aria-label="Eine Leiter lehnt an einer senkrechten Hauswand. Sie ist 5 Meter lang. Unten steht sie 1,5 Meter von der Wand weg. Der Winkel zwischen Boden und Leiter ist gesucht."></svg></div>
+<p>Eine Leiter soll mit 65° bis 75° zum Boden stehen. Flacher rutscht sie weg, steiler kippt sie nach hinten. Diese hier ist 5 m lang und steht unten 1,5 m von der Wand weg.</p>
+<div id="a-m3"></div><div id="a-m3b" hidden></div>
+</article>
+</section>
+<section data-titel="Welche Taste?" hidden>
+<article class="seite" id="uebersicht">
+<h2>Drei Formeln, drei Tasten: Welche gehört zu welchen Seiten?</h2>
+<div class="rahmen"><svg id="u1" role="img" aria-label="Rechtwinkliges Dreieck mit dem Winkel Alpha. Gegenüber liegt die Gegenkathete a, zwischen Alpha und dem rechten Winkel die Ankathete b, schräg die Hypotenuse c."></svg></div><p class="nochmal"><button type="button" id="u1-nochmal" data-symbol="arrow-clockwise">Noch mal ansehen</button></p>
+<div class="merke formeln"><p>sin α <span>=</span> <span class="bruch"><i class="t1">a</i><i class="t3">c</i></span><span>→</span><span>α = sin⁻¹(<span class="bruch"><i class="t1">a</i><i class="t3">c</i></span>)</span></p><p>cos α <span>=</span> <span class="bruch"><i class="t2">b</i><i class="t3">c</i></span><span>→</span><span>α = cos⁻¹(<span class="bruch"><i class="t2">b</i><i class="t3">c</i></span>)</span></p><p>tan α <span>=</span> <span class="bruch"><i class="t1">a</i><i class="t2">b</i></span><span>→</span><span>α = tan⁻¹(<span class="bruch"><i class="t1">a</i><i class="t2">b</i></span>)</span></p></div>
+<p>a liegt gegenüber von α. b liegt zwischen α und dem rechten Winkel. c liegt gegenüber vom rechten Winkel. Links steht die Formel, wie du sie aus der Formelsammlung kennst. Rechts steht sie rückwärts, nach α.</p>
+<p class="kern">Schau zuerst, wo die beiden bekannten Seiten von α aus liegen. Dann nimm die Formel, in der beide vorkommen.</p>
+<p class="neben">Das gilt nur in Dreiecken mit rechtem Winkel. Zeigt dein Rechner bei sin⁻¹ oder cos⁻¹ einen Fehler? Dann hast du die längere durch die kürzere Seite geteilt. Die Hypotenuse gehört nach hinten.</p>
+</article>
+<article class="seite" id="tasten" data-aufgabe>
+<h2>Welche Taste passt direkt zu den zwei Seiten?</h2>
+<div class="rahmen"><svg id="t1" role="img" aria-label="Rechtwinkliges Dreieck mit zwei bekannten Seiten. Der Winkel Alpha ist gesucht."></svg></div>
+<p>Drei Dreiecke nacheinander. Du musst nichts ausrechnen, auch keine dritte Seite. Wähl nur die Taste.</p>
+<div id="a-t1"></div>
+</article>
+<article class="seite" id="zweiter" data-aufgabe>
+<h2>Wie groß ist der zweite Winkel?</h2>
+<div class="rahmen"><svg id="z1" role="img" aria-label="Rechtwinkliges Dreieck mit den Katheten 5 Zentimeter und 8 Zentimeter. Der Winkel Alpha ist ungefähr 32 Grad. Der zweite spitze Winkel heißt Beta und ist gesucht."></svg></div>
+<p>Das ist das Dreieck aus dem Heft, mit 5 cm und 8 cm. Dort war das Ergebnis α ≈ 32°. Der andere spitze Winkel heißt <strong>β</strong>, sprich: Beta. Unten rechts ist der rechte Winkel, also 90°.</p>
+<div id="a-z1"></div>
+</article>
+</section>
+<section data-titel="Im Alltag" hidden>
+<article class="seite" id="schild-1" data-aufgabe>
+<h2>Was bedeutet 12 % auf dem Schild?</h2>
+<div class="rahmen"><svg id="s1" role="img" aria-label="Eine Straße führt bergauf. Daneben ein Verkehrsschild mit der Aufschrift 12 Prozent."></svg></div>
+<p>Dieses Schild steht vor einer Straße, die gleichmäßig bergauf geht. Was glaubst du?</p>
+<div id="a-s1"></div>
+</article>
+<article class="seite" id="schild-2" data-aufgabe>
+<h2>Wie viel Grad sind 12 % Steigung?</h2>
+<div class="rahmen"><svg id="s2" role="img" aria-label="Die Straße von der Seite. Auf 100 Meter waagrecht geht es 12 Meter hoch. Der Winkel ist gesucht."></svg></div>
+<p>12 % Steigung heißt: Auf 100 m waagrecht geht es 12 m hoch. Das Bild ist im richtigen Maßstab gezeichnet.</p>
+<div id="a-s2"></div>
+</article>
+<article class="seite" id="schild-3" data-aufgabe>
+<h2>Wie viel Grad sind 100 % Steigung?</h2>
+<div class="rahmen"><svg id="s3" role="img" aria-label="Ein Hang mit einem Schild. Darauf steht 100 Prozent. Der Winkel ist gesucht."></svg></div>
+<p>So steil ist kaum eine Straße, aber mancher Skihang. Denk daran: Die Prozentzahl sagt, wie viele Meter es auf 100 m waagrecht hochgeht.</p>
+<div id="a-s3"></div>
+</article>
+</section>
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Die neue Rampe vom Professor. Sie steigt mit 5 Grad bis zur Tür an, die 0,6 Meter über dem Boden liegt."></svg></div>
+<p>Der Professor baut eine Rampe für Aylins Rollstuhl. Die Tür liegt 0,6 m hoch. Die erste Rampe war rund 31° steil, da ist der Einkaufswagen beim Test zurückgerollt. Jetzt hat er eine flachere gebaut. Für Rollstühle gilt beim Bauen: höchstens 6 % Steigung. Er prüft, ob seine neue Rampe passt.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie viel Grad sind 6 % wirklich?</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Eine Rampe von der Seite. Auf 100 Meter waagrecht geht es 6 Meter hoch. Der Winkel ist gesucht."></svg></div>
+<p>Der Professor hat behauptet: 6 % sind 6°. Das ist falsch. Rechne du es richtig. 6 % heißt: Auf 100 m waagrecht geht es 6 m hoch.</p>
+<div id="a-e2"></div>
+</article>
+<article class="seite" id="erwisch-3" data-aufgabe>
+<h2>Wie weit reicht die Rampe am Boden?</h2>
+<div class="rahmen"><svg id="e3" role="img" aria-label="Eine Rampe führt zur Tür, die 0,6 Meter über dem Boden liegt. Ihre Steigung ist 6 Prozent. Gesucht ist die waagrechte Länge."></svg></div>
+<p>Die Tür liegt 0,6 m über dem Boden. Die Rampe soll genau 6 % Steigung haben, also 6 m Höhe auf 100 m waagrecht. Gesucht ist die waagrechte Strecke am Boden, vom Anfang der Rampe bis zur Kante vor der Tür.</p>
+<div id="a-e3"></div>
+</article>
+<article class="seite" id="ende">
+<h2>Geschafft. Aylin ist oben.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p class="kern">Aus zwei Seiten im rechtwinkligen Dreieck bekommst du den Winkel: erst teilen, dann rückwärts mit sin⁻¹, cos⁻¹ oder tan⁻¹.</p>
+<p>Prozent und Grad sind nicht dasselbe: 6 % sind nur rund 3,4°.</p>
+<p class="neben">In der Mitte ist ein ebenes Stück zum Ausruhen. Beim Bauen ist das nach höchstens 6 m Rampe vorgeschrieben.</p>
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=c06166b1de"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/winkel.js?v=7dc908e841"></script>
+</body>
+</html>

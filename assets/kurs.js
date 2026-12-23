@@ -81,7 +81,7 @@ const nahe = (a, b, tol) => Math.abs(a - b) <= tol + 1e-9;
 /* Zahl eintippen. fehler: [{ wert, text }] erkennt typische Irrwege, hilfen: Schritt für Schritt bis zur Lösung. */
 function aufgabe(ziel, { frage, einheit = "m", wert, auch = wert, tol = .05, ok, fehler = [], sonst, hilfen = [], dann, offen = false }) {
   ziel.hidden = false;
-  ziel.innerHTML = `<div class="aufgabe"><p>${frage}</p><form class="eingabe"><input type="text" inputmode="decimal" autocomplete="off" aria-label="Deine Antwort in ${einheit}"><span>${einheit}</span>
+  ziel.innerHTML = `<div class="aufgabe"><p>${frage}</p><form class="eingabe"><input type="text" inputmode="decimal" autocomplete="off" aria-label="Deine Antwort${einheit ? " in " + einheit : ""}"><span>${einheit}</span>
     <button class="haupt">${symbol("check")}Prüfen</button><button type="button" class="hilfe">${symbol("lightbulb")}<span>Hilf mir</span></button></form><div class="antwort" role="status"></div></div>`;
   const box = ziel.firstChild, feld = box.querySelector("input"), aus = box.querySelector(".antwort"), h = box.querySelector(".hilfe");
   let versuche = 0, stufe = 0, zu = false;
