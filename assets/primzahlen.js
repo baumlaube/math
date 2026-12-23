@@ -121,25 +121,31 @@ const LX = 392;
 const stand = (n, r, x0) => podest(n, r).map(([x, y, rest]) => [x0 + x * KS, BODEN - y * KS, rest ? UEBRIG : HOLZ, 0]);
 const zug = (a, b, t) => a.map((p, i) => { const u = weich(t, i * 45, 600), q = b[i]; return [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u - 26 * Math.sin(Math.PI * u), u > .5 ? q[2] : p[2], 0]; });
 const zeitlauf = alt => (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
+/* Denkblase: 13 Kisten sollen gleich lange Reihen werden. Geht das? */
+const PODEST_BLASE = { x: 430, y: -154, b: 284, h: 296, kopf: [612, 194] };
+const dreizehn = g => { denkText(g, 546, -78, "13", 60); kiste(e => (g.append(e), e), 588, -54, 48); denkPfeil(g, [572, -38], [572, -8]); };
+const gleicheReihen = g => { dreizehn(g); for (const i of reihe(3)) g.append(kasten(478, 6 + i * 36, 134, 29, { rx: 4, fill: "#f7ecd6", stroke: "#8a6a3e", "stroke-width": 4, "stroke-dasharray": "9 6" })); denkText(g, 654, 58, "?", 92, DENKFRAGE); };
+const gehtAuf = g => { dreizehn(g); for (const i of reihe(12)) kiste(e => (g.append(e), e), 490 + i % 4 * 42, 39 + Math.floor(i / 4) * 42, 41); }; // sein Denkfehler: ein volles Rechteck, die übrige Kiste ahnt er nicht
 async function szenePodest(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; }, zeit = zeitlauf(alt), X0 = 170, PX = 610;
-  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen will an eine Lampe. Aus 13 Kisten baut er ein Podest mit 4, dann mit 3, dann mit 2 gleich langen Reihen. Jedes Mal bleibt eine Kiste übrig. Er stellt sie oben an den Rand und steigt darauf. Sie kippt, und er landet auf dem Boden."></svg>';
+  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen will an eine Lampe. In seiner Denkblase sollen aus 13 Kisten gleich lange Reihen werden, daneben steht ein Fragezeichen. Dann stellt er sich ein volles Rechteck aus Kisten vor. Er baut ein Podest mit 4, dann mit 3, dann mit 2 gleich langen Reihen. Jedes Mal bleibt eine Kiste übrig. Er stellt sie oben an den Rand und steigt darauf. Sie kippt, und er landet auf dem Boden. In der Denkblase steht wieder die Frage."></svg>';
   const svg = ziel.firstChild, R0 = reihe(13).map(i => [18 + i * KS, BODEN, HOLZ, 0]), R4 = stand(13, 4, 230), R3 = stand(13, 3, 210), R2 = stand(13, 2, X0), rechts = X0 + 6 * KS, oben = BODEN - 2 * KS;
   const auf = [rechts - 20, oben], mitExtra = (p, d = 0) => [...R2.slice(0, 12), [p[0], p[1], UEBRIG, d]], liegt = mitExtra([rechts + 34, BODEN]), unten = ["sitzt", { gesicht: "verlegen" }], aus = "„Die letzte war eine zu viel.“";
-  if (ruhig) { sag(aus); werkstatt(svg, { kisten: liegt, prof: { x: 560, wie: unten } }); return fertig(); }
-  sag("„Ich will an die Lampe. Hier sind 13 Kisten.“"); werkstatt(svg, { kisten: R0, prof: { x: PX } }); await warte(2700); if (alt()) return;
+  const bild = o => { werkstatt(svg, o); denkRaum(svg, 164, "#e6eef0"); svg.firstChild.after(linie([LX, -164], [LX, 2], { stroke: RAND, "stroke-width": 4 })); svg.append(linie([LX, -2], [LX, 4], { stroke: RAND, "stroke-width": 4 })); }; // das Kabel der Lampe geht bis oben
+  const frageAmEnde = () => denkBlase(svg, { ...PODEST_BLASE, kopf: [574, 232] }, gleicheReihen);
+  if (ruhig) { sag(aus); bild({ kisten: liegt, prof: { x: 560, wie: unten } }); frageAmEnde(); return fertig(); }
+  bild({ kisten: R0, prof: { x: PX, wie: ["steht", { arm: [40, 150] }] } }); await warte(600); if (alt()) return;
+  await denkAblauf(svg, alt, PODEST_BLASE, gleicheReihen, gehtAuf); if (alt()) return;
   let vor = R0; for (const [r, ziel2, s] of [[4, R4, "„4 Reihen. Eine bleibt übrig.“"], [3, R3, "„3 Reihen. Wieder eine.“"], [2, R2, "„2 Reihen. Schon wieder!“"]]) {
-    await zeit(1200, u => werkstatt(svg, { kisten: zug(vor, ziel2, u * 1200), prof: { x: PX } })); if (alt()) return;
-    sag(s); werkstatt(svg, { kisten: ziel2, prof: { x: PX, wie: r === 2 ? ["steht", { gesicht: "erschrocken" }] : "peilt" } }); await warte(1900); if (alt()) return; vor = ziel2; }
-  sag("„Dann kommt sie eben obendrauf.“"); await warte(900); if (alt()) return;
-  const a = R2[12]; await zeit(700, u => werkstatt(svg, { kisten: mitExtra([a[0] + (auf[0] - a[0]) * u, a[1] + (auf[1] - a[1]) * Math.sin(u * Math.PI / 2)]), prof: { x: PX, wie: "steht" } })); if (alt()) return;
-  await warte(500); if (alt()) return; const P = [rechts + 4, oben - KS];
-  await zeit(800, u => werkstatt(svg, { kisten: mitExtra(auf), prof: { x: PX + (P[0] - PX) * u, y: BODEN + (P[1] - BODEN) * Math.sin(u * Math.PI / 2) - 20 * Math.sin(u * Math.PI), wie: ["steht", { arm: [100, 150], arm2: [-60, -90] }] } })); if (alt()) return;
-  const greift = ["steht", { arm: [150, 172, 1.1], arm2: [-50, -80] }]; werkstatt(svg, { kisten: mitExtra(auf), prof: { x: P[0], y: P[1], wie: greift } }); sag("„Gleich habe ich sie.“"); await warte(1300); if (alt()) return;
-  await zeit(900, u => { const w = 5 * Math.sin(u * 5 * Math.PI) * u; werkstatt(svg, { kisten: mitExtra(auf, Math.max(w, 0)), prof: { x: P[0], y: P[1], dreh: w, wie: ["erschrickt", {}] } }); }); if (alt()) return; blase.hidden = true;
-  const F = [560, BODEN]; await zeit(520, u => werkstatt(svg, { kisten: mitExtra([auf[0] + (rechts + 34 - auf[0]) * u, auf[1] + (BODEN - auf[1]) * u * u], 90 * u), prof: { x: P[0] + (F[0] - P[0]) * u, y: P[1] + (F[1] - P[1]) * u * u, wie: "erschrickt" } })); if (alt()) return;
-  await zeit(500, u => werkstatt(svg, { kisten: liegt, stern: Math.max(u, .01), prof: { x: F[0], wie: ["sitzt", { gesicht: "erschrocken" }] } })); if (alt()) return;
-  sag(aus); werkstatt(svg, { kisten: liegt, prof: { x: F[0], wie: unten } }); await warte(1900); if (!alt()) fertig();
+    await zeit(600, u => { if (u > .6 && blase.dataset.r !== r + "") { sag(s); blase.dataset.r = r; } bild({ kisten: zug(vor, ziel2, u * 1200), prof: { x: PX } }); }); if (alt()) return;
+    bild({ kisten: ziel2, prof: { x: PX, wie: r === 2 ? ["steht", { gesicht: "erschrocken" }] : "peilt" } }); await warte(500); if (alt()) return; vor = ziel2; }
+  const a = R2[12]; delete blase.dataset.r; sag("„Dann kommt sie eben obendrauf.“"); await zeit(600, u => bild({ kisten: mitExtra([a[0] + (auf[0] - a[0]) * u, a[1] + (auf[1] - a[1]) * Math.sin(u * Math.PI / 2)]), prof: { x: PX, wie: "steht" } })); if (alt()) return;
+  const P = [rechts + 4, oben - KS];
+  await zeit(550, u => bild({ kisten: mitExtra(auf), prof: { x: PX + (P[0] - PX) * u, y: BODEN + (P[1] - BODEN) * Math.sin(u * Math.PI / 2) - 20 * Math.sin(u * Math.PI), wie: ["steht", { arm: [100, 150], arm2: [-60, -90] }] } })); if (alt()) return;
+  await zeit(650, u => { const w = 5 * Math.sin(u * 3 * Math.PI) * u; bild({ kisten: mitExtra(auf, Math.max(w, 0)), prof: { x: P[0], y: P[1], dreh: w, wie: u < .4 ? ["steht", { arm: [150, 172, 1.1], arm2: [-50, -80] }] : ["erschrickt", {}] } }); }); if (alt()) return; blase.hidden = true;
+  const F = [560, BODEN]; await zeit(420, u => bild({ kisten: mitExtra([auf[0] + (rechts + 34 - auf[0]) * u, auf[1] + (BODEN - auf[1]) * u * u], 90 * u), prof: { x: P[0] + (F[0] - P[0]) * u, y: P[1] + (F[1] - P[1]) * u * u, wie: "erschrickt" } })); if (alt()) return;
+  await zeit(300, u => bild({ kisten: liegt, stern: Math.max(u, .01), prof: { x: F[0], wie: ["sitzt", { gesicht: "erschrocken" }] } })); if (alt()) return;
+  sag(aus); bild({ kisten: liegt, prof: { x: F[0], wie: unten } }); await denkBlende(frageAmEnde(), 0, 1); await warte(1100); if (!alt()) fertig();
 }
 beimZeigen["kisten-1"] = einmal(filmBuehne($("kisten-1"), szenePodest));
 

@@ -41,10 +41,15 @@ h2 .bruch{font-size:.85em}
 /* Unter dem Film steht die Tafel, das Schlussbild bleibt frei */
 #kisten-1 .zwischen{position:static;background:#1c1a17}
 #kisten-1:not(.film) .ecke{left:auto;right:.3rem}
-#kisten-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
 #ende .rahmen,#prim-1 .rahmen{position:relative;top:0}
 #film-blase,#blase-ende{width:100%;box-sizing:border-box}
 #film-blase:before,#blase-ende:before{left:calc(var(--sp,78%) - .5rem)}
 .antwort button.weiter{margin-top:.5rem}
 #bus-a{border-color:var(--gross)}#bus-b{border-color:var(--klein)}
 @media (min-width:52rem){#sieb-text{min-height:3.6em}.rahmen:not(.wechsel)>svg:not(.symbol){max-width:34rem;margin:auto}.zahlen{grid-template-columns:repeat(8,1fr)}#ende .rahmen>svg:not(.symbol){max-width:none}}
+/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
+#kisten-1.film .zwischen{position:static;background:#1c1a17}
+#kisten-1.film .pfeil.nur-film,#kisten-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#kisten-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem;padding:0}
+#kisten-1 #film-blase{min-width:14rem}
+@media (min-width:52rem){#kisten-1.film .rahmen{max-width:clamp(22rem,calc((100vh - 29rem) * 1.02),32rem)}}
