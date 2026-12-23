@@ -20,33 +20,33 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/lektion.css?v=54e3ff1db2">
-<link rel="stylesheet" href="../assets/prozent-mehr.css?v=903d260353">
+<link rel="stylesheet" href="../assets/prozent-mehr.css?v=b7d0176588">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Teile vom Ganzen","item":"https://mathe.herrseibert.de/teile/"},{"@type":"ListItem","position":3,"name":"Mehr und weniger Prozent","item":"https://mathe.herrseibert.de/prozent-mehr/"}]}</script>
 <!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Mehr und weniger Prozent","alternateName":"Erst 20 % teurer, dann 20 % billiger: Ist der Preis wieder gleich?","description":"Prozent mehr oder weniger in einem Schritt: neuer Preis, alter Preis, Rabatt und Mehrwertsteuer. Mit Balken, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/prozent-mehr/","image":"https://mathe.herrseibert.de/assets/teilen/prozent-mehr.jpg?v=8776b5aa","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT35M","about":{"@type":"Thing","name":"Mehr und weniger Prozent"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 7 bis 8","typicalAgeRange":"12-14"}</script><!-- /suche -->
 </head>
 <body class="anfang">
 <header class="kopf">
-<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../teile/">Teile vom Ganzen</a></li><li><a href="./" id="pfad-lektion">Mehr und weniger Prozent</a></li><li aria-current="page" id="pfad-hier">Das Schild</li></ol></nav>
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../teile/">Teile vom Ganzen</a></li><li><a href="./" id="pfad-lektion">Mehr und weniger Prozent</a></li><li aria-current="page" id="pfad-hier">Der Globus</li></ol></nav>
 <nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
 <div class="punkte" id="punkte" role="img"></div>
 </header>
 
 <main>
-<section data-titel="Das Schild" hidden>
+<section data-titel="Der Globus" hidden>
 <article class="seite film" id="schild-1" data-aufgabe>
 <h1>Erst 20 % teurer, dann 20 % billiger</h1>
 <div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
 <svg id="b1" class="nur-stab" role="img"></svg>
-<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Der Kopf vom Professor steckt im Preisschild.<strong>Was kostet der Globus jetzt?</strong>Das rechnest du gleich aus.</p>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Der Preis ist immer kleiner geworden.<strong>Was kostet der Globus nach der ersten Runde?</strong>Das rechnest du gleich aus.</p>
 <div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
 <div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
 <p class="blase links nur-film" id="film-blase" role="status" hidden></p>
-<p class="kern nur-film">Der Professor verkauft einen Globus für 50 €. Er ändert den Preis zweimal.</p>
-<p class="nur-stab" id="film-auftrag" tabindex="-1">Professor Daumen verkauft einen Globus für 50 €. Zuerst macht er ihn 20 % teurer. Niemand kauft. Dann macht er ihn 20 % billiger und lässt das Schild fallen. Jetzt steckt sein Kopf genau dort, wo der Preis stand.</p>
+<p class="kern nur-film">Der Professor verkauft einen Globus für 50 €. Er macht ihn 20 % teurer, dann 20 % billiger, und das immer wieder.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Professor Daumen verkauft einen Globus für 50 €. In der ersten Runde macht er ihn 20 % teurer und danach 20 % billiger.</p>
 <div class="nur-stab" id="a-tipp"></div>
 </article>
 <article class="seite" id="schild-2" data-aufgabe>
-<h2>Zuerst wird der Globus teurer.</h2>
+<h2>Die erste Runde: Zuerst wird der Globus teurer.</h2>
 <div class="rahmen"><svg id="b2" role="img"></svg></div>
 <div id="a-teurer"></div>
 </article>
@@ -59,7 +59,7 @@
 <article class="seite" id="schild-4" data-aufgabe>
 <h2>Zweimal 20 %, trotzdem nicht gleich</h2>
 <div class="rahmen"><svg id="b4" role="img"></svg></div>
-<p>Der Globus kostete erst 50 €, dann 60 €, jetzt 48 €. Das sind 2 € weniger als am Anfang. Dabei waren es beide Male 20 %: Zuerst kamen 10 € dazu, dann fielen 12 € weg.</p>
+<p>Der Globus kostete erst 50 €, dann 60 €, nach der ersten Runde 48 €. Das sind 2 € weniger als am Anfang. Dabei waren es beide Male 20 %: Zuerst kamen 10 € dazu, dann fielen 12 € weg.</p>
 <div id="a-warum"></div>
 </article>
 </section>
@@ -125,7 +125,7 @@
 <article class="seite" id="kette-1" data-aufgabe>
 <h2>Zwei Änderungen, eine Zahl</h2>
 <div class="rahmen"><svg id="k1" role="img"></svg></div>
-<p>Noch einmal der Globus: 50 € · 1,2 = 60 €, und 60 € · 0,8 = 48 €. In einer Zeile: 50 € · 1,2 · 0,8. Beim Malnehmen darfst du auch zuerst 1,2 · 0,8 rechnen, es kommt dasselbe heraus.</p>
+<p>Noch einmal der Globus in der ersten Runde: 50 € · 1,2 = 60 €, und 60 € · 0,8 = 48 €. In einer Zeile: 50 € · 1,2 · 0,8. Beim Malnehmen darfst du auch zuerst 1,2 · 0,8 rechnen, es kommt dasselbe heraus.</p>
 <div id="a-kette"></div>
 </article>
 <article class="seite" id="kette-2" data-aufgabe>
@@ -191,10 +191,10 @@
 <div id="a-zurueck"></div>
 </article>
 <article class="seite" id="ende">
-<h2>Geschafft. Der Professor ist aus dem Schild heraus.</h2>
+<h2>Geschafft. Jetzt stimmt das Schild.</h2>
 <div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
 <p class="blase links" id="blase-ende" role="status" hidden></p>
-<p>Der Globus kostete erst 50 €, dann 60 €, jetzt 48 €. Die fehlenden 2 € liegen nicht unter dem Tisch: 20 % von 60 € sind mehr als 20 % von 50 €.</p>
+<p>Der Globus kostete erst 50 €, dann 60 €, nach der ersten Runde 48 €. Die fehlenden 2 € liegen nicht unter dem Tisch: 20 % von 60 € sind mehr als 20 % von 50 €.</p>
 <div class="merke satz"><p><span class="t1">G<sub>neu</sub></span> = <span class="t1">G</span> · <span class="t3">q</span></p></div>
 <p class="kern">Neuer Preis: alter Preis mal q.<br>Alter Preis: neuer Preis geteilt durch q.</p>
 <p>Und frag jedes Mal: Prozent wovon?</p>
@@ -223,6 +223,6 @@
 <script src="../assets/figuren.js?v=b357c52ff3"></script>
 <script src="../assets/professor.js?v=0f0b8c5f64"></script>
 <script src="../assets/bewegung.js?v=88708ae0c8"></script>
-<script src="../assets/prozent-mehr.js?v=e69e94846b"></script>
+<script src="../assets/prozent-mehr.js?v=d20d9a2585"></script>
 </body>
 </html>

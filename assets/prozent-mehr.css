@@ -10,10 +10,11 @@
 .rahmen.unten .ecke{top:auto!important;bottom:.1rem}
 sub{font-size:.62em;line-height:0}
 /* Die Blase zeigt auf den Professor */
-#schild-1 .blase,#ende .blase{width:100%}
-#schild-1 .blase:before{left:calc(54% - .5rem)}#ende .blase:before{left:calc(25% - .5rem)}
-#schild-1 .zwischen{background:#1c1a17b8}
+#ende .blase{width:100%}
+#ende .blase:before{left:calc(25% - .5rem)}
 #schild-1 .zwischen strong{margin:.2rem 0}
 .buchstaben li{grid-template-columns:3.6rem 1fr}
-/* Erste Seite: Der Professor steht in der Mitte unter dem Schild, „Überspringen“ kommt nach oben links */
-#schild-1 .pfeil.nur-film:not(.bereit){top:.4rem;left:.4rem;bottom:auto;right:auto}
+/* Film: Oben stehen Denkblase und Zettel, die Knöpfe kommen nach unten in den Boden. Das Schlussbild bleibt frei, die Tafel steht darunter */
+#schild-1.film .ecke{top:auto;bottom:.4rem;left:.3rem;right:auto}
+#schild-1 .pfeil.nur-film:not(.bereit){top:auto;bottom:.4rem;right:.4rem;left:auto}
+#schild-1 .zwischen{position:static;background:#1c1a17}

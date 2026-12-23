@@ -149,59 +149,139 @@ function zweiQuad(svg, a, b, { px = 50, unten = "", t = 9e3, zusatz = null, eine
 /* Rechnungen untereinander: [Text, Farbe, Schriftgröße] */
 function zeilen(svg, l, extra = 0) { const add = neuBild(svg, 34 + l.length * 70 + extra); l.forEach(([t, kl = "", px = 46], i) => text(add, 360, 52 + i * 70, t, px, kl || (/\?/.test(t) ? "t-z" : ""))); name(svg, l.map(z => z[0]).join("; ")); return add; }
 
-/* ---------- Das Freiluftkino (Film und Schluss) ----------
-   Von vorn gesehen, 44 Pixel je Meter: Leinwand √50 m = 311, kleines Tuch und jede Stange √2 m = 62. Der Professor steht weiter vorn, darum ist er größer. */
-const PM = 44, LS = Math.sqrt(50) * PM, KS = Math.sqrt(2) * PM, GRUND = 430, LX = 366, LO = 62;
+/* ---------- Bis zum Nachbarn (Film) ----------
+   Drehbuch: entwurf/drehbuecher/wurzeln-rechnen.md. Gezeichnet in Bögen von 390 Punkten Breite.
+   Leinwand √50 m, kleines Tuch und jede Stange √2 m, also immer 5 zu 1. Nah ist eine Stange 118 Punkte lang.
+   Im Film nie zu sehen: 5, √50, 5√2 und einzelne Stangen unter der ganzen Leinwand. */
+const garten = (() => {
+  const RAND = "#3b2c21", LILA = "#8a1660", D = "#24221f";
+  const gruppe = (attr, ...t) => { const g = el("g", attr); g.append(...t); return g; }, flaeche = (d, fill, a = {}) => el("path", { d, fill, ...a }), zug = (d, st = RAND, w = 2, a = {}) => el("path", { d, fill: "none", stroke: st, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...a });
+  const kasten = (x, y, b, h, fill, a = {}) => el("rect", { x, y, width: b, height: h, fill, ...a }), schrift2 = (x, y, t, gr = 16, f = D) => { const e = el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central" }, t); e.style.cssText = `font-size:${gr}px;font-weight:700;fill:${f};stroke:none`; return e; };
+{ const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, br = d => s(d, "#8f8779", 2.6), a = x => `<ellipse cx="${x}" cy="-116.5" rx="4.3" ry="5" fill="#fff" stroke="${R}" stroke-width="1.1"/>`; Object.assign(PROFFIGUR.GESICHT, { augenhoch: a(-9.8) + a(3.8) + `<circle cx="-9.6" cy="-119.4" r="2"/><circle cx="4" cy="-119.4" r="2"/>` + br("M-13.6-124.6q3-2 6-.8M.6-125.2q4-2.4 7.2.4") + s("M-6-98H1.6", R, 1.7), selig: `<path d="M-13.6-116h7.6a3.8 4.4 0 0 1-7.6 0zM-.2-116h7.8a3.9 4.4 0 0 1-7.8 0z" fill="#fff"/><path d="M-11.8-116h3.6a1.8 2 0 0 1-3.6 0zM1.6-116h3.6a1.8 2 0 0 1-3.6 0z" fill="#1d1a19"/>` + s("M-14-116H-5.6M-.6-116H8", R, 2.2) + br("M-13.6-122.4q3-2.6 6-1.2M.6-123.4q4-2.6 7.2 0") + s("M-8-99.6Q-2.6-94.6 3.6-100.6", R, 1.8) }); }
+function professor({ x, y, gr = 160, haltung = "steht", gesicht, greift, greift2, spiegel = false, dreh = 0, um = [0, 0], mehr = {} }) {
+  const m = gr / 160, o = { ...(typeof haltung === "string" ? PROFFIGUR.HALTUNG[haltung] : haltung), ...mehr }; if (gesicht) o.gesicht = gesicht;
+  const arm = (ziel, sx) => { const r = dreh * Math.PI / 180, px = (ziel[0] - x) / m * (spiegel ? -1 : 1) - um[0], py = (ziel[1] - y) / m - um[1], qx = px * Math.cos(r) + py * Math.sin(r) + um[0], qy = -px * Math.sin(r) + py * Math.cos(r) + um[1], dx = qx - sx, dy = qy + 86, w = Math.atan2(-dx, dy) * 180 / Math.PI; return [w - 6, w + 6, Math.hypot(dx, dy) / 43.8]; };
+  if (greift) o.arm = arm(greift, -10); if (greift2) o.arm2 = arm(greift2, 12);
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m}) rotate(${dreh} ${um[0]} ${um[1]})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(o); return g;
+}
+const HEMD = ["#2f9c57", "#e8730c", "#3f8fd2", "#b04a9c", "#d6402b", "#2a9a9a"], HAAR = ["#6d431a", "#2b211b", "#c98a2c", "#8b3a1c"];
+function mensch({ x, y, gr = 100, nr = 0, helfer = false, ballon: f = null, br = 9, zeigt = false, schnur = 1.2, spiegel = false, mund = "froh", haelt = false, arm }) {
+  const m = gr / (helfer ? 112 : 102), k = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m})`, "stroke-linecap": "round", "stroke-linejoin": "round", stroke: RAND, "stroke-width": Math.max(1.6, .55 / m) }), hoch = f != null;
+  k.append(zug("M-7 0V-34M7 0V-34", helfer ? "#37312e" : "#2f4870", 9), flaeche("M-14-36Q-14-68 0-70Q14-68 14-36Z", helfer ? "#f3f1ec" : HEMD[nr % 6]));
+  if (helfer) k.append(flaeche("M-14-36Q-14-66-5-69L-3-36ZM14-36Q14-66 5-69L3-36Z", "#ff7a1a"));
+  k.append(zug(`M-11-60L${arm || "-" + (hoch ? "25-90" : haelt ? "2-46L34-54" : "24-42")}M11-60L${zeigt ? "36-84" : haelt ? "36-62" : "24-42"}`, "#f2c6a0", 7), el("circle", { cy: -84, r: 15, fill: "#f2c6a0" }));
+  k.append(helfer ? flaeche("M-15-88Q-14-108 0-108Q14-108 15-88H24Q25-83 18-83H-15Z", "#d6402b") : flaeche("M-15-86Q-14-103 0-102Q14-103 15-86Q0-95-15-86Z", HAAR[(nr * 7 + 1) % 4]));
+  for (const p of [-5, 5]) k.append(el("circle", { cx: p + (zeigt ? 2 : 0), cy: -82, r: 1.7, fill: "#1d1a19", stroke: "none" })); k.append(zug({ froh: "M-5-75.5Q0-72 5-75.5", ernst: "M-4-75H5", traurig: "M-5-74Q0-77.5 5-74", offen: "M-1-75.5a2.4 2.6 0 1 0 3 0z" }[mund], RAND, 1.6));
+  return k;
+}
+/* Zeichen für „ein Mensch“, egal wer */
+const figurzeichen = (x, y, gr, farbe = "#24221f") => { const m = gr / 100; return gruppe({ transform: `translate(${x} ${y}) scale(${m})`, fill: farbe }, el("circle", { cy: -84, r: 15 }), flaeche("M-20-62Q-20-66-14-66H14Q20-66 20-62V-32H12V0H2V-28H-2V0H-12V-32H-20Z", farbe)); };
+const pfeil = (d, ende, winkel, farbe = LILA, w = 4) => gruppe({}, zug(d, farbe, w), flaeche("M0 0L-11-7.5V7.5Z", farbe, { transform: `translate(${ende}) rotate(${winkel}) translate(6 0) scale(${w / 4})`, stroke: farbe, "stroke-width": 1, "stroke-linejoin": "round" }));
+const tafel = (x, y, b, h, beine = 0) => gruppe({}, ...(beine ? [zug(`M${x + b * .14} ${y + h}V${y + h + beine}M${x + b * .86} ${y + h}V${y + h + beine}`, "#7a4b2a", 7)] : []), el("rect", { x, y, width: b, height: h, rx: 5, fill: "#2c5446", stroke: "#8a5a32", "stroke-width": 6 }));
+const striche = (farbe, w, ...d) => gruppe({}, ...d.map(p => zug(p, farbe, w)));
+const anzeige = (x, y, z, gr = 1) => gruppe({}, kasten(x - 34 * gr, y - 19 * gr, 68 * gr, 38 * gr, "#15171c", { rx: 5, stroke: "#8f8f8f", "stroke-width": 2.5 }), schrift2(x, y + 1, String(z).replace("-", "−"), 28 * gr, "#ffb03a"));
+const wolkchen = (x, y, m = 1) => flaeche("M-30 10q-14-10 4-18q12-18 28-6q16-12 28 4q18 2 12 20z", "#fff", { transform: `translate(${x} ${y}) scale(${m})`, opacity: .9 });
+function kind({ blick = [0, 0], spiegel = false, ...o }) {
+  const m = (o.gr || 100) / 102, g = gruppe({ transform: `translate(${o.x} ${o.y}) scale(${spiegel ? -m : m} ${m})` });
+  for (const p of [-5.6, 5.6]) g.append(el("circle", { cx: p + (o.zeigt ? 1 : 0), cy: -83, r: 4.3, fill: "#fff", stroke: RAND, "stroke-width": 1 }), el("circle", { cx: p + (o.zeigt ? 1 : 0) + blick[0] * 2.4, cy: -83 + blick[1] * 2.4, r: 2, fill: "#1d1a19" }));
+  g.append(...[-7, 7].map(p => zug(`M${p}-2H${p - 6}`, "#37312e", 7)));
+  return gruppe({}, mensch({ ...o, spiegel }), g);
+}
+/* ---- Hund, Blick nach links, x, y = Boden, m = 1: rund 90 breit, 70 hoch. blick: Pupille ---- */
+function hund({ x, y, m = 1, spiegel = false, blick = [-.4, .2], mund = "froh", lid = 0 }) {
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m})`, "stroke-linejoin": "round", "stroke-linecap": "round" }), F = "#d9a35c", D = "#8a5a2c", st = { stroke: RAND, "stroke-width": 2.2 };
+  g.append(zug("M38-38Q58-44 54-62", RAND, 9), zug("M38-38Q58-44 54-62", F, 5.5)); const B = [-22, 24, -10, 36];
+  B.forEach((p, i) => { g.append(flaeche(`M${p - 5}-30H${p + 5}V0H${p - 9}Q${p - 9}-6 ${p - 5}-7Z`, i < 2 ? "#c48e49" : F, st)); });
+  g.append(flaeche("M-30-46Q-28-54-10-52L30-50Q46-48 44-34Q42-22 28-24L-18-22Q-32-24-30-46Z", F, st), flaeche("M8-51Q22-52 32-50Q30-38 18-38Q8-40 8-51Z", D, { opacity: .8 }));
+  g.append(flaeche("M-20-44Q-14-62-20-74Q-30-86-46-80Q-54-76-56-66L-68-60Q-74-54-66-49Q-52-44-40-44Z", F, st), flaeche("M-26-80Q-10-84-10-66Q-10-50-18-48Q-27-54-26-80Z", D, st), el("ellipse", { cx: -69, cy: -59, rx: 5, ry: 4.4, fill: "#1d1a19" }), zug(mund === "froh" ? "M-64-52Q-54-46-46-52" : "M-64-51H-50", RAND, 2));
+  for (const p of [-51, -38]) g.append(el("circle", { cx: p, cy: -68, r: 5.6, fill: "#fff", stroke: RAND, "stroke-width": 1.4 }), el("circle", { cx: p + blick[0] * 3, cy: -68 + blick[1] * 3, r: 2.4, fill: "#1d1a19" }), ...(lid ? [flaeche(`M${p - 5.8}-68A5.8 5.8 0 0 1 ${p + 5.8}-68Z`, F, { stroke: RAND, "stroke-width": 1.4 })] : [])); return g;
+}
+/* Gesicht „gutenmorgen“: ganz stiller Mund, nur die Augen gehen nach oben zum Nachbarn */
+Object.assign(PROFFIGUR.GESICHT, (() => { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, G = "#8f8779", a = x => `<ellipse cx="${x}" cy="-116" rx="6.6" ry="8" fill="#fff" stroke="${R}" stroke-width="1.2"/><circle cx="${x - 3.6}" cy="-119" r="2.4" fill="#1d1a19"/>`;
+  return { gutenmorgen: a(-10.4) + a(4.8) + s("M-17.6-126.6q4.6-3.8 9.4-1.8M.6-128q5.4-3.4 10.4 1", G, 2.8) + s("M-8.4-97.8H3.4M-9.6-99.4l1.4 1.8M4.6-99.6L3.2-97.8", R, 2) }; })());
+/* ---- Leinwand: x, y = Ecke links oben, s = Seite in Punkten. glatt: 0 flattert unten, 1 gerade. bis: Höhe vom Boden für die Pfosten ---- */
+const STABTON = "#e8730c";
+function leinwand({ x, y, s, glatt = 0, bis, text, tg = 30, w = 5, welle = 1, rand = RAND, dick }) {
+  const u = y + s, h = (1 - glatt) * s * .04 * welle, n = 6, k = s / n, g = el("g", {});
+  if (bis) g.append(zug(`M${x - w / 2} ${bis}V${y - w}H${x + s + w / 2}V${bis}`, dick ? rand : "#7a5a3a", w));
+  g.append(flaeche(`M${x} ${y}H${x + s}V${u}` + Array.from({ length: n }, (_, i) => `q${-k / 2} ${i % 2 ? h * 2 : -h * 2} ${-k} 0`).join("") + "Z", "#fffdf6", { stroke: rand, "stroke-width": dick || Math.min(2.4, s * .03) }));
+  if (h > .8) for (let i = 1; i < n; i++) g.append(zug(`M${x + i * k} ${u - 4}L${x + i * k + (i % 2 ? 4 : -4)} ${u - s * .24}`, "#cfc9bd", 2)); if (text) g.append(schrift2(x + s / 2, y + s * .45, text, tg)); return g;
+}
+/* Stangen hintereinander: x = linkes Ende, y = Mitte, l = Länge von einer, n = Anzahl, w = Dicke */
+const stangen = (x, y, l, n, w = 9) => gruppe({}, ...Array.from({ length: n }, (_, i) => gruppe({}, kasten(x + i * l, y - w / 2, l, w, STABTON, { rx: w * .3, stroke: "#8a4512", "stroke-width": 1.6 }), ...(i ? [kasten(x + i * l - w * .5, y - w * .72, w, w * 1.44, "#8a4512", { rx: 2 })] : []))));
+/* Bündel aus n Stangen, schräg im Arm */
+const buendel = (x, y, l, n, dreh = -20) => gruppe({ transform: `translate(${x} ${y}) rotate(${dreh})` }, ...Array.from({ length: n }, (_, i) => { const r = Math.floor(i / 5), c = i % 5; return kasten(-l / 2 + ((i * 7) % 5) * 2.4, -16 + r * 6.4 + c * .6, l, 6, STABTON, { rx: 2, stroke: "#8a4512", "stroke-width": 1.3 }); }), kasten(-6, -18, 12, 36, "#7a4b2a", { rx: 2 }));
+/* Professor bückt sich nach vorn. beuge in Grad. Die Beine stehen gerade, der Kopf schaut geradeaus */
+const gebueckt = ({ beuge = 70, nick = 0, schritt = 0, ...p }) => professor({ ...p, dreh: -beuge, um: [0, -46], mehr: { bein1: [beuge + 12 - 26 * schritt, beuge - 10 - 12 * schritt, beuge], bein2: [beuge - 12 + 26 * schritt, beuge - 2 + 12 * schritt, beuge], hals: `rotate(${beuge - 14 - nick} 0 -92)`, ...(p.mehr || {}) } });
+const hecke = (x, y, b, h) => { let d = `M${x} ${y}V${y - h}`; const n = Math.max(2, Math.round(b / 22)), k = b / n; for (let i = 0; i < n; i++) d += `q${k / 2} ${-20} ${k} 0`; return gruppe({}, flaeche(d + `V${y}Z`, "#3d8b4c", { stroke: "#235c30", "stroke-width": 2.5 }), ...Array.from({ length: Math.round(b * h / 420) }, (_, i) => zug(`M${x + 8 + (i * 37) % (b - 16)} ${y - 8 - (i * 53) % (h - 12)}q5-6 10 0`, "#2c6e3a", 2))); };
+/* Nachbar mit Schnurrbart und Morgenmantel */
+function nachbar({ x, y, gr, blick = [0, 0], spiegel = false, tasse = false, ...o }) {
+  const m = gr / 102; return gruppe({}, kind({ x, y, gr, nr: 3, blick, spiegel, mund: "ernst", ...o }), gruppe({ transform: `translate(${x} ${y}) scale(${m})` }, flaeche("M-14-40L-17-15H17L14-40Z", HEMD[3], { stroke: RAND, "stroke-width": 1.6 }), zug("M0-68V-15M-14-42H14", "#7a2c6b", 2), flaeche("M-9-74Q-6-79 0-77Q6-79 9-74Q4-73 0-75Q-4-73-9-74Z", "#4a3020"), ...(tasse ? [tassenbild(-26, -42, .5)] : [])));
+}
+const tassenbild = (x, y, m = 1) => gruppe({ transform: `translate(${x} ${y}) scale(${m})` }, zug("M12-16q12 0 10 8q-2 6-12 4", RAND, 7.5), zug("M12-16q12 0 10 8q-2 6-12 4", "#fff", 4), flaeche("M-13-22H13L10 0H-10Z", "#fff", { stroke: RAND, "stroke-width": 2 }), el("ellipse", { cx: 0, cy: -22, rx: 13, ry: 3.6, fill: "#5b3517", stroke: RAND, "stroke-width": 1.6 }), zug("M-4-30q-4-5 0-10M5-30q-4-5 0-10", "#9a9a9a", 2));
+const brotbild = (x, y, m = 1) => gruppe({ transform: `translate(${x} ${y}) scale(${m})` }, el("ellipse", { cx: 0, cy: -1, rx: 28, ry: 5, fill: "#fff", stroke: RAND, "stroke-width": 1.8 }), flaeche("M-20-3Q-26-18-12-20H12Q26-18 20-3Z", "#c98a3e", { stroke: "#7a4b1a", "stroke-width": 2 }), zug("M-9-17l5 8M1-17l5 8", "#7a4b1a", 2));
+  function denkblase({ x, y, b, h, kopf, op = 1 }, ...t) { const g = gruppe({ opacity: op }); gedankenblase(e => g.append(gruppe({ transform: "scale(.5)" }, e)), { x: 2 * x, y: 2 * y, b: 2 * b, h: 2 * h, kopf: kopf.map(v => 2 * v) }); g.append(...t); return g; }
+  const mix = (a, b, u) => a + (b - a) * u, blass = (op, ...t) => gruppe({ opacity: op }, ...t), schub = (x, ...t) => gruppe({ transform: `translate(${x.toFixed(1)} 0)` }, ...t);
+  const boden = (y, himmel = "#dff1fb", gras = "#a5d089") => gruppe({}, kasten(0, 0, 390, 300, himmel), kasten(0, y, 390, 300 - y, gras)), wiese = (y = 238) => gruppe({}, boden(y), wolkchen(300, 34, .7));
+  function buehne(svg) { svg.setAttribute("viewBox", "0 0 720 552"); const g = gruppe({ transform: `scale(${720 / 390})` }); svg.replaceChildren(g); return e => (g.append(e), e); }
+  const ST = 118, SY = 208, welle = t => .75 + .35 * Math.sin(t / 170);
+  /* Er steckt Stange an Stange. J: seine Hand im Bild, takt: Zeit je Stange, n: so viele kommen dazu, ab: so viele stecken schon */
+  function stecken(svg, t, { takt, n, J: [J0, J1], ab, gesicht = "konzentriert", hinten = () => [], vorn = () => [] }) {
+    const add = buehne(svg), k = Math.min(Math.floor(t / takt), n - 1), q = Math.min(t / takt - k, 1), rein = weich(q, 0, .4), geht = weich(q, .45, .55), welt = (k + geht) * ST, J = mix(J0, J1, (k + geht) / n), cam = J - welt, vor = ab < 3 ? ab : 4; add(wiese());
+    add(schub(cam, ...hinten(t), stangen(-vor * ST, SY, ST, vor + k))); if (rein > 0) add(blass(Math.min(1, rein * 3), stangen(cam + k * ST + 46 * (1 - rein), SY, ST, 1)));
+    add(gebueckt({ x: J - 28, y: 250, gr: 150, spiegel: true, gesicht, greift: [J + 4 + 20 * (1 - rein) * (q < .4), SY], schritt: q > .45 && q < 1 ? Math.sin((q - .45) / .55 * 2 * Math.PI) : 0 })); add(schub(cam, ...vorn(t))); if (ab >= 3) add(anzeige(346, 28, ab + k + (rein > .9), 1.1));
+  }
+  const tisch = () => gruppe({}, zug("M222 226V246M318 226V246", "#5b3517", 6), kasten(212, 219, 116, 8, "#a56c39", { rx: 2, stroke: "#5b3517", "stroke-width": 2 }));
+  return {
+    frage(svg, t) { // Beim kleinen Tuch hält eine Stange die untere Seite glatt. Wie viele braucht die Leinwand?
+      const add = buehne(svg), op = weich(t, 1350, 250), hell = t > 250 && t < 1350 ? Math.sin((t - 250) / 1100 * Math.PI) ** .6 : 0; add(boden(218)); add(leinwand({ x: 206, y: 24, s: 170, bis: 226, text: "50 m²", tg: 32, welle: welle(t) })); add(leinwand({ x: 22, y: 180, s: 34, glatt: 1, bis: 226, w: 4 }));
+      if (hell) add(blass(hell, kasten(14, 205, 50, 20, "#ffe45c", { rx: 9 }), striche("#e0a800", 3.5, "M10 204l-6-6", "M68 204l6-6", "M10 228l-6 6", "M68 228l6 6", "M39 231v8"))); add(stangen(22, 215, 34, 1, 6 + 2 * hell)); add(schrift2(40, 160, "2 m²", 19));
+      add(professor({ x: 138, y: 246, gr: 128, spiegel: true, gesicht: "augenhoch" })); if (op) add(denkblase({ x: 6, y: 6, b: 176, h: 100, kopf: [132, 132], op }, leinwand({ x: 104, y: 18, s: 54, w: 3 }), stangen(28, 80, 10.8, 1, 5), pfeil("M46 80H78", [84, 80], 0, D, 4), zug("M104 82H158", LILA, 4, { "stroke-dasharray": "2 7" }), schrift2(131, 97, "?", 25, LILA)));
+    },
+    teilen(svg, t) { // Er teilt die Flächen
+      const add = buehne(svg), op = weich(t, 700, 250), a = weich(t, 1000, 350); add(wiese(228)); add(tafel(14, 20, 200, 92, 122)); add(schrift2(82, 67, "50 : 2 =", 33, "#fff")); add(blass(op, schrift2(171, 67, "25", 33, "#fff"))); add(professor({ x: 292, y: 246, gr: 180, gesicht: a ? "stolz" : "freundlich", ...(a > .3 ? { greift: [270, 168], greift2: [318, 168] } : {}) })); if (a > .3) add(gruppe({ transform: `translate(0 ${(1 - a) * 60})` }, buendel(296, 162, 144, 25, -14)));
+    },
+    leinwandlang: (svg, t) => stecken(svg, t, { takt: 1000, n: 2, J: [170, 236], ab: 1, hinten: t => [leinwand({ x: -ST, y: -390, s: 590, bis: 246, w: 9, welle: welle(t) })] }),
+    durchHecke: (svg, t) => stecken(svg, t, { takt: 800, n: 2, J: [118, 268], ab: 10, hinten: () => [hecke(56, 244, 132, 150)], vorn: t => [hecke(92, 246, 82, 92), ...(t > 350 && t < 1350 ? [0, 1, 2, 3, 4].map(i => { const u = ((t - 350) / 600 + i * .21) % 1; return el("ellipse", { cx: 110 + i * 14 + (i - 2) * 26 * u, cy: 128 - 60 * u + 70 * u * u, rx: 6, ry: 3, fill: "#2c6e3a", transform: `rotate(${i * 50 + 200 * u} ${110 + i * 14 + (i - 2) * 26 * u} ${128 - 60 * u + 70 * u * u})` }); }) : [])] }),
+    unterHund: (svg, t) => stecken(svg, t, { takt: 600, n: 3, J: [70, 290], ab: 18, hinten: () => [hecke(-150, 240, 84, 140)], vorn: t => [hund({ x: 196, y: 246, m: 1.62, blick: [mix(-.9, .9, weich(t, 700, 700)), .6], mund: "ernst" })] }),
+    klick(svg, t) { // Zwischen Kaffee und Brot hindurch
+      const add = buehne(svg), g = weich(t, 0, 550), J = mix(96, 186, g), rein = weich(t, 600, 550), da = t > 1130, w = da && t < 1500 ? Math.sin(t / 22) * 3 * (1 - (t - 1130) / 370) : 0; add(wiese()); add(kasten(0, 232, 390, 70, "#cbbfae", { stroke: "#8c8577", "stroke-width": 2 })); add(nachbar({ x: 352, y: 246, gr: 138, blick: [-1, .8] })); add(tisch()); add(gruppe({ transform: `rotate(${w} 238 219)` }, tassenbild(238, 219, 1.05))); add(stangen(-150, SY, ST, 3)); if (t > 600) add(stangen(204 - ST * (1 - rein), SY, ST, 1)); add(brotbild(288, 226, 1.05));
+      add(gebueckt({ x: J - 80, y: 250, gr: 150, spiegel: true, gesicht: da ? "selig" : "konzentriert", greift: [J - (t > 600 && !da ? 24 * (1 - rein) : 0), SY], schritt: t < 550 ? Math.sin(t / 550 * 2 * Math.PI) : 0 })); if (da && t < 1650) add(striche("#e0a800", 4, "M198 191l-5-12", "M206 188v-13", "M215 191l7-11")); add(anzeige(46, 28, da ? 25 : 24, 1.1));
+    },
+    gutenMorgen(svg, t) { // Die Tasse steht auf der Stange. Der Nachbar nimmt sie und trinkt
+      const add = buehne(svg), h = weich(t, 550, 600) * (1 - weich(t, 2250, 450)), schluck = h === 1 ? 14 + 5 * Math.sin((t - 1150) / 130) : 14 * h, nick = 9 * (weich(t, 1650, 160) - weich(t, 1810, 160) + weich(t, 1990, 140) - weich(t, 2130, 140)), hand = [mix(-24, -4, h), mix(-39, -65, h)], m = 262 / 102;
+      add(wiese(246)); add(stangen(-60, 210, 210, 1, 15)); add(nachbar({ x: 318, y: 296, gr: 262, blick: [-1, .35], arm: "-11-60" })); add(stangen(150, 210, 210, 1, 15)); add(kasten(142.5, 199, 15, 22, "#8a4512", { rx: 2 }));
+      add(gruppe({ transform: `translate(318 296) scale(${m})` }, zug(`M-11-60L${mix(-28, -27, h)} ${mix(-54, -51, h)}L${hand[0]} ${hand[1]}`, "#f2c6a0", 7), gruppe({ transform: `rotate(${schluck} ${hand[0]} ${hand[1]})` }, tassenbild(hand[0], hand[1] + 2.4, .62)), h < 1 ? "" : zug(`M${hand[0] - 7} ${hand[1] - 3}h3`, "#f2c6a0", 4)));
+      add(gebueckt({ x: 40, y: 300, gr: 250, beuge: 62, nick: -nick, spiegel: true, gesicht: "gutenmorgen", greift: [150, 208] }));
+    },
+    schluss(svg, t = 9e3) { // Von weit weg, maßstäblich: 10,4 Punkte je Meter. Tuch und Stange schwarz auf hell
+      const M = 10.4, G = 192, L = Math.sqrt(50) * M, weg = weich(t, 0, 750), op = weich(t, 800, 250), z = mix(4, 1, weg), add0 = buehne(svg); add0(boden(178, "#eef7fc", "#dcebcf")); const welt = add0(gruppe({ transform: `translate(${mix(195, 362, weg) - 362 * z} ${G * (1 - z)}) scale(${z})` })), add = e => (welt.append(e), e);
+      add(kasten(-10, 178, 500, 130, "#dcebcf")); add(blass(.55, wolkchen(200, 40, 1), kasten(286, 100, 94, 78, "#f0d9a8", { stroke: "#8a6a3e", "stroke-width": 2.5 }), flaeche("M276 102L333 58L390 102Z", "#d98a78", { stroke: "#6e2b1c", "stroke-width": 2.5 }), kasten(322, 134, 22, 44, "#a5805f"), hecke(168, G - 4, 22, 24)));
+      add(leinwand({ x: 14, y: G - 5 - L, s: L, bis: G - 2, w: 4, rand: D, dick: 3.5 })); add(nachbar({ x: 374, y: G - 3, gr: 21 })); add(professor({ x: 350, y: G - 3, gr: 21, spiegel: true })); add(kasten(12, G - 5, 25 * Math.SQRT2 * M + 2, 10, D, { rx: 2 })); add(kasten(14, G - 2, 25 * Math.SQRT2 * M - 2, 4, STABTON, { rx: 1 }));
+      if (op) add(blass(op, zug(`M14 ${G + 17}H${14 + L}`, LILA, 4, { "stroke-dasharray": "2 7" }), zug(`M14 ${G + 11}v12M${14 + L} ${G + 11}v12`, LILA, 4), schrift2(14 + L / 2, G + 37, "?", 34, LILA)));
+    }
+  };
+})();
+async function szeneKino(ziel, blase, fertig = () => {}) {
+  const nr = ++filmLauf, alt = () => nr !== filmLauf; blase.hidden = true;
+  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht vor einer großen quadratischen Leinwand mit 50 Quadratmetern, ihre untere Kante flattert. Ein kleines Tuch mit 2 Quadratmetern hängt glatt an einer Stange. Er rechnet 50 geteilt durch 2 und steckt 25 Stangen hintereinander, durch die Hecke, unter dem Hund des Nachbarn hindurch bis auf dessen Terrasse. Der Nachbar trinkt in Ruhe seinen Kaffee. Die Frage ist noch offen."></svg>'; const svg = ziel.firstChild;
+  if (ruhig) { garten.schluss(svg); return fertig(); }
+  const lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const v = Math.min(Math.max(t - t0, 0), ms); f(v); v < ms && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
+  for (const [ms, bild] of [[3500, "frage"], [2100, "teilen"], [2000, "leinwandlang"], [1600, "durchHecke"], [1800, "unterHund"], [1800, "klick"], [2700, "gutenMorgen"], [1600, "schluss"]]) { await lauf(ms, t => garten[bild](svg, t)); if (alt()) return; }
+  fertig();
+}
+
+/* ---------- Tuch mit Pfosten für die letzte Aufgabe ---------- */
+const GRUND = 430;
 const gruppe = (add, html, attr = {}) => { const g = add(el("g", attr)); g.innerHTML = html; return g; };
 const figur3 = (add, x, y, s, wie, rechts) => gruppe(add, profBild(wie), { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${rechts ? -s : s} ${s})`, "stroke-linecap": "round", "stroke-linejoin": "round" });
 const holz = { stroke: "#7a5a3a", "stroke-width": 11 };
-const himmel = (add, y0 = 0, x0 = 0, b = 720) => { add(kasten(x0, y0, b, GRUND - y0, { fill: "#cfe3f2" })); add(kasten(x0, GRUND - 14, b, 90, { fill: "#8cc36c" })); };
 /* Tuch mit Pfosten. glatt: 0 = die untere Kante flattert, 1 = sie ist gerade */
 function tuch(add, x, oben, s, { glatt = 0, pfosten = true, fall = 0 } = {}) {
   if (pfosten) { for (const X of [x - 9, x + s + 9]) add(linie([X, oben - 8], [X, GRUND], holz)); add(linie([x - 9, oben - 8], [x + s + 9, oben - 8], holz)); }
   if (fall >= 1) return; const o = oben + 290 * fall, u = Math.min(o + s, 460), h = (1 - glatt) * 13, n = 6, k = s / n;
   add(el("path", { d: `M${x} ${o}H${x + s}V${u}` + reihe(n).map(i => `q${-k / 2} ${i % 2 ? h * 2 : -h * 2} ${-k} 0`).join("") + "Z", fill: "#fffdf6", stroke: RAND, "stroke-width": 3 }));
   if (h > 1) for (let i = 1; i < n; i++) add(linie([x + i * k, u - 6], [x + i * k + (i % 2 ? 6 : -6), u - 70 * (1 - fall)], { stroke: "#cfc9bd", "stroke-width": 3 }));
-}
-/* Denkblase ohne Worte: Die Stange vom kleinen Tuch, wie oft an die Seite vom großen? */
-function kinoBlase(add, u, x, y) {
-  if (u <= 0) return; const g = add(el("g", { opacity: u, transform: `translate(${x} ${y})` })), a = e => (g.append(e), e), K = [[52, 62, 44], [118, 44, 40], [190, 42, 40], [256, 60, 46], [270, 128, 44], [232, 176, 42], [160, 190, 38], [90, 178, 42], [44, 130, 42]];
-  for (const [f, w] of [[RAND, 4], ["#fff", 0]]) { K.forEach(([X, Y, r]) => a(el("circle", { cx: X, cy: Y, r: r + w, fill: f }))); a(kasten(48, 40, 214, 146, { fill: f })); }
-  [[150, 246, 9], [146, 266, 6]].forEach(([X, Y, r]) => a(el("circle", { cx: X, cy: Y, r, fill: "#fff", stroke: RAND, "stroke-width": 3 })));
-  a(kasten(140, 22, 125, 125, { fill: "#dbe8f6", stroke: RAND, "stroke-width": 3 })); a(kasten(34, 112, 25, 25, { fill: "#dbe8f6", stroke: RAND, "stroke-width": 3 })); a(kasten(33, 141, 27, 9, { rx: 3, fill: STANGE }));
-  a(linie([140, 158], [265, 158], { stroke: "#8a1660", "stroke-width": 5, "stroke-dasharray": "3 9" })); for (const X of [140, 265]) a(linie([X, 149], [X, 167], { stroke: "#8a1660", "stroke-width": 5 })); text(a, 203, 192, "?", 50, "t-z");
-  a(el("path", { d: "M50 162Q92 196 130 166M116 164l15 1l-4 15", fill: "none", stroke: RAND, "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }));
-}
-/* Er steht unter dem Tuch. Die Nase beult es aus, die Brille sitzt obenauf. */
-const GEIST = `<path d="M352 464C400 438 450 456 464 398C462 352 480 332 500 332C522 332 532 350 532 364L556 377L533 386C536 434 552 444 580 446C622 442 664 448 690 464Z" fill="#fffdf6" stroke="${RAND}" stroke-width="3.5" stroke-linejoin="round"/><path d="M482 392Q476 430 462 452M508 398Q510 432 506 456M526 400Q532 440 552 456M600 450q20 2 34 10M400 452q16-4 30 2" fill="none" stroke="#c9c2b4" stroke-width="3.5" stroke-linecap="round"/><g fill="#cfe8ff88" stroke="#25211f" stroke-width="3"><circle cx="505" cy="362" r="9"/><circle cx="526" cy="361" r="8"/><path d="M496 360L476 354" fill="none"/></g>`;
-/* turm: so viele Stangen stecken übereinander, winkel: so weit kippt der Turm, fall: 0 = die Leinwand hängt, 1 = sie liegt auf ihm */
-function kino(svg, { vb = [0, 0, 720, 490], turm = 0, winkel = 0, fall = 0, prof = null, blase = 0, wo = [40, 22], masse = true } = {}) {
-  svg.setAttribute("viewBox", vb.map(v => v.toFixed(1)).join(" ")); svg.replaceChildren(); svg.classList.add("hell"); const add = e => (svg.append(e), e);
-  himmel(add, -1500, -900, 2700); add(el("circle", { cx: 40, cy: 34, r: 22, fill: "#ffd23f" }));
-  tuch(add, 34, GRUND - 50 - KS, KS, { glatt: 1 }); add(kasten(34, GRUND - 53, KS, 11, { rx: 4, fill: STANGE }));
-  gruppe(add, reihe(7).map(i => `<rect x="${127 + i * 8}" y="${GRUND - 62 + i % 3 * 3}" width="7" height="60" rx="3" fill="${STANGE}"/>`).join("") + `<path d="M122 ${GRUND - 30}h66l-5 34h-56z" fill="#a8743c" stroke="${RAND}" stroke-width="3"/>`);
-  if (prof && !prof.vorn) figur3(add, prof.x, 460, .75, prof.wie, prof.rechts);
-  tuch(add, LX, LO, LS, { fall }); if (fall >= 1) gruppe(add, GEIST);
-  if (turm > 0) { const g = add(el("g", { transform: `rotate(${winkel} 262 ${GRUND})` })); reihe(Math.ceil(turm)).forEach(i => g.append(kasten(257, GRUND - (i + 1) * KS + 1, 10, KS - 2, { rx: 3, fill: STANGE, stroke: "#8a4512", "stroke-width": 1.5, opacity: i < Math.floor(turm) ? 1 : turm % 1 }))); }
-  if (prof?.vorn) figur3(add, prof.x, 460, .75, prof.wie, prof.rechts);
-  if (masse) { text(add, 34 + KS / 2, 458, "2 m²", 32); if (!fall) text(add, LX + LS / 2, LO + LS / 2, "50 m²", 46); else if (fall >= 1) text(add, 612, 414, "50 m²", 36); }
-  kinoBlase(add, blase, ...wo);
-}
-const KINOTEXT = "Professor Daumen steht vor einer großen quadratischen Leinwand mit 50 Quadratmetern. Ihre untere Kante flattert. Ein kleines quadratisches Tuch mit 2 Quadratmetern hängt glatt, denn unten steckt eine Stange. Er überlegt, wie viele solche Stangen an die Seite der Leinwand passen. Dann steckt er 25 Stangen übereinander. Der Turm ist viel höher als die Leinwand, kippt um und reißt sie herunter. Das Tuch fällt auf ihn. Die Frage ist noch offen.";
-async function szeneKino(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; }, zeit = zeitlauf(alt), letzt = "„25 Stangen waren zu viele.“";
-  blase.hidden = true; ziel.innerHTML = `<svg role="img" aria-label="${KINOTEXT}"></svg>`; const svg = ziel.firstChild, KIPP = 12.6, NAH = [0, 0, 720, 490], WEIT = [-830, -1190, 2470, 1681];
-  const ende = b => kino(svg, { turm: 25, winkel: KIPP, fall: 1, blase: b, wo: [366, 56] }), da = { x: 215, wie: "steht", rechts: true };
-  if (ruhig) { sag(letzt); ende(1); return fertig(); }
-  kino(svg, { prof: da }); await warte(1000); if (alt()) return;
-  await zeit(300, u => kino(svg, { prof: da, blase: u })); if (alt()) return; await warte(2700); if (alt()) return;
-  sag("„50 : 2 = 25. Also 25 Stangen.“"); await zeit(250, u => kino(svg, { prof: da, blase: 1 - u })); if (alt()) return; await warte(500); if (alt()) return;
-  await zeit(2700, u => { const n = 25 * u ** 1.6; kino(svg, { vb: misch(NAH, WEIT, weich(u, .15, .7)), turm: n, masse: u < .3, prof: { x: 215, rechts: true, wie: u > .96 ? "stolz" : ["steht", { arm: [60 + 50 * Math.abs(Math.sin(u * 24)), 90 + 50 * Math.abs(Math.sin(u * 24)), 1.1] }] } }); }); if (alt()) return;
-  kino(svg, { vb: WEIT, turm: 25, masse: false, prof: { ...da, wie: "stolz" } }); await warte(650); if (alt()) return; blase.hidden = true;
-  await zeit(1500, u => { const w = weich(u, .35, .6); kino(svg, { vb: misch(WEIT, NAH, weich(u, 0, .6)), turm: 25, winkel: KIPP * w * w, masse: u > .7, prof: { x: 215 + 285 * weich(u, .4, .6), rechts: true, vorn: true, wie: u < .4 ? "erschrickt" : ["erschrickt", { schritt: u * 5 * Math.PI }] } }); }); if (alt()) return;
-  await warte(200); if (alt()) return;
-  await zeit(650, u => kino(svg, { turm: 25, winkel: KIPP + .8 * Math.sin(u * 14) * (1 - u), fall: Math.min(u * u, .999), prof: { x: 500, rechts: true, wie: "erschrickt" } })); if (alt()) return;
-  ende(0); await warte(700); if (alt()) return; sag(letzt); await zeit(300, u => ende(u)); if (alt()) return; ende(1); await warte(700); if (!alt()) fertig();
 }
 
 /* ---------- 1 Die Leinwand ---------- */
