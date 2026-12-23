@@ -1,0 +1,19 @@
+/* Lektion Dreieck, Parallelogramm, Trapez. Farben wie bei Prisma und Zylinder: Fläche gelb, Höhe rot. Dazu: Grundseite blau, zweite parallele Seite lila. */
+:root{--fl:#7d5a00;--fl-bild:#f0b400;--hd:#c01f3c}
+@media (prefers-color-scheme:dark){:root{--fl:#ffd76a;--fl-bild:#d9a520;--hd:#ff8c9b}}
+.hell{--fl:#7d5a00;--fl-bild:#f0b400;--hd:#c01f3c;--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--gut:#1d6b34;--linie:#d9d2c5;--leise:#625d55}
+.g{color:var(--gross)}.h{color:var(--hd)}.c{color:var(--z)}
+.t-fl{fill:var(--fl)!important}.t-hd{fill:var(--hd)!important}
+.heft b,.nowrap{white-space:nowrap}
+@media (max-width:400px){.heft>li>b{font-size:1.2rem}.merke.satz{font-size:1.7rem}}
+svg.hell{background:#fff}
+.blase small{display:block;font-size:.9rem;font-weight:400}
+@media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding-inline:.3rem;font-size:.92rem}}
+/* Film: Knöpfe oben am Rand, die Tafel danach steht unter dem Bild. Das Schlussbild ist der Witz und bleibt frei. */
+.filmecke{position:absolute;top:.3rem;right:.3rem;display:flex;gap:.3rem;z-index:1}
+#rasen-1 .pfeil.nur-film:not(.bereit){top:.4rem;bottom:auto;left:.4rem;right:auto}
+#rasen-1 .zwischen{position:static}
+.rahmen.vorher{position:relative!important}
+.formeln p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem}.formeln small{font-size:1rem;font-weight:400}
+/* Was nach der Lösung darunter steht, schiebt sich beim Rollen über das klebende Bild */
+#ende-merke,#segel-heft{position:relative;z-index:3;background:var(--bg)}

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fläche von Dreieck, Parallelogramm und Trapez einfach erklärt</title>
+<meta name="description" content="Fläche von Parallelogramm, Dreieck und Trapez verstehen: abschneiden, umlegen, Rechteck. Mit Bildern in Bewegung, Übungen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/dreieck-trapez/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Dreieck, Parallelogramm, Trapez: Wie macht man daraus ein Rechteck?">
+<meta property="og:description" content="Fläche von Parallelogramm, Dreieck und Trapez verstehen: abschneiden, umlegen, Rechteck. Mit Bildern in Bewegung, Übungen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/dreieck-trapez/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=5ae3ce39d3">
+<link rel="stylesheet" href="../assets/dreieck-trapez.css?v=817a0865db">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Formen und Räume","item":"https://mathe.herrseibert.de/formen/"},{"@type":"ListItem","position":3,"name":"Dreieck, Parallelogramm, Trapez","item":"https://mathe.herrseibert.de/dreieck-trapez/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Dreieck, Parallelogramm, Trapez</a></li><li aria-current="page" id="pfad-hier">Der Rasen</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Der Rasen" hidden>
+<article class="seite film" id="rasen-1" data-aufgabe>
+<h1>Wie viel Rasen braucht der Professor?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film hell" id="film-bild"></div>
+<svg id="t1" class="nur-stab hell" role="img" aria-label="Eine braune Fläche von oben. Unten ist sie 12 Meter lang, die schräge Kante links ist 5 Meter lang. Um die Fläche ist ein Rechteck gestrichelt, 12 Meter lang und 5 Meter breit. Die braune Fläche liegt ganz darin."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Die Fläche war längst fertig. Er hat viel zu viel Rasen gekauft.<strong>Wie viel braucht er wirklich?</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="filmecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Film noch mal ansehen" title="Film noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Professor Daumen legt Rasen. Am Ende der Lektion rechnest du aus, wie viel er wirklich braucht.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Auf die braune Fläche soll Rasen. Professor Daumen hat unten 12 m gemessen und an der schrägen Kante 5 m. Er hat 12 · 5 = 60 gerechnet und 60 m² Rasen gekauft. So groß ist aber das gestrichelte Rechteck.</p>
+<div class="nur-stab" id="a-t1"></div>
+<p class="neben nur-stab">1 m² ist ein Quadrat, 1 m lang und 1 m breit. Man sagt „Quadratmeter“.</p>
+<p class="neben nur-stab">Rechtecke kannst du ausrechnen. In dieser Lektion machst du aus schrägen Figuren Rechtecke. Dann kannst du auch sie ausrechnen.</p>
+</article>
+<article class="seite" id="rechteck-1" data-aufgabe>
+<h2>Zur Erinnerung: das Rechteck</h2>
+<div class="rahmen"><svg id="k1" role="img" aria-label="Ein Rechteck aus Kästchen. Es ist 6 Zentimeter lang und 4 Zentimeter hoch."></svg></div>
+<p>Jedes Kästchen ist 1 cm lang und 1 cm hoch. Es ist <span class="nowrap">1 cm²</span> groß. Das spricht man „Quadratzentimeter“.</p>
+<div id="a-k1"></div>
+<div id="k1-merke" hidden><div class="merke satz"><p>A = <span class="g">a</span> · <span class="h">b</span></p></div><p>Die Fläche vom Rechteck ist Länge mal Höhe.</p></div>
+</article>
+</section>
+<section data-titel="Parallelogramm" hidden>
+<article class="seite" id="para-1" data-aufgabe>
+<h2>Mach daraus ein Rechteck.</h2>
+<div class="rahmen"><svg id="p1" role="img" aria-label="Ein Parallelogramm auf Kästchen. Links ist ein Dreieck abgeschnitten. Mit dem Regler verschiebst du es."></svg></div>
+<p>Diese Figur heißt <strong>Parallelogramm</strong>. Die Seiten, die sich gegenüberliegen, sind parallel. Links ist ein Dreieck abgeschnitten.</p>
+<p class="kern">Schieb das orange Dreieck nach rechts, bis beide Teile zusammen ein Rechteck sind.</p>
+<label class="regler"><span class="neben">Dreieck verschieben</span><input type="range" id="schieb" min="0" max="8" step="0.5" value="0"></label>
+<p class="meldung" id="schieb-text" role="status"></p>
+</article>
+<article class="seite" id="para-2" data-aufgabe>
+<h2>Wie groß wird das Rechteck?</h2>
+<div class="rahmen"><svg id="p2" role="img" aria-label="Ein Parallelogramm. Unten ist es 10 Zentimeter lang, die schräge Seite ist 5 Zentimeter lang. Senkrecht von unten nach oben sind es 4 Zentimeter."></svg></div>
+<p>Aus diesem Parallelogramm wird wieder ein Rechteck. Du schneidest an der roten Linie, dann schiebst du das Dreieck nach rechts.</p>
+<div id="a-p2"></div>
+</article>
+<article class="seite" id="para-3" data-aufgabe>
+<h2>Was passiert, wenn der Stapel schräg wird?</h2>
+<div class="rahmen"><svg id="p3" role="img" aria-label="Ein Stapel Karten von vorne. Er ist 7 Zentimeter lang und 4 Zentimeter hoch. Ein Pfeil zeigt oben nach rechts. Ein schräger Umriss ist gestrichelt."></svg></div>
+<p>Du siehst einen Stapel Karten von vorne. Du schiebst ihn oben nach rechts, bis er so schräg ist wie der gestrichelte Umriss. Unten bleibt er 7 cm lang. Er bleibt auch 4 cm hoch.</p>
+<div id="a-p3"></div>
+</article>
+<article class="seite" id="para-4">
+<h2>So steht es im Heft: Parallelogramm</h2>
+<div class="rahmen"><svg id="p4" role="img" aria-label="Ein Parallelogramm. Die Grundseite g ist 7 Zentimeter lang, die Höhe h 3 Zentimeter, die schräge Seite 5 Zentimeter."></svg></div>
+<div class="merke satz"><p>A = <span class="g">g</span> · <span class="h">h</span></p></div>
+<p><strong>A</strong> ist die Fläche.<br><strong class="g">g</strong> ist die Grundseite.<br><strong class="h">h</strong> ist die Höhe. Sie steht senkrecht auf der Grundseite. Senkrecht heißt: im rechten Winkel.</p>
+<div class="tafel" id="heft-p"></div>
+</article>
+<article class="seite" id="para-5" data-aufgabe>
+<h2>Wie groß ist das Beet?</h2>
+<div class="rahmen"><svg id="p5" class="hell" role="img" aria-label="Ein Beet zwischen zwei parallelen Wegen, von oben. An jedem Weg ist es 8 Meter lang. Die Wege sind 4 Meter voneinander entfernt. Die schräge Kante ist 5 Meter lang."></svg></div>
+<p>Zwischen zwei parallelen Wegen liegt ein Beet. Das Beet ist ein Parallelogramm. Du siehst alles von oben.</p>
+<p class="neben">1 m² ist ein Quadrat, 1 m lang und 1 m breit.</p>
+<div id="a-p5"></div>
+</article>
+</section>
+<section data-titel="Dreieck" hidden>
+<article class="seite" id="drei-1" data-aufgabe>
+<h2>Und das Dreieck?</h2>
+<div class="rahmen"><svg id="d1" role="img" aria-label="Zwei gleiche Dreiecke liegen aufeinander. Mit dem Regler drehst du das obere um einen Punkt in der Mitte der rechten Seite."></svg></div>
+<p>Hier liegen zwei gleiche Dreiecke aufeinander. Das orange kannst du um den schwarzen Punkt drehen.</p>
+<p class="kern">Dreh das orange Dreieck, bis beide zusammen ein Parallelogramm sind.</p>
+<label class="regler"><span class="neben">Dreieck drehen</span><input type="range" id="dreh" min="0" max="240" step="10" value="0"></label>
+<p class="meldung" id="dreh-text" role="status"></p>
+</article>
+<article class="seite" id="drei-2" data-aufgabe>
+<h2>Wie groß ist das gelbe Dreieck?</h2>
+<div class="rahmen"><svg id="d2" role="img" aria-label="Zwei gleiche Dreiecke bilden ein Parallelogramm. Die Grundseite ist 6 Zentimeter lang, die Höhe 5 Zentimeter."></svg></div>
+<p>Das gelbe und das orange Dreieck sind gleich groß. Zusammen sind sie ein Parallelogramm.</p>
+<div id="a-d2"></div>
+</article>
+<article class="seite" id="drei-3" data-aufgabe>
+<h2>Welche Linie ist die Höhe?</h2>
+<div class="rahmen"><svg id="d3a" role="img" aria-label="Ein Dreieck mit Grundseite g und Höhe h dreht sich. Die Höhe dreht sich mit. Der rechte Winkel zwischen beiden bleibt."></svg></div>
+<p>Dreht sich das Dreieck, dann dreht sich die Höhe mit. Der rechte Winkel zur Grundseite bleibt.</p>
+<div class="rahmen"><svg id="d3" role="img" aria-label="Ein anderes, schräg liegendes Dreieck. Eine Seite ist blau. Von der Ecke gegenüber gehen drei Linien p, q und r zur blauen Seite."></svg></div>
+<p>Hier ist die blaue Seite die Grundseite. Von der Ecke gegenüber gehen drei Linien zu ihr.</p>
+<div id="a-d3"></div>
+</article>
+<article class="seite" id="drei-4">
+<h2>So steht es im Heft: Dreieck</h2>
+<div class="rahmen"><svg id="d4" role="img" aria-label="Ein Dreieck. Die Grundseite g ist 9 Zentimeter lang, die Höhe h 4 Zentimeter, die linke Seite 5 Zentimeter. Ein zweites, gleiches Dreieck ist gestrichelt. Zusammen sind sie ein Parallelogramm."></svg></div>
+<div class="merke satz"><p>A = <span class="g">g</span> · <span class="h">h</span> : 2</p></div>
+<p>Mit dem gestrichelten Dreieck zusammen ist es ein Parallelogramm. Ein Dreieck ist die Hälfte davon. Darum durch 2.</p>
+<div class="tafel" id="heft-d"></div>
+</article>
+<article class="seite" id="drei-5" data-aufgabe>
+<h2>Die Höhe liegt außerhalb.</h2>
+<div class="rahmen"><svg id="d5" role="img" aria-label="Ein Dreieck, dessen Spitze weit nach rechts zeigt. Die Grundseite ist 7 Zentimeter lang, die rechte Seite 5 Zentimeter. Die Höhe ist 4 Zentimeter und liegt außerhalb vom Dreieck."></svg></div>
+<p>Die Spitze von diesem Dreieck steht nicht über der Grundseite. Darum ist die Grundseite gestrichelt verlängert. Dort misst du die Höhe.</p>
+<div id="a-d5"></div>
+</article>
+</section>
+<section data-titel="Trapez" hidden>
+<article class="seite" id="trap-1" data-aufgabe>
+<h2>Und das Trapez?</h2>
+<div class="rahmen"><svg id="v1" role="img" aria-label="Ein Trapez. Unten ist es 8 Zentimeter lang, oben 4 Zentimeter, die Höhe ist 5 Zentimeter. Daneben ist ein zweites, gleiches Trapez gestrichelt. Es steht auf dem Kopf. Zusammen sind sie ein Parallelogramm."></svg></div>
+<p>Ein <strong>Trapez</strong> ist ein Viereck mit zwei parallelen Seiten. Sie heißen hier <strong class="g">a</strong> und <strong class="c">c</strong>. Daneben kommt das gleiche Trapez noch einmal, auf den Kopf gedreht. Zusammen sind sie ein Parallelogramm.</p>
+<div id="a-v1"></div>
+</article>
+<article class="seite" id="trap-2">
+<h2>So steht es im Heft: Trapez</h2>
+<div class="rahmen"><svg id="v2" role="img" aria-label="Ein Trapez. Die Seite a unten ist 10 Zentimeter lang, die Seite c oben 6 Zentimeter, die Höhe h 4 Zentimeter, die rechte Seite 5 Zentimeter. Ein zweites, gleiches Trapez ist gestrichelt. Zusammen sind sie ein Parallelogramm."></svg></div>
+<div class="merke satz"><p>A = (<span class="g">a</span> + <span class="c">c</span>) · <span class="h">h</span> : 2</p></div>
+<p><strong class="g">a</strong> und <strong class="c">c</strong> sind die parallelen Seiten, <strong class="h">h</strong> ist der Abstand dazwischen. Unten liegen a und c hintereinander. Darum ist (a + c) · h das ganze Parallelogramm. Das Trapez ist die Hälfte.</p>
+<div class="tafel" id="heft-t"></div>
+<p class="neben">In der Formelsammlung steht oft A = (a + c) : 2 · h. Das ist dasselbe: Es ist egal, ob du zuerst halbierst oder zuerst mit h malnimmst.</p>
+</article>
+<article class="seite" id="trap-3" data-aufgabe>
+<h2>Wie groß ist die Tischplatte?</h2>
+<div class="rahmen"><svg id="v3" class="hell" role="img" aria-label="Ein Schultisch von oben. Die Platte ist ein Trapez. Vorne ist sie 120 Zentimeter lang, hinten 60 Zentimeter. Von vorne bis hinten sind es 52 Zentimeter."></svg></div>
+<p>Du siehst einen Schultisch von oben. Die Platte ist ein Trapez. Die lange und die kurze Kante sind parallel.</p>
+<div id="a-v3"></div>
+</article>
+</section>
+<section data-titel="Im Alltag" hidden>
+<article class="seite" id="alltag-1" data-aufgabe>
+<h2>Wie groß ist diese Hauswand?</h2>
+<div class="rahmen"><svg id="w1" class="hell" role="img" aria-label="Eine Hauswand mit Giebel, ohne Fenster. Sie ist 10 Meter breit. Der untere Teil ist 6 Meter hoch, das Dreieck darüber noch einmal 4 Meter."></svg></div>
+<p>Die ganze Wand wird gestrichen, mit dem Dreieck unter dem Dach. Fenster gibt es auf dieser Seite nicht. Unten ist die Wand ein Rechteck.</p>
+<div id="a-w1"></div>
+</article>
+<article class="seite" id="alltag-2" data-aufgabe>
+<h2>Wie hoch wird das Segel?</h2>
+<div class="rahmen"><svg id="w2" class="hell" role="img" aria-label="Ein Segelboot. Das Segel ist ein Dreieck mit rechtem Winkel am Mast. Unten ist es 4 Meter lang. Das Segel ist 10 Quadratmeter groß. Die Höhe ist gesucht."></svg></div>
+<p>Diesmal kennst du die Fläche schon: Das Segel ist aus 10 m² Stoff. Unten ist es 4 m lang. Gesucht ist die Höhe.</p>
+<div id="a-w2"></div>
+<div id="segel-heft" hidden><h3>So steht es im Heft</h3><div class="tafel" id="heft-r"></div></div>
+</article>
+<article class="seite" id="alltag-3" data-aufgabe>
+<h2>Wie groß ist die Fahne?</h2>
+<div class="rahmen"><svg id="w3" class="hell" role="img" aria-label="Eine dreieckige Fahne an einer Stange. An der Stange ist sie 60 Zentimeter lang. Von der Stange bis zur Spitze ist es 1 Meter."></svg></div>
+<p><strong>Achtung:</strong> Im Bild stehen Zentimeter und Meter. Beide Längen müssen in Zentimetern sein, bevor du malnimmst. Die Grundseite ist hier an der Stange.</p>
+<div id="a-w3"></div>
+</article>
+</section>
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" class="hell" role="img" aria-label="Ein Giebel, also das Dreieck unter dem Dach. Unten ist er 8 Meter breit. In der Mitte ist er 3 Meter hoch. Die schräge Dachkante ist 5 Meter lang."></svg></div>
+<p>Der Giebel ist das Dreieck unter dem Dach. Der Professor rechnet aus, wie viele Quadratmeter Holz er dafür braucht.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie groß ist der Giebel wirklich?</h2>
+<div class="rahmen"><svg id="e2" class="hell" role="img" aria-label="Ein Giebel, also das Dreieck unter dem Dach. Unten ist er 8 Meter breit. In der Mitte ist er 3 Meter hoch. Die schräge Dachkante ist 5 Meter lang."></svg></div>
+<p>Der Giebel ist das Dreieck unter dem Dach. Der Professor hat 20 m² ausgerechnet. Das ist falsch. Rechne du es richtig.</p>
+<div id="a-erwisch"></div>
+</article>
+</section>
+<section data-titel="Zum Schluss" hidden>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Wie viel Rasen braucht der Professor?</h2>
+<div class="rahmen"><svg id="x1" class="hell" role="img" aria-label="Die braune Fläche von oben. Unten ist sie 12 Meter lang, oben 6 Meter. Senkrecht dazwischen sind es 4 Meter. Die schräge Kante ist 5 Meter lang."></svg></div>
+<p>Professor Daumen hat für diese Fläche 60 m² Rasen gekauft. Das war zu viel. Die lange und die kurze Kante sind parallel.</p>
+<div id="a-ende"></div>
+<div id="ende-merke" hidden>
+<div class="rahmen szene"><div class="bild hell" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status"></p>
+<p class="kern">Schneiden, umlegen, verdoppeln: Am Ende rechnest du immer mit einem Rechteck.</p>
+<div class="merke formeln"><p><small>Parallelogramm</small><span class="nowrap">A = <span class="g">g</span> · <span class="h">h</span></span></p><p><small>Dreieck</small><span class="nowrap">A = <span class="g">g</span> · <span class="h">h</span> : 2</span></p><p><small>Trapez</small><span class="nowrap">A = (<span class="g">a</span> + <span class="c">c</span>) · <span class="h">h</span> : 2</span></p></div>
+<p>Such immer zuerst den rechten Winkel. Dort steht die Höhe.</p>
+</div>
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=c06166b1de"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/dreieck-trapez.js?v=46cb8f73fa"></script>
+</body>
+</html>
