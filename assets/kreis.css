@@ -1,0 +1,22 @@
+/* Lektion Kreis. Durchmesser blau, Radius orange, Umfang lila, Fläche gelb, wie in den Zeichnungen. */
+:root{--fl:#7d5a00;--fl-bild:#f0b400}
+@media (prefers-color-scheme:dark){:root{--fl:#ffd76a;--fl-bild:#d9a520}}
+.hell{--fl:#7d5a00;--fl-bild:#f0b400;--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--gut:#1d6b34;--linie:#d9d2c5;--leise:#625d55}
+.r{color:var(--klein)}.d{color:var(--gross)}.u{color:var(--z)}.a{color:var(--fl)}.t-fl{fill:var(--fl)!important}
+.heft b,.nowrap{white-space:nowrap}
+/* Erste Seite: Unten steht die Torte, die Knöpfe kommen an den oberen Rand */
+#torte-1 .pfeil{top:.4rem;right:.4rem}
+#torte-1 .pfeil.nur-film:not(.bereit){top:.4rem;bottom:auto;left:.4rem;right:auto}
+/* Rand oder Inneres: je Zeile zwei Knöpfe */
+.sorten{list-style:none;margin:0;padding:0}
+.sorten li{padding:.6rem 0}.sorten li+li{border-top:1px solid var(--linie)}
+.sorten p{margin:0 0 .4rem}
+.sorten div{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.sorten .stimmt{border-color:var(--gut);background:var(--gutbg);font-weight:700}
+.sorten small{display:block;font-size:1rem;margin-top:.35rem}
+/* „Noch mal ansehen“ liegt im Bild dort, wo gerade nichts steht. Der Pfeil erscheint hier immer bei der Antwort. */
+.mit-ecke .pfeil:not(.bereit){display:none}
+#rollen-1 .ecke{left:50%;transform:translateX(-50%)}
+#rollen-2 .ecke{left:auto;right:.3rem}
+.blase small{display:block;font-size:.9rem;font-weight:400}
+.rahmen.klebt{position:sticky;top:.3rem;z-index:2}

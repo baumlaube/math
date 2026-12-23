@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kreis: Umfang, Fläche und π einfach erklärt</title>
+<meta name="description" content="Umfang und Fläche vom Kreis verstehen: Woher π kommt, siehst du beim Abrollen. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/kreis/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Kreis: Woher kommt π?">
+<meta property="og:description" content="Umfang und Fläche vom Kreis verstehen: Woher π kommt, siehst du beim Abrollen. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/kreis/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=d6220dd320">
+<link rel="stylesheet" href="../assets/kreis.css?v=a1d16e5b6e">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Formen und Räume","item":"https://mathe.herrseibert.de/formen/"},{"@type":"ListItem","position":3,"name":"Kreis","item":"https://mathe.herrseibert.de/kreis/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Kreis</a></li><li aria-current="page" id="pfad-hier">Die Torte</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Die Torte" hidden>
+<article class="seite film" id="torte-1" data-aufgabe>
+<h1>Woher kommt π?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film hell" id="film-bild"></div>
+<svg id="t1" class="nur-stab hell" role="img" aria-label="Die Torte von oben. Sie ist 2 Meter breit. Außen herum liegt ein rotes Band, unten ist eine Lücke."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Das Band war zu kurz.<strong>Mach es besser!</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Professor Daumen legt ein rotes Band um seine Torte. Wie lang muss es sein?</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Mach das Band länger, bis es genau einmal um die Torte reicht.</p>
+<label class="regler nur-stab"><span class="neben">Länge vom Band</span><input type="range" id="band" min="4" max="7" step="0.1" value="4"></label>
+<p class="meldung nur-stab" id="band-text" role="status"></p>
+<p class="nur-stab">In dieser Lektion lernst du, wie du die Länge vom Band ausrechnest. Dafür brauchst du eine besondere Zahl: π. Man spricht „Pi“.</p>
+<p class="neben nur-stab">Professor Daumen hat gerechnet: 2 m quer über die Torte und 2 m zurück, also 4 m Band. Das ist zu kurz.</p>
+</article>
+<article class="seite" id="torte-2" data-aufgabe>
+<h2>Zwei Strecken im Kreis</h2>
+<div class="rahmen mit-ecke"><svg id="t2" role="img" aria-label="Ein Kreis. Eine Strecke geht vom Mittelpunkt bis zum Rand, das ist der Radius. Eine Strecke geht quer durch die Mitte von Rand zu Rand, das ist der Durchmesser. Er ist 18 Zentimeter lang."></svg><div class="ecke"><button type="button" class="rund" id="t2-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen" hidden></button></div></div>
+<p><strong class="r">Radius:</strong> von der Mitte bis zum Rand.<br><strong class="d">Durchmesser:</strong> von Rand zu Rand, genau durch die Mitte.</p>
+<div id="a-t2"></div>
+</article>
+</section>
+
+<section data-titel="Abrollen" hidden>
+<article class="seite" id="rollen-1" data-aufgabe>
+<h2>Der Kreis rollt einmal herum.</h2>
+<div class="rahmen mit-ecke"><svg id="w1" role="img" aria-label="Ein Kreis rollt genau einmal herum. Sein Rand liegt danach als gerade Strecke am Boden. Darunter liegt der Durchmesser, immer wieder hintereinander."></svg><div class="ecke"><button type="button" class="rund" id="w1-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen" hidden></button></div></div>
+<p>Der <span class="u">lila Rand</span> wickelt sich dabei ab. Am Boden liegt er dann als gerade Strecke. So lang ist der Rand, einmal herum. Diese Länge heißt <strong class="u">Umfang</strong>.</p>
+<div id="a-w1"></div>
+</article>
+<article class="seite" id="rollen-2" data-aufgabe>
+<h2>Und bei einem größeren Kreis?</h2>
+<div class="rahmen mit-ecke"><svg id="w2" role="img" aria-label="Oben ein kleiner Kreis, er ist schon abgerollt: Sein Durchmesser passt gut dreimal in die Strecke. Unten ein doppelt so breiter Kreis, er ist noch nicht gerollt."></svg><div class="ecke"><button type="button" class="rund" id="w2-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen" hidden></button></div></div>
+<p>Beim kleinen Kreis passt der Durchmesser gut 3-mal in den Umfang. „Gut 3-mal“ heißt: 3-mal, und ein kleiner Rest.</p>
+<div id="a-w2"></div>
+</article>
+<article class="seite" id="rollen-3" data-aufgabe>
+<h2>Gut 3-mal: Geht das genauer?</h2>
+<div class="rahmen"><svg id="w3" class="hell" role="img" aria-label="Ein Teller. Der Durchmesser ist 25 Zentimeter lang, der Umfang 78,5 Zentimeter."></svg></div>
+<p>Du misst einen Teller. Quer durch die Mitte sind es 25 cm. Einmal außen herum legst du eine Schnur, sie ist 78,5 cm lang.</p>
+<div id="a-w3"></div>
+<p class="neben">Den Taschenrechner darfst du nehmen.</p>
+</article>
+</section>
+
+<section data-titel="Umfang" hidden>
+<article class="seite" id="umfang-1">
+<h2>Umfang = π mal Durchmesser</h2>
+<p>Die 3,14 von eben heißt <strong>π</strong>. Man spricht „Pi“. So oft passt der Durchmesser in den Umfang, und zwar bei jedem Kreis.</p>
+<div class="rahmen"><svg id="u1" role="img" aria-label="Ein Kreis mit 10 Zentimetern Durchmesser. Gesucht ist der Umfang."></svg></div>
+<div class="merke"><p><span class="u">U</span> = π · <span class="d">d</span></p></div>
+<p>U ist der Umfang, d ist der Durchmesser. So steht es im Heft:</p>
+<div class="tafel" id="heft-u"></div>
+<p class="neben"><button type="button" class="wort" data-wort="pi">Wie genau ist 3,14?</button></p>
+</article>
+<article class="seite" id="umfang-2" data-aufgabe>
+<h2>Wie lang ist der Rand vom Topf?</h2>
+<div class="rahmen"><svg id="u2" class="hell" role="img" aria-label="Ein runder Topf von oben. Sein Durchmesser ist 20 Zentimeter lang. Gesucht ist der Umfang."></svg></div>
+<div id="a-u2"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+<article class="seite" id="umfang-3" data-aufgabe>
+<h2>Einmal um die Zirkus-Manege</h2>
+<div class="rahmen"><svg id="u3" class="hell" role="img" aria-label="Eine runde Zirkus-Manege von oben. Von der Mitte bis zum Rand sind es 6 Meter. Gesucht ist der Umfang."></svg></div>
+<p id="u3-stand">Ein Pferd läuft einmal ganz am Rand entlang. Gesucht ist also der Umfang. Von der Mitte bis zum Rand sind es 6 m. Diesmal kennst du den Radius.</p>
+<div id="a-u3"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+<article class="seite" id="umfang-4">
+<h2>So steht es im Heft: Durchmesser gesucht</h2>
+<div class="rahmen"><svg id="u4" class="hell" role="img" aria-label="Ein Eimer von oben. Der Umfang ist 94,2 Zentimeter lang. Gesucht ist der Durchmesser."></svg></div>
+<p>Eine Schnur liegt genau einmal um den oberen Rand von einem runden Eimer. Sie ist 94,2 cm lang. Wie lang ist der Durchmesser oben am Eimer?</p>
+<div class="tafel" id="heft-d"></div>
+</article>
+<article class="seite" id="umfang-5" data-aufgabe>
+<h2>Wie dick ist die Säule?</h2>
+<div class="rahmen"><svg id="u5" class="hell" role="img" aria-label="Eine runde Säule von oben. Der Umfang ist 314 Zentimeter lang. Gesucht ist der Durchmesser."></svg></div>
+<p>Du legst ein Maßband einmal um eine runde Säule. Es zeigt 314 cm. Quer durch die Säule kannst du nicht messen.</p>
+<div id="a-u5"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+
+<section data-titel="Fläche" hidden>
+<article class="seite" id="flaeche-1" data-aufgabe>
+<h2>Wir schneiden den Kreis in Stücke.</h2>
+<p>Die <strong class="a">Fläche</strong> ist alles im Inneren vom Kreis, nicht nur der Rand. Beim Rechteck kannst du sie leicht ausrechnen: Länge mal Breite. Darum schneiden wir den Kreis in Stücke und legen daraus fast ein Rechteck.</p>
+<div class="rahmen mit-ecke"><svg id="f1" role="img" aria-label="Ein Kreis wird in 12 Stücke geschnitten wie eine Torte. Die Stücke liegen danach abwechselnd mit der Spitze nach oben und nach unten nebeneinander. Es entsteht fast ein Rechteck."></svg><div class="ecke"><button type="button" class="rund" id="f1-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen" hidden></button></div></div>
+<div id="a-f1"></div>
+</article>
+<article class="seite" id="flaeche-2" data-aufgabe>
+<h2>Noch dünnere Stücke</h2>
+<div class="rahmen mit-ecke"><svg id="f2" role="img" aria-label="Derselbe Kreis in 24 Stücken. Nebeneinandergelegt sieht es noch mehr wie ein Rechteck aus. Unten liegt der lila Teil vom Rand, oben der grüne."></svg><div class="ecke"><button type="button" class="rund" id="f2-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen" hidden></button></div></div>
+<p>Derselbe Kreis, jetzt in 24 Stücken. Im Rechteck liegt unten der <strong class="u">lila Teil</strong> vom Kreisrand, oben der <strong class="gut">grüne Teil</strong>.</p>
+<div id="a-f2"></div>
+</article>
+<article class="seite" id="flaeche-3">
+<h2>Fläche = π mal Radius mal Radius</h2>
+<div class="rahmen"><svg id="f3" role="img" aria-label="Das Rechteck aus den Kreisstücken. Unten ist es so lang wie der halbe Umfang, seine Höhe ist der Radius r."></svg></div>
+<p>Die Kreisstücke bilden fast ein Rechteck. Je dünner sie sind, desto genauer passt es. Darum kannst du den Kreis so ausrechnen wie ein Rechteck. A ist die Fläche, r ist der Radius.</p>
+<div class="tafel" id="heft-f"></div>
+</article>
+<article class="seite" id="flaeche-4" data-aufgabe>
+<h2>Zuerst: r²</h2>
+<div class="rahmen mit-ecke"><svg id="f4" role="img" aria-label="Ein Kreis mit 5 Zentimetern Radius. Auf dem Radius steht ein Quadrat."></svg><div class="ecke"><button type="button" class="rund" id="f4-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen" hidden></button></div></div>
+<p>r² spricht man „r hoch 2“. So groß ist das Quadrat auf dem Radius. Hier ist der Radius 5 cm lang, also ist das Quadrat 5 cm breit und 5 cm hoch. Jedes Kästchen ist 1 cm breit und 1 cm hoch. So ein Kästchen ist <span class="nowrap">1 cm²</span> groß, das heißt: ein Quadratzentimeter.</p>
+<div id="a-f4"></div>
+</article>
+<article class="seite" id="flaeche-5">
+<h2>So steht es im Heft: Fläche gesucht</h2>
+<div class="rahmen"><svg id="f5" role="img" aria-label="Ein Kreis mit 3 Zentimetern Radius. Gesucht ist die Fläche."></svg></div>
+<div class="merke"><p><span class="a">A</span> = π · <span class="r">r²</span></p></div>
+<div class="tafel" id="heft-a"></div>
+</article>
+</section>
+
+<section data-titel="Im Alltag" hidden>
+<article class="seite" id="alltag-1" data-aufgabe>
+<h2>Rand oder Inneres?</h2>
+<div class="rahmen"><svg id="s1" role="img" aria-label="Zwei Kreise. Beim linken ist nur der Rand farbig, das ist der Umfang. Beim rechten ist das Innere farbig, das ist die Fläche."></svg></div>
+<p class="kern">Was musst du ausrechnen? Tipp in jeder Zeile an.</p>
+<ol class="sorten" id="sorten"></ol>
+<p class="meldung" id="sorten-text" role="status"></p>
+</article>
+<article class="seite" id="alltag-2" data-aufgabe>
+<h2>Wie viel Rasen wird nass?</h2>
+<div class="rahmen"><svg id="s2" class="hell" role="img" aria-label="Ein runder nasser Fleck auf dem Rasen, von oben. In der Mitte steht der Sprenger. Bis zum Rand sind es 7 Meter."></svg></div>
+<p>Ein Rasensprenger steht in der Mitte. Er dreht sich und spritzt in jede Richtung 7 m weit.</p>
+<div id="a-s2"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+<article class="seite" id="alltag-3" data-aufgabe>
+<h2>Kleine Pizza, große Pizza</h2>
+<div class="rahmen mit-ecke"><svg id="s3" class="hell" role="img" aria-label="Zwei Pizzen von oben. Die kleine hat 10 Zentimeter Radius, die große 20 Zentimeter."></svg><div class="ecke"><button type="button" class="rund" id="s3-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen" hidden></button></div></div>
+<p>Beide Pizzen sind gleich dick. Darum gilt: mehr Fläche, mehr Pizza. Die große hat den doppelten Radius.</p>
+<div id="a-s3"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" class="hell" role="img" aria-label="Eine runde Tanzfläche von oben. Ihr Durchmesser ist 8 Meter lang. Gesucht ist die Fläche."></svg></div>
+<p>Eine runde Tanzfläche hat einen Durchmesser von 8 m. Der Professor rechnet aus, wie viele Quadratmeter sie hat.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie groß ist die Tanzfläche wirklich?</h2>
+<div class="rahmen"><svg id="e2" class="hell" role="img" aria-label="Eine runde Tanzfläche von oben. Ihr Durchmesser ist 8 Meter lang. Gesucht ist die Fläche."></svg></div>
+<p>Die runde Tanzfläche hat einen Durchmesser von 8 m. Der Professor hat 25,1 m² ausgerechnet. Das ist falsch. Rechne du es richtig.</p>
+<div id="a-erwisch"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+
+<section data-titel="Das Band" hidden>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Wie lang ist der Rand der Torte?</h2>
+<div class="rahmen szene"><svg id="z1" class="hell" role="img" aria-label="Die Torte von oben. Sie ist 2 Meter breit. Gesucht ist, wie lang das rote Band einmal außen herum ist."></svg><div class="bild hell" id="szene-ende" hidden></div><div class="ecke"><button type="button" class="rund" id="z1-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen" hidden></button></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p id="ende-text">Das Band von Professor Daumen war zu kurz. Es soll einmal außen um die Torte gehen. Die Torte hat einen Durchmesser von 2 m.</p>
+<div id="a-ende"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+<div id="ende-merke" hidden><p>Beim Abschneiden nimmst du noch ein Stück mehr. Sonst reicht es nicht für die Schleife.</p>
+<p class="kern">Rand: <span class="nowrap">U = π · d</span><br>Inneres: <span class="nowrap">A = π · r²</span></p>
+<p>π ist die Zahl, die sagt, wie oft der Durchmesser in den Umfang passt. Sie ist bei jedem Kreis gleich.</p></div>
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=121aa28d80"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/kreis.js?v=b262674136"></script>
+</body>
+</html>
