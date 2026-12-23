@@ -270,25 +270,32 @@ function szeneSchwimmer(ziel, blase, spruch) {
    Nur nach einer Antwort oder nach „Hilf mir“ aufrufen, nie während jemand rechnet. Ein satz gehört immer zur Aufgabe auf dieser Seite.
    Ist neben dem Text genug Platz (PC), schaut er dort groß herein. Sonst (Handy) rückt der Text in der Antwort zur Seite.
    Höchstens dreimal je Lektion. Er fängt keine Klicks ab, Vorleseprogramme überspringen ihn. */
-function profGast(antwort, { seite = "rechts", gesicht = "freundlich", satz = "" } = {}) {
-  const { profKopf, strich, PF } = PROFFIGUR; if (!profAn || profGast.da >= 3 || !antwort?.offsetWidth) return;
+const GAST = document.currentScript.src.replace(/[^/]*$/, "") + "gast/";
+async function profGast(antwort, { seite = "rechts", gesicht = "freundlich", satz = "" } = {}) {
+  if (!profAn || profGast.da >= 3 || !antwort?.offsetWidth) return;
   profGast.da++; document.querySelectorAll(".gast").forEach(e => e.remove());
-  const links = seite === "links", main = antwort.closest("main").getBoundingClientRect(), breit = document.documentElement.clientWidth, rand = links ? main.left : breit - main.right;
-  const gross = rand > 124, b = gross ? 116 : 66, h = b * 92 / 54;
-  if (!gross) { antwort.style[links ? "paddingLeft" : "paddingRight"] = "3.2rem"; antwort.style.minHeight = h + 8 + "px"; }
+  const links = seite === "links", main = antwort.closest("main").getBoundingClientRect(), rand = links ? main.left : document.documentElement.clientWidth - main.right;
+  const gross = rand > 150, b = gross ? 141 : 80, h = b * 1.6;
+  if (!gross) { antwort.style[links ? "paddingLeft" : "paddingRight"] = "4.6rem"; antwort.style.minHeight = h + 8 + "px"; }
   if (satz) (antwort.querySelector(".pfeil")?.previousElementSibling || antwort).insertAdjacentHTML("beforeend", `<span aria-hidden="true" style="display:block;margin-top:.5rem">Professor Daumen: ${satz}</span>`);
   antwort.style.position = "relative";
-  const a = antwort.getBoundingClientRect(), g = document.createElement("div"); g.className = "gast"; g.setAttribute("aria-hidden", "true");
-  g.style.cssText = `position:absolute;top:${gross ? a.height - h : (a.height - h) / 2}px;${links ? "left" : "right"}:${links ? -a.left : a.right - breit}px;width:${b}px;height:${h}px;overflow:hidden;pointer-events:none;z-index:3`;
-  const finger = [-99, -93.4, -87.8, -82.2].map((y, i) => `M${[3.4, 1.6, 2, 4][i]} ${y}H14`).join("");
-  g.innerHTML = `<svg viewBox="-43 -168 54 92" width="${b}" height="${h}" style="display:block;${links ? "transform:scaleX(-1)" : ""}" stroke-linecap="round" stroke-linejoin="round"><g class="herein"><g transform="translate(1 1) rotate(-12 0 -92)">${profKopf(gesicht)}</g></g><g class="finger">${strich(finger, PF.rand, 6.6)}${strich(finger, PF.haut, 4.2)}</g></svg>`;
-  antwort.append(g);
-  const dauer = 2600 + satz.length * 55, kopf = g.querySelector(".herein"), hand = g.querySelector(".finger"), weg = () => g.remove();
+  /* Gerenderte Bilder aus assets/gast/: GESICHT.webp, GESICHT-zu.webp (blinzelt), GESICHT-kind.webp (schaut aus dem Bild zum Kind), hand.webp */
+  const bild = (name, klasse) => `<img class="${klasse}" src="${GAST}${name}.webp" alt="" style="position:absolute;left:0;top:0;width:108.75%;height:100%;max-width:none${klasse === "kopf" || klasse === "finger" ? "" : ";opacity:0"}">`;
+  const g = document.createElement("div"); g.className = "gast"; g.setAttribute("aria-hidden", "true");
+  g.innerHTML = `<div class="herein" style="position:absolute;inset:0">${bild(gesicht, "kopf")}${/stolz|peilt/.test(gesicht) ? "" : bild(gesicht + "-zu", "zu")}${bild(gesicht + "-kind", "kind")}</div>${bild("hand", "finger")}`;
+  try { await Promise.all([...g.querySelectorAll("img")].map(i => i.decode())); } catch { return; } // ohne Netz kommt er eben nicht
+  if (!antwort.offsetWidth) return;
+  const a = antwort.getBoundingClientRect(), breit = document.documentElement.clientWidth;
+  g.style.cssText = `position:absolute;top:${gross ? a.height - h : (a.height - h) / 2}px;${links ? "left" : "right"}:${links ? -a.left : a.right - breit}px;width:${b}px;height:${h}px;overflow:hidden;pointer-events:none;z-index:3;${links ? "transform:scaleX(-1)" : ""}`;
+  g.querySelector(".finger").style.filter = "drop-shadow(-.5px 1px 1px rgba(70,40,20,.55))"; antwort.append(g);
+  const dauer = 2800 + satz.length * 55, weg = () => g.remove();
   if (ruhig) return void setTimeout(weg, dauer);
-  /* Erst die Finger, dann Haare, Nase und Augen. Zurück geht es umgekehrt. */
-  const x = n => ({ transform: `translateX(${n}px)` }), zeit = { duration: dauer + 1100, fill: "both", easing: "ease-in-out" }, t = ms => Math.min(ms / zeit.duration, 1);
-  hand.animate([{ ...x(16), offset: 0 }, { ...x(0), offset: t(250) }, { ...x(0), offset: 1 - t(200) }, { ...x(16), offset: 1 }], zeit);
-  kopf.animate([{ ...x(60), offset: 0 }, { ...x(60), offset: t(250) }, { ...x(-2), offset: t(700) }, { ...x(0), offset: t(850) }, { ...x(0), offset: 1 - t(600) }, { ...x(60), offset: 1 - t(200) }, { ...x(60), offset: 1 }], zeit).finished.then(weg, weg);
+  /* Erst die Finger, dann Haare, Nase und Augen. Er liest, blinzelt, schaut das Kind an, blinzelt und geht. */
+  const ganz = dauer + 1100, x = n => ({ transform: `translateX(${n}%)` }), zeit = { duration: ganz, fill: "both", easing: "ease-in-out" }, t = ms => Math.min(ms / ganz, 1);
+  const blick = (was, von, bis) => g.querySelector(was)?.animate([{ opacity: 0, offset: 0, easing: "steps(1,end)" }, { opacity: 1, offset: t(von), easing: "steps(1,end)" }, { opacity: 0, offset: t(bis), easing: "steps(1,end)" }, { opacity: 0, offset: 1 }], { duration: ganz });
+  g.querySelector(".finger").animate([{ ...x(30), offset: 0 }, { ...x(0), offset: t(250) }, { ...x(0), offset: 1 - t(200) }, { ...x(30), offset: 1 }], zeit);
+  blick(".zu", 1350, 1470); blick(".kind", 1470, dauer - 100);
+  g.querySelector(".herein").animate([{ ...x(110), offset: 0 }, { ...x(110), offset: t(250) }, { ...x(-3), offset: t(700) }, { ...x(0), offset: t(850) }, { ...x(0), offset: 1 - t(600) }, { ...x(110), offset: 1 - t(200) }, { ...x(110), offset: 1 }], zeit).finished.then(weg, weg);
 }
 profGast.da = 0;
 /* Besuch, sobald die ganze Aufgabe in #id gelöst ist (bei mehreren Schritten erst nach dem letzten), oder beim ersten „Hilf mir“ dort. was: wie bei profGast
