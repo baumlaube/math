@@ -121,7 +121,7 @@ function zimmer(svg, { bis = WAND.ecke, farbe = WAND.falsch, topf = null, tafel 
   add(el("rect", { y: 350, width: 720, height: 70, fill: "#b98a5a" })); add(el("rect", { y: 340, width: 720, height: 14, fill: "#fff", stroke: "#c9c2b4", "stroke-width": 2 }));
   if (tafel) { add(el("rect", { x: 375, y: 92, width: 325, height: 146, rx: 14, fill: "#fff", stroke: "#24221f", "stroke-width": 3 }));
     tafel.forEach((s, i) => { const e = add(schrift([395, 120 + i * 45], s, "", "start")); e.style.fill = "#24221f"; e.style.stroke = "#fff"; }); }
-  if (topf) { const g = el("g", { class: "hell", transform: "translate(585 292) scale(.8)" }); eimer(e => g.append(e), 0, 0, topf); add(g); }
+  if (topf) { const g = el("g", { class: "hell", transform: "translate(585 292) scale(.8)" }); eimer(e => (g.append(e), e), 0, 0, topf); add(g); }
 }
 /* Professor, sieht nach links; um: sieht nach rechts. Der Pinsel steckt in der erhobenen Hand. */
 const PINSEL = f => `<g transform="translate(-53 -112) rotate(-12)"><path d="M0 14V-20" stroke="#a86b32" stroke-width="7"/><path d="M-11-20h22v-10h-22z" fill="#9aa3ad"/><path d="M-11-30h22l-3-22h-16z" fill="${f}"/></g>`;

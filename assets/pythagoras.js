@@ -143,7 +143,7 @@ async function szeneLeiter(ziel, blase, fertig = () => {}) {
   ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen lehnt eine Leiter an ein Haus. Ganz an der Wand reicht sie bis zur Dachrinne. Er zieht sie unten aus dem Blumenbeet, da rutscht die Spitze nach unten. Er klettert hinauf, springt und hängt an der Dachrinne. Die Leiter fällt um."></svg>';
   const svg = ziel.firstChild, HAENGT = ort(424, 199); let p;
   const bild = o => { const r = haus(svg, o); p = profAnLeiter(svg); return r; };
-  if (ruhig) { bild({ fuss: 3, laenge: 4, liegt: true }); p.style.transform = HAENGT; sag("„Rechne du bitte. Aber zügig.“"); return fertig(); }
+  if (ruhig) { bild({ fuss: 3, laenge: 4, liegt: true }); p.style.transform = HAENGT; profGesicht(p, "erschrocken"); sag("„Rechne du bitte. Aber zügig.“"); return fertig(); }
   const lauf2 = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u * u * (3 - 2 * u)); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
   bild({ fuss: .12, laenge: 4 }); p.style.transform = ort(400, 388);
   sag("„Die Wand ist 4 m hoch, die Leiter 4 m lang. Passt!“"); await warte(2600); if (alt()) return;
@@ -154,7 +154,7 @@ async function szeneLeiter(ziel, blase, fertig = () => {}) {
   await lauf2(1700, u => { p.style.transform = ort(r.F[0] - 26 + (r.S[0] - r.F[0] - 30) * u, r.F[1] + (r.S[1] - r.F[1] + 40) * u + Math.sin(u * 40) * 3); }); if (alt()) return;
   sag("„Ein kleines Stück fehlt. Ich hüpfe.“"); await warte(1500); if (alt()) return;
   await lauf2(380, u => { p.style.transform = ort(414 + 10 * u, 245 - 46 * u); }); if (alt()) return;
-  bild({ fuss: 3, laenge: 4, liegt: true }); p.style.transformOrigin = "0 0"; p.style.transform = HAENGT;
+  bild({ fuss: 3, laenge: 4, liegt: true }); p.style.transformOrigin = "0 0"; p.style.transform = HAENGT; profGesicht(p, "erschrocken");
   await lauf2(1500, u => { const w = Math.sin(u * 14) * 12 * (1 - u), g = w * Math.PI / 180; p.style.transform = ort(463 - 39 * Math.cos(g) - 86 * Math.sin(g), 113 - 39 * Math.sin(g) + 86 * Math.cos(g), w); }); if (alt()) return;
   sag("„Rechne du bitte. Aber zügig.“"); await warte(1700); if (!alt()) fertig();
 }
@@ -235,6 +235,26 @@ $("n1-nochmal").onclick = () => benennen($("n1"));
 auswahl($("a-namen"), { dann: () => { $("n1").parentNode.classList.add("klebt"); benennen($("n1")); $("n1-nochmal").hidden = false; }, frage: "Bei P ist der rechte Winkel. Welche Seite liegt ihm gegenüber?", antworten: [
   ["PQ", false, "PQ beginnt bei P. Sie berührt den rechten Winkel."], ["PR", false, "PR beginnt bei P. Sie berührt den rechten Winkel."],
   ["QR", true, "Diese Seite heißt Hypotenuse. Sie ist immer die längste. Die beiden Seiten am rechten Winkel heißen Katheten."]] });
+
+/* Dreieck mit vertauschten Buchstaben: Nach der Antwort bekommt die längste Seite das c, dann folgen a und b. Klein darunter steht, wie die Seite vorher hieß. */
+const TAUSCH = { a: 8, b: 6, dreh: 180, hoehe: 440 }, ALT = ["b", "c", "a"], CM = [8, 6, 10], RAND = "50 -40 760 440"; // Platz für die langen Beschriftungen
+dreieck($("n3"), { ...TAUSCH, farbig: false, text: CM.map((n, i) => `${ALT[i]} = ${n} cm`) }); $("n3").setAttribute("viewBox", RAND);
+function umbenennen(svg) {
+  dreieck(svg, { ...TAUSCH, text: CM.map((n, i) => `${"abc"[i]} = ${n} cm`) }); svg.setAttribute("viewBox", RAND);
+  const kanten = svg.querySelectorAll(".kante");
+  svg.querySelectorAll("[data-kante]").forEach(s => {
+    const i = +s.dataset.kante, delay = i === 2 ? 400 : 1600 + i * 700, x = s.getAttribute("x"), y = +s.getAttribute("y"), oben = [-34, -4, 0][i];
+    s.setAttribute("y", y + oben); const alt = schrift([+x, y + oben + 32], `vorher ${ALT[i]}`); alt.style.fontSize = "25px"; svg.append(alt);
+    if (ruhig) return;
+    [s, alt].forEach(e => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay, fill: "backwards" }));
+    kanten[i].animate([{ strokeWidth: 6 }, { strokeWidth: 16 }, { strokeWidth: 6 }], { duration: 480, delay, iterations: 2, easing: "ease-in-out" });
+  });
+}
+$("n3-nochmal").onclick = () => umbenennen($("n3"));
+auswahl($("a-tausch"), { dann: () => { $("n3").parentNode.classList.add("klebt"); umbenennen($("n3")); $("n3-nochmal").hidden = false; }, frage: "Welche Rechnung stimmt für dieses Dreieck?", antworten: [
+  ["10² + 8² = 6²", false, "Du hast die Buchstaben aus dem Bild genommen. Dann wären 100 + 64 dasselbe wie 36. Das kann nicht stimmen. Welche Seite ist die längste?"],
+  ["8² + 6² = 10²", true, "Die längste Seite setzt du immer für c ein, egal welcher Buchstabe daran steht. Hier sind das die 10 cm: 64 + 36 = 100."],
+  ["10² + 6² = 8²", false, "Dann wären 100 + 36 dasselbe wie 64. Das kann nicht stimmen. Welche Seite ist die längste?"]] });
 
 /* ---------- 4 Rechnen ---------- */
 const R1 = { a: 8, b: 6 }, R2 = { a: 5, b: 12, dreh: 90 };
@@ -341,4 +361,9 @@ woerterAntippen({
   Wurzel: ["√100 fragt: Welche Zahl mal sich selbst ergibt 100? Das ist 10, denn 10 · 10 = 100. Auf dem Taschenrechner ist es die Taste √.", ""],
   hoch2: ["6² heißt 6 · 6, also 36. Es heißt nicht 6 · 2.", ""]
 });
+/* Der Professor schaut als Gast herein: zweimal nach einer richtigen Antwort, einmal nach „Hilf mir“ */
+const nachAntwort = (id, was) => { const f = $(id).querySelector("form"), alt = f.onsubmit; f.onsubmit = e => { const offen = !$(id).querySelector(".geloest"); alt(e); if (offen && $(id).querySelector(".geloest")) profGast($(id).querySelector(".antwort"), was); }; };
+nachAntwort("a-weg", { satz: "„An der Leiter entlang hätte sie 2 m gespart.“" });
+$("a-r4").querySelector(".hilfe").addEventListener("click", () => profGast($("a-r4").querySelector(".antwort"), { seite: "links" }), { once: true });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„Bei mir reichte die Leiter höher, als sie lang ist.“" });
 starten();

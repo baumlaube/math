@@ -521,8 +521,8 @@ kurzform($("a-wasser"), { frage: "Wie viel Gramm wiegt ein Wasserteilchen ungef�
   add(el("rect", { width: 720, height: 480, fill: WAND })); add(el("rect", { y: BODEN - 14, width: 720, height: 80, fill: "#c9a27a" })); add(el("rect", { x: 34, y: 112, width: 330, height: 196, rx: 4, fill: TAFEL, stroke: "#b88a57", "stroke-width": 9 })); add(kreide([54, 156], "1 Wasserteilchen:", 31, "start"));
   const z = g => { const k = kreide([0, 0], "", g), s = (t, a = {}) => k.append(el("tspan", a, t)); s("3 · 10"); s("−23", { dy: -g * .38, style: `font-size:${g * .66}px` }); s(" g", { dy: g * .38, style: `font-size:${g}px` }); return k; };
   const a = add(z(56)); a.setAttribute("transform", "translate(198 236)");
-  const p = figur(svg); p.setAttribute("transform", "translate(480 478) scale(2.4)"); p.querySelectorAll(".kopf > path")[1].remove(); const k = p.querySelector(".koerper"), auf = document.createElementNS(NS, "g"); // von hinten: Jacke zu, Haare statt Gesicht
-  auf.innerHTML = '<path d="M-15-92Q0-100 15-92L21-34H-21Z" fill="#8a6a3e"/><path d="M0-52V-34" stroke="#6d522e" stroke-width="2"/><circle cx="0" cy="-114" r="20.5" fill="#eceae4"/><path d="M-10-122q3 8 1 16M2-126q2 9 0 20M11-120q0 7-3 14" fill="none" stroke="#c9c5ba" stroke-width="1.8"/>'; k.append(auf);
-  const r = z(9.8); r.setAttribute("transform", "translate(0 -68) scale(-1 1)"); auf.append(r);
+  const p = figur(svg); p.setAttribute("transform", "translate(480 478) scale(2.4)"); profHaltung(p, "ruecken"); const k = p.querySelector(".koerper"), auf = document.createElementNS(NS, "g"); // von hinten
+  k.append(auf);
+  const r = z(9.8); r.setAttribute("transform", "translate(.6 -68) scale(-.62 .62)"); auf.append(r);
   $("blase-ende").textContent = "Professor Daumen: „Jetzt habe ich sie immer dabei.“"; $("blase-ende").hidden = false; }
 starten();

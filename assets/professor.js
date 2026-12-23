@@ -2,21 +2,95 @@
 /* Professor Daumen: eine Figur, ein Baum, ein Teich. Nur vor und nach dem Rechnen in Bewegung. */
 const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const PROF = `
-<g class="p"><g class="koerper">
- <g class="bein1"><path d="M-7-42V-8" stroke="#3d4a63" stroke-width="10"/><path d="M-7-16v8" stroke="#d6402b" stroke-width="9"/><path d="M-4-4h-14" stroke="#3a2a1f" stroke-width="9"/></g>
- <g class="bein2"><path d="M7-42V-8" stroke="#33405a" stroke-width="10"/><path d="M7-16v8" stroke="#2f9c57" stroke-width="9"/><path d="M10-4h-14" stroke="#2c2018" stroke-width="9"/></g>
- <path d="M-15-92Q0-100 15-92L21-34H-21Z" fill="#8a6a3e"/><path d="M-6-94L0-70L6-94Z" fill="#fff"/><path d="M0-90l-4 5l4 14l4-14z" fill="#b3261e"/>
- <path d="M12-86Q26-70 18-54" fill="none" stroke="#7a5c33" stroke-width="10"/><circle cx="17" cy="-52" r="6" fill="#f2c6a0"/>
- <g class="arm"><path d="M-10-86L-46-98" stroke="#957345" stroke-width="10"/><circle cx="-52" cy="-99" r="7" fill="#f2c6a0"/><path d="M-53-104v-16" stroke="#f2c6a0" stroke-width="6"/></g>
- <g class="kopf">
-  <path d="M-18-118l-12-8l10-3l-9-13l13 4l-3-15l12 10l5-15l7 14l12-11l-1 15l14-5l-8 13l12 4l-12 7l7 10l-14-2z" fill="#eceae4" stroke="#b9b4a8" stroke-width="1.5"/>
-  <circle cx="0" cy="-114" r="19" fill="#f2c6a0"/><path d="M-19-110l-9 4l9 4z" fill="#e8b088"/>
-  <path class="auge" d="M-13-115h6" stroke="#222" stroke-width="2.5"/><circle cx="2" cy="-115" r="2.6" fill="#222"/>
-  <path d="M-15-102q7-5 13 0q-6 5-13 0z" fill="#d8d4ca"/>
-  <g fill="#cfe8ff88" stroke="#333" stroke-width="2"><circle cx="-9" cy="-127" r="6"/><circle cx="6" cy="-128" r="6"/></g>
-  <g class="ente" opacity="0"><ellipse cx="1" cy="-146" rx="13" ry="8" fill="#f7c600"/><circle cx="-9" cy="-155" r="7" fill="#f7c600"/><path d="M-15-155l-8 2l8 3z" fill="#e8730c"/><circle cx="-11" cy="-157" r="1.5"/></g>
- </g></g></g>`;
+/* ---------- Die Figur ----------
+   Ursprung zwischen den Füßen, Blick nach links, 160 hoch. Ankerpunkte: Schultern -10|-86 und 12|-86, Hüfte 0|-42, Kopfmitte 0|-114,
+   offenes Auge -10|-116, vordere Hand -52|-99, Daumenspitze -54|-122, hintere Hand 17|-52.
+   Mehrere Lektionen greifen in PROF hinein. Darum bleibt fest:
+   - .bein1/.bein2: kein <g> darin, path in der Reihenfolge Hose, Socke, Schuh, der Schuh ganz am Ende.
+   - .arm: nur ein circle (die Hand), der Daumen ganz am Ende. Der hintere Arm beginnt mit <path d="M12-86Q26-70.
+   - .kopf ist das letzte Teil. Seine eigenen path sind erst Haare, dann Nase. Die Brille ist g[fill="#cfe8ff88"].
+   - Nur Hex-Farben mit 3, 6 oder 8 Stellen, keine ids. */
+const PROFFIGUR = (() => {
+const PF = { rand: "#3b2c21", haut: "#f2c6a0", jacke: "#8d6538", vorn: "#9a7040", hose: ["#3a5682", "#2f4870"], socke: ["#d6402b", "#2f9c57"], schuh: ["#37312e", "#231f1d"] };
+/* Haltungen in Grad: 0 = nach unten, + = nach vorn (links), 180 = nach oben.
+   arm (vorn), arm2 (hinten): [Oberarm, Unterarm, Länge]. bein1, bein2: [Oberschenkel, Unterschenkel, Fuß]. hals: Verschiebung oder Neigung vom Kopf. koerper: verschieben und drehen. */
+const HALTUNG = {
+  peilt: { gesicht: "peilt" },
+  steht: { arm: [14, 2], arm2: [-14, 4] },
+  geht: { arm: [28, 52], arm2: [-42, -22], bein1: [30, 22, 12], bein2: [-14, -40, -34], koerper: "translate(0 2)" },
+  sitzt: { arm: [6, -16, .95], arm2: [-38, -22], bein1: [84, 90, 74], bein2: [122, 58, 50], koerper: "translate(0 37) rotate(6)" },
+  haengt: { arm: [162, 176, 1.72], arm2: [-160, -176, 1.72], bein1: [30, -18, -20], bein2: [4, -34, -26], gesicht: "erschrocken", hals: "translate(0 5)", hand: "faust" },
+  erschrickt: { arm: [116, 200, 1.15], arm2: [-114, -200, 1.15], bein1: [16, -12], bein2: [-12, 14], gesicht: "erschrocken", vorn: true },
+  verlegen: { arm: [14, 2], arm2: [-116, -214, 1.2], hals: "rotate(5 -1 -92)", gesicht: "verlegen" },
+  kopfstand: { arm: [150, 176, 1.72], arm2: [-150, -176, 1.72], hand: "faust" },
+  ruecken: { ruecken: true },
+  stolz: { arm: [66, -42], arm2: [-66, 42], hals: "rotate(-3 -1 -92)", hand: "faust", gesicht: "stolz" }
+};
+const STEH = [0, 0, 0], zahl1 = n => Math.round(n * 10) / 10, paar = p => p.map(zahl1).join(" "), weiter = ([x, y], w, l) => [x - Math.sin(w * Math.PI / 180) * l, y + Math.cos(w * Math.PI / 180) * l];
+const strich = (d, f = PF.rand, w = 1.4, mehr = "") => `<path d="${d}" fill="none" stroke="${f}" stroke-width="${w}"${mehr}/>`, flaeche = (d, f = PF.haut, w = 1.4) => `<path d="${d}" fill="${f}" stroke="${PF.rand}" stroke-width="${w}"/>`;
+const amGelenk = (p, w) => ` transform="translate(${paar(p)}) rotate(${zahl1(w)})"`;
+
+/* Der Daumen zeigt uns den Nagel nicht wie bei „Daumen hoch“: Der Nagel sitzt hinten, zum Auge hin. */
+const DAUMEN = `<g>${flaeche("M-57-101Q-58.4-107-57.2-110Q-59.4-118-55-119.6Q-49.6-120-50.2-112.6Q-50.8-107-47.6-101Z", PF.haut, 1.3)}${flaeche("M-52.4-118.6Q-50.2-117-50.8-112Q-53.6-112.6-52.4-118.6Z", "#fbe9dc", .8)}${strich("M-56.6-99.6q4 1.6 7.4 0M-57-96.4q3 1.4 5.6 .2", "#b07a54", 1.1)}</g>`;
+function profArm(w, hinten, hand = "offen") {
+  let d = "M12-86Q26-70 18-55", h = [17, -52], b = 12, ende = DAUMEN;
+  if (w) { const [a, u, l = 1] = w, s = [hinten ? 12 : -10, -86], e = weiter(s, a, 22 * l); b = u; h = weiter(e, u, 22 * l); d = `M${paar(s)}L${paar(e)} ${paar(weiter(e, u, 22 * l - 5))}`; }
+  else if (!hinten) { d = "M-10-86L-46-97.5"; h = [-52, -99]; b = 107; }
+  if (w || hinten) ende = hand === "faust" ? "" : `<path${amGelenk(h, b)} d="M-4.2 0Q-4.6 7-3 9.6Q0 12 3 9.6Q4.6 7 4.2 0M-4.4 0Q-9 3-7.8 7.4Q-6 8.6-4.4 4.6" fill="${PF.haut}" stroke="${PF.rand}" stroke-width="1.2"/>`;
+  return strich(d, PF.rand, 10.2) + strich(d, hinten ? PF.jacke : PF.vorn, 7.6) + strich("M-3.2-5h6.4", "#fff", 3, amGelenk(h, b)) + `<circle cx="${zahl1(h[0])}" cy="${zahl1(h[1])}" r="${w || hinten ? 5 : 6.2}" fill="${PF.haut}" stroke="${PF.rand}" stroke-width="1.2"/>` + ende;
+}
+function beinMass([a, b, f = 0], n) {
+  const X = n ? 7 : -7, huefte = [X * .74, -42], o = weiter(huefte, a, -7), k = weiter(huefte, a, 17), u = weiter(k, b, 9), v = weiter(k, b, 19);
+  const kante = s => [[o, a], [k, (a + b) / 2], [u, b]].map(([p, w]) => paar(weiter(p, w + 90, 3.9 * s)));
+  return { hose: `M${paar(o)}L${paar(k)} ${paar(u)}`, naht: [...kante(1), ...kante(-1).reverse()].join(" "), socke: `M${paar(u)}L${paar(v)}`, schuh: `translate(${paar([v[0] - X, v[1] + 6])}) rotate(${zahl1(f)} ${X} -6)` };
+}
+function profBein(w, n) {
+  const t = beinMass(w, n), X = n ? 7 : -7, eckig = ' stroke-linecap="butt"';
+  return strich(t.hose, PF.hose[n], 7.8, eckig) + `<polyline points="${t.naht}" fill="none" stroke="${PF.rand}" stroke-width="1.2"/>` + strich(t.socke, PF.socke[n], 5.8, eckig) + strich(`M${X + 1.4}-3.8L${X - 3}-3.4H${X - 7.6}`, PF.schuh[n], 6.8, ` transform="${t.schuh}"`);
+}
+/* Bein drehen, ohne es neu zu bauen: Was eine Lektion umgefärbt oder weggenommen hat, bleibt so. */
+function beinStellen(b, w, n) {
+  const t = beinMass(w, n), [hose, socke, schuh] = b.querySelectorAll("path");
+  hose?.setAttribute("d", t.hose); b.querySelector("polyline")?.setAttribute("points", t.naht); socke?.setAttribute("d", t.socke); schuh?.setAttribute("transform", t.schuh);
+}
+
+/* Gesichter. Das linke Auge bleibt beim Peilen offen, dort beginnen die Linien. */
+const auge = (x, r = 1, px = -1, py = 0) => `<ellipse cx="${x}" cy="-116.5" rx="${zahl1(3.7 * r)}" ry="${zahl1(4.3 * r)}" fill="#fff" stroke="${PF.rand}" stroke-width="1.1"/><circle cx="${zahl1(x + px)}" cy="${zahl1(py - 116.2)}" r="${r > 1 ? 1.7 : 2}" fill="#1d1a19"/>`;
+const braue = d => strich(d, "#8f8779", 2.6);
+const GESICHT = {
+  freundlich: auge(-9.8) + auge(3.6) + braue("M-13.6-123q3-2 6-.8M.6-123.6q4-2.4 7.2.4") + strich("M-8.6-98.4Q-2.6-94.2 5.6-100.4", PF.rand, 1.7),
+  peilt: auge(-9.8) + strich("M0-118L3.6-115.6L7.8-118.2M.8-113.2q3 1.2 6-.4", PF.rand, 1.8) + braue("M-13.6-123.2q3-2 6-.8M-.2-121.8q4-1.4 8 .6") + strich("M-8-98.2Q-2-95.4 4.4-99.4", PF.rand, 1.7),
+  erschrocken: auge(-9.8, 1.2, -.6) + auge(4, 1.2, -.6) + braue("M-14.4-124.2q3-2.6 6-1.4M.8-125.4q4-1.8 7.2 1.4") + `<ellipse cx="-2.8" cy="-97.4" rx="2.9" ry="3.7" fill="#6b1d1d" stroke="${PF.rand}" stroke-width="1.1"/>`,
+  verlegen: strich("M-12.6-109h1M5-109h4.6", "#e79a86", 4) + auge(-9.8, .95, 1.3, .6) + auge(3.6, .95, 1.4, .6) + braue("M-14-121.4L-8.2-123.8M1-124.4L8-121.2") + flaeche("M-8.4-99.4Q-1.4-97.8 6-101.6Q3.8-95-2-95Q-6.6-95.2-8.4-99.4Z", "#fff", 1.2),
+  stolz: strich("M-13-115.4q3-4.2 6.2 0M0-115.4q3.6-4.4 7.4 0", PF.rand, 2) + braue("M-13.6-123.2q3-2.2 6-.8M.6-124q4-2.4 7.2.4") + flaeche("M-9-100.4Q-1.4-98.8 7-102.4Q5-94.4-2-94.4Q-7.4-94.6-9-100.4Z", "#fff", 1.2)
+};
+const HAARE = "M-15-107Q-22-105-27-99Q-27-107-24-111Q-30-110-35-105Q-33-115-26-119Q-32-122-38-120Q-33-129-25-129Q-28-136-33-139Q-26-142-17-138Q-19-146-23-151Q-13-150-7-144Q-5-153 1-160Q5-152 6-145Q12-152 21-154Q18-147 18-140Q26-144 34-143Q28-137 26-131Q34-131 39-125Q31-124 27-119Q33-115 36-107Q30-111 25-110Q28-105 28-97Q22-104 15-106Z";
+const profKopf = g => flaeche(HAARE, "#f3f1ec", 1.5)
+  + `<g>${flaeche("M12-117Q19-120 19.6-113.6Q19-107 12-108.4")}${flaeche("M-15-128Q-16.6-117-14.4-108Q-11.6-97.6-4.4-92Q-2-90.4 .8-92Q10-98.6 13-110Q14.6-119 13.6-129Q0-138-15-128Z")}</g><g class="gesicht">${GESICHT[g]}</g>`
+  + flaeche("M-3.4-115.4Q-7-110.6-16.4-107.4Q-21-104.8-18.4-101.8Q-13.6-99.6-6.6-103")
+  + `<g fill="#cfe8ff88" stroke="#25211f" stroke-width="2"><circle cx="-8.8" cy="-133.4" r="6.2"/><circle cx="5.8" cy="-134.4" r="6.2"/><path d="M12-134L18.6-123" fill="none"/></g>`
+  + `<g class="ente" opacity="0"><ellipse cx="1" cy="-146" rx="13" ry="8" fill="#f7c600"/><circle cx="-9" cy="-155" r="7" fill="#f7c600"/><path d="M-15-155l-8 2l8 3z" fill="#e8730c"/><circle cx="-11" cy="-157" r="1.5"/></g>`;
+const RUMPF = `${strich("M-1-86V-97", PF.rand, 9)}${strich("M-1-86V-97", PF.haut, 6.6)}`
+  + flaeche("M-5.6-92Q-10.6-91.4-11.6-86L-10.6-68L-13.4-47Q0-44.4 14.6-47L11.8-68L13.4-86Q12-91.4 5-92Z", PF.jacke, 1.5) + `<path d="M-5.6-92L-1.4-71L5-92Z" fill="#fff"/><path d="M-1.4-90l-2.6 3.4l1.6 2l-1.8 8l2.8 5l3-5l-2-8l1.6-2z" fill="#c22a22"/>`
+  + strich("M-5.6-92L-8-83L-1.4-70L7.4-83L5-92M-1.4-70V-46M-10.4-56h5.6v5.6M10.6-56h-5.6v5.6", "#5c3f20", 1.3);
+
+/* Von hinten: Jacke ohne Kragen, Haare statt Gesicht */
+const RUECKEN = flaeche("M-5.6-92Q-10.6-91.4-11.6-86L-10.6-68L-13.4-47Q0-44.4 14.6-47L11.8-68L13.4-86Q12-91.4 5-92Z", PF.jacke, 1.5) + strich("M.6-60V-46", "#5c3f20", 1.3);
+const HINTERKOPF = flaeche(HAARE, "#f3f1ec", 1.5) + `<path d="M-16-110Q-14-94-9-90L-3-95L0-89L4-95L10-90Q15-96 17-110Z" fill="#f3f1ec" stroke="${PF.rand}" stroke-width="1.5"/><path d="M-19-112Q0-140 20-112L15-103H-15Z" fill="#f3f1ec"/>` + strich("M-10-122q3 8 1 15M2-126q2 9 0 19M12-121q0 7-3 13", "#c9c5ba", 1.8);
+
+/* Baut die ganze Figur. h: Name aus HALTUNG oder ein eigenes Objekt. */
+function profBild(h = "peilt") {
+  const o = typeof h === "string" ? HALTUNG[h] : h, k = o.koerper ? ` transform="${o.koerper}"` : "", n = o.hals ? ` transform="${o.hals}"` : "";
+  const arm = `<g class="arm">${profArm(o.arm, false, o.hand)}</g>`, arm2 = profArm(o.arm2, true, o.hand);
+  return `<g class="p"><g class="koerper"${k}>${o.vorn || !o.arm2 ? "" : arm2}<g class="bein1">${profBein(o.bein1 || STEH, 0)}</g><g class="bein2">${profBein(o.bein2 || STEH, 1)}</g>${o.ruecken ? RUECKEN : RUMPF}${o.arm2 ? "" : arm2}${o.vorn ? "" : arm}<g class="kopf"${n}>${o.ruecken ? HINTERKOPF : profKopf(o.gesicht || "freundlich")}</g>${o.vorn ? arm2 + arm : ""}</g></g>`;
+}
+return { HALTUNG, GESICHT, PF, strich, beinStellen, profKopf, profBild };
+})();
+const PROF = PROFFIGUR.profBild();
+/* Eine Figur, die schon im Bild steht, anders hinstellen. g: das Element, in das PROF gesetzt wurde. h: Name oder Objekt wie in HALTUNG */
+function profHaltung(g, h) { const p = g.querySelector(".p"), alt = p.querySelector(".ente"), da = alt?.style.opacity || alt?.getAttribute("opacity") || 0; p.outerHTML = PROFFIGUR.profBild(h); const neu = g.querySelector(".ente"); if (neu) neu.style.opacity = da; }
+/* Nur das Gesicht wechseln: freundlich, peilt, erschrocken, verlegen, stolz */
+function profGesicht(g, name) { g.querySelector(".gesicht").innerHTML = PROFFIGUR.GESICHT[name]; }
 
 const TANNE = `<rect x="98" y="205" width="16" height="40" fill="#7a4b2a"/>
 <path d="M50 212L106 130L162 212ZM62 165L106 90L150 165ZM76 118L106 45L136 118Z" fill="#2f7d46"/>`;
@@ -39,12 +113,17 @@ function bewege(e, bilder, ms, extra = {}) {
   if (ruhig) { Object.assign(e.style, letzter); return Promise.resolve(); }
   return e.animate(bilder, { duration: ms, fill: "forwards", easing: "ease-in-out", ...extra }).finished;
 }
+/* Beine laufen lassen, mit Knien. q sucht in der Figur. Ein Schritt dauert 260 ms. */
 function laufen(q, ms) {
   if (ruhig) return;
-  for (const [s, v] of [[".bein1", 1], [".bein2", -1]]) {
-    const b = q(s); b.style.transformOrigin = "0 -42px";
-    b.animate([{ transform: `rotate(${18 * v}deg)` }, { transform: `rotate(${-18 * v}deg)` }], { duration: 260, iterations: Math.round(ms / 520) * 2, direction: "alternate" });
-  }
+  const b = [q(".bein1"), q(".bein2")], t0 = performance.now(); if (!b[0] || !b[1]) return;
+  const nr = b[0].lauf = (b[0].lauf || 0) + 1;
+  requestAnimationFrame(function s(t) {
+    if (b[0].lauf !== nr) return;
+    const da = Math.max(t - t0, 0), rest = Math.min((ms - da) / 160, da / 120, 1);
+    b.forEach((e, n) => { const w = da / 260 * Math.PI + n * Math.PI, ober = 25 * Math.sin(w) * rest, knie = 38 * Math.max(Math.cos(w), 0) * rest; PROFFIGUR.beinStellen(e, da < ms ? [ober, ober - knie, (ober - knie) * .55] : [0, 0, 0], n); });
+    if (da < ms && b[0].isConnected) requestAnimationFrame(s);
+  });
 }
 
 const warte = ms => new Promise(f => setTimeout(f, ruhig ? 0 : ms));
@@ -70,10 +149,10 @@ async function szeneTeich(ziel, blase, fertig = () => {}) {
   if (alt()) return;
   sag("„Gleich passt es!“");
   await warte(1000); if (alt()) return;
-  q(".peilen").style.opacity = 0; blase.hidden = true;
+  q(".peilen").style.opacity = 0; blase.hidden = true; profHaltung(p, "erschrickt");
   await bewege(p, [{ transform: ort(535, 246) }, { transform: ort(565, 244, 14) }, { transform: ort(590, 400, 30) }], 650, { easing: "ease-in" });
   q(".tropfen").animate([{ opacity: 1, transform: "translateY(40px)" }, { opacity: 1, transform: "translateY(-25px)", offset: .5 }, { opacity: 0, transform: "translateY(40px)" }], 700);
-  q(".ente").style.opacity = 1;
+  profHaltung(p, "verlegen"); q(".ente").style.opacity = 1;
   await bewege(p, [{ transform: ort(590, 420) }, { transform: ort(590, 325) }], 900); if (alt()) return;
   sag("„Jetzt hätte es gepasst.“");
   await warte(1700); if (!alt()) fertig();
@@ -81,7 +160,7 @@ async function szeneTeich(ziel, blase, fertig = () => {}) {
 /* Nach dem Baum: Er steigt heraus, entschuldigt sich beim Baum, ein Ast wehrt sich. */
 async function szeneRettung(ziel, blase, spruch) {
   const q = buehne(ziel, "Professor Daumen steigt aus dem Teich, geht zum Baum und verbeugt sich. Ein Ast trifft ihn am Kopf."), p = q(".platz");
-  q(".ente").style.opacity = 1;
+  profHaltung(p, "steht"); q(".ente").style.opacity = 1;
   await bewege(p, [{ transform: ort(590, 325) }, { transform: ort(500, 248) }], 900);
   laufen(q, 1700);
   await bewege(p, [{ transform: ort(500, 248) }, { transform: ort(245, 248) }], 1700, { easing: "linear" });
@@ -131,22 +210,49 @@ async function szeneHuette(ziel, blase, fertig = () => {}) {
   const p = el("g", { class: "platz2", "stroke-linecap": "round", "stroke-linejoin": "round" }); p.innerHTML = `<g transform="scale(.335)">${PROF}</g>`; svg.append(p);
   const ganz = [0, 0, 720, 360], nah = [42, 233, 190, 95];
   const blick = u => svg.setAttribute("viewBox", ganz.map((v, i) => v + (nah[i] - v) * u).join(" "));
-  p.style.transform = ort(162, 320);
-  if (ruhig) { blick(1); p.style.transform = ort(162, 270, 180); sag("„Jetzt steht der Baum richtig.“"); return fertig(); }
+  p.style.transform = ort(162, 320); profHaltung(p, "steht");
+  if (ruhig) { blick(1); profHaltung(p, "kopfstand"); p.style.transform = ort(162, 270, 180); sag("„Jetzt steht der Baum richtig.“"); return fertig(); }
   blick(0); await warte(700); if (alt()) return;
   await new Promise(f => { const t0 = performance.now(); (function g(t) { const u = Math.min(Math.max((t - t0) / 1100, 0), 1); blick(u * u * (3 - 2 * u)); u < 1 && !alt() ? requestAnimationFrame(g) : f(); })(t0); });
   if (alt()) return;
   sag("„Der Baum steht auf dem Kopf.“"); await warte(1500); if (alt()) return;
-  sag("„Dann mache ich das auch.“"); await warte(800); if (alt()) return;
+  sag("„Dann mache ich das auch.“"); await warte(800); if (alt()) return; profHaltung(p, "kopfstand");
   await bewege(p, [{ transform: ort(162, 320) }, { transform: ort(177, 304, 90) }, { transform: ort(162, 270, 180) }], 900); if (alt()) return;
   sag("„Jetzt steht er richtig.“");
   await bewege(p, [{ transform: ort(162, 270, 180) }, { transform: ort(162, 270, 173) }, { transform: ort(162, 270, 187) }, { transform: ort(162, 270, 172) }, { transform: ort(162, 270, 180) }], 1300); if (alt()) return;
-  await bewege(p, [{ transform: ort(162, 270, 180) }, { transform: ort(192, 314, 270) }], 450, { easing: "ease-in" }); if (alt()) return;
+  await bewege(p, [{ transform: ort(162, 270, 180) }, { transform: ort(192, 314, 270) }], 450, { easing: "ease-in" }); if (alt()) return; profHaltung(p, "verlegen");
   sag("„Kurz stand er richtig.“"); await warte(1400); if (!alt()) fertig();
 }
 /* X-Figur, nach dem Teich: Er wollte die Breite abschwimmen. */
 function szeneSchwimmer(ziel, blase, spruch) {
   const q = buehne(ziel, "Professor Daumen steht bis zur Brust im Teich, eine Ente sitzt auf seinem Kopf.");
-  q(".platz").style.transform = ort(590, 325); q(".ente").style.opacity = 1;
+  q(".platz").style.transform = ort(590, 325); profHaltung(q(".platz"), "stolz"); q(".ente").style.opacity = 1;
   blase.textContent = spruch; blase.hidden = false;
 }
+
+/* ---------- Gast: Er schaut kurz vom Bildschirmrand herein ----------
+   profGast(antwort, { seite: "rechts" | "links", gesicht, satz })   antwort: das .antwort-Feld, in dem die Rückmeldung oder Hilfe schon steht.
+   Nur nach einer Antwort oder nach „Hilf mir“ aufrufen, nie während jemand rechnet. Ein satz gehört immer zur Aufgabe auf dieser Seite.
+   Ist neben dem Text genug Platz (PC), schaut er dort groß herein. Sonst (Handy) rückt der Text in der Antwort zur Seite.
+   Höchstens dreimal je Lektion. Er fängt keine Klicks ab, Vorleseprogramme überspringen ihn. */
+function profGast(antwort, { seite = "rechts", gesicht = "freundlich", satz = "" } = {}) {
+  const { profKopf, strich, PF } = PROFFIGUR; if (!profAn || profGast.da >= 3 || !antwort?.offsetWidth) return;
+  profGast.da++; document.querySelectorAll(".gast").forEach(e => e.remove());
+  const links = seite === "links", main = antwort.closest("main").getBoundingClientRect(), breit = document.documentElement.clientWidth, rand = links ? main.left : breit - main.right;
+  const gross = rand > 124, b = gross ? 116 : 66, h = b * 92 / 54;
+  if (!gross) { antwort.style[links ? "paddingLeft" : "paddingRight"] = "3.2rem"; antwort.style.minHeight = h + 8 + "px"; }
+  if (satz) (antwort.querySelector(".pfeil")?.previousElementSibling || antwort).insertAdjacentHTML("beforeend", `<span aria-hidden="true" style="display:block;margin-top:.5rem">Professor Daumen: ${satz}</span>`);
+  antwort.style.position = "relative";
+  const a = antwort.getBoundingClientRect(), g = document.createElement("div"); g.className = "gast"; g.setAttribute("aria-hidden", "true");
+  g.style.cssText = `position:absolute;top:${gross ? a.height - h : (a.height - h) / 2}px;${links ? "left" : "right"}:${links ? -a.left : a.right - breit}px;width:${b}px;height:${h}px;overflow:hidden;pointer-events:none;z-index:3`;
+  const finger = [-99, -93.4, -87.8, -82.2].map((y, i) => `M${[3.4, 1.6, 2, 4][i]} ${y}H14`).join("");
+  g.innerHTML = `<svg viewBox="-43 -168 54 92" width="${b}" height="${h}" style="display:block;${links ? "transform:scaleX(-1)" : ""}" stroke-linecap="round" stroke-linejoin="round"><g class="herein"><g transform="translate(1 1) rotate(-12 0 -92)">${profKopf(gesicht)}</g></g><g class="finger">${strich(finger, PF.rand, 6.6)}${strich(finger, PF.haut, 4.2)}</g></svg>`;
+  antwort.append(g);
+  const dauer = 2600 + satz.length * 55, kopf = g.querySelector(".herein"), hand = g.querySelector(".finger"), weg = () => g.remove();
+  if (ruhig) return void setTimeout(weg, dauer);
+  /* Erst die Finger, dann Haare, Nase und Augen. Zurück geht es umgekehrt. */
+  const x = n => ({ transform: `translateX(${n}px)` }), zeit = { duration: dauer + 1100, fill: "both", easing: "ease-in-out" }, t = ms => Math.min(ms / zeit.duration, 1);
+  hand.animate([{ ...x(16), offset: 0 }, { ...x(0), offset: t(250) }, { ...x(0), offset: 1 - t(200) }, { ...x(16), offset: 1 }], zeit);
+  kopf.animate([{ ...x(60), offset: 0 }, { ...x(60), offset: t(250) }, { ...x(-2), offset: t(700) }, { ...x(0), offset: t(850) }, { ...x(0), offset: 1 - t(600) }, { ...x(60), offset: 1 - t(200) }, { ...x(60), offset: 1 }], zeit).finished.then(weg, weg);
+}
+profGast.da = 0;
