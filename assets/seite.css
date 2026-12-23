@@ -182,3 +182,10 @@ p.logo+.pfad{padding-top:0}
 body .quellen a{padding-block:.3rem}
 .quellen summary{min-height:3rem;padding-top:.7rem;font-weight:700;cursor:pointer}
 @media print{.artikel h2{break-after:avoid}.artikel :is(table,figure,li){break-inside:avoid}}
+
+/* Kästchen mit der Jahrgangsstufe */
+.klassen{display:inline-flex;gap:.25rem;flex:none}
+.klassen b{display:grid;place-items:center;min-width:1.65rem;height:1.65rem;padding:0 .3rem;border:2px solid var(--land);border-radius:.35rem;color:var(--land);font-size:1rem;line-height:1}
+.klassen i{font-style:normal;margin-right:.2rem}
+.klassen-satz{margin-bottom:.9rem}
+.klassen .wort{padding:0 .5rem}
