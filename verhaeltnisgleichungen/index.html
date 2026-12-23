@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verhältnisgleichungen lösen einfach erklärt</title>
+<meta name="description" content="Verhältnisgleichungen verstehen: mit Farbe, die sofort zeigt, ob es stimmt. x finden, über Kreuz malnehmen, Gleichung aufstellen. Mit Übungen und Lösungen, kostenlos.">
+<link rel="canonical" href="https://mathe.herrseibert.de/verhaeltnisgleichungen/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Zwei Brüche sind gleich. Wie findet man die fehlende Zahl?">
+<meta property="og:description" content="Verhältnisgleichungen verstehen: mit Farbe, die sofort zeigt, ob es stimmt. x finden, über Kreuz malnehmen, Gleichung aufstellen. Mit Übungen und Lösungen, kostenlos.">
+<meta property="og:url" content="https://mathe.herrseibert.de/verhaeltnisgleichungen/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=5ae3ce39d3">
+<link rel="stylesheet" href="../assets/verhaeltnisgleichungen.css?v=7c2fea4ec5">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Das Unbekannte","item":"https://mathe.herrseibert.de/unbekannte/"},{"@type":"ListItem","position":3,"name":"Verhältnisgleichungen","item":"https://mathe.herrseibert.de/verhaeltnisgleichungen/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../unbekannte/">Das Unbekannte</a></li><li><a href="./" id="pfad-lektion">Verhältnisgleichungen</a></li><li aria-current="page" id="pfad-hier">Die Farbe</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Die Farbe" hidden>
+<article class="seite film" id="farbe-1" data-aufgabe>
+<h1>Zwei Brüche sind gleich. Wie findet man die fehlende Zahl?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="f1" class="nur-stab" role="img" aria-label="Zwei Eimer Farbe. Rezept: 2 Becher Blau und 5 Becher Gelb. Im neuen Eimer sind 10 Becher Gelb. Wie viel Blau dazukommt, stellst du ein."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Der Professor klebt an der falschen Farbe.<strong>Finde die richtige Mischung!</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Die ganze Wand soll so grün werden wie im Rezept: 2 Becher Blau, 5 Becher Gelb.</p>
+<p class="nur-stab">Der Professor hat neue Wandfarbe gemischt, aber sie ist nicht so grün wie im Rezept: 2 Becher Blau, 5 Becher Gelb. Üb es zuerst mit einem kleineren Eimer.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Gib so viel Blau in den neuen Eimer, dass beide Farben gleich aussehen.</p>
+<label class="regler nur-stab"><span class="neben">Becher Blau im neuen Eimer</span><input type="range" id="blau" min="1" max="10" step="1" value="1"></label>
+<p class="meldung nur-stab" id="blau-text" role="status"></p>
+</article>
+<article class="seite" id="farbe-2" data-aufgabe>
+<h2>Der Professor zählt dazu.</h2>
+<div class="rahmen"><svg id="f2" role="img" aria-label="Rezept: 2 Becher Blau, 5 Becher Gelb. Neuer Eimer: 10 Becher Gelb, beim Blau steht ein Fragezeichen."></svg></div>
+<p>Im Rezept sind 5 Becher Gelb, im neuen Eimer 10. Der Professor denkt: „Das sind 5 Becher mehr. Also nehme ich auch beim Blau 5 Becher mehr als im Rezept.“</p>
+<div id="a-plus"></div>
+
+</article>
+<article class="seite" id="farbe-3" data-aufgabe>
+<h2>Wie viel Blau passt zu 15 Bechern Gelb?</h2>
+<div class="rahmen"><svg id="f3" role="img" aria-label="Oben das Rezept: 2 Becher Blau und 5 Becher Gelb. Darunter die große Mischung: 15 Becher Gelb, beim Blau steht ein Fragezeichen."></svg></div>
+<p>Im Rezept sind 2 Becher Blau und 5 Becher Gelb. Die große Mischung soll genau dieselbe Farbe bekommen.</p>
+<div id="a-portion"></div>
+
+</article>
+<article class="seite" id="farbe-4" data-aufgabe>
+<h2>Blau zu Gelb: Das ist ein Verhältnis.</h2>
+<div class="rahmen"><svg id="f4" role="img" aria-label="Links Grün aus 2 Bechern Blau und 5 Bechern Gelb, Verhältnis 2 zu 5. Rechts Rosa aus 3 Bechern Rot und 4 Bechern Weiß, beim Verhältnis steht ein Fragezeichen."></svg></div>
+<p>Ein Verhältnis vergleicht zwei Mengen. Im Grün kommen 2 Becher Blau auf 5 Becher Gelb. Man schreibt <b class='nowrap'>2 : 5</b> und liest das hier „2 zu 5“. Als Bruch: <span class="bruch"><i>2</i><i>5</i></span>.</p>
+<p>Vorsicht: <span class="bruch"><i>2</i><i>5</i></span> heißt hier nicht „2 von 5 Bechern“. Es heißt: 2 Becher Blau auf 5 Becher Gelb.</p>
+<p>Jetzt Rosa: 3 Becher Rot und 4 Becher Weiß.</p>
+<div id="a-verh"></div>
+
+</article>
+<article class="seite" id="farbe-5">
+<h2>Zwei gleiche Verhältnisse</h2>
+<div class="rahmen"><svg id="f5" role="img" aria-label="Zwei Fünftel gleich sechs Fünfzehntel. Oben führt ein Pfeil mal 3 von 2 zu 6, unten einer mal 3 von 5 zu 15."></svg></div>
+<p>2 Becher Blau zu 5 Becher Gelb ist dieselbe Farbe wie 6 Becher Blau zu 15 Becher Gelb. Woher kommt die 3? Es sind 15 statt 5 Becher Gelb, und <span class='nowrap'>15 : 5 = 3.</span> Also ist alles 3‑mal so viel. Beide Verhältnisse sind gleich. So eine Gleichung heißt <b>Verhältnisgleichung</b>.</p>
+<div class="merke"><p>Nimm oben und unten mal dieselbe Zahl oder teile beide durch dieselbe Zahl. Dann bleibt das Verhältnis gleich.</p></div>
+<p>Oben und unten dasselbe dazuzählen ändert die Farbe: 2 + 5 = 7 und 5 + 5 = 10, aber 7 zu 10 war beim Professor viel zu blau.</p>
+</article>
+</section>
+
+<section data-titel="x finden" hidden>
+<article class="seite" id="x-1" data-aufgabe>
+<h2>Wie viel Rot gehört zu 12 Bechern Weiß?</h2>
+<div class="rahmen"><svg id="g1" role="img" aria-label="Drei Viertel gleich x Zwölftel. Oben Rot, unten Weiß."></svg></div>
+<p>Rosa ist 3 Becher Rot zu 4 Becher Weiß. Im großen Eimer sind 12 Becher Weiß. Es soll dasselbe Rosa werden. <b class="x">x</b> sind die Becher Rot im großen Eimer.</p>
+<div id="a-hoch"></div>
+
+</article>
+<article class="seite" id="x-2">
+<h2>So steht es im Heft: x steht oben</h2>
+<div class="rahmen"><svg id="g2" role="img" aria-label="x Löffel für 6 Tassen, gleich 12 Löffel für 4 Tassen."></svg></div>
+<p>Kakao, der immer gleich schmecken soll: 12 Löffel Kakao für 4 Tassen. x sind die Löffel für 6 Tassen.</p>
+<p class="kern">Der Bruchstrich heißt „geteilt“: <span class="bruch"><i><span class="x">x</span></i><i>6</i></span> ist dasselbe wie <span class='nowrap'>x : 6.</span></p>
+<p>Hinter dem Strich <b class="um" style="margin:0">|</b> steht, was du auf beiden Seiten der Gleichung tust.</p>
+<div class="tafel" id="heft-1"></div>
+</article>
+<article class="seite" id="x-3" data-aufgabe>
+<h2>Jetzt du: x steht oben</h2>
+<div class="rahmen"><svg id="g3" role="img" aria-label="x Löffel für 8 Pfannkuchen, gleich 9 Löffel für 6 Pfannkuchen."></svg></div>
+<p>Für 6 Pfannkuchen braucht man 9 Löffel Mehl. Du willst 8 Pfannkuchen backen, der Teig soll genauso werden. x sind die Löffel Mehl dafür.</p>
+<div id="a-oben"></div>
+
+</article>
+<article class="seite" id="x-4" data-aufgabe>
+<h2>Und wenn x unten steht?</h2>
+<div class="rahmen"><svg id="g4" role="img" aria-label="Fünfzehn durch x gleich drei Viertel. Oben Rot, unten Weiß."></svg></div>
+<p>Rosa ist 3 Becher Rot zu 4 Becher Weiß. Jetzt sind 15 Becher Rot im Eimer. Es soll dasselbe Rosa werden. x sind die Becher Weiß in diesem Eimer.</p>
+<p>Dieselbe Farbe kannst du auch andersherum nennen: erst Weiß, dann Rot. Dann steht x oben, und du kannst wie vorher rechnen.</p>
+<div id="a-dreh"></div>
+
+</article>
+</section>
+
+<section data-titel="Über Kreuz" hidden>
+<article class="seite" id="kreuz-1" data-aufgabe>
+<h2>Wie werden wir die Brüche los?</h2>
+<div class="rahmen"><svg id="k1" role="img" aria-label="Drei Viertel gleich neun Zwölftel."></svg></div>
+<p>Eine Gleichung bleibt richtig, wenn du auf beiden Seiten der Gleichung dasselbe tust. Und du weißt: Der Bruchstrich heißt „geteilt“.</p>
+<p class="kern">Nimm beide Seiten der Gleichung so mal, dass am Ende kein Bruch mehr dasteht. Du brauchst zwei Knöpfe.</p>
+<div class="griffe"><button type="button" id="mal-3">mal 3</button><button type="button" id="mal-1">mal 4</button><button type="button" id="mal-2">mal 12</button></div>
+<div id="kreuz-text" role="status"></div>
+
+</article>
+<article class="seite" id="kreuz-2">
+<h2>Über Kreuz malnehmen</h2>
+<div class="rahmen"><svg id="k2" role="img" aria-label="Links drei Viertel gleich neun Zwölftel, rechts a durch b gleich c durch d. Zwei Linien kreuzen sich: von a nach d und von b nach c. Darunter steht 3 mal 12 gleich 4 mal 9 und a mal d gleich b mal c."></svg></div>
+<p>Eben hast du beide Seiten der Gleichung <span class="bruch"><i>3</i><i>4</i></span> = <span class="bruch"><i>9</i><i>12</i></span> mal 4 und mal 12 genommen. Links wurde erst durch 4 geteilt, dann mal 4 genommen: Das hebt sich auf. Übrig bleibt <span class='nowrap'>3 · 12.</span> Rechts hebt sich genauso die 12 auf. Übrig bleibt <span class='nowrap'>4 · 9.</span></p>
+<p>Mit Buchstaben geht es genauso. Links hebt sich b auf, rechts d:</p>
+<div class="merke satz"><p><span class="bruch"><i><span class="t1">a</span></i><i><span class="t3">b</span></i></span> = <span class="bruch"><i><span class="t3">c</span></i><i><span class="t1">d</span></i></span></p><p><span class="t1">a · d</span> = <span class="t3">b · c</span></p></div>
+<p class="kern">Links oben mal rechts unten ist so viel wie links unten mal rechts oben.</p>
+<p>Unten darf nie 0 stehen, denn durch 0 kann man nicht teilen.</p>
+</article>
+<article class="seite" id="kreuz-3">
+<h2>So steht es im Heft: über Kreuz</h2>
+<div class="rahmen"><svg id="k3" role="img" aria-label="6 Zitronen für x Gläser, gleich 4 Zitronen für 10 Gläser."></svg></div>
+<p>Aus 4 Zitronen werden 10 Gläser Limo. Wie viele Gläser werden es mit 6 Zitronen, wenn die Limo gleich schmecken soll? Diese Zahl ist x. Über Kreuz geht es auch, wenn x unten steht.</p>
+<div class="tafel" id="heft-2"></div>
+</article>
+<article class="seite" id="kreuz-4" data-aufgabe>
+<h2>Jetzt du: über Kreuz</h2>
+<div class="rahmen"><svg id="k4" role="img" aria-label="9 Eier für x Waffeln, gleich 6 Eier für 8 Waffeln."></svg></div>
+<p>Aus 6 Eiern werden 8 Waffeln. Du hast 9 Eier und nimmst dasselbe Rezept. x sind die Waffeln, die daraus werden.</p>
+<div id="a-kreuz"></div>
+
+</article>
+</section>
+
+<section data-titel="Aufstellen" hidden>
+<article class="seite" id="text-1" data-aufgabe>
+<h2>Die Karte: Welche Gleichung passt?</h2>
+<div class="rahmen"><svg id="t1" role="img" aria-label="Wanderkarte mit zwei Wegen. Weg zum See: 4 Zentimeter auf der Karte, 6 Kilometer in echt. Weg zur Burg: x Zentimeter auf der Karte, 15 Kilometer in echt."></svg></div>
+<p>Eine Wanderkarte ist verkleinert, und zwar überall gleich stark. Der Weg zum See ist auf der Karte 4 cm lang, in echt 6 km. Der Weg zur Burg ist in echt 15 km lang. Auf der Karte ist er x cm lang.</p>
+<p>Überleg bei jeder Zahl: Sind das cm auf der Karte oder km in echt?</p>
+<div id="a-karte"></div>
+
+</article>
+<article class="seite" id="text-2" data-aufgabe>
+<h2>Wie lang ist der Weg zur Burg auf der Karte?</h2>
+<div class="rahmen"><svg id="t2" role="img" aria-label="Wanderkarte mit zwei Wegen. Weg zum See: 4 Zentimeter auf der Karte, 6 Kilometer in echt. Weg zur Burg: x Zentimeter auf der Karte, 15 Kilometer in echt."></svg></div>
+<p>Der Weg zum See ist auf der Karte 4 cm lang, in echt 6 km. Der Weg zur Burg ist in echt 15 km lang. Die Karte ist überall gleich stark verkleinert.</p>
+<p class="kern"><span class="bruch"><i>4</i><i>6</i></span> = <span class="bruch"><i><span class="x">x</span></i><i>15</i></span></p>
+<div id="a-weg"></div>
+
+</article>
+<article class="seite" id="text-3" data-aufgabe>
+<h2>Zwei Dreiecke mit derselben Form</h2>
+<div class="rahmen"><svg id="t3" role="img" aria-label="Zwei Dreiecke mit derselben Form. Das orange ist unten 10 Zentimeter lang und rechts 6 Zentimeter hoch. Das blaue ist unten 15 Zentimeter lang, rechts steht x."></svg></div>
+<p>Das blaue Dreieck ist das orange, nur vergrößert. Die Form ist genau gleich geblieben. Unten liegt die Grundseite, rechts steht die Höhe.</p>
+<p>Das Verhältnis Höhe zu Grundseite ist in beiden Dreiecken gleich. x ist die Höhe vom blauen Dreieck.</p>
+<div id="a-dreieck"></div>
+
+</article>
+<article class="seite" id="text-4" data-aufgabe>
+<h2>Vom großen Eimer zum kleinen</h2>
+<div class="rahmen"><svg id="t4" role="img" aria-label="Großer Eimer: 12 Becher Rot, 20 Becher Weiß. Kleiner Eimer: 5 Becher Weiß, beim Rot steht ein Fragezeichen."></svg></div>
+<p>Der große Eimer Rosa ist fertig gemischt: 12 Becher Rot und 20 Becher Weiß. Du willst einen kleinen Eimer mit derselben Farbe. Darin sind 5 Becher Weiß. Du kannst über Kreuz rechnen oder oben und unten durch dieselbe Zahl teilen.</p>
+<div id="a-zurueck"></div>
+
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Rezept: 10 Löffel Zucker für 15 Muffins. Gesucht: x Löffel für 24 Muffins."></svg></div>
+<p>Für 15 Muffins braucht man 10 Löffel Zucker. Der Professor will 24 Muffins backen, die genauso süß sind. x sind die Löffel Zucker, die er dafür braucht.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie viel Zucker braucht er wirklich?</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Rezept: 10 Löffel Zucker für 15 Muffins. Gesucht: x Löffel für 24 Muffins."></svg></div>
+<p>Für 15 Muffins braucht man 10 Löffel Zucker. Der Professor hat für 24 Muffins 36 Löffel ausgerechnet. Das ist falsch, die Muffins wären viel zu süß. Rechne du es richtig.</p>
+<div id="a-erwisch"></div>
+
+</article>
+<article class="seite" id="wand" data-aufgabe>
+<h2>Jetzt die Farbe für die ganze Wand</h2>
+<div class="rahmen"><svg id="w1" role="img" aria-label="Rezept: 2 Becher Blau, 5 Becher Gelb. Neuer Eimer: 20 Becher Gelb, beim Blau steht ein Fragezeichen."></svg></div>
+<p>Das Rezept ist 2 Becher Blau zu 5 Becher Gelb. Im neuen Eimer sind 20 Becher Gelb. Der Professor hat 17 Becher Blau genommen. Das war viel zu viel.</p>
+<p>Dann hat er sich an die nasse Wand gelehnt. Darum klebt er fest. Wir streichen neu, sobald die Farbe stimmt.</p>
+<div id="a-wand"></div>
+
+</article>
+<article class="seite" id="ende">
+<h2>Geschafft. Die Farbe stimmt.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p class="kern">Gleiche Dinge an gleiche Stellen, dann über Kreuz malnehmen.</p>
+<div class="merke satz"><p><span class="bruch"><i>a</i><i>b</i></span> = <span class="bruch"><i>c</i><i>d</i></span></p><p><span class="t1">a · d</span> = <span class="t3">b · c</span></p></div>
+<p>Solche Gleichungen brauchst du auch hier: <a href="../strahlensaetze/">Wie hoch ist der Baum?</a></p>
+<p class="neben"><a href="../unbekannte/">Zurück zu Das Unbekannte</a></p>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=c06166b1de"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/verhaeltnisgleichungen.js?v=b4a8f6bed1"></script>
+</body>
+</html>

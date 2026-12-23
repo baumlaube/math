@@ -1,0 +1,17 @@
+/* Lektion Verhältnisgleichungen. x lila, Handgriffe und Pfeile orange, wie bei den Gleichungen. */
+.hell{--text:#24221f;--papier:#fff;--z:#8a1660;--gross:#1259a8;--klein:#b84a00;--linie:#d9d2c5;--leise:#625d55}
+.x{color:var(--z)}
+.um{color:var(--klein);margin-left:1.2rem;white-space:nowrap}
+.heft b,.nowrap{white-space:nowrap}
+.auswahl .bruch{margin:.1rem .1rem}
+.merke .bruch{margin:.2rem 0}
+/* Erste Seite: Unten stehen die Eimer, die Knöpfe kommen an den oberen Rand */
+#farbe-1 .pfeil{top:.4rem;right:.4rem}
+#farbe-1 .pfeil.nur-film:not(.bereit){top:.4rem;bottom:auto;left:.4rem;right:auto}
+.griffe{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.6rem 0}
+.griffe button{line-height:1.25;padding:.45rem .5rem}
+.griffe .war{border-color:var(--gut)}
+/* Die Tafel steht unter dem Bild, das Endbild bleibt frei */
+#farbe-1 .zwischen{position:static;background:#1c1a17}
+#farbe-1 .zwischen strong{margin:.2rem 0}
+#zeilen .bruch{margin:.1rem 0}
