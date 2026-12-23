@@ -1,0 +1,12 @@
+/* Lektion Potenzen. Farben durchgehend: Grundzahl orange, Hochzahl blau, Gesuchtes lila. */
+sub,sup{font-size:.66em;line-height:0}
+/* Regel in der Rückmeldung: so groß wie ein Merksatz */
+.regel{display:block;font-size:1.6rem;font-weight:700;line-height:1.5;text-align:center;margin:.3rem 0}
+.aufgabe+.aufgabe,[id^="a-"]+[id^="a-"]{margin-top:0}
+/* Im Film liegt unten der Boden: „Überspringen“ kommt an die Wand */
+#papier-1 .pfeil:not(.nur-film){top:.4rem}
+#papier-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
+/* Nach dem Film bleibt das Schlussbild sichtbar, die Tafel steht darunter */
+#papier-1 .zwischen{position:static}
+#ueb-gegeben:empty{display:none}
+#schaetzung:empty{display:none}
