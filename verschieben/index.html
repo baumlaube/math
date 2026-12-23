@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verschieben: Parallelverschiebung einfach erklärt</title>
+<meta name="description" content="Verschieben einfach erklärt: Verschiebungspfeil, Figuren auf Kästchen und mit Geodreieck und Zirkel verschieben, den Pfeil finden, mit Koordinaten rechnen. Mit Übungen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/verschieben/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Verschieben: Wie weit muss jeder Teil vom Tisch wandern?">
+<meta property="og:description" content="Verschieben einfach erklärt: Verschiebungspfeil, Figuren auf Kästchen und mit Geodreieck und Zirkel verschieben, den Pfeil finden, mit Koordinaten rechnen. Mit Übungen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/verschieben/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/verschieben.jpg?v=f07935ca">
+<meta property="og:image:alt" content="Wie weit muss jeder Teil vom Tisch wandern? Szene mit Professor Daumen aus der Lektion Verschieben.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=54e3ff1db2">
+<link rel="stylesheet" href="../assets/verschieben.css?v=604265b07c">
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Verschieben","alternateName":"Wie weit muss jeder Teil vom Tisch wandern?","description":"Verschieben einfach erklärt: Verschiebungspfeil, Figuren auf Kästchen und mit Geodreieck und Zirkel verschieben, den Pfeil finden, mit Koordinaten rechnen. Mit Übungen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/verschieben/","image":"https://mathe.herrseibert.de/assets/teilen/verschieben.jpg?v=f07935ca","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT45M","about":{"@type":"Thing","name":"Verschieben"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 7","typicalAgeRange":"12-13"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Verschieben</a></li><li aria-current="page" id="pfad-hier">Der Tisch</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Der Tisch" hidden>
+<article class="seite film film3d-seite" id="tisch-1" data-aufgabe>
+<h1>Wie weit muss jeder Teil vom Tisch wandern?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="d1" class="nur-stab" role="img" aria-label="Ein Tisch aus einem Brett und zwei Stützen A und B steht halb im Regen. Rechts ist ein Dach. Drei lila Pfeile zeigen, wie weit Stütze A, Stütze B und das Brett wandern sollen."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Der Professor hat nur Stütze A verschoben. Das Brett ist gekippt, und sein Buch liegt in der Pfütze.<strong>Wie weit muss jeder Teil vom Tisch wandern?</strong>Gleich findest du es heraus.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Der Tisch steht halb im Regen. Professor Daumen will ihn unter das Dach schieben.</p>
+<p class="nur-stab">Der Tisch ist ein Brett auf zwei Stützen, A und B. Er steht halb im Regen. Der Professor hat nur Stütze A verschoben, da ist das Brett gekippt. Jetzt steht alles wieder am Anfang. Gemessen wird in Fliesen, das sind die Platten am Boden.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Stütze A wandert 3 Fliesen nach rechts. Stell die beiden anderen Teile so ein, dass der Tisch danach genauso dasteht wie vorher.</p>
+<div class="nur-stab" id="a-tisch"><label class="regler"><span>Stütze B wandert: <span class="wert" id="wert-b">0 Fliesen</span></span><input type="range" id="weg-b" min="0" max="4" step="1" value="0"></label>
+<label class="regler"><span>Das Brett wandert: <span class="wert" id="wert-br">0 Fliesen</span></span><input type="range" id="weg-br" min="0" max="4" step="1" value="0"></label>
+<div class="knoepfe"><button type="button" class="haupt" id="tisch-los">Tisch schieben</button></div>
+<div class="antwort" id="tisch-text" role="status"></div></div>
+</article>
+</section>
+
+<section data-titel="Verschieben" hidden>
+<article class="seite" id="weg-1" data-aufgabe>
+<h2>Wie bewegt sich ein Dreieck beim Verschieben?</h2>
+<div class="rahmen"><svg id="b-weg" role="group" aria-label="Ein blaues Dreieck A B C links unten. Weiter rechts oben liegt ein gestrichelter Umriss."></svg></div>
+<div id="a-weg"></div>
+</article>
+<article class="seite" id="pfeil-1" data-aufgabe>
+<h2>Was sagt der Verschiebungspfeil?</h2>
+<div class="rahmen"><svg id="b-pfeil" role="group" aria-label="Karopapier mit dem Punkt A und einem Pfeil, der 3 Kästchen nach rechts und 2 nach oben zeigt."></svg></div>
+<div id="a-pfeil"></div>
+</article>
+<article class="seite" id="anfang-1" data-aufgabe>
+<h2>Muss der Pfeil an der Figur anfangen?</h2>
+<div class="rahmen"><svg id="b-anfang" role="group" aria-label="Karopapier. Ein blaues Dreieck wurde nach Orange verschoben, ein lila Pfeil zeigt den Weg. Dazu fünf schwarze Pfeile mit Nummern."></svg></div>
+<p>Das blaue Dreieck wurde verschoben und liegt jetzt dort, wo das orange ist. Der lila Pfeil zeigt den Weg von A nach A′.</p>
+<div id="a-anfang"></div>
+</article>
+</section>
+
+<section data-titel="Zeichnen" hidden>
+<article class="seite" id="kasten-1" data-aufgabe>
+<h2>Wie verschiebst du eine Figur auf Kästchen?</h2>
+<div class="rahmen"><svg id="b-kasten" role="group" aria-label="Karopapier mit einem blauen Viereck P Q R S und einem lila Pfeil: 5 nach links, 1 nach oben."></svg></div>
+<div id="a-kasten"></div>
+</article>
+<article class="seite" id="geo-1" data-aufgabe>
+<h2>Und wenn keine Kästchen da sind?</h2>
+<div class="rahmen"><svg id="b-geo" role="group" aria-label="Weißes Papier mit dem Punkt A und einem schrägen lila Pfeil."></svg></div>
+<p>A soll um den lila Pfeil verschoben werden. Du brauchst Geodreieck und Zirkel. Sieh dir erst alle fünf Schritte an, danach bist du dran.</p>
+<div id="a-geo"></div>
+<p>Passt keine Linie vom Geodreieck auf den Pfeil? Dann leg die lange Kante an den Pfeil und ein Lineal an eine andere Seite vom Geodreieck. Schieb das Geodreieck am Lineal entlang, bis die lange Kante durch A geht.</p>
+<p class="neben">Parallelen zeichnen noch mal üben: <a href="../parallel/#durch-1">Parallele durch einen Punkt</a></p>
+</article>
+<article class="seite" id="heft-1">
+<h2>So steht es im Heft: Punkt verschieben</h2>
+<div class="rahmen"><svg id="b-heft" role="group" aria-label="Zeichnung: der Punkt A und ein lila Pfeil. Linie, Bogen und A′ kommen Schritt für Schritt dazu."></svg></div>
+<p class="kern">Gegeben: der Punkt A und der lila Pfeil.</p>
+<div class="knoepfe"><button type="button" id="heft-mehr">Schritt 1 zeigen</button></div>
+<div class="tafel" id="heft"></div>
+<p>∥ heißt „ist parallel zu“. Zeichne es auf Papier nach.</p>
+<p>Kontrolle: Miss den Pfeil und die Strecke von A bis A′. Beide müssen gleich lang sein.</p>
+</article>
+<article class="seite" id="punkt-1" data-aufgabe>
+<h2>Jetzt du: Verschieb den Punkt P</h2>
+<div class="rahmen"><svg id="b-punkt" role="group" aria-label="Weißes Papier mit dem Punkt P und einem lila Pfeil, der nach links oben zeigt."></svg></div>
+<div id="a-punkt"></div>
+</article>
+<article class="seite" id="dreieck-1" data-aufgabe>
+<h2>Wie verschiebst du ein ganzes Dreieck?</h2>
+<div class="rahmen"><svg id="b-dreieck" role="group" aria-label="Weißes Papier mit einem blauen Dreieck A B C und einem lila Pfeil nach rechts oben."></svg></div>
+<div id="a-dreieck"></div>
+</article>
+</section>
+
+<section data-titel="Was bleibt gleich?" hidden>
+<article class="seite" id="bleibt-1" data-aufgabe>
+<h2>Was bleibt gleich, wenn sich alles bewegt?</h2>
+<div class="rahmen"><svg id="b-bleibt" role="group" aria-label="Ein blaues Dreieck A B C und das verschobene orange Dreieck A′ B′ C′. In beiden zeigt ein Pfeil den Umlaufsinn."></svg></div>
+<p>Blau ist das Dreieck vor dem Verschieben, orange danach. Die kleinen Pfeile zeigen den <b>Umlaufsinn</b>: Wie herum gehst du, wenn du von A über B nach C läufst?</p>
+<div id="a-bleibt"></div>
+</article>
+<article class="seite" id="laenge-1" data-aufgabe>
+<h2>Wie weit ist B gewandert?</h2>
+<div class="rahmen"><svg id="b-laenge" role="group" aria-label="Skizze: ein blaues Dreieck A B C und das verschobene orange Dreieck A′ B′ C′."></svg></div>
+<p>Das Dreieck ABC wurde verschoben. Danach liegt es dort, wo das orange ist. Das Bild ist nur eine Skizze.</p>
+<div id="a-laenge-1"></div>
+<div id="a-laenge-2"></div>
+</article>
+<article class="seite" id="vergleich-1" data-aufgabe>
+<h2>Verschoben, gedreht oder gespiegelt?</h2>
+<div class="rahmen"><svg id="b-vergleich" role="group" aria-label="Drei Bilder mit Nummern. In jedem liegt ein blaues F und ein oranges F."></svg></div>
+<div id="a-vergleich"></div>
+<div class="merke" id="vergleich-tafel" hidden><table><tr><th></th><th>Verschieben</th><th>Drehen</th><th>Spiegeln</th></tr>
+<tr><th>Längen, Winkel, Fläche gleich?</th><td>ja</td><td>ja</td><td>ja</td></tr>
+<tr><th>Umlaufsinn gleich?</th><td>ja</td><td>ja</td><td>nein</td></tr>
+<tr><th>Zeigen alle Seiten noch in dieselbe Richtung?</th><td>ja</td><td>nein</td><td>nein</td></tr></table></div>
+<p class="neben">Mehr zum Drehen: <a href="../drehen/">Um welche Stelle dreht sich die Schranke?</a><br>Mehr zum Spiegeln: <a href="../spiegeln/">Wo steht dein Spiegelbild?</a></p>
+</article>
+</section>
+
+<section data-titel="Pfeil finden" hidden>
+<article class="seite" id="finden-1" data-aufgabe>
+<h2>Um welchen Pfeil wurde verschoben?</h2>
+<div class="rahmen"><svg id="b-finden" role="group" aria-label="Karopapier mit einem blauen Dreieck A B C und dem verschobenen orangen Dreieck ohne Buchstaben."></svg></div>
+<div id="a-finden"></div>
+</article>
+<article class="seite" id="rueck-1" data-aufgabe>
+<h2>Wo lag das Dreieck vorher?</h2>
+<div class="rahmen"><svg id="b-rueck" role="group" aria-label="Karopapier mit einem orangen Dreieck P′ Q′ R′ und einem lila Pfeil: 4 nach rechts, 1 nach oben."></svg></div>
+<div id="a-rueck"></div>
+</article>
+</section>
+
+<section data-titel="Koordinaten" hidden>
+<article class="seite" id="spalte-1" data-aufgabe>
+<h2>Wie schreibt man einen Pfeil kurz auf?</h2>
+<div class="rahmen"><svg id="b-spalte" role="group" aria-label="Karopapier mit einem lila Pfeil, daneben 3 über 2 in Klammern, und einem orangen Pfeil mit Fragezeichen."></svg></div>
+<p>Der lila Pfeil geht 3 nach rechts und 2 nach oben. Kurz: <span data-spalte="3 2"></span>. Oben steht der Weg nach rechts oder links, unten der Weg nach oben oder unten.</p>
+<p>Geht es nach links oder nach unten, steht ein <b>Minus</b> davor.</p>
+<div id="a-spalte"></div>
+<p class="neben">Das sind die <b>Koordinaten</b> vom Pfeil. Für solche Pfeile gibt es auch das Wort Vektor. Damit rechnest du in <a href="../vektoren/">Vektoren</a>.</p>
+</article>
+<article class="seite" id="koord-1" data-aufgabe>
+<h2>Wo liegt der Punkt nach dem Verschieben?</h2>
+<div class="rahmen"><svg id="b-koord" role="group" aria-label="Koordinatensystem mit dem Punkt P bei minus 3, 1."></svg></div>
+<div id="a-koord"></div>
+<p class="neben">Beim Pfeil: obere Zahl = rechts oder links, untere Zahl = hoch oder runter. Minus heißt links oder runter.</p>
+<p class="neben">Punkte ablesen: <a href="../koordinaten/">Koordinaten</a></p>
+</article>
+<article class="seite" id="rechnen-1" data-aufgabe>
+<h2>Wie geht es ohne Kästchen?</h2>
+<div class="rahmen"><svg id="b-rechnen" role="group" aria-label="Skizze: ein Punkt, ein Pfeil und der gesuchte Bildpunkt."></svg></div>
+<p>Beispiel: E(20 | 5) wird um den Pfeil <span data-spalte="4 -2"></span> verschoben. Rechne erste Zahl plus obere Zahl: 20 + 4 = 24. Dann zweite Zahl und untere Zahl: 5 − 2 = 3. Also E′(24 | 3).</p>
+<div id="a-rechnen-1"></div>
+<div id="a-rechnen-2"></div>
+<p class="neben">Beim Pfeil: obere Zahl = rechts oder links, untere Zahl = hoch oder runter. Minus heißt links oder runter.</p>
+<div class="merke" id="rechnen-merke" hidden><p>Bildpunkt = Punkt + Pfeil</p><p class="klein2">Beim Punkt L: −2 − 3 = −5 und −1 + 4 = 3. Erste Zahl mit der oberen Zahl, zweite Zahl mit der unteren.</p></div>
+</article>
+<article class="seite" id="zurueck-1" data-aufgabe>
+<h2>Du weißt, wo der Punkt nach dem Verschieben liegt. Wo lag er vorher?</h2>
+<div class="rahmen"><svg id="b-zurueck" role="group" aria-label="Skizze: ein Bildpunkt, ein Pfeil und der gesuchte Punkt davor."></svg></div>
+<div id="a-zurueck-1"></div>
+<div id="a-zurueck-2"></div>
+<p class="neben">Beim Pfeil: obere Zahl = rechts oder links, untere Zahl = hoch oder runter. Minus heißt links oder runter.</p>
+</article>
+</section>
+
+<section data-titel="Zweimal und Muster" hidden>
+<article class="seite" id="zwei-1" data-aufgabe>
+<h2>Zweimal verschieben: Wo kommst du an?</h2>
+<div class="rahmen"><svg id="b-zwei" role="group" aria-label="Karopapier mit einem blauen Dreieck und einem ersten Pfeil: 5 nach rechts, 1 nach oben."></svg></div>
+<div id="a-zwei"></div>
+</article>
+<article class="seite" id="band-1" data-aufgabe>
+<h2>Wie weit musst du schieben, bis das Muster wieder passt?</h2>
+<div class="rahmen"><svg id="b-band" role="group" aria-label="Ein Bandmuster aus vollen Dreiecken mit der Spitze oben und hellen Dreiecken mit der Spitze unten."></svg></div>
+<div id="a-band"></div>
+</article>
+<article class="seite" id="parkett-1" data-aufgabe>
+<h2>Wohin schiebst du das Dreieck, damit viele solche Steine ohne Lücke passen?</h2>
+<div class="rahmen"><svg id="b-parkett" role="group" aria-label="Ein blaues Rechteck, aus dem links ein oranges Dreieck herausgeschnitten ist."></svg></div>
+<div id="a-parkett"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s1" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-spalte" hidden>Beim Pfeil: obere Zahl = rechts oder links, untere Zahl = hoch oder runter. Minus heißt links oder runter.</p>
+<p class="neben" id="ueb-stand" role="status">Dein Ziel: 3 richtige Aufgaben.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="b-erwisch" role="group" aria-label="Koordinatensystem mit dem blauen Dreieck A B C und dem orangen Dreieck vom Professor. Das orange Dreieck ist schmaler. Der lila Pfeil zeigt 4 nach rechts und 1 nach unten."></svg></div>
+<p>Der Professor soll das blaue Dreieck um den lila Pfeil verschieben. Orange ist, was er gezeichnet hat. Es ist falsch. Unten steht, wie er gerechnet hat.</p>
+<p class="kern">Welche Zeile passt nicht zum Pfeil? Tipp sie an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Wo liegt das Buch nach dem Verschieben?</h2>
+<div class="rahmen mit-ecke"><svg id="b-ende" role="img" aria-label="Seitenansicht mit Zahlen am Rand. Ein Tisch steht unter einem gelben Schirm. Der Schirm hat ein Loch, dort tropft es genau auf das Buch bei K(2|1). Rechts ist eine Bühne, eine Stufe höher."></svg></div>
+<p>Der Professor hat jetzt einen Schirm. Der Schirm hat ein Loch, und es tropft genau auf das Buch bei K(2|1). Also schiebt er alles auf die Bühne.</p>
+<div id="a-ende"></div>
+<p class="neben">Beim Pfeil: obere Zahl = rechts oder links, untere Zahl = hoch oder runter. Minus heißt links oder runter.</p>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<div id="ende-danach" hidden>
+<p class="kern">Geschafft. Wenn alles gleich weit in dieselbe Richtung wandert, ändert sich nur der Platz.</p>
+<ul>
+<li><b>Verschiebungspfeil:</b> Er sagt, wie weit und wohin. Wo er anfängt, ist egal.</li>
+<li><b>Gleich bleiben:</b> Längen, Winkel, Fläche, Umlaufsinn und die Richtung der Seiten.</li>
+<li><b>Zeichnen:</b> jede Ecke einzeln, Richtung mit dem Geodreieck, Länge mit dem Zirkel.</li>
+<li><b>Pfeil finden:</b> von einer Ecke zu ihrer Bildecke, nicht über die Lücke.</li>
+<li><b>Koordinaten:</b> Punkt + Pfeil = Bildpunkt. Rückwärts in die Gegenrichtung.</li>
+</ul>
+<p class="neben">Zum Weiterlesen: <a href="../drehen/">Drehen</a> · <a href="../spiegeln/">Spiegeln</a> · <a href="../vektoren/">Vektoren</a> · <a href="../parallel/">Senkrecht und parallel</a> · <a href="../koordinaten/">Koordinaten</a></p>
+<!-- weiter --><p><strong>Darauf baut auf:</strong> <a href="../vektoren/">Vektoren</a></p><!-- /weiter -->
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</div>
+</article>
+</section>
+
+<!-- fragen --><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Was ist eine Parallelverschiebung?</h3>
+<p>Jeder Punkt der Figur wandert gleich weit in dieselbe Richtung. Wie weit und wohin, zeigt der Verschiebungspfeil. <a href="#weg-1">Schritt für Schritt</a></p>
+<h3>Wie verschiebe ich einen Punkt mit Geodreieck und Zirkel?</h3>
+<p>Zeichne durch den Punkt eine Linie parallel zum Pfeil. Trage darauf mit dem Zirkel die Länge vom Pfeil in Pfeilrichtung ab. <a href="#geo-1">Schritt für Schritt</a></p>
+<h3>Was bleibt beim Verschieben gleich?</h3>
+<p>Längen, Winkel, Flächeninhalt und Umlaufsinn. Auch die Richtung der Seiten bleibt gleich. <a href="#bleibt-1">Schritt für Schritt</a></p>
+<h3>Wie finde ich den Verschiebungspfeil?</h3>
+<p>Such eine Ecke und ihre Bildecke. Der Pfeil geht von der Ecke zur Bildecke. <a href="#finden-1">Schritt für Schritt</a></p>
+<h3>Wie berechne ich den Bildpunkt mit Koordinaten?</h3>
+<p>Rechne den x-Wert plus die obere Zahl vom Pfeil und den y-Wert plus die untere Zahl. <a href="#rechnen-1">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=737c4bae85"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=0f0b8c5f64"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/verschieben.js?v=4913e43f5a"></script>
+</body>
+</html>

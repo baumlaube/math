@@ -1,0 +1,58 @@
+/* Lektion Verschieben. Baustelle wie in drehen.css, Zahlenfeld wie in vektoren.css */
+.t-h{fill:var(--gut)!important}
+.schritt{display:block;font-size:1rem;font-weight:600;color:var(--leise)}
+.baustelle>p:first-child{margin-bottom:.5rem}
+.baustelle .knoepfe{margin:.7rem 0 0;align-items:center}
+.baustelle .werk .regler{margin:.2rem 0}
+.baustelle .werk .knoepfe{margin:.3rem 0 0}
+.baustelle button.vor{flex-direction:row-reverse}
+.baustelle button:disabled{opacity:.4;cursor:default}
+.baustelle button:has(.symbol){display:inline-flex;align-items:center;justify-content:center;gap:.45rem}
+.baustelle .zur,.baustelle .noch{width:2.75rem;padding:.3rem}
+.baustelle .schluss:empty{display:none}
+button.naechste{margin-top:.6rem;width:fit-content}
+.wert{font-variant-numeric:tabular-nums;font-weight:700}
+.steuer{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.3rem 0 .6rem}
+.steuer button{min-width:3rem;font-size:1.3rem;font-weight:700;padding:.2rem}
+svg .griff{cursor:grab;touch-action:none}
+svg.tippbar{cursor:pointer;touch-action:manipulation}
+svg .ziel:focus{outline:none}
+svg .ziel:focus-visible{stroke:var(--z);stroke-width:6}
+@media (prefers-reduced-motion:no-preference){svg .winkt{animation:winkt 1s ease-in-out infinite alternate}@keyframes winkt{from{stroke-width:4}to{stroke-width:11}}}
+.zeile2{display:grid;gap:.4rem;padding:.7rem 0;border-top:1px solid var(--linie)}
+.zeile2>span{display:flex;flex-wrap:wrap;gap:.5rem}
+.zeile2 b{font-weight:600}
+.zeile2.fertig2 button{opacity:.45;cursor:default}
+.zeile2.fertig2 .gewaehlt{opacity:1;border-color:var(--gut);background:var(--gutbg);font-weight:700}
+.merke .klein2{font-size:1.125rem;font-weight:400;margin-top:.4rem}
+.zwischen p{max-width:26rem}
+#d1,#b-ende,#film-bild svg{--papier:#fff}
+#ueben .rahmen{display:block}
+#ueben .rahmen>.pfeil{margin:.3rem .4rem .4rem auto}
+#ueben .rahmen>.pfeil:not(.bereit){display:none}
+#tisch-1:not(.film) .ecke,#ende .ecke{left:auto!important;right:.3rem!important}
+/* Spaltenvektor: zwei Zahlen übereinander in runden Klammern */
+.spalte{display:inline-grid;grid-template-rows:auto auto;justify-items:center;vertical-align:middle;padding:.05em .45em;line-height:1.15;font-weight:700;white-space:nowrap;border-inline:2px solid;border-radius:.6em/50%;margin:.12em .1em}
+.spalte i{font-style:normal}
+/* Eingabe: Spalte mit zwei Feldern übereinander, Punkt mit zwei Feldern nebeneinander, Minus-Taste */
+.eingabe.vektor{align-items:center}
+.vfeld{display:inline-flex;align-items:center;gap:.4rem;font-size:1.3rem;font-weight:700;flex-basis:100%}
+.vfeld .paar{display:inline-grid;gap:.4rem;padding:.35rem .7rem;border-inline:3px solid;border-radius:1.1rem/50%}
+.vfeld .reihe{display:inline-flex;align-items:center;gap:.3rem}
+.eingabe.vektor input{width:4.8rem;text-align:center;font-weight:400}
+.eingabe .minus{min-width:3.2rem;font-size:1.35rem;font-weight:700;line-height:1}
+.eingabe.einzeln input{width:5.5rem}
+.geloest .minus{display:none}
+button.hilfe{display:inline-flex;align-items:center;gap:.45rem}
+.eingabe.vektor .vfeld{flex-wrap:wrap}.vfeld .reihe{white-space:nowrap}
+.eingabe.vektor .vfeld .minus{min-width:0;margin-left:auto;font-size:1rem;font-weight:400;padding:.3rem .7rem;border-style:dashed}
+#heft li.dran{background:var(--gutbg)}
+#ueb-gegeben{font-size:1.2rem}#ueb-gegeben:empty{display:none}
+.ohne-prof .prof-figur,.ohne-prof #blase-ende{display:none}
+#vergleich-tafel{overflow-x:auto;font-size:1rem;font-weight:400;padding:.6rem}
+#vergleich-tafel table{border-collapse:collapse;width:100%}
+#vergleich-tafel th,#vergleich-tafel td{padding:.4rem .3rem;text-align:center;border-top:1px solid var(--linie)}
+#vergleich-tafel tr:first-child th{border-top:0}
+#vergleich-tafel th:first-child{text-align:left}
+#vergleich-tafel td{font-weight:700}
+@media (max-width:560px){#vergleich-tafel tr:first-child th{font-size:.95rem}}
