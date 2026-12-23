@@ -162,3 +162,5 @@ summary{cursor:pointer;min-height:2.75rem;padding:.5rem 0}
 .heft li:before{content:counter(s);font-size:1rem;font-weight:700;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;background:var(--linie)}
 .heft span{font-size:1.125rem;line-height:1.4}.heft .bruch,.heft .ol{font-size:inherit}.heft>li>b{grid-column:2;font-weight:600;font-size:1.35rem}
 .t1{color:var(--klein)}.t2{color:var(--z)}.t3{color:var(--gross)}
+/* Bild bleibt oben sichtbar, während es sich nach der Antwort bewegt */
+.rahmen.klebt{position:sticky;top:.3rem;z-index:2}

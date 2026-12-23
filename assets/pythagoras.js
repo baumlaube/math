@@ -188,7 +188,7 @@ aufgabe($("a-q1"), { frage: "Das orange Quadrat am Boden hat 9 Kästchen. Wie vi
   fehler: [{ wert: 8, text: "Du hast 4 + 4 oder 4 · 2 gerechnet. Es sind aber 4 Reihen mit je 4 Kästchen." }, { wert: 12, text: "Du hast 3 · 4 gerechnet. Das lila Quadrat ist aber 4 breit und 4 hoch." }],
   sonst: "Zähl die Reihen und die Kästchen in einer Reihe.", hilfen: ["Wie viele Kästchen liegen in einer Reihe?", "Es sind 4 Reihen mit je 4 Kästchen.", "4 · 4 = 16."] });
 aufgabe($("a-q2"), { frage: "Die schräge Seite ist die Leiter. Sie ist 5 Kästchen lang. An ihr liegt das blaue Quadrat. Wie viele Kästchen hat es?", einheit: "Kästchen", wert: 25,
-  ok: "5 · 5 = 25. Schau ins Bild: Die 9 und die 16 Kästchen füllen das blaue Quadrat genau aus. 9 + 16 = 25.", dann: () => { fuellen($("q2")); $("q2-nochmal").hidden = false; },
+  ok: "5 · 5 = 25. Schau ins Bild: Die 9 und die 16 Kästchen füllen das blaue Quadrat genau aus. 9 + 16 = 25.", dann: () => { $("q2").parentNode.classList.add("klebt"); fuellen($("q2")); $("q2-nochmal").hidden = false; },
   fehler: [{ wert: 10, text: "Du hast 5 + 5 gerechnet. Es sind aber 5 Reihen mit je 5 Kästchen." }, { wert: 20, text: "20 ist der Weg einmal außen herum. Gefragt sind die Kästchen darin." }],
   sonst: "Es sind 5 Reihen. Wie viele Kästchen hat jede?", hilfen: ["Wie viele Kästchen liegen in einer Reihe?", "Es sind 5 Reihen mit je 5 Kästchen.", "5 · 5 = 25."] });
 
@@ -232,7 +232,7 @@ function benennen(svg) {
   });
 }
 $("n1-nochmal").onclick = () => benennen($("n1"));
-auswahl($("a-namen"), { dann: () => { benennen($("n1")); $("n1-nochmal").hidden = false; }, frage: "Bei P ist der rechte Winkel. Welche Seite liegt ihm gegenüber?", antworten: [
+auswahl($("a-namen"), { dann: () => { $("n1").parentNode.classList.add("klebt"); benennen($("n1")); $("n1-nochmal").hidden = false; }, frage: "Bei P ist der rechte Winkel. Welche Seite liegt ihm gegenüber?", antworten: [
   ["PQ", false, "PQ beginnt bei P. Sie berührt den rechten Winkel."], ["PR", false, "PR beginnt bei P. Sie berührt den rechten Winkel."],
   ["QR", true, "Diese Seite heißt Hypotenuse. Sie ist immer die längste. Die beiden Seiten am rechten Winkel heißen Katheten."]] });
 
