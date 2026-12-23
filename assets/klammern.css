@@ -15,8 +15,10 @@
 .paare .an{background:var(--gutbg);border-color:var(--gut)}
 #steg-1 .zwischen{position:static;background:#1c1a17}
 #steg-1 .pfeil:not(.nur-film){top:.4rem}
-/* Unten liegt der See mit dem Steg: Die Knöpfe kommen in den Himmel */
-#steg-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
+/* Tafel und Knöpfe stehen unter dem Film, sonst verdecken sie Teile vom Bild. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
+#steg-1.film .pfeil.nur-film,#steg-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#steg-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
+@media (min-width:52rem){#steg-1.film .rahmen{max-width:clamp(24rem,calc((100vh - 34rem) * 1.5),38rem);margin-inline:auto}}
 #steg-1:not(.film) .ecke{left:auto;right:.3rem}
 @media (max-width:420px){.heft>li>b{font-size:1.2rem}}
 @media (min-width:52rem){.schritte ol{flex-wrap:wrap}.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:32rem;margin:auto}}

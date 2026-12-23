@@ -139,8 +139,8 @@ const DECK = 262, BB = 26, SX = 164, HOLZ = ["#c98f4e", "#d6a163"], steg = i => 
 const bankTeile = (x, y) => [0, 1, 2].map(i => [x + 2, y - 74 + i * 12, 70, 10]).concat([0, 1, 2].map(i => [x - 1 + i, y - 36 + i * 5, 74 - 2 * i, 6]), [[x + 6, y - 22, 9, 22], [x + 59, y - 22, 9, 22]]);
 const tischTeile = (x, y) => [0, 1, 2].map(i => [x - 2 + i, y - 56 + i * 6, 76 - 2 * i, 7]).concat([[x + 7, y - 37, 9, 37], [x + 58, y - 37, 9, 37]]);
 const BANK = bankTeile(84, DECK), TISCH = tischTeile(6, DECK), STAPEL = Array.from({ length: 8 }, (_, i) => [92, DECK - 13 - i * 13, 60, 12]);
-/* n: so viele Bretter liegen fest. extra: [[x, y, b, h], …] weitere Bretter. bank: [x, y, Drehung] eine fertige Bank irgendwo. prof: { x, y, wie, dreh, blick }. spritz: 0 bis 1 */
-function see(svg, { n = 20, extra = [], bank = null, prof = null, spritz = 0, oben = 0, sonne = 650 }) {
+/* n: so viele Bretter liegen fest. extra: [[x, y, b, h], …] weitere Bretter. prof: { x, y, wie, dreh, blick }. */
+function see(svg, { n = 20, extra = [], prof = null, oben = 0, sonne = 650 }) {
   const add = neuBild(svg, 400 - oben); svg.setAttribute("viewBox", `0 ${oben} 720 ${400 - oben}`); svg.classList.add("hell");
   add(kasten(0, oben, 720, 400 - oben, { fill: "#cdeafc" })); add(el("circle", { cx: sonne, cy: oben + 46, r: 26, fill: "#ffd23f" })); add(el("path", { d: "M150 246Q330 214 520 236T720 226V260H150Z", fill: "#9ccf84" })); add(kasten(0, 246, 720, 154, { fill: "#8cc4e2" }));
   for (let i = 1; i < 20; i += 4) { const x = SX + i * BB + BB / 2 + 13; add(kasten(x - 5, DECK + 4, 10, 130, { fill: "#7d5a35" })); }
@@ -148,10 +148,8 @@ function see(svg, { n = 20, extra = [], bank = null, prof = null, spritz = 0, ob
   const brett = (r, i) => add(kasten(...r, { fill: HOLZ[i % 2], stroke: "#6b4720", "stroke-width": 1.8, rx: 1.5 }));
   for (let i = 0; i < n; i++) brett(steg(i), i);
   extra.forEach(brett);
-  if (prof) { const g = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${prof.x} ${prof.y}) rotate(${prof.dreh || 0}) scale(${-.8 * (prof.blick || 1)} .8)` })); g.innerHTML = profBild(prof.wie || "steht"); if (prof.ente) g.querySelector(".ente").setAttribute("opacity", 1); }
-  if (bank) { const g = add(el("g", { transform: `translate(${bank[0]} ${bank[1]}) rotate(${bank[2] || 0} 36 -36)` })); bankTeile(0, 0).forEach((r, i) => g.append(kasten(...r, { fill: HOLZ[i % 2], stroke: "#6b4720", "stroke-width": 1.8, rx: 1.5 }))); }
+  if (prof) { const g = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${prof.x} ${prof.y}) rotate(${prof.dreh || 0}) scale(${-.8 * (prof.blick || 1)} .8)` })); g.innerHTML = profBild(prof.wie || "steht"); }
   add(el("path", { d: "M178 326q14-8 28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0t10 0V400H210Q190 356 178 326Z", fill: "#4a9ad0", "fill-opacity": .82 }));
-  if (spritz) for (let i = 0; i < 9; i++) { const w = (i - 4) * .33, r = 70 * Math.sin(spritz * Math.PI) + 14; add(el("circle", { cx: (bank && !prof?.faellt ? bank[0] + 36 : prof.x) + Math.sin(w) * r * 1.3, cy: 320 - Math.cos(w) * r, r: 5 + i % 3 * 2, fill: "#e8f5fc", stroke: "#4a9ad0", "stroke-width": 2, opacity: 1 - spritz * .6 })); }
   return add;
 }
 /* Schrift im Seebild: gleiche Farben im hellen und im dunklen Modus */
@@ -164,26 +162,118 @@ const flug = (von, nach, u) => { const r = misch(von, nach, u); r[1] -= 90 * Mat
 /* Bretter wandern vom Ende des Stegs in Bank und Tisch. t in ms, Bank ab 0, Tisch ab 2600 */
 const wandern = (von, ziele, t, ab, je = 150) => ziele.map((z, i) => flug(steg(von + ziele.length - 1 - i), z, weich(t, ab + i * je, 900)));
 
-async function szeneSteg(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; };
-  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen baut aus 13 Brettern vom Steg eine Bank und einen Tisch. Er trägt die Bank vor dem Gesicht über den Steg, sieht das Ende nicht und fällt nach 7 Brettern ins Wasser."></svg>';
-  const svg = ziel.firstChild, zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  const O = -40, brett = i => SX + (i - .5) * BB, ENDE = { oben: O, sonne: 470, n: 7, extra: TISCH, bank: [452, 340, 16], prof: { x: 386, y: 398, wie: "verlegen" } }, letzt = "„Der Steg hört hier einfach auf.“";
-  const zahlen = add => { for (let i = 7; i < 20; i++) add(kasten(...steg(i), { fill: "#ffffff70", stroke: GRAU, "stroke-width": 2.5, "stroke-dasharray": "5 4" })); spanne(add, 0, 20, "am Anfang 20 Bretter", "#24221f", 120); for (const [x, y, w, z, f] of [[44, 128, "Tisch", "5", "#b84a00"], [490, 196, "Bank", "8", "#8a1660"]]) { add(imBild([x, y], w, 29)); add(imBild([x, y + 33], z, 38, f)); } };
-  if (ruhig) { zahlen(see(svg, ENDE)); sag(letzt); return fertig(); }
-  const P0 = { x: brett(2.4), y: DECK };
-  see(svg, { oben: O, sonne: 470, prof: P0 }); sag("„20 Bretter. 8 nehme ich für eine Bank.“"); await warte(1500); if (alt()) return;
-  await zeit(2100, u => see(svg, { oben: O, sonne: 470, n: 12, extra: wandern(12, BANK, u * 2100, 0), prof: P0 })); if (alt()) return;
-  sag("„Und 5 für einen Tisch.“"); await zeit(1700, u => see(svg, { oben: O, sonne: 470, n: 7, extra: [...BANK, ...wandern(7, TISCH, u * 1700, 0)], prof: P0 })); if (alt()) return;
-  see(svg, { oben: O, sonne: 470, n: 7, extra: [...BANK, ...TISCH], prof: { ...P0, wie: "stolz" } }); sag("„20 − 8 + 5 = 17. Der Steg hat noch 17 Bretter.“"); await warte(3200); if (alt()) return;
-  const TRAEGT = ["steht", { arm: [88, 96], arm2: [70, 88] }], traegt = (x, w, mehr = {}) => see(svg, { oben: O, sonne: 470, n: 7, extra: TISCH, bank: [x + 14, DECK - 58, -4 + 2 * Math.sin(w)], prof: { x, y: DECK, wie: ["steht", { arm: [88, 96], arm2: [70, 88], schritt: w }], ...mehr } });
-  sag("„Die Bank kommt ganz ans Ende, 17 Bretter weit.“"); await zeit(500, u => traegt(misch([P0.x], [brett(1)], u)[0], 0)); await warte(900); if (alt()) return;
-  let z = 0; await zeit(4600, u => { const i = 1 + u * 7, x = brett(i), add = traegt(x, u * 7 * Math.PI), n = Math.min(Math.floor(i + .5), 7); if (n !== z) { z = n; blase.textContent = "Professor Daumen: „" + Array.from({ length: n }, (_, j) => j + 1).join(", ") + " …“"; } add(imBild([x - 6, 88], n + "", 54)); }); if (alt()) return;
-  sag("„… 8.“"); { const add = see(svg, { oben: O, sonne: 470, n: 7, extra: TISCH, bank: [brett(8.3) + 14, DECK - 58, 0], prof: { x: brett(8.3), y: DECK, wie: TRAEGT } }); add(imBild([brett(8.3) - 6, 88], "8", 54)); } await warte(700); if (alt()) return;
-  const X = brett(8.3); await zeit(520, u => see(svg, { oben: O, sonne: 470, n: 7, extra: TISCH, bank: [X + 14 + 64 * u, DECK - 58 + 130 * u * u, 40 * u], prof: { x: X, y: DECK + 170 * u * u, wie: "erschrickt", dreh: 8 * u, faellt: true } })); if (alt()) return;
-  await zeit(900, u => see(svg, { oben: O, sonne: 470, n: 7, extra: TISCH, bank: [misch([X + 78], [452], u)[0], 334 + 6 * Math.sin(u * 9), 40 - 24 * u], prof: { x: misch([X], [386], u)[0], y: 432 - 34 * weich(u, .3, .7), wie: "erschrickt", faellt: true }, spritz: Math.max(u, .01) })); if (alt()) return;
-  zahlen(see(svg, ENDE)); sag(letzt); await warte(2200); if (!alt()) fertig();
-}
+/* ---------- Der Film: gezeichnet nach entwurf/drehbuecher/klammern.md, Bild 390 × 260 ----------
+   Jedes Bild ist eine Funktion (b, t): b(teil) zeichnet, t sind Millisekunden seit Bildanfang. Bank = 8 Bretter rosa, Tisch = 5 Bretter orange, auf der Tafel und auf den leeren Plätzen.
+   Nie zu sehen: wie viele Bretter bleiben. Das Ende vom Steg liegt hinter Schilf, die erste lesbare Zahl ist 11. */
+const FILM = (() => {
+  const ROSA = "#ff9ad5", ORA = "#ffb03a", GELB = "#ffd84a", LILA = "#8a1660", RAND = "#3b2c21", TINTE = "#24221f", NB = "\u00a0", DECK = 180, SX = 122, BB = 13, PLATZ_T = [7, 12, "#c25a00"], PLATZ_B = [12, 20, "#b3247f"];
+  const gruppe = (attr, ...teile) => { const g = el("g", attr); g.append(...teile.filter(Boolean)); return g; };
+  const flaeche = (d, fill, mehr = {}) => el("path", { d, fill, ...mehr }), kasten = (x, y, b, h, fill, mehr = {}) => el("rect", { x, y, width: b, height: h, fill, ...mehr });
+  const zug = (d, stroke = RAND, w = 2, mehr = {}) => el("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...mehr });
+  const wort = (x, y, t, gr = 16, farbe = TINTE) => { const e = el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central" }, t); e.style.cssText = `font-size:${gr}px;font-weight:700;fill:${farbe};stroke:none`; return e; };
+  const lauf = (t, ab, ms) => Math.min(Math.max((t - ab) / ms, 0), 1), zw = (a, b, u) => a + (b - a) * u;
+
+  Object.assign(PROFFIGUR.GESICHT, (() => { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, br = d => s(d, "#8f8779", 2.6), a = x => `<ellipse cx="${x}" cy="-116.5" rx="4.3" ry="5" fill="#fff" stroke="${R}" stroke-width="1.1"/>`; return {
+    augenhoch: a(-9.8) + a(3.8) + '<circle cx="-9.6" cy="-119.4" r="2"/><circle cx="4" cy="-119.4" r="2"/>' + br("M-13.6-124.6q3-2 6-.8M.6-125.2q4-2.4 7.2.4") + s("M-6-98H1.6", R, 1.7) }; })());
+  /* Das breite Lächeln steht still, nur die Augen wandern. u: 0 geradeaus, 1 nach unten. tropfen: Schweiß */
+  const gefroren = (u, tropfen) => { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, a = x => `<ellipse cx="${x}" cy="-116" rx="6.8" ry="8.6" fill="#fff" stroke="${R}" stroke-width="1.2"/><circle cx="${x + .3 - 2 * (1 - u)}" cy="${-117 + 6.6 * u}" r="2.6" fill="#1d1a19"/>`;
+    return a(-10.4) + a(4.6) + s("M-17-128.6q4-3.6 9-1.6M1.4-129.8q5-3.2 10 .8", "#8f8779", 2.6) + `<path d="M-11.4-101.4Q-2-97.6 10-103.8Q8.6-90.6-1.6-90.6Q-10-91-11.4-101.4Z" fill="#fff" stroke="${R}" stroke-width="1.4"/>` + s("M-10-96.4Q-1.6-93.6 8.6-97.4M-6.4-99.8V-92.4M-1.6-99.4V-90.8M3.6-100.6V-91.4", R, .9) + (tropfen ? '<path d="M-19-122q-3.6 5.6 0 7q3.8-1.4 0-7z" fill="#a9dcf5" stroke="#3f8fd2" stroke-width="1"/>' : ""); };
+  /* greift: Punkt im Bild für die vordere Hand. augen: fertiges Gesicht als Zeichnung. mehr: Angaben wie bei profBild */
+  function professor({ x, y, gr = 150, wie = "steht", greift, spiegel = false, dreh = 0, augen, ...mehr }) {
+    const m = gr / 160, o = { ...PROFFIGUR.HALTUNG[wie], ...mehr };
+    if (greift) { const dx = (greift[0] - x) / m * (spiegel ? -1 : 1) + 10, dy = (greift[1] - y) / m + 86, w = Math.atan2(-dx, dy) * 180 / Math.PI; o.arm = [w - 6, w + 6, Math.hypot(dx, dy) / 43.8]; }
+    const g = el("g", { transform: `translate(${x} ${y}) rotate(${dreh}) scale(${spiegel ? -m : m} ${m})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = PROFFIGUR.profBild(["steht", o]); if (augen) g.querySelector(".gesicht").innerHTML = augen; return g;
+  }
+  function kind({ x, y, gr, hemd, haar, zeigt = false }) {
+    const k = el("g", { transform: `translate(${x} ${y}) scale(${gr / 102})`, "stroke-linecap": "round", "stroke-linejoin": "round", stroke: RAND, "stroke-width": 1.6 });
+    k.append(zug("M-7 0V-34M7 0V-34", "#2f4870", 9), flaeche("M-14-36Q-14-68 0-70Q14-68 14-36Z", hemd), zug(`M-11-60L-24-42M11-60L${zeigt ? "36-84" : "24-42"}`, "#f2c6a0", 7), el("circle", { cy: -84, r: 15, fill: "#f2c6a0" }), flaeche("M-15-86Q-14-103 0-102Q14-103 15-86Q0-95-15-86Z", haar));
+    for (const p of [-5, 5]) k.append(el("circle", { cx: p + (zeigt ? 2 : 0), cy: -82, r: 1.7, fill: "#1d1a19", stroke: "none" })); k.append(zug("M-5-75.5Q0-72 5-75.5", RAND, 1.6)); return k;
+  }
+  function denkblase({ x, y, b, h, kopf, op = 1 }, ...inhalt) { const g = el("g", { opacity: op }); gedankenblase(t => g.append(gruppe({ transform: "scale(.5)" }, t)), { x: x * 2, y: y * 2, b: b * 2, h: h * 2, kopf: kopf.map(v => v * 2) }); g.append(...inhalt.filter(Boolean)); return g; }
+
+  /* Steg: x, y = linke obere Ecke von Brett 0, b = Brettbreite, n = so viele liegen. leer: [[von, bis, Farbe], …] gestrichelte leere Plätze */
+  const HOLZTON = ["#c98f4e", "#d6a163"], brettchen = (x, y, b, h, i = 0) => kasten(x, y, b, h, HOLZTON[i % 2], { rx: 1, stroke: "#6b4720", "stroke-width": 1.2 });
+  function bretter({ x, y, b, n, leer = [], h = b * .6 }) {
+    const g = gruppe({}); for (let i = 1; i < 20; i += 4) if (i < n) g.append(kasten(x + (i + .5) * b, y + 2, b * .36, 90, "#7d5a35")); for (let i = 0; i < n; i++) g.append(brettchen(x + i * b, y, b - .8, h, i));
+    for (const [v, z, f] of leer) for (let i = v; i < z; i++) g.append(kasten(x + i * b + 1, y, b - 2.4, h, "#ffffff80", { rx: 1, stroke: f, "stroke-width": 1.8, "stroke-dasharray": "3 2.4" })); return g;
+  }
+  const wasser = (x, y, b = 400, op = .85) => flaeche(`M${x} ${y}` + "q7-4 14 0".repeat(Math.ceil(b / 14)) + `V270H${x + 20}Q${x + 10} ${y + 24} ${x} ${y}Z`, "#4a9ad0", { "fill-opacity": op });
+  function schilf(x, y, m = 1) { const g = el("g", { transform: `translate(${x} ${y}) scale(${m})` });
+    for (const [a, o, l] of [[-19, -27, 44], [-12, -15, 60], [-5, -10, 50], [2, 4, 64], [9, 16, 52], [16, 27, 46], [-15, -4, 38], [12, 7, 36], [-1, 9, 42], [5, -3, 46]]) g.append(flaeche(`M${a - 2.6} 0Q${a - 2} ${-l * .6} ${o} ${-l}Q${a + 3} ${-l * .5} ${a + 2.6} 0Z`, "#5f9a44", { stroke: "#33601f", "stroke-width": 1 }));
+    for (const [a, l] of [[-9, 58], [6, 66], [14, 50]]) g.append(zug(`M${a} 0V${-l}`, "#4d7a33", 2), zug(`M${a} ${-l + 2}V${-l + 14}`, "#6b3f1d", 5.5)); return g; }
+  /* Bank aus genau 8, Tisch aus genau 5 Brettern, x, y = links unten */
+  const teileBank = [[2, -74, 70, 10], [2, -62, 70, 10], [2, -50, 70, 10], [-1, -36, 74, 6], [0, -31, 72, 6], [1, -26, 70, 6], [6, -20, 9, 20], [59, -20, 9, 20]], teileTisch = [[-2, -56, 76, 7], [-1, -50, 74, 7], [0, -44, 72, 7], [7, -37, 9, 37], [58, -37, 9, 37]];
+  const moebel = (teile, x, y, m) => gruppe({ transform: `translate(${x} ${y}) scale(${m})` }, ...teile.map((t, i) => brettchen(...t, i))), BANKORT = [66, 246, .74], TISCHORT = [4, 212, .74];
+  /* Die Bretter fliegen einzeln vom Ende des Stegs an ihren Platz im Möbel. von: erstes Brett, das fehlt */
+  const fliegen = (teile, [ox, oy, m], von, t, ab, je) => gruppe({}, ...teile.map((z, i) => { const u = weich(t, ab + i * je, 650), a = [SX + (von + teile.length - 1 - i) * BB, DECK, BB - .8, BB * .6], n = [ox + z[0] * m, oy + z[1] * m, z[2] * m, z[3] * m], r = a.map((v, k) => zw(v, n[k], u)); return brettchen(r[0], r[1] - 70 * Math.sin(u * Math.PI), r[2], r[3], i); }));
+  const schild = (x, y, t, f) => gruppe({}, el("circle", { cx: x, cy: y, r: 11, fill: f, stroke: TINTE, "stroke-width": 1.8 }), wort(x, y + .5, t, 16)), S_BANK = () => schild(94, 180, "8", ROSA), S_TISCH = () => schild(31, 158, "5", ORA);
+  const hammer = (x, y, w = 0, m = 1) => gruppe({ transform: `translate(${x} ${y}) rotate(${w}) scale(${m})` }, zug("M0 8V-22", "#a86b32", 5), kasten(-13, -31, 24, 11, "#7e8894", { rx: 2, stroke: TINTE, "stroke-width": 1.6 }));
+  /* Badeentchen, x, y = Wasserlinie unter dem Bauch, 60 breit bei m = 1, Blick nach links. blick: Pupille, lid: 0 offen bis 1 zu */
+  function badeente({ x, y, m = 1, spiegel = false, blick = [-.4, 0], lid = .35, spur = false }) {
+    const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m})`, stroke: "#6b4a08", "stroke-width": 1.8, "stroke-linejoin": "round", "stroke-linecap": "round" });
+    g.append(flaeche("M-24-14Q-28 5-8 6H12Q30 4 30-24Q20-14 8-18Q-8-24-24-14Z", "#f7c600"), flaeche("M-2-10Q10-16 19-10Q14 0 4-1Q-2-3-2-10Z", "#e8ae00"), el("circle", { cx: -13, cy: -29, r: 15.5, fill: "#f7c600" }), zug("M-14-44q-3-7 3-9M-11-44q3-5 8-4", "#6b4a08", 2), flaeche("M-26-27Q-40-30-42-24Q-36-22-28-22Q-36-20-37-17Q-28-15-23-21Z", "#e8730c"));
+    for (const ex of [-20, -9]) { g.append(el("ellipse", { cx: ex, cy: -34, rx: 5, ry: 6, fill: "#fff" }), el("circle", { cx: ex + blick[0] * 2.4, cy: -34 + blick[1] * 3, r: 2.3, fill: "#1d1a19", stroke: "none" })); if (lid) g.append(flaeche(`M${ex - 5.4}-34Q${ex - 5}-40.6 ${ex}-40.6Q${ex + 5}-40.6 ${ex + 5.4}-34L${ex + 5.4} ${-40.4 + 11 * lid}H${ex - 5.4}Z`, "#e8ae00", { "stroke-width": 1.2 })); }
+    if (spur) g.append(zug("M36 2h12M38 7h18", "#fff", 2)); return g;
+  }
+  const spritzer = (x, y, m = 1) => gruppe({}, ...[[-46, -8, 5], [-38, -30, 7], [-22, -46, 5], [24, -48, 6], [40, -30, 7], [50, -8, 5]].map(([a, b, r]) => flaeche(`M0 ${-r * 1.7}Q${r} 0 ${r} ${r * .5}A${r} ${r} 0 0 1 ${-r} ${r * .5}Q${-r} 0 0 ${-r * 1.7}Z`, "#e8f5fc", { stroke: "#4a9ad0", "stroke-width": 1.5, transform: `translate(${x + a * m} ${y + b * m}) rotate(${a * .9}) scale(${m})` })));
+
+  /* Ufer links, Steg, Wasser davor, Schilf dort, wo später das Ende ist. nah: Kamera tiefer und näher */
+  function ufer(b, { n = 20, leer = [], sonne = 350, x = SX, y = DECK, bb = BB, hor = 0, nah = false, h }) {
+    b(kasten(0, 0, 390, 260, "#cdeafc")); b(el("circle", { cx: sonne, cy: 30, r: 15, fill: "#ffd23f" })); b(flaeche("M60 176Q180 148 280 168T400 160V200H60Z", "#9ccf84", { transform: `translate(0 ${hor})` })); b(kasten(0, 176 + hor, 390, 90, "#8cc4e2"));
+    b(bretter({ x, y, b: bb, n, leer, h })); b(flaeche(`M-300 ${y}H${x - 1}Q${x + 6} ${y + 40} ${x + 22} 264H-300Z`, "#8cc36c")); b(wasser(x + 8, y + 34 + hor * .3, 560));
+    for (const [i, u, m] of nah ? [[5.9, 46, 1.1], [4.4, 52, .82], [7.1, 50, 1.32], [8.1, 50, 1.2], [8.95, 50, 1.15]] : [[4.7, 50, .72], [7.5, 47, .95], [5.9, 48, 1.05], [8.8, 49, .6]]) b(schilf(x + bb * i, y + u, m));
+  }
+  function rechentafel(b, breit, teile, gr = 32) { b(zug(`M22 60V${DECK + 8}M100 60V${DECK + 8}`, "#7a4b2a", 6)); b(kasten(6, 10, breit, 52, "#2c5446", { rx: 5, stroke: "#8a5a32", "stroke-width": 6 })); const t = wort(18, 37, null, gr); t.setAttribute("text-anchor", "start"); teile.forEach(([s, f]) => { const e = el("tspan", {}, s); e.style.fill = f || "#fff"; t.append(e); }); b(t); }
+
+  const BILDER = [
+    [2900, (b, t) => { // 1 Aus dem Steg sollen Bank und Tisch werden. Wie lang ist er dann noch?
+      ufer(b, { sonne: 160 }); rechentafel(b, 112, [["20"]], 34); b(kind({ x: 42, y: 238, gr: 84, hemd: "#3f8fd2", haar: "#8b3a1c", zeigt: true })); b(kind({ x: 92, y: 244, gr: 78, hemd: "#e8730c", haar: "#6d431a" }));
+      const da = lauf(t, 1300, 250); b(professor({ x: 176, y: DECK + 1, gr: 112, gesicht: da ? "augenhoch" : "freundlich", spiegel: !!da })); b(badeente({ x: 342 - 12 * lauf(t, 0, 2900), y: 230, m: .72 }));
+      b(denkblase({ x: 2, y: 72, b: 116, h: 70, kopf: [66, 154], op: lauf(t, 200, 250) }, moebel(teileBank, 18, 122, .44), wort(60, 106, "+", 18), moebel(teileTisch, 70, 122, .44)));
+      if (da) b(denkblase({ x: 196, y: 6, b: 176, h: 92, kopf: [196, 86], op: da }, zug("M240 58V78M284 58V78M328 58V78", "#7d5a35", 5), kasten(232, 32, 104, 30, "#fff", { rx: 3, stroke: LILA, "stroke-width": 2.5, "stroke-dasharray": "6 4" }), wort(284, 48, "?", 26, LILA)));
+    }],
+    [2500, (b, t) => { // 2 Acht Bretter werden die Bank
+      const da = t > 1750, schlag = 10 * Math.sin(t / 60) * (t > 300 && !da ? 1 : 0);
+      ufer(b, { n: t < 250 ? 20 : 12, leer: t < 250 ? [] : [PLATZ_B] }); rechentafel(b, da ? 142 : 112, da ? [["20" + NB + "−" + NB], ["8", ROSA]] : [["20"]], 34);
+      if (t >= 250) b(fliegen(teileBank, BANKORT, 12, t, 250, 110)); if (da) b(S_BANK()); b(professor({ x: 172, y: DECK + 1, gr: 108, greift: [134, 130] })); b(hammer(133, 126, -28 + schlag, .95)); b(badeente({ x: 338, y: 230, m: .72, blick: [-.6, -.8] }));
+    }],
+    [3000, (b, t) => { // 3 Fünf Bretter werden der Tisch, er schreibt plus
+      const los = t >= 200, plus = t > 1350, fertig = t > 1850, an = [["20" + NB + "−" + NB], ["8", ROSA]];
+      ufer(b, { n: los ? 7 : 12, leer: los ? [PLATZ_T, PLATZ_B] : [PLATZ_B] }); if (plus) an.push([NB + "+" + NB], ["5", ORA]); if (fertig) an.push([NB + "=" + NB + "17"]); rechentafel(b, fertig ? 262 : plus ? 194 : 142, an);
+      b(moebel(teileBank, ...BANKORT)); b(S_BANK()); if (los) b(fliegen(teileTisch, TISCHORT, 7, t, 200, 110)); if (plus) b(S_TISCH());
+      b(professor({ x: 158, y: DECK + 1, gr: 104, ...(fertig ? { wie: "stolz", spiegel: true } : { greift: plus ? [140, 78] : [122, 132] }) })); b(badeente({ x: 300, y: 230, m: .78, blick: [-.7, -.9], lid: .5 }));
+    }],
+    [4000, (b, t) => { // 4, 5 Hinter dem Schilf ist kein Steg mehr. Er zählt in der Luft weiter bis 17 und winkt.
+      const x0 = -93, bb = 26, u = lauf(t, 0, 3000), x = zw(30, 336, u), da = u === 1, platz = Math.floor((x + 8 - x0) / bb), op = lauf(t, 100, 200) * (1 - lauf(t, 1700, 200));
+      ufer(b, { n: 7, leer: [PLATZ_T, PLATZ_B], x: x0, bb, y: 182, h: 23, sonne: 40, hor: 36, nah: true }); for (let i = 10; i <= Math.min(platz, 16); i++) b(wort(x0 + (i + .5) * bb - .5, 194, i + 1, 16.5));
+      b(badeente({ x: 330 - 116 * lauf(t, 0, 4000), y: 250, m: .85, blick: [-.4 + u, -.9], lid: .2, spur: true }));
+      b(professor({ x, y: 180, gr: 144, gesicht: "stolz", spiegel: !da, ...(da ? { greift: [308 + 7 * Math.sin(t / 70), 40] } : { schritt: u * 11 * Math.PI, arm: [18 * Math.sin(u * 34), 24], arm2: [-18 * Math.sin(u * 34), -6] }) }));
+      if (op) b(denkblase({ x: x + 32, y: 2, b: 112, h: 66, kopf: [x + 25, 64], op }, wort(x + 88, 35, "17", 34)));
+    }],
+    [2900, (b, t) => { // 6 Stille. Das Entchen schwimmt unter ihm durch, das Lächeln bleibt, nur die Augen wandern nach unten.
+      const winkt = 1 - lauf(t, 600, 300), ex = zw(330, 132, lauf(t, 0, 2900)), unten = weich(t, 1250, 450);
+      b(kasten(0, 0, 390, 260, "#cdeafc")); b(kasten(0, 206, 390, 60, "#8cc4e2")); b(wort(300, 112, "17", 46)); b(professor({ x: 190, y: 186, gr: 184, augen: gefroren(unten, t > 1900), greift: [128 + 10 * Math.sin(t / 70) * winkt, 30] }));
+      b(wasser(-24, 224, 430)); b(badeente({ x: ex, y: 249, m: .95, blick: [-.4 + .5 * lauf(t, 900, 300), -weich(t, 800, 300)], lid: .3, spur: true }));
+    }],
+    [1500, (b, t) => ende(b, t)]
+  ];
+  /* 7 Platsch. Die Frage bleibt. t: Millisekunden seit Bildanfang, ohne t das Endbild */
+  function ende(b, t = 1e5) {
+    const u = lauf(t, 0, 330), s = lauf(t, 330, 450), y = zw(130, 240, u * u);
+    ufer(b, { n: 7 }); rechentafel(b, 262, [["20" + NB + "−" + NB + "("], ["8", ROSA], [NB + "+" + NB], ["5", ORA], [")" + NB + "=" + NB], ["?", GELB]]); b(moebel(teileTisch, ...TISCHORT)); b(S_TISCH()); b(moebel(teileBank, ...BANKORT)); b(S_BANK());
+    b(professor({ x: 316, y, gr: 140, ...(u < 1 ? { wie: "erschrickt" } : { wie: "sitzt", gesicht: "verlegen" }) })); b(flaeche("M144 226" + "q7-4 14 0".repeat(18) + "V262H144Z", "#4a9ad0", { "fill-opacity": .6 }));
+    if (u === 1) { b(badeente({ x: 316, y: 143 - 46 * Math.sin(s * Math.PI), m: .8, lid: .6, blick: [-.5, .2] })); b(spritzer(314, 214 + 6 * s, zw(.6, 1.25, s))); } else b(badeente({ x: 250, y: 240, m: .8, blick: [.8, -.9], lid: 0 }));
+  }
+  const TEXT = "Ein Steg mit 20 Brettern. Zwei Kinder wünschen sich eine Bank und einen Tisch. Professor Daumen fragt sich, wie lang der Steg dann noch ist. 8 Bretter werden die Bank, 5 Bretter werden der Tisch. Er schreibt: 20 − 8 + 5 = 17. Dann geht er los. Er geht über das Ende hinaus in der Luft weiter, zählt bis 17 und winkt. Ein Badeentchen schwimmt unter ihm durch. Er sieht nach unten und fällt ins Wasser. Das Badeentchen landet auf seinem Kopf. Auf der Tafel steht jetzt: 20 − (8 + 5) = Fragezeichen.";
+  async function szene(ziel, blase, fertig = () => {}) {
+    const lauf = ++filmLauf, alt = () => lauf !== filmLauf; blase.hidden = true; ziel.innerHTML = `<svg class="hell" viewBox="0 0 390 260" role="img" aria-label="${TEXT}"></svg>`;
+    const svg = ziel.firstChild, male = (f, t) => { svg.replaceChildren(); f(e => e && svg.append(e), t); };
+    if (ruhig) { male(ende); return fertig(); }
+    for (const [ms, f] of BILDER) { await new Promise(g => { let t = 0, vor = null; male(f, 0); requestAnimationFrame(function s(jetzt) { if (alt()) return g(); if (vor !== null) t += Math.min(jetzt - vor, 100); vor = jetzt; male(f, Math.min(t, ms)); t < ms ? requestAnimationFrame(s) : g(); }); }); if (alt()) return; }
+    fertig();
+  }
+  return { szene, badeente };
+})();
 
 /* ---------- 1 Der Steg ---------- */
 const S1 = $("b-steg-1"), GRAU = "#4f4a43", LILA = "#8a1660", ORANGE = "#b84a00";
@@ -200,7 +290,7 @@ aufgabe($("a-steg-1"), { frage: "Wie viele Bretter hat der Steg wirklich noch?",
   ok: "8 + 5 = 13 Bretter sind weg, also 20 − 13 = 7. Du kannst sie auch nacheinander wegnehmen: 20 − 8 − 5 = 7. Der Professor hat die 5 vom Tisch dazugezählt, statt sie abzuziehen.",
   fehler: [{ wert: 17, text: "So hat der Professor gerechnet. Die 5 Bretter für den Tisch kommen aber nicht dazu, sie gehen auch weg." }, { wert: 13, text: "13 Bretter sind weg. Gefragt ist, wie viele übrig bleiben." }, { wert: 12, text: "Du hast nur die Bank abgezogen. Der Tisch braucht auch Bretter." }, { wert: 15, text: "Du hast nur den Tisch abgezogen. Die Bank braucht auch Bretter." }, { wert: 33, text: "Du hast alles zusammengezählt. Die Bretter für Bank und Tisch gehen aber weg." }],
   sonst: "Wie viele Bretter sind zusammen weg? Zieh sie von 20 ab.", hilfen: ["Bank und Tisch zusammen: 8 + 5 = 13 Bretter.", "20 − 13 = 7."] });
-beimZeigen["steg-1"] = einmal(filmBuehne($("steg-1"), szeneSteg));
+beimZeigen["steg-1"] = einmal(filmBuehne($("steg-1"), FILM.szene));
 
 const S2 = $("b-steg-2");
 function zurueckLegen(t) {
@@ -511,22 +601,17 @@ folge($("a-steg-4"), [
     ["Er hat die 5 einfach weggelassen.", false, "Dann hätte er 20 − 8 = 12 herausbekommen, also 5 zu viel. Es sind aber 10 zu viel."]] }],
   { zeig: i => i < 1 ? zuviel(-1) : i === 1 ? zuviel(600) : spiel(S4, 2200, zuviel) });
 
-/* Schluss: Er zählt richtig bis 7 und bleibt stehen. Dann stellt er die Bank vor sich ab */
+/* Schluss: Er zählt richtig bis 7 und bleibt stehen. Vor ihm schwimmt das Badeentchen. */
 let endeLauf = 0;
-async function szeneBank() {
-  const ziel = $("szene-ende"), blase = $("blase-ende"), lauf = ++endeLauf, alt = () => lauf !== endeLauf || !ziel.offsetHeight; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht sicher auf Brett 7, dem letzten Brett. Die Bank hat er vor sich abgestellt. Dort ist kein Steg mehr, sie schwimmt im See."></svg>';
-  const svg = ziel.firstChild, x7 = SX + 6.3 * BB, zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  const steht = (bank, wie, mehr = {}) => see(svg, { n: 7, extra: TISCH, bank, prof: { x: x7, y: DECK, wie }, ...mehr }), sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; }, schluss = "„7. Hier bleibe ich stehen. Die Bank stelle ich vor mich hin.“"; blase.hidden = true;
-  if (!ruhig) {
-    await zeit(3600, u => { const i = 1 + 5.8 * u, x = SX + (i - .5) * BB, add = see(svg, { n: 7, extra: TISCH, bank: [x + 14, DECK - 58, 2 * Math.sin(u * 19)], prof: { x, y: DECK, wie: ["steht", { arm: [88, 96], arm2: [70, 88], schritt: u * 6 * Math.PI }] } }); add(imBild([x - 6, 100], Math.min(7, Math.floor(i + .5)) + "", 54)); }); if (alt()) return;
-    steht([x7 + 14, DECK - 58, 0], ["stolz", { arm: [88, 96], arm2: [70, 88] }]); sag(schluss); await warte(2600); if (alt()) return;
-    await zeit(500, u => steht([x7 + 14 + 22 * u, DECK - 58 + 58 * u, 0], ["steht", { arm: [70, 80], arm2: [55, 75] }])); if (alt()) return;
-    await zeit(420, u => steht([x7 + 36 + 14 * u, DECK + 78 * u * u, 14 * u], "erschrickt")); if (alt()) return;
-    await zeit(800, u => steht([x7 + 50 + 34 * u, 340 + 5 * Math.sin(u * 9), 14], "erschrickt", { spritz: Math.max(u, .01) })); if (alt()) return;
-  }
-  steht([x7 + 84, 340, 14], "verlegen"); sag(schluss);
+async function szeneSieben() {
+  const ziel = $("szene-ende"), blase = $("blase-ende"), lauf = ++endeLauf, alt = () => lauf !== endeLauf || !ziel.offsetHeight; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht auf Brett 7, dem letzten Brett vom Steg. Bank und Tisch stehen am Ufer. Vor ihm schwimmt ein gelbes Badeentchen."></svg>';
+  const svg = ziel.firstChild, zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
+  const bild = (i, wie, u) => { const x = SX + (i - .5) * BB, add = see(svg, { n: 7, extra: [...BANK, ...TISCH], prof: { x, y: DECK, wie } }); add(imBild([x - 6, 100], Math.min(7, Math.floor(i + .5)) + "", 54)); add(FILM.badeente({ x: 640 - 170 * u, y: 344, m: 1.6, blick: [-.8, -.7], lid: .3 })); };
+  blase.hidden = true;
+  if (!ruhig) { await zeit(3600, u => bild(1 + 5.8 * u, ["steht", { schritt: u * 6 * Math.PI }], u)); if (alt()) return; }
+  bild(6.8, "stolz", 1); blase.textContent = "Professor Daumen: „7. Hier bleibe ich stehen.“"; blase.hidden = false;
 }
-beimZeigen.ende = szeneBank;
+beimZeigen.ende = szeneSieben;
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
 nachAntwort("a-mal-1", { gesicht: "verlegen", satz: "„3 Schachteln und 2 Schrauben habe ich eingepackt. Der Steg wackelt.“" });
 nachHilfe("a-neg", { seite: "links" });
