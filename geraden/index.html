@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geraden einfach erklärt: y = mx + t</title>
+<meta name="description" content="Lineare Funktionen verstehen: Startwert t, Steigung m, Gerade zeichnen und zwei Tarife vergleichen. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/geraden/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Geraden: Welcher Tarif lohnt sich ab wann?">
+<meta property="og:description" content="Lineare Funktionen verstehen: Startwert t, Steigung m, Gerade zeichnen und zwei Tarife vergleichen. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/geraden/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=32d480cda7">
+<link rel="stylesheet" href="../assets/geraden.css?v=7afd805094">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Wie hängt das zusammen?","item":"https://mathe.herrseibert.de/zusammenhaenge/"},{"@type":"ListItem","position":3,"name":"Geraden","item":"https://mathe.herrseibert.de/geraden/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../zusammenhaenge/">Wie hängt das zusammen?</a></li><li><a href="./" id="pfad-lektion">Geraden</a></li><li aria-current="page" id="pfad-hier">Hebebühne</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Hebebühne" hidden>
+<article class="seite film" id="buehne-1" data-aufgabe>
+<h1>Welcher Tarif lohnt sich ab wann?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="l1" class="nur-stab" role="img" aria-label="Der Professor steht oben auf der Hebebühne. Am Automaten steht: Tarif A, Startbetrag 10 Euro, jede Minute 2 Euro. 3 Minuten: Fragezeichen."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Er hat 12 € eingeworfen. Das ist zu wenig.<strong>Hilf ihm herunter!</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Hinunter fährt die Bühne erst, wenn alles bezahlt ist.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Der Professor war 3 Minuten oben. Es gilt Tarif A: einmal 10 € Startbetrag und 2 € für jede Minute. Er hat 12 € eingeworfen. Der Automat sagt: zu wenig. Wie man solche Preise ausrechnet, lernst du jetzt. Probier es zuerst selbst.</p>
+<div id="a-film" class="nur-stab"></div>
+</article>
+<article class="seite" id="buehne-2" data-aufgabe>
+<h2>Was kostet es ganz am Anfang?</h2>
+<div class="rahmen"><svg id="b2" role="img" aria-label="Tabelle. Minuten: 0, 1, 2, 3. Preis in Euro: Fragezeichen, 12, 14, 16."></svg></div>
+<p>Die Hebebühne mit Tarif A: Einmal zahlst du den Startbetrag. Danach kostet jede Minute 2 €.</p>
+<div id="a-start"></div>
+</article>
+<article class="seite" id="punkte-1" data-aufgabe>
+<h2>Wo liegt der Punkt?</h2>
+<div class="rahmen"><svg id="p1" role="img" aria-label="Koordinatensystem. Beispiel: Der Punkt (4|3) liegt 4 nach rechts und 3 nach oben."></svg></div>
+<p>Aus einer Tabelle kannst du ein Bild machen. Dafür brauchst du Punkte. Im Bild siehst du den Punkt <strong class="nowrap">(4|3)</strong>: <strong>zuerst 4 nach rechts, dann 3 nach oben</strong>.</p>
+<div id="a-p1"></div>
+</article>
+<article class="seite" id="punkte-2" data-aufgabe>
+<h2>Aus der Tabelle wird ein Bild.</h2>
+<div class="rahmen"><svg id="p2" role="img" aria-label="Koordinatensystem. Unten stehen die Minuten, links der Preis in Euro. Punkte bei (0|10), (1|12), (2|14) und (3|16)."></svg></div>
+<p>Jeder Punkt zeigt, was so viele Minuten auf der Hebebühne kosten. Der orange Punkt ist der Startbetrag: 10 € bei 0 Minuten. Danach kommen in jeder Minute 2 € dazu. Nach 3 Minuten sind es 16 €, das ist der Punkt <span class="nowrap">(3|16)</span>. <strong>1 Kästchen nach oben sind hier 2 €.</strong></p>
+<div id="a-p2"></div>
+</article>
+</section>
+
+<section data-titel="m und t" hidden>
+<article class="seite" id="mt-1" data-aufgabe>
+<h2>Leg die Geraden aufeinander.</h2>
+<div class="rahmen"><svg id="g1" role="img" aria-label="Koordinatensystem mit einer gepunkteten Geraden und einer blauen Geraden, die du mit zwei Reglern bewegst."></svg></div>
+<p>Ein Boot leihen: Du zahlst einen Startbetrag und dann für jede Stunde gleich viel. Schieb die Regler, bis die blaue Gerade genau auf der gepunkteten liegt. Der orange Ring zeigt deinen Startbetrag.</p>
+<label class="regler"><span>Startbetrag: <b class="t1" id="rt-wert"></b></span><input type="range" id="rt" min="0" max="8" step="1" value="6"></label>
+<label class="regler"><span>Preis pro Stunde: <b class="t2" id="rm-wert"></b></span><input type="range" id="rm" min="0" max="4" step="1" value="1"></label>
+<p class="meldung" id="regler-text" role="status"></p>
+</article>
+<article class="seite" id="mt-2" data-aufgabe>
+<h2>Wie steil ist die Gerade?</h2>
+<div class="rahmen"><svg id="g2" role="img" aria-label="Gerade in einem Koordinatensystem mit Stunden und Preis. An der Geraden ist ein Dreieck: 1 Stunde nach rechts, dann nach oben. Wie viel nach oben, ist gefragt."></svg></div>
+<p>So viel kostet die Kletterhalle: einmal 1 € für Leihschuhe, dann jede Stunde gleich viel. Das Dreieck an der Geraden heißt <strong>Steigungsdreieck</strong>. Hier geht es 1 nach rechts und dann nach oben.</p>
+<div id="a-steig"></div>
+</article>
+<article class="seite" id="mt-3">
+<h2>Aus der Geraden wird eine Gleichung.</h2>
+<div class="rahmen"><svg id="g3a" role="img" aria-label="Gerade für die Kletterhalle. Sie beginnt bei 1 Euro. 1 Stunde nach rechts geht es 3 Euro nach oben."></svg></div>
+<p>In der Kletterhalle zahlst du 1 € für die Schuhe und 3 € für jede Stunde. x sind die Stunden, y ist der Preis in €.</p>
+<p class="kern">Preis = <span class="t2">3</span> mal Stunden + <span class="t1">1</span></p>
+<div class="merke"><p class="gleichung"><span class="t3">y</span> = <span class="t2">3</span>x + <span class="t1">1</span></p></div>
+<p>3x heißt: 3 mal x.</p>
+</article>
+<article class="seite" id="mt-4">
+<h2>Dieselbe Gleichung mit Buchstaben</h2>
+<div class="rahmen"><svg id="g3" role="img" aria-label="Dieselbe Gerade. Sie trifft die y-Achse bei 1, das ist t. 1 nach rechts geht es 3 nach oben, das ist m."></svg></div>
+<div class="merke"><p class="gleichung"><span class="t3">y</span> = <span class="t2">m</span>x + <span class="t1">t</span></p></div>
+<p class="kern"><span class="t2">m ist die Steigung.</span> So viel kommt zu y dazu, wenn x um 1 wächst.</p>
+<p class="kern"><span class="t1">t ist der Startwert.</span> Dort trifft die Gerade die y-Achse.</p>
+<p>Bei Preisen ist der Startwert der Startbetrag.</p>
+</article>
+<article class="seite" id="mt-5" data-aufgabe>
+<h2>Lies m und t ab.</h2>
+<div class="rahmen"><svg id="g4" role="img" aria-label="Koordinatensystem. Eine Gerade geht durch (0|4), (1|6), (2|8) und (3|10)."></svg></div>
+<p>In <strong class="nowrap">y = mx + t</strong> ist t der Startwert an der y-Achse und m die Steigung. Steht vor dem x keine Zahl, ist es <strong>1 mal x</strong>. Steht hinten keine Zahl, ist t = 0.</p>
+<div id="a-lesen"></div>
+</article>
+</section>
+
+<section data-titel="Rechnen" hidden>
+<article class="seite" id="rechnen-1" data-aufgabe>
+<h2>Aus dem Preisschild wird eine Gleichung.</h2>
+<div class="rahmen"><svg id="s1" role="img" aria-label="Preisschild Tretboot: Startbetrag 5 Euro, jede Stunde 3 Euro. x Stunden kosten y Euro."></svg></div>
+<div id="a-text"></div>
+</article>
+<article class="seite" id="rechnen-2" data-aufgabe>
+<h2>Den Preis ausrechnen</h2>
+<div class="rahmen"><svg id="s2" role="img" aria-label="Preisschild Tretboot: Startbetrag 5 Euro, jede Stunde 3 Euro. 4 Stunden: Fragezeichen."></svg></div>
+<p class="kern">Tretboot: <span class="nowrap">y = 3x + 5</span></p>
+<p>x sind die Stunden, y ist der Preis in €. So rechnest du es für <strong>2 Stunden</strong> aus:</p>
+<div class="tafel" id="heft-y"></div><div id="a-y"></div>
+</article>
+<article class="seite" id="rechnen-3">
+<h2>So steht es im Heft: x gesucht</h2>
+<div class="rahmen"><svg id="s4" role="img" aria-label="Preisschild Hebebühne Tarif A: Startbetrag 10 Euro, jede Minute 2 Euro. x Minuten kosten 24 Euro."></svg></div>
+<p>Wie viele Minuten bekommst du auf der Hebebühne für 24 €?</p>
+<div class="tafel" id="heft-x"></div>
+</article>
+<article class="seite" id="rechnen-4" data-aufgabe>
+<h2>Die Stunden ausrechnen</h2>
+<div class="rahmen"><svg id="s3" role="img" aria-label="Preisschild Tretboot: Startbetrag 5 Euro, jede Stunde 3 Euro. Fragezeichen Stunden kosten 23 Euro."></svg></div>
+<p class="kern">Tretboot: <span class="nowrap">y = 3x + 5</span></p>
+<p>x sind die Stunden, y ist der Preis in €.</p>
+<div id="a-x"></div>
+</article>
+</section>
+
+<section data-titel="Zeichnen" hidden>
+<article class="seite" id="zeichnen-1">
+<h2>So zeichnest du <span class="nowrap">y = 2x + 1</span></h2>
+<div class="rahmen"><svg id="z1" role="img" aria-label="Gerade durch die Punkte (0|1), (1|3) und (2|5) mit einem Steigungsdreieck: 1 nach rechts, 2 nach oben."></svg></div>
+<p>Nimm kariertes Papier, Stift und Lineal und mach mit. Zeichne zuerst die beiden Achsen. Von einer Zahl zur nächsten sind es auf beiden Achsen <strong>2 Kästchen</strong>. Das ist 1 Einheit.</p>
+<div class="tafel" id="heft-z"></div>
+</article>
+<article class="seite" id="zeichnen-2" data-aufgabe>
+<h2>Zeichne <span class="nowrap">y = 3x + 2</span></h2>
+<div class="rahmen"><svg id="z2" role="img" aria-label="Leeres Koordinatensystem. Tipp die Punkte der Geraden y = 3x + 2 an."></svg></div>
+<p>2 Kästchen sind 1 Einheit, auf beiden Achsen.</p>
+<div id="a-zeichnen"></div>
+</article>
+</section>
+
+<section data-titel="Steigung" hidden>
+<article class="seite" id="minus-1" data-aufgabe>
+<h2>Eine Gerade, die nach unten geht</h2>
+<div class="rahmen"><svg id="m1" role="img" aria-label="Koordinatensystem. Unten Stunden, links Höhe in cm. Eine Kerze ist am Anfang 10 cm hoch und wird gleichmäßig kürzer. Nach 2 Stunden sind es 6 cm, nach 3 Stunden 4 cm."></svg></div>
+<p>Eine Kerze brennt. Am Anfang ist sie 10 cm hoch. Im Bild steht <strong>dieselbe Kerze</strong> nach 0, 1, 2, 3 und 4 Stunden. Bei den Preisen kam in jeder Stunde etwas dazu. Hier wird es in jeder Stunde weniger.</p>
+<div id="a-minus"></div>
+</article>
+<article class="seite" id="bruch-1" data-aufgabe>
+<h2>Eine flache Gerade</h2>
+<div class="rahmen"><svg id="m2" role="img" aria-label="Koordinatensystem. Unten Stunden, links Höhe in cm. Das Steigungsdreieck geht 2 Stunden nach rechts und 1 cm nach oben."></svg></div>
+<p>Es regnet gleichmäßig in eine Tonne. Am Anfang sind schon 3 cm Wasser darin. Im Bild steht <strong>dieselbe Tonne</strong> nach 0, 2, 4, 6 und 8 Stunden, blau ist das Wasser. Das Steigungsdreieck geht diesmal <strong>2 Stunden</strong> nach rechts.</p>
+<div id="a-bruch"></div>
+</article>
+</section>
+
+<section data-titel="Tarife" hidden>
+<article class="seite" id="tarif-1" data-aufgabe>
+<h2>Wann kosten beide gleich viel?</h2>
+<div class="rahmen"><svg id="t1" role="img" aria-label="Zwei Geraden für die Hebebühne. Tarif A beginnt bei 10 Euro und steigt um 2 Euro pro Minute. Tarif B beginnt bei 0 und steigt um 4 Euro pro Minute. Sie schneiden sich."></svg></div>
+<p>Die Hebebühne hat zwei Tarife. <strong class="t3">Tarif A:</strong> Startbetrag 10 €, jede Minute 2 €. <strong class="tb">Tarif B:</strong> Startbetrag 0 €, jede Minute 4 €. Sind beide Geraden gleich hoch, kosten beide Tarife gleich viel.</p>
+<div id="a-gleich"></div>
+</article>
+<article class="seite" id="tarif-2" data-aufgabe>
+<h2>Wann lohnt sich Tarif A?</h2>
+<div class="rahmen"><svg id="t2" role="img" aria-label="Dieselben zwei Geraden. Sie schneiden sich bei 5 Minuten und 20 Euro."></svg></div>
+<p><strong class="t3">Tarif A:</strong> Startbetrag 10 €, jede Minute 2 €. <strong class="tb">Tarif B:</strong> Startbetrag 0 €, jede Minute 4 €. Bei 5 Minuten schneiden sich die Geraden. Die Stelle heißt <strong>Schnittpunkt</strong>. Sonst gilt: <strong>Die tiefere Gerade ist billiger.</strong></p>
+<div id="a-ab"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Preisschild Taxi: Startbetrag 6 Euro, jeder Kilometer 3 Euro. 4 Kilometer: Fragezeichen."></svg></div>
+<p>Der Professor fährt 4 km mit dem Taxi. Er rechnet mit y = mx + t aus, was das kostet. x: Kilometer, y: Preis in €. Der Punkt · heißt „mal“.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Was kostet die Taxifahrt wirklich?</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Preisschild Taxi: Startbetrag 6 Euro, jeder Kilometer 3 Euro. 4 Kilometer: Fragezeichen."></svg></div>
+<p>Eine Taxifahrt: Der Startbetrag ist 6 €, jeder Kilometer kostet 3 €. Der Professor hat für 4 km 27 € ausgerechnet. Das ist falsch. Rechne du es richtig. x: Kilometer, y: Preis in €.</p>
+<div id="a-erwisch"></div>
+</article>
+<article class="seite" id="ende" data-aufgabe>
+<h2 id="ende-titel">Der Professor hängt noch oben.</h2>
+<div class="rahmen szene"><div class="bild"><svg id="sz" role="img" aria-label="Professor Daumen steht oben auf der Hebebühne. Der Automat zeigt: zu wenig. Tarif A: Startbetrag 10 Euro, jede Minute 2 Euro. Tarif B: Startbetrag 0 Euro, jede Minute 4 Euro."></svg></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p id="ende-lage">Er war 3 Minuten oben und hat 12 € eingeworfen. Der gelbe Rahmen zeigt: Er hat Tarif A gewählt. Dafür sind 12 € <strong>zu wenig</strong>. Der Automat berechnet 3 Minuten, mehr kommt nicht dazu.</p>
+<p>Tarif A: Startbetrag 10 €, jede Minute 2 €.<br>Tarif B: Startbetrag 0 €, jede Minute 4 €.</p>
+<div id="a-ende"></div>
+<div id="ende-rest" hidden><p class="kern">Bis zum Schnittpunkt lohnt sich der Tarif ohne Startbetrag, danach der mit dem kleineren Preis pro Minute.</p>
+<p class="neben">Im Schulbuch heißt das Thema „lineare Funktionen“. Manche Bücher schreiben b oder n statt t.</p>
+<p class="neben"><a href="../zusammenhaenge/">Zurück zu Wie hängt das zusammen?</a></p></div>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=121aa28d80"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/geraden.js?v=52d4d3c010"></script>
+</body>
+</html>

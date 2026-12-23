@@ -1,0 +1,14 @@
+/* Lektion Geraden. Durchgehend: t (Startwert) orange, m (Steigung) lila, Gerade blau. Tarif B grün. */
+.hell{--text:#24221f;--papier:#fff;--z:#8a1660;--klein:#b84a00;--gross:#1259a8;--gut:#1d6b34;--linie:#d9d2c5;--leise:#625d55}
+.ohne-prof .prof-figur{display:none}
+.tippbar{cursor:crosshair;touch-action:manipulation}
+.heft b,.nowrap{white-space:nowrap}
+.regler b{font-variant-numeric:tabular-nums}
+.gleichung{font-size:1.7rem;text-align:center;white-space:nowrap}
+/* Erste Seite: rechts steht der Automat, oben rechts ist Himmel, unten Wiese */
+#buehne-1:not(.film) .ecke{left:auto;right:.3rem}
+#buehne-1 .pfeil.nur-film:not(.bereit){top:auto;bottom:.4rem;left:.4rem;right:auto}
+.tb{color:var(--gut)}
+.knoepfe button{display:inline-flex;align-items:center;gap:.45rem}
+/* Am PC kleiner, damit Bild und Aufgabe zusammen zu sehen sind */
+@media (min-width:52rem){.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:30rem;margin:auto}}
