@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kreisausschnitt und Kreisbogen berechnen, einfach erklärt</title>
+<meta name="description" content="Kreisausschnitt, Kreisbogen und Kreisring verstehen: Der Winkel sagt, welcher Teil vom Kreis es ist. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/kreisteile/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Teile vom Kreis: Wie groß ist ein Stück Pizza genau?">
+<meta property="og:description" content="Kreisausschnitt, Kreisbogen und Kreisring verstehen: Der Winkel sagt, welcher Teil vom Kreis es ist. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/kreisteile/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=5ae3ce39d3">
+<link rel="stylesheet" href="../assets/kreisteile.css?v=c978de49a6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Formen und Räume","item":"https://mathe.herrseibert.de/formen/"},{"@type":"ListItem","position":3,"name":"Teile vom Kreis","item":"https://mathe.herrseibert.de/kreisteile/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Teile vom Kreis</a></li><li aria-current="page" id="pfad-hier">Der Käse</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Käse" hidden>
+<article class="seite film" id="kaese-1" data-aufgabe>
+<h1>Wie groß ist ein Stück Pizza genau?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film hell" id="film-bild"></div>
+<svg id="k1" class="nur-stab hell" role="img" aria-label="Eine Pizza von oben. Ihr Radius ist 30 Zentimeter. Ein Stück mit einem Winkel von 60 Grad ist gestrichelt umrandet. Darauf liegt noch zu wenig Käse."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Viel zu viel Käse für ein einziges Stück.<strong>Lern, wie du die richtige Zahl findest.</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Nur ein Stück der Pizza bekommt Käse. Der Käse-Automat fragt: Wie viele Quadratzentimeter ist das Stück groß?</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Stell den Regler so ein, dass der Käse genau das gestrichelte Stück bedeckt.</p>
+<label class="regler nur-stab"><span class="neben">Menge vom Käse</span><input type="range" id="kaese" min="15" max="150" step="3" value="24"></label>
+<p class="meldung nur-stab" id="kaese-text" role="status"></p>
+<p class="nur-stab">In dieser Lektion lernst du, wie du die Größe vom Stück ausrechnest. Professor Daumen hat sich beim Automaten verrechnet. Der Käse stand ihm bis zum Kinn.</p>
+</article>
+</section>
+
+<section data-titel="Entdecken" hidden>
+<article class="seite" id="teile-1" data-aufgabe>
+<h2>Wie groß ist der Winkel der halben Pizza?</h2>
+<div class="rahmen"><svg id="d1" class="hell" role="img" aria-label="Eine Pizza, in der Mitte durchgeschnitten. Gesucht ist der Winkel der halben Pizza, gemessen in der Mitte."></svg></div>
+<p>Den Winkel misst du in der Mitte der Pizza. Einmal ganz herum sind es 360 Grad, kurz: 360°.</p>
+<div id="a-d1"></div>
+
+</article>
+<article class="seite" id="teile-2" data-aufgabe>
+<h2>Ein Stück mit 60°: Wie groß ist seine Fläche?</h2>
+<div class="rahmen"><svg id="d2" class="hell" role="img" aria-label="Eine Pizza mit 1200 Quadratzentimetern. Ein Stück mit 60 Grad ist hervorgehoben. Gesucht ist seine Fläche."></svg></div>
+<p>Die ganze Pizza ist 1200 cm² groß. Ganz herum sind es 360°.</p>
+<div id="a-d2"></div>
+
+</article>
+<article class="seite" id="teile-3" data-aufgabe>
+<h2>Ein Stück mit 70°: Wie groß ist seine Fläche?</h2>
+<div class="rahmen"><svg id="d3" class="hell" role="img" aria-label="Eine Pizza mit 1080 Quadratzentimetern. Ein Stück mit 70 Grad ist hervorgehoben. Gesucht ist seine Fläche."></svg></div>
+<p>Diese Pizza ist 1080 cm² groß. 70° passen nicht glatt in 360°. Darum denken wir uns die Pizza in 360 ganz schmale Stücke geschnitten. Jedes hat 1°.</p>
+<div id="a-d3"></div>
+
+</article>
+<article class="seite" id="rand-1" data-aufgabe>
+<h2>Belag und Rand: zwei verschiedene Fragen</h2>
+<div class="rahmen"><svg id="d4" role="img" aria-label="Ein Stück von einem Kreis mit 60 Grad. Die Fläche heißt Kreisausschnitt, der gebogene Rand heißt Kreisbogen. Der ganze Rand ist 72 Zentimeter lang."></svg></div>
+<p>Bei einem Pizzastück kannst du nach zwei Dingen fragen: Wie viel Belag ist darauf? Und wie lang ist der knusprige Rand? Darum gibt es zwei Namen:</p>
+<p><strong class="a">Kreisausschnitt</strong> (auch: Sektor): das ganze Stück, eine Fläche.<br><strong class="u">Kreisbogen</strong>: nur sein Teil vom Rand, eine Länge.</p>
+<div id="a-d4"></div>
+
+</article>
+<article class="seite" id="rand-2" data-aufgabe>
+<h2>Kreisausschnitt oder Kreisbogen?</h2>
+<div class="rahmen"><svg id="d5" role="img" aria-label="Links ein Kreisausschnitt, seine Fläche ist gelb. Rechts ein Kreisbogen, nur der gebogene Rand ist lila."></svg></div>
+<p class="kern">Wonach wird gefragt? Tipp in jeder Zeile an.</p>
+<ol class="sorten" id="sorten"></ol>
+<p class="meldung" id="sorten-text" role="status"></p>
+</article>
+</section>
+
+<section data-titel="Formeln" hidden>
+<article class="seite" id="formel-1">
+<h2>Fläche vom Kreisausschnitt</h2>
+<div class="rahmen"><svg id="f1" role="img" aria-label="Ein Kreisausschnitt mit 6 Zentimetern Radius und 40 Grad. Gesucht ist die Fläche A."></svg></div>
+<div class="merke"><p><span class="a">A</span> = π · <span class="r">r²</span> · <span class="w">α</span> : 360</p></div>
+<p>So liest du die Formel: ganzer Kreis mal Winkel, dann durch 360. Der ganze Kreis ist π · r². Der Winkel heißt <strong class="w">α</strong>, sprich: Alpha. Du setzt ihn in Grad ein.</p>
+<div class="tafel" id="heft-a"></div>
+<p class="neben">Bei der Pizza hast du erst durch 360 geteilt und dann mal Winkel genommen. Es kommt dasselbe heraus.</p>
+</article>
+<article class="seite" id="formel-2" data-aufgabe>
+<h2>Wie viel Glas wischt der Scheibenwischer?</h2>
+<div class="rahmen"><svg id="f2" class="hell" role="img" aria-label="Das Heckfenster von einem Auto. Der Scheibenwischer ist 40 Zentimeter lang und dreht sich um 135 Grad. Gesucht ist die gewischte Fläche."></svg></div>
+<p>Der Scheibenwischer am Heckfenster dreht sich um 135°. Er ist 40 cm lang. Sein Gummi reicht vom Drehpunkt bis ans Ende.</p>
+<div id="a-f2"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+<article class="seite" id="formel-3">
+<h2>Länge vom Kreisbogen</h2>
+<div class="rahmen"><svg id="f3" role="img" aria-label="Ein Kreisausschnitt mit 5 Zentimetern Radius und 72 Grad. Gesucht ist die Länge b vom Kreisbogen."></svg></div>
+<div class="merke"><p><span class="u">b</span> = 2 · π · <span class="r">r</span> · <span class="w">α</span> : 360</p></div>
+<p>Auch der Bogen ist ein Teil vom Ganzen, diesmal vom Umfang. Der ganze Umfang ist U = 2 · π · r. Das ist dasselbe wie π · d, denn der Durchmesser ist 2 · r.</p>
+<div class="tafel" id="heft-b"></div>
+</article>
+<article class="seite" id="formel-4" data-aufgabe>
+<h2>Wie lang ist der Weg durch die Kurve?</h2>
+<div class="rahmen"><svg id="f4" class="hell" role="img" aria-label="Die Kurve einer Laufbahn von oben. Sie ist ein halber Kreis. Von der Mitte bis zur Linie der Läuferin sind es 35 Meter. Gesucht ist der Weg durch die Kurve."></svg></div>
+<p>Die Kurve einer Laufbahn ist ein halber Kreis. Die Läuferin bleibt immer genau 35 m von der Mitte entfernt.</p>
+<div id="a-f4"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+<article class="seite" id="umfang-1" data-aufgabe>
+<h2>Wie weit läuft die Ameise um das Pizzastück?</h2>
+<div class="rahmen"><svg id="f5" class="hell" role="img" aria-label="Ein Pizzastück mit 20 Zentimetern Radius. Der Bogen ist 31,4 Zentimeter lang. An der Spitze sitzt eine Ameise."></svg></div>
+<p>Eine Ameise startet an der Spitze. Sie läuft außen herum, einmal um das ganze Stück, bis sie wieder an der Spitze ist. Der Radius ist 20 cm. Der Kreisbogen ist schon ausgerechnet: rund 31,4 cm.</p>
+<div id="a-f5"></div>
+
+</article>
+</section>
+
+<section data-titel="Zusammengesetzt" hidden>
+<article class="seite" id="ring-1" data-aufgabe>
+<h2>Wie groß ist die Fläche vom Weg?</h2>
+<div class="rahmen"><svg id="r1" class="hell" role="img" aria-label="Ein runder Teich, rundherum ein Weg. Von der Mitte bis zum Teichrand sind es 3 Meter, bis zum äußeren Rand vom Weg 5 Meter."></svg></div>
+<p>Um einen runden Teich geht überall ein gleich breiter Weg. Von der Mitte bis zum Ufer sind es r = 3 m. Von der Mitte bis zum äußeren Rand vom Weg sind es R = 5 m. So eine Form heißt <strong>Kreisring</strong>.</p>
+<div id="a-r1"></div>
+<div id="r1-b" hidden><div class="merke"><p><span class="a">A</span> = π · R² − π · r²</p></div>
+<div id="a-r1b"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p></div>
+</article>
+<article class="seite" id="zusammen-1" data-aufgabe>
+<h2>Wie viel Teig bleibt übrig?</h2>
+<div class="rahmen"><svg id="r2" class="hell" role="img" aria-label="Ein Quadrat aus Teig, 20 Zentimeter breit. Darin ein Kreis, der alle vier Seiten berührt."></svg></div>
+<p>Das Teigstück ist ein Quadrat, 20 cm breit und 20 cm hoch. Du stichst den größten Kreis aus, der hineinpasst. Gesucht ist der Rest in den vier Ecken zusammen.</p>
+<div id="a-r2"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+<article class="seite" id="zusammen-2" data-aufgabe>
+<h2>Wie groß ist das Scheunentor?</h2>
+<div class="rahmen"><svg id="r3" class="hell" role="img" aria-label="Ein Scheunentor. Unten ein Rechteck, 6 Meter breit und 4 Meter hoch. Oben darauf ein halber Kreis."></svg></div>
+<p>Unten ist das Tor ein Rechteck, 6 m breit und 4 m hoch. Oben sitzt ein halber Kreis genau darauf, genauso breit wie das Rechteck.</p>
+<div id="a-r3"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+
+<section data-titel="Rückwärts" hidden>
+<article class="seite" id="rueck-1" data-aufgabe>
+<h2>Auf welchen Winkel stellst du den Rasensprenger?</h2>
+<div class="rahmen"><svg id="u1" class="hell" role="img" aria-label="Ein Rasensprenger von oben. Der ganze Kreis hat 720 Quadratmeter. Nass werden sollen 160 Quadratmeter. Gesucht ist der Winkel."></svg></div>
+<p>Dreht sich der Rasensprenger ganz herum, wird ein Kreis mit 720 m² nass. Er soll aber nur 160 m² gießen. Dafür kannst du einen kleineren Winkel einstellen. Er spritzt immer gleich weit.</p>
+<div id="a-u1"></div>
+
+</article>
+<article class="seite" id="rueck-2">
+<h2>So steht es im Heft: Radius gesucht</h2>
+<div class="rahmen"><svg id="u2" role="img" aria-label="Ein Fächer mit 60 Grad. Der gebogene Rand ist 31,4 Zentimeter lang. Gesucht ist der Radius."></svg></div>
+<p>Ein Fächer hat die Form von einem Kreisausschnitt mit 60°. Am gebogenen Rand entlang misst du 31,4 cm. Wie lang ist der Radius?</p>
+<div class="tafel" id="heft-r"></div>
+</article>
+<article class="seite" id="rueck-3" data-aufgabe>
+<h2>Wie hoch ist die Skaterampe?</h2>
+<div class="rahmen"><svg id="u3" class="hell" role="img" aria-label="Eine Skaterampe von der Seite. Die Fahrbahn ist ein Viertel vom Kreisrand und 4,71 Meter lang. Gesucht ist die Höhe. Sie ist genauso lang wie der Radius."></svg></div>
+<p>Von der Seite gesehen ist die Fahrbahn ein Viertel vom Kreisrand. Am gebogenen Blech entlang misst du 4,71 m. Die Rampe ist so hoch wie der Radius von diesem Kreis.</p>
+<div id="a-u3"></div>
+<p class="neben" id="pi-u3" hidden>Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+
+<section data-titel="Alltag" hidden>
+<article class="seite" id="alltag-1" data-aufgabe>
+<h2>Ist ein Achtel der großen Pizza mehr als ein Viertel der kleinen?</h2>
+<div class="rahmen"><svg id="s1" class="hell" role="img" aria-label="Zwei Pizzen von oben. Die kleine hat 24 Zentimeter Durchmesser, ein Viertel ist hervorgehoben. Die große hat 40 Zentimeter Durchmesser, ein Achtel ist hervorgehoben."></svg></div>
+<p>Auf der Speisekarte steht der Durchmesser: Die kleine Pizza hat 24 cm, die große 40 cm. Beide sind gleich dick.</p>
+<div id="a-s1"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+<p class="neben" id="ueb-pi">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" class="hell" role="img" aria-label="Ein Beet von oben, ein Viertelkreis. Die beiden geraden Kanten sind je 6 Meter lang. Gesucht ist die Länge vom Zaun rundherum."></svg></div>
+<p>Ein Beet ist ein Viertelkreis mit 6 m Radius. Rund um das ganze Beet soll ein Zaun, damit kein Hase hineinkommt. Der Professor rechnet aus, wie viele Meter Zaun er braucht.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie lang wird der Zaun wirklich?</h2>
+<div class="rahmen"><svg id="e2" class="hell" role="img" aria-label="Ein Beet von oben, ein Viertelkreis. Die beiden geraden Kanten sind je 6 Meter lang. Gesucht ist die Länge vom Zaun rundherum."></svg></div>
+<p>Das Beet ist ein Viertelkreis mit 6 m Radius. Der Zaun soll um das ganze Beet gehen. Der Professor hat nur 9,42 m ausgerechnet. Das ist zu wenig. Rechne du es richtig.</p>
+<div id="a-erwisch"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+</section>
+
+<section data-titel="Stück" hidden>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Wie groß ist das Pizzastück?</h2>
+<div class="rahmen"><svg id="x1" class="hell" role="img" aria-label="Eine Pizza von oben. Ihr Radius ist 30 Zentimeter. Ein Stück mit einem Winkel von 60 Grad ist gestrichelt umrandet. Gesucht ist seine Fläche."></svg></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p>Ein Automat streut Käse auf das Stück. Er braucht dafür eine Zahl: Wie viele Quadratzentimeter ist das Stück groß? Die Pizza hat einen Radius von 30 cm. Das Stück hat 60°.</p>
+<div id="a-ende"></div>
+<p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+<div id="ende-merke" hidden><p>Professor Daumen hat 169560 eingetippt. Er hat die ganze Pizza mal 60 genommen und das Teilen durch 360 vergessen. Darum kam 360-mal so viel Käse.</p>
+<p class="kern">Fläche: <span class="nowrap">A = π · r² · α : 360</span><br>Rand: <span class="nowrap">b = 2 · π · r · α : 360</span></p>
+<p>Der Winkel sagt, welcher Teil vom ganzen Kreis es ist. Der Teil ist bei Fläche und Rand derselbe.</p></div>
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=c06166b1de"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/kreisteile.js?v=1439e63887"></script>
+</body>
+</html>

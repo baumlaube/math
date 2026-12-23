@@ -1,0 +1,31 @@
+/* Lektion Teile vom Kreis. Farben wie beim Kreis: Durchmesser blau, Radius orange, Rand lila, Fläche gelb. Dazu der Winkel in Türkis. */
+:root{--fl:#7d5a00;--fl-bild:#f0b400;--wk:#00706b}
+@media (prefers-color-scheme:dark){:root{--fl:#ffd76a;--fl-bild:#d9a520;--wk:#5fd6cf}}
+.hell{--fl:#7d5a00;--fl-bild:#f0b400;--wk:#00706b;--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--gut:#1d6b34;--linie:#d9d2c5;--leise:#625d55}
+svg.hell{background:#fff}
+.r{color:var(--klein)}.u{color:var(--z)}.a{color:var(--fl)}.w{color:var(--wk)}
+.t-fl{fill:var(--fl)!important}.t-w{fill:var(--wk)!important}
+.heft b,.nowrap{white-space:nowrap}
+@media (max-width:400px){.heft>li>b{font-size:1.15rem}}
+.blase small{display:block;font-size:.9rem;font-weight:400}
+@media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding-inline:.3rem;font-size:.92rem}}
+/* Erste Seite: Unten liegt der Käse, die Knöpfe kommen an den oberen Rand. Die Tafel steht unter dem Bild, das Endbild bleibt frei. */
+#kaese-1 .pfeil{top:.4rem;right:.4rem}
+#kaese-1 .pfeil.nur-film:not(.bereit){top:.4rem;bottom:auto;left:.4rem;right:auto}
+#kaese-1 .zwischen{position:static;background:#1c1a17}
+#kaese-1 .zwischen strong{margin:.2rem 0}
+#film-blase:before,#blase-ende:before{left:calc(80% - .5rem)}#film-blase,#blase-ende{width:100%}
+/* Bewegung vor der Frage: Das Bild bleibt an seinem Platz */
+.rahmen.vorher{position:relative!important}
+/* Fläche oder Rand: je Zeile zwei Knöpfe */
+.sorten{list-style:none;margin:0;padding:0}
+.sorten li{padding:.6rem 0}.sorten li+li{border-top:1px solid var(--linie)}
+.sorten p{margin:0 0 .4rem}
+.sorten div{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.sorten button{padding-inline:.3rem}
+.sorten .stimmt{border-color:var(--gut);background:var(--gutbg);font-weight:700}
+.sorten small{display:block;font-size:1rem;margin-top:.35rem}
+/* Üben: Der Auftrag steht vor den Angaben */
+.auftrag{display:block;font-size:1.2rem}
+/* neun Register in eine Zeile */
+@media (min-width:52rem){.schritte button{padding:.3rem .25rem}}
