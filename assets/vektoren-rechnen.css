@@ -63,3 +63,6 @@ svg.tippen{cursor:pointer;touch-action:manipulation}
 svg.drehen{cursor:grab;touch-action:none}
 .dreimal{list-style:none;margin:0;padding:0}.dreimal li{padding:.15rem 0}
 #drachen-1 .pfeil.nur-film:not(.bereit){left:.4rem;right:auto}
+/* Film: Oben stehen Denkblasen, die runden Knöpfe kommen nach unten rechts */
+#drachen-1.film .film-ecke{top:auto;bottom:.4rem}
+#drachen-1.film .rahmen:has(.zwischen:not([hidden])) .film-ecke{top:.3rem;bottom:auto}

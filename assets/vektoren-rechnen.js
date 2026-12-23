@@ -189,13 +189,13 @@ function regler(ziel, t) {
 ARTEN.regler = regler;
 
 /* ---------- Der Drachen ---------- */
-const DM = 44, wickel = (add, x, y, s) => { const g = add(el("g", { class: "prof-figur", transform: `translate(${x} ${y}) scale(${s})` })); let d = ""; for (let i = 0; i < 7; i++) d += `M${-21 + i % 2 * 2} ${-86 + i * 8}q22 ${i % 2 ? 11 : 6} 42 ${i % 2 ? -3 : 3}`; g.innerHTML = `<path d="${d}" fill="none" stroke="#fff" stroke-width="5"/><path d="${d}" fill="none" stroke="#8a1660" stroke-width="2.6"/>`; };
+const DM = 44;
 /* Bauplan. y: Höhe der Spitze über K. ky: Lage von K im Bild. t: winkel, dreieck und Maße nach Bedarf */
-function bauplan(svg, { y = 5, ky = 300, mass = false, frage = true, winkel = null, prof = "verlegen", gewickelt = true, gesucht = false, wert = null } = {}) {
+function bauplan(svg, { y = 5, ky = 300, mass = false, frage = true, winkel = null, prof = "verlegen", gesucht = false, wert = null } = {}) {
   svg.setAttribute("viewBox", "0 0 720 545"); svg.replaceChildren(); const add = e => (svg.append(e), e), kx = 230, P = (a, b) => [kx + a * DM, ky - b * DM], K = P(0, 0), S = P(-2, y), R = P(3, 1), Li = P(-3, -1), q = 5.385 / Math.hypot(2, y), E = P(2 * q, -y * q);
   add(el("rect", { width: 720, height: 545, fill: "#e9dcc6" })); add(el("rect", { x: 8, y: 8, width: 488, height: 529, fill: "#fffdf4", stroke: "#b9a679", "stroke-width": 3 }));
   let d = ""; for (let i = -5; i <= 6; i++) d += `M${P(i, 0)[0]} 10V535`; for (let j = -8; j <= 8; j++) { const q = P(0, j)[1]; if (q > 12 && q < 533) d += `M10 ${q}H494`; } add(el("path", { d, stroke: "#8a98a6", "stroke-width": 1.5, opacity: .5 }));
-  if (!gesucht) add(el("polygon", { points: punkte([S, R, E, Li]), fill: "#f0a43a", opacity: .28 }));
+  if (!gesucht) add(el("polygon", { points: punkte([S, R, E, Li]), fill: "#e88f98", opacity: .34 }));
   const holz = { stroke: "#a9763f", "stroke-width": 12, "stroke-linecap": "round", opacity: .55 }; add(linie(Li, R, holz)); if (!gesucht) add(linie(S, E, holz));
   
   if (winkel) bogen(add, K, richtung([3, 1]), richtung([-2, y]), { r: 62, f: TX, text: winkel });
@@ -204,28 +204,110 @@ function bauplan(svg, { y = 5, ky = 300, mass = false, frage = true, winkel = nu
   if (mass) { wege(add, P, [0, 0], [3, 1], 2, false); wege(add, P, [0, 0], [-2, y], 2, false); }
   punktN(add, K, "K", [.25, 1], TX, 32); if (frage) txt(add, [K[0] + 46, K[1] - 62], "?", LI, 44);
   if (wert !== null) { txt(add, [610, 44], "Skalarprodukt", TX, 27); txt(add, [610, 88], zahl(wert, 0), LI, 44); }
-  if (prof) { figurP(add, prof, 610, 500, 1.3); if (gewickelt) wickel(add, 610, 500, 1.3); }
+  if (prof) { figurP(add, prof, 610, 500, 1.3); }
 }
 /* Wiese: Drachen an der Stelle d mit Drehung, Schnur bis zur Hand */
-function wiese(svg, { p = [470, 478], h = "steht", s = 1.05, d = [200, 130], dreh = 0, umw = 0, hand = [-22, -50] }) {
+function wiese(svg, { p = [470, 478], h = "steht", s = 1.05, d = [200, 130], dreh = 0, hand = [-22, -50] }) {
   svg.setAttribute("viewBox", "0 0 720 545"); svg.replaceChildren(); const add = e => (svg.append(e), e);
   add(el("rect", { width: 720, height: 545, fill: "#cdeafc" })); add(el("path", { d: "M0 440Q220 415 430 440T720 434V545H0Z", fill: "#8cc36c" })); add(el("path", { d: "M70 90q18-26 44-12q24-22 46 4q30 0 24 26H66q-14-10 4-18ZM560 60q14-20 34-9q19-17 36 3q24 0 19 20h-92q-11-8 3-14Z", fill: "#fff", opacity: .85 }));
   const H = [p[0] + hand[0] * s, p[1] + hand[1] * s]; add(el("path", { d: `M${H}Q${(H[0] + d[0]) / 2} ${(H[1] + d[1]) / 2 + 24} ${d}`, fill: "none", stroke: "#8a1660", "stroke-width": 2.5 }));
-  const vorn = d[1] > p[1] - 60, drachen = () => { const g = add(el("g", { transform: `translate(${d}) rotate(${dreh}) scale(.95)` })); g.innerHTML = '<path d="M-4-52L32-6L6 58L-32 6Z" fill="#f0a43a" stroke="#7a4b2a" stroke-width="3"/><path d="M-32 6L32-6M-4-52L6 58" stroke="#7a4b2a" stroke-width="4"/><path d="M6 58q14 14 2 26t4 26" fill="none" stroke="#c22a22" stroke-width="4"/>'; };
-  if (!vorn) drachen(); figurP(add, h, p[0], p[1], s); if (umw) wickel(add, p[0], p[1], s); if (vorn) drachen();
+  const vorn = d[1] > p[1] - 60, drachen = () => { const g = add(el("g", { transform: `translate(${d}) rotate(${dreh}) scale(.95)` })); g.innerHTML = '<path d="M-4-52L32-6L6 58L-32 6Z" fill="#e88f98" stroke="#7a4b2a" stroke-width="3"/><path d="M-32 6L32-6M-4-52L6 58" stroke="#7a4b2a" stroke-width="4"/><path d="M6 58q14 14 2 26t4 26" fill="none" stroke="#c22a22" stroke-width="4"/>'; };
+  if (!vorn) drachen(); figurP(add, h, p[0], p[1], s); if (vorn) drachen();
 }
+/* ---------- Film: Drei Drachen ----------
+   Drehbuch: entwurf/drehbuecher/vektoren-rechnen.md. Gezeichnet in 390 × 295 Punkten, unten bleiben rund 40 für die Knöpfe frei.
+   Winkel zwischen den Stäben: erster 60°, zweiter 74°, gekaufter 90°, dritter wie in der Aufgabe: a = (3|1), b = (−2|5). Ob der dritte stimmt, verrät der Film nicht. */
+const drachenBild = (() => {
+  const R = "#3b2c21", D = "#24221f", LP = "#8a1660", BS = "#1259a8", E = 250, W2 = Math.PI / 180;
+  Object.assign(PROFFIGUR.GESICHT, (() => { const r = PROFFIGUR.PF.rand, st = PROFFIGUR.strich, a = x => `<ellipse cx="${x}" cy="-116.5" rx="4.3" ry="5" fill="#fff" stroke="${r}" stroke-width="1.1"/>`;
+    return { nachoben: a(-9.8) + a(3.8) + '<circle cx="-10.6" cy="-119.2" r="2"/><circle cx="3" cy="-119.2" r="2"/>' + st("M-13.6-124.6q3-2 6-.8M.6-125.2q4-2.4 7.2.4", "#8f8779", 2.6) + st("M-6-98H1.6", r, 1.7) }; })());
+  const G = (attr, ...t) => { const g = el("g", attr); g.append(...t); return g; }, F = (d, fill, a = {}) => el("path", { d, fill, ...a }), Z = (d, st = R, w = 2, a = {}) => el("path", { d, fill: "none", stroke: st, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...a });
+  const K = (x, y, b, h, fill, a = {}) => el("rect", { x, y, width: b, height: h, fill, ...a }), T = (x, y, t, gr, f = D) => { const e = el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central" }, t); e.style.cssText = `font-size:${gr}px;font-weight:700;fill:${f};stroke:none`; return e; };
+  const kreis = (x, y, r, von, bis) => { const P = w => [x + r * Math.cos(w * W2), y - r * Math.sin(w * W2)].map(v => v.toFixed(1)).join(" "); return `M${P(von)}A${r} ${r} 0 0 0 ${P(bis)}`; }; // Winkel wie im Heft, gegen den Uhrzeigersinn
+  const pfeil = (x1, x2, y, f = D) => G({}, Z(`M${x1} ${y}H${x2 - 5}`, f, 4), F(`M${x2 + 5} ${y}l-11-7.5v15z`, f));
+  const rechterW = (x, y, r, quer = 0, f = LP, w = 3) => G({}, Z(kreis(x, y, r, quer, quer + 90), f, w), el("circle", { cx: x + r * .55 * Math.cos((quer + 45) * W2), cy: y - r * .55 * Math.sin((quer + 45) * W2), r: w * .8, fill: f }));
+  const DREI = { quer: Math.atan2(1, 3) / W2, winkel: (Math.atan2(5, -2) - Math.atan2(1, 3)) / W2, farbe: "#e88f98" }, EINS = { winkel: 60, farbe: "#f0a43a" }, ZWEI = { winkel: 74, farbe: "#8fcdb0" }, BLAU = { winkel: 90, farbe: "#6fb1e8" };
+  /* x, y: Kreuz der Stäbe. quer: Richtung vom rechten Ende des Querstabs. luecke: 0 bis 1, zeigt gestrichelt den rechten Winkel und rot, wie viel fehlt (nie beim dritten) */
+  function drachen({ x, y, m = 7, quer = 0, winkel, farbe, schwanz = true, staebe = false, dicke = .5, luecke = 0 }) {
+    const P = (l, w) => [x + m * l * Math.cos(w * W2), y - m * l * Math.sin(w * W2)], q = Math.sqrt(10), s = Math.sqrt(29), re = P(q, quer), li = P(q, quer + 180), sp = P(s, quer + winkel), un = P(s, quer + winkel + 180), g = G({});
+    if (schwanz) g.append(Z(`M${un}q${m} ${m} 0 ${m * 2}t0 ${m * 2}t0 ${m * 1.6}`, "#c22a22", Math.max(1.6, m * .3)));
+    if (!staebe) g.append(el("polygon", { points: punkte([sp, re, un, li]), fill: farbe, stroke: "#7a4b2a", "stroke-width": Math.max(1.4, m * .2), "stroke-linejoin": "round" }));
+    const holz = { stroke: "#7a4b2a", "stroke-width": m * dicke }; g.append(linie(li, re, holz), linie(sp, un, holz), el("circle", { cx: x, cy: y, r: m * .32, fill: "#c9ccd4", stroke: R }));
+    if (luecke) { const e = P(s * 1.12, quer + 90); g.append(G({ opacity: luecke }, F(kreis(x, y, m * s * .92, quer + winkel, quer + 90).replace("M", `M${x} ${y}L`) + "Z", "#e2453b", { opacity: .75 }), linie([x, y], e, { stroke: "#fff", "stroke-width": 5 }), linie([x, y], e, { stroke: D, "stroke-width": 2.8, "stroke-dasharray": "6 5" }), rechterW(x, y, m * 2, quer, D, 2))); }
+    return g;
+  }
+  function prof({ x, y = E, gr = 150, h = "steht", gesicht, hand, dreh = 0 }) {
+    const m = gr / 160, o = { ...PROFFIGUR.HALTUNG[h] }; if (gesicht) o.gesicht = gesicht;
+    if (hand) { const dx = (hand[0] - x) / m + 10, dy = (hand[1] - y) / m + 86, w = Math.atan2(-dx, dy) / W2, l = Math.hypot(dx, dy) / 44, k = Math.acos(Math.min(1, l)) / W2; o.arm = [w - k, w + k, Math.max(1, l)]; }
+    const g = G({ class: "prof-figur", transform: `translate(${x} ${y}) rotate(${dreh}) scale(${m})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(o); return g;
+  }
+  /* „Sieht so aus“: er selbst beim Peilen */
+  const augenmass = (x, y, m = 1) => { const s = el("svg", { x: x - 33 * m, y: y - 27 * m, width: 66 * m, height: 54 * m, viewBox: "-64 -158 104 85" }); s.append(prof({ x: 0, y: 0, gr: 160, h: "peilt" })); return s; };
+  /* n: wie viele Lagen Schnur schon um ihn liegen, von den Schuhen bis zum Kinn sind es LAGEN. ab der wievielten zwei Farben */
+  const LAGEN = 19, lageY = n => -5 - n * 4.6;
+  function schnur({ x, y = E, gr = 150, n, zwei = 99, dreh = 0 }) {
+    const g = G({ transform: `translate(${x} ${y}) rotate(${dreh}) scale(${gr / 160})` }), breit = i => 14 + 8 * Math.sin(Math.min(1, i / (LAGEN - 2)) * Math.PI * .72); if (n > 1) { let l = "", r = ""; for (let i = 0; i < n; i++) { l += `L${-breit(i)} ${lageY(i)}`; r = `L${breit(i)} ${lageY(i)}` + r; } g.append(F("M" + l.slice(1) + r + "Z", "#fff", { opacity: .93 })); }
+    for (let i = 0; i < n; i++) { const b = breit(i), u = Math.min(1, n - i), h = i % 2 ? 3.4 : -2.4; g.append(Z(`M${-b} ${lageY(i)}Q0 ${lageY(i) + 7} ${-b + 2 * b * u} ${lageY(i) + h * u}`, i >= zwei && i % 2 ? BS : LP, 2.5)); } return g;
+  }
+  /* zeigt: ein Arm nach oben. um: Blick zur anderen Seite. kopf: Gesicht seitlich verschoben, −1 bis 1, zum Kopfschütteln */
+  function kind({ x, y = E, gr = 92, hemd = "#2f9c57", haar = "#2b211b", zeigt = false, um = false, mund = "froh", kopf = 0 }) {
+    const m = gr / 102, k = kopf * 5, g = G({ transform: `translate(${x} ${y}) scale(${um ? -m : m} ${m})`, "stroke-linecap": "round", "stroke-linejoin": "round", stroke: R, "stroke-width": 1.6 }, Z("M-7 0V-34M7 0V-34", "#2f4870", 9), F("M-14-36Q-14-68 0-70Q14-68 14-36Z", hemd), Z(`M-11-60L-24-42M11-60L${zeigt ? "34-86" : "24-42"}`, "#f2c6a0", 7), el("circle", { cy: -84, r: 15, fill: "#f2c6a0" }), F("M-15-86Q-14-103 0-102Q14-103 15-86Q0-95-15-86Z", haar));
+    for (const q of [-5, 5]) g.append(el("circle", { cx: q + k, cy: -83, r: 1.7, fill: "#1d1a19", stroke: "none" })); g.append(Z({ froh: "M-5-75.5Q0-72 5-75.5", ernst: "M-4-75H5", offen: "M-2-75.5a2.2 2.4 0 1 0 4 0z" }[mund], R, 1.6, { transform: `translate(${k} 0)` })); return g;
+  }
+  const HAT = { hemd: "#e8730c", haar: "#6d431a" };
+  function blase({ x, y, b, h, kopf, op = 1 }, ...inhalt) { const g = G({ opacity: op }); gedankenblase(e => g.append(G({ transform: "scale(.5)" }, e)), { x: 2 * x, y: 2 * y, b: 2 * b, h: 2 * h, kopf: kopf.map(v => 2 * v) }); g.append(...inhalt); return g; }
+  const siehtSoAus = (x, y) => [augenmass(x, y), pfeil(x + 40, x + 52, y), Z(`M${x + 68} ${y - 19}V${y + 16}H${x + 102}`, "#7a4b2a", 6), rechterW(x + 68, y + 16, 21)];
+  const buehne = (svg, innen) => { svg.setAttribute("viewBox", "0 0 720 545"); svg.replaceChildren(); const g = G({ transform: `scale(${720 / 390})` }); svg.append(g); const add = e => (g.append(e), e); add(K(0, 0, 390, 296, innen ? "#f6efe2" : "#cdeafc")); add(K(0, 222, 390, 74, innen ? "#d9c3a0" : "#8cc36c")); return add; };
+  return {
+    LAGEN,
+    wunsch(svg, op, t = 0) { // Das Kind will auch einen
+      const add = buehne(svg), y = 52 + 3 * Math.sin(t / 380); add(Z(`M50 184Q40 134 56 ${y + 26}`, "#625d55", 1.6)); add(drachen({ x: 56, y, ...BLAU })); add(kind({ x: 32, gr: 74, ...HAT, zeigt: true })); add(kind({ x: 132, um: true, zeigt: true }));
+      add(prof({ x: 324, gr: 146, gesicht: "nachoben" })); add(blase({ x: 128, y: 4, b: 196, h: 118, kopf: [300, 128], op }, drachen({ x: 204, y: 63, m: 7.4, winkel: 90, staebe: true, schwanz: false }), rechterW(204, 63, 17), T(264, 62, "?", 46, LP)));
+    },
+    peilen(svg, op, nickt = 0) { // Der erste Drachen auf der Staffelei
+      const add = buehne(svg, true); add(Z("M40 250L92 30L144 250M52 200H132", "#a5793f", 6)); add(K(20, 26, 150, 170, "#fff", { stroke: "#8a5a32", "stroke-width": 4 })); add(drachen({ x: 96, y: 110, m: 13.5, ...EINS, schwanz: false }));
+      add(Z("M277 142L96 110", LP, 2, { "stroke-dasharray": "6 5" })); add(kind({ x: 356, gr: 84, um: true })); add(prof({ x: 288, h: "peilt", dreh: -nickt })); add(blase({ x: 178, y: 2, b: 196, h: 86, kopf: [290, 110], op }, ...siehtSoAus(238, 45)));
+    },
+    /* flug: [{ x, y, m, neig, vorn }] für einen oder zwei Drachen, n: Lagen Schnur */
+    kreisen(svg, { flug, n = 0, zwei = 99, luecke = 1, bahn = null, wackel = 0, gesicht = "erschrocken", mund = "offen" }) {
+      const add = buehne(svg), X = 190, fertig = n >= LAGEN - .5, knoten = [X, E + lageY(Math.min(n, LAGEN - 1)) * 150 / 160]; if (bahn) add(el("ellipse", { cx: X, cy: bahn[2], rx: bahn[0], ry: bahn[1], fill: "none", stroke: LP, "stroke-width": 2.5, "stroke-dasharray": "9 7", opacity: .55 }));
+      const teil = f => { add(Z(`M${n ? knoten : [X - 20, E - 76]}Q${(X + f.x) / 2} ${(knoten[1] + f.y) / 2 + 14} ${f.x} ${f.y}`, f.nr ? BS : LP, 1.9)); add(drachen({ x: f.x, y: f.y, m: f.m, quer: f.neig, ...(f.nr ? ZWEI : EINS), luecke })); };
+      add(kind({ x: 356, gr: 86, um: true, mund })); flug.filter(f => !f.vorn).forEach(teil);
+      add(prof({ x: X, gesicht: fertig ? "nachoben" : gesicht, dreh: wackel, ...(n ? {} : { hand: [X - 20, E - 76] }) })); if (n) add(schnur({ x: X, n, zwei, dreh: wackel })); flug.filter(f => f.vorn).forEach(teil);
+    },
+    dritter(svg, op, zug, kopf) { // Das Kind zieht den Drachen zu sich
+      const add = buehne(svg), dx = 34 * zug, kx = 128 - dx, dy = 178 - dx, PX = 272 - 8 * zug, H = [PX - 52, 172]; add(blase({ x: 4, y: 2, b: 134, h: 108, kopf: [kx - 2, 134], op }, el("ellipse", { cx: 72, cy: 54, rx: 38, ry: 28, fill: "none", stroke: LP, "stroke-width": 2.5, "stroke-dasharray": "6 5" }), drachen({ x: 42, y: 44, m: 3.8, quer: 14, ...EINS, schwanz: false }), prof({ x: 78, y: 88, gr: 58 }), schnur({ x: 78, y: 88, gr: 58, n: 19 })));
+      add(kind({ x: kx, gr: 110, mund: "ernst", kopf })); add(drachen({ x: dy, y: 174, m: 11.5, ...DREI, quer: 90 - DREI.winkel, schwanz: false })); const a = `M${kx + 13} 194L${dy - 4} 206M${kx - 9} 198Q${kx + 6} 224 ${dy - 8} 217`; add(Z(a, R, 10)); add(Z(a, "#f2c6a0", 7));
+      if (kopf !== 0) add(Z(`M${kx - 22} 150q-6 9 0 18M${kx + 22} 150q6 9 0 18`, D, 2.4));
+      add(prof({ x: PX, gr: 158, hand: H })); add(blase({ x: 178, y: 2, b: 196, h: 84, kopf: [PX + 2, 98], op }, ...siehtSoAus(238, 44)));
+    },
+    papier(svg, op = 1) { // Schlussbild: a = (3|1), b = (−2|5) auf dem Gitter
+      const add = buehne(svg, true), m = 21, X = 134, Y = 132; add(K(8, 8, 258, 238, "#fffdf4", { stroke: "#b9a679", "stroke-width": 2 })); let d = ""; for (let i = -5; i <= 6; i++) d += `M${X + i * m} 9V245`; for (let j = -5; j <= 5; j++) d += `M9 ${Y + j * m}H265`; add(Z(d, "#8a98a6", 1, { opacity: .8 }));
+      add(el("polygon", { points: punkte([[X + 3 * m, Y - m], [X - 2 * m, Y - 5 * m], [X - 3 * m, Y + m], [X + 2 * m, Y + 5 * m]]), fill: DREI.farbe, opacity: .38 })); add(drachen({ x: X, y: Y, m, ...DREI, staebe: true, schwanz: false, dicke: .38 }));
+      add(G({ opacity: op }, Z(kreis(X, Y, 40, DREI.quer, DREI.quer + DREI.winkel), LP, 4), K(166, 44, 88, 42, "#fffdf4", { rx: 8 }), T(210, 66, "90°?", 36, LP))); add(prof({ x: 330, gesicht: "nachoben" }));
+    }
+  };
+})();
 async function szeneDrachen(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = s => { blase.textContent = s; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = '<svg class="hell" role="img" aria-label="Professor Daumen peilt über den Daumen den Bauplan von einem Drachen an. Auf der Wiese fliegt der Drachen im Kreis um ihn herum und wickelt ihn in die Schnur ein."></svg>'; const svg = ziel.firstChild;
-  if (ruhig) { bauplan(svg); sag("„Rechter Winkel. Das hatte ich genau gesehen.“"); return fertig(); }
-  const lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  bauplan(svg, { prof: "peilt", gewickelt: false, frage: false }); sag("„Rechter Winkel. Das sehe ich.“"); await warte(2400); if (alt()) return;
-  blase.hidden = true; const M = [470, 330], hoch = t => [230 + 6 * Math.sin(t / 200), 130 + 8 * Math.sin(t / 260)];
-  await lauf(1500, (u, t) => wiese(svg, { h: "stolz", d: hoch(t), dreh: 8 * Math.sin(t / 220) })); if (alt()) return; sag("„Er fliegt eine Kurve.“");
-  const w0 = Math.atan2(130 - M[1], (230 - M[0]) / 1), r0 = Math.hypot(240, 200);
-  await lauf(4600, (u, t) => { const w = w0 - u * u * 6.2 * Math.PI, r = r0 * (1 - .8 * u), x = Math.min(M[0] + Math.cos(w) * r, 680), yy = M[1] + Math.sin(w) * r * .72; wiese(svg, { h: u > .22 ? "erschrickt" : "steht", d: [x, yy], dreh: w / RAD - 200, umw: u > .45 ? 1 : 0, ...(u > .45 ? { hand: [0, -62] } : {}) }); }); if (alt()) return;
-  sag("„Rechter Winkel. Das hatte ich genau gesehen.“"); bauplan(svg); await warte(1500); if (!alt()) fertig();
+  const nr = ++filmLauf, alt = () => nr !== filmLauf; blase.hidden = true;
+  ziel.innerHTML = '<svg class="hell" role="img" aria-label="Ein Kind möchte einen Drachen, der ruhig fliegt. Professor Daumen fragt sich, ob die Stäbe im rechten Winkel stehen, und peilt sie nur mit dem Daumen an. Seine ersten zwei Drachen sind schief. Sie fliegen im Kreis und wickeln ihn in ihre Schnüre, bis nur noch sein Gesicht herausschaut. Den dritten Drachen lässt das Kind nicht los. Auf Kästchenpapier steht am Winkel zwischen den Stäben: 90 Grad, Fragezeichen."></svg>'; const svg = ziel.firstChild, B = drachenBild;
+  if (ruhig) { B.papier(svg); return fertig(); }
+  const lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), auf = u => weich(u, 0, .12), mix = (a, b, u) => a + (b - a) * u;
+  await lauf(2700, (u, t) => B.wunsch(svg, auf(u), t)); if (alt()) return;
+  await lauf(2200, u => B.peilen(svg, auf(u), 5 * Math.sin(Math.PI * weich(u, .5, .15)) + 5 * Math.sin(Math.PI * weich(u, .7, .15)))); if (alt()) return;
+  /* Ein Umlauf ist 2π. w wächst immer schneller, bei sin w > 0 ist der Drachen vor ihm. */
+  const START = { x: 72, y: 78, m: 11, neig: 12 }, auto = (w, rx, ry, cy, m) => ({ x: 190 + rx * Math.cos(w), y: cy + ry * Math.sin(w), m, neig: 12 + 16 * Math.sin(w), vorn: Math.sin(w) > 0 }), misch2 = (a, b, u) => ({ ...b, x: mix(a.x, b.x, u), y: mix(a.y, b.y, u), m: mix(a.m, b.m, u), neig: mix(a.neig, b.neig, u) }), W0 = Math.PI * 1.12;
+  await lauf(900, (u, t) => B.kreisen(svg, { flug: [{ ...START, y: 78 + 3 * Math.sin(t / 160) }], luecke: weich(u, .15, .3), gesicht: "stolz", mund: "froh" })); if (alt()) return;
+  const A = 2 * Math.PI * 2, wA = u => W0 - A * u * (.45 + .55 * u);
+  await lauf(2300, u => B.kreisen(svg, { flug: [misch2(START, auto(wA(u), 128, 62, 104, 8.4), weich(u, 0, .14))], n: 6 * weich(u, .1, .9) , bahn: [128, 62, 104], wackel: 3 * Math.sin(u * 16) })); if (alt()) return;
+  const NEU = { x: 312, y: 84, m: 11, neig: -8, nr: 1 }, ALT = { ...START, x: 72 };
+  const ende = auto(W0 - A, 128, 62, 104, 8.4); await lauf(900, u => B.kreisen(svg, { flug: [misch2(ende, ALT, weich(u, 0, .4)), { ...NEU, y: mix(-60, 84, weich(u, 0, .4)) }], n: 6, luecke: 1, gesicht: "freundlich", mund: "ernst" })); if (alt()) return;
+  await lauf(3300, u => { const w = 2 * Math.PI * 7 * u * u * (.35 + .65 * u), r = 128 - 46 * u, h = 62 - 18 * u, a = auto(W0 - w, r, h, 104 + 26 * u, 8.4 - 1.4 * u), b = { ...auto(W0 + Math.PI - w, r, h, 104 + 26 * u, 8.4 - 1.4 * u), nr: 1 }, v = weich(u, 0, .12); B.kreisen(svg, { flug: [misch2(ALT, a, v), misch2(NEU, b, v)], n: 6 + (B.LAGEN - 6) * weich(u, .08, .88) ** 1.15, zwei: 6, bahn: [r, h, 104 + 26 * u], wackel: (3 + 4 * u) * Math.sin(u * u * 44), luecke: 1 }); }); if (alt()) return;
+  await lauf(1000, (u, t) => { const s = 5 * Math.exp(-t / 300) * Math.sin(t / 60), f = weich(u, 0, .4); B.kreisen(svg, { flug: [{ x: 108 - 20 * f, y: 118 + 60 * f, m: 7, neig: 12 + 30 * f }, { x: 272 + 20 * f, y: 118 + 60 * f, m: 7, neig: -8 - 30 * f, nr: 1 }], n: B.LAGEN, zwei: 6, wackel: s, luecke: 0 }); }); if (alt()) return;
+  await lauf(2400, (u, t) => B.dritter(svg, auf(u), weich(u, .22, .2), u > .42 ? Math.sin((t - 1008) / 95) : 0)); if (alt()) return;
+  await lauf(1700, u => B.papier(svg, auf(u))); if (!alt()) fertig();
 }
+
 schritte("a-drachen", [{ art: "wahl", quer: true, springt: false, frage: "Siehst du im Bild, ob die zwei Stäbe senkrecht stehen?", antworten: [["Ja", false, "Der Professor war sich auch sicher. Könntest du 90° von 92° unterscheiden?"], ["Nein", false, "Kann sein. Aber könntest du 90° von 92° unterscheiden?"], ["Sieht man nicht sicher", true, "Es ist nah an 90°. Ob es genau 90° sind, kann das Auge nicht entscheiden."]], dann: () => { $("drachen-zahlen").hidden = false; } }, { art: "spalte", klebt: false, vor: VB, frage: "Stab b geht von K bis zur Spitze vom Drachen. Welcher Vektor ist das?", soll: [-2, 5], ok: "2 nach links, 5 nach oben. Mit diesen Zahlen findest du gleich heraus, ob die Stäbe senkrecht stehen.",
   fehler: [[2, 5, "Die untere Zahl stimmt. Der Pfeil geht nach links, also gehört oben ein Minus hin."], [3, 1, "Das ist Stab a, der grüne Pfeil. Gefragt ist der lila Pfeil."], [2, -5, "Das ist der Weg von der Spitze zu K. Starte bei K."]], sonst: "Starte bei K. Zähl zuerst die Kästchen nach links, dann die nach oben.", hilfen: ["Starte bei K und geh zur Spitze vom lila Pfeil.", "Es sind 2 Kästchen nach links. Links heißt Minus: oben steht −2.", "Dann sind es 5 Kästchen nach oben: " + sp(-2, 5)], bild: null, dann: () => bauplan($("b-drachen"), { mass: true }) }]);
 bauplan($("b-drachen"));
@@ -299,9 +381,9 @@ testBild();
   o.box.querySelector(".haupt").onclick = () => { if (o.zu) return; if (!an.size) return o.zeig("<p>Tipp zuerst einen Vektor an.</p>"); const f = [1, 3].find(n => an.has(n));
     if (f) return o.falsch(f === 1 ? "Vektor B hat die gleichen Zahlen wie a, aber 4 · (−2) + (−2) · 4 ist −16, nicht 0." : "Bei Vektor D kommt 4 · 1 + (−2) · 3 = −2 heraus. Das ist knapp daneben. Senkrecht ist es nur bei genau 0."); if (an.size < 2) return o.falsch(`Vektor ${"ABCD"[[...an][0]]} stimmt. Es gibt noch einen.`); o.gut("Beide Skalarprodukte sind 0. Vektor A und Vektor C zeigen in entgegengesetzte Richtungen, und beide stehen senkrecht auf a."); }; }
 
-const stabBild = (t = null) => { const w = t !== null && t > 500; bauplan($("b-stab"), { gewickelt: true, prof: t !== null && t > 900 ? "erschrickt" : "verlegen", frage: t === null, winkel: w ? "93°" : null }); };
+const stabBild = (t = null) => { const w = t !== null && t > 500; bauplan($("b-stab"), { prof: t !== null && t > 900 ? "erschrickt" : "verlegen", frage: t === null, winkel: w ? "93°" : null }); };
 schritte("a-stab", [{ art: "zahl", minus: true, springt: false, bild: () => stabBild(), frage: `Rechne das Skalarprodukt ${nw(`${VA} ${OD} ${VB}`)} aus.`, soll: -1, ok: "3 · (−2) + 1 · 5 = −6 + 5 = −1.", fehler: [[11, "3 · (−2) ist −6, nicht 6."], [17, "Du hast über Kreuz gerechnet. Das wäre die Fläche. Nimm oben mal oben plus unten mal unten."], [1, "−6 + 5 liegt noch unter 0."], [-11, "Zwischen den beiden Teilen steht Plus: −6 + 5."], [13, "Du hast über Kreuz gerechnet. Nimm oben mal oben plus unten mal unten."]], sonst: "Oben mal oben: 3 · (−2). Unten mal unten: 1 · 5. Zähl beides zusammen.", hilfen: ["Oben mal oben: 3 · (−2) = −6.", "Unten mal unten: 1 · 5 = 5.", "−6 + 5 = −1"] },
-  { art: "wahl", quer: true, bild: () => stabBild(), frage: "Das Skalarprodukt ist −1. Stehen die Stäbe senkrecht?", antworten: [["Ja", false, "−1 ist zwar nah an 0. Senkrecht ist es aber nur bei genau 0."], ["Nein", true, "Senkrecht wäre es nur bei genau 0. Der Winkel ist etwa 93°. Darum fliegt der Drachen im Kreis. Am Ende reparierst du ihn."]], dann: () => spiel("b-stab", 1500, stabBild, 80) }]);
+  { art: "wahl", quer: true, bild: () => stabBild(), frage: "Das Skalarprodukt ist −1. Stehen die Stäbe senkrecht?", antworten: [["Ja", false, "−1 ist zwar nah an 0. Senkrecht ist es aber nur bei genau 0."], ["Nein", true, "Senkrecht wäre es nur bei genau 0. Der Winkel ist etwa 93°. Auch dieser Drachen würde im Kreis fliegen. Am Ende reparierst du ihn."]], dann: () => spiel("b-stab", 1500, stabBild, 80) }]);
 
 /* ---------- Spitz oder stumpf ---------- */
 const VG = [3, 4], vorzOpt = { grad: true };
@@ -513,15 +595,15 @@ beimZeigen.ueben = einmal(() => ueben());
 window.pruefLoesung = () => { const f = $("a-ueben").querySelectorAll("input"), s = [].concat(offenU.soll); if (f[1]) f[1].value = zahl(s[1]); return s[0]; };
 
 /* ---------- Erwisch ihn und Ende ---------- */
-bauplan($("b-erw"), { y: -6, ky: 252, frage: false, prof: "ruecken", gewickelt: false });
+bauplan($("b-erw"), { y: -6, ky: 252, frage: false, prof: "ruecken" });
 erwisch([["Vom Punkt K aus: a geht 3 nach rechts und 1 nach oben. b geht 2 nach links, die Höhe ist y.", "Diese Zeile stimmt. So sind die beiden Stäbe gemeint."], ["Senkrecht heißt: Das Skalarprodukt ist 0.", "Diese Zeile stimmt. Beim rechten Winkel ist das Skalarprodukt 0."], ["3 · (−2) + 1 · y = 0", "Diese Zeile stimmt. Oben mal oben plus unten mal unten."], ["6 + y = 0", null], ["y = −6. Die Spitze kommt 6 Kästchen unter K.", "Das Ergebnis ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]].map(([a, b]) => [fest(a), b]),
   { tipp: "Rechne jede Malaufgabe nach. Achte auf die Vorzeichen.", ok: "3 · (−2) ist −6, nicht 6. Das Minus ist verschwunden. Darum zeigt die Spitze vom Drachen jetzt nach unten." });
 const ENDE = $("b-ende");
 stelle($("a-ende"), { art: "zahl", minus: true, vor: "y", frage: "Wie groß muss y sein, damit die Stäbe senkrecht stehen?", soll: 6, ok: `3 · (−2) + 1 · y = 0, also ${nw("−6 + y = 0")} und y = 6. Die Spitze kommt nur 1 Kästchen höher.`, fehler: [[-6, "So hat der Professor gerechnet. 3 · (−2) ist −6. Dann steht da −6 + y = 0."], [5, "Das ist die alte Höhe. Damit kam −1 heraus, nicht 0."], [-.67, "Du hast über Kreuz gerechnet. Oben gehört zu oben, unten zu unten."], [1, "So viel kommt die Spitze höher. Gefragt ist die ganze Höhe über K."]], sonst: "Setz das Skalarprodukt gleich 0: 3 · (−2) + 1 · y = 0.", hilfen: ["Skalarprodukt gleich 0: 3 · (−2) + 1 · y = 0", "3 · (−2) = −6, also −6 + y = 0.", "y = 6"],
   dann: () => { $("ende-titel").textContent = "Geschafft. Die Stäbe stehen senkrecht."; $("ende-rest").hidden = false; $("ende-text").hidden = true; $("blase-ende").textContent = "„Er fliegt geradeaus. Ich leider auch.“"; fertigMit($("ende"));
-    spiel("b-ende", 7600, t => { const y = 5 + weich(t, 500, 1300); if (t < 3200) return bauplan(ENDE, { y, frage: false, gewickelt: false, prof: "steht", wert: y - 6, winkel: t > 1900 ? "90°" : null });
+    spiel("b-ende", 7600, t => { const y = 5 + weich(t, 500, 1300); if (t < 3200) return bauplan(ENDE, { y, frage: false, prof: "steht", wert: y - 6, winkel: t > 1900 ? "90°" : null });
       const u = weich(t, 4600, 2600), s = t / 300; wiese(ENDE, { p: [500 - 60 * u, 478 - 110 * u], h: u > .02 ? ["haengt", { arm: [140, 150, 1.4], arm2: [150, 146, 1.6] }] : "stolz", hand: u > .02 ? [-46, -122] : [-22, -50], d: [250 - 90 * u + 4 * Math.sin(s), 170 - 60 * u + 5 * Math.sin(s * .8)], dreh: -14 + 2 * Math.sin(s) }); }, 7); } });
-bauplan(ENDE, { gesucht: true, gewickelt: false, frage: false });
+bauplan(ENDE, { gesucht: true, frage: false });
 $("kurz").innerHTML = [`Skalarprodukt: oben mal oben plus unten mal unten. Das ergibt eine Zahl.`, "Genau 0: senkrecht. Größer als 0: spitz. Kleiner als 0: stumpf.", "Beide Vektoren fangen an der Ecke an, an der der Winkel liegt.", "Winkel: Skalarprodukt durch beide Längen, dann cos⁻¹.", "Fehlt eine Zahl: Skalarprodukt gleich 0 setzen und die Gleichung lösen.", "Zahl mal Vektor: beide Zahlen malnehmen. Ein Minus dreht den Pfeil um."].map(z => `<li>${z}</li>`).join("");
 
 /* Der Professor schaut als Gast herein */
