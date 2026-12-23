@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gleichungen lösen einfach erklärt: die Waage</title>
+<meta name="description" content="Gleichungen lösen verstehen: mit einer Waage, die kippt. x finden ohne Raten, mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/gleichungen/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Gleichungen: Wie findet man x, ohne zu raten?">
+<meta property="og:description" content="Gleichungen lösen verstehen: mit einer Waage, die kippt. x finden ohne Raten, mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/gleichungen/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=32d480cda7">
+<link rel="stylesheet" href="../assets/gleichungen.css?v=7cb9eb0a90">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Das Unbekannte","item":"https://mathe.herrseibert.de/unbekannte/"},{"@type":"ListItem","position":3,"name":"Gleichungen","item":"https://mathe.herrseibert.de/gleichungen/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../unbekannte/">Das Unbekannte</a></li><li><a href="./" id="pfad-lektion">Gleichungen</a></li><li aria-current="page" id="pfad-hier">Die Waage</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Die Waage" hidden>
+<article class="seite film" id="waage-1" data-aufgabe>
+<h1>Eine Kiste, eine Waage und ein Schal</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="w1" class="nur-stab" role="img"></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Der Schal klemmt unter der Waage.<strong>Mach ihn frei!</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Jeder blaue Block wiegt 1 kg. Wie schwer die Kiste ist, weiß niemand.</p>
+<p class="nur-stab">Die Waage war gerade. Dann hat der Professor links 3 Blöcke weggenommen. Die rechte Schale ist gesunken, jetzt klemmt sein Schal darunter.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Leg links die 3 Blöcke zurück, damit der Schal frei wird.</p>
+<p class="nur-stab"><button type="button" id="l-hin">Links 1 Block zurücklegen</button></p>
+<p class="meldung nur-stab" id="waage-text" role="status"></p>
+</article>
+<article class="seite" id="waage-2" data-aufgabe>
+<h2>Die Kiste bekommt einen Namen: x</h2>
+<div class="rahmen"><svg id="w2" role="img"></svg></div>
+<p>Das ist eine neue Kiste. Niemand weiß, wie viele kg diese Kiste wiegt. Für die unbekannte Zahl schreibt man <b class="x">x</b>. Jeder Block wiegt 1 kg.</p>
+<p>Die Waage steht gerade: Links ist genauso schwer wie rechts. Dafür schreibt man <b>=</b>.</p>
+<div id="a-schreiben"></div>
+</article>
+<article class="seite" id="waage-3" data-aufgabe>
+<h2>Wann bleibt die Waage gerade?</h2>
+<div class="rahmen"><svg id="w3" role="img"></svg></div>
+<p>Jeder Block wiegt 1 kg. Jeder Handgriff beginnt neu bei x + 2 = 9.</p>
+<p class="kern">Bei zwei von diesen Handgriffen bleibt die Waage gerade, bei jedem für sich allein. Finde beide.</p>
+<div class="griffe" id="griffe"></div>
+<div id="griffe-text" role="status"></div>
+</article>
+<article class="seite" id="waage-4">
+<h2>Die Regel</h2>
+<div class="rahmen"><svg id="w4" role="img"></svg></div>
+<div class="merke"><p>Tu auf beiden Seiten dasselbe. Dann bleibt die Waage gerade.</p></div>
+<p>Eine Gleichung ist wie eine Waage. Das = heißt: Links ist so viel wie rechts. Man sagt auch: Die Waage ist im Gleichgewicht.</p>
+<p class="kern">Ziel: x steht allein auf einer Seite.</p>
+<p>Hier stören links 2 kg. Darum nimmst du auf beiden Seiten 2 kg weg. Dann bleibt x = 7.</p>
+</article>
+</section>
+<section data-titel="Ein Schritt" hidden>
+<article class="seite" id="schritt-1" data-aufgabe>
+<h2>x + 4 = 11</h2>
+<div class="rahmen"><svg id="s1" role="img"></svg></div>
+<p>Links stehen eine Kiste und 4 Blöcke mit je 1 kg. Die Waage ist gerade.</p>
+<div id="a-plus"></div>
+</article>
+<article class="seite" id="schritt-2" data-aufgabe>
+<h2>2x = 10</h2>
+<div class="rahmen"><svg id="s2" role="img"></svg></div>
+<p><b class="x">2x</b> ist kurz für 2 mal x. Links stehen also zwei gleich schwere Kisten. Jeder Block wiegt 1 kg.</p>
+<div id="a-mal"></div>
+</article>
+<article class="seite" id="schritt-3" data-aufgabe>
+<h2>x : 4 = 3</h2>
+<div class="rahmen"><svg id="s3" role="img"></svg></div>
+<p>x ist jetzt das Gewicht von einem ganzen Käse. Er wurde in 4 gleiche Stücke geschnitten. Nur ein Stück liegt auf der Waage. Die anderen sind gestrichelt. Jeder Block wiegt 1 kg.</p>
+<div id="a-geteilt"></div>
+</article>
+<article class="seite" id="schritt-4" data-aufgabe>
+<h2>Wie kommst du zurück zu x?</h2>
+<div class="rahmen"><svg id="s4" role="img"></svg></div>
+<p>Eine Zahl heißt x. Jemand zieht 6 ab und bekommt 9. Als Gleichung: x − 6 = 9.</p>
+<div id="a-gegenteil"></div>
+</article>
+</section>
+<section data-titel="Zwei Schritte" hidden>
+<article class="seite" id="zwei-1" data-aufgabe>
+<h2>2x + 3 = 11. Was kommt zuerst?</h2>
+<div class="rahmen"><svg id="z1" role="img"></svg></div>
+<p>Links stehen zwei gleiche Kisten und 3 einzelne Blöcke. Jeder Block wiegt 1 kg. Am Ende willst du wissen, wie schwer eine Kiste ist.</p>
+<div id="a-zuerst"></div>
+</article>
+<article class="seite" id="zwei-2" data-aufgabe>
+<h2>3x + 2 = 14</h2>
+<div class="rahmen"><svg id="z2" role="img"></svg></div>
+<p>Links stehen drei gleiche Kisten und 2 einzelne Blöcke. Jeder Block wiegt 1 kg. Die Waage ist gerade.</p>
+<div id="a-zwei"></div>
+</article>
+<article class="seite" id="zwei-3">
+<h2>So steht es im Heft: 2x + 3 = 11</h2>
+<div class="rahmen"><svg id="z3" role="img"></svg></div>
+<p>Hinter dem Strich <b class="um" style="margin:0">|</b> steht, was du als Nächstes auf beiden Seiten tust.</p>
+<div class="tafel" id="heft-1"></div>
+</article>
+<article class="seite" id="zwei-4" data-aufgabe>
+<h2>Die Probe: Stimmt x = 6?</h2>
+<div class="rahmen"><svg id="z4" role="img"></svg></div>
+<p>Jemand hat die Gleichung <span class="nowrap">3x + 2 = 17</span> gelöst und sagt: x = 6. Bei der Probe setzt du 6 für x ein. Nur wenn links auch 17 herauskommt, stimmt es.</p>
+<p>Jeder Block wiegt 1 kg. Graue Klötze halten die Waage noch fest.</p>
+<div id="a-probe"></div>
+</article>
+</section>
+<section data-titel="x links und rechts" hidden>
+<article class="seite" id="beide-1" data-aufgabe>
+<h2>5x + 2 = 3x + 10</h2>
+<div class="rahmen"><svg id="b1" role="img"></svg></div>
+<p>Jetzt stehen auf beiden Seiten Kisten. Alle sind gleich schwer. Jeder Block wiegt 1 kg.</p>
+<p class="kern">Räum auf: Links sollen nur Kisten bleiben, rechts nur Blöcke.</p>
+<div class="griffe"><button type="button" id="b-kiste">Auf beiden Seiten 1 Kiste weg</button><button type="button" id="b-block">Auf beiden Seiten 1 Block weg</button></div>
+<p class="meldung" id="beide-text" role="status"></p>
+<div class="knoepfe"><button type="button" id="b-neu" data-symbol="arrow-clockwise">Von vorn</button></div>
+</article>
+<article class="seite" id="beide-2" data-aufgabe>
+<h2>3x + 4 = x + 16</h2>
+<div class="rahmen"><svg id="b2" role="img"></svg></div>
+<p>Alle Kisten sind gleich schwer. Jeder Block wiegt 1 kg.</p>
+<div id="a-beide"></div>
+</article>
+<article class="seite" id="beide-3">
+<h2>So steht es im Heft: 5x + 2 = 3x + 10</h2>
+<div class="rahmen"><svg id="b3" role="img"></svg></div>
+<p>Das ist die Aufgabe, bei der du die Waage aufgeräumt hast. Hinter dem Strich steht, was du als Nächstes auf beiden Seiten tust.</p>
+<div class="tafel" id="heft-2"></div>
+</article>
+</section>
+<section data-titel="Im Alltag" hidden>
+<article class="seite" id="alltag-1" data-aufgabe>
+<h2>Bowling: Wo steckt das x?</h2>
+<div class="rahmen"><svg id="t1" role="img" aria-label="Rechnung vom Bowling. Schuhe leihen 3 Euro, x Spiele zu je 4 Euro, zusammen 15 Euro."></svg></div>
+<p>Du warst beim Bowling. Die Schuhe leihst du einmal, jedes Spiel kostet extra. Wie viele Spiele es waren, weißt du nicht mehr.</p>
+<div id="a-text"></div>
+</article>
+<article class="seite" id="alltag-2" data-aufgabe>
+<h2>Bowling: Wie viele Spiele waren es?</h2>
+<div class="rahmen"><svg id="t2" role="img" aria-label="Rechnung vom Bowling. Schuhe leihen 3 Euro, x Spiele zu je 4 Euro, zusammen 15 Euro."></svg></div>
+<p>Du hast 15 € bezahlt: einmal 3 € für die Schuhe und 4 € für jedes Spiel. x ist die Anzahl der Spiele.</p>
+<p class="kern">4x + 3 = 15</p>
+<div id="a-bowling"></div>
+</article>
+<article class="seite" id="alltag-3" data-aufgabe>
+<h2>Zwei Kletterhallen: Wo steckt das x?</h2>
+<div class="rahmen"><svg id="t3" role="img" aria-label="Preise von zwei Kletterhallen. Halle A: Grundpreis 15 Euro, dazu 5 Euro je Besuch. Halle B: 8 Euro je Besuch. Gleich teuer sind sie bei x Besuchen."></svg></div>
+<p>Halle A hat einen Grundpreis von 15 € im Monat, dazu kommen 5 € je Besuch. Halle B kostet 8 € je Besuch, ohne Grundpreis.</p>
+<p>x ist die Anzahl der Besuche in einem Monat.</p>
+<div id="a-preise"></div>
+</article>
+<article class="seite" id="alltag-4" data-aufgabe>
+<h2>Wann kosten beide Kletterhallen gleich viel?</h2>
+<div class="rahmen"><svg id="t4" role="img" aria-label="Preise von zwei Kletterhallen. Halle A: Grundpreis 15 Euro, dazu 5 Euro je Besuch. Halle B: 8 Euro je Besuch. Gleich teuer sind sie bei x Besuchen."></svg></div>
+<p>Halle A hat einen Grundpreis von 15 € im Monat, dazu kommen 5 € je Besuch. Halle B kostet 8 € je Besuch, ohne Grundpreis. x ist die Anzahl der Besuche. Preis A = Preis B heißt dann:</p>
+<p class="kern">5x + 15 = 8x</p>
+<div id="a-hallen"></div>
+</article>
+</section>
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p class="kern" id="ueb-gleichung"></p>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="e1" role="img"></svg></div>
+<p>Der Professor will wissen, wie schwer eine Kiste ist. Jeder Block wiegt 1 kg. Er beginnt richtig mit dieser Gleichung:</p>
+<p id="zeilen-start">4x + 3 = 2x + 15</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Der Professor sagt 9 kg. Rechne du es richtig.</h2>
+<p>Der Professor hat für diese Waage ausgerechnet, dass eine Kiste 9 kg wiegt. Das ist falsch. Jeder Block wiegt 1 kg.</p>
+<div class="rahmen"><svg id="e2" role="img"></svg></div>
+<div id="a-erwisch"></div>
+</article>
+<article class="seite" id="kiste" data-aufgabe>
+<h2>Die Kiste vom Anfang: x + 3 = 8</h2>
+<div class="rahmen"><svg id="k1" role="img"></svg></div>
+<p>Das ist die Waage, unter der der Schal geklemmt hat. Links stehen die Kiste und 3 Blöcke, rechts 8 Blöcke. Jeder Block wiegt 1 kg.</p>
+<div id="a-kiste"></div>
+</article>
+<article class="seite" id="ende">
+<h2>Geschafft. Du findest x, ohne zu raten.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<div class="merke"><p>Merke: Auf beiden Seiten passiert dasselbe, bis x allein steht. Die Probe zeigt, ob x stimmt.</p></div>
+<p class="neben"><a href="../unbekannte/">Zurück zu Das Unbekannte</a></p>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=80617e07ab"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/gleichungen.js?v=fb5e82afd2"></script>
+</body>
+</html>

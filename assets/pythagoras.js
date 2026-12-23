@@ -285,6 +285,7 @@ function ueben() {
 }
 $("ueb-neu").onclick = () => { ueben(); $("s7").scrollIntoView({ block: "center" }); };
 beimZeigen.ueben = einmal(ueben);
+window.pruefLoesung = () => { const { art, a: { a, b, c } } = fig, frage = $("a-ueben").querySelector(".aufgabe>p").textContent; return /cm²/.test(frage) ? (art === "hyp" ? a * a + b * b : c * c - a * a) : rund(LOESUNG[art](fig.a), 1); }; // für tools/pruefen.mjs
 
 /* ---------- 7 Erwisch ihn ---------- */
 for (const i of ["e1", "e2"]) dreieck($(i), { a: 7, b: 24, text: ["7 m", "?", "25 m"], hoehe: 460 });

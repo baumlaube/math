@@ -1,0 +1,13 @@
+/* Lektion Gleichungen. x und Kisten lila, Zahlen und Blöcke blau, wie in den Zeichnungen. */
+.hell{--text:#24221f;--papier:#fff;--z:#8a1660;--gross:#1259a8;--linie:#d9d2c5;--leise:#625d55}
+svg .gl{font-size:44px;font-weight:700}
+.x{color:var(--z)}.k{color:var(--gross)}
+.um{color:var(--klein);margin-left:1.2rem;white-space:nowrap}
+.heft b,.nowrap{white-space:nowrap}
+/* Erste Seite: Unten steht die Waage, die Knöpfe kommen an den oberen Rand */
+#waage-1 .pfeil{top:.4rem;right:.4rem}
+#waage-1 .pfeil.nur-film:not(.bereit){top:.4rem;bottom:auto;left:.4rem;right:auto}
+.griffe{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0}
+.griffe button{line-height:1.25;padding:.45rem .5rem}
+.griffe .war{border-color:var(--gut)}
+#zeilen-start{font-size:1.25rem;font-weight:700;margin:.5rem 0}

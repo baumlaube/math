@@ -1,0 +1,4 @@
+/* Vergrößern: Rechts im Bild steht die Tür, der Pfeil kommt nach oben auf das Dach */
+#tuer-1 .pfeil{right:42%;top:.3rem}
+#tuer-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
+.antwort .teile{font-size:1.2rem;gap:.2rem .35rem}

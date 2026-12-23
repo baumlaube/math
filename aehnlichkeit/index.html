@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vergrößern und Ähnlichkeit einfach erklärt</title>
+<meta name="description" content="Wann ist etwas gleich, nur größer? Streckfaktor, zentrische Streckung und Maßstab verstehen. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/aehnlichkeit/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Vergrößern: Wann ist etwas gleich, nur größer?">
+<meta property="og:description" content="Wann ist etwas gleich, nur größer? Streckfaktor, zentrische Streckung und Maßstab verstehen. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/aehnlichkeit/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=32d480cda7">
+<link rel="stylesheet" href="../assets/aehnlichkeit.css?v=1375c57783">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Formen und Räume","item":"https://mathe.herrseibert.de/formen/"},{"@type":"ListItem","position":3,"name":"Vergrößern und Ähnlichkeit","item":"https://mathe.herrseibert.de/aehnlichkeit/"}]}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="house">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Vergrößern</a></li><li aria-current="page" id="pfad-hier">Die Tür</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Die Tür" hidden>
+<article class="seite film" id="tuer-1" data-aufgabe>
+<h1>Wann ist etwas gleich, nur größer?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="t1" class="nur-stab" role="img" aria-label="Eine Hauswand. Links die Hundetür, 30 Zentimeter breit und 70 Zentimeter hoch. Rechts eine Öffnung in der Wand, davor eine blaue Tür. Sie ist 210 Zentimeter hoch, ihre Breite kannst du ändern."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Der Professor steckt in der Hundetür fest.<strong>Hilf ihm heraus!</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Der Professor will eine Tür wie die Hundetür, nur größer.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Mach die neue blaue Tür schmaler, bis sie genau in die Öffnung passt.</p>
+<p class="nur-stab">Sie ist zu breit und klemmt. Darum kommt der Professor nicht mehr heraus. Sie soll aussehen wie die orange Hundetür, nur größer.</p>
+<label class="regler nur-stab"><span class="neben">Breite der blauen Tür</span><input type="range" id="breite" min="60" max="170" step="5" value="170"></label>
+<p class="meldung nur-stab" id="breite-text" role="status"></p>
+</article>
+<article class="seite" id="tuer-2" data-aufgabe>
+<h2>Wie rechnet der Professor?</h2>
+<p>Die Hundetür ist 70 cm hoch und 30 cm breit. Die neue Tür soll 210 cm hoch werden. Das sind 140 cm mehr. Darum zählt der Professor auch bei der Breite 140 cm dazu.</p>
+<div class="rahmen"><svg id="t2" role="img" aria-label="Zwei Balken. Höhe: 70 Zentimeter, dazu 140, zusammen 210. Breite: 30 Zentimeter, dazu 140. Die ganze Länge ist gesucht."></svg></div>
+<div id="a-plus"></div>
+</article>
+<article class="seite" id="tuer-3" data-aufgabe>
+<h2>Wie viele Hundetüren hoch ist die neue Tür?</h2>
+<p>Der Professor hat überall 140 cm dazugezählt. Das hat nicht geklappt. Wir vergleichen anders: mit Hundetüren.</p>
+<div class="rahmen"><svg id="t3" role="img" aria-label="Links die Hundetür, 70 Zentimeter hoch. Rechts der Umriss der neuen Tür, 210 Zentimeter hoch."></svg></div>
+<div id="a-hoch"></div>
+</article>
+<article class="seite" id="tuer-4" data-aufgabe>
+<h2>Wie breit muss die neue Tür sein?</h2>
+<p>Die neue Tür ist 3‑mal so hoch wie die Hundetür.</p>
+<div class="rahmen"><svg id="t4" role="img" aria-label="Links die Hundetür, 30 Zentimeter breit. Rechts der Umriss der neuen Tür. Links darin stehen 3 Hundetüren übereinander. Die Breite der neuen Tür ist gesucht."></svg></div>
+<div id="a-breit"></div>
+</article>
+</section>
+
+<section data-titel="Die Regel" hidden>
+<article class="seite" id="regel-1" data-aufgabe>
+<h2>Welches Foto ist richtig vergrößert?</h2>
+<p>Links ist das alte Foto. Davon wurden zwei neue Bilder gemacht. Beide sind 20 cm hoch.</p>
+<div class="rahmen"><svg id="g1" role="img" aria-label="Ein Hundefoto, 4 Zentimeter breit und 10 hoch. Bild A ist 14 breit und 20 hoch. Bild B ist 8 breit und 20 hoch."></svg></div>
+<div id="a-foto"></div>
+</article>
+<article class="seite" id="regel-2" data-aufgabe>
+<h2>Was passiert mit den Winkeln?</h2>
+<p>Das orange Dreieck wurde vergrößert. Alle Längen wurden mal 2 genommen. So entstand das blaue.</p>
+<div class="rahmen"><svg id="g2" role="img" aria-label="Ein kleines Dreieck mit einem Winkel von 50 Grad links unten. Daneben dasselbe Dreieck vergrößert. Der Winkel links unten ist gesucht."></svg></div>
+<div id="a-winkel"></div>
+</article>
+<article class="seite" id="regel-3">
+<h2>Gleich, nur größer oder kleiner: Das heißt „ähnlich“.</h2>
+<div class="rahmen"><svg id="g3" role="img" aria-label="Links: Hundetür und neue Tür, alle Längen mal 3, ähnlich. Rechts: Hundetür und die zu breite Tür, überall 140 Zentimeter dazu, nicht ähnlich."></svg></div>
+<p>Im Alltag heißt „ähnlich“: sieht so ungefähr gleich aus. In der Mathematik muss es genau stimmen.</p>
+<div class="merke"><p>Nimmst du alle Längen mal dieselbe Zahl, ist die neue Figur ähnlich zur alten.</p></div>
+<p class="kern">Sie wird größer oder kleiner, aber die Winkel bleiben gleich.</p>
+<p class="neben">Bei Vierecken reichen gleiche Winkel allein nicht: Auch die zu breite Tür hat vier rechte Winkel. Trotzdem sieht sie anders aus.</p>
+</article>
+</section>
+
+<section data-titel="Rechnen" hidden>
+<article class="seite" id="rechnen-1" data-aufgabe>
+<h2>Mal wie viel?</h2>
+<p>Ein Foto wird vergrößert. Vorher ist es 5 cm breit, nachher 20 cm.</p>
+<div class="rahmen"><svg id="r1" role="img" aria-label="Ein Foto ist 5 Zentimeter breit. Vergrößert ist es 20 Zentimeter breit. Gesucht ist, mal wie viel."></svg></div>
+<div id="a-k"></div>
+</article>
+<article class="seite" id="rechnen-2">
+<h2>So rechnest du eine neue Länge aus</h2>
+<p>So steht es im Heft. Ein Foto wird vergrößert. Gesucht ist die neue Höhe x. Die Zahl am Pfeil ist der Streckfaktor k.</p>
+<div class="rahmen"><svg id="r2" role="img" aria-label="Ein Foto ist 8 Zentimeter breit und 6 hoch. Vergrößert ist es 12 Zentimeter breit. Die neue Höhe heißt x."></svg></div>
+<div class="tafel" id="heft-1"></div>
+</article>
+<article class="seite" id="rechnen-3" data-aufgabe>
+<h2>Jetzt du: die neue Höhe</h2>
+<p>Dieses Foto wird vergrößert. Der Hund soll genauso aussehen wie vorher.</p>
+<div class="rahmen"><svg id="r3" role="img" aria-label="Ein Foto ist 6 Zentimeter breit und 4 hoch. Vergrößert ist es 15 Zentimeter breit. Die neue Höhe ist gesucht."></svg></div>
+<div id="a-neu"></div>
+</article>
+<article class="seite" id="rechnen-4" data-aufgabe>
+<h2>Rückwärts: Wie hoch war es vorher?</h2>
+<p>Aus einem Foto wurde ein Poster. Der Streckfaktor war k = 4. Das Poster ist 36 cm hoch.</p>
+<div class="rahmen"><svg id="r4" role="img" aria-label="Ein Poster ist 36 Zentimeter hoch. Der Streckfaktor war 4. Die Höhe vom alten Foto ist gesucht. Ein zweiter Pfeil zeigt vom Poster zurück zum Foto."></svg></div>
+<div id="a-alt"></div>
+</article>
+<article class="seite" id="rechnen-5" data-aufgabe>
+<h2>Geht das auch kleiner?</h2>
+<p>Ja. Auch beim Verkleinern nimmst du alle Längen mal eine Zahl. Sie ist dann kleiner als 1. Zum Beispiel macht mal 0,5 alles halb so lang.</p>
+<p>Dieses Bild ist vorher 20 cm breit, nachher 5 cm.</p>
+<div class="rahmen"><svg id="r5" role="img" aria-label="Ein Bild ist 20 Zentimeter breit. Verkleinert ist es 5 Zentimeter breit. Der Streckfaktor ist gesucht."></svg></div>
+<div id="a-klein"></div>
+</article>
+</section>
+
+<section data-titel="Zeichnen" hidden>
+<article class="seite" id="zeichnen-1" data-aufgabe>
+<h2>Vergrößern ab einem Punkt</h2>
+<p>Mit dem Lineal geht es so: Du ziehst von einem Punkt Z aus Linien durch jede Ecke. Bei k = 3 nimmst du jeden Abstand von Z mal 3. Dort liegt die neue Ecke.</p>
+<p>Die neue Ecke zu A heißt A′. Das liest man „A Strich“.</p>
+<div class="rahmen"><svg id="z1" role="img" aria-label="Links ein Punkt Z. Von ihm geht eine Linie durch A. Von Z bis A sind es 4 Zentimeter. Weiter hinten auf der Linie liegt A Strich. Die Länge von Z bis A Strich ist gesucht."></svg></div>
+<div id="a-z1"></div>
+</article>
+<article class="seite" id="zeichnen-2" data-aufgabe>
+<h2>Vergrößere ein Dreieck auf Papier mit k = 2.</h2>
+<div class="rahmen"><svg id="z2" role="img" aria-labelledby="bau-text"></svg></div>
+<p class="kern" id="bau-titel"></p>
+<p id="bau-text" role="status"></p>
+<div class="knoepfe" id="bau-knoepfe"><button type="button" id="bau-zurueck">Schritt zurück</button><button type="button" class="haupt" id="bau-weiter">Nächster Schritt</button></div>
+<div id="a-bau"></div>
+</article>
+<article class="seite" id="zeichnen-3" data-aufgabe>
+<h2>Wie groß ist der Streckfaktor?</h2>
+<p>Das blaue Dreieck ist das orange, vergrößert ab dem Punkt Z.</p>
+<div class="rahmen"><svg id="z3" role="img" aria-label="Auf einer Linie liegen Z, A und A Strich. Von Z bis A sind es 2 Zentimeter, von A bis A Strich 6 Zentimeter."></svg></div>
+<div id="a-z3"></div>
+</article>
+</section>
+
+<section data-titel="Fläche" hidden>
+<article class="seite" id="flaeche-1" data-aufgabe>
+<h2>Wie viele Hundetüren passen hinein?</h2>
+<p>Die neue Tür ist 3‑mal so hoch und 3‑mal so breit wie die Hundetür.</p>
+<div class="rahmen"><svg id="f1" role="img" aria-label="Links die Hundetür, 30 mal 70 Zentimeter. Rechts der Umriss der neuen Tür, 90 mal 210 Zentimeter."></svg></div>
+<div id="a-f1"></div>
+</article>
+<article class="seite" id="flaeche-2" data-aufgabe>
+<h2>Wie viel Farbe brauchst du?</h2>
+<p>Du malst ein Schild bunt an. Dafür brauchst du genau 3 Tuben Farbe. Das neue Schild ist doppelt so breit und doppelt so hoch. Du bemalst es genauso dick.</p>
+<div class="rahmen"><svg id="f2" role="img" aria-label="Ein kleines Schild braucht 3 Tuben Farbe. Beim großen Schild sind die Längen mal 2 genommen. Die Zahl der Tuben ist gesucht."></svg></div>
+<div id="a-f2"></div>
+</article>
+<article class="seite" id="flaeche-3">
+<h2>Die Fläche wächst mit k².</h2>
+<div class="rahmen"><svg id="f3" role="img" aria-label="Ein Schild. Mal 2 in die Breite: 2 Stück nebeneinander. Noch mal 2 in die Höhe: 4 Stück."></svg></div>
+<p>Bei k = 2 wird ein Schild erst doppelt so breit. Dann wird es auch noch doppelt so hoch. Die Fläche nimmst du also mal 2 und noch mal 2.</p>
+<div class="merke"><p>Längen mal k</p><p>Fläche mal k², also mal k · k</p></div>
+<p>Bei der neuen Tür war k = 3. Darum passten 3 · 3 = 9 Hundetüren hinein.</p>
+</article>
+</section>
+
+<section data-titel="Maßstab" hidden>
+<article class="seite" id="massstab-1" data-aufgabe>
+<h2>Wie lang ist die Wand in echt?</h2>
+<p>Ein Plan zeigt ein Zimmer, nur kleiner. Darauf steht: Maßstab 1 : 50. Das heißt: 1 cm im Plan sind 50 cm in echt.</p>
+<div class="rahmen"><svg id="m1" role="img" aria-label="Plan von einem Zimmer. Die untere Wand ist im Plan 7 Zentimeter lang. Die echte Länge ist gesucht."></svg></div>
+<div id="a-m1"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<p>Der Professor hat ein Poster von seinem Hund. Er will ein kleines Bild davon, auf dem der Hund genauso aussieht. Er rechnet aus, wie hoch das kleine Bild wird.</p>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Ein Poster ist 60 Zentimeter breit und 80 Zentimeter hoch. Verkleinert ist es 15 Zentimeter breit. Die neue Höhe ist gesucht."></svg></div>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Wie hoch wird das kleine Bild wirklich?</h2>
+<p>Das Poster ist 60 cm breit und 80 cm hoch. Das kleine Bild wird 15 cm breit. Der Hund soll darauf genauso aussehen wie auf dem Poster. Der Professor hat 35 cm Höhe ausgerechnet. Das ist falsch. Rechne du es richtig.</p>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Ein Poster ist 60 Zentimeter breit und 80 Zentimeter hoch. Verkleinert ist es 15 Zentimeter breit. Die neue Höhe ist gesucht."></svg></div>
+<div id="a-erwisch"></div>
+</article>
+<article class="seite" id="ende">
+<h2>Geschafft. Die neue Tür passt.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p class="kern">Gleich, nur größer: Nimm alle Längen mal dieselbe Zahl. Zähl nicht überall gleich viel dazu.</p>
+<p>Mit demselben Gedanken misst du einen Baum, ohne hinaufzuklettern: <a href="../strahlensaetze/">Wie hoch ist der Baum?</a></p>
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=80617e07ab"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=4ee5199321"></script>
+<script src="../assets/aehnlichkeit.js?v=8fb63c1f0e"></script>
+</body>
+</html>
