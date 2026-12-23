@@ -1,0 +1,42 @@
+/* Lektion Brüche erweitern, kürzen, vergleichen. Zähler und gefärbte Teile orange, Nenner und Schnitte blau. */
+:root{--farbe:#f3a45c}
+@media (prefers-color-scheme:dark){:root{--farbe:#b86a28}}
+.hell{--farbe:#f3a45c;--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--gut:#1d6b34;--linie:#d9d2c5;--leise:#625d55}
+svg.hell{background:#fff}
+.bruch{line-height:1.2;margin:.08em .1em;white-space:nowrap}
+.bruch i{padding:0 .2em}
+h1 .bruch,h2 .bruch{font-size:.85em}
+.ganze{margin-right:-.02em}
+.merke .bruch{margin:.2rem .1rem}
+.auswahl .bruch,#zeilen .bruch,.reihen .bruch{margin:.1rem .12rem}
+.heft b,.nowrap{white-space:nowrap}
+@media (max-width:400px){.heft>li>b{font-size:1.2rem}}
+/* Bruch eintippen: zwei Felder, dazwischen der Bruchstrich */
+.bruchfeld{display:inline-grid;gap:.3rem}
+.bruchfeld input{width:5rem;text-align:center}
+.bruchfeld hr{width:100%;border:0;border-top:3px solid var(--text);margin:0}
+/* Werkbank: Teile einstellen und antippen */
+.stufen{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.6rem 0}
+.stufen button.zahl{width:3rem;height:3rem;font-size:1.5rem;font-weight:700;padding:0}
+.stufen output{font-size:1.35rem;font-weight:700;min-width:6.5rem;text-align:center}
+svg [role=button]{cursor:pointer}
+svg [role=button]:focus-visible{outline:none;stroke:var(--z);stroke-width:7}
+/* Vergleichen: je Zeile zwei Knöpfe */
+.reihen{list-style:none;margin:0;padding:0}
+.reihen li{padding:.6rem 0}.reihen li+li{border-top:1px solid var(--linie)}
+.reihen div{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.reihen button{font-size:1.3rem}
+.reihen .stimmt{border-color:var(--gut);background:var(--gutbg)}
+.reihen small{display:block;font-size:1rem;margin-top:.35rem}
+.auftrag{display:block;font-size:1.2rem}
+.blase small{display:block;font-size:.9rem;font-weight:400}
+/* Erste Seite: Die Tafel und „Überspringen“ stehen unter dem Bild, das Endbild bleibt frei */
+#tank-1 .zwischen{position:static;background:#1c1a17}
+#tank-1 .zwischen strong{margin:.2rem 0}
+#tank-1 .pfeil{top:24%;right:.4rem}
+#tank-1 .pfeil.nur-film,#tank-1 .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#tank-1:not(.film) .ecke{left:auto;right:.3rem}
+#film-blase,#blase-ende{width:100%}
+/* Der Wiederholknopf sitzt unten rechts, dort ist in allen Bildern Platz. Am Ende steht unten rechts das Haus. */
+.seite:not(.film):not(#tank-1):not(#ende) .ecke{top:auto!important;bottom:.3rem}
+@media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding:.3rem .25rem;font-size:.92rem}}

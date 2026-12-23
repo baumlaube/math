@@ -1,0 +1,15 @@
+# Eine Adresse für alles: immer https, immer ohne www. Sonst sieht Google jede Seite vierfach.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.mathe\.herrseibert\.de$ [NC]
+  RewriteRule ^(.*)$ https://mathe.herrseibert.de/$1 [R=301,L]
+  RewriteCond %{HTTP_HOST} ^mathe\.herrseibert\.de$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^(.*)$ https://mathe.herrseibert.de/$1 [R=301,L]
+</IfModule>
+# Impressum und Datenschutz nicht in Suchmaschinen aufnehmen (zusätzlich zum <meta name="robots"> in den Seiten).
+<IfModule mod_headers.c>
+  <FilesMatch "^(impressum|datenschutz)\.html$">
+    Header set X-Robots-Tag "noindex, noarchive"
+  </FilesMatch>
+</IfModule>

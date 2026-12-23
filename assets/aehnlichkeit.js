@@ -190,7 +190,7 @@ function zimmerplan(svg, echt) {
 }
 
 /* ---------- Professor ---------- */
-const profIn = (ziel, s) => { const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); p.innerHTML = `<g transform="scale(${s})">${PROF}</g>`; ziel.append(p); return p; };
+const profIn = (ziel, s) => { const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); p.innerHTML = `<g transform="scale(${s})">${profBild("steht")}</g>`; ziel.append(p); return p; };
 async function szeneTuer(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
   blase.hidden = true;
@@ -200,7 +200,7 @@ async function szeneTuer(ziel, blase, fertig = () => {}) {
   const innen = add(el("g", { "clip-path": `url(#${id})` })), platte = add(el("g")), vorn = add(el("g"));
   const wau = add(hundBei(45, boden + 34, .95)); wau.setAttribute("class", "wau");
   const stell = (x, b, h) => platte.replaceChildren(tuer(x, boden, b * m, h * m, BLAU));
-  const kopf = u => { const g = el("g", { transform: `translate(${hund} ${boden - 40}) scale(${1.25 * u}) translate(0 114)` }); g.innerHTML = PROF; g.querySelectorAll(".koerper > :not(.kopf)").forEach(e => e.remove()); vorn.replaceChildren(g); };
+  const kopf = u => { const g = el("g", { transform: `translate(${hund} ${boden - 40}) scale(${1.25 * u}) translate(0 114)` }); g.innerHTML = profBild(["steht", { gesicht: "verlegen" }]); g.querySelectorAll(".koerper > :not(.kopf)").forEach(e => e.remove()); vorn.replaceChildren(g); };
   if (ruhig) { stell(neu, 170, 210); kopf(1); sag("„Zu breit. Jetzt klemmt sie. Rechne du bitte.“"); return fertig(); }
   let p = profIn(vorn, 1.4); p.style.transform = ort(205, 406);
   sag("„Der Hund hat eine Tür. So eine will ich auch, nur größer.“"); await warte(2600); if (alt()) return;
@@ -209,7 +209,7 @@ async function szeneTuer(ziel, blase, fertig = () => {}) {
   await warte(900); if (alt()) return;
   sag("„Schön. Jetzt nur noch zuziehen.“"); laufen(s => p.querySelector(s), 1000);
   await lauf(1000, alt, u => { p.style.transform = ort(205 + 95 * u, 406 - 6 * u); }); if (alt()) return;
-  innen.append(p); await warte(500); if (alt()) return;
+  innen.append(p); profHaltung(p, ["steht", { arm: [70, 88], arm2: [50, 80] }]); await warte(500); if (alt()) return;
   await lauf(900, alt, u => stell(545 - (545 - neu) * u, 170, 210)); if (alt()) return;
   blase.hidden = true; p.remove();
   await lauf(900, alt, u => stell(neu + Math.sin(u * 30) * 9 * (1 - u), 170, 210)); if (alt()) return;
@@ -220,7 +220,7 @@ async function szeneTuer(ziel, blase, fertig = () => {}) {
 function szeneOffen() {
   const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Die neue Tür steht offen neben der Öffnung und ist genauso breit wie sie. Der Hund sitzt in der großen Öffnung. Professor Daumen steckt mit dem Kopf in der Hundetür." }));
   const add = hauswand(svg), { m, boden, hund, neu } = WAND; add(tuer(neu + 95 * m, boden, 90 * m, 210 * m, BLAU)); add(hundBei(neu, boden + 2, 1.15));
-  const g = el("g", { transform: `translate(${hund} ${boden - 40}) scale(1.25) translate(0 114)` }); g.innerHTML = PROF; g.querySelectorAll(".koerper > :not(.kopf)").forEach(e => e.remove()); add(g);
+  const g = el("g", { transform: `translate(${hund} ${boden - 40}) scale(1.25) translate(0 114)` }); g.innerHTML = profBild("steht"); g.querySelectorAll(".koerper > :not(.kopf)").forEach(e => e.remove()); add(g);
   mass(add, [neu + 50 * m, 416], [neu + 140 * m, 416], "90 cm", { fest: "#1259a8" });
   $("blase-ende").textContent = "„Passt genau. Nur sitzt jetzt der Hund in meiner Tür.“"; $("blase-ende").hidden = false;
 }
@@ -441,4 +441,8 @@ aufgabe($("a-erwisch"), { frage: "So hoch wird das kleine Bild:", einheit: "cm",
   fehler: [{ wert: 35, text: "Das ist sein Ergebnis. Er hat überall 45 cm abgezogen. Nimm stattdessen mal dieselbe Zahl." }, { wert: 320, text: "Du hast mal 4 gerechnet. Das Bild wird aber kleiner." }, { wert: .25, text: "Das ist der Streckfaktor. Gesucht ist die Höhe." }, { wert: 11.25, tol: .06, text: "Du hast 60 und 80 vertauscht. Teile die beiden Breiten: 15 : 60." }],
   sonst: "Rechne zuerst den Streckfaktor aus: neue Breite geteilt durch alte Breite.", hilfen: ["Die Breite kennst du zweimal: neu 15 cm, alt 60 cm.", "k = 15 : 60 = 0,25. Das ist ein Viertel.", "80 · 0,25 = 20."] });
 szeneOffen();
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachHilfe("a-neu", { seite: "links" });
+nachAntwort("a-f1", { satz: "„9 Hundetüren. Dann kann ich mir aussuchen, wo ich stecken bleibe.“" });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„Auf meinem Bild war der Hund so dünn wie seine Leine.“" });
 starten();

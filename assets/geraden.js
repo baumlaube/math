@@ -93,7 +93,7 @@ function tippen(ziel, svg, basis, schritte) {
 /* ---------- Die Hebebühne ----------
    hoch: 0 = unten, 1 = oben. brille: "baum" | "kopf". nurA: Tarif B weglassen. wahl: "A" | "B" ist gedrückt. anzeige: [Text, Farbe]. muenzen: [[x, y], …] */
 const UNTEN = 392, OBEN = 238;
-function hebebuehne(svg, { hoch = 0, brille = "baum", nurA = false, wahl = "", anzeige = ["", "#9df29d"], muenzen = [], kipp = 0, wackel = 0 }) {
+function hebebuehne(svg, { hoch = 0, brille = "baum", nurA = false, wahl = "", anzeige = ["", "#9df29d"], muenzen = [], kipp = 0, wackel = 0, wie = "steht" }) {
   svg.setAttribute("viewBox", "0 0 720 540"); svg.replaceChildren(); svg.classList.add("hell"); const add = e => (svg.append(e), e), y = UNTEN + (OBEN - UNTEN) * hoch, B = 430, mx = 272 + wackel;
   add(el("rect", { width: 720, height: 540, fill: "#cdeafc" })); add(el("path", { d: "M0 424Q200 412 420 424T720 420V540H0Z", fill: "#8cc36c" }));
   add(el("rect", { x: 78, y: 370, width: 24, height: 62, fill: "#7a4b2a" })); add(el("path", { d: "M4 384L90 246L176 384ZM22 296L90 160L158 296ZM40 206L90 64L140 206Z", fill: "#2f7d46" }));
@@ -105,7 +105,7 @@ function hebebuehne(svg, { hoch = 0, brille = "baum", nurA = false, wahl = "", a
   for (let i = 0; i < 3; i++) { const u = B - 14 - i * h; for (const s of [1, -1]) add(linie([272 + wackel * (i / 3) - s * b, u], [272 + wackel * ((i + 1) / 3) + s * b, u - h], { stroke: s > 0 ? "#e08a00" : "#b86f00", "stroke-width": 9 })); }
   add(el("rect", { x: 196, y: B - 14, width: 152, height: 20, rx: 5, fill: "#5d6470" })); for (const x of [220, 324]) add(el("circle", { cx: x, cy: B + 8, r: 11, fill: "#24221f" }));
   add(el("rect", { x: mx - 76, y: y - 6, width: 152, height: 13, rx: 3, fill: "#e08a00" }));
-  const p = add(el("g", { class: "prof-figur", "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${mx + 6} ${y - 6}) rotate(${kipp}) scale(.8)` })); p.innerHTML = PROF;
+  const p = add(el("g", { class: "prof-figur", "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${mx + 6} ${y - 6}) rotate(${kipp}) scale(.8)` })); p.innerHTML = profBild(wie);
   if (brille !== "kopf") p.querySelector('g[fill="#cfe8ff88"]').remove();
   add(el("path", { d: `M${mx - 72} ${y - 6}v-46h144v46M${mx} ${y - 6}v-46M${mx - 72} ${y - 30}h144`, fill: "none", stroke: "#b86f00", "stroke-width": 6, "stroke-linejoin": "round" }));
   // Automat
@@ -125,7 +125,7 @@ async function szeneBuehne(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
   ziel.innerHTML = '<svg role="img" aria-label="Die Brille von Professor Daumen hängt im Baum. Er steht auf einer Hebebühne mit einem Münzautomaten. Er wählt Tarif A und fährt nach oben. Nach 3 Minuten hat er die Brille. Er wirft sein ganzes Geld in den Automaten. Der Automat zeigt: zu wenig. Er spuckt die Münzen wieder aus und die Bühne bleibt oben."></svg>';
   const svg = ziel.firstChild, B = o => hebebuehne(svg, o), oben = { hoch: 1, brille: "kopf", wahl: "A" }, zw = ["ZU WENIG", ROT];
-  if (ruhig) { B({ ...oben, anzeige: zw, muenzen: [[230, 214], [330, 210], [350, 300], [300, 110]] }); sag("„Der Automat kann nicht rechnen.“"); return fertig(); }
+  if (ruhig) { B({ ...oben, anzeige: zw, wie: "erschrickt", muenzen: [[230, 214], [330, 210], [350, 300], [300, 110]] }); sag("„Der Automat kann nicht rechnen.“"); return fertig(); }
   B({}); sag("„Meine Brille hängt im Baum.“"); await warte(1900); if (alt()) return;
   B({ wahl: "A" }); sag("„2 € sind weniger als 4 €. Also Tarif A!“"); await warte(2700); if (alt()) return;
   blase.hidden = true; await verlauf(2700, u => B({ wahl: "A", hoch: sanft(u), anzeige: [u < .4 ? "" : u < .8 ? "1 Minute" : "2 Minuten", HELL] }), alt); if (alt()) return;
@@ -133,11 +133,11 @@ async function szeneBuehne(ziel, blase, fertig = () => {}) {
   B({ ...oben, anzeige: ["3 Minuten", HELL] }); sag("„Da ist sie ja. Jetzt wieder hinunter.“"); await warte(2000); if (alt()) return;
   sag("„3 mal 2 ist 6. Ich habe 12 €. Das reicht locker!“"); await warte(2700); if (alt()) return;
   const hin = bogen([306, 176], [562, 434], 90), her = [[250, 118], [282, 106], [312, 130], [236, 150], [334, 160], [268, 128]].map((z, i) => bogen([562, 434], z, 150 + i * 14)), n = 6;
-  await verlauf(1300, u => B({ ...oben, anzeige: ["12 €", HELL], muenzen: her.map((_, i) => u * 1.6 - i * .11).filter(v => v > 0 && v < 1).map(hin) }), alt); if (alt()) return;
-  B({ ...oben, anzeige: zw }); await warte(700); if (alt()) return; blase.hidden = true;
+  await verlauf(1300, u => B({ ...oben, anzeige: ["12 €", HELL], wie: ["steht", { arm: [70, 96], arm2: [-84, -100] }], muenzen: her.map((_, i) => u * 1.6 - i * .11).filter(v => v > 0 && v < 1).map(hin) }), alt); if (alt()) return;
+  B({ ...oben, anzeige: zw, wie: ["steht", { gesicht: "erschrocken" }] }); await warte(700); if (alt()) return; blase.hidden = true;
   // Die Münzen kommen zurück, treffen ihn und fallen herunter
-  await verlauf(2100, u => { const m = []; let w = 0; her.forEach((f, i) => { const v = u * 2.6 - i * .22; if (v > 0 && v < 1) m.push(f(v)); else if (v >= 1) { const [x, y] = f(1), q = v - 1; w = Math.max(w, 1 - q * 2); m.push([x + (i % 2 ? 50 : -34) * q, Math.min(440 + i * 4, y - 40 * q + 420 * q * q)]); } }); B({ ...oben, anzeige: zw, muenzen: m, kipp: w * 9 * Math.sin(u * 40), wackel: w * 5 * Math.sin(u * 34) }); }, alt); if (alt()) return;
-  B({ ...oben, anzeige: zw, muenzen: her.map((_, i) => [her[i](1)[0] + (i % 2 ? 60 : -44), 440 + i * 4]) }); sag("„Der Automat kann nicht rechnen.“"); await warte(2100); if (!alt()) fertig();
+  await verlauf(2100, u => { const m = []; let w = 0; her.forEach((f, i) => { const v = u * 2.6 - i * .22; if (v > 0 && v < 1) m.push(f(v)); else if (v >= 1) { const [x, y] = f(1), q = v - 1; w = Math.max(w, 1 - q * 2); m.push([x + (i % 2 ? 50 : -34) * q, Math.min(440 + i * 4, y - 40 * q + 420 * q * q)]); } }); B({ ...oben, anzeige: zw, wie: "erschrickt", muenzen: m, kipp: w * 9 * Math.sin(u * 40), wackel: w * 5 * Math.sin(u * 34) }); }, alt); if (alt()) return;
+  B({ ...oben, anzeige: zw, wie: "verlegen", muenzen: her.map((_, i) => [her[i](1)[0] + (i % 2 ? 60 : -44), 440 + i * 4]) }); sag("„Der Automat kann nicht rechnen.“"); await warte(2100); if (!alt()) fertig();
 }
 
 /* ---------- 1 Die Hebebühne ---------- */
@@ -335,15 +335,19 @@ erwisch([["Der Startbetrag ist 6 €. Also ist t = 6.", "Diese Zeile stimmt. 
 aufgabe($("a-erwisch"), { frage: "Was kosten 4 Kilometer wirklich?", einheit: "€", wert: 18, dann: () => schild($("e2"), "Taxi", [TAXI[0], TAXI[1], ["4 Kilometer", "18 €", "t-gross"]]), ok: "y = 3x + 6, also 3 · 4 + 6 = 12 + 6 = 18.",
   fehler: [{ wert: 27, text: "Das ist sein Ergebnis. Er hat m und t vertauscht." }, { wert: 12, text: "Der Startbetrag fehlt noch." }, { wert: 36, text: "Du hast den Startbetrag für jeden Kilometer bezahlt. Du zahlst ihn nur einmal." }, { wert: 30, text: "Mal kommt vor plus. Rechne zuerst 3 · 4, dann plus 6." }],
   sonst: "Setz m = 3 und t = 6 in y = mx + t ein.", hilfen: ["Richtig ist: y = 3x + 6.", "Setz 4 für x ein: 3 · 4 = 12.", "12 + 6 = 18."] });
-const E = o => hebebuehne($("sz"), o); E({ hoch: 1, brille: "kopf", wahl: "A", anzeige: ["ZU WENIG", ROT] });
+const E = o => hebebuehne($("sz"), o); E({ hoch: 1, brille: "kopf", wahl: "A", anzeige: ["ZU WENIG", ROT], wie: "verlegen" });
 async function runter() {
   const nie = () => false, sag = t => { $("blase-ende").textContent = t; $("blase-ende").hidden = false; };
   E({ hoch: 1, brille: "kopf", wahl: "B", anzeige: ["12 € ✓", HELL] }); $("ende-titel").textContent = "Geschafft. Der Professor ist unten."; $("ende-rest").hidden = false; $("ende-lage").hidden = true;
   $("sz").setAttribute("aria-label", "Die Hebebühne ist wieder unten. Professor Daumen steht darauf. Seine Brille hängt wieder im Baum.");
   await warte(1100); $("sz").scrollIntoView({ block: "nearest", behavior: ruhig ? "auto" : "smooth" }); await verlauf(ruhig ? 0 : 2400, u => { const s = sanft(u); E({ hoch: 1 - s, brille: u < .06 ? "kopf" : "baum", wahl: "B", anzeige: ["12 € ✓", HELL] }); }, nie);
-  E({ wahl: "B", anzeige: ["DANKE", HELL] }); await warte(700); sag("„Unten! Ich sehe nur so schlecht.“");
+  E({ wahl: "B", anzeige: ["DANKE", HELL], wie: "stolz" }); await warte(700); sag("„Unten! Ich sehe nur so schlecht.“");
 }
 auswahl($("a-ende"), { frage: "Der Professor darf den Tarif noch wechseln. Mit welchem Tarif reichen seine 12 €?", antworten: [
   ["Mit Tarif A", false, "10 + 3 · 2 = 16. Tarif A kostet 16 €, er hat aber nur 12 € eingeworfen."], ["Mit Tarif B", true, "3 · 4 = 12. Genau 12 € hat er eingeworfen. Mit Tarif A wären es 16 €."],
   ["Mit beiden, sie kosten gleich viel", false, "Gleich viel kosten sie nur bei 5 Minuten. Rechne für 3 Minuten nach."]], dann: runter });
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachHilfe("a-x", { seite: "links" });
+nachAntwort("a-minus", { satz: "„Nach 5 Stunden ist sie weg. Dann sitze ich im Dunkeln.“" });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„27 €. Für die 9 € zu viel hätte ich 3 km weiter fahren können.“" });
 starten();

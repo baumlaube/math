@@ -1,0 +1,29 @@
+/* Lektion Minuszahlen. Farben durchgehend: Minuszahlen blau (kalt), Pluszahlen orange (warm), Gesuchtes lila. */
+.aufgabe+.aufgabe,[id^="a-"]+[id^="a-"]{margin-top:0}
+.p{color:var(--klein)}.m{color:var(--gross)}
+.merke.satz.vz{display:grid;grid-template-columns:auto auto;justify-content:center;gap:.2rem 2.4rem;font-size:clamp(1.6rem,8vw,2.3rem)}
+.vz p,.merke.satz p{white-space:nowrap}
+.heft>li>b{white-space:nowrap}
+#ueb-gegeben:empty,#schaetzung:empty{display:none}
+/* Bilder, in denen man selbst tippt */
+.tippen{cursor:pointer;touch-action:pan-y}
+.gehen button{flex:1;white-space:nowrap;padding-inline:.4rem}
+#uhr button{flex:1;white-space:nowrap;padding-inline:.3rem;font-size:1.05rem}
+/* Vorzeichen setzen */
+.zeichen{display:grid;gap:.5rem}
+.zeichen div{display:grid;grid-template-columns:1fr auto auto;gap:.5rem;align-items:center;font-size:1.3rem;font-weight:600}
+.zeichen button{min-width:3.4rem;font-size:1.5rem;font-weight:700;line-height:1}
+.zeichen .war{border-color:var(--gut);background:var(--gutbg)}
+/* Zahlenkarten zum Ordnen */
+.karten{display:flex;flex-wrap:wrap;gap:.5rem}
+.karten button{min-width:3.4rem;font-size:1.4rem;font-weight:700}
+.karten .war{border-color:var(--gut);background:var(--gutbg)}
+/* Erste Seite: Nach dem Film bleibt das Endbild frei, die Tafel steht darunter */
+#aufzug-1 .zwischen{position:static;background:#1c1a17}
+#aufzug-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:auto;bottom:.4rem}
+/* Im Bild ist kein Platz frei: Nach dem Film stehen die Knöpfe darunter */
+#aufzug-1:not(.film) .ecke{position:static;padding:.4rem;justify-content:flex-end}
+.haus{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--leise:#625d55}
+/* Rückmeldung vom Schritt davor, steht über der nächsten Frage */
+.vorab{background:var(--gutbg);padding:.6rem .8rem;border-radius:.6rem;margin:1rem 0 -.4rem}
+.vorab p{margin:0}

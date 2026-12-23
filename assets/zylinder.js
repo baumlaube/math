@@ -145,15 +145,15 @@ const danach = (id, ...rest) => { $(id).closest(".rahmen").classList.remove("vor
 const GROSSEDOSE = { x: 300, y: 372, R: 82, h: 1.5 * 164 * CN }; // 1 m breit, 1,5 m hoch
 function buehne2(svg) { const add = leer(svg, 470); add(el("rect", { width: 720, height: 340, fill: "#e6eef2" })); add(el("rect", { y: 340, width: 720, height: 130, fill: "#cdb48f" })); return add; }
 const teller = add => { const { x, y, R } = GROSSEDOSE; add(ellipse(x, y + 14, R + 34, { fill: "#6f5a44" })); add(ellipse(x, y + 5, R + 34, { fill: "#94795c" })); };
-const profDazu = (svg, x, y, sx = 1, w = 0) => { const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${y}) rotate(${w}) scale(${1.62 * sx} 1.62)` }); p.innerHTML = PROF; svg.append(p); return p; };
+const profDazu = (svg, x, y, sx = 1, w = 0, wie = "steht") => { const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${y}) rotate(${w}) scale(${1.62 * sx} 1.62)` }); p.innerHTML = profBild(wie); svg.append(p); return p; };
 const spricht = (blase, t) => { blase.innerHTML = `<small>Professor Daumen:</small> ${t}`; blase.hidden = false; };
 /* Die Dose steht auf einem Drehteller. dreh: Winkel vom Etikett. klebt: Winkel, an dem er klebt, sonst steht er bei px. */
 function dosenbild(svg, { dreh = 0, px = 590, klebt = null, w = 0 }) {
   const add = buehne2(svg), { x, y, R } = GROSSEDOSE; teller(add);
-  const er = () => { const c = Math.cos(klebt), s = Math.sin(klebt); profDazu(svg, x + s * (R + 14), y + 16 + c * (R + 14) * SN - 12, .4 + .6 * Math.abs(c), Math.sin(klebt * 3) * 4); };
+  const er = () => { const c = Math.cos(klebt), s = Math.sin(klebt); profDazu(svg, x + s * (R + 14), y + 16 + c * (R + 14) * SN - 12, .4 + .6 * Math.abs(c), Math.sin(klebt * 3) * 4, ["steht", { arm: [78, 96], arm2: [-78, -96], bein1: [16, -10], bein2: [-12, 12], gesicht: Math.abs(Math.sin(klebt)) < .001 ? "verlegen" : "erschrocken" }]); };
   if (klebt !== null && Math.cos(klebt) < 0) er();
   doseMit(add, GROSSEDOSE, { L: 2 * R, dreh });
-  if (klebt === null) profDazu(svg, px, 430, 1, w); else if (Math.cos(klebt) >= 0) er();
+  if (klebt === null) profDazu(svg, px, 430, 1, w, px < 590 && px > 300 ? ["steht", { schritt: (590 - px) / 21 }] : "steht"); else if (Math.cos(klebt) >= 0) er();
 }
 async function szeneDose(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
@@ -485,4 +485,8 @@ frag($("a-ende"), { frage: "Wie viele Meter breit muss das richtige Etikett sein
   fehler: [{ wert: 1, text: "1 m hatte der Professor. Das ist nur der Weg quer durch die Dose." }, { wert: 2, text: "Hin und zurück durch die Dose sind 2 m. Außen herum ist es weiter." }, irr(p => 2 * p, "Du hast verdoppelt. 1 m ist aber schon der Durchmesser."), irr(p => p / 2, "Du hast mit dem Radius gerechnet. Der Umfang ist π mal Durchmesser."), irr(p => p / 4, "Das ist die Kreisfläche. Gesucht ist der Rand."), { wert: 3, tol: .06, text: "Fast. Nimm π mit zwei Stellen nach dem Komma." }, { wert: 3.1, tol: .03, text: "Fast. Schreib zwei Stellen nach dem Komma auf." }],
   sonst: "Das Etikett geht einmal außen herum. Gesucht ist der Umfang vom Kreis.", hilfen: ["Das Etikett geht einmal außen herum. Gesucht ist der Umfang: U = π · d.", "Der Durchmesser ist 1 m: 3,14 · 1 = 3,14."],
   dann: () => { $("ende-merke").hidden = false; bewegung($("x1"), 6000, schluss); if (profAn) spricht($("blase-ende"), "„Die Dose hat ein neues Etikett. Das alte trage ich.“"); } });
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachHilfe("a-v1", { seite: "links" });
+nachAntwort("a-d1", { satz: "„4-mal eingießen. Beim fünften Mal wurde mein Schuh nass.“" });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„60 m³ Luft. Die Hälfte davon war draußen.“" });
 starten();

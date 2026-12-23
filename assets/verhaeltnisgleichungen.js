@@ -125,7 +125,7 @@ function zimmer(svg, { bis = WAND.ecke, farbe = WAND.falsch, topf = null, tafel 
 }
 /* Professor, sieht nach links; um: sieht nach rechts. Der Pinsel steckt in der erhobenen Hand. */
 const PINSEL = f => `<g transform="translate(-53 -112) rotate(-12)"><path d="M0 14V-20" stroke="#a86b32" stroke-width="7"/><path d="M-11-20h22v-10h-22z" fill="#9aa3ad"/><path d="M-11-30h22l-3-22h-16z" fill="${f}"/></g>`;
-function profHin(svg, { x, y = 392, w = 0, um = false, pinsel = null, innen = PROF }) {
+function profHin(svg, { x, y = 392, w = 0, um = false, pinsel = null, wie = "steht", innen = profBild(pinsel ? ["steht", { arm: [107, 107], hand: "faust", ...(Array.isArray(wie) ? wie[1] : {}) }] : wie) }) {
   const p = el("g", { class: "platz2", "stroke-linecap": "round", "stroke-linejoin": "round" }); p.innerHTML = `<g transform="scale(${um ? -1.45 : 1.45},1.45)">${innen}${pinsel ? PINSEL(pinsel) : ""}</g>`;
   p.style.transform = ort(x, y, w); svg.append(p); return p;
 }
@@ -134,25 +134,25 @@ async function szeneFarbe(ziel, blase, fertig = () => {}) {
   sag("");
   ziel.innerHTML = '<svg role="img" aria-label="Eine Ecke der Wand ist hellgrün gestrichen. Professor Daumen mischt neue Farbe und streicht den Rest. Er wird dunkelgrün. Der Professor lehnt sich davor, damit es niemand sieht, und klebt an der nassen Farbe fest."></svg>';
   const svg = ziel.firstChild, bild = (z, p) => { zimmer(svg, z); profHin(svg, p); }, klebt = "„Ich klebe fest.“";
-  if (ruhig) { bild({ bis: 720 }, { x: 440 }); sag(klebt); return fertig(); }
+  if (ruhig) { bild({ bis: 720 }, { x: 440, wie: "verlegen" }); sag(klebt); return fertig(); }
   const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  const steht = { x: 300, pinsel: WAND.gut };
+  const KLEBT = { arm: [66, 88], arm2: [40, 80], gesicht: "erschrocken" }, steht = { x: 300, pinsel: WAND.gut };
   bild({ tafel: ["Für die Ecke:", "2 Becher Blau", "5 Becher Gelb"] }, steht); sag("„Die Ecke ist fertig. Jetzt kommt der Rest.“"); await warte(3000); if (alt()) return;
   bild({ tafel: ["Für den Rest:", "? Becher Blau", "20 Becher Gelb"], topf: TOEPFE.gruen.fq }, steht); sag("„20 Becher Gelb. Das sind 15 mehr als vorher.“"); await warte(3000); if (alt()) return;
   bild({ tafel: ["Für den Rest:", "17 Becher Blau", "20 Becher Gelb"], topf: WAND.falsch }, steht); sag("„Also auch 15 Becher Blau mehr: 17.“"); await warte(3000); if (alt()) return;
   sag("");
-  await zeit(2300, u => bild({ bis: 150 + 570 * u }, { x: 70 + 570 * u, y: 392 - 5 * Math.abs(Math.sin(u * 22)), um: true, pinsel: WAND.falsch })); if (alt()) return;
-  bild({ bis: 720 }, { x: 600 }); await warte(500); if (alt()) return;
+  await zeit(2300, u => bild({ bis: 150 + 570 * u }, { x: 70 + 570 * u, y: 392 - 5 * Math.abs(Math.sin(u * 22)), um: true, pinsel: WAND.falsch, wie: ["steht", { schritt: u * 26 }] })); if (alt()) return;
+  bild({ bis: 720 }, { x: 600, wie: ["steht", { gesicht: "erschrocken" }] }); await warte(500); if (alt()) return;
   sag("„Oh. Das ist nicht dieselbe Farbe.“"); await warte(2300); if (alt()) return;
   sag("„Ich lehne mich davor. Dann sieht es keiner.“");
-  await zeit(1300, u => bild({ bis: 720 }, { x: 600 - 160 * u, y: 392 - 5 * Math.abs(Math.sin(u * 14)) })); await warte(1500); if (alt()) return;
-  sag(""); await zeit(1500, u => bild({ bis: 720 }, { x: 440 - 9 * Math.abs(Math.sin(u * 9.42)), w: -9 * Math.abs(Math.sin(u * 9.42)) })); if (alt()) return; // er will weg, der Rücken klebt
-  bild({ bis: 720 }, { x: 440 }); sag(klebt); await warte(1800); if (!alt()) fertig();
+  await zeit(1300, u => bild({ bis: 720 }, { x: 600 - 160 * u, y: 392 - 5 * Math.abs(Math.sin(u * 14)), wie: ["steht", u < 1 ? { schritt: u * 14, gesicht: "verlegen" } : { gesicht: "freundlich" }] })); await warte(1500); if (alt()) return;
+  sag(""); await zeit(1500, u => bild({ bis: 720 }, { x: 440 - 9 * Math.abs(Math.sin(u * 9.42)), w: -9 * Math.abs(Math.sin(u * 9.42)), wie: ["steht", { ...KLEBT, schritt: u * 16 }] })); if (alt()) return; // er will weg, der Rücken klebt
+  bild({ bis: 720 }, { x: 440, wie: "verlegen" }); sag(klebt); await warte(1800); if (!alt()) fertig();
 }
 function szeneFertig() {
   const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Die ganze Wand ist jetzt hellgrün. Nur wo Professor Daumen festgeklebt hat, ist ein dunkelgrüner Umriss von ihm geblieben. Er steht daneben." }));
   zimmer(svg, { bis: 720, farbe: WAND.gut });
-  profHin(svg, { x: 480, innen: PROF.replace(/#[0-9a-f]{6}(?:[0-9a-f]{2})?|#[0-9a-f]{3}/gi, WAND.falsch) }); // der Umriss ist nur auf der Wand, nicht auf Fußleiste und Boden
+  profHin(svg, { x: 480, innen: profBild("verlegen").replace(/#[0-9a-f]{6}(?:[0-9a-f]{2})?|#[0-9a-f]{3}/gi, WAND.falsch) }); // der Umriss ist nur auf der Wand, nicht auf Fußleiste und Boden
   const g = el("g", { "clip-path": "url(#nur-wand)" }), k = el("clipPath", { id: "nur-wand" }); k.append(el("rect", { width: 720, height: 340 })); g.append(svg.lastElementChild); svg.append(k, g);
   profHin(svg, { x: 240 });
   $("blase-ende").textContent = "„Die Farbe passt genau. Du hast nur um mich herum gestrichen.“"; $("blase-ende").hidden = false;
@@ -393,4 +393,8 @@ zahlFrage($("a-wand"), { frage: "Wie viele Becher Blau ergeben dieselbe Farbe wi
   fehler: [{ wert: 17, text: "Das hat der Professor genommen. Er hat 15 dazugezählt. Rechne mit dem Verhältnis." }, { wert: 40, text: "2 · 20 = 40 stimmt. Teile jetzt noch durch 5." }, { wert: 50, text: "Hier ist etwas vertauscht. Es muss weniger Blau als Gelb sein, wie im Rezept." }, { wert: 4, text: "Es ist 4-mal das Rezept. Wie viele Becher Blau sind das?" }],
   sonst: "Schreib Blau nach oben und Gelb nach unten, für beide Eimer.", hilfen: [`Blau oben, Gelb unten: ${bruch(2, 5)} = ${bruch(xb, 20)}.`, "Über Kreuz: 2 · 20 = 5 · x. Also 40 = 5x.", "Teile durch 5: 40 : 5 = 8."] });
 szeneFertig();
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachAntwort("a-oben", { satz: "„12 Löffel Mehl. Zwei davon sind in meinen Haaren.“" });
+nachHilfe("a-kreuz", { seite: "links" });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„36 Löffel Zucker. Jetzt klebe ich auch am Backofen.“" });
 starten();

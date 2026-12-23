@@ -153,6 +153,7 @@ const sieb = (alle, soll) => alle.filter(([w], i) => w > 0 && Math.abs(w - soll)
 /* ---------- Die Stube mit dem Sofa ----------
    Von der Seite gesehen: links Tisch und Schild, rechts die offene Tür mit dem Lieferwagen. Der Professor sitzt mit ausgestreckten Beinen auf dem Sofa. */
 const SO = { start: 268, ende: 496, boden: 372 };
+const SITZT = { arm: [30, 60], arm2: [-30, 20], bein1: [84, 80, 60, 1.15], bein2: [90, 72, 66, 1.15] }, WEG = ["steht", { ...SITZT, arm: [70, 130], arm2: [-60, -130], gesicht: "erschrocken" }];
 function stube(svg, { sag = "", wagen = true } = {}) {
   svg.classList.add("stube"); svg.setAttribute("viewBox", "0 0 720 484"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", sag); svg.replaceChildren();
   const g = html => { const e = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); e.innerHTML = html; svg.append(e); return e; }, T = (x, y, t, g = 27, f = "#24221f", kl = "", a = "middle") => `<text class="${kl}" x="${x}" y="${y}" text-anchor="${a}" dominant-baseline="middle" style="font-size:${g}px;font-weight:700;fill:${f};stroke:none">${t}</text>`;
@@ -165,14 +166,14 @@ function stube(svg, { sag = "", wagen = true } = {}) {
   g(`<path d="M12 300H126M26 302V372M112 302V372" stroke="#7a4b2a" stroke-width="9"/><path d="M82 268h24v18q0 9-9 9h-6q-9 0-9-9zM106 273q12 0 10 9t-11 6" fill="#fff" stroke="#24221f" stroke-width="3"/>`);
   const geldA = g(`<path d="M22 278h50v16H22zM26 262h46v16H26z" fill="#a8cf9b" stroke="#2c5a33" stroke-width="3"/>${T(8, 238, "900 €", 31, "#b84a00", "bar", "start")}`);
   const s = g(`<circle cx="-100" cy="-8" r="9" fill="#3a3a3a" stroke="#24221f" stroke-width="3"/><circle cx="100" cy="-8" r="9" fill="#3a3a3a" stroke="#24221f" stroke-width="3"/><rect x="-110" y="-118" width="220" height="82" rx="18" fill="#3f8f7d" stroke="#1d4f44" stroke-width="4"/>`);
-  const p = g(`<g transform="scale(.86)">${PROF}</g>`); for (const b of [".bein1", ".bein2"]) p.querySelector(b).setAttribute("transform", "rotate(86 0 -42)");
+  const p = g(`<g transform="scale(.86)">${profBild(["steht", SITZT])}</g>`);
   const v = g(`<rect x="-102" y="-56" width="204" height="42" rx="8" fill="#55ab97" stroke="#1d4f44" stroke-width="4"/><rect x="-128" y="-78" width="38" height="66" rx="13" fill="#2f7465" stroke="#1d4f44" stroke-width="4"/><rect x="90" y="-78" width="38" height="66" rx="13" fill="#2f7465" stroke="#1d4f44" stroke-width="4"/>`);
   const strich = g(`<path d="M-148 -98H-206M-142 -66H-226M-146 -34H-212" stroke="#24221f" stroke-width="6" fill="none"/>`); strich.style.opacity = 0;
   const q = x => svg.querySelector(x), stell = x => { strich.style.transform = ort(x, 372); for (const e of [s, v]) e.style.transform = ort(x, 372); p.style.transform = ort(x + 44, 372 - 58 + 27); q(".s").setAttribute("d", `M${x + 126} 318L628 306`); };
   zettel.style.opacity = 0; seil.style.opacity = 0; geldA.style.opacity = 0; stell(SO.start);
-  return { stell, strich, zettel, seil, geldA, wagen: w, arm: p.querySelector(".arm"), monat: n => { q(".monat").textContent = n; }, bar: t => { q(".bar").textContent = t; } };
+  return { p, stell, strich, zettel, seil, geldA, wagen: w, arm: p.querySelector(".arm"), monat: n => { q(".monat").textContent = n; }, bar: t => { q(".bar").textContent = t; } };
 }
-const TISCH = "„Warum fährt der Tisch weg?“", STANDBILD = z => { z.monat(5); z.stell(SO.ende); z.strich.style.opacity = z.zettel.style.opacity = z.seil.style.opacity = z.geldA.style.opacity = 1; };
+const TISCH = "„Warum fährt der Tisch weg?“", STANDBILD = z => { profHaltung(z.p, WEG); z.monat(5); z.stell(SO.ende); z.strich.style.opacity = z.zettel.style.opacity = z.seil.style.opacity = z.geldA.style.opacity = 1; };
 const uhr = (ms, alt, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
 async function szeneSofa(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; }; blase.hidden = true;
@@ -184,7 +185,7 @@ async function szeneSofa(ziel, blase, fertig = () => {}) {
   z.geldA.style.opacity = 1; sag("„5 Monate um. Hier sind die 900 €.“"); await warte(2600); if (alt()) return;
   z.wagen.style.opacity = 1; z.zettel.style.opacity = 1; await warte(1500); if (alt()) return;
   z.seil.style.opacity = 1; blase.hidden = true; await warte(700); if (alt()) return;
-  z.strich.style.opacity = 1; await uhr(2600, alt, u => { const v = u * u * (3 - 2 * u); z.stell(SO.start + (SO.ende - SO.start) * v); }); if (alt()) return;
+  profHaltung(z.p, WEG); z.strich.style.opacity = 1; await uhr(2600, alt, u => { const v = u * u * (3 - 2 * u); z.stell(SO.start + (SO.ende - SO.start) * v); }); if (alt()) return;
   sag(TISCH); await warte(2400); if (!alt()) fertig();
 }
 
@@ -409,4 +410,7 @@ aufgabe($("a-sofa"), { frage: "Wie viel Euro Zinsen fehlen für die 5 Monate?", 
 const fest = wo => { wo.querySelectorAll?.('input[aria-label="Deine Antwort in "],input[aria-label="Deine Antwort in -mal"]').forEach(e => e.setAttribute("aria-label", "Deine Antwort")); const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { const n = t.data.replace(/(\d|€|%) ([+−·:=]) (?=[\d?])/g, "$1\u00a0$2\u00a0").replace(/([\d?…]) (?=€|%|Jahr|Monat|Tag)/g, "$1\u00a0").replace(/-mal/g, "\u2011mal").replace(/(\d\.) (?=(Jan|Feb|März|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez))/g, "$1\u00a0").replace(/\b([KZpt]) = (?=\d)/g, "$1\u00a0=\u00a0"); if (n !== t.data) t.data = n; } };
 new MutationObserver(l => l.forEach(m => m.target.closest?.("svg") || fest(m.target))).observe(document.querySelector("main"), { childList: true, subtree: true });
 fest(document.querySelector("main"));
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachHilfe("a-moped", { seite: "links" });
+nachAntwort("zeilen-text", { gesicht: "verlegen", satz: "„Für das ganze Jahr bezahlt. So lange war das Sofa gar nicht da.“" });
 starten();

@@ -68,7 +68,7 @@ function acker(svg, { netze = [], weg = 0, huehner = [], masse = true }) {
   [...huehner].sort((p, q) => q[1] - p[1]).forEach(([X, Y, b, h = 0]) => huhn(add, ORT(X, Y, h), .95, b));
   return add;
 }
-function figur(svg) { const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = PROF; svg.append(g); return g; }
+function figur(svg, wie = "steht") { const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(wie); svg.append(g); return g; }
 const stelle = (g, p, gr, blick = 1) => g.setAttribute("transform", `translate(${p[0]} ${p[1]}) scale(${gr * blick} ${gr})`);
 const FRISST = [[6.4, 4.3, 1], [2.4, 5.7, -1], [4, 6.2, 1], [6.3, .5, 1]], KOMMT = [[9.6, 4.3], [-2.6, 5.7], [-3.8, 6.2], [9.8, .5]], BEIDE = [[0, 0, 5, 0], [5, 5, 2, 0]];
 async function szeneBeet(ziel, blase, fertig = () => {}) {
@@ -79,22 +79,22 @@ async function szeneBeet(ziel, blase, fertig = () => {}) {
   const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
   const aufKopf = () => { const g = el("g", { transform: "translate(0 -128) scale(1.3)", "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = HUHN; p.append(g); };
   const schluss = "„Woher wissen die, wo kein Netz liegt?“", steht = ORT(6, 1.7);
-  if (ruhig) { acker(hinten, { netze: BEIDE, weg: 16, huehner: FRISST.slice(0, 3) }); stelle(p, steht, gr); aufKopf(); sag(schluss); return fertig(); }
+  if (ruhig) { acker(hinten, { netze: BEIDE, weg: 16, huehner: FRISST.slice(0, 3) }); stelle(p, steht, gr); profGesicht(p, "verlegen"); aufKopf(); sag(schluss); return fertig(); }
   acker(hinten, {}); stelle(p, ORT(8.2, .6), gr);
   sag("„5² + 2² = 25 + 4. Ich brauche 29 m² Netz.“"); await warte(2600); if (alt()) return;
-  await zeit(900, u => acker(hinten, { netze: [[0, 0, 5, 170 * (1 - u * u)]] })); if (alt()) return;
+  profHaltung(p, ["steht", { arm: [78, 104], arm2: [66, 98] }]); await zeit(900, u => acker(hinten, { netze: [[0, 0, 5, 170 * (1 - u * u)]] })); if (alt()) return;
   await zeit(700, u => acker(hinten, { netze: [[0, 0, 5, 0], [5, 5, 2, 120 * (1 - u * u)]] })); if (alt()) return;
-  sag("„Fertig. Kein Huhn kommt an meinen Salat.“"); await warte(1700); if (alt()) return; blase.hidden = true;
+  profHaltung(p, "stolz"); sag("„Fertig. Kein Huhn kommt an meinen Salat.“"); await warte(1700); if (alt()) return; blase.hidden = true;
   await zeit(2000, u => acker(hinten, { netze: BEIDE, huehner: FRISST.map(([X, Y, b], i) => [KOMMT[i][0] + (X - KOMMT[i][0]) * u, Y, b, Math.abs(Math.sin(u * 22 + i)) * 9 * (u < 1)]) })); if (alt()) return;
-  await zeit(2200, u => acker(hinten, { netze: BEIDE, weg: 16 * u, huehner: FRISST.map(([X, Y, b], i) => [X, Y - .12 * Math.max(0, Math.sin(u * 30 + i)), b]) })); if (alt()) return;
-  laufen(q, 900); await zeit(900, u => stelle(p, misch(ORT(8.2, .6), steht, u), gr)); if (alt()) return;
+  profHaltung(p, "erschrickt"); await zeit(2200, u => acker(hinten, { netze: BEIDE, weg: 16 * u, huehner: FRISST.map(([X, Y, b], i) => [X, Y - .12 * Math.max(0, Math.sin(u * 30 + i)), b]) })); if (alt()) return;
+  profHaltung(p, ["steht", { gesicht: "erschrocken" }]); laufen(q, 900); await zeit(900, u => stelle(p, misch(ORT(8.2, .6), steht, u), gr)); if (alt()) return;
   await zeit(600, u => { const o = misch(ORT(FRISST[3][0], FRISST[3][1]), [steht[0], steht[1] - 128 * gr], u); acker(hinten, { netze: BEIDE, weg: 16, huehner: FRISST.slice(0, 3) }); huhn(e => (hinten.append(e), e), [o[0], o[1] - 60 * Math.sin(u * Math.PI)], .95); }); if (alt()) return;
-  acker(hinten, { netze: BEIDE, weg: 16, huehner: FRISST.slice(0, 3) }); aufKopf(); sag(schluss); await warte(2200); if (!alt()) fertig();
+  acker(hinten, { netze: BEIDE, weg: 16, huehner: FRISST.slice(0, 3) }); aufKopf(); profGesicht(p, "verlegen"); sag(schluss); await warte(2200); if (!alt()) fertig();
 }
 function szeneNetz() {
   const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Das ganze Beet liegt unter dem Netz. Professor Daumen steht mitten im Beet, auch er ist unter dem Netz. Drei Hühner stehen davor und schauen zu." })), add = acker(svg, { netze: [[0, 0, 7, 0]] });
   const o = ORT(3.6, 2.6), g = .8, k = o[1] - 150 * g, zelt = `M${o[0] - 120} ${o[1] + 6}Q${o[0] - 34} ${o[1] - 30} ${o[0] - 30} ${k + 8}Q${o[0]} ${k - 14} ${o[0] + 30} ${k + 8}Q${o[0] + 34} ${o[1] - 30} ${o[0] + 120} ${o[1] + 6}Z`;
-  stelle(figur(svg), o, g); add(el("path", { d: zelt, fill: "#dbe9f7", "fill-opacity": .4, stroke: "#1f4f86", "stroke-width": 3 }));
+  stelle(figur(svg, ["steht", { gesicht: "verlegen" }]), o, g); add(el("path", { d: zelt, fill: "#dbe9f7", "fill-opacity": .4, stroke: "#1f4f86", "stroke-width": 3 }));
   const c = el("clipPath", { id: "zelt" }), n = el("g", { "clip-path": "url(#zelt)" }); c.append(el("path", { d: zelt })); add(c); add(n);
   for (let i = -120; i <= 120; i += 17) n.append(linie([o[0] + i * .3, k - 10], [o[0] + i, o[1] + 6], NETZ)); for (let y = k + 8; y < o[1]; y += 17) n.append(linie([o[0] - 120, y], [o[0] + 120, y], NETZ));
   huhn(add, [600, 420], 1.1); huhn(add, [668, 380], 1.1); huhn(add, [650, 480], 1.1);
@@ -432,4 +432,8 @@ aufgabe($("a-erwisch"), { frage: "Wie viel ist 19²?", einheit: "", wert: 361, d
   fehler: [{ wert: 359, text: "Das ist sein Ergebnis. Die Ecke kommt am Ende dazu." }, { wert: 360, text: "Fast. Die Ecke fehlt noch: Sie wurde zweimal abgezogen und kommt einmal dazu." }, { wert: 399, text: "Du hast 20² − 1² gerechnet. Es fallen aber zwei ganze Streifen weg." }, { wert: 401, text: "Du hast 20² + 1² gerechnet. Die beiden Streifen musst du noch abziehen." }, { wert: 381, text: "Du hast nur einen Streifen abgezogen. Es sind zwei." }, { wert: 38, text: "Du hast 19 · 2 gerechnet. 19² heißt aber 19 · 19." }],
   sonst: "Rechne: großes Quadrat minus zwei Streifen plus Ecke.", hilfen: ["Das große Quadrat: 20 · 20 = 400.", "Zwei Streifen, 20 lang und 1 breit: 2 · 20 · 1 = 40. Also 400 − 40 = 360.", "Die Ecke kommt wieder dazu: 360 + 1 = 361."] });
 szeneNetz();
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachAntwort("a-ganz", { satz: "„20 m² ohne Netz. Das haben die Hühner schneller gerechnet als ich.“" });
+nachHilfe("a-21", { seite: "links" });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„Ich habe die Ecke dreimal abgeschnitten. Es gab sie nur einmal.“" });
 starten();

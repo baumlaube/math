@@ -149,10 +149,9 @@ function wippe(svg, { w = 0, prof = { d: 187 }, paketL = 0, r = 4, sack = true, 
     const u = Math.min(paketL / .45, 1), f = Math.max(0, (paketL - .45) / .55), x = MITTE - ml - b / 2 - 48 * u;
     if (!f) paket(e => gadd(weg(e, hoch)), x, oben - h, b, h, text); else { const y0 = oben - h, x1 = Math.max(x - 30 * f, -52); const p = add(el("g", { transform: `rotate(${-18 * Math.sin(f * Math.PI)} ${x1 + 31} ${y0 + 25 + (GRAS - oben) * f * f})` })); paket(e => p.append(e), x1, y0 + (GRAS - oben) * f * f, b, h, text); }
   }
-  const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); p.innerHTML = `<g transform="scale(1.1)">${PROF}</g>`; svg.append(p);
+  const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); p.innerHTML = `<g transform="scale(1.1)">${profBild(prof.wie || (prof.bein ? ["steht", { bein1: [prof.bein * 1.5, prof.bein], arm2: [-14, 4], gesicht: w > 2 ? "erschrocken" : "freundlich" }] : w > 5 && prof.x === undefined ? ["steht", { arm: [70, 96], arm2: [-116, -160], gesicht: "erschrocken" }] : "steht"))}</g>`; svg.append(p);
   let [x, y] = [prof.x, prof.y]; if (x === undefined) { const a = w * SCHRAEG, q = [-prof.d, -7]; x = MITTE + q[0] * Math.cos(a) - q[1] * Math.sin(a); y = BRETT + q[0] * Math.sin(a) + q[1] * Math.cos(a) - (prof.hub || 0); }
   p.style.transform = ort(x, y, prof.dreh ?? w * .5);
-  if (prof.bein) { const e = p.querySelector(".bein1"); if (e) { e.style.transformOrigin = "0 -42px"; e.style.transform = `rotate(${prof.bein}deg)`; } }
   if (kg) add(schrift([x + 88, y - 60], "70 kg", "t-gross"));
   if (wolke) { for (const [dx, dy, gr] of [[0, 0, 1], [-70, 12, .8], [66, 8, .85], [-34, -52, .75], [44, -58, .7], [-120, 40, .55], [105, 44, .5]]) add(el("circle", { cx: 530 + dx * (.4 + .6 * wolke), cy: 268 + dy * (.4 + .6 * wolke) - 14 * wolke, r: 62 * gr * wolke, fill: "#fbf3df", stroke: "#c9b98f", "stroke-width": 3, opacity: .9 }));
     if (wolke > .7) { const t = schrift([530, 262], "Mehl"); t.style.cssText = "font-size:40px;fill:#6b4720;stroke:none"; t.setAttribute("opacity", (wolke - .7) / .3); add(t); } }
@@ -179,11 +178,11 @@ async function szeneWippe(ziel, blase, fertig = () => {}) {
 let endeLauf = 0;
 async function szeneEndeWippe() {
   const ziel = $("szene-ende"), blase = $("blase-ende"), lauf = ++endeLauf, alt = () => lauf !== endeLauf || !ziel.offsetHeight; ziel.innerHTML = '<svg role="img"></svg>'; const svg = ziel.firstChild, spruch = "„Links fehlen jetzt meine 70 kg. Rechts hätten auch 70 kg wegmüssen!“";
-  const o = { text: "20 kg", breit: 80, paketL: 0, prof: { d: 181 }, kg: false }, schluss = u => wippe(svg, { ...o, w: KIPP, prof: { x: -8, y: GRAS + 14, dreh: 0 }, wolke: u }); blase.hidden = true;
+  const o = { text: "20 kg", breit: 80, paketL: 0, prof: { d: 181 }, kg: false }, schluss = u => wippe(svg, { ...o, w: KIPP, prof: { x: -8, y: GRAS + 14, dreh: 0, wie: "verlegen" }, wolke: u }); blase.hidden = true;
   if (!ruhig) {
     wippe(svg, o); await warte(1300); if (alt()) return;
     const a = [MITTE - 181, BRETT - 7], z = [-8, GRAS + 14];
-    await zeit(750, u => wippe(svg, { ...o, w: KIPP * aufprall(Math.max(0, (u - .15) / .85)), prof: { x: a[0] + (z[0] - a[0]) * u, y: a[1] + (z[1] - a[1]) * u - 260 * u * (1 - u), dreh: -10 * Math.sin(u * Math.PI) }, wolke: Math.max(0, (u - .65) * 1.4) }), alt); if (alt()) return;
+    await zeit(750, u => wippe(svg, { ...o, w: KIPP * aufprall(Math.max(0, (u - .15) / .85)), prof: { x: a[0] + (z[0] - a[0]) * u, y: a[1] + (z[1] - a[1]) * u - 260 * u * (1 - u), dreh: -10 * Math.sin(u * Math.PI), wie: ["steht", { arm: [110, 140], arm2: [-110, -140], bein1: [50, -10], bein2: [10, -50, -20] }] }, wolke: Math.max(0, (u - .65) * 1.4) }), alt); if (alt()) return;
     await zeit(900, u => schluss(.5 + .5 * weich(u, 0, 1)), alt); if (alt()) return;
   }
   schluss(1); blase.textContent = spruch; blase.hidden = false;
@@ -521,4 +520,7 @@ beimZeigen.ende = szeneEndeWippe;
 const fest = wo => { const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { const n = t.data.replace(/ ([+−·:=|]) (?=[\dx?(−])/g, "\u00a0$1\u00a0").replace(/(\d) (?=kg|€)/g, "$1\u00a0"); if (n !== t.data) t.data = n; } };
 new MutationObserver(l => l.forEach(m => m.target.closest("svg") || fest(m.target))).observe(document.querySelector("main"), { childList: true, subtree: true });
 fest(document.querySelector("main"));
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachHilfe("a-shirts", { seite: "links" });
+nachAntwort("a-erwisch", { gesicht: "verlegen" });
 starten();

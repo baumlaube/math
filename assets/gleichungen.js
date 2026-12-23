@@ -147,13 +147,15 @@ function kette(svg, { start = "x", schritte, ende, zurueck }) {
 /* Er steht in der Mitte und schaut nach links. Sein Schal liegt hinter ihm auf dem Boden, genau unter der rechten Schale. */
 const SCHAL = (d, svg) => { for (const [f, w, s] of [["#7a5600", 15, ""], ["#f2b705", 11, ""], ["#1d6b34", 11, "9 17"]]) svg.append(el("path", { d, fill: "none", stroke: f, "stroke-width": w, "stroke-linecap": s ? "butt" : "round", "stroke-linejoin": "round", ...(s ? { "stroke-dasharray": s } : {}) })); };
 const GROSS = 1.15;
-function mitProf({ x = 330, y = 380, w = 0, straff = false, zu = null }) {
+/* wie: Haltung. Zieht der Schal, greift er sich an den Hals */
+const WUERGT = ["steht", { arm: [40, -150], arm2: [-40, 150], gesicht: "erschrocken" }];
+function mitProf({ x = 330, y = 380, w = 0, straff = false, zu = null, wie = straff ? WUERGT : "steht" }) {
   const a = w * Math.PI / 180, hals = [x + 101 * Math.sin(a), y - 101 * Math.cos(a)];
   const d = zu || (straff ? `M${hals}L452 351H640` : `M${hals}C${hals[0] + 55} ${hals[1] + 12} ${hals[0] + 38} 352 ${hals[0] + 100} 352H640`);
   return {
     vor: svg => { if (!zu) SCHAL(d, svg); },
     nach: svg => {
-      const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); g.style.transform = ort(x, y, w); g.innerHTML = `<g transform="scale(${GROSS})">${PROF}</g>`; svg.append(g);
+      const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); g.style.transform = ort(x, y, w); g.innerHTML = `<g transform="scale(${GROSS})">${profBild(wie)}</g>`; svg.append(g);
       if (zu) SCHAL(zu, svg); const k = [Math.cos(a), Math.sin(a)]; SCHAL(`M${hals[0] - 15 * k[0]} ${hals[1] - 15 * k[1]}L${hals[0] + 15 * k[0]} ${hals[1] + 15 * k[1]}`, svg);
     }
   };
@@ -172,19 +174,19 @@ async function szeneSchal(ziel, blase, fertig = () => {}) {
   sag("„Also weg mit den 3 Blöcken.“"); await warte(1500); if (alt()) return;
   for (const k of [2, 1, 0]) {
     const von = k === 2 ? 0 : neigung(2 - k), nach = neigung(3 - k);
-    await zeit(420, u => bild(k, von + (nach - von) * u * u, { w: -5 * Math.sin(u * Math.PI) })); if (alt()) return;
+    await zeit(420, u => bild(k, von + (nach - von) * u * u, { w: -5 * Math.sin(u * Math.PI), wie: ["steht", { arm: [14 + 60 * Math.sin(u * Math.PI), 2 + 80 * Math.sin(u * Math.PI)] }] })); if (alt()) return;
     await warte(260); if (alt()) return;
   }
   blase.hidden = true; await warte(500); if (alt()) return;
-  await zeit(700, u => bild(0, 13, { x: 330 - 26 * Math.sin(u * Math.PI / 2), straff: true, w: -4 })); if (alt()) return; // er will gehen, der Schal hält ihn
+  await zeit(700, u => bild(0, 13, { x: 330 - 26 * Math.sin(u * Math.PI / 2), straff: true, w: -4, wie: ["steht", { schritt: u * 8.4 }] })); if (alt()) return; // er will gehen, der Schal hält ihn
   await zeit(260, u => bild(0, 13, { x: 304 + 30 * u, straff: true, w: -4 + 20 * u })); if (alt()) return;
   sag("„Huch! Was hält mich da fest?“"); await zeit(500, u => bild(0, 13, { x: 334 - 4 * u, straff: true, w: 16 - 16 * u })); await warte(600); if (alt()) return;
-  await zeit(1600, u => bild(0, 13, { x: 330, straff: true, w: -10 * Math.abs(Math.sin(u * 7.85)) })); if (alt()) return;
+  await zeit(1600, u => bild(0, 13, { x: 330, straff: true, w: -10 * Math.abs(Math.sin(u * 7.85)), wie: ["steht", { ...WUERGT[1], schritt: u * 19 }] })); if (alt()) return;
   sag(klemmt); bild(0, 13, { x: 330, straff: true, w: -10 }); await warte(1900); if (!alt()) fertig();
 }
 function szeneKiste() {
   const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Links steht die Kiste allein auf der Waage, rechts liegen 5 Blöcke. Der Schal von Professor Daumen steckt jetzt im Deckel der Kiste. Die Kiste ist dadurch ein bisschen schwerer." }));
-  const m = mitProf({ zu: "M330 279C290 305 270 190 205 205Q172 214 166 250" });
+  const m = mitProf({ wie: ["steht", { gesicht: "verlegen" }], zu: "M330 279C290 305 270 190 205 205Q172 214 166 250" });
   zeichneWaage(svg, { wert: 5, kiste: "5", l: { x: 1 }, r: { k: 5 }, gleichung: false, zimmer: true, stumm: true, ...m }, -4);
   $("blase-ende").textContent = "„Die Kiste vom Anfang wiegt 5 kg. Plus Schal. Er klemmt im Deckel.“"; $("blase-ende").hidden = false;
 }
@@ -192,7 +194,7 @@ function szeneKiste() {
 /* ---------- 1 Die Waage ---------- */
 let links = 0;
 function schalStand() {
-  const d = 3 - links, m = mitProf({ straff: d >= 3, w: d >= 3 ? -10 : 0 }), rest = abgelegt(d), t = $("waage-text");
+  const d = 3 - links, m = mitProf({ straff: d >= 3, w: d >= 3 ? -10 : 0, wie: d >= 3 ? WUERGT : d ? ["steht", { gesicht: "erschrocken" }] : "stolz" }), rest = abgelegt(d), t = $("waage-text");
   waage($("w1"), { wert: 5, kiste: "?", l: { x: 1, k: links }, r: { k: 8 }, zimmer: true, gleichung: false, vor: m.vor, nach: s => { rest(s); m.nach(s); } });
   t.classList.toggle("gut", !d); $("l-hin").hidden = !d;
   t.innerHTML = !d ? "Die Waage steht gerade, der Schal ist frei.<br>Wie schwer die Kiste ist, weiß noch niemand. Erst lernst du, wie man so etwas ausrechnet. Am Ende löst du es." : links ? `Die rechte Seite ist noch schwerer. ${d === 1 ? "Ein Block fehlt" : `${d} Blöcke fehlen`} links noch.` : "Die rechte Seite ist schwerer und drückt auf den Schal.";
@@ -417,4 +419,8 @@ szeneKiste();
 const fest = wo => { const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { const n = t.data.replace(/ ([+−·:=≠]) (?=[\dx?])/g, "\u00a0$1\u00a0").replace(/(\d) (?=kg|€)/g, "$1\u00a0"); if (n !== t.data) t.data = n; } };
 new MutationObserver(l => l.forEach(m => m.target.closest("svg") || fest(m.target))).observe(document.querySelector("main"), { childList: true, subtree: true });
 fest(document.querySelector("main"));
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachHilfe("a-probe", { seite: "links" });
+nachAntwort("a-bowling", { satz: "„3 € für die Schuhe. Ich bin in Socken hingefallen.“" });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„Mit 9 kg kippt die Waage. Diesmal halte ich den Schal fest.“" });
 starten();

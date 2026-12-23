@@ -128,10 +128,12 @@ function hof(svg, { L = 10, B = 4, rand = 0, voll = 0, felder = 0, mass = [], ei
   const ms = { stroke: "#24221f", "stroke-width": 3 }; if (mass[0]) { const [p, q] = [ORT(0, 0), ORT(L, 0)], y = 454; add(linie([p[0], y], [q[0], y], ms)); for (const x of [p[0], q[0]]) add(linie([x, y - 9], [x, y + 9], ms)); add(imBild([(p[0] + q[0]) / 2, 484], mass[0], "#1259a8")); }
   if (mass[1]) { const p = ORT(L, 0), q = ORT(L, B); add(linie([p[0] + 16, p[1]], [q[0] + 16, q[1]], ms)); for (const r of [p, q]) add(linie([r[0] + 7, r[1]], [r[0] + 25, r[1]], ms)); add(imBild([(p[0] + q[0]) / 2 + 30, (p[1] + q[1]) / 2 + 8], mass[1], "#8a1660", "start")); }
   if (kegel !== null) for (let i = 0; i < 9; i++) { const X = L - .3 - (i % 3) * .35, Y = B / 2 - .7 + Math.floor(i / 3) * .7, u = kegel; add(el("g", { transform: `translate(${ORT(X, Y)[0] + u * (30 + 9 * (i % 4))} ${ORT(X, Y)[1] - 150 * u * (1 - u) * (1 + i % 3 * .5) + u * (i % 3 * 9 - 6)}) rotate(${u * (i % 2 ? 90 : -90)})` })).innerHTML = KEGEL; }
-  if (eimer) { add(el("g", { transform: "translate(80 330)" })).innerHTML = EIMER; add(imBild([118, 306], eimer, "#1259a8", "start")); }
+  if (eimer) { add(el("g", { transform: "translate(38 330)" })).innerHTML = EIMER; add(imBild([68, 306], eimer, "#1259a8", "start")); }
   nach?.(add); return add;
 }
-const profFigur = svg => { const g = el("g", { class: "prof-figur", "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = PROF; svg.append(g); return g; };
+/* Rolle in beiden Händen; so liegt er in der Farbe. profHaltung macht die Hose wieder normal, darum blaueHose immer danach */
+const MALT = ["steht", { arm: [40, -60], arm2: [-30, 60], hand: "faust" }], LAG = ["steht", { arm: [140, 172, 1.2], arm2: [-120, -150], bein1: [30, -30], bein2: [-8, 14], gesicht: "verlegen" }];
+const profFigur = (svg, wie = "steht") => { const g = el("g", { class: "prof-figur", "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(wie); svg.append(g); return g; };
 const stelle = (g, p, gr = .8, blick = 1, dreh = 0) => g.setAttribute("transform", `translate(${p[0]} ${p[1]}) rotate(${dreh}) scale(${gr * blick} ${gr})`);
 const blaueHose = g => g.querySelectorAll(".bein1 path:first-child, .bein2 path:first-child").forEach(e => e.setAttribute("stroke", FARBE));
 const zeit = (ms, f, alt = () => false) => new Promise(g => { if (ruhig) { f(1); return g(); } const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
@@ -141,21 +143,21 @@ async function szeneBahn(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; }; blase.hidden = true;
   ziel.innerHTML = '<svg viewBox="0 0 720 510" role="img" aria-label="Professor Daumen zeichnet eine Kegelbahn an, 10 Meter lang und 4 Meter breit. Er streicht den Rand blau. Dann ist die Farbe leer, und er steht in der grauen Mitte. Er steigt über die nasse Farbe, rutscht aus und liegt im blauen Rand."><svg width="720" height="510"></svg><g></g></svg>';
   const hinten = ziel.firstChild.firstChild, vorn = ziel.firstChild.lastChild, rolle = el("g"), p = profFigur(vorn), q = s => p.querySelector(s), MASS = ["10 m", "4 m"]; vorn.append(rolle);
-  const ende = () => { rolle.replaceChildren(); hof(hinten, { rand: 1, mass: MASS }); blaueHose(p); stelle(p, LIEGT[0], .8, 1, LIEGT[1]); sag("„Die Mitte ist noch grau. Dafür ist meine Hose blau.“"); };
+  const ende = () => { rolle.replaceChildren(); hof(hinten, { rand: 1, mass: MASS }); profHaltung(p, LAG); blaueHose(p); stelle(p, LIEGT[0], .8, 1, LIEGT[1]); sag("„Die Mitte ist noch grau. Dafür ist meine Hose blau.“"); };
   if (ruhig) { ende(); return fertig(); }
-  hof(hinten, { eimer: "16 m²" }); stelle(p, ORT(3.4, 1)); sag("„Die Farbe reicht für 16 m². Die Wurzel aus 16 ist 4.“"); await warte(2800); if (alt()) return;
+  hof(hinten, { eimer: "16 m²" }); stelle(p, ORT(4.2, 1)); sag("„Die Farbe reicht für 16 m². Die Wurzel aus 16 ist 4.“"); await warte(2800); if (alt()) return;
   hof(hinten, { eimer: "16 m²", mass: MASS }); sag("„Also 4 m breit. Und 6 m länger, das sind 10 m.“"); await warte(2800); if (alt()) return;
-  sag("„Zuerst der Rand, dann die Mitte.“"); laufen(q, 700); await zeit(700, u => stelle(p, ORT(3.4 - 2 * u, 1)), alt); if (alt()) return;
-  const weg = [[1.4, 1], [9, 1], [9, 3], [1.4, 3], [1.4, 1.4]], farb = [[.6, .3], [9.7, .3], [9.7, 3.7], [.3, 3.7], [.3, .6]], lang = [10, 3.37, 9.37, 2.74], sum = lang.reduce((a, b) => a + b);
-  await zeit(5200, u => { let s = u * sum, i = 0; while (i < 3 && s > lang[i]) s -= lang[i++]; const k = Math.min(1, s / lang[i]), P = misch(weg[i], weg[i + 1], k), F = ORT(...misch(farb[i], farb[i + 1], k)), o = ORT(...P); hof(hinten, { rand: u, mass: MASS, eimer: "16 m²" });
+  sag("„Zuerst der Rand, dann die Mitte.“"); laufen(q, 900); await zeit(900, u => stelle(p, ORT(4.2 - 2.8 * u, 1)), alt); if (alt()) return;
+  const weg = [[1.4, 1], [9, 1], [9, 3], [2.1, 3], [2.1, 1.4]], farb = [[.6, .3], [9.7, .3], [9.7, 3.7], [.3, 3.7], [.3, .6]], lang = [10, 3.37, 9.37, 2.74], sum = lang.reduce((a, b) => a + b);
+  profHaltung(p, MALT); laufen(q, 5200); await zeit(5200, u => { let s = u * sum, i = 0; while (i < 3 && s > lang[i]) s -= lang[i++]; const k = Math.min(1, s / lang[i]), P = misch(weg[i], weg[i + 1], k), F = ORT(...misch(farb[i], farb[i + 1], k)), o = ORT(...P); hof(hinten, { rand: u, mass: MASS, eimer: "16 m²" });
     stelle(p, [o[0], o[1] - 4 * Math.abs(Math.sin(u * 40))], .8, i === 0 || i === 3 ? 1 : -1); rolle.replaceChildren(linie([o[0], o[1] - 48], F, { stroke: "#7a4b2a", "stroke-width": 6 }), rechteck(F[0] - 17, F[1] - 8, 34, 15, { rx: 6, fill: "#5b9fd8", stroke: "#24221f", "stroke-width": 2.5 })); if (u > .5) sag("„Es läuft gut.“"); }, alt); if (alt()) return;
-  rolle.replaceChildren(); laufen(q, 1000); await zeit(1000, u => { stelle(p, ORT(1.4 + 4 * u, 1.4 + .5 * u), .8, -1); }, alt); if (alt()) return;
-  hof(hinten, { rand: 1, mass: MASS }); sag("„Die Farbe ist leer.“"); await warte(1900); if (alt()) return;
-  sag("„Dann steige ich eben darüber.“"); laufen(q, 1000); await zeit(1000, u => stelle(p, ORT(5.4 + 1.6 * u, 1.9 - 1.2 * u), .8, -1), alt); if (alt()) return; blase.hidden = true;
-  await zeit(650, u => { const o = misch(ORT(7, .7), LIEGT[0], u); stelle(p, [o[0], o[1] - 46 * Math.sin(Math.PI * u)], .8, 1, LIEGT[1] * u * u); }, alt); if (alt()) return;
+  rolle.replaceChildren(); profHaltung(p, "steht"); laufen(q, 1000); await zeit(1000, u => { stelle(p, ORT(2.1 + 3.3 * u, 1.4 + .5 * u), .8, -1); }, alt); if (alt()) return;
+  hof(hinten, { rand: 1, mass: MASS }); profGesicht(p, "erschrocken"); sag("„Die Farbe ist leer.“"); await warte(1900); if (alt()) return;
+  profGesicht(p, "freundlich"); sag("„Dann steige ich eben darüber.“"); laufen(q, 1000); await zeit(1000, u => stelle(p, ORT(5.4 + 1.6 * u, 1.9 - 1.2 * u), .8, -1), alt); if (alt()) return; blase.hidden = true;
+  profHaltung(p, "erschrickt"); await zeit(650, u => { const o = misch(ORT(7, .7), LIEGT[0], u); stelle(p, [o[0], o[1] - 46 * Math.sin(Math.PI * u)], .8, 1, LIEGT[1] * u * u); }, alt); if (alt()) return;
   ende(); await warte(2300); if (!alt()) fertig();
 }
-const L1 = () => hof($("l1"), { rand: 1, mass: ["10 m", "4 m"], nach: add => { add(gross(imBild(ORT(4.4, 2), "? m²", "#8a1660"), 50)); const p = profFigur($("l1")); blaueHose(p); stelle(p, LIEGT[0], .8, 1, LIEGT[1]); } });
+const L1 = () => hof($("l1"), { rand: 1, mass: ["10 m", "4 m"], nach: add => { add(gross(imBild(ORT(4.4, 2), "? m²", "#8a1660"), 50)); const p = profFigur($("l1"), LAG); blaueHose(p); stelle(p, LIEGT[0], .8, 1, LIEGT[1]); } });
 L1(); beimZeigen["bahn-1"] = einmal(filmBuehne($("bahn-1"), szeneBahn));
 zahlen($("a-bahn"), { frage: "Wie viele Quadratmeter hat die ganze Bahn, Rand und Mitte zusammen?", einheit: "m²", soll: [40],
   dann: () => { $("l1").setAttribute("aria-label", "Die Bahn in 40 Quadratmetern. 16 davon sind blau, 24 sind noch grau."); bewegung($("l1"), 2600, t => { const n = Math.floor(Math.min(16, Math.max(0, (t - 300) / 90))); hof($("l1"), { felder: n, rand: t < 300 ? 1 : 0, mass: ["10 m", "4 m"], nach: add => { if (t > 1900) { add(gross(imBild(ORT(2, 2), "16 m²", "#1259a8"), 40)); add(gross(imBild(ORT(7, 2), "24 m² fehlen", "#8a1660"), 40)); } } }); }, 6); },
@@ -424,7 +426,7 @@ erwisch([["Ablesen: a = 1, b = −5, c = −14", "Diese Zeile stimmt. Die Vorzei
 /* Die neue Bahn: 27 m² Farbe, also 3 m mal 9 m */
 { const Z = { L: 9, B: 3 }, svg = $("z1"), leer = () => { hof(svg, { ...Z, mass: ["x + 6", "x = ?"], eimer: "27 m²" }); stelle(profFigur(svg), ORT(2.2, 4.3), .8); }; leer();
   zahlen($("a-bahn2"), { frage: "Wie breit wird die neue Bahn?", soll: [3], einheit: "m", mehrere: false, ok: "x · (x + 6) = 27 hat die Lösungen 3 und −9. Eine Breite von −9 m gibt es nicht, denn mit dem Maßband misst du immer mehr als 0. Also 3 m. Die Länge ist 3 + 6 = 9 m. Probe: 3 · 9 = 27.",
-    dann: () => { svg.setAttribute("aria-label", "Professor Daumen streicht die ganze Bahn blau, 3 Meter breit und 9 Meter lang."); bewegung(svg, 3600, t => { const u = weich(t, 500, 2700), F = ORT(9 * u, 1.5); hof(svg, { ...Z, voll: u, mass: ["9 m", "3 m"] }); const o = ORT(8.2 * u + .3, 3.3), p = profFigur(svg); stelle(p, [o[0], o[1] - 4 * Math.abs(Math.sin(t / 70)) * (u < 1)], .8); if (u < 1) { svg.append(linie([o[0] - 8, o[1] - 48], F, { stroke: "#7a4b2a", "stroke-width": 6 }), rechteck(F[0] - 9, F[1] - 14, 18, 28, { rx: 6, fill: "#5b9fd8", stroke: "#24221f", "stroke-width": 2.5 })); } }, 6); },
+    dann: () => { svg.setAttribute("aria-label", "Professor Daumen streicht die ganze Bahn blau, 3 Meter breit und 9 Meter lang."); bewegung(svg, 3600, t => { const u = weich(t, 500, 2700), F = ORT(9 * u, 1.5); hof(svg, { ...Z, voll: u, mass: ["9 m", "3 m"] }); const o = ORT(8.2 * u + .3, 3.3), p = profFigur(svg, u < 1 ? ["steht", { ...MALT[1], ...(u > 0 ? { schritt: -t / 83 } : {}) }] : "stolz"); stelle(p, [o[0], o[1] - 4 * Math.abs(Math.sin(t / 70)) * (u < 1)], .8); if (u < 1) { svg.append(linie([o[0] - 8, o[1] - 48], F, { stroke: "#7a4b2a", "stroke-width": 6 }), rechteck(F[0] - 9, F[1] - 14, 18, 28, { rx: 6, fill: "#5b9fd8", stroke: "#24221f", "stroke-width": 2.5 })); } }, 6); },
     fehler: sauber([{ wert: -9, text: "−9 löst zwar die Gleichung. Eine Breite kann aber nicht negativ sein: Mit dem Maßband misst du immer mehr als 0. Welche andere Lösung gibt es?" }, { wert: 9, text: "9 m ist die Länge. Gefragt ist die Breite." }, { wert: 5.2, tol: .06, text: "So hat der Professor beim ersten Mal gerechnet: nur die Wurzel. Zur Fläche gehören aber auch noch die 6x." }, { wert: 2, text: "2 m wäre sie mit Farbe für 16 m². Jetzt reicht die Farbe für 27 m²." }, ...lFehler(1, 6, -27)], [3]), sonst: "Stell zuerst die Gleichung auf: Breite mal Länge soll 27 sein. Dann ordne auf „= 0“ und nimm die Lösungsformel.",
     hilfen: ["Die Breite ist x, die Länge x + 6. Breite mal Länge ist die Fläche: x · (x + 6) = 27, also x² + 6x = 27.", `Ordne: x² + 6x − 27 = 0. ${abc(1, 6, -27)}`, `D = ${dText(1, 6, -27)} = ${dWert(1, 6, -27)}. Die Wurzel daraus ist 12.`, "(−6 + 12) : 2 = 3 und (−6 − 12) : 2 = −9.", "Eine Breite ist nie negativ. Die Bahn wird 3 m breit."] }); }
 
@@ -432,11 +434,11 @@ erwisch([["Ablesen: a = 1, b = −5, c = −14", "Diese Zeile stimmt. Die Vorzei
 async function szeneEndeBahn() {
   const svg = $("szene-ende").appendChild(el("svg", { viewBox: "0 0 720 510", role: "img", "aria-label": "Die Kegelbahn ist ganz blau. Professor Daumen ist auf der nassen Farbe ausgerutscht und bis zu den Kegeln gerutscht. Alle neun Kegel sind umgefallen." })), h = svg.appendChild(el("svg", { width: 720, height: 510 })), p = profFigur(svg), kugel = svg.appendChild(kreis(0, 0, 15, "#24221f")), q = s => p.querySelector(s), b = $("blase-ende"), Z = { L: 9, B: 3, voll: 1 };
   const rollt = (x, y) => { kugel.setAttribute("cx", x); kugel.setAttribute("cy", y); };
-  const ende = () => { hof(h, { ...Z, kegel: 1 }); blaueHose(p); stelle(p, ORT(7.4, 1.2), .8, 1, -80); rollt(...ORT(3.2, .5, 12)); b.textContent = "Professor Daumen: „Alle neune. Nur die Kugel liegt noch da.“"; b.hidden = false; };
+  const ende = () => { hof(h, { ...Z, kegel: 1 }); profHaltung(p, LAG); blaueHose(p); stelle(p, ORT(7.4, 1.2), .8, 1, -80); rollt(...ORT(3.2, .5, 12)); b.textContent = "Professor Daumen: „Alle neune. Nur die Kugel liegt noch da.“"; b.hidden = false; };
   if (ruhig) return ende();
-  hof(h, { ...Z, kegel: 0 }); const start = ORT(.2, 1.3), halt = o => rollt(o[0] + 26, o[1] - 38); stelle(p, start, .8, -1); halt(start); await warte(1000);
+  hof(h, { ...Z, kegel: 0 }); const start = ORT(.2, 1.3), halt = o => rollt(o[0] + 26, o[1] - 38); profHaltung(p, ["steht", { arm: [40, 10] }]); stelle(p, start, .8, -1); halt(start); await warte(1000);
   laufen(q, 900); await zeit(900, u => { const o = ORT(.2 + 2.2 * u, 1.3); stelle(p, o, .8, -1); halt(o); });
-  await zeit(450, u => { const o = ORT(2.4 + 1.2 * u, 1.3), z = ORT(3.2, .5, 12), a = ORT(2.4, 1.3); stelle(p, [o[0], o[1] - 46 * Math.sin(Math.PI * u)], .8, 1, -80 * u); rollt(a[0] + 26 + (z[0] - a[0] - 26) * u, a[1] - 38 + (z[1] - a[1] + 38) * u * u); });
+  profHaltung(p, "erschrickt"); await zeit(450, u => { const o = ORT(2.4 + 1.2 * u, 1.3), z = ORT(3.2, .5, 12), a = ORT(2.4, 1.3); stelle(p, [o[0], o[1] - 46 * Math.sin(Math.PI * u)], .8, 1, -80 * u); rollt(a[0] + 26 + (z[0] - a[0] - 26) * u, a[1] - 38 + (z[1] - a[1] + 38) * u * u); });
   await zeit(1000, u => stelle(p, ORT(3.6 + 3.8 * u, 1.3 - .1 * u), .8, 1, -80)); await zeit(500, u => hof(h, { ...Z, kegel: u })); ende();
 }
 beimZeigen.ende = einmal(szeneEndeBahn);
@@ -444,4 +446,8 @@ beimZeigen.ende = einmal(szeneEndeBahn);
 const fest = wo => { const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode; if (/\d²? [·] .* [·] /.test(n.data) && n.data.length > 40) continue; const t = n.data.replace(/ ([=≈·:+−±]) (?=\S)/g, "\u00a0$1\u00a0"); if (t !== n.data) n.data = t; } };
 document.querySelectorAll("main p, main h1, main h2").forEach(fest);
 { const o = new MutationObserver(l => new Set(l.map(m => m.target)).forEach(fest)); document.querySelectorAll('main [id^="a-"], .meldung, .blase, #ueb-gegeben').forEach(e => o.observe(e, { childList: true, subtree: true })); }
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachAntwort("a-bahn", { satz: "„16 m² Farbe. Ein Stück davon ist auf meiner Hose.“" });
+nachHilfe("a-zeit", { seite: "links" });
+nachAntwort("a-bahn2", { satz: "„−9 m habe ich auf dem Maßband gesucht. Es fängt bei 0 an.“" });
 starten();

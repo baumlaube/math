@@ -65,7 +65,7 @@ function zimmer(add, { kipp = 0, stapel = 0, tasse = null, blatt = null }) {
 }
 /* Papier in der Hand: Bei jedem Falten halbiert sich abwechselnd Breite und Höhe */
 const zettel = (x, y, k, w = 0) => { const b = 150 / 2 ** Math.ceil(k / 2), h = 106 / 2 ** Math.floor(k / 2), d = Math.min(9, k * 1.3), g = el("g", { transform: `translate(${x} ${y}) rotate(${w})` }); g.append(el("rect", { x: -b / 2 + d / 2, y: -h / 2 - d / 2, width: b, height: h, fill: "#d9d4c8", stroke: "#77706a", "stroke-width": 2 }), el("rect", { x: -b / 2, y: -h / 2, width: b, height: h, fill: "#fff", stroke: "#77706a", "stroke-width": 2 })); return g; };
-function figur(svg) { const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = PROF; svg.append(g); return g; }
+function figur(svg, wie = "steht") { const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(wie); svg.append(g); return g; }
 const stelle = (g, x, y, w = 0, blick = -1) => g.setAttribute("transform", `translate(${x} ${y}) rotate(${w}) scale(${1.62 * blick} 1.62)`);
 const schild = (add, t) => { const e = add(schrift([360, 456], t)); e.style.fill = "#24221f"; e.style.stroke = "#fff"; return e; };
 
@@ -83,22 +83,22 @@ async function szeneTisch(ziel, blase, fertig = () => {}) {
     add(el("rect", { x: 14, y: 98, width: 388, height: 304, rx: 14, fill: "#fff", stroke: "#24221f", "stroke-width": 4 })); add(el("path", { d: "M16 340H400V388a12 12 0 0 1 -12 12H28a12 12 0 0 1 -12 -12Z", fill: DIELE }));
     add(el("rect", { x: 40, y: 100, width: 66, height: 220, fill: HOLZ })); hell(add(schrift([120, 292], "2 mm", "", "start"))); add(el("path", { d: "M74 322v16m-9 -16h18m-18 16h18", stroke: LILA, "stroke-width": 4 }));
     offenesPapier(add, 300, 340, ["Wie dick?"]); hell(add(schrift([260, 372], "10‑mal gefaltet"))); return g; };
-  const ENDE = () => { raum({ kipp: 1.6, tasse: { x: 690, y: BODEN, w: 90, frei: true } }); stelle(p, 535, BODEN - 112, 0, -1); const b = zettel(537, 91, 0, 4); b.lastChild.setAttribute("fill-opacity", .93); vor(b, lupe()); };
+  const FALTET = { arm: [107, 107], arm2: [102, 102, 1.43], hand: "faust" }, ENDE = () => { profHaltung(p, ["steht", { gesicht: "verlegen" }]); raum({ kipp: 1.6, tasse: { x: 690, y: BODEN, w: 90, frei: true } }); stelle(p, 535, BODEN - 112, 0, -1); const b = zettel(537, 91, 0, 4); b.lastChild.setAttribute("fill-opacity", .93); vor(b, lupe()); };
   if (ruhig) { ENDE(); sag("„Er wackelt immer noch.“"); return fertig(); }
   raum({ tasse: T0 }); stelle(p, 200, BODEN); vor();
   sag("„Der Tisch wackelt. Unter dem Bein fehlen 2 mm.“");
   await zeit(2400, u => raum({ kipp: .8 - .8 * Math.cos(u * 6 * Math.PI), tasse: { ...T0, x: 610 + 22 * u } })); if (alt()) return;
   const T1 = { ...T0, x: 632 }; raum({ tasse: T1 });
-  mal(0); sag("„Ich falte Papier. 10‑mal, dann passt es genau.“"); await warte(1900); if (alt()) return;
+  profHaltung(p, ["steht", FALTET]); mal(0); sag("„Ich falte Papier. 10‑mal, dann passt es genau.“"); await warte(1900); if (alt()) return;
   for (let k = 1; k <= 7; k++) { mal(k); stelle(p, 200, BODEN, k % 2 ? 1.5 : -1); await warte(k < 6 ? 420 : 800); if (alt()) return; }
-  sag("„8‑mal geht nicht. Es ist zu dick.“");
+  profHaltung(p, ["steht", { ...FALTET, gesicht: "peilt" }]); sag("„8‑mal geht nicht. Es ist zu dick.“");
   await zeit(1500, u => stelle(p, 200 + 3 * Math.sin(u * 60), BODEN, 2 * Math.sin(u * 40))); if (alt()) return;
   // Er legt es auf den Boden und springt darauf
-  await zeit(500, u => { vor(zettel(...misch(HAND, [300, BODEN - 8], u * u), 7)); stelle(p, 200, BODEN); }); if (alt()) return;
+  profHaltung(p, "steht"); await zeit(500, u => { vor(zettel(...misch(HAND, [300, BODEN - 8], u * u), 7)); stelle(p, 200, BODEN); }); if (alt()) return;
   blase.hidden = true; await warte(400); if (alt()) return;
-  await zeit(700, u => stelle(p, 200 + 100 * u, BODEN - 14 * u - 90 * Math.sin(Math.PI * u))); if (alt()) return;
+  profHaltung(p, ["steht", { arm: [124, 150], arm2: [-124, -150], bein1: [44, -30, -10], bein2: [20, -44, -20] }]); await zeit(700, u => stelle(p, 200 + 100 * u, BODEN - 14 * u - 90 * Math.sin(Math.PI * u))); if (alt()) return;
   // Das Papier springt auf und wirft ihn auf den Tisch
-  await zeit(900, u => { const h = Math.sin(Math.PI * u); stelle(p, 300 + 235 * u, BODEN - 14 - 98 * u - 40 * h, 18 * h); vor(zettel(...misch([300, BODEN - 40], [420, 60], u), Math.max(0, Math.round(7 - 14 * u)), 50 * h)); }); if (alt()) return;
+  profHaltung(p, "erschrickt"); await zeit(900, u => { const h = Math.sin(Math.PI * u); stelle(p, 300 + 235 * u, BODEN - 14 - 98 * u - 40 * h, 18 * h); vor(zettel(...misch([300, BODEN - 40], [420, 60], u), Math.max(0, Math.round(7 - 14 * u)), 50 * h)); }); if (alt()) return;
   await zeit(900, u => { stelle(p, 535, BODEN - 112, -4 * Math.sin(u * 3 * Math.PI) * (1 - u)); vor(zettel(...misch([420, 60], [537, 91], u), 0, 4 + 14 * Math.sin(u * 2 * Math.PI) * (1 - u)));
     raum({ kipp: 1.6 * Math.abs(Math.cos(u * 3 * Math.PI)), tasse: { x: 632 + 58 * Math.min(1, u * 1.6), y: BODEN - 113 + 113 * Math.max(0, u * 1.6 - .6) ** 2, w: 90 * Math.min(1, u * 1.3), frei: true } }); }); if (alt()) return;
   ENDE(); sag("„Er wackelt immer noch.“"); await warte(1800); if (!alt()) fertig();
@@ -426,9 +426,13 @@ $("a-dick").hidden = true;
 beimZeigen.ende = () => { const o = $("schaetzung"); if (tipp && o) o.textContent = `Geschätzt hattest du: ${tipp}.`; };
 
 { const svg = $("szene-ende").appendChild(el("svg", { viewBox: "110 100 600 380", role: "img", "aria-label": "Unter den Tischbeinen liegen Papierstapel, jeder rund 10 Zentimeter hoch. Der Tisch ist höher als vorher und steht trotzdem schief. Professor Daumen steht daneben, die Tasse hängt umgedreht auf seinem Kopf." }));
-  zimmer(e => (svg.append(e), e), { stapel: 15, kipp: 1.6 }); const p = figur(svg); stelle(p, 210, BODEN);
+  zimmer(e => (svg.append(e), e), { stapel: 15, kipp: 1.6 }); const p = figur(svg, ["steht", { gesicht: "verlegen" }]); stelle(p, 210, BODEN);
   const c = el("g", { transform: `translate(212 ${BODEN - 268}) rotate(172) scale(1.5)` }); c.append(el("path", { d: "M12 -20q14 0 12 9q-2 7 -13 6", fill: "none", stroke: "#b3261e", "stroke-width": 4 }), el("path", { d: "M-13 -26H13L10 0H-10Z", fill: "#d6402b" })); svg.append(c);
   const y = BODEN - 15, hell = (p, t, a) => { const s = schrift(p, t, "", a); s.style.cssText = "fill:#24221f;stroke:#fff;font-size:28px"; svg.append(s); };
   svg.append(el("path", { d: `M500 ${y}V${y - 98}m-9 0h18m-18 98h18M676 ${BODEN}V${y}m-8 0h16m-16 15h16`, fill: "none", stroke: "#24221f", "stroke-width": 3 })); hell([514, y - 46], "75 cm", "start"); hell([696, BODEN + 34], "Stapel: 102,4 mm", "end");
   $("blase-ende").textContent = "Professor Daumen: „Vier Stapel. Er wackelt wie vorher.“"; $("blase-ende").hidden = false; }
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachAntwort("a-lagen3", { satz: "„3-mal geht leicht. Nach 7-mal musste ich springen.“" });
+nachHilfe("a-minus1", { seite: "links" });
+nachAntwort("zeilen-text", { gesicht: "verlegen" });
 starten();

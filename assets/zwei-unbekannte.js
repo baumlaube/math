@@ -133,7 +133,7 @@ function eisstand(svg, { prof = {}, eis = 1, tropfen = [], pfuetze = 0, kugel, z
   else for (let i = 0; i < limos; i++) add(ding("limo", 520 + i * 70, 238, 1.1));
   [["Eis", "2 €"], ["Limo", "3 €"]].forEach(([a, b], i) => { const y = 332 + i * 60, g = el("g", { opacity: preise ? 1 : .3 }); g.append(gross([462, y], a, "", "start", 36)); if (preise) g.append(gross([676, y], b, "t-gross", "end", 36)); else g.append(el("path", { d: `M600 ${y - 6}q12 -10 24 2t26 0t22 -2M606 ${y + 8}q14 -8 28 0t32 0`, fill: "none", stroke: "#24221f", "stroke-width": 6, "stroke-linecap": "round" })); add(g); });
   if (pfuetze) add(el("ellipse", { cx: x - 84, cy: BODEN + 6, rx: 34 * pfuetze, ry: 8 * pfuetze, fill: "#f59ab5" }));
-  const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", class: "prof-figur", transform: `translate(${x} ${BODEN}) rotate(${w}) scale(${PF})` })); p.innerHTML = PROF; p.querySelector(".arm").lastElementChild.remove();
+  const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", class: "prof-figur", transform: `translate(${x} ${BODEN}) rotate(${w}) scale(${PF})` })); p.innerHTML = profBild(["steht", { arm: [107, 107], gesicht: prof.gesicht || (eis > 0 || !kugel ? "freundlich" : "erschrocken") }]); p.querySelector(".arm").lastElementChild.remove();
   const tuete = el("g", { transform: "translate(-53 -118) scale(.85)", "stroke-width": 2.5 }); tuete.innerHTML = '<path d="M-14 -6L0 34L14 -6Z" fill="#d9a05b" stroke="#7a4b20"/><path d="M-9 8L4 -6M-4 22L11 2" stroke="#7a4b20" stroke-width="1.5"/>';
   if (eis > 0) tuete.prepend(el("ellipse", { cy: -6 - 10 * eis, rx: 9 + 9 * eis, ry: 17 * eis, fill: "#f59ab5", stroke: "#a83f63" })); p.querySelector(".arm").append(tuete); const hand = p.querySelectorAll(".arm circle")[0]; p.querySelector(".arm").append(hand);
   for (const [a, b] of tropfen) add(el("path", { d: `M${a} ${b - 9}q8 12 0 16q-8 -4 0 -16z`, fill: "#e2557d" }));
@@ -147,7 +147,7 @@ const fall = (u, von = EIS_Y + 20) => von + (BODEN - von) * u * u;
 async function szeneEis(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; }; blase.hidden = true;
   ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht mit einem Eis in der Hand vor einem Eisstand. Das Preisschild ist verblasst, der Verkäufer macht Pause. Der Professor hat zwei Kassenzettel. Zettel I: 2 Eis und 1 Limo, zusammen 7 Euro. Zettel II: 1 Eis und 1 Limo, zusammen 5 Euro. Während er rechnet, schmilzt sein Eis und fällt auf den Boden."></svg>';
-  const svg = ziel.firstChild, B = o => eisstand(svg, { tief: 552, ...o }), ende = "„Ich brauche ein neues Eis. Und eine Limo zum Trost. Was kostet was?“", liegt = { eis: 0, zettel: 1, pfuetze: 1.2, kugel: [EIS_X - 4, BODEN - 2, 26, 9] };
+  const svg = ziel.firstChild, B = o => eisstand(svg, { tief: 552, ...o }), ende = "„Ich brauche ein neues Eis. Und eine Limo zum Trost. Was kostet was?“", liegt = { prof: { gesicht: "verlegen" }, eis: 0, zettel: 1, pfuetze: 1.2, kugel: [EIS_X - 4, BODEN - 2, 26, 9] };
   if (ruhig) { B(liegt); sag(ende); return fertig(); }
   // Das Eis wird die ganze Zeit kleiner und tropft
   const schmilzt = (ms, a, b, z) => verlauf(ms, u => { const e = a + (b - a) * u, n = ms / 900, v = u * n % 1; B({ eis: e, zettel: typeof z === "function" ? z(u) : z, pfuetze: 1.1 * (1 - e), tropfen: e < .97 && v < .75 ? [[EIS_X + (Math.floor(u * n) % 2 ? 12 : -12), fall(v / .75)]] : [] }); }, alt);
@@ -543,4 +543,8 @@ aufgabe($("a-ende"), { frage: "Wie viel Euro bekommt er zurück?", einheit: "€
 const fest = wo => { const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { const n = t.data.replace(/ ([+−·:=]) (?=[\dxy?(])/g, "\u00a0$1\u00a0").replace(/(\d) (?=€|✓)/g, "$1\u00a0"); if (n !== t.data) t.data = n; } };
 new MutationObserver(l => l.forEach(m => m.target.closest?.("svg") || fest(m.target))).observe(document.querySelector("main"), { childList: true, subtree: true });
 fest(document.querySelector("main"));
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachAntwort("a-verdoppeln", { satz: "„Zweimal dasselbe kaufen. Das Popcorn für die Probe esse ich.“" });
+nachHilfe("a-karten", { seite: "links" });
+nachAntwort("zeilen-text", { gesicht: "verlegen" });
 starten();

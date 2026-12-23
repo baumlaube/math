@@ -159,7 +159,7 @@ function wurfszene(svg, { ball = [], spur = 0, von = 0, kx = 2, kopf = 0, kipp =
   add(el("path", { d: `M${SX(0) - 24} ${SY(1)}h48`, stroke: "#f5b800", "stroke-width": 9, "stroke-linecap": "round" })); add(el("circle", { cx: SX(0) - 4, cy: 518, r: 11, fill: "#d6402b" }));
   for (const x of [-20, 16]) add(el("circle", { cx: SX(0) + x, cy: 554, r: 12, fill: "#24221f" }));
   if (prof && profAn) {
-    const px = SX(kx) + 92, p = add(el("g", { class: "prof-figur", "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${px} 566) rotate(${kipp}) scale(1.05)` })); p.innerHTML = PROF;
+    const px = SX(kx) + 92, p = add(el("g", { class: "prof-figur", "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${px} 566) rotate(${kipp}) scale(1.05)` })); p.innerHTML = profBild(!korb ? "steht" : !kopf ? ["steht", { arm: [107, 107], hand: "faust", ...(kx % 1 ? { schritt: -kx * 9 } : {}) }] : kopf < 1 ? "erschrickt" : ["steht", { arm: [78 + kipp * 3, 92], arm2: [62 - kipp * 3, 84] }]);
     if (korb) { const v = kopf, f = [-88, -94], z = [0, -88], g = el("g", { transform: `translate(${f[0] + (z[0] - f[0]) * v} ${f[1] + (z[1] - f[1]) * v - 260 * v * (1 - v)}) rotate(${180 * v})` }); g.innerHTML = KORB; p.append(g); if (v === 1) p.append(p.querySelector(".arm")); }
   } else if (korb) add(el("g", { transform: `translate(${SX(kx)} ${SY(1)})` })).innerHTML = KORB;
   const w = { stroke: "#24221f", "stroke-width": 3 }; add(linie([SX(0), 600], [SX(6), 600], w));
@@ -410,4 +410,8 @@ async function fangen() {
 aufgabe($("a-ende"), { frage: "Bei welchem x muss der Korb stehen, damit der Ball hineinfällt?", einheit: "", wert: 4, dann: fangen, ok: "Abwurf und Korb sind gleich hoch, also gleich weit von der Mitte weg: 2 m links und 2 m rechts, also x = 4. Probe: −(4 − 2)² + 5 = 1.",
   fehler: [{ wert: 2, text: "Dort steht der Korb jetzt. Bei x = 2 ist der Ball ganz oben, 5 m hoch." }, { wert: 5, text: "5 m ist die größte Höhe vom Ball. Gefragt ist, wie weit rechts der Korb steht." }, { wert: 3, text: "Prüf es: −(3 − 2)² + 5 = 4. Dort ist der Ball noch 4 m hoch." }, { wert: 1, text: "1 m ist die Höhe vom Korb. Gefragt ist, wie weit rechts er steht." }, { wert: 0, text: "Dort steht die Maschine." }],
   sonst: "Punkte auf gleicher Höhe sind gleich weit von der Mitte weg. Wo ist die Mitte?", hilfen: ["Lies den Scheitel ab: S(2|5). Die Mitte ist bei x = 2.", "Der Ball startet bei x = 0 in 1 m Höhe. Bis zur Mitte sind es 2 m.", "Auf der anderen Seite ist er nach noch einmal 2 m wieder 1 m hoch: 2 + 2 = 4."] });
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachHilfe("a-quad", { seite: "links" });
+nachAntwort("a-zaun", { satz: "„1 m über dem Zaun. Dahinter stand ich.“" });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„Ich habe rechts gewartet. Die Parabel war links.“" });
 starten();

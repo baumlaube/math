@@ -46,7 +46,7 @@ function trommel(add, x, y, b, h, name = "Lose", lose = null) {
 /* Eine Trommel mit Beschriftung daneben: zeilen [[Text, Klasse]]. lose: genau diese Lose schauen heraus (true = Gewinn). prof: Er steht rechts daneben */
 function trommelBild(svg, zeilen, { lose = null, prof = false } = {}) {
   const add = malen(svg, 250); trommel(add, prof ? 140 : 190, 225, 210, 160, "Lose", lose);
-  if (prof) { const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", class: "prof-da", transform: "translate(640,232) scale(1.15)" })); p.innerHTML = PROF; }
+  if (prof) { const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", class: "prof-da", transform: "translate(640,232) scale(1.15)" })); p.innerHTML = profBild("steht"); }
   zeilen.forEach(([t, k], i) => add(schrift([prof ? 285 : 345, 137 + (i - (zeilen.length - 1) / 2) * 56 + 8], t, k, "start")));
 }
 const gewNie = (g, n) => [[`${g} ${g === 1 ? "Gewinn" : "Gewinne"}`, "t-klein"], [`${n} Nieten`, "nt"]];
@@ -107,7 +107,8 @@ function feldRad(svg, n, k) {
 /* ---------- Losstand und Professor ---------- */
 const HELL = f => { f.classList.add("stand"); return f; };
 /* kopf: [x, y, Drehung] vom Professor oder null. nieten: so viele liegen am Boden. zuege: Werte der gezogenen Lose */
-function losstand(svg, { nieten = 0, zuege = null } = {}) {
+const TAUCHT = ["steht", { arm: [140, 172], arm2: [120, 165], bein1: [26, -14, -10], bein2: [-8, -44, -20], gesicht: "erschrocken" }];
+function losstand(svg, { nieten = 0, zuege = null, wie = "steht" } = {}) {
   HELL(svg); const add = malen(svg, 440);
   const t = (x, y, s, f, g = 32, a) => { const e = schrift([x, y], s, "", a); e.style.cssText = `fill:${f};stroke:#fff;font-size:${g}px`; return add(e); };
   add(el("rect", { width: 720, height: 345, fill: "#cdeafc" })); add(el("rect", { y: 345, width: 720, height: 95, fill: "#8cc36c" }));
@@ -116,7 +117,7 @@ function losstand(svg, { nieten = 0, zuege = null } = {}) {
   for (let i = 0; i < 6; i++) add(el("path", { d: `M${440 + i * 46} 66H${486 + i * 46}V104Q${463 + i * 46} 126 ${440 + i * 46} 104Z`, fill: i % 2 ? "#fff" : "#d6402b", stroke: "#8d2417", "stroke-width": 2 }));
   add(el("rect", { x: 466, y: 128, width: 220, height: 130, rx: 8, fill: "#fff", stroke: "#24221f", "stroke-width": 3 }));
   t(576, 164, "1 Los: 2 €", "#24221f"); t(576, 203, "100 Lose", "#1259a8"); t(576, 242, "20 Gewinne", "#b84a00");
-  const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" })); p.innerHTML = `<g transform="scale(-1,1)">${PROF}</g>`;
+  const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" })); p.innerHTML = `<g transform="scale(-1,1)">${profBild(wie)}</g>`;
   const fass = add(el("g")); trommel(e => (fass.append(e), e), 335, 368, 150, 104);
   const zettel = add(el("g"));
   const niete = i => { const g = el("g", { transform: `translate(${72 + i * 130},408) rotate(${[-6, 5, -3, 7, -5][i]})` }); g.append(el("rect", { x: -52, y: -23, width: 104, height: 46, rx: 4, fill: "#fff6d6", stroke: "#8a6a3e", "stroke-width": 3 })); const e = schrift([0, 8], "Niete"); e.style.cssText = "fill:#24221f;stroke:none;font-size:32px"; g.append(e); zettel.append(g); return g; };
@@ -134,27 +135,27 @@ async function szeneLos(ziel, blase, fertig = () => {}) {
   blase.hidden = true;
   ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht am Losstand und zieht fünf Lose. Alle fünf sind Nieten. Er beugt sich immer tiefer in die Lostrommel und fällt kopfüber hinein. Nur seine Beine schauen noch heraus."></svg>';
   const svg = ziel.firstChild;
-  if (ruhig) { losstand(svg, { nieten: 5 }).p.style.transform = IM_FASS; sag("„Fünf Nieten! Jetzt muss der Gewinn kommen.“"); return fertig(); }
+  if (ruhig) { losstand(svg, { nieten: 5, wie: TAUCHT }).p.style.transform = IM_FASS; sag("„Fünf Nieten! Jetzt muss der Gewinn kommen.“"); return fertig(); }
   const { p, niete } = losstand(svg), steht = ort(208, 366), q = s => p.querySelector(s); p.style.transform = steht;
   sag("„Fünf Lose. Eins davon gewinnt bestimmt.“"); await warte(1500); if (alt()) return;
   const arm = q(".arm"); arm.style.transformOrigin = "-10px -86px";
   for (let i = 0; i < 5; i++) {
-    arm.animate([{ transform: "rotate(0)" }, { transform: "rotate(-38deg)" }, { transform: "rotate(25deg)" }, { transform: "rotate(0)" }], { duration: 560 });
+    arm.animate([{ transform: "rotate(0)" }, { transform: "rotate(105deg)" }, { transform: "rotate(150deg)" }, { transform: "rotate(0)" }], { duration: 560 });
     await warte(300); if (alt()) return;
     const g = niete(i), z = g.getAttribute("transform"); g.animate([{ transform: `translate(${285 - 72 - i * 130}px,-190px) rotate(-200deg)` }, { transform: "none" }], { duration: 380, easing: "ease-in", composite: "add" }); g.setAttribute("transform", z);
     await warte(380); if (alt()) return;
   }
   sag("„Fünf Nieten! Jetzt muss der Gewinn kommen.“"); await warte(1500); if (alt()) return;
-  await bewege(p, [{ transform: steht }, { transform: ort(222, 356, 38) }], 700); if (alt()) return;
+  profHaltung(p, TAUCHT); profGesicht(p, "freundlich"); await bewege(p, [{ transform: steht }, { transform: ort(222, 356, 38) }], 700); if (alt()) return;
   await warte(500); if (alt()) return;
-  await bewege(p, [{ transform: ort(222, 356, 38) }, { transform: ort(262, 140, 120) }, { transform: IM_FASS }], 620, { easing: "ease-in" }); if (alt()) return;
+  profGesicht(p, "erschrocken"); await bewege(p, [{ transform: ort(222, 356, 38) }, { transform: ort(262, 140, 120) }, { transform: IM_FASS }], 620, { easing: "ease-in" }); if (alt()) return;
   for (const [s, v] of [[".bein1", 1], [".bein2", -1]]) { const b = q(s); b.style.transformOrigin = "0 -42px"; b.animate([{ transform: `rotate(${24 * v}deg)` }, { transform: `rotate(${-24 * v}deg)` }], { duration: 210, iterations: 8, direction: "alternate" }); }
   await warte(1700); if (alt()) return;
   sag("„Hier unten ist es dunkel.“"); await warte(1700); if (!alt()) fertig();
 }
 function szeneEis() {
   const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Professor Daumen steht neben der Lostrommel. Ein Los klebt noch in seinen Haaren. Er hält eine leere Eiswaffel hoch, die Eiskugel liegt auf seinem Schuh." }));
-  const { p } = losstand(svg); p.style.transform = ort(150, 385);
+  const { p } = losstand(svg, { wie: ["steht", { arm: [107, 107], hand: "faust", gesicht: "verlegen" }] }); p.style.transform = ort(150, 385);
   const add = e => (svg.append(e), e);
   add(el("path", { d: "M188 262H222L205 306Z", fill: "#d99a4e", stroke: "#8a5a22", "stroke-width": 3, "stroke-linejoin": "round" }));
   add(el("rect", { x: 118, y: 236, width: 34, height: 20, fill: "#ffe08a", stroke: "#8a6a3e", "stroke-width": 2, transform: "rotate(-24 135 246)" }));
@@ -195,7 +196,7 @@ function anzahl(ziel, o, auchChance = false) { vorleser(ziel); aufgabe(ziel, { t
 /* Die Lose von der Tafel am Ende: 1 zu 50 €, 4 zu 10 €, 15 zu 2 €, 80 Nieten. 5 Nieten hat der Professor schon gezogen. Gezogen wird ohne Zurücklegen. */
 const KASTEN = () => [50, ...Array(4).fill(10), ...Array(15).fill(2), ...Array(75).fill(0)];
 let drin = KASTEN(), zuege = [];
-const standBild = () => { losstand($("l1"), { zuege }).p.style.transform = IM_FASS; };
+const standBild = () => { losstand($("l1"), { zuege, wie: TAUCHT }).p.style.transform = IM_FASS; };
 standBild();
 $("ziehen").onclick = () => {
   if (zuege.length === 10) { zuege = []; drin = KASTEN(); }
@@ -455,7 +456,7 @@ chance($("a-erwisch"), { frage: "Wie groß ist die Wahrscheinlichkeit für einen
 const TAFEL = [["1", "Kopfhörer", 50], ["4", "Bälle", 10], ["15", "Stifte", 2], ["80", "Nieten", 0]];
 function preistafel(svg) {
   const add = malen(svg, 330); add(schrift([40, 48], "Die 100 Lose", "t-gross", "start")); add(schrift([680, 48], "Wert", "", "end")); add(linie([30, 68], [690, 68], { stroke: "var(--text)", "stroke-width": 4 }));
-  const p = add(el("g", { class: "prof-da", "stroke-linecap": "round", "stroke-linejoin": "round" })); p.innerHTML = `<g transform="translate(425,172) rotate(180) scale(.85)">${PROF}</g>`; trommel(add, 425, 318, 120, 84);
+  const p = add(el("g", { class: "prof-da", "stroke-linecap": "round", "stroke-linejoin": "round" })); p.innerHTML = `<g transform="translate(425,172) rotate(180) scale(.85)">${profBild("kopfstand")}</g>`; trommel(add, 425, 318, 120, 84);
   TAFEL.forEach(([n, w, e], i) => { const y = 116 + i * 60, k = e ? "t-klein" : "nt"; add(schrift([85, y], n, k, "end")); add(schrift([110, y], w, k, "start")); add(schrift([680, y], (n > 1 ? "je " : "") + e + " €", k, "end")); });
 }
 function kasse(svg, v) {
@@ -485,4 +486,8 @@ szeneEis();
 const fest = wo => { const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { const n = t.data.replace(/ ([+−·:=]) (?=[\d?])/g, "\u00a0$1\u00a0").replace(/(\d) (?=%|€)/g, "$1\u00a0").replace(/(\d)-mal/g, "$1\u2011mal"); if (n !== t.data) t.data = n; } };
 new MutationObserver(l => l.forEach(m => m.target.closest("svg") || fest(m.target))).observe(document.querySelector("main"), { childList: true, subtree: true });
 fest(document.querySelector("main"));
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachAntwort("a-gedaechtnis", { satz: "„Kein Gedächtnis. Das geht mir mit meiner Brille so.“" });
+nachHilfe("a-r5", { seite: "links" });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„54 %. Darum habe ich so viele Lose gekauft.“" });
 starten();

@@ -54,7 +54,7 @@ function garten(svg, { s = 12.5, ab = [0, 0], bahnen = 0, seil = 1, text = "", g
   if (text) { add(imBild([360, E[0][1] + 28], text)); const l = P(0, s / 2); add(imBild([l[0] - 12, l[1]], text, "end")); }
   return P;
 }
-function figur(svg) { const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = PROF; svg.append(g); return g; }
+function figur(svg, wie = "steht") { const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(wie); svg.append(g); return g; }
 /* Professor an die Stelle p stellen. blick: 1 = nach links, -1 = nach rechts, tiefer = so weit ist er eingesunken */
 const stelle = (g, p, gr, blick = 1, tiefer = 0) => g.setAttribute("transform", `translate(${p[0]} ${p[1] + tiefer}) scale(${gr * blick} ${gr})`);
 async function szeneRasen(ziel, blase, fertig = () => {}) {
@@ -65,28 +65,28 @@ async function szeneRasen(ziel, blase, fertig = () => {}) {
   const p = figur(vorn), q = s => p.querySelector(s), gr = Y => .62 * TIEF(Y), M = "12,5 m";
   const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
   const sinkt = u => { const o = ORT(5.2, 5.6); svg.firstChild.innerHTML = `<clipPath id="matschkante"><rect width="720" height="${o[1] + 3}"/></clipPath>`; vorn.setAttribute("clip-path", "url(#matschkante)"); stelle(p, o, gr(5.6), 1, 24 * u); };
-  if (ruhig) { garten(hinten, { bahnen: 4, text: M }); sinkt(1); sag("„Der Rasen ist alle. Der Matsch nicht.“"); return fertig(); }
+  if (ruhig) { garten(hinten, { bahnen: 4, text: M }); profHaltung(p, "verlegen"); sinkt(1); sag("„Der Rasen ist alle. Der Matsch nicht.“"); return fertig(); }
   garten(hinten, { seil: 0 }); stelle(p, ORT(1.2, .3), gr(0), -1);
   sag("„50 m² Rasen. Ein Quadrat hat 4 Seiten. Also 50 : 4 = 12,5.“"); await warte(2600); if (alt()) return;
   sag("„12,5 m auf jeder Seite!“");
   await zeit(1500, u => garten(hinten, { seil: u })); if (alt()) return;
   garten(hinten, { text: M }); await warte(900); if (alt()) return; blase.hidden = true;
   for (let i = 0; i < 4; i++) {
-    const hin = i % 2 === 0; laufen(q, 1150);
+    const hin = i % 2 === 0; if (!i) profHaltung(p, ["steht", { arm: [66, 74], arm2: [48, 66] }]); laufen(q, 1150);
     await zeit(1150, u => { garten(hinten, { bahnen: i + Math.max(u, .001), text: M }); const x = 12.5 * (hin ? u : 1 - u) + (hin ? -1 : 1); stelle(p, ORT(Math.min(11.7, Math.max(.8, x)), i + .4), gr(i), hin ? -1 : 1); }); if (alt()) return;
   }
-  sag("„Der Rasen ist alle?“"); laufen(q, 900);
+  profHaltung(p, "steht"); sag("„Der Rasen ist alle?“"); laufen(q, 900);
   await zeit(900, u => stelle(p, misch(ORT(.8, 3.4), ORT(5.2, 5.6), u), gr(3 + 2.6 * u), -1)); if (alt()) return;
   await warte(500); if (alt()) return;
-  await zeit(900, u => sinkt(u * u)); if (alt()) return;
-  sag("„Der Rasen ist alle. Der Matsch nicht.“"); await warte(2000); if (!alt()) fertig();
+  profHaltung(p, "erschrickt"); await zeit(900, u => sinkt(u * u)); if (alt()) return;
+  profHaltung(p, "verlegen"); sag("„Der Rasen ist alle. Der Matsch nicht.“"); await warte(2000); if (!alt()) fertig();
 }
 function szeneFertig() {
   const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Das Quadrat ist kleiner und ganz mit Rasen bedeckt. Professor Daumen steht daneben, an einem Fuß hat er nur eine Socke. Unter dem Rasen ist eine Beule, eine Schuhspitze schaut heraus." })), ab = [2.6, 1.6], s = Math.sqrt(50);
   const P = garten(svg, { s, ab, ganz: true }), v = P(s / 2, 0), b = P(5.2, .35);
   svg.append(imBild([v[0], v[1] + 30], "≈ 7,07 m"));
   svg.append(el("path", { d: `M${b[0] - 24} ${b[1] + 14}l-13 0q-5 -11 13 -12z`, fill: "#3a2a1f" }), el("path", { d: `M${b[0] - 30} ${b[1] + 14}q8 -25 34 -23q24 1 30 23z`, fill: GRAS, stroke: GRAS2, "stroke-width": 3 }));
-  const p = figur(svg); p.querySelector(".bein1").lastElementChild.remove(); stelle(p, ORT(11.2, 2.4), .72);
+  const p = figur(svg, "verlegen"); p.querySelector(".bein1").lastElementChild.remove(); stelle(p, ORT(11.2, 2.4), .72);
   $("blase-ende").textContent = "Professor Daumen: „Der Rasen passt genau. Nur mein Schuh liegt darunter.“"; $("blase-ende").hidden = false;
 }
 
@@ -100,7 +100,7 @@ function draufsicht(svg, s) {
   for (let i = 0; i < rest; i++) { const h = Math.min(1, rest - i); add(rechteck(606 + i % 3 * 34, u - (Math.floor(i / 3)) * 34 - m * h, m, m * h, { fill: GRAS, stroke: GRAS2, "stroke-width": 2 })); }
   if (rest) add(imBild([622, 443], "Rest"));
   mass(add, [x, u + 16], [x + s * m, u + 16], zahl(s) + " m", { garten: true }).setAttribute("y", u + 38); add(imBild([x - 10, u - s * m / 2], zahl(s) + " m", "end"));
-  const o = 176, k = el("clipPath", { id: "matsch-oben" }), g = el("g", { "clip-path": "url(#matsch-oben)" }); k.append(rechteck(590, 0, 130, o)); add(k); add(el("ellipse", { cx: 652, cy: o, rx: 40, ry: 9, fill: MATSCH2 })); add(g); stelle(figur(g), [652, o], .6, 1, 23); // er steckt noch im Matsch
+  const o = 176, k = el("clipPath", { id: "matsch-oben" }), g = el("g", { "clip-path": "url(#matsch-oben)" }); k.append(rechteck(590, 0, 130, o)); add(k); add(el("ellipse", { cx: 652, cy: o, rx: 40, ry: 9, fill: MATSCH2 })); add(g); stelle(figur(g, "verlegen"), [652, o], .6, 1, 23); // er steckt noch im Matsch
 }
 $("seite").oninput = () => {
   const s = +$("seite").value, t = $("seite-text"), genau = s === 7; draufsicht($("l1"), s);
@@ -409,4 +409,8 @@ aufgabe($("a-erwisch"), { frage: "Wie lang ist eine Seite vom neuen Beet?", wert
   fehler: [{ wert: 14, text: "Das ist sein Ergebnis. Er hat die Seiten zusammengezählt. Zähl zuerst die Flächen zusammen." }, { wert: 100, text: "100 m² ist die Fläche vom neuen Beet. Wie lang ist eine Seite?" }, { wert: 50, text: "Du hast 100 halbiert. Gesucht ist die Zahl, die mal sich selbst 100 ergibt." }, { wert: 25, text: "Du hast 100 : 4 gerechnet. Das passt nur für den Weg außen herum." }],
   sonst: "Wie groß ist die Fläche vom neuen Beet?", hilfen: ["Zähl zuerst die beiden Flächen zusammen.", "36 + 64 = 100. Das neue Beet ist 100 m² groß.", "10 · 10 = 100. Eine Seite ist 10 m lang."] });
 szeneFertig();
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachAntwort("a-rest", { satz: "„1 m² bleibt übrig. Darauf stelle ich mich, bis der Matsch trocken ist.“" });
+nachHilfe("a-komma", { seite: "links" });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„14 m Beet, aber nur Erde für 10 m. Den Rest habe ich angemalt.“" });
 starten();

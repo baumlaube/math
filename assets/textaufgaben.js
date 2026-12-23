@@ -141,8 +141,7 @@ function hang(svg, { latte = 0, schnitt = 0, beine = [30, 110], flug = 0, brett 
   if (tiefer) { const a = { stroke: "#24221f", "stroke-width": 3 }; add(linie([BL - 20, HANG(BL)], [626, HANG(BL)], { ...a, "stroke-dasharray": "9 8" })); add(linie([612, HANG(BL)], [612, HANG(BR)], { stroke: "#b84a00", "stroke-width": 5 })); add(linie([BR, HANG(BR)], [626, HANG(BR)], a)); add(gross([628, (HANG(BL) + HANG(BR)) / 2], "40", "t-klein", "start", 32)); add(gross([628, (HANG(BL) + HANG(BR)) / 2 + 34], "cm", "t-klein", "start", 28)); }
   const [l, r] = beine, oben = [HANG(BL) - l * CM, HANG(BR) - r * CM], hinten = prof && !prof.sitzt;
   const figur = () => { // sitzt: Hüfte bei x|y, Füße nach links. sonst steht er und schaut nach rechts
-    const { x, y, w = 0, bein = 78, gang = 0, spiegel = 1, sitzt } = prof, g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${y}) rotate(${w}) scale(${PG * spiegel} ${PG})${sitzt ? " translate(0 36)" : ""}` }); g.innerHTML = PROF;
-    const a = sitzt ? [bein, bein + 7] : [gang, -gang]; [".bein1", ".bein2"].forEach((b, i) => g.querySelector(b).setAttribute("transform", `rotate(${a[i]} 0 -42)`)); add(g);
+    const { x, y, w = 0, bein = 78, gang = null, spiegel = 1, sitzt, g: miene = sitzt && w ? (w > 0 ? "verlegen" : "erschrocken") : apfel && apfel[2] === undefined ? "erschrocken" : "freundlich" } = prof, g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${y}) rotate(${w}) scale(${PG * spiegel} ${PG})${sitzt ? " translate(0 36)" : ""}` }); g.innerHTML = profBild(["steht", { gesicht: miene, ...(sitzt ? { bein1: [bein, bein - 26, bein - 26, 1.15], bein2: [bein + 7, bein - 12, bein - 12, 1.15], ...(w < 0 ? { arm: [80, 130], arm2: [-60, -120] } : w > 0 ? { arm: [60, 40], arm2: [-70, -40] } : apfel?.[2] === 180 ? { arm: [107, 107], hand: "faust" } : { arm: [50, 86] }) } : gang === null ? {} : { schritt: gang }) }]); add(g);
   };
   if (hinten) figur();
   if (latte) {
@@ -177,7 +176,7 @@ async function szeneBank(ziel, blase, fertig = () => {}) {
   await verlauf(900, u => B({ ...bau, schnitt: 1, flug: weich(u, 0, 1) }), alt); if (alt()) return;
   await verlauf(350, u => B({ brett: Math.max(u, .01), prof: steht }), alt); if (alt()) return;
   sag("„Und jetzt: Pause.“"); await warte(700); if (alt()) return;
-  await verlauf(1500, u => { const x = 206 + 242 * u; B({ prof: { x, y: HANG(x), spiegel: -1, gang: 20 * Math.sin(u * 19) } }); }, alt); if (alt()) return;
+  await verlauf(1500, u => { const x = 206 + 242 * u; B({ prof: { x, y: HANG(x), spiegel: -1, gang: u * 19 } }); }, alt); if (alt()) return;
   const sitz = x => ({ sitzt: true, x, y: aufBrett(x), w: SCHIEF }); B({ prof: sitz(448) }); await warte(900); if (alt()) return; blase.hidden = true;
   await verlauf(850, u => B({ prof: sitz(448 - 222 * u * u) }), alt); if (alt()) return;
   const [ax, ay] = [226, aufBrett(226)]; await verlauf(420, u => B({ prof: { sitzt: true, x: ax + (112 - ax) * u, y: ay + (322 - ay) * u * u, w: SCHIEF + (18 - SCHIEF) * u, bein: 78 + 18 * u } }), alt); if (alt()) return;
@@ -501,7 +500,7 @@ async function sitzt() {
   if (ruhig) { B({ prof: sitz, apfel: [660, 40] }); return sag(ende); }
   const saegt = { latte: 1, brett: null, masse: false, prof: { x: 118, y: HANG(118), spiegel: -1 } }; // dieselbe Latte wird zu den zwei Beinen
   await verlauf(400, u => B({ ...saegt, schnitt: Math.max(u, .01) })); await warte(1000); await verlauf(900, u => B({ ...saegt, schnitt: 1, flug: weich(u, 0, 1) })); neuBank(M); await warte(900);
-  await verlauf(1400, u => { const x = 118 + 322 * u; B({ prof: { x, y: HANG(x), spiegel: -1, gang: 20 * Math.sin(u * 19) } }); });
+  await verlauf(1400, u => { const x = 118 + 322 * u; B({ prof: { x, y: HANG(x), spiegel: -1, gang: u * 19 } }); });
   const hand = [362, 180], lege = 214; B({ prof: sitz, apfel: [hand[0], 0, hand[1]] }); sag("„Ich rutsche nicht!“"); await warte(1500);
   sag("„Den Apfel lege ich kurz auf den Boden.“"); await verlauf(700, u => B({ prof: sitz, apfel: [hand[0] + (lege - hand[0]) * u, -90 * u, hand[1] + (HANG(lege) - hand[1]) * u * u] })); await warte(500);
   await verlauf(2000, u => { const x = lege + 540 * u * u; B({ prof: sitz, apfel: [x, (x - lege) * 4.4 - 90] }); }); await warte(300); sag(ende);
@@ -517,4 +516,8 @@ nacheinander($("a-ende"), [
 const fest = wo => { const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { const n = t.data.replace(/ ([+−·:=]) (?=[\dxy?(])/g, "\u00a0$1\u00a0").replace(/(\d|x) (?=€|✓|cm|km|m\b)/g, "$1\u00a0"); if (n !== t.data) t.data = n; } };
 new MutationObserver(l => l.forEach(m => m.target.closest?.("svg") || fest(m.target))).observe(document.querySelector("main"), { childList: true, subtree: true });
 fest(document.querySelector("main"));
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachAntwort("a-bank", { satz: "„80 cm Unterschied. Zum Rutschen ist die Bank sehr gut.“" });
+nachHilfe("a-alter", { seite: "links" });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„Bei mir war 5 gleich 35. Die Kasse wollte das nicht glauben.“" });
 starten();

@@ -106,29 +106,29 @@ function kueche(svg, { sag = "", tafel = true } = {}) {
   g('<path d="M26 106V372M220 106V372" stroke="#8a5a2e" stroke-width="8"/><path d="M26 106H220M26 172H220M26 238H220M26 304H220" stroke="#a87340" stroke-width="8"/>');
   g(`<rect x="250" y="-44" width="120" height="104" rx="6" fill="#fff" stroke="#24221f" stroke-width="3"/><path d="M250-38a6 6 0 0 1 6-6h108a6 6 0 0 1 6 6v32H250z" fill="#d6402b"/>${T(310, -23, "Tag", "fill:#fff;stroke:none;font-size:27px", "middle")}<text class="tag" x="310" y="30" text-anchor="middle" dominant-baseline="middle" style="font-size:46px;font-weight:800">0</text>`);
   if (tafel) g(`<rect x="400" y="-46" width="306" height="156" rx="6" fill="#2d4a3e" stroke="#8a6a3e" stroke-width="7"/>${[["Tag 0: 3 Gläser", "#fff"], ["Tag 1: 6 Gläser", "#fff"], ["Tag 7: ? Gläser", "#ffd34d"]].map(([s, f], i) => T(424, -14 + i * 47, s, `fill:${f};stroke:none`).replace("<text", '<text class="zeile"')).join("")}`);
-  const p = g(`<g transform="scale(1.2)">${PROF}</g>`), stapel = g(""); p.style.transform = ort(495, 372);
+  const p = g(`<g transform="scale(1.2)">${profBild("steht")}</g>`), stapel = g(""); p.style.transform = ort(495, 372);
   const alle = [];
   const setz = (n, u = 1, von = n) => { while (alle.length < n) { const e = el("g"); e.innerHTML = GLAS; stapel.append(e); alle.push(e); } alle.forEach((e, i) => { const [x, y] = PLATZ(i), k = n - von, los = i < von ? 1 : Math.min(Math.max((u * 1.5 - (i - von) / Math.max(k, 1)) * 2, 0), 1); e.style.display = i < n && los ? "" : "none"; e.style.transform = ort(x, y - 46 * (1 - los) ** 2); }); };
   return { g, p, setz, notiert: n => svg.querySelectorAll(".zeile").forEach((e, i) => { e.style.display = i < n ? "" : "none"; }), tag: n => { svg.querySelector(".tag").textContent = n; } };
 }
-const STECKT = "„Im Rezept steht: jeden Tag füttern.“", FEST = "Eine Küche am Tag 4. Das Regal ist voll mit Gläsern. Daneben stapeln sich Gläser, nur der Kopf und der Daumen vom Professor schauen heraus. Auf der Tafel steht: Tag 0: 3 Gläser, Tag 1: 6 Gläser, Tag 7: gesucht.";
+const WINKT = ["steht", { arm: [112, 168, 1.35], gesicht: "erschrocken" }], STECKT = "„Im Rezept steht: jeden Tag füttern.“", FEST = "Eine Küche am Tag 4. Das Regal ist voll mit Gläsern. Daneben stapeln sich Gläser, nur der Kopf und eine Hand vom Professor schauen heraus. Auf der Tafel steht: Tag 0: 3 Gläser, Tag 1: 6 Gläser, Tag 7: gesucht.";
 async function szeneTeig(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; }; blase.hidden = true; const rahmen = ziel.closest(".rahmen"); rahmen.after(blase);
   const steckt = () => { $("zwischen").before(blase); sag(STECKT); }; // Am Ende rückt die Blase zwischen Bild und Tafel, damit sie auf den Professor zeigt
   ziel.innerHTML = "<svg></svg>"; const z = kueche(ziel.firstChild, { sag: FEST });
-  if (ruhig) { z.tag(4); z.setz(48); steckt(); return fertig(); }
+  if (ruhig) { z.tag(4); z.setz(48); profHaltung(z.p, WINKT); steckt(); return fertig(); }
   const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
   const neu = async d => { z.tag(d); await zeit(500 + d * 250, u => z.setz(3 * 2 ** d, u, 3 * 2 ** (d - 1))); };
   z.notiert(1); z.setz(3); sag("„3 Gläser Sauerteig. Jeden Tag füttern, dann wird es mehr.“"); await warte(2800); if (alt()) return;
   await neu(1); if (alt()) return; z.notiert(2); sag("„Jetzt sind es 6. Also kommen jeden Tag 3 dazu.“"); await warte(2700); if (alt()) return;
   sag("„18 Plätze im Regal. Das reicht bis Tag 5.“"); await warte(2700); if (alt()) return; blase.hidden = true;
-  for (const d of [2, 3, 4]) { await neu(d); if (alt()) return; await warte(d === 4 ? 300 : 900); if (alt()) return; }
-  z.notiert(3); sag(STECKT); await warte(2300); if (alt()) return; steckt(); fertig();
+  for (const d of [2, 3, 4]) { if (d === 4) profGesicht(z.p, "erschrocken"); await neu(d); if (alt()) return; await warte(d === 4 ? 300 : 900); if (alt()) return; }
+  z.notiert(3); profHaltung(z.p, WINKT); sag(STECKT); await warte(2300); if (alt()) return; steckt(); fertig();
 }
 
 /* ---------- 1 Der Teig ---------- */
 beimZeigen["teig-1"] = einmal(filmBuehne($("teig-1"), szeneTeig));
-{ const z = kueche($("b1"), { sag: FEST }); z.tag(4); z.setz(48); }
+{ const z = kueche($("b1"), { sag: FEST }); z.tag(4); z.setz(48); profHaltung(z.p, WINKT); }
 let tipp = "";
 { const ziel = $("a-tipp"); ziel.innerHTML = `<div class="aufgabe"><p>Was vermutest du: Wie viele Gläser sind es am Tag 7?</p><div class="auswahl"></div><div class="antwort" role="status"></div></div>`;
   const aus = ziel.querySelector(".antwort");
@@ -338,4 +338,7 @@ aufgabe($("a-teig"), { frage: "Wie viele Gläser sind es am Tag 7?", einheit: "G
 const fest = wo => { wo.querySelectorAll?.('input[aria-label="Deine Antwort in -mal"]').forEach(e => e.setAttribute("aria-label", "Deine Antwort")); const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { const n = t.data.replace(/(\d|%|\ba|q|m²|cm|[⁰-⁹²³]) ([+−·:=≈]) (?=[\dq?√])/g, "$1\u00a0$2\u00a0").replace(/([\d?…]) (?=%|m²|mg|cm|Gl(ä|a)s)/g, "$1\u00a0").replace(/-mal/g, "\u2011mal").replace(/\b([qnpaxy]) = (?=[\d(√])/g, "$1\u00a0=\u00a0"); if (n !== t.data) t.data = n; } };
 new MutationObserver(l => l.forEach(m => m.target.closest?.("svg") || fest(m.target))).observe(document.querySelector("main"), { childList: true, subtree: true });
 fest(document.querySelector("main"));
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachHilfe("a-ball", { seite: "links" });
+nachAntwort("zeilen-text", { gesicht: "verlegen", satz: "„279 936 Gläser. So viele Deckel habe ich nicht.“" });
 starten();

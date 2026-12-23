@@ -1,0 +1,29 @@
+/* Lektion Kommazahlen. Farben nach der Stelle: Zehntel orange, Hundertstel blau, Tausendstel grün, Gesuchtes lila. */
+/* In der Geschichte bleiben die Farben auch im Dunkelmodus hell */
+.regalbild{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--leise:#625d55}
+/* Nach dem Film bleibt das Schlussbild sichtbar, die Tafel steht darunter */
+#tritt-1 .zwischen{position:static}
+.aufgabe+.aufgabe,[id^="a-"]+[id^="a-"]{margin-top:0}
+.antwort button.weiter{margin-top:.5rem}
+/* Felder zum Antippen im Bild */
+.tipp{fill:transparent;cursor:pointer}
+.tipp:hover{fill:var(--akzent);fill-opacity:.12}
+.tipp:focus-visible{outline:none;stroke:var(--z);stroke-width:4}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:.5rem 0}
+.chips button{padding:.4rem .2rem;font-weight:600;font-size:1.2rem}
+.chips .ja{border-color:var(--gut);border-width:3px;background:var(--gutbg)}
+#ueb-gegeben{font-size:1.25rem;line-height:1.4;font-weight:600}
+/* Schriftlich untereinander: rechtsbündig, alle Ziffern gleich breit */
+.heft .unter{display:inline-grid;text-align:right;font-variant-numeric:tabular-nums;line-height:1.35;font-size:1.35rem;letter-spacing:.3em}
+.unter i{font-style:normal}.unter .erg{border-top:2px solid}.unter .leer{color:var(--leise);font-weight:inherit}.unter s{text-decoration-color:var(--z);text-decoration-thickness:2px}
+/* Kleine Ziffern sitzen genau über oder unter der großen: Jedes Kästchen ist so breit wie eine große Ziffer */
+.unter .klein{color:var(--z);line-height:1;display:flex;justify-content:flex-end}
+.unter .klein em{display:flex;justify-content:center;width:1ch;font-style:normal}.unter .klein em:not(.komma){font-size:.62em;width:1.613ch}.unter .klein em:not(.komma){letter-spacing:0;margin-right:.484em}.unter .klein .komma{visibility:hidden;width:auto}
+.beispiele{padding-left:1.2rem}.beispiele li+li{margin-top:.3rem}
+/* Links oben hängt das Brett: Die Knöpfe kommen nach rechts über den Katalog */
+#tritt-1:not(.film) .ecke{left:auto;right:.3rem}
+#tritt-1 .pfeil.nur-film:not(.bereit){bottom:2.5rem}
+/* Der Wiederholknopf kommt nach unten, wenn oben ein Balken bis zum Rand reicht */
+.rahmen:has(>svg[data-unten]) .ecke{top:auto!important;bottom:.2rem}
+/* Auf den Heftseiten läuft das Bild beim Aufschlagen ab. Der Rahmen klebt dort nicht, der Knopf sitzt trotzdem im Bild */
+#heft-plus .rahmen,#heft-minus .rahmen{position:relative;top:0}

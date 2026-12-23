@@ -13,12 +13,12 @@ const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const PROFFIGUR = (() => {
 const PF = { rand: "#3b2c21", haut: "#f2c6a0", jacke: "#8d6538", vorn: "#9a7040", hose: ["#3a5682", "#2f4870"], socke: ["#d6402b", "#2f9c57"], schuh: ["#37312e", "#231f1d"] };
 /* Haltungen in Grad: 0 = nach unten, + = nach vorn (links), 180 = nach oben.
-   arm (vorn), arm2 (hinten): [Oberarm, Unterarm, Länge]. bein1, bein2: [Oberschenkel, Unterschenkel, Fuß]. hals: Verschiebung oder Neigung vom Kopf. koerper: verschieben und drehen. */
+   arm (vorn), arm2 (hinten): [Oberarm, Unterarm, Länge]. bein1, bein2: [Oberschenkel, Unterschenkel, Fuß, Länge]. hals: Verschiebung oder Neigung vom Kopf. koerper: verschieben und drehen. */
 const HALTUNG = {
   peilt: { gesicht: "peilt" },
   steht: { arm: [14, 2], arm2: [-14, 4] },
   geht: { arm: [28, 52], arm2: [-42, -22], bein1: [30, 22, 12], bein2: [-14, -40, -34], koerper: "translate(0 2)" },
-  sitzt: { arm: [6, -16, .95], arm2: [-38, -22], bein1: [84, 90, 74], bein2: [122, 58, 50], koerper: "translate(0 37) rotate(6)" },
+  sitzt: { arm: [6, -16, .95], arm2: [-38, -22], bein1: [84, 90, 74, 1.3], bein2: [122, 52, 46, 1.3], koerper: "translate(0 37) rotate(6)" },
   haengt: { arm: [162, 176, 1.72], arm2: [-160, -176, 1.72], bein1: [30, -18, -20], bein2: [4, -34, -26], gesicht: "erschrocken", hals: "translate(0 5)", hand: "faust" },
   erschrickt: { arm: [116, 200, 1.15], arm2: [-114, -200, 1.15], bein1: [16, -12], bein2: [-12, 14], gesicht: "erschrocken", vorn: true },
   verlegen: { arm: [14, 2], arm2: [-116, -214, 1.2], hals: "rotate(5 -1 -92)", gesicht: "verlegen" },
@@ -39,8 +39,8 @@ function profArm(w, hinten, hand = "offen") {
   if (w || hinten) ende = hand === "faust" ? "" : `<path${amGelenk(h, b)} d="M-4.2 0Q-4.6 7-3 9.6Q0 12 3 9.6Q4.6 7 4.2 0M-4.4 0Q-9 3-7.8 7.4Q-6 8.6-4.4 4.6" fill="${PF.haut}" stroke="${PF.rand}" stroke-width="1.2"/>`;
   return strich(d, PF.rand, 10.2) + strich(d, hinten ? PF.jacke : PF.vorn, 7.6) + strich("M-3.2-5h6.4", "#fff", 3, amGelenk(h, b)) + `<circle cx="${zahl1(h[0])}" cy="${zahl1(h[1])}" r="${w || hinten ? 5 : 6.2}" fill="${PF.haut}" stroke="${PF.rand}" stroke-width="1.2"/>` + ende;
 }
-function beinMass([a, b, f = 0], n) {
-  const X = n ? 7 : -7, huefte = [X * .74, -42], o = weiter(huefte, a, -7), k = weiter(huefte, a, 17), u = weiter(k, b, 9), v = weiter(k, b, 19);
+function beinMass([a, b, f = 0, l = 1], n) {
+  const X = n ? 7 : -7, huefte = [X * .74, -42], o = weiter(huefte, a, -7), k = weiter(huefte, a, 17 * l), u = weiter(k, b, 19 * l - 10), v = weiter(k, b, 19 * l);
   const kante = s => [[o, a], [k, (a + b) / 2], [u, b]].map(([p, w]) => paar(weiter(p, w + 90, 3.9 * s)));
   return { hose: `M${paar(o)}L${paar(k)} ${paar(u)}`, naht: [...kante(1), ...kante(-1).reverse()].join(" "), socke: `M${paar(u)}L${paar(v)}`, schuh: `translate(${paar([v[0] - X, v[1] + 6])}) rotate(${zahl1(f)} ${X} -6)` };
 }
@@ -78,16 +78,20 @@ const RUMPF = `${strich("M-1-86V-97", PF.rand, 9)}${strich("M-1-86V-97", PF.haut
 const RUECKEN = flaeche("M-5.6-92Q-10.6-91.4-11.6-86L-10.6-68L-13.4-47Q0-44.4 14.6-47L11.8-68L13.4-86Q12-91.4 5-92Z", PF.jacke, 1.5) + strich("M.6-60V-46", "#5c3f20", 1.3);
 const HINTERKOPF = flaeche(HAARE, "#f3f1ec", 1.5) + `<path d="M-16-110Q-14-94-9-90L-3-95L0-89L4-95L10-90Q15-96 17-110Z" fill="#f3f1ec" stroke="${PF.rand}" stroke-width="1.5"/><path d="M-19-112Q0-140 20-112L15-103H-15Z" fill="#f3f1ec"/>` + strich("M-10-122q3 8 1 15M2-126q2 9 0 19M12-121q0 7-3 13", "#c9c5ba", 1.8);
 
-/* Baut die ganze Figur. h: Name aus HALTUNG oder ein eigenes Objekt. */
+/* Beine mitten im Gehen, mit Knien. w: Stelle im Schritt, ein Schritt ist π. Läuft w rückwärts, geht er rückwärts. */
+const schritt = (w, n, rest = 1) => { const a = w + n * Math.PI, ober = 25 * Math.sin(a) * rest, knie = 38 * Math.max(Math.cos(a), 0) * rest; return [ober, ober - knie, (ober - knie) * .55]; };
+/* Baut die ganze Figur. h: Name aus HALTUNG, ein eigenes Objekt oder [Name, was anders ist], zum Beispiel ["steht", { gesicht: "erschrocken" }].
+   Mit schritt: w geht er. Das ist für Szenen, die das ganze Bild immer neu zeichnen, etwa ["steht", { schritt: ms / 83 }]. */
 function profBild(h = "peilt") {
-  const o = typeof h === "string" ? HALTUNG[h] : h, k = o.koerper ? ` transform="${o.koerper}"` : "", n = o.hals ? ` transform="${o.hals}"` : "";
+  const o = typeof h === "string" ? HALTUNG[h] : Array.isArray(h) ? { ...HALTUNG[h[0]], ...h[1] } : { ...h }; if (o.schritt !== undefined) { o.bein1 = schritt(o.schritt, 0); o.bein2 = schritt(o.schritt, 1); }
+  const k = o.koerper ? ` transform="${o.koerper}"` : "", n = o.hals ? ` transform="${o.hals}"` : "";
   const arm = `<g class="arm">${profArm(o.arm, false, o.hand)}</g>`, arm2 = profArm(o.arm2, true, o.hand);
   return `<g class="p"><g class="koerper"${k}>${o.vorn || !o.arm2 ? "" : arm2}<g class="bein1">${profBein(o.bein1 || STEH, 0)}</g><g class="bein2">${profBein(o.bein2 || STEH, 1)}</g>${o.ruecken ? RUECKEN : RUMPF}${o.arm2 ? "" : arm2}${o.vorn ? "" : arm}<g class="kopf"${n}>${o.ruecken ? HINTERKOPF : profKopf(o.gesicht || "freundlich")}</g>${o.vorn ? arm2 + arm : ""}</g></g>`;
 }
-return { HALTUNG, GESICHT, PF, strich, beinStellen, profKopf, profBild };
+return { HALTUNG, GESICHT, PF, strich, beinStellen, schritt, profKopf, profBild };
 })();
-const PROF = PROFFIGUR.profBild();
-/* Eine Figur, die schon im Bild steht, anders hinstellen. g: das Element, in das PROF gesetzt wurde. h: Name oder Objekt wie in HALTUNG */
+const profBild = PROFFIGUR.profBild, PROF = profBild();
+/* Eine Figur, die schon im Bild steht, anders hinstellen. g: das Element, in das PROF gesetzt wurde. h: wie bei profBild */
 function profHaltung(g, h) { const p = g.querySelector(".p"), alt = p.querySelector(".ente"), da = alt?.style.opacity || alt?.getAttribute("opacity") || 0; p.outerHTML = PROFFIGUR.profBild(h); const neu = g.querySelector(".ente"); if (neu) neu.style.opacity = da; }
 /* Nur das Gesicht wechseln: freundlich, peilt, erschrocken, verlegen, stolz */
 function profGesicht(g, name) { g.querySelector(".gesicht").innerHTML = PROFFIGUR.GESICHT[name]; }
@@ -113,15 +117,15 @@ function bewege(e, bilder, ms, extra = {}) {
   if (ruhig) { Object.assign(e.style, letzter); return Promise.resolve(); }
   return e.animate(bilder, { duration: ms, fill: "forwards", easing: "ease-in-out", ...extra }).finished;
 }
-/* Beine laufen lassen, mit Knien. q sucht in der Figur. Ein Schritt dauert 260 ms. */
-function laufen(q, ms) {
+/* Beine laufen lassen, mit Knien. q sucht in der Figur. Ein Schritt dauert 260 ms. vor: -1 = rückwärts */
+function laufen(q, ms, vor = 1) {
   if (ruhig) return;
   const b = [q(".bein1"), q(".bein2")], t0 = performance.now(); if (!b[0] || !b[1]) return;
   const nr = b[0].lauf = (b[0].lauf || 0) + 1;
   requestAnimationFrame(function s(t) {
     if (b[0].lauf !== nr) return;
     const da = Math.max(t - t0, 0), rest = Math.min((ms - da) / 160, da / 120, 1);
-    b.forEach((e, n) => { const w = da / 260 * Math.PI + n * Math.PI, ober = 25 * Math.sin(w) * rest, knie = 38 * Math.max(Math.cos(w), 0) * rest; PROFFIGUR.beinStellen(e, da < ms ? [ober, ober - knie, (ober - knie) * .55] : [0, 0, 0], n); });
+    b.forEach((e, n) => PROFFIGUR.beinStellen(e, da < ms ? PROFFIGUR.schritt(vor * da / 260 * Math.PI, n, rest) : [0, 0, 0], n));
     if (da < ms && b[0].isConnected) requestAnimationFrame(s);
   });
 }
@@ -144,7 +148,7 @@ async function szeneTeich(ziel, blase, fertig = () => {}) {
   sag("„Der Baum ist größer als mein Daumen.“");
   await warte(1900); if (alt()) return;
   sag("„Von weiter weg sieht er kleiner aus …“");
-  laufen(q, 2600);
+  laufen(q, 2600, -1);
   await new Promise(f => { const t0 = performance.now(); (function g(t) { const u = Math.min(Math.max((t - t0) / 2600, 0), 1); stell(330 + 205 * u); u < 1 && !alt() ? requestAnimationFrame(g) : f(); })(t0); });
   if (alt()) return;
   sag("„Gleich passt es!“");
@@ -167,7 +171,7 @@ async function szeneRettung(ziel, blase, spruch) {
   blase.textContent = spruch; blase.hidden = false;
   await bewege(p, [{ transform: ort(245, 248) }, { transform: ort(245, 248, -24) }], 700);
   bewege(q(".ast"), [{ opacity: 0, transform: "translate(-40px,0)" }, { opacity: 1, transform: "translate(0,-45px)" }], 220);
-  await bewege(p, [{ transform: ort(245, 248, -24) }, { transform: ort(258, 248, 10) }, { transform: ort(250, 248, 0) }], 600);
+  profGesicht(p, "erschrocken"); await bewege(p, [{ transform: ort(245, 248, -24) }, { transform: ort(258, 248, 10) }, { transform: ort(250, 248, 0) }], 600); profGesicht(p, "verlegen");
 }
 /* Schluss: Auge, Daumen und Baum als Strahlensatz-Figur, Z am Auge. Die Ente ist geblieben. */
 function szeneEnde(ziel, blase, spruch) {
@@ -256,3 +260,13 @@ function profGast(antwort, { seite = "rechts", gesicht = "freundlich", satz = ""
   kopf.animate([{ ...x(60), offset: 0 }, { ...x(60), offset: t(250) }, { ...x(-2), offset: t(700) }, { ...x(0), offset: t(850) }, { ...x(0), offset: 1 - t(600) }, { ...x(60), offset: 1 - t(200) }, { ...x(60), offset: 1 }], zeit).finished.then(weg, weg);
 }
 profGast.da = 0;
+/* Besuch, sobald die ganze Aufgabe in #id gelöst ist (bei mehreren Schritten erst nach dem letzten), oder beim ersten „Hilf mir“ dort. was: wie bei profGast
+   Geht mit jeder Art von Aufgabe und mit "zeilen-text" (Erwisch ihn). Erkannt wird es am Pfeil, den kurs.js an die fertige Antwort hängt, auf der letzten Seite an .geloest. */
+function nachAntwort(id, was) {
+  const e = $(id), letzte = e.closest(".seite") === seiten[seiten.length - 1];
+  const da = () => e.matches(".mit-pfeil") ? e : e.querySelector(".mit-pfeil") || (letzte && e.querySelector(".geloest") && [...e.querySelectorAll(".antwort")].pop());
+  new MutationObserver((l, wache) => { const a = da(); if (a) { wache.disconnect(); profGast(a, was); } }).observe(e, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
+}
+function nachHilfe(id, was) {
+  let war = false; $(id).addEventListener("click", ev => { if (war || !ev.target.closest(".hilfe")) return; war = true; profGast([...$(id).querySelectorAll(".antwort")].pop(), was); });
+}

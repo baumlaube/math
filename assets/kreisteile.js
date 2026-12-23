@@ -120,7 +120,7 @@ function kueche(svg, { zahlen = "?", fall = null, haufen = 0, flut = 0, px = 600
   s([410, 58], "KÄSE", 34, "#24221f"); add(rechteck(336, 84, 148, 74, { rx: 8, fill: "#1f2a24" })); s([410, 106], zahlen, 32, "#8ef0a0"); s([410, 141], "cm²", 26, "#8ef0a0");
   for (let i = 0; i < 9; i++) add(rechteck(366 + i % 3 * 32, 176 + Math.floor(i / 3) * 30, 24, 22, { rx: 4, fill: "#f4f6f8", stroke: "#5d6470", "stroke-width": 2 }));
   if (fall !== null) for (let i = 0; i < 34; i++) { const u = ((fall / 620 + i * .29) % 1), x = X - 24 + (i * 37) % 50, y = 158 + u * u * 150; add(linie([x, y], [x + 9 * Math.cos(i), y + 9 * Math.sin(i)], { stroke: i % 3 ? "#ffd257" : "#e0a818", "stroke-width": 6 })); }
-  const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${px} 418) rotate(${kipp}) scale(1.55)` }); p.innerHTML = PROF; add(p); if (arm) p.querySelector(".arm").setAttribute("transform", `rotate(${arm} -10 -86)`);
+  const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${px} 418) rotate(${kipp}) scale(1.55)` }); p.innerHTML = profBild(arm ? ["steht", { arm: [104 + arm, 108 + arm] }] : flut === 1 ? ["steht", { arm: [118, 176, 1.3], gesicht: "verlegen" }] : flut ? "erschrickt" : haufen > .6 ? ["steht", { gesicht: "erschrocken" }] : "steht"); add(p);
   if (haufen || flut) {
     // Haufen auf der Pizza und Käse im Raum sind zwei Flächen, der Raum steht davor
     const berg = x => 290 - 95 * haufen * Math.exp(-(((x - X) / (34 + 60 * haufen)) ** 2)), see = x => 442 - flut * (165 + 130 * Math.exp(-(((x - X) / 170) ** 2))) + 5 * Math.sin(x / 17), xs = Array.from({ length: 121 }, (_, i) => i * 6);
@@ -135,7 +135,7 @@ function kueche(svg, { zahlen = "?", fall = null, haufen = 0, flut = 0, px = 600
 }
 async function szeneKaese(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht vor einem Käse-Automaten. Er tippt 169560 Quadratzentimeter ein, für ein einziges Stück Pizza. Der Käse fällt auf die Pizza, dann auf den Boden und füllt die ganze Küche. Am Ende schauen nur noch sein Kopf und sein Daumen heraus."></svg>';
+  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht vor einem Käse-Automaten. Er tippt 169560 Quadratzentimeter ein, für ein einziges Stück Pizza. Der Käse fällt auf die Pizza, dann auf den Boden und füllt die ganze Küche. Am Ende schauen nur noch sein Kopf und eine Hand heraus."></svg>';
   const svg = ziel.firstChild, Z = "169560", lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
   if (ruhig) { kueche(svg, { zahlen: Z, haufen: 1, flut: 1, fall: 200, px: 610 }); sag("„Das Stück ist jetzt voll.“"); return fertig(); }
   kueche(svg, {}); sag("„Die ganze Pizza hat 2826 cm². Das Stück hat 60 Grad.“"); await warte(3000); if (alt()) return;
@@ -427,11 +427,14 @@ kaeseOben($("x1"), { kaese: 0, A: "Fläche: ?" });
 /* Der Käse passt genau. Der Professor steht noch bis zu den Knien im Rest. */
 function schluss(t) {
   const u = weich(t, 200, 2000), add = kaeseOben($("x1"), { kaese: 60 * u, A: u === 1 ? "471 cm²" : "Fläche: ?" }); if (!profAn) return;
-  const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: "translate(632 386) scale(1.25)" }); p.innerHTML = PROF; add(p);
+  const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: "translate(632 386) scale(1.25)" }); p.innerHTML = profBild(u === 1 ? "stolz" : "steht"); add(p);
   const o = x => 402 - 62 * Math.sin(Math.min(1, Math.max(0, (x - 470) / 250)) * Math.PI * .6), xs = Array.from({ length: 43 }, (_, i) => 468 + i * 6); add(vieleck([[468, 402], ...xs.map(x => [x, o(x)]), [720, 402]], { fill: "#ffd257" }));
   for (let i = 0; i < 90; i++) { const x = 480 + (i * 53.3) % 236, y = 335 + (i * 23.7) % 64; if (y > o(x) + 5) add(linie([x, y], [x + 11 * Math.cos(i * 1.7), y + 11 * Math.sin(i * 1.7)], { stroke: i % 3 ? "#e0a818" : "#fff0b0", "stroke-width": 5 })); }
 }
 frag($("a-ende"), { frage: "Wie viele Quadratzentimeter ist das Stück groß? Runde auf ganze Quadratzentimeter.", einheit: "cm²", ...mitPi(p => p * 150), sonst: fast(471, "Gesucht ist die Fläche vom Kreisausschnitt: ganzer Kreis mal Winkel, dann durch 360."), fehler: [irr(p => p * 900 * 60, "Genau das hat der Professor eingetippt. Du musst noch durch 360 teilen."), irr(p => p * 900, "Das ist die ganze Pizza. Gefragt ist nur ein Stück."), irr(p => p * 10, "Das ist der Kreisbogen, also nur der Rand. Der Käse liegt auf der ganzen Fläche."), irr(p => p * 600, "Du hast den Radius verdoppelt. 30 cm ist schon der Radius."), irr(p => p * 37.5, "Du hast 30 cm halbiert. 30 cm ist aber schon der Radius."), irr(p => p * 15, "Du hast durch 60 geteilt. Teile durch 360 und nimm dann mal 60."), irr(p => p * 5, "Du hast nur einmal mit 30 malgenommen. r² heißt 30 · 30."), mal3(450)],
   hilfen: ["Gesucht ist eine Fläche: A = π · r² · α : 360.", "Die ganze Pizza: 3,14 · 30² = 3,14 · 900 = 2826 cm².", "2826 · 60 : 360 = 471."], ok: "2826 · 60 : 360 = 471. Der Käse bedeckt genau das eine Stück.",
   dann: () => { $("ende-merke").hidden = false; danach("x1", 2300, schluss); if (profAn) spricht($("blase-ende"), "„Passt. Und wohin mit dem Rest?“"); } });
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachHilfe("a-d4", { seite: "links" });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„Der Hase kam durch die gerade Kante. Er hat sich bedankt.“" });
 starten();

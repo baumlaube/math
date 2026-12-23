@@ -134,10 +134,11 @@ function kreidezahl(add, n, weg = 1e9) {
   if (weg < 610) wisch(add, Math.max(weg, WX(2) - 10), WX(22) + 10, WY);
 }
 const wisch = (add, a, b, y, h = 1) => { for (const [d, w, o] of [[-9, 20, .2], [3, 26, .17], [13, 14, .22]]) { let p = `M${a} ${y + d * h}`; for (let x = a + 30, i = 0; x < b; x += 30, i++) p += `L${x} ${y + d * h + (i % 2 ? 6 : -6) * h}`; add(el("path", { d: p + `L${b} ${y + d * h}`, fill: "none", stroke: KREIDE, "stroke-width": w * h, "stroke-opacity": o, "stroke-linecap": "round", "stroke-linejoin": "round" })); } };
-function figur(svg) { const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = PROF; svg.append(g); return g; }
+function figur(svg) { const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild("steht"); svg.append(g); return g; }
 /* blick 1: schaut nach links, −1: nach rechts. reckt: Er streckt den Arm hoch, der Finger ist dann REICH weiter links oder rechts und über dem Kopf */
 const REICH = 44, FUSS = 446;
-const stelle = (g, x, y, blick = 1, reckt = false) => { g.setAttribute("transform", `translate(${x} ${y}) scale(${1.62 * blick} 1.62)`); g.querySelector(".arm").setAttribute("transform", reckt ? "translate(-10 -86) rotate(40) scale(1.45) translate(10 86)" : ""); };
+const REICHT = ["steht", { arm: [165, 169, 1.66] }];
+const stelle = (g, x, y, blick = 1, reckt = false) => { g.setAttribute("transform", `translate(${x} ${y}) scale(${1.62 * blick} 1.62)`); if (g.reckt !== reckt) { g.reckt = reckt; profHaltung(g, reckt ? REICHT : "verlegen"); } };
 
 async function szeneTafel(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; };
@@ -157,7 +158,7 @@ async function szeneTafel(ziel, blase, fertig = () => {}) {
   // Er dreht sich um und fährt mit dem Finger zurück. Jede Null, die er berührt, ist danach weg
   sag("„1, 2, 3, 4 …“"); laufen(q, 3700); const von = WX(22) + 14, bis = WX(2) - 10;
   await zeit(3700, u => { const x = von + (bis - von) * u; bild(25, x); stelle(p, x + REICH, FUSS, 1, true); }); if (alt()) return;
-  blase.hidden = true; await warte(700); if (alt()) return;
+  blase.hidden = true; profGesicht(p, "erschrocken"); await warte(700); if (alt()) return;
   ENDE(); sag("„Ich zähle noch einmal nach.“"); await warte(1900); if (!alt()) fertig();
 }
 
@@ -525,4 +526,8 @@ kurzform($("a-wasser"), { frage: "Wie viel Gramm wiegt ein Wasserteilchen ungef�
   k.append(auf);
   const r = z(9.8); r.setAttribute("transform", "translate(.6 -68) scale(-.62 .62)"); auf.append(r);
   $("blase-ende").textContent = "Professor Daumen: „Jetzt habe ich sie immer dabei.“"; $("blase-ende").hidden = false; }
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachHilfe("a-klein", { seite: "links" });
+nachAntwort("a-fotos2", { satz: "„Platz für 2000 Fotos. Auf 1999 ist mein Daumen drauf.“" });
+nachAntwort("zeilen-text", { gesicht: "verlegen" });
 starten();

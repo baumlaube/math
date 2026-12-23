@@ -184,7 +184,7 @@ function stube(svg, { sag = "", lampe = true } = {}) {
   g(`<rect y="-60" width="720" height="432" fill="#f6ecd6"/><rect y="372" width="720" height="28" fill="#c9a877"/><path d="M0 372H720" stroke="#8a6a3e" stroke-width="4"/>`);
   g(`<rect x="45" y="62" width="150" height="112" rx="6" fill="#fff" stroke="#24221f" stroke-width="3"/><path d="M45 68a6 6 0 0 1 6-6h138a6 6 0 0 1 6 6v36h-150z" fill="#d6402b"/><text x="120" y="85" text-anchor="middle" dominant-baseline="middle" style="fill:#fff;stroke:none;font-size:27px;font-weight:700">Jahr</text><text class="jahr" x="120" y="142" text-anchor="middle" dominant-baseline="middle" style="font-size:48px;font-weight:800">0</text>`);
   const stapel = g(`<rect class="s" x="${ST.x - 85}" width="170" fill="#f3b27a" stroke="#b84a00" stroke-width="4"/><text class="w" x="${ST.x}" text-anchor="middle" dominant-baseline="middle" style="font-size:31px;font-weight:700">Schulden</text><text class="z" x="${ST.x}" text-anchor="middle" dominant-baseline="middle" style="font-size:36px;font-weight:800;fill:#b84a00"></text>`);
-  const p = g(`<g transform="scale(${ST.k})">${PROF}</g>`), l = ST.x - 6;
+  const p = g(`<g transform="scale(${ST.k})">${profBild("steht")}</g>`), l = ST.x - 6;
   const lam = lampe ? g(`<path d="M0-140V-54" stroke="#3a3a3a" stroke-width="5"/><path d="M-26-58H26L58 6H-58Z" fill="#2f7f6d" stroke="#1d4f44" stroke-width="4"/>`) : null; if (lam) lam.style.transform = ort(l, 56);
   const q = s => svg.querySelector(s);
   const stand = (euro, text = "", hops = 0) => { const h = euro * ST.m, y = ST.boden - h; q(".s").setAttribute("y", y); q(".s").setAttribute("height", h); q(".w").setAttribute("y", y + 27); q(".z").setAttribute("y", y + 63); q(".z").textContent = text; q(".z").style.fill = text.includes("?") ? "#8a1660" : "#b84a00"; p.style.transform = ort(ST.x, y - 2 - hops); };
@@ -194,20 +194,20 @@ const STECKT = "„Wer hat die Lampe tiefer gehängt?“";
 async function szeneStapel(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; }; blase.hidden = true;
   ziel.innerHTML = "<svg></svg>"; const z = stube(ziel.firstChild, { sag: "Professor Daumen steht auf einem Stapel Schulden. Über ihm hängt eine Lampe. Der Kalender zählt 10 Jahre. Der Stapel wächst jedes Jahr schneller, bis der Kopf vom Professor in der Lampe steckt." });
-  if (ruhig) { z.jahr(10); z.stand(KN10, "? €"); sag(STECKT); return fertig(); }
+  if (ruhig) { z.jahr(10); profHaltung(z.p, "erschrickt"); z.stand(KN10, "? €"); sag(STECKT); return fertig(); }
   const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
   z.stand(1000, "1000 €"); sag("„1000 € Schulden. Die Bank will 10 % Zinsen im Jahr.“"); await warte(2700); if (alt()) return;
   sag("„Das sind jedes Jahr 100 €. Nach 10 Jahren also 2000 €.“"); await warte(2800); if (alt()) return;
   sag("„Bei 2000 € passt mein Kopf genau unter die Lampe.“"); await warte(2700); if (alt()) return;
   blase.hidden = true;
-  for (let j = 1; j <= 10; j++) { z.jahr(j); const a = 1000 * 1.1 ** (j - 1), b = 1000 * 1.1 ** j; await zeit(620, u => { const v = Math.min(u * 1.7, 1); z.stand(a + (b - a) * v * v * (3 - 2 * v), "? €", Math.sin(v * Math.PI) * 5); if (j > 8) z.wackel(Math.sin(u * 12) * 4 * (1 - u)); }); if (alt()) return; }
+  for (let j = 1; j <= 10; j++) { z.jahr(j); if (j === 9) profHaltung(z.p, "erschrickt"); const a = 1000 * 1.1 ** (j - 1), b = 1000 * 1.1 ** j; await zeit(620, u => { const v = Math.min(u * 1.7, 1); z.stand(a + (b - a) * v * v * (3 - 2 * v), "? €", Math.sin(v * Math.PI) * 5); if (j > 8) z.wackel(Math.sin(u * 12) * 4 * (1 - u)); }); if (alt()) return; }
   await zeit(900, u => z.wackel(Math.sin(u * 20) * 7 * (1 - u))); if (alt()) return;
   sag(STECKT); await warte(2500); if (!alt()) fertig();
 }
 
 /* ---------- 1 Der Stapel ---------- */
 beimZeigen["stapel-1"] = einmal(filmBuehne($("stapel-1"), szeneStapel));
-{ const z = stube($("b1"), { sag: "Jahr 10. Professor Daumen steht auf dem Stapel Schulden. Sein Kopf steckt in der Lampe. Wie hoch die Schulden sind, steht nicht da." }); z.jahr(10); z.stand(KN10, "? €"); }
+{ const z = stube($("b1"), { sag: "Jahr 10. Professor Daumen steht auf dem Stapel Schulden. Sein Kopf steckt in der Lampe. Wie hoch die Schulden sind, steht nicht da." }); z.jahr(10); profHaltung(z.p, "erschrickt"); z.stand(KN10, "? €"); }
 let tipp = "";
 { const ziel = $("a-tipp"); ziel.innerHTML = `<div class="aufgabe"><p>Was vermutest du: Wie hoch sind die Schulden nach 10 Jahren?</p><div class="auswahl"></div><div class="antwort" role="status"></div></div>`;
   const aus = ziel.querySelector(".antwort");
@@ -416,7 +416,7 @@ saeulenSteht("e2", { ...TU, w: [1000].concat(Array(10).fill(null)), oben: ["1000
 
 /* Schluss: Der Stapel ist weg, jetzt ist die Lampe zu hoch */
 { const s = $("szene-ende").appendChild(el("svg")), z = stube(s, { sag: "Der Stapel Schulden ist weg. Professor Daumen steht auf dem Boden. Die Lampe hängt hoch über ihm. Er hält eine neue Glühbirne in der Hand und kommt nicht hin." });
-  z.stapel.remove(); z.p.style.transform = ort(ST.x, 372); z.q(".jahr").textContent = "12";
+  z.stapel.remove(); profHaltung(z.p, ["steht", { arm: [107, 107], hand: "faust" }]); z.p.style.transform = ort(ST.x, 372); z.q(".jahr").textContent = "12";
   const b = el("g", {}); b.innerHTML = '<circle cx="401" cy="270" r="12" fill="#fff3b0" stroke="#8a6a3e" stroke-width="3"/><path d="M396 283h10v8h-10z" fill="#8b8fa0" stroke="#24221f" stroke-width="2"/>'; s.append(b);
   $("blase-ende").textContent = "„Schulden weg. Jetzt komme ich nicht mehr an die Lampe.“"; $("blase-ende").hidden = false; }
 
@@ -424,4 +424,7 @@ saeulenSteht("e2", { ...TU, w: [1000].concat(Array(10).fill(null)), oben: ["1000
 const fest = wo => { wo.querySelectorAll?.('input[aria-label="Deine Antwort in "],input[aria-label="Deine Antwort in -mal"]').forEach(e => e.setAttribute("aria-label", "Deine Antwort")); const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { const n = t.data.replace(/(\d|€|%|q|m²|[⁰-⁹²³]) ([+−·:=≈]) (?=[\dq?√])/g, "$1\u00a0$2\u00a0").replace(/([\d?…]) (?=€|%|m²|Jahr|Woche)/g, "$1\u00a0").replace(/-mal/g, "\u2011mal").replace(/\b([qnp]) = (?=[\d(√])/g, "$1\u00a0=\u00a0"); if (n !== t.data) t.data = n; } };
 new MutationObserver(l => l.forEach(m => m.target.closest?.("svg") || fest(m.target))).observe(document.querySelector("main"), { childList: true, subtree: true });
 fest(document.querySelector("main"));
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachHilfe("a-jahre", { seite: "links" });
+nachAntwort("zeilen-text", { gesicht: "verlegen", satz: "„11 000 €. Dann stecke ich nicht in der Lampe, sondern im Dach.“" });
 starten();

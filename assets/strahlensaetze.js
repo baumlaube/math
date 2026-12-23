@@ -420,4 +420,8 @@ beimZeigen["baum-4"] = einmal(() => szeneRettung($("szene-rettung"), $("blase-re
 beimZeigen["ende"] = einmal(() => szeneEnde($("szene-ende"), $("blase-ende"), "„Die Tanne ist zehn Meter hoch. Das wusste ich. Ich wollte nur sehen, ob du es auch weißt.“"));
 beimZeigen["ueben"] = einmal(() => ueben()); // erst sichtbar lassen sich Beschriftungen messen
 $("stab").oninput(); drehen(0); kipp(); bauen();
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachHilfe("a-dach", { seite: "links" });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„Bis 22,5 m muss die Tanne noch 12,5 m wachsen. Ich warte.“" });
+nachAntwort("a-papier", { satz: "„Bei mir auch 5 cm. Das Papier ist jetzt nass.“" });
 starten();

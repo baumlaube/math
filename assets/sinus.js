@@ -141,7 +141,7 @@ function zweiMessungen(svg) {
 const TURM = { m: 10.5, boden: 440, x0: 110, vorn: 320, breite: 72, lift: 505 };
 const HAHN = `<path d="M0 0V-20" stroke="#24221f" stroke-width="4"/><path d="M-15-24q-3-14 5-18q-2-8 5-8q6 1 5 9q8 6 13-2q3-13 13-10q-4 5-1 10q-1 17-17 20q-14 5-23-1z" fill="#d99a00" stroke="#7a5200" stroke-width="2"/><path d="M-11-45l-8 3l8 3z" fill="#e8730c"/><path d="M-9-49q1-7 4-3q3-5 5 1" fill="#d6402b"/><circle cx="-6" cy="-44" r="1.8"/>`;
 /* lift: Höhe der Plattform in m; strahl: Winkel vom roten Strahl; anzeige: Zahl am Lift; hahn: "hand" oder "turm" */
-function turmSzene(svg, { lift = 0, strahl = null, winkelText = "", anzeige = null, hahn = "hand", prof = true, kippel = 0, text = {}, lx = TURM.lift }) {
+function turmSzene(svg, { lift = 0, strahl = null, winkelText = "", anzeige = null, hahn = "hand", prof = true, kippel = 0, text = {}, lx = TURM.lift, gesicht = hahn === "turm" ? "verlegen" : lift > 14.5 ? "erschrocken" : "freundlich" }) {
   const { m, boden, x0, vorn, breite } = TURM, oben = boden - 14 * m, py = boden - Math.max(30, lift * m);
   svg.setAttribute("viewBox", "0 -40 720 540"); svg.replaceChildren(); const add = e => (svg.append(e), e);
   kasten(add, 0, -40, 720, 540, "#cdeafc"); for (const [x, y] of [[250, 120], [610, 190]]) add(el("path", { d: `M${x} ${y}q4-24 28-20q12-20 36-8q24-4 24 28z`, fill: "#fff" })); kasten(add, 0, boden, 720, 62, "#8cc36c");
@@ -151,7 +151,7 @@ function turmSzene(svg, { lift = 0, strahl = null, winkelText = "", anzeige = nu
     if (h > 6) for (let i = 0; i < n; i++) { const y = boden - 26 - i * s; add(linie([lx - 34, y], [lx + 34, y - s], { stroke: "#e08a00", "stroke-width": 5 })); add(linie([lx + 34, y], [lx - 34, y - s], { stroke: "#b86f00", "stroke-width": 5 })); }
     add(el("rect", { x: lx - 48, y: boden - 26, width: 96, height: 18, rx: 4, fill: "#e08a00" })); for (const x of [-30, 30]) add(el("circle", { cx: lx + x, cy: boden - 6, r: 9, fill: "#24221f" }));
     add(el("rect", { x: lx - 46, y: py, width: 92, height: 8, fill: "#24221f" }));
-    const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${lx + 8} ${py}) rotate(${kippel}) scale(.42)` })); p.innerHTML = PROF;
+    const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${lx + 8} ${py}) rotate(${kippel}) scale(.42)` })); p.innerHTML = profBild(["steht", hahn === "hand" ? { arm: [107, 107], hand: "faust", gesicht } : { gesicht }]);
     if (hahn === "turm") p.querySelectorAll('g[fill="#cfe8ff88"]').forEach(e => e.remove());
     if (hahn === "hand") { const g = add(el("g", { transform: `translate(${lx - 14} ${py - 46}) rotate(${kippel})` })); g.innerHTML = HAHN; }
   }
@@ -416,4 +416,8 @@ aufgabe($("a-erwisch"), { frage: "Wie hoch ist der Turm?", ...spanne(14, 20 * F.
   fehler: [{ wert: 28.6, tol: .1, text: `Das ist sein Ergebnis. Er hat 20 : 0,70 gerechnet. Die Höhe steht aber über dem Bruchstrich: 0,70 ≈ ${bruch("Höhe", "20")}.` }, { wert: 35, text: "35 ist der Winkel in Grad. Das war der Fehler vom Anfang." }, { ...spanne(11.4, 20 * F.sin(35)), text: "Du hast mit dem Sinus gerechnet. Die 20 m sind aber nicht die Hypotenuse, sondern die Ankathete." }],
   sonst: "0,70 ≈ Höhe : 20. Wie bekommst du die Höhe allein?", hilfen: ["Zu 1 m Abstand gehören 0,70 m Höhe.", "Es sind 20 m Abstand. Also 20-mal so viel.", "20 · 0,70 = 14."] });
 beimZeigen.ende = szeneHahn;
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachHilfe("a-m1", { seite: "links" });
+nachAntwort("a-w3", { satz: "„Ohne die 1,5 m hätte ich im Liegen gemessen.“" });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„Mit 28,6 m wäre die Bühne wieder zu hoch gefahren.“" });
 starten();

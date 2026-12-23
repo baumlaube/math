@@ -58,7 +58,7 @@ function kleinesBoot(svg, n, preis = 60) {
 }
 
 /* Das große Boot vom Professor: Steg links, Boot bx, Leute an festen Plätzen (oder unterwegs), Tafel oben links */
-const OHNE_BEINE = PROF.replace(/<g class="bein1">[\s\S]*?<\/g>/, "").replace(/<g class="bein2">[\s\S]*?<\/g>/, "");
+const OHNE_BEINE = profBild({ arm: [112, 160], gesicht: "erschrocken" }).replace(/<g class="bein1">[\s\S]*?<\/g>/, "").replace(/<g class="bein2">[\s\S]*?<\/g>/, "");
 const WESTE = '<path d="M-16-90L-7-94L0-72L7-94L16-90L20-42H-20Z" fill="#f08a1d" stroke="#a8560a" stroke-width="2"/><path d="M0-72V-44" stroke="#a8560a" stroke-width="2"/>';
 const mitWeste = p => p.replace('<path d="M12-86Q26-70', WESTE + '<path d="M12-86Q26-70');
 function fluss(svg, { bx = 200, lang = 490, leute = [], prof = null, spagat = null, tafel = [], paddel = false, u = 0 }) {
@@ -70,10 +70,10 @@ function fluss(svg, { bx = 200, lang = 490, leute = [], prof = null, spagat = nu
   if (paddel) for (const [x, y] of [[26, 318], [44, 306]]) { add(linie([x, y], [x + 100, y], { stroke: "#7a4b2a", "stroke-width": 7 })); add(el("ellipse", { cx: x + 112, cy: y, rx: 24, ry: 8, fill: "#e0a04a", stroke: "#7a4b2a", "stroke-width": 3 })); }
   leute.forEach(p => mensch(add, p.x, p.y ?? 336, p.i, p.m ?? 1.05));
   const figur = (x, y, innen) => { const g = add(el("g", { transform: `translate(${x} ${y}) scale(1.25)`, "stroke-linecap": "round", "stroke-linejoin": "round" })); g.innerHTML = mitWeste(innen); };
-  if (prof) figur(prof.x, prof.y ?? 372, PROF);
+  if (prof) figur(prof.x, prof.y ?? 372, profBild({ arm: prof.arm || [14, 2], gesicht: prof.g || "freundlich" })); // ohne arm2, sonst findet mitWeste die Stelle nicht
   rumpf(add, bx, lang, 334);
   if (spagat) { const [l, r] = spagat, m = (l + r) / 2, hy = 278 + 34 * Math.min((r - l) / 200, 1);
-    for (const [f, fy, c, s, d] of [[l, 324, "#3d4a63", "#d6402b", -1], [r, 330, "#33405a", "#2f9c57", 1]]) { add(linie([m + d * 9, hy], [f, fy - 12], { stroke: c, "stroke-width": 13 })); add(linie([f - d * 14, fy - 12 - 4], [f, fy - 12], { stroke: s, "stroke-width": 12 })); add(linie([f - 10, fy - 6], [f + 8, fy - 6], { stroke: "#3a2a1f", "stroke-width": 11 })); }
+    for (const [f, fy, c, s, d] of [[l, 324, "#3a5682", "#d6402b", -1], [r, 330, "#2f4870", "#2f9c57", 1]]) { add(linie([m + d * 9, hy], [f, fy - 12], { stroke: c, "stroke-width": 13 })); add(linie([f - d * 14, fy - 12 - 4], [f, fy - 12], { stroke: s, "stroke-width": 12 })); add(linie([f - 10, fy - 6], [f + 8, fy - 6], { stroke: "#3a2a1f", "stroke-width": 11 })); }
     figur(m, hy + 47, OHNE_BEINE); }
   add(el("rect", { y: 372, width: 720, height: 48, fill: "#4a9ad0", opacity: .85 }));
   for (let x = -40; x < 720; x += 90) add(el("path", { d: `M${x + 20 * Math.sin(u)} 392q12-9 24 0t24 0`, fill: "none", stroke: "#d6eefb", "stroke-width": 4 }));
@@ -93,9 +93,9 @@ async function szeneBoot(ziel, blase, fertig = () => {}) {
   fluss(svg, { leute: [0, 1, 2, 3, 4].map(PL), prof: P, tafel: PREISE(null) }); sag("„Ich habe 15 € dabei. Das reicht bestimmt.“"); await warte(3000); if (alt()) return;
   fluss(svg, { leute: [0, 1, 2, 3, 4].map(PL), prof: P, tafel: PREISE(6) }); sag("„23 €? Weniger Leute, weniger Geld!“"); await warte(3000); if (alt()) return;
   await gehen(5, 2, null); if (alt()) return;
-  fluss(svg, { leute: [0, 1].map(PL), prof: P, tafel: PREISE(3) }); sag("„43 €? Es sind immer noch zu viele.“"); await warte(3000); if (alt()) return;
+  fluss(svg, { leute: [0, 1].map(PL), prof: { ...P, g: "erschrocken" }, tafel: PREISE(3) }); sag("„43 €? Es sind immer noch zu viele.“"); await warte(3000); if (alt()) return;
   await gehen(2, 0, null); if (alt()) return;
-  fluss(svg, { prof: P, tafel: PREISE(1) }); sag("„123 €? Dann bin ich auch einer zu viel.“"); await warte(3200); if (alt()) return;
+  fluss(svg, { prof: { ...P, g: "erschrocken" }, tafel: PREISE(1) }); sag("„123 €? Dann bin ich auch einer zu viel.“"); await warte(3200); if (alt()) return;
   sag(""); await zeit(700, u => fluss(svg, { prof: { x: 262 - 42 * u, y: 372 - 12 * Math.sin(u * 3.14) }, tafel: PREISE(1) })); if (alt()) return;
   schluss(0); await warte(600); if (alt()) return;
   await zeit(2300, u => schluss(u * u * (3 - 2 * u))); if (alt()) return;
@@ -103,7 +103,7 @@ async function szeneBoot(ziel, blase, fertig = () => {}) {
 }
 function szeneFertig() {
   const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Zehn Leute sitzen im großen Boot, auch Professor Daumen. Jeder zahlt 15 Euro. Das Boot hat abgelegt. Die Paddel liegen noch auf dem Steg." }));
-  fluss(svg, { bx: 226, lang: 488, leute: Array.from({ length: 9 }, (_, i) => ({ x: 340 + i * 41, i, m: .92 })), prof: { x: 276 }, tafel: PREISE(10), paddel: true });
+  fluss(svg, { bx: 226, lang: 488, leute: Array.from({ length: 9 }, (_, i) => ({ x: 340 + i * 41, i, m: .92 })), prof: { x: 276, g: "stolz" }, tafel: PREISE(10), paddel: true });
   $("blase-ende").textContent = "„Genau 15 €. Jetzt fehlen nur noch die Paddel.“"; $("blase-ende").hidden = false;
 }
 
@@ -369,11 +369,15 @@ zahlFrage($("a-zaun"), { frage: "So lang ist der ganze Zaun:", einheit: "m", wer
   fehler: [{ wert: 2, text: "Das ist sein Ergebnis. Nimm auch die 16 mal 15." }, { wert: 240, text: "16 · 15 = 240 stimmt. Links stehen aber 8x. Teile noch durch 8." }, { wert: 64, text: "Du hast die Nenner zusammengezählt. Nimm lieber jedes Glied mal 15." }, { wert: 48, text: "48 m wären es, wenn 16 m nur das Drittel vom Montag wären. In den 16 m steckt aber auch der Dienstag." }],
   sonst: "3 und 5 passen beide in 15. Nimm jedes Glied mal 15.", hilfen: ["3 und 5 passen beide in 15. Nimm jedes Glied mal 15, auch die 16.", "16 · 15 = 240. Also {5x + 3x = 240}, das sind 8x = 240.", "Teile durch 8: 240 : 8 = 30."] });
 
-const boot = x => fluss(Z("boot"), x ? { bx: 226, lang: 488, leute: Array.from({ length: 9 }, (_, i) => ({ x: 340 + i * 41, i, m: .92 })), prof: { x: 276 }, tafel: PREISE(10) } : { bx: 350, spagat: [165, 385], tafel: [...PREISE(null), "x Leute: jeder 15 €"] });
+const boot = x => fluss(Z("boot"), x ? { bx: 226, lang: 488, leute: Array.from({ length: 9 }, (_, i) => ({ x: 340 + i * 41, i, m: .92 })), prof: { x: 276, g: "stolz" }, tafel: PREISE(10) } : { bx: 350, spagat: [165, 385], tafel: [...PREISE(null), "x Leute: jeder 15 €"] });
 boot();
 zahlFrage($("a-boot"), { frage: "Wie viele Leute müssen im Boot sein, damit jeder genau 15 € zahlt?", einheit: "Leute", wert: 10, dann: () => boot(true),
   ok: "{120/x + 3 = 15}. Ohne Weste: {120/x = 12}. Mal x: {120 = 12 · x}, also x = 10. Probe: 120 : 10 = 12 und 12 + 3 = 15. Die anderen ziehen das Boot heran, der Professor sitzt wieder drin.",
   fehler: [{ wert: 8, text: "Du hast 120 : 15 gerechnet. In den 15 € steckt aber auch die Weste." }, { wert: 12, text: "12 € zahlt jeder für das Boot. Wie viele Leute sind es dann?" }, { wert: 9, text: "Hast du den Professor weggelassen? Er sitzt auch im Boot und zahlt mit." }, { wert: 6.67, text: "Du hast die 3 € dazugezählt. In den 15 € ist die Weste schon drin, sie muss weg." }],
   sonst: "Wie viel darf jeder nur für das Boot zahlen, ohne Weste?", hilfen: ["Boot geteilt durch Leute, dazu die Weste: {120/x + 3 = 15}.", "Nimm auf beiden Seiten der Gleichung 3 weg: {120/x = 12}. Dann mal x: {120 = 12 · x}.", "Teile durch 12: 120 : 12 = 10."] });
 szeneFertig();
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachHilfe("a-fluss", { seite: "links" });
+nachAntwort("a-pizza", { satz: "„Allein hätte ich 26 € bezahlt. Und die ganze Pizza gehabt.“" });
+nachAntwort("a-zaun", { gesicht: "verlegen", satz: "„Ein Zaun mit 2 m. Und 16 m davon waren schon gestrichen.“" });
 starten();

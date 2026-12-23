@@ -155,14 +155,16 @@ function wagen(add, h, x, m) { const [fx, fy] = vorn(h, x, .62 * m), w = Math.at
 
 /* ---------- Film: Der Wagen kommt zurück ---------- */
 /* x: Hinterrad in px, prof: "schiebt" | "drin", busch: ob der Wagen im Busch steckt */
+/* Beide Hände am Griff vom Wagen. w: Stelle im Schritt */
+const schiebt = (w, gesicht = "freundlich") => ["steht", { arm: [107, 107], arm2: [102, 102, 1.43], hand: "faust", schritt: w, gesicht }];
 const FILM = { m: 112, fuss: 420, boden: 372 };
 function rampenFilm(svg, { x, prof = "schiebt", schief = 0, blatt = 0 }) {
   const { m, fuss, boden } = FILM, kante = fuss + m, h = q => q <= fuss ? boden : q >= kante ? boden - TUER * m : boden - (q - fuss) * TUER;
   svg.setAttribute("viewBox", "0 0 720 430"); svg.replaceChildren(); const add = e => (svg.append(e), e);
   himmel(add, 720, 430, boden); haus(add, kante, boden, m); brett(add, [fuss, boden], [kante, boden - TUER * m]);
   add(el("path", { d: `M-10 ${boden + 4}V${boden - 110}q30-40 62-18q40-6 44 36q30 22 10 54q8 24-8 38z`, fill: "#2f7d46" }));
-  if (prof === "schiebt") { wagen(add, h, x, m); setz(add, PROF, x - .5 * m, h(x - .5 * m), m / 100, schief, -1); }
-  else { const g = setz(add, PROF, x + .42 * m, h(x) - .3 * m, m / 100, schief, -1); g.querySelectorAll(".bein1,.bein2").forEach(b => b.remove()); wagen(add, h, x, m); }
+  if (prof === "schiebt") { wagen(add, h, x, m); setz(add, profBild(schiebt(x / 13, schief > 9 ? "erschrocken" : "freundlich")), x - .5 * m, h(x - .5 * m), m / 100, schief, -1); }
+  else { const g = setz(add, profBild(["erschrickt", { gesicht: blatt ? "verlegen" : "erschrocken" }]), x + .42 * m, h(x) - .3 * m, m / 100, schief, -1); g.querySelectorAll(".bein1,.bein2").forEach(b => b.remove()); wagen(add, h, x, m); }
   if (blatt) { add(el("path", { d: `M-10 ${boden + 6}V${boden - 60}q26-20 50-4q30 4 28 30q16 16 4 34z`, fill: "#3b9254" })); for (const [a, b] of [[60, 150], [130, 175], [170, 120], [95, 205]]) add(el("ellipse", { cx: a, cy: boden - b + (1 - blatt) * -20, rx: 9, ry: 5, fill: "#3b9254", transform: `rotate(${a} ${a} ${boden - b})` })); }
 }
 /* wo: Mitte vom Professor in Pixeln, dorthin zeigt die Spitze der Sprechblase */
@@ -187,7 +189,7 @@ function rampenEnde(svg, { a, p, w, profBleibt = false }) {
   svg.setAttribute("viewBox", "0 0 720 270"); svg.replaceChildren(); const add = e => (svg.append(e), e);
   himmel(add, 720, 270, boden); haus(add, P[4][0], boden, m);
   add(el("polygon", { points: punkte([P[1], P[2], P[3], P[4], [P[4][0], boden]]), fill: "#a9a49a", stroke: "#6f6a60", "stroke-width": 2 }));
-  if (w != null) wagen(add, h, w, m); setz(add, PROF, p, h(p), m / 100, 0, profBleibt ? 1 : -1); if (a != null) setz(add, AYLIN, a, h(a), m / 100, h(a + 1) - h(a) < 0 ? -3.4 : 0);
+  if (w != null) wagen(add, h, w, m); setz(add, profBild(w != null && Math.abs(w - p) < 40 && !profBleibt ? schiebt(p / 7) : ["steht", { gesicht: profBleibt && w < 380 ? "verlegen" : "freundlich", ...(profBleibt ? {} : { schritt: p / 7 }) }]), p, h(p), m / 100, 0, profBleibt ? 1 : -1); if (a != null) setz(add, AYLIN, a, h(a), m / 100, h(a + 1) - h(a) < 0 ? -3.4 : 0);
 }
 async function szeneOben() {
   $("szene-ende").innerHTML = '<svg role="img" aria-label="Eine lange, flache Rampe mit einem ebenen Stück in der Mitte. Aylin steht mit ihrem Rollstuhl oben vor der Tür. Der Professor steht oben und zeigt nach unten: Sein Einkaufswagen ist allein wieder hinuntergerollt."></svg>';
@@ -407,7 +409,7 @@ function vorDerTuer(id, { an, m, wt, text = {}, wo }) {
   if (wt) add(bunt([A[0] + wo[0], boden + wo[1]], wt, FEST.winkel)); if (text.an) add(bunt([(80 + kante) / 2, boden + 38], text.an, FEST.an)); add(bunt([kante - 14, T[1] - 28], "0,6 m", FEST.gegen, "end"));
 }
 const e1 = () => vorDerTuer("e1", { an: TUER / F.tan(5), m: 72, wt: "5°", wo: [80, -86]}); 
-beimZeigen["erwisch-1"] = () => { e1(); if (profAn) setz(e => ($("e1").append(e), e), PROF, 390, 250 - 310 * F.tan(5), .72, 0, -1); };
+beimZeigen["erwisch-1"] = () => { e1(); if (profAn) setz(e => ($("e1").append(e), e), profBild("steht"), 390, 250 - 310 * F.tan(5), .72, 0, -1); };
 erwisch([["Die Rampe darf höchstens 6 % Steigung haben.", "Diese Zeile stimmt. Das ist die Regel für Rollstuhlrampen."], ["6 % heißt: 6 m hoch auf 100 m waagrecht.", "Diese Zeile stimmt. Prozent heißt „von hundert“."], ["Also darf der Winkel höchstens 6° groß sein.", null], ["Meine Rampe hat 5°. Sie ist flach genug.", "Dieser Satz stimmt auch nicht. Der Fehler passiert aber schon vorher."]],
   { tipp: "Denk an das Schild mit 12 %. Waren das 12°?", ok: "6 % ist ein Verhältnis: 6 m hoch auf 100 m waagrecht. Ein Winkel in Grad ist etwas anderes. Wie groß er wirklich ist, rechnest du auf der nächsten Seite aus." });
 const e2 = t => gelaende($("e2"), { an: 100, gegen: 6, m: 5.3, x0: 70, oben: 110, wt: t, wo: [96, -84], r: 260, text: { an: "100 m", gegen: "6 m" }, extra: (add, { M, R, T }) => add(el("polygon", { points: punkte([M, R, T]), fill: "#b9793a" })) }); e2("?");
@@ -421,4 +423,8 @@ aufgabe($("a-e3"), { frage: "Wie weit reicht die Rampe am Boden?", wert: 10.05, 
   fehler: [{ wert: .036, tol: .002, text: "Du hast 0,6 · 0,06 gerechnet. Dann wäre die Rampe nur 3,6 cm lang. Überleg mit den 100 m: 6 m Höhe brauchen 100 m." }, { wert: 1, text: "1 m war die erste Rampe, die war 31° steil. Oder ist dir das Komma verrutscht? 6 m Höhe brauchen 100 m. Wie viel brauchen 0,6 m?" }, { wert: 100, text: "100 m brauchst du für 6 m Höhe. Hier sind es nur 0,6 m." }, { wert: 3.6, text: "Du hast 0,6 mal 6 gerechnet. 6 % heißt: 6 m Höhe brauchen 100 m." }, { wert: .1, tol: .01, text: "Du hast 0,6 : 6 gerechnet. Das zeigt: 0,6 m ist ein Zehntel von 6 m. Nimm jetzt auch von den 100 m ein Zehntel." }],
   sonst: "6 m Höhe brauchen 100 m waagrecht. Welcher Teil von 6 m sind 0,6 m?", hilfen: ["6 m Höhe brauchen 100 m waagrecht.", "0,6 m ist ein Zehntel von 6 m. Also brauchst du auch nur ein Zehntel von 100 m.", "100 : 10 = 10."] });
 beimZeigen.ende = szeneOben;
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachHilfe("a-m1", { seite: "links" });
+nachAntwort("a-m3b", { satz: "„73° ist gut. Ich bin trotzdem unten geblieben.“" });
+nachAntwort("a-e2", { gesicht: "verlegen", satz: "„Meine Rampe hat 5°. Der Wagen hat es vor mir gemerkt.“" });
 starten();

@@ -136,31 +136,31 @@ function wiese(svg, { quer = "?", spar = false }) {
 }
 
 /* ---------- Professor ---------- */
-const profAnLeiter = svg => { const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); p.innerHTML = `<g transform="scale(-.75,.75)">${PROF}</g>`; svg.append(p); return p; };
+const profAnLeiter = (svg, wie = "steht") => { const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); p.innerHTML = `<g transform="scale(-.75,.75)">${profBild(wie)}</g>`; svg.append(p); return p; };
 async function szeneLeiter(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
   blase.hidden = true;
   ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen lehnt eine Leiter an ein Haus. Ganz an der Wand reicht sie bis zur Dachrinne. Er zieht sie unten aus dem Blumenbeet, da rutscht die Spitze nach unten. Er klettert hinauf, springt und hängt an der Dachrinne. Die Leiter fällt um."></svg>';
-  const svg = ziel.firstChild, HAENGT = ort(424, 199); let p;
-  const bild = o => { const r = haus(svg, o); p = profAnLeiter(svg); return r; };
-  if (ruhig) { bild({ fuss: 3, laenge: 4, liegt: true }); p.style.transform = HAENGT; profGesicht(p, "erschrocken"); sag("„Rechne du bitte. Aber zügig.“"); return fertig(); }
+  const svg = ziel.firstChild, HAENGT = ort(445, 233), EINARMIG = ["haengt", { arm2: [-150, -110, 1.1] }]; let p; // die Hand an der Rinne ist der Drehpunkt
+  const bild = (o, wie) => { const r = haus(svg, o); p = profAnLeiter(svg, wie); return r; };
+  if (ruhig) { bild({ fuss: 3, laenge: 4, liegt: true }, EINARMIG); p.style.transform = HAENGT; sag("„Rechne du bitte. Aber zügig.“"); return fertig(); }
   const lauf2 = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u * u * (3 - 2 * u)); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
   bild({ fuss: .12, laenge: 4 }); p.style.transform = ort(400, 388);
   sag("„Die Wand ist 4 m hoch, die Leiter 4 m lang. Passt!“"); await warte(2600); if (alt()) return;
   sag("„Nur noch raus aus dem Beet …“");
-  await lauf2(2200, u => { bild({ fuss: .12 + 2.88 * u, laenge: 4 }); p.style.transform = ort(400 - 185 * u, 388); }); if (alt()) return;
+  await lauf2(2200, u => { bild({ fuss: .12 + 2.88 * u, laenge: 4 }, ["steht", { arm: [62, 96], arm2: [40, 88], schritt: -22 * u }]); p.style.transform = ort(400 - 185 * u, 388); }); if (alt()) return;
   await warte(500); if (alt()) return; blase.hidden = true;
   const r = haus(svg, { fuss: 3, laenge: 4 }); p = profAnLeiter(svg);
-  await lauf2(1700, u => { p.style.transform = ort(r.F[0] - 26 + (r.S[0] - r.F[0] - 30) * u, r.F[1] + (r.S[1] - r.F[1] + 40) * u + Math.sin(u * 40) * 3); }); if (alt()) return;
-  sag("„Ein kleines Stück fehlt. Ich hüpfe.“"); await warte(1500); if (alt()) return;
-  await lauf2(380, u => { p.style.transform = ort(414 + 10 * u, 245 - 46 * u); }); if (alt()) return;
-  bild({ fuss: 3, laenge: 4, liegt: true }); p.style.transformOrigin = "0 0"; p.style.transform = HAENGT; profGesicht(p, "erschrocken");
-  await lauf2(1500, u => { const w = Math.sin(u * 14) * 12 * (1 - u), g = w * Math.PI / 180; p.style.transform = ort(463 - 39 * Math.cos(g) - 86 * Math.sin(g), 113 - 39 * Math.sin(g) + 86 * Math.cos(g), w); }); if (alt()) return;
+  await lauf2(1700, u => { profHaltung(p, ["steht", { arm: [80, 118 + 18 * Math.sin(u * 20)], arm2: [76, 118 - 18 * Math.sin(u * 20)], bein1: [40 + 28 * Math.sin(u * 20), -20], bein2: [40 - 28 * Math.sin(u * 20), -20] }]); p.style.transform = ort(r.F[0] - 26 + (r.S[0] - r.F[0] - 30) * u, r.F[1] + (r.S[1] - r.F[1] + 40) * u + Math.sin(u * 40) * 3); }); if (alt()) return;
+  profHaltung(p, ["steht", { arm: [150, 176, 1.3], bein1: [34, -14], bein2: [12, -8] }]); sag("„Ein kleines Stück fehlt. Ich hüpfe.“"); await warte(1500); if (alt()) return;
+  await lauf2(380, u => { p.style.transform = ort(414 + 31 * u, 245 - 12 * u - 26 * Math.sin(Math.PI * u)); }); if (alt()) return;
+  bild({ fuss: 3, laenge: 4, liegt: true }, EINARMIG); p.style.transformOrigin = "0 0"; p.style.transform = HAENGT;
+  await lauf2(1500, u => { const w = Math.sin(u * 14) * 12 * (1 - u), g = w * Math.PI / 180; p.style.transform = ort(463 - 18 * Math.cos(g) - 120 * Math.sin(g), 113 - 18 * Math.sin(g) + 120 * Math.cos(g), w); }); if (alt()) return;
   sag("„Rechne du bitte. Aber zügig.“"); await warte(1700); if (!alt()) fertig();
 }
 function szeneBeet() {
   const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Die 5 Meter lange Leiter reicht bis zur Dachrinne. Professor Daumen ist heruntergeklettert und steht mitten im Blumenbeet." }));
-  haus(svg, { fuss: 3, laenge: 5, text: { leiter: "5 m" } }); const p = profAnLeiter(svg); p.style.transform = ort(385, 390);
+  haus(svg, { fuss: 3, laenge: 5, text: { leiter: "5 m" } }); const p = profAnLeiter(svg, "stolz"); p.style.transform = ort(385, 390);
   $("blase-ende").textContent = "„Die Leiter war richtig. Nur das Beet habe ich vergessen.“"; $("blase-ende").hidden = false;
 }
 
@@ -362,8 +362,7 @@ woerterAntippen({
   hoch2: ["6² heißt 6 · 6, also 36. Es heißt nicht 6 · 2.", ""]
 });
 /* Der Professor schaut als Gast herein: zweimal nach einer richtigen Antwort, einmal nach „Hilf mir“ */
-const nachAntwort = (id, was) => { const f = $(id).querySelector("form"), alt = f.onsubmit; f.onsubmit = e => { const offen = !$(id).querySelector(".geloest"); alt(e); if (offen && $(id).querySelector(".geloest")) profGast($(id).querySelector(".antwort"), was); }; };
 nachAntwort("a-weg", { satz: "„An der Leiter entlang hätte sie 2 m gespart.“" });
-$("a-r4").querySelector(".hilfe").addEventListener("click", () => profGast($("a-r4").querySelector(".antwort"), { seite: "links" }), { once: true });
+nachHilfe("a-r4", { seite: "links" });
 nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„Bei mir reichte die Leiter höher, als sie lang ist.“" });
 starten();

@@ -105,10 +105,9 @@ function lederball(add, { x, y = BODEN - KR, R = KR, u = 1, w = 0, grenze = .5, 
 const scheibe = (x, y, R) => el("circle", { cx: x, cy: y, r: R, fill: LEDER, stroke: "#5d3517", "stroke-width": 3 });
 /* Lederrest: Das Stück, aus dem er die zwei Kreise geschnitten hat */
 const rest = (x, y, s = 1) => { const g = el("g", { transform: `translate(${x} ${y}) scale(${s})` }); g.append(el("path", { d: "M-105 26L-78-26H108L92 26ZM-68 0a34 15 0 1 0 68 0a34 15 0 1 0-68 0ZM14 0a34 15 0 1 0 68 0a34 15 0 1 0-68 0Z", fill: LEDER, "fill-rule": "evenodd", stroke: "#5d3517", "stroke-width": 3 })); return g; };
-function ballbild(svg, { ball = {}, p = null, lauf = 0, poncho = false, liegt = true, schnitt = null }) { const add = leer(svg, 480); svg.setAttribute("viewBox", "0 -90 720 570"); add(el("rect", { y: -90, width: 720, height: 470, fill: "#e6eef2" })); add(el("rect", { y: 380, width: 720, height: 100, fill: "#b9cfa0" }));
+function ballbild(svg, { ball = {}, p = null, lauf = 0, poncho = false, liegt = true, schnitt = null, wie = poncho ? ["steht", { gesicht: "verlegen" }] : "steht" }) { const add = leer(svg, 480); svg.setAttribute("viewBox", "0 -90 720 570"); add(el("rect", { y: -90, width: 720, height: 470, fill: "#e6eef2" })); add(el("rect", { y: 380, width: 720, height: 100, fill: "#b9cfa0" }));
   if (liegt) add(rest(128, 440)); lederball(add, ball); if (schnitt !== null) for (const s of [0, 1]) { const o = [94 + 82 * s, 440], z = [ball.x + (s * 2 - 1) * NEBEN, BODEN - KR + HOCH], m = misch(o, z, schnitt); add(el("ellipse", { cx: m[0], cy: m[1], rx: mix(34, KR, schnitt), ry: mix(15, KR, schnitt), fill: LEDER, stroke: "#5d3517", "stroke-width": 3 })); }
-  if (p) { const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${p[0]} ${p[1]}) rotate(${p[2] || 0}) scale(1.8)` }); g.innerHTML = PROF; svg.append(g);
-    if (lauf) for (const [b, v] of [[".bein1", 1], [".bein2", -1]]) g.querySelector(b).setAttribute("transform", `rotate(${24 * v * Math.sin(lauf)} 0 -42)`);
+  if (p) { const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${p[0]} ${p[1]}) rotate(${p[2] || 0}) scale(1.8)` }); g.innerHTML = profBild(lauf ? [...(Array.isArray(wie) ? [wie[0], { ...wie[1], schritt: lauf }] : [wie, { schritt: lauf }])] : wie); svg.append(g);
     if (poncho) { const r = el("path", { d: "M-46-52L-34-97Q0-106 40-98L52-50Q4-40-46-52Z", fill: LEDER, stroke: "#5d3517", "stroke-width": 2.5 }); g.querySelector(".kopf").before(r, el("ellipse", { cx: 3, cy: -98, rx: 21, ry: 6, fill: "#5d3517" })); } } return add; }
 const OBEN = BODEN - 2 * KR + 6, ENDE = { ball: { x: 470, w: 0 }, p: [170, 452, 0], poncho: true, liegt: false };
 async function szeneBall(ziel, blase, fertig = () => {}) {
@@ -116,17 +115,17 @@ async function szeneBall(ziel, blase, fertig = () => {}) {
   ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen schneidet aus einem Stück Leder zwei flache Kreise, so breit wie sein riesiger Ball. Er klebt sie auf den Ball, einen links und einen rechts. In der Mitte bleibt ein breiter Streifen frei. Er steigt auf den Ball und zieht am Leder. Der Ball rollt los, er läuft oben mit und fällt herunter. Am Ende steckt sein Kopf in einem Loch vom Lederrest."></svg>';
   const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), bild = o => ballbild(svg, o);
   if (ruhig) { bild(ENDE); sag("„Dem Ball ist es zu klein. Mir passt es.“"); return fertig(); }
-  const B = 270, PX = 645, da = [PX, 452]; bild({ ball: { x: B, u: null }, p: da, schnitt: 0 }); sag("„Aus diesem Leder schneide ich zwei Kreise. So breit wie der Ball.“"); await warte(2300); if (alt()) return;
+  const WACKELT = ["steht", { arm: [82, 100], arm2: [-82, -100], gesicht: "erschrocken" }], B = 270, PX = 645, da = [PX, 452]; bild({ ball: { x: B, u: null }, p: da, schnitt: 0 }); sag("„Aus diesem Leder schneide ich zwei Kreise. So breit wie der Ball.“"); await warte(2300); if (alt()) return;
   await lauf(1200, u => bild({ ball: { x: B, u: null }, p: da, schnitt: weich(u, 0, 1) })); if (alt()) return;
   sag("„Von links ist der Ball ein Kreis. Von rechts auch. Also reichen zwei Kreise.“"); await warte(3300); if (alt()) return;
   await lauf(1300, u => bild({ ball: { x: B, u: weich(u, 0, 1) }, p: da })); if (alt()) return;
   bild({ ball: { x: B, frage: true }, p: da }); sag("„In der Mitte fehlt noch Leder. Ich ziehe es zusammen.“"); await warte(2300); if (alt()) return;
   await lauf(500, u => bild({ ball: { x: B }, p: [mix(PX, 430, u), 452], lauf: u * 14 + .1 })); if (alt()) return;
-  await lauf(650, u => bild({ ball: { x: B }, p: [mix(430, B, u), mix(452, OBEN, u) - 40 * Math.sin(Math.PI * u), 0] })); if (alt()) return; blase.hidden = true;
-  await lauf(1100, u => bild({ ball: { x: B, w: Math.sin(u * 22) * 4 }, p: [B, OBEN, Math.sin(u * 22) * 7] })); if (alt()) return;
-  const rollt = (a, b, ms) => lauf(ms, u => { const q = weich(u, 0, 1), x = mix(a, b, q); bild({ ball: { x, w: (x - B) / KR / GRAD }, p: [x, OBEN, Math.sin(u * 16) * 6], lauf: u * ms / 55 + .1 }); });
+  await lauf(650, u => bild({ ball: { x: B }, p: [mix(430, B, u), mix(452, OBEN, u) - 40 * Math.sin(Math.PI * u), 0], wie: ["steht", { arm: [130, 150], arm2: [-120, -150], bein1: [60, -20], bein2: [16, -50, -20] }] })); if (alt()) return; blase.hidden = true;
+  await lauf(1100, u => bild({ ball: { x: B, w: Math.sin(u * 22) * 4 }, p: [B, OBEN, Math.sin(u * 22) * 7], wie: WACKELT })); if (alt()) return;
+  const rollt = (a, b, ms) => lauf(ms, u => { const q = weich(u, 0, 1), x = mix(a, b, q); bild({ ball: { x, w: (x - B) / KR / GRAD }, p: [x, OBEN, Math.sin(u * 16) * 6], wie: WACKELT, lauf: u * ms / 55 + .1 }); });
   await rollt(B, 520, 1100); if (alt()) return; await rollt(520, 330, 1100); if (alt()) return;
-  await lauf(850, u => bild({ ball: { x: mix(330, 470, weich(u, 0, 1)), w: (mix(330, 470, weich(u, 0, 1)) - B) / KR / GRAD }, p: [mix(330, 170, u), mix(OBEN, 452, u * u) - 150 * Math.sin(Math.PI * u), -360 * u] })); if (alt()) return;
+  await lauf(850, u => bild({ ball: { x: mix(330, 470, weich(u, 0, 1)), w: (mix(330, 470, weich(u, 0, 1)) - B) / KR / GRAD }, p: [mix(330, 170, u), mix(OBEN, 452, u * u) - 150 * Math.sin(Math.PI * u), -360 * u], wie: "erschrickt" })); if (alt()) return;
   const wx = (470 - B) / KR / GRAD; await lauf(500, u => bild({ ...ENDE, ball: { x: 470, w: wx * (1 - weich(u, 0, 1)) }, p: [170, 452 - 14 * Math.sin(Math.PI * u), 0] })); if (alt()) return;
   sag("„Dem Ball ist es zu klein. Mir passt es.“"); await warte(2200); if (!alt()) fertig();
 }
@@ -304,4 +303,8 @@ schritte($("a-ende"), [{ frage: "Der Durchmesser ist 100 cm. Wie lang ist der Ra
   { nurHier: true, frage: "Der Radius ist 50 cm. Wie viel Leder braucht der ganze Riesenball?" + NUR_GANZ("Quadratzentimeter"), einheit: "cm²", ...mitPi(p => 4 * p * 2500), nach: () => {}, sonst: fast(31400, "O = 4 · π · r². Setz den Radius ein."), fehler: oFalsch(50), hilfen: ["O = 4 · π · r². Zuerst r²: 50 · 50 = 2500.", "4 · 3,14 · 2500 = 31400."] },
   { frage: "Der ganze Ball braucht ungefähr 31400 cm². Leder von zwei Kreisen ist schon darauf. Wie viel Leder fehlt am Ball noch?" + NUR_GANZ("Quadratzentimeter"), einheit: "cm²", ...mitPi(p => 2 * p * 2500), sonst: fast(15700, "Der ganze Ball braucht vier Kreise. Zwei davon sind schon darauf."), fehler: [{ wert: G50, tol: 30, text: "Das ist nur ein Kreis. Es fehlen noch zwei." }, { wert: 3 * G50, tol: 60, text: "Das sind drei Kreise. Zwei sind schon darauf, von insgesamt vier." }, { wert: 31400, tol: 60, text: "So viel braucht der ganze Ball. Zwei Kreise sind aber schon darauf." }, { wert: 31398, tol: 1, text: "Zwei Kreise sind nicht 2 cm². Jeder Kreis ist 3,14 · 2500 cm² groß." }].slice(0, 3), hilfen: ["Der ganze Ball braucht vier Kreise. Zwei sind darauf, also fehlt noch die Hälfte.", "31400 : 2 = 15700."], ok: "31400 : 2 = 15700." + taste(p => 2 * p * 2500, "cm²", 0) + " Es fehlen also noch einmal zwei Kreise. Zusammen sind sie etwa so groß wie eine Zimmertür.",
     dann: () => { $("ende-merke").hidden = false; bewegung($("x1"), 5500, riesen, 92); if (profAn) spricht($("blase-ende"), "„Jetzt ist er fertig. Warum kommt er näher?“"); } }]);
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachAntwort("a-o2", { satz: "„200 cm² Schale. Ich bin auf einem Stück ausgerutscht.“" });
+nachHilfe("a-h1", { seite: "links" });
+nachAntwort("zeilen-text", { gesicht: "verlegen", satz: "„In meinen Ball passt weniger Luft als in ein Glas. Er springt nicht gut.“" });
 starten();

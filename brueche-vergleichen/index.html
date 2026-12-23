@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brüche erweitern, kürzen und vergleichen, einfach erklärt</title>
+<meta name="description" content="Brüche verstehen, erweitern, kürzen und vergleichen: Streifen feiner schneiden, Teile zusammenfassen, gleiche Nenner finden. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/brueche-vergleichen/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Brüche vergleichen: Mehr Striche, mehr Benzin?">
+<meta property="og:description" content="Brüche verstehen, erweitern, kürzen und vergleichen: Streifen feiner schneiden, Teile zusammenfassen, gleiche Nenner finden. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/brueche-vergleichen/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/brueche-vergleichen.jpg?v=02402eab">
+<meta property="og:image:alt" content="Mehr Striche, mehr Benzin? Szene mit Professor Daumen aus der Lektion Erweitern, Kürzen, Vergleichen.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=6737abd16f">
+<link rel="stylesheet" href="../assets/brueche-vergleichen.css?v=952cb1551f">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Teile vom Ganzen","item":"https://mathe.herrseibert.de/teile/"},{"@type":"ListItem","position":3,"name":"Brüche vergleichen","item":"https://mathe.herrseibert.de/brueche-vergleichen/"}]}</script>
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Erweitern, Kürzen, Vergleichen","alternateName":"Mehr Striche, mehr Benzin?","description":"Brüche verstehen, erweitern, kürzen und vergleichen: Streifen feiner schneiden, Teile zusammenfassen, gleiche Nenner finden. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/brueche-vergleichen/","image":"https://mathe.herrseibert.de/assets/teilen/brueche-vergleichen.jpg?v=02402eab","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT45M","about":{"@type":"Thing","name":"Erweitern, Kürzen, Vergleichen"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 6","typicalAgeRange":"11-12"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../teile/">Teile vom Ganzen</a></li><li><a href="./" id="pfad-lektion">Brüche vergleichen</a></li><li aria-current="page" id="pfad-hier">Tank</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Tank" hidden>
+<article class="seite film" id="tank-1" data-aufgabe>
+<h1>Mehr Striche, mehr Benzin?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film hell" id="film-bild"></div>
+<svg id="k1" class="nur-stab hell" role="img" aria-label="Ein Auto mit einem Tank auf dem Heck. Rechts steht das Haus. Oben siehst du groß, wie voll der Tank beim Losfahren ist. Das Auto steht dort, wo das Benzin zu Ende ist."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Mehr Striche auf dem Tank, und trotzdem ist er leer.<strong>Hilf ihm nach Hause.</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Bis nach Hause brauchte er 3/4 vom Tank. Er hatte nur 2/4. Da malte er mehr Striche auf den Tank: Aus Vierteln wurden Achtel. Der Tank wurde trotzdem leer. Jetzt malt er Sechzehntel.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Füll den Tank so weit, dass das Benzin genau bis nach Hause reicht.</p>
+<label class="regler nur-stab"><span class="neben">Benzin beim Losfahren</span><input type="range" id="benzin" min="2" max="24" step="1" value="6"></label>
+<p class="meldung nur-stab" id="benzin-text" role="status"></p>
+<p class="nur-stab">Professor Daumen brauchte 3/4 vom Tank und hatte nur 2/4. Da hat er mehr Striche auf den Tank gemalt. Jetzt stand das Benzin bei 4/8, und 4 ist mehr als 3. Er kam trotzdem nicht nach Hause. Hier lernst du, warum.</p>
+</article>
+</section>
+<section data-titel="Brüche" hidden>
+<article class="seite" id="teil-1" data-aufgabe>
+<h2>Wo ist genau ein Viertel gefärbt?</h2>
+<div class="rahmen"><svg id="b1" role="img" aria-label="Drei gleich lange Streifen A, B und C. Jeder ist anders geteilt, in jedem ist ein Teil gefärbt."></svg></div>
+<p>Ein Viertel schreibst du als <strong>Bruch</strong>: 1/4. Das heißt: Das Ganze ist in 4 gleich große Teile geteilt. Eines davon ist gefärbt.</p>
+<div id="a-b1"></div>
+</article>
+<article class="seite" id="teil-2" data-aufgabe>
+<h2>Färbe 3/4 vom Streifen.</h2>
+<div class="rahmen"><svg id="b2" role="group" aria-label="Ein Streifen. Du kannst ihn teilen und seine Teile färben."></svg></div>
+<p class="kern">Stell ein, wie viele Teile der Streifen haben soll. Tipp dann im Bild auf die Teile, die du färben willst.</p>
+<div class="stufen"><button type="button" class="zahl" id="weniger" aria-label="ein Teil weniger">−</button><output id="anzahl"></output><button type="button" class="zahl" id="mehr" aria-label="ein Teil mehr">+</button><button type="button" class="haupt" id="b2-pruefen" data-symbol="check">Prüfen</button></div>
+<p>So liest du 3/4: Unten steht, in wie viele <strong class="t3">gleich große Teile</strong> du teilst. Oben steht, <strong class="t1">wie viele davon</strong> du färbst.</p>
+<p class="meldung" id="b2-text" role="status"></p>
+</article>
+<article class="seite" id="teil-3" data-aufgabe>
+<h2>Welcher Bruch ist gefärbt?</h2>
+<div class="rahmen"><svg id="b3" role="img" aria-label="Ein Kreis, in gleich große Teile geteilt. Alle Teile bis auf eines sind gefärbt."></svg></div>
+<p>Alle Teile vom Kreis sind gleich groß. Ein Bruch besteht aus zwei Zahlen:<br><strong class="t1">Zähler</strong> (oben): gefärbte Teile.<br><strong class="t3">Nenner</strong> (unten): alle Teile.</p>
+<div id="a-b3"></div>
+</article>
+<article class="seite" id="teil-4" data-aufgabe>
+<h2>Welcher Bruch vom Brett ist gefärbt?</h2>
+<div class="rahmen"><svg id="b4" role="img" aria-label="Ein Brett aus drei Stücken. Das linke ist halb so lang wie das Brett, die beiden rechten sind gleich lang. Das Stück ganz rechts ist gefärbt."></svg></div>
+<p>Ein Brett ist an zwei Stellen durchgesägt. Das linke Stück ist genau die Hälfte vom Brett. Die beiden rechten Stücke sind gleich lang.</p>
+<p>Schreib den Bruch wie beim Kreis. <strong class="t1">Zähler</strong> (oben): gefärbte Teile. <strong class="t3">Nenner</strong> (unten): alle Teile, wenn alle gleich groß sind.</p>
+<div id="a-b4"></div>
+</article>
+<article class="seite" id="strahl-1" data-aufgabe>
+<h2>Wo liegt 3/5 auf dem Zahlenstrahl?</h2>
+<div class="rahmen"><svg id="b5" role="group" aria-label="Ein Zahlenstrahl von 0 bis 1 mit gleich langen Abschnitten."></svg></div>
+<p>Auf dem Zahlenstrahl ist das Ganze die Strecke von 0 bis 1. Sie ist hier in gleich lange Abschnitte geteilt.</p>
+<p class="kern">Tipp auf die Stelle, an der 3/5 liegt. Zähl die Abschnitte ab 0.</p>
+<p class="meldung" id="b5-text" role="status"></p>
+</article>
+<article class="seite" id="menge-1" data-aufgabe>
+<h2>Wie viele Murmeln sind 3/4 von 20?</h2>
+<div class="rahmen"><svg id="b6" role="img" aria-label="20 Murmeln."></svg></div>
+<p>Auch mehrere Dinge zusammen können das Ganze sein. Hier sind es 20 Murmeln.</p>
+<div id="a-b6"></div>
+</article>
+<article class="seite" id="menge-2" data-aufgabe>
+<h2>Wie viele Minuten sind 3/4 Stunde?</h2>
+<div class="rahmen"><svg id="b7" role="img" aria-label="Eine Uhr. Einmal ganz herum ist eine Stunde, das sind 60 Minuten."></svg></div>
+<p>Das Ganze ist hier eine Stunde. Eine Stunde hat 60 Minuten.</p>
+<div id="a-b7"></div>
+</article>
+<article class="seite" id="ganzes-1" data-aufgabe>
+<h2>Mia und Tom essen je 1/2 von ihrer Tafel. Wer isst mehr?</h2>
+<div class="rahmen"><svg id="b8" role="img" aria-label="Zwei Tafeln Schokolade. Die von Mia hat 12 Stücke, die von Tom hat 24 Stücke."></svg></div>
+<p>Jeder hat eine eigene Tafel Schokolade. Die einzelnen Stücke sind bei beiden gleich groß.</p>
+<div id="a-b8"></div>
+</article>
+</section>
+<section data-titel="Erweitern" hidden>
+<article class="seite" id="erw-1" data-aufgabe>
+<h2>Schneide den Streifen feiner. Ändert sich die gefärbte Fläche?</h2>
+<div class="rahmen"><svg id="c1" role="img" aria-label="Ein Streifen, die linke Hälfte ist gefärbt. Mit dem Regler schneidest du jede Hälfte in gleich große Stücke."></svg></div>
+<p class="kern">Zieh am Regler und schau auf die gefärbte Fläche.</p>
+<label class="regler"><span class="neben" id="fein-text">noch nicht weiter geschnitten</span><input type="range" id="fein" min="1" max="6" step="1" value="1"></label>
+<div id="a-c1" hidden></div>
+</article>
+<article class="seite" id="erw-2" data-aufgabe>
+<h2>Wie viele Zwölftel sind 2/3?</h2>
+<div class="rahmen"><svg id="c2" role="img" aria-label="Ein Streifen mit drei gleich großen Teilen, zwei sind gefärbt."></svg></div>
+<p>Die Namen kommen von der Zahl der Teile. <strong>Drittel</strong>: Das Ganze hat 3 gleich große Teile. <strong>Achtel</strong>: Es hat 8. <strong>Zwölftel</strong>: Es hat 12.</p>
+<p>Dieser Streifen ist in Drittel geteilt. Du schneidest jedes Drittel weiter, immer gleich fein, bis der ganze Streifen aus Zwölfteln besteht.</p>
+<div id="a-c2"></div>
+</article>
+<article class="seite" id="erw-3">
+<h2>So steht es im Heft: erweitern</h2>
+<div class="rahmen"><svg id="c3" role="img" aria-label="Zwei gleich lange Streifen. Oben sind 3 von 5 Teilen gefärbt. Unten sollen es Zwanzigstel sein, ihre Zahl ist gesucht."></svg></div>
+<p>Eben hast du 2/3 in Zwölftel geschnitten. Du hast oben und unten mal 4 genommen: 2/3 = 8/12. Das heißt <strong>erweitern</strong>. Der Bruch bleibt gleich viel wert. So geht es immer:</p>
+<div class="merke"><p><span class="bruch"><i>a</i><i>b</i></span> = <span class="bruch"><i>a · n</i><i>b · n</i></span></p></div>
+<p>n ist die Zahl, mit der du malnimmst. Eben war n die 4.</p>
+<p>Hier soll 3/5 den Nenner 20 bekommen:</p>
+<div class="tafel" id="heft-c"></div>
+<div class="rahmen"><svg id="c3b" role="img" aria-label="Zwei gleich lange Streifen: 3 von 5 Teilen und 12 von 20 Stücken. Gefärbt ist gleich viel."></svg></div>
+</article>
+<article class="seite" id="erw-4" data-aufgabe>
+<h2>Ist 3/8 genauso viel wie 3/4?</h2>
+<div class="rahmen"><svg id="c4" role="img" aria-label="Zwei gleich lange Streifen. Oben sind drei Viertel gefärbt. Unten sollst du dir drei Achtel vorstellen."></svg></div>
+<p>Ben soll 3/4 erweitern, mit der Zahl 2. Er schreibt: 3/8. Beide Streifen im Bild sind gleich lang.</p>
+<div id="a-c4"></div>
+</article>
+</section>
+<section data-titel="Kürzen" hidden>
+<article class="seite" id="kurz-1" data-aufgabe>
+<h2>Wie heißt 6/8 mit großen Teilen?</h2>
+<div class="rahmen"><svg id="d1" role="img" aria-label="Ein Streifen mit 8 gleich großen kleinen Stücken, 6 sind gefärbt."></svg></div>
+<p>Jetzt geht es andersherum: Immer 2 kleine Stücke, die nebeneinander liegen, werden zu einem großen Teil.</p>
+<div id="a-d1"></div>
+</article>
+<article class="seite" id="kurz-2">
+<h2>So steht es im Heft: kürzen</h2>
+<div class="rahmen"><svg id="d2" role="img" aria-label="Zwei gleich lange Streifen. Oben sind 24 von 36 Stücken gefärbt. Gesucht ist derselbe Bruch, so weit wie möglich gekürzt."></svg></div>
+<p>Eben hast du aus 6/8 größere Teile gemacht. Du hast oben und unten durch 2 geteilt: 6/8 = 3/4. Das heißt <strong>kürzen</strong>. Der Bruch bleibt gleich viel wert. So geht es immer:</p>
+<div class="merke"><p><span class="bruch"><i>a</i><i>b</i></span> = <span class="bruch"><i>a : n</i><i>b : n</i></span></p></div>
+<p>n ist die Zahl, durch die du teilst. Beides muss ohne Rest aufgehen. Eben war n die 2.</p>
+<p>Hier wird 24/36 so weit wie möglich gekürzt:</p>
+<div class="tafel" id="heft-d"></div>
+<div class="rahmen"><svg id="d2b" role="img" aria-label="Zwei gleich lange Streifen: 24 von 36 Stücken und 2 von 3 Teilen. Gefärbt ist gleich viel."></svg></div>
+<p class="neben">Wenn du gleich siehst, dass 24 und 36 durch 12 gehen, reicht ein einziger Schritt.</p>
+</article>
+<article class="seite" id="kurz-3" data-aufgabe>
+<h2>Kürze 30/42 so weit wie möglich.</h2>
+<div class="rahmen"><svg id="d3" role="img" aria-label="Ein Streifen mit 42 gleich großen Stücken, 30 sind gefärbt."></svg></div>
+<p>Teile Zähler und Nenner durch dieselbe Zahl. Das darfst du mehrmals machen, am besten auf einem Blatt. Fertig bist du, wenn du beide Zahlen nur noch durch 1 teilen kannst.</p>
+<div id="a-d3"></div>
+</article>
+</section>
+<section data-titel="Vergleichen" hidden>
+<article class="seite" id="vgl-1" data-aufgabe>
+<h2>Was ist mehr: 1/4 oder 1/8?</h2>
+<div class="rahmen"><svg id="e1b" class="hell" role="img" aria-label="Zwei gleich große Baguettes, noch nicht geschnitten. Am oberen steht ein Viertel, am unteren ein Achtel."></svg></div>
+<p>Zwei Baguettes sind genau gleich groß. Vom oberen bekommst du 1/4, vom unteren 1/8.</p>
+<div id="a-e1b"></div>
+</article>
+<article class="seite" id="vgl-2" data-aufgabe>
+<h2>Welcher Bruch ist größer?</h2>
+<div class="rahmen"><svg id="e2b" role="img" aria-label="Zwei gleich lange Streifen für die beiden Brüche, die du gerade vergleichst."></svg></div>
+<p>Beide Streifen im Bild sind gleich lang.</p>
+<p class="kern">Tipp den größeren Bruch an.</p>
+<ol class="reihen" id="reihen"></ol>
+<p class="meldung" id="reihen-text" role="status"></p>
+</article>
+<article class="seite" id="vgl-3" data-aufgabe>
+<h2>Was ist mehr: 2/3 oder 3/4?</h2>
+<div class="rahmen"><svg id="e3b" role="img" aria-label="Zwei gleich lange Streifen. Der obere ist in Drittel geteilt, der untere in Viertel. Oben sind zwei Drittel gefärbt, unten drei Viertel."></svg></div>
+<p>Beide Streifen sind gleich lang. Drittel und Viertel sind aber verschieden große Teile. Darum schneidest du beide Streifen weiter, bis alle Stücke gleich groß sind. Hier geht das mit Zwölfteln: Die 12 kommt in der Dreierreihe und in der Viererreihe vor.</p>
+<div id="a-e3b"></div>
+</article>
+<article class="seite" id="vgl-4">
+<h2>So steht es im Heft: Brüche vergleichen</h2>
+<div class="rahmen"><svg id="e4b" role="img" aria-label="Zwei gleich lange Streifen. Oben sind fünf Sechstel gefärbt, unten sieben Neuntel. Oben ist etwas mehr gefärbt."></svg></div>
+<p>Was ist mehr: 5/6 oder 7/9?</p>
+<div class="tafel" id="heft-e"></div>
+<p class="neben">Du findest keine passende Zahl? Nimm die beiden Nenner mal: 6 · 9 = 54. Das geht immer, die Zahlen werden nur größer.</p>
+</article>
+<article class="seite" id="vgl-5" data-aufgabe>
+<h2>Welcher Schraubenschlüssel ist der nächstgrößere?</h2>
+<div class="rahmen"><svg id="e5b" class="hell" role="img" aria-label="Vier Schraubenschlüssel mit verschieden weiten Öffnungen. Auf dreien steht 1/2, 5/16 und 7/16. Daneben liegt der Schlüssel mit 3/8, er ist zu eng."></svg></div>
+<p>Zoll ist ein Längenmaß. Auf manchen Schraubenschlüsseln steht damit, wie weit die Öffnung ist. Der Schlüssel mit 3/8 Zoll ist ein bisschen zu eng für deine Schraube. Such den kleinsten, der größer ist als 3/8.</p>
+<div id="a-e5b"></div>
+</article>
+</section>
+<section data-titel="Mehr als 1" hidden>
+<article class="seite" id="mehr-1" data-aufgabe>
+<h2>Wie viele volle Bleche sind 11/4?</h2>
+<div class="rahmen"><svg id="f1b" class="hell" role="img" aria-label="11 gleich große Stücke Kuchen. Vier davon füllen ein Blech."></svg></div>
+<p>Auf ein Kuchenblech passen genau 4 gleich große Stücke. Ein Stück ist also 1/4 Blech. Auf dem Tisch liegen 11 Stücke, das sind 11/4 Blech.</p>
+<div id="a-f1b"></div>
+</article>
+<article class="seite" id="mehr-2" data-aufgabe>
+<h2>Wie viele Drittel sind 2_1/3?</h2>
+<div class="rahmen"><svg id="f2b" role="img" aria-label="Ein Zahlenstrahl von 0 bis 3. Eine Stelle kurz hinter der 2 ist markiert: zwei ein Drittel."></svg></div>
+<p>2_1/3 ist eine <strong>gemischte Zahl</strong>. Sie bedeutet 2 + 1/3. Du liest sie: zwei ein Drittel. Auf dem Zahlenstrahl ist jedes Ganze in Drittel geteilt.</p>
+<div id="a-f2b"></div>
+</article>
+</section>
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="g1" class="hell" role="img" aria-label="Eine Regentonne mit 9 gleich hohen Abschnitten. Sie soll zu zwei Dritteln voll werden."></svg></div>
+<p>Der Professor will seine Regentonne zu 2/3 füllen. Auf der Tonne sind Striche. Sie teilen die Tonne in 9 gleich hohe Abschnitte. Der Boden zählt nicht mit, er ist 0. Er rechnet aus, bis zu welchem Strich das Wasser stehen muss.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Bis zu welchem Strich gehört das Wasser wirklich?</h2>
+<div class="rahmen"><svg id="g2" class="hell" role="img" aria-label="Eine Regentonne mit 9 gleich hohen Abschnitten. Sie soll zu zwei Dritteln voll werden."></svg></div>
+<p>Die Tonne hat 9 gleich hohe Abschnitte. Der Boden zählt nicht mit, er ist 0. Sie soll zu 2/3 voll werden. Der Professor hat zu Zähler und Nenner 6 dazugezählt und kam auf 8/9. Das ist zu viel. Rechne du es richtig.</p>
+<div id="a-g2"></div>
+</article>
+</section>
+<section data-titel="Fahrt" hidden>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Wie viel Benzin fehlt bis nach Hause?</h2>
+<div class="rahmen"><svg id="h1b" class="hell" role="img" aria-label="Das Auto steht an der Tankstelle. Der Tank hat 8 gleich große Teile, 4 davon sind voll. Bis nach Hause braucht es drei Viertel vom Tank."></svg></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p>Professor Daumen fährt nach Hause. Für den Weg braucht er 3/4 vom Tank. Auf seinem Tank sind Striche für Achtel. Gerade sind 4/8 voll.</p>
+<div id="a-h1b"></div>
+<div id="ende-merke" hidden><p>Aus 2/4 hat der Professor mit seinen Strichen 4/8 gemacht. Mehr Striche, aber nicht mehr Benzin: Beides ist die Hälfte, 1/2.</p>
+<p class="kern">Erweitern: <span class="bruch"><i>a</i><i>b</i></span> = <span class="bruch"><i>a · n</i><i>b · n</i></span><br>Kürzen: <span class="bruch"><i>a</i><i>b</i></span> = <span class="bruch"><i>a : n</i><i>b : n</i></span></p>
+<p>Dabei ändern sich nur die Stücke, nicht die Menge. Zum Vergleichen machst du die Nenner gleich.</p></div>
+<!-- weiter --><p><strong>Darauf baut auf:</strong> <a href="../wahrscheinlichkeit/">Wahrscheinlichkeit</a></p><!-- /weiter -->
+<p class="neben"><a href="../teile/">Zurück zu Teile vom Ganzen</a></p>
+</article>
+</section>
+
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=d8f5d74f94"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=19cbcdf11b"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/brueche-vergleichen.js?v=637350398c"></script>
+</body>
+</html>

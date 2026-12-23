@@ -108,7 +108,7 @@ function rasen(svg, { bahnen = 0, text = {}, kasten = false, rest = 0, ergebnis 
   return { add, P };
 }
 const spricht = (blase, t) => { blase.innerHTML = `<small>Professor Daumen:</small> ${t}`; blase.hidden = false; };
-const profBei = (g, x, y, sx, w = 0, gr = 1.5) => { const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${y}) rotate(${w}) scale(${gr * sx} ${gr})` }); p.innerHTML = PROF; g.append(p); return p; };
+const profBei = (g, x, y, sx, w = 0, gr = 1.5, wie = "steht") => { const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${y}) rotate(${w}) scale(${gr * sx} ${gr})` }); p.innerHTML = profBild(wie); g.append(p); return p; };
 /* Film, Bild 1: Der Professor steht neben der Tafel mit seiner Skizze. mess: so viel von der schrägen Kante ist schon gemessen */
 function skizze(svg, { mess = 1, rechnung = false }) {
   svg.setAttribute("viewBox", "0 0 720 470"); svg.replaceChildren(); const add = e => (svg.append(e), e), P = ([x, y]) => [70 + x * 33, 250 - y * 33];
@@ -118,7 +118,7 @@ function skizze(svg, { mess = 1, rechnung = false }) {
   flaeche(add, BEET.map(P), ERDE, .8, "#6d4c31", 4); mass(add, P([0, 0]), P([12, 0]), "12 m", [0, 16], "t-gross", BLAU);
   if (mess) { const a = P([0, 0]), b = P([3 * mess, 4 * mess]); kante(add, a, b, "#24221f", 7); if (mess === 1) neben(add, a, P([3, 4]), "5 m", P([5, 0]), "", 20); }
   if (rechnung) add(schrift(P([6, 1.9]), "12 · 5 = 60"));
-  profBei(svg, 610, 436, 1);
+  profBei(svg, 610, 436, 1, 0, 1.5, mess === undefined || mess === null ? "steht" : ["steht", { arm: [100, 112] }]);
 }
 /* Film, Bild 2: von der Seite. Der Rasen kommt von der Rolle. x: wo der Professor steht. Fläche bis 640, dann Kies, Teich von 900 bis 1300. */
 const TEICH = { m: 1100, r: 200, y: 392 }, BODEN = 380;
@@ -134,8 +134,7 @@ function rollen(svg, x, { sinkt = 0, ente = 0, spritz = 0, plan = false } = {}) 
   const male = teil => { if (teil.length < 2) return; add(el("polyline", { points: punkte(teil), fill: "none", stroke: GRAS, "stroke-width": 15 })); for (let i = 0; i < teil.length; i += 2) add(linie([teil[i][0], teil[i][1] - 6], [teil[i][0] + 3, teil[i][1] - 15], { stroke: GRASD, "stroke-width": 3 })); };
   if (sinkt) { male(bahn.filter(p => p[0] < x - 60)); male(bahn.filter(p => p[0] > x + 60)); } else male(bahn);
   const id = "teich-kante"; const c = el("clipPath", { id }); c.append(el("path", { d: `M-100-100H1700V${TEICH.y}H${TEICH.m + TEICH.r}A${TEICH.r} 26 0 0 1 ${TEICH.m - TEICH.r} ${TEICH.y}H-100Z` })); add(c);
-  const g = add(el("g", sinkt ? { "clip-path": `url(#${id})` } : {})), er = profBei(g, x, BODEN + 2 + (sinkt ? 112 * sinkt : tief(x)), -1, sinkt ? 0 : Math.sin(x / 18) * 2); if (ente) er.querySelector(".ente").setAttribute("opacity", 1);
-  if (!sinkt && x > 0) { const s = Math.sin(x / 16) * 14; er.querySelector(".bein1").setAttribute("transform", `rotate(${s} 0 -42)`); er.querySelector(".bein2").setAttribute("transform", `rotate(${-s} 0 -42)`); }
+  const g = add(el("g", sinkt ? { "clip-path": `url(#${id})` } : {})), er = profBei(g, x, BODEN + 2 + (sinkt ? 112 * sinkt : tief(x)), -1, sinkt ? 0 : Math.sin(x / 18) * 2, 1.5, sinkt ? (sinkt < 1 ? "erschrickt" : ["steht", { gesicht: "verlegen" }]) : ["steht", { arm: [72, 88], arm2: [60, 86, 1.25], ...(x % 100 ? { schritt: x / 16 } : {}) }]); if (ente) er.querySelector(".ente").setAttribute("opacity", 1);
   const rx = sinkt ? 1330 : rand, ry = BODEN - 10 - R + (sinkt ? 0 : tief(rand)); add(el("circle", { cx: rx, cy: ry, r: R, fill: ERDE, stroke: GRAS, "stroke-width": 12 }));
   for (let r = R - 16, i = 0; r > 6; r -= 13, i++) add(el("circle", { cx: rx + (i % 2 ? 2 : -2), cy: ry, r, fill: "none", stroke: GRAS, "stroke-width": 5 }));
   if (spritz) for (const [a, b, r] of [[-110, 60, 9], [-70, 120, 8], [-20, 160, 10], [40, 150, 8], [85, 110, 10], [120, 50, 8]]) add(el("circle", { cx: x + a * spritz, cy: BODEN - b * Math.sin(Math.PI * spritz), r, fill: "#4a9ad0" }));
@@ -469,7 +468,7 @@ function wohnzimmer() {
   add(el("rect", { x: 70, y: 40, width: 150, height: 120, fill: "#cdeafc", stroke: "#8a6a3e", "stroke-width": 9 })); add(el("rect", { x: 138, y: 128, width: 12, height: 22, fill: "#7a4b2a" })); add(el("path", { d: "M104 132L144 66L184 132Z", fill: "#2f7d46" }));
   add(el("rect", { x: 40, y: 205, width: 270, height: 95, rx: 22, fill: "#8a1660" })); add(el("rect", { x: 30, y: 260, width: 290, height: 72, rx: 16, fill: "#a52a78" })); for (const x of [22, 292]) add(el("rect", { x, y: 238, width: 36, height: 94, rx: 14, fill: "#74104f" }));
   for (const x of [48, 292]) add(el("rect", { x, y: 328, width: 12, height: 22, fill: "#5a3a20" }));
-  const p = profBei(svg, 590, 408, 1, 0, 1.75); p.querySelector(".ente").setAttribute("opacity", 1);
+  const p = profBei(svg, 590, 408, 1, 0, 1.75, ["steht", { arm: [107, 107], hand: "faust", gesicht: "stolz" }]); p.querySelector(".ente").setAttribute("opacity", 1);
   add(weg("M508 206q-20-30-46 0", { stroke: "#1259a8", "stroke-width": 8 })); add(el("path", { d: "M452 206H512L506 258H458Z", fill: "#3f86c9", stroke: "#1259a8", "stroke-width": 4 })); add(weg("M456 240L416 214", { stroke: "#1259a8", "stroke-width": 11 })); add(weg("M408 226L424 204", { stroke: "#1259a8", "stroke-width": 8 }));
   for (const [x, y] of [[404, 238], [396, 262], [408, 278], [388, 300], [402, 318], [380, 336]]) { const d = add(el("circle", { cx: x, cy: y, r: 5, fill: "#4a9ad0" })); if (!ruhig) d.animate([{ transform: "translateY(-12px)", opacity: 1 }, { transform: "translateY(26px)", opacity: .2 }], { duration: 700, iterations: 14 }); }
   spricht($("blase-ende"), fest("„Der Rest liegt im Wohnzimmer. 6 m mal 4 m, das hat genau gepasst.“"));
@@ -478,4 +477,8 @@ frag($("a-ende"), { frage: "Wie viel Rasen braucht er wirklich?", einheit: "m²"
   dann: () => { $("ende-merke").hidden = false; wohnzimmer(); bewegung($("x1"), 3800, t => rasen($("x1"), { text: XT, bahnen: 4 * Math.min(Math.max((t - 400) / 2800, 0), 1), ergebnis: t > 3300 ? "36 m²" : null })); },
   fehler: [{ wert: 60, text: "60 m² hat der Professor ausgerechnet, mit der schrägen Kante. Die Fläche ist ein Trapez. Welche Höhe hat sie?" }, { wert: 72, text: "Das ist doppelt so viel, wie es sein soll. Hast du das Halbieren vergessen?" }, { wert: 48, text: "Du hast 12 · 4 gerechnet. Oben ist die Fläche aber nur 6 m lang." }, { wert: 24, text: "Du hast 6 · 4 gerechnet. Unten ist die Fläche aber 12 m lang." }, { wert: 45, text: "Du hast mit der schrägen Kante gerechnet. Die Höhe steht im rechten Winkel zu den parallelen Seiten." }, { wert: 18, text: "18 m sind beide parallelen Seiten zusammen. Jetzt mal die Höhe und durch 2." }],
   sonst: "Welche Figur ist das? Welche zwei Seiten sind parallel?", hilfen: ["Die Fläche ist ein Trapez: a = 12 m, c = 6 m, h = 4 m. Die 5 m brauchst du nicht.", "12 + 6 = 18. Und 18 · 4 = 72.", "Davon die Hälfte: 72 : 2 = 36."] });
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachAntwort("a-p5", { satz: "„Die 5 m brauche ich nicht? Dabei war das Messen dort am schwersten.“" });
+nachHilfe("a-d5", { seite: "links" });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„8 m² zu viel. Zum Glück war es diesmal kein Rasen.“" });
 starten();

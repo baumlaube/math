@@ -137,7 +137,7 @@ const HELL = "#9df29d", BLAU = "#a9d3ff", WEISS = "#fff", BODEN = 432, PX = 366;
 const wirr = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
 const PLATZ = [...Array(58)].map((_, i) => { const r = (wirr(i) + wirr(i + 100)) / 2, x = 120 + r * 330, h = Math.max(0, 1 - Math.abs(x - 285) / 175) * Math.sqrt(i / 58) * 84; return [x, BODEN + 16 - h + wirr(i + 200) * 14, wirr(i + 300) * 70 - 35]; });
 const blatt = (add, x, y, w, k = 1) => { const g = add(el("g", { transform: `translate(${x} ${y}) rotate(${w}) scale(${k})` })); g.innerHTML = '<rect x="-24" y="-17" width="48" height="34" fill="#fff" stroke="#7d776b" stroke-width="2"/><path d="M-16 -8H14M-16 0H16M-16 8H4" stroke="#9aa0ab" stroke-width="3"/>'; };
-function kopierer(svg, { n = 0, karte = false, zeilen = [], flug = [], gesicht = false, kipp = 0, hoch = 0 } = {}) {
+function kopierer(svg, { n = 0, karte = false, zeilen = [], flug = [], gesicht = false, kipp = 0, hoch = 0, wie } = {}) {
   svg.classList.add("hell"); const add = leeren(svg, 540), txt = (p, t, f, px = 32, a = "start") => { const e = add(gross(p, t, "", a, px)); e.style.fill = f; e.style.stroke = "none"; return e; };
   add(rechteck(0, 0, 720, BODEN, { fill: "#f3e9d2" })); add(rechteck(0, BODEN, 720, 540 - BODEN, { fill: "#b9a68a" })); add(rechteck(0, BODEN - 10, 720, 10, { fill: "#d9c7a5" }));
   const tafel = (y, h, f, an, zz) => { add(rechteck(12, y, 336, h, { rx: 10, fill: an ? "#ffe9a8" : "#fff", stroke: f, "stroke-width": an ? 9 : 5 })); zz.forEach((t, i) => txt([28, y + 28 + i * 38], t, i ? "#24221f" : f, i ? 32 : 34)); };
@@ -148,7 +148,7 @@ function kopierer(svg, { n = 0, karte = false, zeilen = [], flug = [], gesicht =
   add(rechteck(456, 296, 250, 140, { rx: 8, fill: "#8d95a3" })); add(rechteck(446, 278, 266, 24, { rx: 8, fill: "#5d6470" })); add(rechteck(500, 340, 176, 32, { rx: 4, fill: "#a9b0bc" })); add(rechteck(500, 384, 176, 32, { rx: 4, fill: "#a9b0bc" }));
   add(rechteck(434, 330, 30, 9, { fill: "#3d4a63" })); add(el("circle", { cx: 456, cy: 290, r: 9, fill: "#d6402b" }));
   PLATZ.slice(0, n).forEach((p, i) => { if (i % 2) blatt(add, ...p); });
-  const p = add(el("g", { class: "prof-figur", "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${PX} ${BODEN + 6 - hoch}) rotate(${kipp}) scale(-1.2 1.2)` })); p.innerHTML = PROF;
+  const p = add(el("g", { class: "prof-figur", "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${PX} ${BODEN + 6 - hoch}) rotate(${kipp}) scale(-1.2 1.2)` })); p.innerHTML = profBild(wie || (gesicht ? ["steht", { arm: [60, 100], arm2: [40, 90] }] : flug.length ? ["steht", { arm: [78, 96], arm2: [66, 92], gesicht: kipp ? "erschrocken" : "freundlich" }] : "steht"));
   if (gesicht) { const g = el("g"); p.append(g); blatt(e => (g.append(e), e), -8, -112, 14, .95); }
   PLATZ.slice(0, n).forEach((p, i) => { if (!(i % 2)) blatt(add, ...p); });
   flug.forEach((u, i) => { const [zx, zy, w] = PLATZ[(n + i) % 58]; blatt(add, 440 + (zx - 440) * u, 334 + (zy - 334) * u - 420 * u * (1 - u), w + 300 * u * (i % 2 ? 1 : -1)); });
@@ -164,7 +164,7 @@ async function szeneKopierer(ziel, blase, fertig = () => {}) {
   kopierer(svg, { zeilen: [["0 Kopien"]] }); sag("„5 Kopien, bitte.“"); await warte(1800); if (alt()) return;
   kopierer(svg, { karte: true, zeilen: [["0 Kopien"]] }); sag("„3 Cent sind weniger als 10 Cent. Also mit Karte!“"); await warte(2900); if (alt()) return;
   await druckt(svg, 0, 5, 1500, alt); if (alt()) return;
-  kopierer(svg, { n: 5, karte: true, zeilen: fuenf }); sag("„4,15 €? Ohne Karte wären es 50 Cent!“"); await warte(3000); if (alt()) return;
+  kopierer(svg, { n: 5, karte: true, zeilen: fuenf, wie: ["steht", { gesicht: "erschrocken" }] }); sag("„4,15 €? Ohne Karte wären es 50 Cent!“"); await warte(3000); if (alt()) return;
   sag("„Dann kopiere ich weiter, bis sich die Karte lohnt.“"); await warte(2300); if (alt()) return;
   await druckt(svg, 5, 40, 4600, alt, n => ({ gesicht: n > 24 })); if (alt()) return;
   kopierer(svg, { n: 40, karte: true, gesicht: true, zeilen: [["40 Kopien"]] }); sag(schluss); await warte(2000); if (!alt()) fertig();
@@ -430,16 +430,20 @@ async function lohntSich() {
   const n = ++endLauf, alt = () => n !== endLauf || !$("sz").getBoundingClientRect().height, sag = t => { $("blase-ende").textContent = t; $("blase-ende").hidden = !t; }, r = $("sz").closest(".rahmen"), schluss = "„6 Cent gespart!“", z = k => [[`${k} Kopien`], [`mit: ${eur(rund(4 + .03 * k))}`, HELL], [`ohne: ${eur(rund(.1 * k))}`, BLAU]];
   $("ende-titel").textContent = "Die Karte hat sich gelohnt."; $("ende-lage").hidden = true; $("ende-rest").hidden = false; r.classList.add("klebt"); $("sz").setAttribute("aria-label", "Der Kopierer druckt weiter bis 58 Kopien. Mit Karte kostet das 5,74 Euro, ohne Karte wären es 5,80 Euro. Der Professor steht im Papier und freut sich.");
   if (!ruhig && !r.querySelector(".ecke")) { r.insertAdjacentHTML("beforeend", `<div class="ecke"><button type="button" class="rund" aria-label="Noch mal ansehen" title="Noch mal ansehen">${symbol("arrow-clockwise")}</button></div>`); r.querySelector(".ecke button").onclick = lohntSich; }
-  if (ruhig) { SZ({ n: 58, zeilen: z(58) }); return sag(schluss); }
+  if (ruhig) { SZ({ n: 58, wie: "stolz", zeilen: z(58) }); return sag(schluss); }
   sag(""); SZ({ zeilen: z(40) }); await warte(1200); if (alt()) return;
   await druckt($("sz"), 40, 57, 3600, alt, k => ({ zeilen: z(k), gesicht: k > 48 })); if (alt()) return;
   SZ({ n: 57, gesicht: true, zeilen: z(57) }); sag("„Bei 57 fehlt noch 1 Cent!“"); await warte(2200); if (alt()) return; sag("");
   await druckt($("sz"), 57, 58, 900, alt, k => ({ zeilen: z(k), gesicht: true })); if (alt()) return;
-  await verlauf(1500, u => SZ({ n: 58, zeilen: z(58), hoch: 26 * Math.abs(Math.sin(u * 3 * Math.PI)) * (1 - u) }), alt); if (alt()) return; SZ({ n: 58, zeilen: z(58) }); sag(schluss);
+  await verlauf(1500, u => SZ({ n: 58, wie: "stolz", zeilen: z(58), hoch: 26 * Math.abs(Math.sin(u * 3 * Math.PI)) * (1 - u) }), alt); if (alt()) return; SZ({ n: 58, wie: "stolz", zeilen: z(58) }); sag(schluss);
 }
 kette($("a-ende"), [
   { frage: "x ist die Zahl der Kopien, y der Preis in Cent. Welche Gleichungen passen?", hilfen: ["Rechne alles in Cent: 4 € sind 400 Cent.", "Ohne Karte gibt es keinen Startbetrag: 10 Cent mal x.", "Mit Karte: 3 Cent mal x, dazu einmal 400 Cent."], antworten: [
     ["ohne: y = 10x, mit: y = 3x + 4", false, "4 sind Euro, 3 sind Cent. Die 4 € musst du auch in Cent schreiben."], ["ohne: y = 10x, mit: y = 400x + 3", false, "Dann würde er für jede Kopie eine neue Karte kaufen."], ["ohne: y = 10x, mit: y = 3x + 400", true, "Jede Kopie kostet ohne Karte 10 Cent. Mit Karte sind es 3 Cent, dazu einmal 400 Cent."], ["ohne: y = 10x, mit: y = 3x", false, "Hier fehlt der Preis für die Karte."]] },
   ein({ frage: "Setz gleich: 10x = 3x + 400. Wie groß ist x? Runde auf eine Stelle nach dem Komma, noch nicht auf ganze Kopien.", vor: "x ≈", wert: 57.1, tol: .06, auch: 58, ok: "Auf beiden Seiten 3x weg: 7x = 400. Also x = 400 : 7 ≈ 57,1.", fehler: [{ wert: 400 / 13, tol: .1, text: "Du hast 10x und 3x zusammengezählt. Zieh auf beiden Seiten 3x ab." }, { wert: 40, text: "Bei 40 Kopien kosten die Kopien ohne Karte so viel wie die Karte allein. Mit Karte kommen aber noch 3 Cent pro Kopie dazu." }, { wert: 400, text: "7x = 400 stimmt. Teile noch durch 7." }, { wert: 57, tol: .03, text: "Fast. Runde auf eine Stelle nach dem Komma." }, { wert: 400 / 3, tol: .1, text: "Zieh zuerst auf beiden Seiten 3x ab. Dann steht links 7x." }], sonst: "Zieh auf beiden Seiten 3x ab. Teile dann.", hilfen: ["Auf beiden Seiten 3x weg: 7x = 400.", "400 : 7 = 57,14…, gerundet 57,1."] }),
   ein({ frage: "Bei welcher Kopienzahl insgesamt lohnt sich die Karte zum ersten Mal?", einheit: "Kopien", wert: 58, ok: "57 Kopien: mit Karte 5,71 €, ohne 5,70 €. 58 Kopien: mit Karte 5,74 €, ohne 5,80 €.", fehler: [{ wert: 57, text: "57 liegt noch vor 57,1. Mit Karte: 57 · 3 + 400 = 571 Cent. Ohne: 570 Cent." }, { wert: 57.1, tol: .06, text: "Es gibt nur ganze Kopien. Welche ganze Zahl kommt danach?" }, { wert: 18, text: "18 Kopien fehlen ihm noch. Gefragt ist, wie viele es insgesamt sind." }, { wert: 59, text: "Bei 59 ist die Karte günstiger. Aber gilt das vorher auch schon?" }], sonst: "Welche ganze Zahl kommt gleich nach 57,1?", hilfen: ["Vor 57,1 ist die Karte noch teurer, danach günstiger.", "Die erste ganze Zahl nach 57,1 ist 58."], dann: lohntSich })]);
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachAntwort("a-film", { satz: "„Noch nicht gelohnt. Aber Schmierpapier habe ich jetzt genug.“" });
+nachHilfe("a-einholen", { seite: "links" });
+nachAntwort("a-erwisch", { gesicht: "verlegen" });
 starten();

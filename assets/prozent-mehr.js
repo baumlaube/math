@@ -163,7 +163,7 @@ const faktorHilfe = p => ["Der alte Preis ist 100 %.", p > 0 ? `${p} % kommen da
 
 /* ---------- Der Laden ---------- */
 const NAME = "Professor Daumen verkauft einen Globus. Über ihm hängt das Preisschild: 50 €.";
-const KOPF = PROF.slice(PROF.indexOf('<g class="kopf">'), PROF.lastIndexOf("</g></g>"));
+const ERSCHRICKT = profBild(["steht", { gesicht: "erschrocken" }]), KOPF = ERSCHRICKT.slice(ERSCHRICKT.indexOf('<g class="kopf">'), ERSCHRICKT.lastIndexOf("</g></g>"));
 function laden(svg, { sag = "", schild = true } = {}) {
   svg.classList.add("laden"); svg.setAttribute("viewBox", "0 -60 720 460"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", sag); svg.replaceChildren();
   const add = e => (svg.append(e), e), g = (html, a = {}) => { const e = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", ...a }); e.innerHTML = html; return add(e); };
@@ -172,7 +172,7 @@ function laden(svg, { sag = "", schild = true } = {}) {
   const globus = g(`<path d="M122 250H172M147 250V234M147 234A60 60 0 0 0 196 140" fill="none" stroke="#5f3f20" stroke-width="7"/><circle cx="147" cy="177" r="46" fill="#4a9ad0" stroke="#2b5f86" stroke-width="3"/><path d="M118 152Q132 138 146 146Q150 162 138 172Q134 190 126 182Q112 170 118 152ZM158 160Q176 152 184 168Q186 190 170 202Q158 190 160 178Z" fill="#6fae52"/>`);
   const kunde = g(`<path d="M-8-46V-4M8-46V-4" stroke="#39424f" stroke-width="12"/><path d="M-17-94Q0-102 17-94L20-40H-20Z" fill="#2f7f6d"/><path d="M-12-86L-30-58" stroke="#2f7f6d" stroke-width="10"/><circle cy="-116" r="18" fill="#c98f63"/><path d="M-18-120Q-14-142 6-138Q22-132 18-112Q10-126-18-120Z" fill="#2a1d14"/><circle cx="-9" cy="-115" r="2.5" fill="#222"/>`);
   kunde.style.opacity = 0;
-  const p = g(PROF); p.style.transform = ort(395, 372);
+  const p = g(profBild("steht")); p.style.transform = ort(395, 372);
   const s = g(schild ? `<g class="seil" stroke="#a5814f" stroke-width="4"><path d="M-80-50V-600M80-50V-600"/></g><rect x="-105" y="-50" width="210" height="112" rx="6" fill="#fff" stroke="#24221f" stroke-width="4"/>
     <g class="zahl"><text y="-4" text-anchor="middle" dominant-baseline="middle" style="font-size:52px;font-weight:800;fill:#b84a00">50 €</text></g>
     <g class="loch" opacity="0"><path d="M-34-22L-20-34L-6-28L8-38L22-28L36-22L30-4L38 10L22 18L6 28L-10 20L-28 24L-32 8L-40-4Z" fill="#8a6a3e" stroke="#24221f" stroke-width="3"/></g>
@@ -190,11 +190,11 @@ async function szeneLaden(ziel, blase, fertig = () => {}) {
   if (ruhig) { z.an(".rauf"); z.an(".runter"); z.steckt(); sag(STECKT); return fertig(); }
   const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), sanft = u => u * u * (3 - 2 * u);
   sag("„Der Globus kostet 50 €. Das ist zu wenig.“"); await warte(2300); if (alt()) return;
-  z.an(".rauf"); sag("„20 % teurer! Hoch mit dem Preis.“");
+  z.an(".rauf"); profHaltung(z.p, ["steht", { arm: [158, 176, 1.72] }]); sag("„20 % teurer! Hoch mit dem Preis.“");
   await zeit(1300, u => { z.hoch(105 - 22 * sanft(u)); z.p.style.transform = ort(395, 372 - Math.abs(Math.sin(u * 9)) * 7); }); if (alt()) return; await warte(800); if (alt()) return;
-  z.kunde.style.opacity = 1; const geh = (von, bis, ms, dreh) => zeit(ms, u => { z.kunde.style.transform = `translate(${von + (bis - von) * u}px,${372 - Math.abs(Math.sin(u * 14)) * 5}px) scale(${dreh},1)`; });
+  profHaltung(z.p, "steht"); z.kunde.style.opacity = 1; const geh = (von, bis, ms, dreh) => zeit(ms, u => { z.kunde.style.transform = `translate(${von + (bis - von) * u}px,${372 - Math.abs(Math.sin(u * 14)) * 5}px) scale(${dreh},1)`; });
   await geh(760, 600, 1200, 1); if (alt()) return; await warte(900); if (alt()) return; await geh(600, 770, 900, -1); if (alt()) return;
-  sag("„Keiner kauft. Dann eben 20 % billiger.“"); z.an(".runter"); await warte(2100); if (alt()) return;
+  sag("„Keiner kauft. Dann eben 20 % billiger.“"); z.an(".runter"); profHaltung(z.p, ["steht", { arm: [158, 176, 1.72] }]); await warte(2100); if (alt()) return;
   sag("„Runter damit, und alles ist wie vorher!“"); await warte(1500); if (alt()) return;
   await zeit(330, u => { z.hoch(83 + 175 * u * u); if (u > .75) z.kopf.style.opacity = 1; }); if (alt()) return;
   z.steckt(); await zeit(700, u => { const w = Math.sin(u * 16) * 7 * (1 - u); z.s.style.transform = ort(395, 258, w); }); if (alt()) return;
@@ -398,11 +398,15 @@ aufgabe($("a-zurueck"), { frage: "Um wie viel Prozent muss er den Preis jetzt se
 
 /* Schluss: Das Schild stimmt, er sucht die 2 € unter dem Tisch */
 { const s = $("szene-ende").appendChild(el("svg")), z = laden(s, { sag: "Auf dem Schild steht jetzt 48 €. Ein Kunde trägt den Globus weg. Professor Daumen kriecht auf dem Boden und sucht unter dem Tisch." });
-  z.q(".zahl text").textContent = "48 €"; z.hoch(105); z.p.style.transform = ort(300, 345, -82); z.kunde.style.opacity = 1; z.kunde.style.transform = "translate(560px,372px) scale(-1,1)"; z.globus.style.transform = "translate(530px,192px) scale(.55)"; s.append(z.globus);
+  z.q(".zahl text").textContent = "48 €"; z.hoch(105); profHaltung(z.p, ["steht", { arm: [166, 172, 1.2], arm2: [120, 150], bein1: [24, -48], bein2: [-4, -16] }]); z.p.style.transform = ort(300, 345, -82); z.kunde.style.opacity = 1; z.kunde.style.transform = "translate(560px,372px) scale(-1,1)"; z.globus.style.transform = "translate(530px,192px) scale(.55)"; s.append(z.globus);
   $("blase-ende").textContent = "„Die 2 € müssen hier irgendwo liegen.“"; $("blase-ende").hidden = false; }
 
 /* Rechnungen, „12 %“ und „60 €“ brechen nicht mitten in der Zeile um */
 const fest = wo => { wo.querySelectorAll?.('input[aria-label="Deine Antwort in "]').forEach(e => e.setAttribute("aria-label", "Deine Antwort")); const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { const n = t.data.replace(/(\d|€|G|%) ([+−·:=]) (?=[\dq?])/g, "$1\u00a0$2\u00a0").replace(/([\d?]) (?=€|%)/g, "$1\u00a0").replace(/-mal/g, "\u2011mal").replace(/\b([qWG]) = (?=[\d(])/g, "$1\u00a0=\u00a0"); if (n !== t.data) t.data = n; } };
 new MutationObserver(l => l.forEach(m => m.target.closest?.("svg") || fest(m.target))).observe(document.querySelector("main"), { childList: true, subtree: true });
 fest(document.querySelector("main"));
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachAntwort("a-warum", { satz: "„2 € billiger als am Anfang. Und das Schild hat ein Loch.“" });
+nachHilfe("a-name", { seite: "links" });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„Bei mir fehlen 6 €. Ich habe schon unter dem Sofa gesucht.“" });
 starten();

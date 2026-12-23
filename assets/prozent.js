@@ -92,7 +92,7 @@ function irrwege(art, { G, W, p, e = "€" }) {
 
 /* ---------- Das Zimmer: Der Boden ist selbst ein Balken, ohne Striche, sonst könnte man 90 % abzählen ---------- */
 const FARBTON = "#c2452d", YB = 290;
-function zimmer(svg, { x = 648, w = 0, bis = 90, nass = true, eimer = null, halten = true, masse = null, trockner = null, spuren = false, sag = "" }) {
+function zimmer(svg, { x = 648, w = 0, bis = 90, nass = true, eimer = null, halten = true, masse = null, trockner = null, spuren = false, sag = "", gesicht = "verlegen" }) {
   svg.classList.add("zimmer"); svg.setAttribute("viewBox", eimer !== null ? "0 -85 720 435" : `0 0 720 ${masse ? 460 : 350}`); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", sag); svg.replaceChildren();
   const add = e => (svg.append(e), e);
   if (masse) add(el("rect", { y: 345, width: 720, height: 120, fill: "#fff" }));
@@ -114,7 +114,7 @@ function zimmer(svg, { x = 648, w = 0, bis = 90, nass = true, eimer = null, halt
   if (spuren) for (let i = 0; i < 9; i++) add(el("ellipse", { cx: 250 + i * 46, cy: i % 2 ? 303 : 320, rx: 15, ry: 6, fill: "#7d2313" }));
   const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }));
   const EIMER = (a, b) => `<path d="M${a - 13} ${b - 30}Q${a} ${b - 50} ${a + 13} ${b - 30}" fill="none" stroke="#7a8290" stroke-width="3"/><path d="M${a - 14} ${b - 32}H${a + 14}V${b}H${a - 14}Z" fill="#aab2be" stroke="#4c525c" stroke-width="3"/>`;
-  p.innerHTML = PROF + (halten ? `<path d="M-52-108L-38-10" stroke="#b98f5c" stroke-width="6"/><path d="M-52-1H-24" stroke="${FARBTON}" stroke-width="12"/>` + EIMER(16, -10) : EIMER(3, 2));
+  p.innerHTML = profBild(halten ? ["steht", { arm: [107, 107], arm2: [-26, 10, .85], hand: "faust", gesicht }] : ["verlegen", { gesicht }]) + (halten ? `<path d="M-52-108L-38-10" stroke="#b98f5c" stroke-width="6"/><path d="M-52-1H-24" stroke="${FARBTON}" stroke-width="12"/>` + EIMER(16, -10) : EIMER(3, 2));
   const stell = (x, w = 0) => { p.style.transform = ort(x, 306, w); }; stell(x, w);
   const streich = b => { farbe.setAttribute("width", b / 100 * BREIT); glanz.replaceChildren(); if (nass) for (let i = 0, x = X0 + 18; x + 34 < px(b); i++, x += [47, 81, 38, 66, 93][i % 5]) glanz.append(linie([x, 303 + i % 3 * 9], [x + 22, 303 + i % 3 * 9])); }; streich(bis);
   if (masse) {
@@ -128,17 +128,17 @@ async function szeneBoden(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; }; blase.hidden = true;
   ziel.innerHTML = "<svg></svg>"; const svg = ziel.firstChild, NAME = "Professor Daumen streicht den Boden und geht dabei rückwärts, von der Tür weg. Er schaut nur auf den Farbeimer. Der zeigt 40 Prozent. Da stößt er hinten an die Wand. Vor ihm ist der ganze Boden nass.";
   if (ruhig) { zimmer(svg, { eimer: 40, sag: NAME }); sag(SAGT); return fertig(); }
-  const z = zimmer(svg, { x: 180, bis: 16, eimer: 5, sag: NAME }), q = s => svg.querySelector(s);
+  const z = zimmer(svg, { x: 180, bis: 16, eimer: 5, sag: NAME, gesicht: "freundlich" }), q = s => svg.querySelector(s);
   const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
   sag("„Der Eimer zeigt mir, wie weit ich bin.“"); await warte(2300); if (alt()) return;
-  laufen(q, 3100);
+  laufen(q, 3100, -1);
   await zeit(3100, u => { const x = 180 + 404 * u; z.stell(x, Math.sin(u * 38) * 2); z.streich((x - 36 - X0) / 6.4); z.tafel(5 + 35 * u); }); if (alt()) return;
   sag(SAGT); await warte(2600); if (alt()) return;
-  laufen(q, 520);
+  laufen(q, 520, -1);
   await zeit(560, u => { const x = 584 + 68 * u; z.stell(x); z.streich(Math.min(90, (x - 36 - X0) / 6.4)); }); if (alt()) return;
-  blase.hidden = true;
+  blase.hidden = true; profGesicht(z.p, "erschrocken");
   await zeit(900, u => z.stell(652 - 4 * u, -13 * Math.sin(u * 15) * (1 - u))); if (alt()) return; // Rumms an die Wand
-  sag("„Huch. Die Wand ist schon da.“"); await warte(2300); if (!alt()) fertig();
+  profGesicht(z.p, "verlegen"); sag("„Huch. Die Wand ist schon da.“"); await warte(2300); if (!alt()) fertig();
 }
 
 /* ---------- 1 Der Eimer ---------- */
@@ -355,4 +355,8 @@ aufgabe($("a-boden"), { frage: "Wie viel Prozent vom Boden sind nass?", einheit:
 const fest = wo => { const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { const n = t.data.replace(/(\d|€|Kinder|Plätze) ([+−·:=]) (?=[\d?])/g, "$1\u00a0$2\u00a0").replace(/([\dp]) (?=€|%|GB|m²)/g, "$1\u00a0"); if (n !== t.data) t.data = n; } };
 new MutationObserver(l => l.forEach(m => m.target.closest?.("svg") || fest(m.target))).observe(document.querySelector("main"), { childList: true, subtree: true });
 fest(document.querySelector("main"));
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachAntwort("a-prozent", { satz: "„12 % vom Fahrrad. Dafür bekomme ich erst den Sattel.“" });
+nachHilfe("a-rabatt", { seite: "links" });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„Für 60 € wollte ich gleich zwei Fahrräder bestellen.“" });
 starten();

@@ -166,12 +166,12 @@ const stueck = (svg, von, bis) => spiel(svg, bis - von, t => sechs(svg, von + t)
    spur: bis zu diesem x fließt Wasser. prof: x vom Professor, hoch: Sprung in Metern, trifft: [x, y] mit Spritzern, marken: A, B, C am Boden */
 const MG = 190, GX = x => 72 + x * MG, GY = y => 516 - y * MG, wasser = x => -x * x + 2 * x + 1, LANDE = 1 + Math.sqrt(2), WA = "#2f86c4";
 const imBild = (p, t, farbe = "#24221f", px, anker = "middle") => { const e = schrift(p, t, "", anker); e.style.fill = farbe; e.style.stroke = "#fff"; if (px) e.style.fontSize = px + "px"; return e; };
-function garten(svg, { spur = 0, prof = null, hoch = 0, kipp = 0, trifft = null, t = 0, nass = false, marken = false, zettel = true, pfuetze = null, nach } = {}) {
+function garten(svg, { spur = 0, prof = null, hoch = 0, kipp = 0, trifft = null, t = 0, nass = false, marken = false, zettel = true, pfuetze = null, nach, wie = trifft ? "erschrickt" : nass ? "verlegen" : "steht" } = {}) {
   svg.classList.add("hell"); const add = leeren(svg, 600);
   add(rechteck(0, 0, 720, 600, { fill: "#cdeafc" })); add(rechteck(0, GY(0), 720, 90, { fill: "#8cc36c" }));
   for (const [x, y] of [[250, 548], [515, 540], [690, 556]]) add(el("path", { d: `M${x} ${y}l-7 -13M${x} ${y}v-16M${x} ${y}l7 -13`, stroke: "#5f9444", "stroke-width": 3, "stroke-linecap": "round" }));
   if (pfuetze !== null) add(el("ellipse", { cx: GX(pfuetze), cy: GY(0) + 12, rx: 74, ry: 11, fill: WA, opacity: .6 }));
-  if (prof !== null && profAn) { const p = add(el("g", { class: "prof-figur", "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${GX(prof)} ${GY(hoch) + 4}) rotate(${kipp}) scale(2.14)` })); p.innerHTML = PROF;
+  if (prof !== null && profAn) { const p = add(el("g", { class: "prof-figur", "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${GX(prof)} ${GY(hoch) + 4}) rotate(${kipp}) scale(2.14)` })); p.innerHTML = profBild(wie);
     if (nass) p.insertAdjacentHTML("beforeend", `<g fill="${WA}">${[[-24, -84], [20, -100], [-16, -44], [22, -40], [-50, -84], [4, -66]].map(([x, y], i) => { const f = (t / 700 + i * .37) % 1; return `<path d="M${x} ${y + f * 26}q-4 7 0 9q4 -2 0 -9z" opacity="${1 - f * .7}"/>`; }).join("")}</g>`); }
   if (spur > 0) { const q = []; for (let i = 0; i <= 60; i++) { const x = spur * i / 60; q.push([GX(x), GY(wasser(x))]); } const s = { points: punkte(q), fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }; add(el("polyline", { ...s, stroke: WA, "stroke-width": 13 })); add(el("polyline", { ...s, stroke: "#bfe4fb", "stroke-width": 4, "stroke-dasharray": "22 16", "stroke-dashoffset": -t / 6 })); }
   if (trifft) for (let i = 0; i < 11; i++) { const f = (t / 520 + i * .29) % 1, w = (i * 47 % 170 + 5) * Math.PI / 180, r = 22 + 74 * f; add(el("circle", { cx: GX(trifft[0]) + Math.cos(w) * r * (i % 2 ? 1 : .8), cy: GY(trifft[1]) - Math.sin(w) * r + 80 * f * f, r: 7 - 3 * f, fill: WA, opacity: 1 - .8 * f })); }
@@ -188,8 +188,8 @@ const IMGESICHT = { spur: 1.78, trifft: [1.78, 1.39] };
 async function szeneStrahl(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; };
   ziel.innerHTML = '<svg role="img" aria-label="Auf einem Zettel steht y = −x² + 2x + 1. Professor Daumen liest + 2x, geht zur Stelle 2 und wartet. Der Schlauch geht an, und der Wasserstrahl trifft ihn mitten im Gesicht."></svg>';
-  const svg = ziel.firstChild, G = o => garten(svg, o), geh = (x, t) => G({ prof: x, kipp: 2.5 * Math.sin(t / 90) });
-  if (ruhig) { G({ prof: 2, nass: true, pfuetze: 2, ...IMGESICHT }); sag("„Das war nicht der höchste Punkt.“"); return fertig(); }
+  const svg = ziel.firstChild, G = o => garten(svg, o), geh = (x, t) => G({ prof: x, kipp: 2.5 * Math.sin(t / 90), wie: ["steht", { schritt: t / 90 }] });
+  if (ruhig) { G({ prof: 2, wie: "verlegen", nass: true, pfuetze: 2, ...IMGESICHT }); sag("„Das war nicht der höchste Punkt.“"); return fertig(); }
   G({ prof: 2.95 }); sag("„Unter dem höchsten Punkt bleibe ich trocken.“"); await warte(2300); if (alt()) return;
   await verlauf(1700, u => G({ prof: 2.95, nach: add => { const s = Math.sin(u * Math.PI * 3) ** 2; add(rechteck(187, 20, 76, 50, { rx: 10, fill: "none", stroke: "#8a1660", "stroke-width": 4 + 5 * s })); } }), alt); if (alt()) return;
   sag("„Hier steht + 2x. Also stelle ich mich bei 2 m hin.“"); await warte(900); if (alt()) return;
@@ -197,7 +197,7 @@ async function szeneStrahl(ziel, blase, fertig = () => {}) {
   sag("„Wasser marsch!“"); await warte(900); if (alt()) return; blase.hidden = true;
   await verlauf(900, (u, t) => G({ prof: 2, spur: 1.78 * u, t }), alt); if (alt()) return;
   await verlauf(1900, (u, t) => G({ prof: 2, ...IMGESICHT, t, nass: u > .2, pfuetze: u > .3 ? 2 : null, kipp: 3 * Math.sin(u * 40) }), alt); if (alt()) return;
-  sag("„Das war nicht der höchste Punkt.“"); await verlauf(2400, (u, t) => G({ prof: 2, ...IMGESICHT, t, nass: true, pfuetze: 2 }), alt); if (!alt()) fertig();
+  sag("„Das war nicht der höchste Punkt.“"); await verlauf(2400, (u, t) => G({ prof: 2, wie: "verlegen", ...IMGESICHT, t, nass: true, pfuetze: 2 }), alt); if (!alt()) fertig();
 }
 
 /* ---------- 1 Der Wasserstrahl ---------- */
@@ -515,10 +515,10 @@ async function trocken() {
   if (!ruhig && !r.querySelector(".ecke")) { r.classList.add("mit-ecke"); r.insertAdjacentHTML("beforeend", `<div class="ecke" style="left:.3rem;right:auto"><button type="button" class="rund" aria-label="Noch mal ansehen" title="Noch mal ansehen">${symbol("arrow-clockwise")}</button></div>`); r.querySelector(".ecke button").onclick = trocken; }
   if (ruhig) { SZ({ prof: 1, spur: LANDE, nass: true, pfuetze: 1, nach: add => massE(add, 1) }); return sag(letztes); }
   sag(""); SZ({ prof: 2.95 }); await warte(800); if (alt()) return;
-  await verlauf(2200, (u, t) => SZ({ prof: 2.95 - 1.95 * u, kipp: 2.5 * Math.sin(t / 90) }), alt); if (alt()) return;
+  await verlauf(2200, (u, t) => SZ({ prof: 2.95 - 1.95 * u, kipp: 2.5 * Math.sin(t / 90), wie: ["steht", { schritt: t / 90 }] }), alt); if (alt()) return;
   await verlauf(1100, (u, t) => SZ({ prof: 1, spur: LANDE * u, t }), alt); if (alt()) return;
   await verlauf(1500, (u, t) => SZ({ prof: 1, spur: LANDE, t, nach: add => massE(add, Math.min(1, u * 1.6)) }), alt); if (alt()) return;
-  sag("„Ich bin trocken!“"); await verlauf(1500, (u, t) => SZ({ prof: 1, spur: LANDE, t, nach: add => massE(add, 1) }), alt); if (alt()) return;
+  sag("„Ich bin trocken!“"); await verlauf(1500, (u, t) => SZ({ prof: 1, spur: LANDE, t, wie: "stolz", nach: add => massE(add, 1) }), alt); if (alt()) return;
   await verlauf(700, (u, t) => { const h = .34 * 4 * u * (1 - u), im = h > .17; SZ({ prof: 1, hoch: h, spur: im ? .96 : LANDE, trifft: im ? [1, 2] : null, nass: u > .5, t }); }, alt); if (alt()) return;
   sag(letztes); await verlauf(3000, (u, t) => SZ({ prof: 1, spur: LANDE, t, nass: true, pfuetze: 1 }), alt);
 }
@@ -527,4 +527,8 @@ felder($("a-ende"), { frage: "Wo muss er stehen, und wie hoch ist das Wasser dor
   { vor: "Höhe y", name: "Höhe", einheit: "m", wert: 2, fehler: [{ wert: 0, text: "Vor der Klammer steht ein Minus. Aus − 1 wird draußen + 1." }, { wert: 1, text: "In 1 m Höhe kommt das Wasser aus dem Schlauch. Dazu kommt noch + 1 aus der Klammer." }, { wert: 1.8, text: "1,80 m ist der Professor groß. Gefragt ist die Höhe vom Wasser." }], sonst: "Rechne den Rest hinter der Klammer zusammen." }],
   hilfen: [`Klammere das Minus aus: ${nw("y = −(x² − 2x) + 1.")}`, `Die Ecke ist 1: ${nw("y = −(x² − 2x + 1 − 1) + 1.")}`, `Aus − 1 wird draußen + 1: ${nw("y = −(x − 1)² + 1 + 1 = −(x − 1)² + 2.")} Also x = 1 und y = 2.`],
   ok: `${nw("y = −(x − 1)² + 2,")} also S(1|2). 1 m vom Schlauch entfernt ist das Wasser 2 m hoch. Der Professor ist 1,80 m groß und passt darunter. Es bleiben 20 cm.`, dann: trocken });
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachAntwort("a-film", { satz: "„Bei B ist es am höchsten. Bei mir war es am nassesten.“" });
+nachHilfe("a-ecke", { seite: "links" });
+nachAntwort("a-erwisch", { gesicht: "verlegen" });
 starten();

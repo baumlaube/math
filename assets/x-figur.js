@@ -207,4 +207,8 @@ beimZeigen["um-1"] = einmal(umStart);
 beimZeigen["teich-3"] = einmal(() => szeneSchwimmer($("szene-teich"), $("blase-teich"), "„Moment, ich messe noch. Drei Meter habe ich schon.“"));
 beimZeigen["ueben"] = einmal(() => ueben()); // erst sichtbar lassen sich Beschriftungen messen
 $("punkt").oninput();
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachAntwort("a-um2", { satz: "„Eine halbe Drehung. Das kenne ich vom Kopfstand.“" });
+nachHilfe("a-ac", { seite: "links" });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„Ich habe durch Z hindurch gemessen. Da war kein Schild.“" });
 starten();

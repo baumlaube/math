@@ -144,7 +144,7 @@ function torteVorn(svg, { luecke = 1.14, loch = false, schleife = false }) {
 
 /* ---------- Professor ---------- */
 const PROF_GR = 1.35;
-const profDazu = svg => { const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); p.innerHTML = `<g transform="scale(${PROF_GR})">${PROF}</g>`; svg.append(p); return p; };
+const profDazu = (svg, wie = "steht") => { const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); p.innerHTML = `<g transform="scale(${PROF_GR})">${profBild(wie)}</g>`; svg.append(p); return p; };
 /* Sprechblase: Es steht immer dabei, wer spricht */
 const spricht = (blase, t) => { blase.innerHTML = `<small>Professor Daumen:</small> ${t}`; blase.hidden = false; };
 const sahne = (add, s = 1) => [[-74, -14, 15], [-46, -26, 19], [48, -24, 18], [76, -10, 14], [-22, 4, 20], [24, 5, 20]].forEach(([a, b, r]) => add(el("circle", { cx: TORTE.x + a * s, cy: TORTE.y + b * s, r, fill: "#fff", stroke: "#eadfc8", "stroke-width": 2 })));
@@ -158,25 +158,26 @@ async function szeneTorte(ziel, blase, fertig = () => {}) {
   const steckt = (wackel = 0) => {
     const add = torteVorn(svg, { luecke: WEIT });
     const c = el("clipPath", { id: "torten-rand" }); c.append(el("path", { d: `M0-200H720V${y}H${x + 60}Q${x} ${y + 26} ${x - 60} ${y}H0Z` })); svg.append(c);
-    const g = el("g", { "clip-path": "url(#torten-rand)" }); svg.append(g); const p = profDazu(g); p.style.transform = ort(x, y - 88, 180 + wackel); sahne(add);
+    const g = el("g", { "clip-path": "url(#torten-rand)" }); svg.append(g); const z = Math.min(Math.abs(wackel), 8) * 3, p = profDazu(g, ["steht", { bein1: [30 - z, -4 - z, 10], bein2: [-14 + z, -52 + z, -20], gesicht: "erschrocken" }]); p.style.transform = ort(x, y - 88, 180 + wackel); sahne(add);
   };
   /* zieht: Lücke g, Enden hängen an seinen Händen */
   const zieht = (g, px, w = 0) => {
     const add = torteVorn(svg, { luecke: g }), hand = [[px - 68, 300], [px + 24, 356]];
     [-1, 1].forEach((s, i) => { const e = [x + s * rx * Math.sin(g), y + 63 + ry * Math.cos(g)]; add(linie(e, hand[i], { stroke: BAND, "stroke-width": 15 })); });
-    const p = profDazu(svg); p.style.transform = ort(px, 440, w); return p;
+    const p = profDazu(svg, ["peilt", { arm: [107, 107], hand: "faust", bein1: [26, 6], bein2: [-20, -30, -10] }]); p.style.transform = ort(px, 440, w); return p;
   };
   if (ruhig) { steckt(); sag("„Mmpf. Zu kurz.“"); return fertig(); }
   torteVorn(svg, { luecke: WEIT }); let p = profDazu(svg); p.style.transform = ort(610, 440);
   sag("„2 m hin, 2 m zurück. 4 m Band. Passt!“"); await warte(2700); if (alt()) return;
   sag("„Vorne fehlt noch etwas.“");
+  laufen(s => p.querySelector(s), 1300);
   await schritt(1300, u => { p.style.transform = ort(610 - 250 * sanft(u), 440 - Math.abs(Math.sin(u * 16)) * 5); }); if (alt()) return;
   await warte(900); if (alt()) return;
   sag("„Dann ziehe ich eben.“");
   await schritt(2300, u => zieht(WEIT - .72 * sanft(u), 360, Math.sin(u * 50) * 2.5 * u)); if (alt()) return;
   blase.hidden = true;
   await schritt(620, u => { // Bogen: hoch über die Torte, dabei einmal auf den Kopf
-    torteVorn(svg, { luecke: WEIT }); p = profDazu(svg);
+    torteVorn(svg, { luecke: WEIT }); p = profDazu(svg, "erschrickt");
     p.style.transform = ort(360 + (x - 360) * u, 440 + (y - 88 - 440) * u - 190 * Math.sin(Math.PI * u), 180 * u);
   }); if (alt()) return;
   await schritt(1500, u => steckt(Math.sin(u * 22) * 13 * (1 - u))); if (alt()) return;
@@ -185,7 +186,7 @@ async function szeneTorte(ziel, blase, fertig = () => {}) {
 function szeneFest(u) {
   const z = $("szene-ende"); let svg = z.firstChild;
   if (!svg) { svg = el("svg", { role: "img", "aria-label": "Das rote Band legt sich einmal ganz um die Torte und bekommt eine Schleife. Oben in der Torte ist ein Loch. Professor Daumen steht daneben und hat Sahne auf dem Kopf." }); z.append(svg); }
-  const add = torteVorn(svg, { luecke: 1.5708 * (1 - teil(u, .1, .8)), loch: true, schleife: u >= .85 }), p = profDazu(svg); p.style.transform = ort(605, 440);
+  const add = torteVorn(svg, { luecke: 1.5708 * (1 - teil(u, .1, .8)), loch: true, schleife: u >= .85 }), p = profDazu(svg, "stolz"); p.style.transform = ort(605, 440);
   for (const [a, b, r] of [[-22, -178, 15], [2, -188, 20], [25, -176, 14], [-30, -140, 7]]) add(el("circle", { cx: 605 + a, cy: 440 + b, r, fill: "#fff", stroke: "#d8cdb6", "stroke-width": 2 }));
 }
 
@@ -435,4 +436,8 @@ frag($("a-ende"), { frage: "Wie lang ist der Rand der Torte, einmal außen herum
     else zeigBewegt("z1", 3000, u => torteOben($("z1"), { laenge: TAU * Math.max(.01, teil(u, .05, .9)), bandText: u < 1 ? null : "6,28 m" }), 400); } });
 
 woerterAntippen({ pi: ["π geht nach dem Komma endlos weiter: 3,14159… Zum Rechnen reicht 3,14. Der Taschenrechner nimmt mit der π-Taste mehr Stellen. Darum können sich die Ergebnisse ein kleines bisschen unterscheiden.", ""] });
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachAntwort("a-u5", { satz: "„Ich habe sie umarmt. Meine Arme reichen nicht herum.“" });
+nachHilfe("a-f4", { seite: "links" });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„25 m². Die Hälfte der Gäste hätte draußen getanzt.“" });
 starten();

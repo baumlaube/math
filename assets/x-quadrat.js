@@ -72,7 +72,7 @@ const WX = v => 360 + v * 52, BODEN = 300;
 const DOSE = '<rect x="-14" y="-16" width="28" height="16" rx="3" fill="#d6402b" stroke="#24221f" stroke-width="2.5"/><path d="M-14 -10H14" stroke="#24221f" stroke-width="2.5"/><path d="M-5 -16v-4h10v4" fill="none" stroke="#24221f" stroke-width="2.5"/>';
 const SPATEN = '<path d="M0 -62V-16" stroke="#7a4b2a" stroke-width="6"/><path d="M-9 -64H9" stroke="#7a4b2a" stroke-width="6"/><path d="M-10 -20H10V-6Q0 6 -10 -6Z" fill="#9aa3b0" stroke="#4a5260" stroke-width="2.5"/>';
 function wiese(svg) {
-  svg.setAttribute("viewBox", "0 0 720 470"); svg.replaceChildren(); const h = el("g"), p = el("g", { class: "prof-figur", "stroke-linecap": "round", "stroke-linejoin": "round" }), v = el("g"); p.innerHTML = PROF; svg.append(h, p, v);
+  svg.setAttribute("viewBox", "0 0 720 470"); svg.replaceChildren(); const h = el("g"), p = el("g", { class: "prof-figur", "stroke-linecap": "round", "stroke-linejoin": "round" }), v = el("g"); p.innerHTML = profBild("steht"); svg.append(h, p, v);
   const mal = ({ zettel = "x² = 25", loecher = [], haufen = [], dose = null, marke = null, brocken = [], spaten = null } = {}) => {
     h.replaceChildren(); v.replaceChildren(); const a = e => (h.append(e), e), b = e => (v.append(e), e);
     a(rechteck(0, 0, 720, BODEN, { fill: "#cdeafc" })); a(kreis(470, 46, 25, "#ffd23f"));
@@ -100,17 +100,17 @@ async function szeneDose(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; }; blase.hidden = true;
   ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen liest auf einem Zettel x² = 25. Er geht auf dem Zahlenstrahl zur 5 und gräbt ein tiefes Loch. Die Brotdose ist nicht da. Dann rutscht der Erdhaufen zurück ins Loch, und er steckt bis zur Brust in der Erde."></svg>';
   const svg = ziel.firstChild, { p, mal } = wiese(svg), q = s => p.querySelector(s), X = WX(5), H = 3.75;
-  const ende = () => { mal({ loecher: [[5, 85, 52]], haufen: [[H, 8]], spaten: [WX(6.35), BODEN, 0] }); stelle(p, X, BODEN + 85); };
+  const ende = () => { mal({ loecher: [[5, 85, 52]], haufen: [[H, 8]], spaten: [WX(6.35), BODEN, 0] }); profHaltung(p, "verlegen"); stelle(p, X, BODEN + 85); };
   if (ruhig) { ende(); sag("„Die Erde ist wieder da. Die Dose nicht.“"); return fertig(); }
   mal(); stelle(p, WX(1.4), BODEN, -1); sag("„x mal x ist 25. Die Wurzel aus 25 ist 5.“"); await warte(2600); if (alt()) return;
   sag("„Also liegt meine Brotdose bei 5.“"); laufen(q, 1700); await zeit(1700, u => stelle(p, WX(1.4 + 3.6 * u), BODEN, -1), alt); if (alt()) return;
   await warte(500); if (alt()) return; blase.hidden = true;
-  await zeit(3600, u => { // sechs Stiche: Das Loch wird tiefer, die Erde fliegt auf den Haufen links
+  profHaltung(p, ["steht", { arm: [60, 130], arm2: [50, 110, 1.3], hand: "faust" }]); await zeit(3600, u => { // sechs Stiche: Das Loch wird tiefer, die Erde fliegt auf den Haufen links
     const d = 85 * u, s = u * 6 % 1, w = Math.sin(s * Math.PI); stelle(p, X, BODEN + d - 5 * w, 1);
     const flug = [0, .14, .28].map(k => (s - k) / .7).filter(k => k > 0 && k < 1).map(k => [X - 20 - (X - WX(H) - 20) * k, BODEN - 10 - (1 - k) * 0 - 330 * k * (1 - k) * .6]);
     mal({ loecher: [[5, d]], haufen: [[H, 52 * u]], brocken: flug, spaten: [X - 24, BODEN + d + 4 - 24 * w, -18 * w] }); if (u > .45 && u < .97) sag("„Gleich habe ich sie.“"); }, alt); if (alt()) return;
-  mal({ loecher: [[5, 85]], haufen: [[H, 52]], spaten: [WX(6.35), BODEN, 0] }); sag("„Hier ist nur Erde.“"); await warte(1700); if (alt()) return; blase.hidden = true;
-  await zeit(650, u => { const k = u * u; mal({ loecher: [[5, 85, 52 * k]], haufen: [[H, 52 - 44 * k]], spaten: [WX(6.35), BODEN, 0], brocken: [0, 1, 2, 3, 4].map(i => [WX(H) + 20 + (X - WX(H) - 10) * Math.min(1, k + i * .08), BODEN - 24 + 40 * k * k - i * 5]) }); }, alt); if (alt()) return;
+  mal({ loecher: [[5, 85]], haufen: [[H, 52]], spaten: [WX(6.35), BODEN, 0] }); profHaltung(p, ["steht", { gesicht: "erschrocken" }]); sag("„Hier ist nur Erde.“"); await warte(1700); if (alt()) return; blase.hidden = true;
+  profHaltung(p, "erschrickt"); await zeit(650, u => { const k = u * u; mal({ loecher: [[5, 85, 52 * k]], haufen: [[H, 52 - 44 * k]], spaten: [WX(6.35), BODEN, 0], brocken: [0, 1, 2, 3, 4].map(i => [WX(H) + 20 + (X - WX(H) - 10) * Math.min(1, k + i * .08), BODEN - 24 + 40 * k * k - i * 5]) }); }, alt); if (alt()) return;
   ende(); await warte(500); if (alt()) return;
   sag("„Die Erde ist wieder da. Die Dose nicht.“"); await zeit(1000, u => stelle(p, X, BODEN + 85, 1, 5 * Math.sin(u * 14) * (1 - u)), alt); await warte(1300); if (!alt()) fertig();
 }
@@ -118,7 +118,7 @@ async function szeneDose(ziel, blase, fertig = () => {}) {
 /* ---------- 1 Die Brotdose ---------- */
 const LOCH5 = { loecher: [[5, 85, 52]], haufen: [[3.75, 8]], spaten: [WX(6.35), BODEN, 0] };
 (() => {
-  const w = wiese($("l1")), r = $("stelle"), aus = $("stelle-text"); let da = false; stelle(w.p, WX(5), BODEN + 85);
+  const w = wiese($("l1")), r = $("stelle"), aus = $("stelle-text"); let da = false; profHaltung(w.p, "verlegen"); stelle(w.p, WX(5), BODEN + 85);
   const v = () => +r.value, satz = () => `Bei x = ${zahl(v())}: ${malSelbst(v())}.`;
   const mal = () => { w.mal({ ...LOCH5, marke: v() }); r.setAttribute("aria-valuetext", `x = ${zahl(v())}`); };
   const fund = t => { const u = weich(t, 300, 1200), k = weich(t, 1500, 800), hoch = 90 * Math.sin(Math.PI * k); w.mal({ ...LOCH5, loecher: [[5, 85, 52], [-5, 62 * u]], haufen: [[3.75, 8], [-6.05, 28 * u]], marke: t < 300 ? -5 : null, dose: t < 1300 ? null : [WX(-5), BODEN + 60 - 60 * k - hoch] }); if (k === 1) w.mal({ ...LOCH5, loecher: [[5, 85, 52], [-5, 62]], haufen: [[3.75, 8], [-6.05, 28]], dose: [WX(-5) + 46, BODEN - 5] }); };
@@ -401,11 +401,11 @@ zahlen($("a-zettel"), { frage: "An welchen Stellen kann die Dose liegen? Gib all
 async function szeneEndeDose() {
   const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Bei minus 4 und bei 4 sind Löcher. Professor Daumen steckt im Loch bei 4. Seine Brotdose sitzt auf seinem Kopf." })), { p, mal } = wiese(svg), b = $("blase-ende"), q = s => p.querySelector(s);
   const G = { zettel: NEU, loecher: [[-4, 62], [4, 62]], haufen: [[-5.3, 28], [5.3, 28]] }, hand = (x, y) => [x + 32, y - 40];
-  const ende = () => { stelle(p, WX(4), BODEN + 60, -1); mal({ ...G, dose: [WX(4), BODEN - 28, -6] }); b.textContent = "Professor Daumen: „Das Loch bei 4 hatte ich vergessen.“"; b.hidden = false; };
+  const ende = () => { profHaltung(p, ["steht", { gesicht: "verlegen" }]); stelle(p, WX(4), BODEN + 60, -1); mal({ ...G, dose: [WX(4), BODEN - 28, -6] }); b.textContent = "Professor Daumen: „Das Loch bei 4 hatte ich vergessen.“"; b.hidden = false; };
   if (ruhig) return ende();
-  stelle(p, WX(-2.8), BODEN, -1); mal({ ...G, dose: hand(WX(-2.8), BODEN) }); await warte(900); laufen(q, 2800);
+  profHaltung(p, ["steht", { arm: [62, 76] }]); stelle(p, WX(-2.8), BODEN, -1); mal({ ...G, dose: hand(WX(-2.8), BODEN) }); await warte(900); laufen(q, 2800);
   await zeit(2800, u => { const x = WX(-2.8 + 6.5 * u); stelle(p, x, BODEN, -1); mal({ ...G, dose: hand(x, BODEN) }); });
-  await zeit(420, u => { stelle(p, WX(3.7 + .3 * u), BODEN + 60 * u * u, -1); mal({ ...G, dose: [WX(4) + 14 * (1 - u), BODEN - 40 - 90 * Math.sin(u * Math.PI / 2)] }); });
+  profHaltung(p, "erschrickt"); await zeit(420, u => { stelle(p, WX(3.7 + .3 * u), BODEN + 60 * u * u, -1); mal({ ...G, dose: [WX(4) + 14 * (1 - u), BODEN - 40 - 90 * Math.sin(u * Math.PI / 2)] }); });
   await zeit(450, u => mal({ ...G, dose: [WX(4), BODEN - 130 + 102 * u * u, -6 * u] })); ende();
 }
 beimZeigen.ende = einmal(szeneEndeDose);
@@ -413,4 +413,8 @@ beimZeigen.ende = einmal(szeneEndeDose);
 const fest = wo => { const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode, t = n.data.replace(/ ([=≈·:+−]) (?=\S)/g, "\u00a0$1\u00a0"); if (t !== n.data) n.data = t; } };
 document.querySelectorAll("main p, main h1, main h2").forEach(fest);
 { const o = new MutationObserver(l => new Set(l.map(m => m.target)).forEach(fest)); document.querySelectorAll('main [id^="a-"], .meldung, .blase, #ueb-gegeben').forEach(e => o.observe(e, { childList: true, subtree: true })); }
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachHilfe("a-plus", { seite: "links" });
+nachAntwort("a-minus", { satz: "„Keine Lösung. Dann grabe ich dort auch kein Loch.“" });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„Bei 4,95 habe ich nur einen Regenwurm gefunden.“" });
 starten();

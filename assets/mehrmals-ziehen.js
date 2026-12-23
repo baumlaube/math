@@ -54,7 +54,7 @@ function beutel(add, x, y, w, h, kugeln, ohne = -1) {
 const misch2 = (r, b) => { const n = r + b, a = []; for (let i = 0; i < n; i++) a.push(Math.floor((i + 1) * r / n) > Math.floor(i * r / n) ? "R" : "B"); return a; };
 function beutelBild(svg, kugeln, zeilen, prof = false) {
   const add = malen(svg, 270), ab = Math.min(56, 208 / Math.max(1, zeilen.length - 1)); beutel(add, prof ? 125 : 160, 138, prof ? 210 : 240, 225, kugeln);
-  if (prof) { const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", class: "prof-da", transform: "translate(650,250) scale(1.05)" })); p.innerHTML = PROF; }
+  if (prof) { const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", class: "prof-da", transform: "translate(650,250) scale(1.05)" })); p.innerHTML = profBild("steht"); }
   zeilen.forEach(([t, k], i) => add(schrift([prof ? 262 : 325, 135 + (i - (zeilen.length - 1) / 2) * ab], t, k, "start")));
 }
 /* Baumdiagramm für zwei Züge, von oben nach unten. f: die zwei Farben. eins: [Bruch, Bruch]. zwei: vier Brüche in der Reihenfolge der Enden. Bruch = [oben, unten], "?" oder null.
@@ -230,45 +230,46 @@ function zimmer(svg, hell, schild = true) {
   const kasten = add(el("g")); kasten.append(el("rect", { x: 490, y: 190, width: 216, height: 172, rx: 5, stroke: "#5b3517", "stroke-width": 5, class: "holz" }), el("rect", { x: 502, y: 203, width: 192, height: 50, fill: "#3a2210" }));
   const t = (y, s) => { const e = schrift([598, y], s); e.style.cssText = "fill:#fff;stroke:#5b3517;font-size:33px"; add(e); }; if (schild) { t(286, "3 rote,"); t(328, "2 grüne"); }
   const lade = add(el("g")); lade.append(el("path", { d: "M502 206H694L706 220H490Z", fill: "#3a2210" })); [0, 1, 2].forEach(i => socke(e => (lade.append(e), e), 536 + i * 60, 204, "?", { s: .8, dreh: [-20, 14, -8][i] })); lade.append(el("rect", { x: 486, y: 212, width: 224, height: 46, rx: 5, stroke: "#5b3517", "stroke-width": 5, class: "holz" }), el("circle", { cx: 598, cy: 235, r: 7, fill: "#f0c36a" }));
-  const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" })); p.innerHTML = `<g transform="scale(-1.3,1.3)">${PROF}</g>`; const lose = add(el("g"));
-  const fuss = (n, f) => {
+  const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" })); p.innerHTML = `<g transform="scale(-1.3,1.3)">${profBild("steht")}</g>`; const lose = add(el("g"));
+  const an = {}, fuss = (n, f) => {
+    an[n] = f;
     const [, s, sch] = p.querySelectorAll(`.bein${n} path`), X = n === 1 ? -7 : 7; sch.setAttribute("stroke", f ? "none" : "#f2c6a0"); sch.setAttribute("stroke-width", 9);
     if (!f) { s.setAttribute("d", `M${X}-26V-5`); s.setAttribute("stroke", "#f2c6a0"); s.setAttribute("stroke-width", 9); return; }
     s.setAttribute("d", `M${X + 7}-28H${X - 6}V-11Q${X - 7}-7 ${X - 14}-6Q${X - 21}-4 ${X - 19} 0Q${X - 17} 3 ${X - 9} 3Q${X + 9} 5 ${X + 7}-8Z`); s.setAttribute("fill", FARBE[f] || "#7d8296"); s.setAttribute("stroke", "#24221f"); s.setAttribute("stroke-width", 1.6);
   };
   const licht = an => { wand.setAttribute("fill", an ? "#fbe7c2" : "#262f55"); boden.setAttribute("fill", an ? "#c99a68" : "#3a3550"); himmel.setAttribute("fill", "#141a3a"); mond.setAttribute("fill", "#f4e9b0"); birne.setAttribute("fill", an ? "#ffd84a" : "#59607f"); svg.querySelectorAll(".holz").forEach(e => e.setAttribute("fill", an ? "#b77b45" : "#6b5250")); };
-  licht(hell); fuss(1); fuss(2); return { p, fuss, licht, lade, lose, himmel, mond, q: s => p.querySelector(s) };
+  licht(hell); fuss(1); fuss(2); return { p, fuss, wie: h => { profHaltung(p, h); fuss(1, an[1]); fuss(2, an[2]); }, licht, lade, lose, himmel, mond, q: s => p.querySelector(s) };
 }
 const STEHT = [378, 368], LIEGT = ort(330, 350, -86), LADE_AM_BODEN = "translate(-560px,130px)";
 async function szeneSocken(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; };
   blase.hidden = true;
   ziel.innerHTML = '<svg role="img" aria-label="Ein dunkles Schlafzimmer. Professor Daumen zieht zwei Socken aus der Schublade und zieht sie an. An der zweiten zerrt er so fest, dass die ganze Schublade herausfliegt und er umfällt. Das Licht geht an: Eine Socke ist rot, die andere grün."></svg>';
-  const svg = ziel.firstChild, { p, fuss, licht, lade, lose, q } = zimmer(svg, false), steht = ort(...STEHT), hin = e => (lose.append(e), e);
+  const svg = ziel.firstChild, { p, fuss, wie, licht, lade, lose, q } = zimmer(svg, false), steht = ort(...STEHT), hin = e => (lose.append(e), e);
   /* Wo die restlichen drei Socken landen: zwei rote, eine grüne */
   const regen = [["R", 128, 318, 160], ["G", 440, 372, 80], ["R", 545, 376, -70]];
-  const amBoden = () => { lade.querySelectorAll(":scope > g").forEach(e => e.remove()); fuss(1, "R"); fuss(2, "G"); licht(true); socke(hin, 330, 322, "G", { s: 1.05, dreh: -88 }); socke(hin, 340, 356, "R", { s: 1.05, dreh: -88 }); };
+  const amBoden = () => { wie(["erschrickt", { gesicht: "verlegen", bein1: undefined, bein2: undefined }]); lade.querySelectorAll(":scope > g").forEach(e => e.remove()); fuss(1, "R"); fuss(2, "G"); licht(true); socke(hin, 330, 322, "G", { s: 1.05, dreh: -88 }); socke(hin, 340, 356, "R", { s: 1.05, dreh: -88 }); };
   if (ruhig) { regen.forEach(([f, x, y, d]) => socke(hin, x, y, f, { dreh: d })); amBoden(); p.style.transform = LIEGT; lade.style.transform = LADE_AM_BODEN; sag("„Eine rote, eine grüne. Schon wieder.“"); return fertig(); }
   p.style.transform = steht; const arm = q(".arm"); arm.style.transformOrigin = "-10px -86px";
-  const greif = ms => arm.animate([{ transform: "rotate(0)" }, { transform: "rotate(-28deg)" }, { transform: "rotate(-28deg)" }, { transform: "rotate(-70deg)" }, { transform: "rotate(0)" }], { duration: ms });
+  const greif = ms => arm.animate([{ transform: "rotate(0)" }, { transform: "rotate(66deg)" }, { transform: "rotate(66deg)" }, { transform: "rotate(26deg)" }, { transform: "rotate(0)" }], { duration: ms });
   sag("„Zwei Farben. Dann passt es jedes zweite Mal.“"); await warte(2400); if (alt()) return;
   greif(900); await warte(620); if (alt()) return;
   const eine = socke(hin, 0, 0, "?"); eine.removeAttribute("transform"); await bewege(eine, [{ transform: "translate(480px,215px)" }, { transform: "translate(430px,150px)" }, { transform: "translate(372px,345px)" }], 700); if (alt()) return; eine.remove(); fuss(1, "?");
   sag("„Und jetzt die zweite.“"); await warte(900); if (alt()) return;
-  arm.animate([{ transform: "rotate(0)" }, { transform: "rotate(-28deg)" }], { duration: 250, fill: "forwards" }); await warte(300); if (alt()) return;
-  sag("„Sie klemmt.“"); const zerrt = [0, -9, 0, -13, 0, -17].map(w => ({ transform: ort(...STEHT, w) })); 
+  arm.animate([{ transform: "rotate(0)" }, { transform: "rotate(66deg)" }], { duration: 250, fill: "forwards" }); await warte(300); if (alt()) return;
+  profGesicht(p, "peilt"); sag("„Sie klemmt.“"); const zerrt = [0, -9, 0, -13, 0, -17].map(w => ({ transform: ort(...STEHT, w) })); 
   lade.animate([0, -10, 0, -16, 0, -22].map(x => ({ transform: `translate(${x}px,0)` })), { duration: 1500 }); await bewege(p, zerrt, 1500); if (alt()) return;
   fuss(2, "?"); lade.querySelectorAll(":scope > g").forEach(e => e.remove());
   bewege(lade, [{ transform: "translate(0,0) rotate(0)" }, { transform: "translate(-280px,-170px)" }, { transform: LADE_AM_BODEN }], 850, { easing: "ease-in" });
   regen.forEach(([, x, y, d], i) => { const g = socke(hin, 0, 0, "?"); g.removeAttribute("transform"); bewege(g, [{ transform: "translate(560px,200px)" }, { transform: `translate(${(x + 560) / 2}px,${40 + i * 20}px) rotate(${200 + d}deg)` }, { transform: `translate(${x}px,${y}px) rotate(${d}deg)` }], 1000 + i * 250); });
-  await bewege(p, [{ transform: ort(...STEHT, -17) }, { transform: ort(350, 340, -60) }, { transform: LIEGT }], 600, { easing: "ease-in" }); if (alt()) return;
+  wie(["erschrickt", { bein1: undefined, bein2: undefined }]); await bewege(p, [{ transform: ort(...STEHT, -17) }, { transform: ort(350, 340, -60) }, { transform: LIEGT }], 600, { easing: "ease-in" }); if (alt()) return;
   blase.hidden = true; await warte(1300); if (alt()) return;
   lose.replaceChildren(); regen.forEach(([f, x, y, d]) => socke(hin, x, y, f, { dreh: d })); amBoden();
   await warte(900); if (alt()) return; sag("„Eine rote, eine grüne. Schon wieder.“"); await warte(2300); if (!alt()) fertig();
 }
 function szeneDrei() {
   const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Morgens im Schlafzimmer. Professor Daumen trägt zwei rote Socken. Die dritte, eine grüne, hat er sich als Mütze aufgesetzt." }));
-  const z = zimmer(svg, true, false); z.himmel.setAttribute("fill", "#bfe3fa"); z.mond.setAttribute("fill", "#ffd23f"); z.lade.querySelectorAll(":scope > g").forEach(e => e.remove()); [["R", 545, -14], ["G", 640, 10]].forEach(([f, x, d]) => z.lade.prepend(socke(e => (z.lade.append(e), e), x, 196, f, { dreh: d }))); z.fuss(1, "R"); z.fuss(2, "R"); z.p.style.transform = ort(330, 372); for (const [x, y] of [[320, 344], [342, 349]]) socke(e => (z.lose.append(e), e), x, y, "R", { s: .95 });
+  const z = zimmer(svg, true, false); z.himmel.setAttribute("fill", "#bfe3fa"); z.mond.setAttribute("fill", "#ffd23f"); z.lade.querySelectorAll(":scope > g").forEach(e => e.remove()); [["R", 545, -14], ["G", 640, 10]].forEach(([f, x, d]) => z.lade.prepend(socke(e => (z.lade.append(e), e), x, 196, f, { dreh: d }))); z.wie(["stolz", { hals: "" }]); z.fuss(1, "R"); z.fuss(2, "R"); z.p.style.transform = ort(330, 372); for (const [x, y] of [[320, 344], [342, 349]]) socke(e => (z.lose.append(e), e), x, y, "R", { s: .95 });
   socke(e => (z.lose.append(e), e), 334, 160, "G", { s: 1.5, dreh: 180 });
   $("blase-ende").textContent = "„Drei gezogen. Zwei passen. Die dritte wärmt auch.“"; $("blase-ende").hidden = false;
 }
@@ -563,4 +564,8 @@ szeneDrei();
 const fest = wo => { const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { const n = t.data.replace(/ ([+−·:=]) (?=[\d?])/g, "\u00a0$1\u00a0").replace(/(\d) (?=%|€)/g, "$1\u00a0").replace(/(\d)-mal/g, "$1\u2011mal"); if (n !== t.data) t.data = n; } };
 new MutationObserver(l => l.forEach(m => m.target.closest("svg") || fest(m.target))).observe(document.querySelector("main"), { childList: true, subtree: true });
 fest(document.querySelector("main"));
+/* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
+nachHilfe("a-b5", { seite: "links" });
+nachAntwort("a-o1", { satz: "„Eine rote weniger. Bei mir fehlt immer die Socke.“" });
+nachAntwort("a-erwisch", { gesicht: "verlegen" });
 starten();
