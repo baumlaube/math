@@ -1,0 +1,52 @@
+/* Lektion Vektoren. Farben durchgehend: x (rechts, links) orange, y (oben, unten) blau, erster Pfeil grün, zweiter Pfeil und Gesuchtes lila. */
+.hell{--text:#24221f;--papier:#fff;--z:#8a1660;--klein:#b84a00;--gross:#1259a8;--gut:#1d6b34;--linie:#d9d2c5;--leise:#625d55}
+.ta{color:var(--gut)}.tb{color:var(--z)}
+.t-gut{fill:var(--gut)!important}
+.schritt{display:block;font-size:1rem;font-weight:600;color:var(--leise)}
+.nowrap{white-space:nowrap}
+/* Pfeil über dem Namen */
+.vek{position:relative;display:inline-block;font-weight:700;line-height:1;padding-top:.3em;white-space:nowrap}
+.vek:before{content:"";position:absolute;left:0;right:0;top:.12em;border-top:2px solid}
+.vek:after{content:"";position:absolute;right:0;top:.12em;width:.28em;height:.28em;border:solid;border-width:2px 2px 0 0;transform:translateY(-.13em) rotate(45deg)}
+/* Spaltenvektor: zwei Zahlen übereinander in runden Klammern */
+.spalte{display:inline-grid;grid-template-rows:auto auto;justify-items:center;vertical-align:middle;padding:.05em .45em;line-height:1.15;font-weight:700;white-space:nowrap;border-inline:2px solid;border-radius:.6em/50%;margin:.12em .1em}
+.spalte i{font-style:normal}.spalte i:first-child{color:var(--klein)}.spalte i:last-child{color:var(--gross)}
+.rechnung,.formel{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.15rem .35rem}
+.formel{white-space:nowrap}
+.merke.satz{font-size:clamp(1.15rem,5.4vw,1.8rem)}
+.heft>li>b{font-size:clamp(1.1rem,4.7vw,1.35rem)}
+.heft .formel{justify-content:flex-start}
+sub{font-size:.65em;line-height:0}
+/* Eingabe: Spalte mit zwei Feldern übereinander, Punkt mit zwei Feldern nebeneinander, Minus-Taste */
+.eingabe.vektor{align-items:center}
+.vfeld{display:inline-flex;align-items:center;gap:.4rem;font-size:1.3rem;font-weight:700;flex-basis:100%}
+.vfeld .paar{display:inline-grid;gap:.4rem;padding:.35rem .7rem;border-inline:3px solid;border-radius:1.1rem/50%}
+.vfeld .reihe{display:inline-flex;align-items:center;gap:.3rem}
+.eingabe.vektor input{width:4.8rem;text-align:center;font-weight:400}
+.eingabe.vektor input.x{border-color:var(--klein)}.eingabe.vektor input.y{border-color:var(--gross)}
+.eingabe .minus{min-width:3.2rem;font-size:1.35rem;font-weight:700;line-height:1}
+.eingabe.einzeln input{width:5.5rem}
+.geloest .minus{display:none}
+button.hilfe{display:inline-flex;align-items:center;gap:.45rem}
+/* Antippen im Netz */
+svg.tippen{cursor:pointer;touch-action:manipulation}
+.schieber{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.schieber button:not(.fein){display:inline-flex;align-items:center;gap:.45rem}
+.schieber .fein{width:2.75rem;padding:0;font-weight:700;font-size:1.2rem}
+.geloest .schieber{display:none}
+.auswahl button .spalte{margin:0}
+.auswahl.quer{grid-template-columns:repeat(auto-fit,minmax(3.2rem,1fr))}.auswahl.quer button{text-align:center;padding-inline:.2rem}
+.auswahl .an{border-color:var(--z);border-width:4px;font-weight:700}
+.wahl-hilfe{margin-top:.6rem}
+#ueb-gegeben{font-size:1.2rem}#ueb-gegeben:empty{display:none}
+.kurz{margin:0;padding-left:1.2rem;font-size:1.2rem}.kurz li+li{margin-top:.5rem}
+/* Erste Seite */
+.film-ecke{position:absolute;top:.3rem;right:.3rem;display:flex;gap:.3rem}
+.ohne-prof .prof-figur{display:none}
+#schatz-1 .zwischen{position:static;background:#1c1a17}
+#schatz-1 .pfeil.nur-film:not(.bereit){right:.4rem;left:auto;top:auto;bottom:.4rem}
+#film-blase,#blase-ende{margin-left:auto;margin-right:auto}
+.ohne-prof #blase-ende{display:none}
+.rahmen:not(.wechsel){position:relative}
+.rahmen.klebt{position:sticky}
+@media (min-width:52rem){.rahmen>svg:not(.symbol){max-width:30rem;margin:auto}.rahmen.wechsel svg:not(.symbol){max-width:none}}

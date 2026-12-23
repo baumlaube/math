@@ -1,0 +1,32 @@
+/* Wenn die Form von x abhängt. Farben: dazu = orange, weg = lila, Fläche und Graph = blau */
+.hell{--text:#24221f;--papier:#fff;--z:#8a1660;--klein:#b84a00;--gross:#1259a8;--leise:#625d55}
+.ganz{white-space:nowrap}
+.eingabe.term input{width:12.5rem;flex:0 1 12.5rem}
+.tasten{display:flex;flex-wrap:wrap;gap:.35rem;flex-basis:100%;margin:0 0 .1rem}
+.tasten button{min-width:2.7rem;padding:.3rem .4rem;font-size:1.3rem;font-weight:600}
+.tasten[hidden]{display:none}
+.schon{display:block;font-size:1.125rem;font-weight:400;background:var(--gutbg);border-radius:.6rem;padding:.5rem .8rem;margin-bottom:.7rem}
+.nr{display:block;font-size:1rem;font-weight:400;color:var(--leise)}
+.zitat{border-left:5px solid var(--akzent);background:var(--papier);padding:.5rem 1rem;margin:.6rem 0}
+.zitat p{margin:.2rem 0}
+.falschzettel{text-align:center;font-weight:700;border:2px dashed var(--z);border-radius:.6rem;padding:.4rem}
+/* Regler mit den Werten, die mitlaufen */
+.zieh{margin:.4rem 0 1rem;padding:.5rem .9rem .7rem;border:2px solid var(--linie);border-radius:.8rem}
+.zieh .regler{margin:0;font-size:1.35rem}.zieh .regler input{height:2.75rem;touch-action:pan-y}
+.zieh dl{display:grid;grid-template-columns:auto 1fr auto;gap:.1rem .8rem;margin:.1rem 0 0;font-variant-numeric:tabular-nums}
+.zieh dt{color:var(--leise)}.zieh dd{margin:0;text-align:right;white-space:nowrap}.zieh dd+dd,.zieh .stark{font-weight:700}
+.paare{list-style:none;padding:0;margin:.6rem 0;display:grid;gap:.5rem}
+.paare li{display:flex;align-items:center;justify-content:space-between;gap:.4rem .8rem;padding:.4rem .8rem;border:2px solid var(--linie);border-radius:.8rem}
+.paare b{font-size:1.35rem;white-space:nowrap}
+.paare span{display:flex;gap:.4rem}.paare button{padding:.3rem .8rem;min-width:4.2rem}
+.paare li.gut{border-color:var(--gut);color:inherit}
+.paare .an{background:var(--gutbg);border-color:var(--gut)}
+#decke-1 .zwischen{position:static;background:#1c1a17}
+/* Rechts unten neben dem Bett ist Boden: Dort stört kein Knopf */
+#decke-1 .pfeil:not(.nur-film){top:auto;bottom:.3rem}
+#decke-1 .pfeil.nur-film:not(.bereit){bottom:.4rem;right:.4rem}
+#decke-1:not(.film) .ecke{top:auto;bottom:.3rem;left:auto;right:.3rem}
+@media (max-width:420px){.heft>li>b{font-size:1.15rem}.zieh dl{font-size:1.05rem;gap:.1rem .5rem}}
+@media (min-width:52rem){.schritte ol{flex-wrap:wrap}.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:32rem;margin:auto}}
+#decke-2 .rahmen .ecke{top:auto!important;bottom:.3rem;left:auto!important;right:.3rem} /* bewegung.js setzt den Platz im style */
+@media (min-width:52rem){#decke-2 .rahmen>svg:not(.symbol),#regler .rahmen>svg:not(.symbol){max-width:none!important}}

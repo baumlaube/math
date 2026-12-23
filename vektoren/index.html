@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vektoren einfach erklärt: Pfeile im Koordinatensystem</title>
+<meta name="description" content="Vektoren verstehen: Pfeil als Verschiebung, Spitze minus Fuß, Vektorkette, Parallelogramm, Mittelpunkt, Länge und Fläche. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/vektoren/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Vektoren: Drei nach rechts, zwei nach oben. Wo liegt der Schatz?">
+<meta property="og:description" content="Vektoren verstehen: Pfeil als Verschiebung, Spitze minus Fuß, Vektorkette, Parallelogramm, Mittelpunkt, Länge und Fläche. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/vektoren/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/vektoren.jpg?v=1d19e8ff">
+<meta property="og:image:alt" content="Drei nach rechts, zwei nach oben: Wo liegt der Schatz? Szene mit Professor Daumen aus der Lektion Vektoren.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="../assets/lektion.css?v=e77ad2ff5f">
+<link rel="stylesheet" href="../assets/vektoren.css?v=08199b8c5b">
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Vektoren","alternateName":"Drei nach rechts, zwei nach oben: Wo liegt der Schatz?","description":"Vektoren verstehen: Pfeil als Verschiebung, Spitze minus Fuß, Vektorkette, Parallelogramm, Mittelpunkt, Länge und Fläche. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/vektoren/","image":"https://mathe.herrseibert.de/assets/teilen/vektoren.jpg?v=1d19e8ff","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT50M","about":{"@type":"Thing","name":"Vektoren"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 7 bis 9","typicalAgeRange":"12-15"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Vektoren</a></li><li aria-current="page" id="pfad-hier">Die Schatzkarte</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Die Schatzkarte" hidden>
+<article class="seite film" id="schatz-1" data-aufgabe>
+<h1>Drei nach rechts, zwei nach oben: Wo liegt der Schatz?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="b-schatz" class="nur-stab hell" role="img" aria-label="Eine Schatzkarte mit Kästchen. Links unten steht ein Baum. Auf einem Zettel steht: Vom Baum aus 3 nach rechts, 2 nach oben. Weiter oben spritzt Wasser aus einem Loch, daneben steht der Professor."></svg>
+<div class="film-ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Der Professor hat an der falschen Stelle gegraben und eine Wasserleitung getroffen.<strong>Wo liegt der Schatz?</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Auf dem Zettel steht: Vom Baum aus 3&nbsp;nach rechts, 2&nbsp;nach oben. Gemeint sind Kästchen. Schau erst zu, danach suchst du den Schatz selbst.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Auf dem Zettel steht: Vom Baum aus 3&nbsp;Kästchen nach rechts, 2&nbsp;Kästchen nach oben. Der Professor hat woanders gegraben und eine Wasserleitung getroffen.</p>
+<div id="a-schatz" class="nur-stab"></div>
+</article>
+</section>
+
+<section data-titel="Pfeile" hidden>
+<article class="seite" id="koord-1" data-aufgabe>
+<h2>Wo liegt der Punkt?</h2>
+<div class="rahmen"><svg id="b-koord" role="img" aria-label="Koordinatensystem von minus 5 bis 5. Beispiel: Der Punkt P(4|3) liegt vom Nullpunkt aus 4 nach rechts und 3 nach oben."></svg></div>
+<p>Im Koordinatensystem startest du immer im Nullpunkt, dort wo sich die Achsen kreuzen. <b>P(<span class="t1">4</span>|<span class="t3">3</span>)</b> heißt: <span class="t1">4 nach rechts</span>, dann <span class="t3">3 nach oben</span>.</p>
+<p>Minus vorn heißt: nach links. Minus hinten heißt: nach unten. Mehr dazu steht in <a href="../minuszahlen/">Minuszahlen</a>. Punkte im Koordinatensystem kennst du auch aus <a href="../geraden/">Geraden</a>.</p>
+<div id="a-koord"></div>
+</article>
+<article class="seite" id="pfeil-1" data-aufgabe>
+<h2>Wie schreibt man diesen Pfeil als Vektor?</h2>
+<div class="rahmen"><svg id="b-pfeil" role="img" aria-label="Zwei Pfeile auf Kästchenpapier. Der Beispielpfeil geht 3 nach rechts und 2 nach oben. Der zweite Pfeil ist gefragt."></svg></div>
+<p>Der Professor hat eine Kiste ausgegraben. Darin liegt nur ein Zettel mit Pfeilen. Ein Pfeil beginnt am <b>Fuß</b> und endet an der <b>Spitze</b>.</p>
+<p>Der grüne Pfeil sagt: Geh <span class="t1">3 nach rechts</span> und <span class="t3">2 nach oben</span>. Kurz schreibt man <span data-spalte="3 2"></span>. Das heißt <b>Vektor</b>. Oben steht der Weg nach rechts (x), unten der Weg nach oben (y).</p>
+<div id="a-pfeil"></div>
+</article>
+<article class="seite" id="minus-1" data-aufgabe>
+<h2>Und wenn der Pfeil nach links oder unten geht?</h2>
+<div class="rahmen"><svg id="b-minus" role="img" aria-label="Ein Pfeil auf Kästchenpapier. Der Fuß ist ein Punkt, die Spitze zeigt in eine andere Richtung als nach rechts oben."></svg></div>
+<div id="a-minus-1"></div>
+<div id="merke-minus" hidden><div class="merke"><p class="t1">rechts +, links −</p><p class="t3">oben +, unten −</p></div></div>
+<div id="a-minus-2" hidden></div>
+</article>
+<article class="seite" id="gleich-1" data-aufgabe>
+<h2>Welche Pfeile zeigen denselben Vektor wie <span data-v="v"></span>?</h2>
+<div class="rahmen"><svg id="b-gleich" role="img" aria-label="Kästchenpapier mit dem Pfeil v: 3 nach rechts, 1 nach oben. Dazu fünf nummerierte Pfeile. 1: 3 nach rechts, 1 nach oben. 2: 3 nach links, 1 nach unten. 3: 6 nach rechts, 2 nach oben. 4: 3 nach rechts, 1 nach unten. 5: 3 nach rechts, 1 nach oben."></svg></div>
+<p>Auch Vektoren bekommen Namen: ein kleiner Buchstabe mit einem Pfeil darüber. <span data-v="v" class="ta"></span> liest man „Vektor v“.</p>
+<p>Ein Vektor sagt nur, wie weit und wohin man geht. Er sagt nicht, wo man startet.</p>
+<div id="a-gleich"></div>
+</article>
+<article class="seite" id="schieben-1" data-aufgabe>
+<h2>Wo steht der Schrank nach dem Verschieben?</h2>
+<div class="rahmen"><svg id="b-schieben" role="img" aria-label="Ein Zimmer von oben im Koordinatensystem. Ein dreieckiger Eckschrank hat die Ecken A(2|−4), B(5|−4) und C(2|−1). An der linken Wand ist eine Tür."></svg></div>
+<p>Das ist ein Zimmer von oben. Der Professor verschiebt den dreieckigen Schrank um den Vektor <span data-spalte="-7 2"></span>.</p>
+<p>Die neuen Ecken heißen A′, B′ und C′. Man sagt „A Strich“. Der Schrank darf die Wand berühren.</p>
+<div id="a-schieben"></div>
+</article>
+</section>
+
+<section data-titel="Von A nach B" hidden>
+<article class="seite" id="spitze-1" data-aufgabe>
+<h2>Wie kommst du von A nach B?</h2>
+<div class="rahmen"><svg id="b-sp1" role="img" aria-label="Koordinatensystem ohne Kästchen. A liegt bei x gleich 2 und y gleich 1. B liegt bei x gleich 8 und y gleich 5."></svg></div>
+<p>Diesmal fehlen die Kästchen. Du kennst nur die Punkte A(2|1) und B(8|5). Wie lang sind die beiden Stücke mit dem Fragezeichen?</p>
+<p>Der Vektor von A nach B heißt <span data-v="AB"></span>. Der erste Buchstabe ist der Fuß, der zweite ist die Spitze.</p>
+<div id="a-sp1"></div>
+</article>
+<article class="seite" id="spitze-2">
+<h2>Spitze minus Fuß</h2>
+<p>Beim letzten Pfeil war es 8&nbsp;−&nbsp;2 und 5&nbsp;−&nbsp;1: die Zahlen der Spitze minus die Zahlen vom Fuß. So bleibt genau der Weg dazwischen übrig.</p>
+<div class="merke satz"><p id="satz-sp"></p></div>
+<p class="neben">x<sub>A</sub> und y<sub>A</sub> sind die Zahlen vom Punkt A, x<sub>B</sub> und y<sub>B</sub> die vom Punkt B.</p>
+<p class="kern">Neues Beispiel: So steht es im Heft</p>
+<div class="rahmen"><svg id="b-sp2" role="img" aria-label="Pfeil vom Fuß A(3|−2) zur Spitze B(−1|4)."></svg></div>
+<div class="tafel" id="heft-sp"></div>
+</article>
+<article class="seite" id="spitze-3" data-aufgabe>
+<h2>Jetzt du, mit Minuszahlen</h2>
+<div class="rahmen"><svg id="b-sp3" role="img" aria-label="Zwei Punkte im Koordinatensystem ohne Kästchen: A(−3|−2) und B(2|−6)."></svg></div>
+<div id="a-sp3"></div>
+</article>
+<article class="seite" id="namen-1" data-aufgabe>
+<h2>Und wenn die Punkte anders heißen?</h2>
+<div class="rahmen"><svg id="b-namen" role="img" aria-label="Zwei Punkte im Koordinatensystem ohne Kästchen: K(1|−4) und R(5|2)."></svg></div>
+<p>Auf dem Aufgabenblatt steht: Gegeben sind die Punkte K(1|−4) und R(5|2). Berechne den Vektor <span data-v="RK"></span>.</p>
+<div id="a-namen"></div>
+</article>
+<article class="seite" id="punkt-1" data-aufgabe>
+<h2>Der Vektor ist bekannt. Welcher Punkt fehlt?</h2>
+<div class="rahmen"><svg id="b-punkt" role="img" aria-label="Koordinatensystem mit Kästchen. Ein Punkt ist eingezeichnet, der andere Punkt ist gesucht."></svg></div>
+<p>In beiden Aufgaben ist der Vektor <span data-v="v"></span> = <span data-spalte="5 -6"></span></p>
+<div id="a-punkt"></div>
+</article>
+</section>
+
+<section data-titel="Aneinanderhängen" hidden>
+<article class="seite" id="kette-1" data-aufgabe>
+<h2>Zwei Pfeile hintereinander: Wo kommst du an?</h2>
+<div class="rahmen"><svg id="b-kette1" role="img" aria-label="Kästchenpapier mit dem Startpunkt S. Auf einem Zettel stehen zwei Vektoren: a ist 2 oben, 3 unten. b ist 4 oben, minus 1 unten."></svg></div>
+<p>Auf dem Zettel stehen zwei Vektoren. Geh von S aus zuerst den Vektor <span data-v="a" class="ta"></span>. An seiner Spitze geht es gleich mit dem Vektor <span data-v="b" class="tb"></span> weiter.</p>
+<div id="a-kette1"></div>
+<div id="merke-kette" hidden><div class="merke"><p>Vektoren aneinanderhängen heißt: obere Zahlen zusammenzählen, untere Zahlen zusammenzählen.</p></div><p class="rechnung" id="summe"></p></div>
+</article>
+<article class="seite" id="kette-2" data-aufgabe>
+<h2>Und mit drei Pfeilen?</h2>
+<div class="rahmen"><svg id="b-kette2" role="img" aria-label="Drei Pfeile hängen aneinander. Sie beginnen am Start S und enden am Ziel Z."></svg></div>
+<p>Der Professor geht drei Vektoren nacheinander, vom Start S bis zum Ziel Z.</p>
+<p class="rechnung" id="drei-v"></p>
+<div id="a-kette2"></div>
+<div id="merke-gegen" hidden><div class="merke"><p>Gegenvektor: gleicher Weg, andere Richtung. Beide Vorzeichen drehen sich um.</p></div><p>Hin und zurück zusammen: <span data-spalte="-4 -1"></span> + <span data-spalte="4 1"></span> = <span data-spalte="0 0"></span>. Du bist wieder am Start.</p></div>
+</article>
+</section>
+
+<section data-titel="Vierecke und Mitte" hidden>
+<article class="seite" id="para-1" data-aufgabe>
+<h2>Wo liegt die vierte Ecke vom Parallelogramm?</h2>
+<div class="rahmen"><svg id="b-para1" role="img" aria-label="Koordinatensystem mit den Punkten A(−2|−1), B(2|−2) und C(3|1). Die Seiten AB und BC sind gezeichnet. Die Ecke D fehlt."></svg></div>
+<p>ABCD soll ein Parallelogramm sein: Gegenüberliegende Seiten sind parallel und gleich lang.</p>
+<p>Die Ecken stehen in der Reihenfolge A, B, C, D. So kommst du einmal außen herum und von D wieder zu A.</p>
+<p>Der grüne Pfeil führt von B nach C. Derselbe Pfeil führt auch von A nach D.</p>
+<div id="a-para1"></div>
+</article>
+<article class="seite" id="para-2" data-aufgabe>
+<h2>Die vierte Ecke ausrechnen</h2>
+<div class="tafel" id="heft-para"></div>
+<p class="kern">Jetzt du: ABCD ist ein Parallelogramm.</p>
+<div class="rahmen"><svg id="b-para2" role="img" aria-label="Die Punkte A(1|−4), B(6|−2) und C(4|3) im Koordinatensystem ohne Kästchen. Die Seiten AB und BC sind gezeichnet. D ist gesucht."></svg></div>
+<div id="a-para2"></div>
+</article>
+<article class="seite" id="mitte-1" data-aufgabe>
+<h2>Wo ist die Mitte der Strecke AB?</h2>
+<div class="rahmen"><svg id="b-mitte" role="img" aria-label="Zwei Punkte sind durch eine Strecke verbunden. Der Mittelpunkt M ist gesucht."></svg></div>
+<div id="a-mitte-1"></div>
+<div id="merke-mitte" hidden><p>Von A nach M ist es genau der halbe Weg. Ohne Zeichnung geht es so: Zähl beide x zusammen und teile durch&nbsp;2. Mit y machst du es genauso.</p><p class="rechnung" id="mitte-zahlen"></p><div class="merke satz"><p id="satz-mitte"></p></div></div>
+<div id="a-mitte-2" hidden></div>
+</article>
+</section>
+
+<section data-titel="Länge und Fläche" hidden>
+<article class="seite" id="laenge-1" data-aufgabe>
+<h2>Wie lang ist der Pfeil?</h2>
+<div class="rahmen"><svg id="b-laenge" role="img" aria-label="Ein schräger Pfeil. Dazu die beiden Wege nach rechts oder links und nach oben oder unten. Sie bilden mit dem Pfeil ein rechtwinkliges Dreieck."></svg></div>
+<p>Der Weg zur Seite und der Weg nach oben treffen sich im rechten Winkel. Der Pfeil ist die längste Seite. Also hilft der <a href="../pythagoras/">Satz des Pythagoras</a>.</p>
+<p>Ein Kästchen ist 1 Längeneinheit lang, kurz 1&nbsp;LE.</p>
+<div id="a-laenge-1"></div><div id="a-laenge-2" hidden></div><div id="a-laenge-3" hidden></div>
+<div id="merke-laenge" hidden><div class="merke satz"><p id="satz-laenge"></p></div><p>Die Striche links und rechts heißen „Länge von“. Hier war das: √(4² + 3²) = √25 = 5.</p></div>
+<div id="a-laenge-4" hidden></div>
+</article>
+<article class="seite" id="boot-1" data-aufgabe>
+<h2>Wie weit fährt das Boot zur Insel?</h2>
+<div class="rahmen"><svg id="b-boot" class="hell" role="img" aria-label="Seekarte. Der Hafen H liegt bei (−5|2), die Insel J bei (3|−4)."></svg></div>
+<p>Das Boot fährt geradeaus vom Hafen H(−5|2) zur Insel J(3|−4). Auf dieser Karte ist eine Einheit 1&nbsp;km.</p>
+<div id="a-boot"></div>
+</article>
+<article class="seite" id="flaeche-1" data-aufgabe>
+<h2>Wie groß ist das Parallelogramm?</h2>
+<div class="rahmen"><svg id="b-fl1" role="img" aria-label="Ein Parallelogramm aus den Vektoren a: 5 nach rechts, 1 nach oben, und b: 2 nach rechts, 4 nach oben. Es steckt in einem Rechteck. In den Ecken liegen farbige Reste."></svg></div>
+<p>Die Vektoren <span data-v="a" class="ta"></span> = <span data-spalte="5 1"></span> und <span data-v="b" class="tb"></span> = <span data-spalte="2 4"></span> bilden ein Parallelogramm. Wir zeichnen ein Rechteck außen herum und decken die Ecken mit bunten Stücken ab. Nicht bedeckt ist nur das Blaue: das Parallelogramm.</p>
+<div id="a-fl1"></div>
+</article>
+<article class="seite" id="flaeche-2" data-aufgabe>
+<h2>Fläche vom Parallelogramm: über Kreuz rechnen</h2>
+<div class="rahmen"><svg id="b-kreuz" role="img" aria-label="Die Vektoren a und b nebeneinander. Eine Linie verbindet die 5 oben links mit der 4 unten rechts. Eine zweite Linie verbindet die 1 unten links mit der 2 oben rechts."></svg></div>
+<p>Eben war es 5&nbsp;·&nbsp;4&nbsp;−&nbsp;1&nbsp;·&nbsp;2 = 18. Schreib die beiden Vektoren nebeneinander, dann liegen die Zahlen genau über Kreuz. Nimm zuerst Linie 1: links oben mal rechts unten. Zieh davon Linie 2 ab: links unten mal rechts oben.</p>
+<div class="merke satz"><p id="satz-fl"></p></div>
+<p>F ist die Fläche, hier 18&nbsp;FE. FE heißt Flächeneinheit, das ist ein Kästchen. Eine Fläche ist nie negativ. Kommt ein Minus heraus, lass es weg.</p>
+<div class="rahmen"><svg id="b-fl2" role="img" aria-label="Ein Parallelogramm aus den Vektoren a: 6 oben, minus 1 unten, und b: 2 oben, 3 unten."></svg></div>
+<div id="a-fl2"></div>
+</article>
+<article class="seite" id="flaeche-3" data-aufgabe>
+<h2>Und das Dreieck? Die Hälfte.</h2>
+<div class="rahmen"><svg id="b-fl3" role="img" aria-label="Das Dreieck ABC mit A(1|1), B(5|2) und C(3|5). Ein gleich großes Dreieck ergänzt es zum Parallelogramm."></svg></div>
+<p>Zwei gleiche Dreiecke ergeben zusammen ein Parallelogramm. Das kennst du aus <a href="../dreieck-trapez/">Dreieck, Parallelogramm, Trapez</a>.</p>
+<div class="tafel" id="heft-fl"></div>
+<p class="kern">Jetzt du: Berechne die Fläche vom Dreieck ABC.</p>
+<div class="rahmen"><svg id="b-fl4" role="img" aria-label="Das Dreieck ABC mit A(−2|−1), B(4|1) und C(1|5) im Koordinatensystem ohne Kästchen."></svg></div>
+<div id="a-fl3"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<div class="rahmen"><svg id="b-ueben" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<div class="rahmen"><svg id="b-erw1" class="hell" role="img" aria-label="Schatzkarte mit Koordinaten: Baum A(−6|−1), Brunnen B(−1|2), Bank C(1|−1). Der Professor steht unten links im Teich."></svg></div>
+<p>Auf dem letzten Zettel steht: „Geh vom Baum A zum Brunnen B. Merk dir den Vektor. Geh von der Bank C aus denselben Vektor. Dort liegt der Schatz.“</p>
+<p class="kern">Der Professor steht jetzt im Teich. Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="ende" data-aufgabe>
+<h2 id="ende-titel">Wo liegt der Schatz wirklich?</h2>
+<div class="rahmen"><svg id="b-ende" class="hell" role="img" aria-label="Schatzkarte mit Koordinaten: Baum A(−6|−1), Brunnen B(−1|2), Bank C(1|−1). Der Professor steht unten links im Teich."></svg></div>
+<p id="ende-text">Der Professor hat „Fuß minus Spitze“ gerechnet und steht im Teich. Der Schatz T liegt von der Bank C aus so, wie der Brunnen B vom Baum A aus liegt.</p>
+<div id="a-ende"></div>
+<div id="ende-rest" hidden>
+<p class="blase links" id="blase-ende" role="status"></p>
+<p>Der Professor schreibt seit 31&nbsp;Jahren an seinem Mathebuch und ist auf Seite&nbsp;4. Jetzt hat er auch Seite&nbsp;5.</p>
+<p class="kern">Das nimmst du mit:</p>
+<div class="merke"><ul class="kurz" id="kurz"></ul></div>
+<p class="neben"><a href="../formen/">Zurück zu Formen und Räume</a></p>
+</div>
+</article>
+</section>
+
+<!-- fragen --><p class="pruefung">Kam in der Abschlussprüfung dran: <a href="../pruefung-realschule/#gruppe-1">Realschule I</a>, <a href="../pruefung-realschule/#gruppe-2">Realschule II und III</a></p><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Was ist ein Vektor einfach erklärt?</h3>
+<p>Ein Vektor sagt, wie weit und in welche Richtung du gehst. Oben steht der Weg nach rechts, unten der Weg nach oben. Wo du startest, sagt er nicht. <a href="#pfeil-1">Schritt für Schritt</a></p>
+<h3>Wie berechnet man den Vektor zwischen zwei Punkten?</h3>
+<p>Spitze minus Fuß: oben x von B minus x von A, unten y von B minus y von A. Für A(2|1) und B(8|5) ist es oben 6 und unten 4. <a href="#spitze-2">Schritt für Schritt</a></p>
+<h3>Wie berechnet man die Länge eines Vektors?</h3>
+<p>Mit dem Satz des Pythagoras: beide Zahlen quadrieren, zusammenzählen, Wurzel ziehen. Der Vektor mit 4 oben und 3 unten ist 5 lang. <a href="#laenge-1">Schritt für Schritt</a></p>
+<h3>Wie findet man den vierten Eckpunkt vom Parallelogramm?</h3>
+<p>Der Vektor von A nach D ist derselbe wie der von B nach C. Berechne ihn und zähl ihn zu A dazu. <a href="#para-2">Schritt für Schritt</a></p>
+<h3>Wie berechnet man die Dreiecksfläche mit Vektoren?</h3>
+<p>Nimm zwei Vektoren, die an derselben Ecke anfangen. Rechne über Kreuz: links oben mal rechts unten minus links unten mal rechts oben. Davon nimmst du die Hälfte. <a href="#flaeche-3">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=d8f5d74f94"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=19cbcdf11b"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/vektoren.js?v=ba0d7600fc"></script>
+</body>
+</html>
