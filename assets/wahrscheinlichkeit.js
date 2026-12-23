@@ -106,9 +106,8 @@ function feldRad(svg, n, k) {
 
 /* ---------- Losstand und Professor ---------- */
 const HELL = f => { f.classList.add("stand"); return f; };
-/* kopf: [x, y, Drehung] vom Professor oder null. nieten: so viele liegen am Boden. zuege: Werte der gezogenen Lose */
-const TAUCHT = ["steht", { arm: [140, 172], arm2: [120, 165], bein1: [26, -14, -10], bein2: [-8, -44, -20], gesicht: "erschrocken" }];
-function losstand(svg, { nieten = 0, zuege = null, wie = "steht" } = {}) {
+/* Professor am Losstand. zuege: Werte der gezogenen Lose */
+function losstand(svg, { zuege = null } = {}) {
   HELL(svg); const add = malen(svg, 440);
   const t = (x, y, s, f, g = 32, a) => { const e = schrift([x, y], s, "", a); e.style.cssText = `fill:${f};stroke:#fff;font-size:${g}px`; return add(e); };
   add(el("rect", { width: 720, height: 345, fill: "#cdeafc" })); add(el("rect", { y: 345, width: 720, height: 95, fill: "#8cc36c" }));
@@ -117,50 +116,146 @@ function losstand(svg, { nieten = 0, zuege = null, wie = "steht" } = {}) {
   for (let i = 0; i < 6; i++) add(el("path", { d: `M${440 + i * 46} 66H${486 + i * 46}V104Q${463 + i * 46} 126 ${440 + i * 46} 104Z`, fill: i % 2 ? "#fff" : "#d6402b", stroke: "#8d2417", "stroke-width": 2 }));
   add(el("rect", { x: 466, y: 128, width: 220, height: 130, rx: 8, fill: "#fff", stroke: "#24221f", "stroke-width": 3 }));
   t(576, 164, "1 Los: 2 €", "#24221f"); t(576, 203, "100 Lose", "#1259a8"); t(576, 242, "20 Gewinne", "#b84a00");
-  const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" })); p.innerHTML = `<g transform="scale(-1,1)">${profBild(wie)}</g>`;
-  const fass = add(el("g")); trommel(e => (fass.append(e), e), 335, 368, 150, 104);
-  const zettel = add(el("g"));
-  const niete = i => { const g = el("g", { transform: `translate(${72 + i * 130},408) rotate(${[-6, 5, -3, 7, -5][i]})` }); g.append(el("rect", { x: -52, y: -23, width: 104, height: 46, rx: 4, fill: "#fff6d6", stroke: "#8a6a3e", "stroke-width": 3 })); const e = schrift([0, 8], "Niete"); e.style.cssText = "fill:#24221f;stroke:none;font-size:32px"; g.append(e); zettel.append(g); return g; };
-  for (let i = 0; i < nieten; i++) niete(i);
+  const p = add(el("g", { class: "prof-da", "stroke-linecap": "round", "stroke-linejoin": "round" })); p.innerHTML = `<g transform="translate(190,366) scale(-1.45,1.45)">${profBild("steht")}</g>`; losFilm.trommel(add, 340, 280, 66);
   if (zuege) for (let i = 0; i < 10; i++) {
     const x = 9 + i * 71, v = zuege[i], g = v > 0;
     add(el("rect", { x, y: 384, width: 63, height: 46, rx: 4, fill: v === undefined ? "none" : g ? "#ffd27a" : "#f2efe8", stroke: g ? "#b84a00" : "#3d5a2f", "stroke-width": g ? 4 : 2, ...(v === undefined ? { "stroke-dasharray": "6 6" } : {}) }));
     if (v !== undefined) { const e = schrift([x + 31.5, 413], v + " €"); e.style.cssText = `fill:${g ? "#b84a00" : "#625d55"};stroke:none;font-size:27px`; add(e); }
   }
-  return { p, niete };
 }
-const IM_FASS = ort(335, 176, 180);
-async function szeneLos(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; };
-  blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht am Losstand und zieht fünf Lose. Alle fünf sind Nieten. Er beugt sich immer tiefer in die Lostrommel und fällt kopfüber hinein. Nur seine Beine schauen noch heraus."></svg>';
-  const svg = ziel.firstChild;
-  if (ruhig) { losstand(svg, { nieten: 5, wie: TAUCHT }).p.style.transform = IM_FASS; sag("„Fünf Nieten! Jetzt muss der Gewinn kommen.“"); return fertig(); }
-  const { p, niete } = losstand(svg), steht = ort(208, 366), q = s => p.querySelector(s); p.style.transform = steht;
-  sag("„Fünf Lose. Eins davon gewinnt bestimmt.“"); await warte(1500); if (alt()) return;
-  const arm = q(".arm"); arm.style.transformOrigin = "-10px -86px";
-  for (let i = 0; i < 5; i++) {
-    arm.animate([{ transform: "rotate(0)" }, { transform: "rotate(105deg)" }, { transform: "rotate(150deg)" }, { transform: "rotate(0)" }], { duration: 560 });
-    await warte(300); if (alt()) return;
-    const g = niete(i), z = g.getAttribute("transform"); g.animate([{ transform: `translate(${285 - 72 - i * 130}px,-190px) rotate(-200deg)` }, { transform: "none" }], { duration: 380, easing: "ease-in", composite: "add" }); g.setAttribute("transform", z);
-    await warte(380); if (alt()) return;
+/* ---------- Film: Das fünfte Los ----------
+   Drehbuch: entwurf/drehbuecher/wahrscheinlichkeit.md. Gezeichnet in 390 × 299 Punkten, unten bleiben rund 50 für die Knöpfe frei.
+   15 Lose: 11 öffnet er, alle Nieten. 4 verschenkt er, davon ist eins ein Gewinn, drei bleiben zu. */
+const losFilm = (() => {
+  const RAND = "#3b2c21", D = "#24221f", LP = "#8a1660", TH = 202;
+  const gruppe = (attr, ...t) => { const g = el("g", attr); g.append(...t); return g; }, flaeche = (d, fill, a = {}) => el("path", { d, fill, ...a }), zug = (d, st = RAND, w = 2, a = {}) => el("path", { d, fill: "none", stroke: st, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...a });
+  const kasten = (x, y, b, h, fill, a = {}) => el("rect", { x, y, width: b, height: h, fill, ...a }), schrift2 = (x, y, t, gr = 16, f = D) => { const e = el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central" }, t); e.style.cssText = `font-size:${gr}px;font-weight:700;fill:${f};stroke:none`; return e; };
+Object.assign(PROFFIGUR.GESICHT, (() => { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, G = "#8f8779";
+  return { zuckt: `<ellipse cx="-10.4" cy="-116" rx="6.6" ry="8" fill="#fff" stroke="${R}" stroke-width="1.2"/><circle cx="-11" cy="-115.6" r="1.8" fill="#1d1a19"/><path d="M-1.4-115.4Q4.6-111 10.8-115.8Q9.6-109.6 4.6-109.6Q-.4-109.6-1.4-115.4Z" fill="#fff" stroke="${R}" stroke-width="1"/><circle cx="4" cy="-112.6" r="1.7" fill="#1d1a19"/><path d="M-2-115.4Q4.6-124 11.2-115.8Q4.6-111-2-115.4Z" fill="#e9b48c" stroke="${R}" stroke-width="1.2"/>` + s("M-17-127.6q4-3.6 9-1.4M0-122.4q5-1 10.6-4.4", G, 2.8) + s("M13.4-119l3.4-2M14-115.8h3.8M13.4-112.8l3.2 1.8", "#c22a22", 1.5) + `<path d="M-11.6-101.4Q-2-96.4 10.4-104Q7-90.4-1.8-90.6Q-9.6-91-11.6-101.4Z" fill="#fff" stroke="${R}" stroke-width="1.4"/>` + s("M-10-97.4Q-1.6-93.4 8.8-98.4", R, .9),
+    kuss: s("M-13.6-115.6q3.4 3 7 0M0-115.6q3.8 3.2 8 0", R, 2) + s("M-14-122.6q3-2.4 6.4-1M.4-123.6q4-2.6 7.6 0", G, 2.6) + `<path d="M-6.4-100.2q3-2.6 4.6.4q3-1.8 2.8 1.2q-.6 1.6-2 1.6q1.6 1.2.2 3q-2.4 1.6-4.4-.8z" fill="#c9675c" stroke="${R}" stroke-width="1"/>`,
+    ratlos: `<ellipse cx="-9.8" cy="-116" rx="4.6" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.1"/><circle cx="-11" cy="-114" r="2" fill="#1d1a19"/><ellipse cx="4" cy="-116" rx="4.6" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.1"/><circle cx="2.6" cy="-114" r="2" fill="#1d1a19"/>` + s("M-15-122.4l7-1.6M.4-128.4q4.4-3 8 .4", G, 2.6) + s("M-8.4-97.4q3-3 5.6-.6t5.6-1.6", R, 1.9) }; })());
+{ const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, br = d => s(d, "#8f8779", 2.6), a = x => `<ellipse cx="${x}" cy="-116.5" rx="4.3" ry="5" fill="#fff" stroke="${R}" stroke-width="1.1"/>`, G = PROFFIGUR.GESICHT; G.augenhoch = a(-9.8) + a(3.8) + `<circle cx="-9.6" cy="-119.4" r="2"/><circle cx="4" cy="-119.4" r="2"/>` + br("M-13.6-124.6q3-2 6-.8M.6-125.2q4-2.4 7.2.4") + s("M-6-98H1.6", R, 1.7);
+  G.zucktzu = G.zuckt.replace("Q4.6-111-2-115.4Z", "Q4.6-107-2-115.4Z").replace("M0-122.4q5-1 10.6-4.4", "M0-120.6q5-.4 10.6-3"); } // zucktzu: Das Lid ist gerade unten
+function professor({ x, y, gr = 160, haltung = "steht", gesicht, greift, greift2, spiegel = false, dreh = 0, um = [0, 0], mehr = {} }) {
+  const m = gr / 160, o = { ...(typeof haltung === "string" ? PROFFIGUR.HALTUNG[haltung] : haltung), ...mehr }; if (gesicht) o.gesicht = gesicht;
+  const arm = (ziel, sx) => { const r = dreh * Math.PI / 180, px = (ziel[0] - x) / m * (spiegel ? -1 : 1) - um[0], py = (ziel[1] - y) / m - um[1], qx = px * Math.cos(r) + py * Math.sin(r) + um[0], qy = -px * Math.sin(r) + py * Math.cos(r) + um[1], dx = qx - sx, dy = qy + 86, w = Math.atan2(-dx, dy) * 180 / Math.PI; return [w - 6, w + 6, Math.hypot(dx, dy) / 43.8]; };
+  if (greift) o.arm = arm(greift, -10); if (greift2) o.arm2 = arm(greift2, 12);
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m}) rotate(${dreh} ${um[0]} ${um[1]})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(o); return g;
+}
+/* Los: zu (alle gleich), niete (grau), gewinn (golden) */
+const sternBahn = (r, k = .45) => "M" + Array.from({ length: 10 }, (_, i) => { const w = i * Math.PI / 5, q = i % 2 ? r * k : r; return (q * Math.sin(w)).toFixed(1) + " " + (-q * Math.cos(w)).toFixed(1); }).join("L") + "Z";
+function los(x, y, art = "zu", m = 1, dreh = 0) {
+  const g = el("g", { class: "los", transform: `translate(${x} ${y}) rotate(${dreh}) scale(${m})`, "stroke-linejoin": "round" }), r = f => kasten(-15, -10.5, 30, 21, f, { rx: 2, stroke: art === "gewinn" ? "#8a5a00" : art === "niete" ? "#6f6a60" : "#8a6a3e", "stroke-width": 1.8 });
+  if (art === "zu") g.append(flaeche("M-15-10.5H15V-4a3.6 3.6 0 0 0 0 8V10.5H-15V4a3.6 3.6 0 0 0 0-8Z", "#ffe08a", { stroke: "#8a6a3e", "stroke-width": 1.8 }), schrift2(0, .6, "LOS", 10.5, "#8d2417"));
+  if (art === "niete") g.append(r("#cfccc4"), el("circle", { cx: -4, cy: -3, r: 1.5, fill: "#4f4a43" }), el("circle", { cx: 4, cy: -3, r: 1.5, fill: "#4f4a43" }), zug("M-5 5.5Q0 .5 5 5.5", "#4f4a43", 1.9));
+  if (art === "gewinn") g.append(r("#ffcf3a"), flaeche(sternBahn(8.4), "#fff7d0", { stroke: "#8a5a00", "stroke-width": 1.3 })); return g;
+}
+/* Lostrommel aus Glas, x, y = Mitte der Kugel, r = Radius. Alle Lose sehen gleich aus und sind nur angedeutet */
+function lostrommel(x, y, r = 50) {
+  const g = gruppe({}, zug(`M${x - r * .9} ${y + r * 1.35}L${x - r * 1.08} ${y}M${x + r * .9} ${y + r * 1.35}L${x + r * 1.08} ${y}M${x - r * 1.1} ${y + r * 1.35}H${x + r * 1.1}`, "#8d2417", r * .13), el("circle", { cx: x, cy: y, r, fill: "#eef8fd", stroke: "#5d7685", "stroke-width": 3 }));
+  for (let i = 0; i < 150; i++) { const a = Math.abs(Math.sin(i * 12.9898) * 43758.5) % 1, c = Math.abs(Math.sin(i * 78.233) * 12543.7) % 1, X = (a * 2 - 1) * r * .84, Y = -r * .22 + c * r * 1.06; if (Math.hypot(X, Y) < r * .82) g.append(los(x + X, y + Y, "zu", r / 105, (i * 47) % 120 - 60)); }
+  g.append(flaeche(`M${x - r * .7} ${y - r * .3}Q${x - r * .5} ${y - r * .75} ${x - r * .1} ${y - r * .8}Q${x - r * .4} ${y - r * .6} ${x - r * .54} ${y - r * .22}Z`, "#fff", { opacity: .9 }), el("circle", { cx: x - r * 1.08, cy: y, r: r * .1, fill: "#f0c36a", stroke: "#5b2714", "stroke-width": 1.5 }), el("circle", { cx: x + r * 1.08, cy: y, r: r * .1, fill: "#f0c36a", stroke: "#5b2714", "stroke-width": 1.5 }), zug(`M${x + r * 1.08} ${y}h${r * .2}v${r * .34}h${r * .16}`, "#5b2714", r * .08)); return g;
+}
+/* Aufblasbarer Flamingo, Blick nach links, x, y = Boden, 150 breit und 150 hoch bei m = 1. luft: 1 prall, um 0.4 noch schlaff (Hals hängt) */
+function flamingo({ x, y, m = 1, luft = 1, spiegel = false, blick = [-.5, .3] }) {
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m})`, "stroke-linejoin": "round", "stroke-linecap": "round" }), P = "#ff7fb0", D = "#8f1f52", R = { stroke: D, "stroke-width": 2.6 }, u = Math.max(0, Math.min(1, luft)), mi = (a, b) => a + (b - a) * u;
+  const hals = `M-34 ${mi(-14, -26)}C${mi(-60, -84)} ${mi(-30, -52)} ${mi(-66, -8)} ${mi(-46, -84)} ${mi(-78, -38)} ${mi(-24, -116)}`, K = [mi(-80, -44), mi(-20, -122)];
+  g.append(flaeche(`M44 ${mi(-20, -34)}Q74 ${mi(-22, -66)} 78 ${mi(-20, -58)}Q80 ${mi(-14, -30)} 52 -12Z`, "#ff5c98", R), el("ellipse", { cx: 6, cy: mi(-11, -25), rx: 62, ry: mi(11, 25), fill: P, ...R }), el("ellipse", { cx: 8, cy: mi(-14, -34), rx: 34, ry: mi(4, 9), fill: "#ffb3d1", stroke: D, "stroke-width": 2 }));
+  g.append(zug(hals, D, mi(17, 23)), zug(hals, P, mi(12, 18)), flaeche(`M8 ${mi(-9, -22)}Q30 ${mi(-20, -44)} 54 ${mi(-10, -26)}Q46 -6 22 -8Q8 -10 8 ${mi(-9, -22)}Z`, "#ff5c98", R));
+  const k = el("g", { transform: `translate(${K}) rotate(${mi(-70, 0)})` }); k.append(flaeche("M-12-4Q-32-6-36 8Q-37 18-31 21Q-27 12-10 10Z", "#fff3e0", R), flaeche("M-35.4 5Q-38 17-31 21Q-28.6 15-23.6 12.4Q-27 6-35.4 5Z", "#24221f"), el("circle", { r: 17, fill: P, ...R }), el("ellipse", { cx: -5, cy: -4, rx: 6.6, ry: 7.4, fill: "#fff", stroke: D, "stroke-width": 1.6 }), el("circle", { cx: -5 + blick[0] * 3, cy: -4 + blick[1] * 3, r: 2.8, fill: "#1d1a19" }), flaeche("M-12-5Q-11-12-5-12Q1.4-12 2-5Z", "#ff5c98", { stroke: D, "stroke-width": 1.6 }), zug("M2-7l5-3M1-10l3.6-4.6", D, 2)); g.append(k);
+  g.append(zug(`M20 ${mi(-15, -38)}q8-6 20 0`, "#fff", 3, { opacity: .8 }), kasten(60, -14, 9, 7, "#fff", { rx: 2, stroke: D, "stroke-width": 1.6 })); return g;
+}
+/* Goldenes Leuchten hinter etwas, x, y = Mitte */
+const leuchten = (x, y, r = 120) => { const id = "gold" + Math.round(x * 7 + y), v = el("radialGradient", { id }); [[0, "#fffbe0", 1], [.35, "#ffdf62", .95], [1, "#ffc21a", 0]].forEach(([o, f, a]) => v.append(el("stop", { offset: o, "stop-color": f, "stop-opacity": a }))); const g = gruppe({}, v, el("circle", { cx: x, cy: y, r, fill: `url(#${id})` })); for (let i = 0; i < 14; i++) { const w = i * Math.PI / 7 + .15, P = (q, a) => `${x + q * Math.cos(w + a)} ${y + q * Math.sin(w + a)}`; g.append(flaeche(`M${P(r * .3, 0)}L${P(r * 1.15, -.06)}L${P(r * 1.15, .06)}Z`, "#fff0a0", { opacity: .75 })); } return g; };
+  const weich = (t, ab, dauer) => { const u = Math.min(Math.max((t - ab) / dauer, 0), 1); return u * u * (3 - 2 * u); };
+  const mix = (a, b, u) => a + (b - a) * u, mix2 = (p, q, u) => [mix(p[0], q[0], u), mix(p[1], q[1], u)], bahn = (p, m, q, u) => mix2(mix2(p, m, u), mix2(m, q, u), u);
+  const karte = (x, y, b, h) => kasten(x, y, b, h, "#fff", { rx: 7, stroke: D, "stroke-width": 2.5 }), platz = i => [20 + i * 21.76 + Math.floor(i / 5) * 9, 226];
+  function denkblase({ x, y, b, h, kopf, op = 1 }, ...t) { const g = gruppe({ opacity: op }); gedankenblase(e => g.append(gruppe({ transform: "scale(.5)" }, e)), { x: 2 * x, y: 2 * y, b: 2 * b, h: 2 * h, kopf: kopf.map(v => 2 * v) }); g.append(...t); return g; }
+  /* hand, hand2: linke und rechte Hand als Punkt im Bild */
+  function kind({ x = 346, y = 262, gr = 108, hand, hand2, mund = "froh" }) {
+    const m = gr / 102, P = (p, a, b) => p ? [(p[0] - x) / m, (p[1] - y) / m] : [a, b], g = gruppe({ transform: `translate(${x} ${y}) scale(${m})`, "stroke-linecap": "round", "stroke-linejoin": "round", stroke: RAND, "stroke-width": 1.6 }, zug("M-7 0V-34M7 0V-34", "#2f4870", 9), flaeche("M-14-36Q-14-68 0-70Q14-68 14-36Z", "#e8730c"), zug(`M-11-60L${P(hand, -24, -42)}M11-60L${P(hand2, 24, -42)}`, "#f2c6a0", 7), el("circle", { cy: -84, r: 15, fill: "#f2c6a0" }), flaeche("M-15-86Q-14-103 0-102Q14-103 15-86Q0-95-15-86Z", "#6d431a"));
+    for (const q of [-6, 4]) g.append(el("circle", { cx: q, cy: -83, r: 1.7, fill: "#1d1a19", stroke: "none" })); g.append(zug({ froh: "M-6-75.5Q-1-71.5 4-75.5", ernst: "M-5-75H4", offen: "M-3-75.5a2.4 2.6 0 1 0 4 0z" }[mund], RAND, 1.6)); return g;
   }
-  sag("„Fünf Nieten! Jetzt muss der Gewinn kommen.“"); await warte(1500); if (alt()) return;
-  profHaltung(p, TAUCHT); profGesicht(p, "freundlich"); await bewege(p, [{ transform: steht }, { transform: ort(222, 356, 38) }], 700); if (alt()) return;
-  await warte(500); if (alt()) return;
-  profGesicht(p, "erschrocken"); await bewege(p, [{ transform: ort(222, 356, 38) }, { transform: ort(262, 140, 120) }, { transform: IM_FASS }], 620, { easing: "ease-in" }); if (alt()) return;
-  for (const [s, v] of [[".bein1", 1], [".bein2", -1]]) { const b = q(s); b.style.transformOrigin = "0 -42px"; b.animate([{ transform: `rotate(${24 * v}deg)` }, { transform: `rotate(${-24 * v}deg)` }], { duration: 210, iterations: 8, direction: "alternate" }); }
-  await warte(1700); if (alt()) return;
-  sag("„Hier unten ist es dunkel.“"); await warte(1700); if (!alt()) fertig();
+  /* Die Frau, der die Bude gehört: am linken Rand, mit Strohhut */
+  function budenfrau() {
+    const g = gruppe({ stroke: RAND, "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round" }, flaeche("M-6 210V146Q0 128 22 128Q46 128 50 150V210Z", "#fff")); for (const x of [2, 18, 34]) g.append(kasten(x, x === 18 ? 129 : 133, 8, 78, "#3f8fd2", { stroke: "none" }));
+    g.append(el("circle", { cx: 24, cy: 106, r: 20, fill: "#e9b48c" }), flaeche("M4 104Q0 126 8 130Q4 116 8 100ZM44 104Q48 126 40 130Q44 116 40 100Z", "#b5482a"), flaeche("M-6 92Q24 100 54 92Q52 86 42 87L40 68Q24 62 8 68L6 87Q-4 86-6 92Z", "#f1d58a"), flaeche("M6.4 84Q24 90 41.6 84L41 77Q24 82 7 77Z", "#d6402b"), el("circle", { cx: 20, cy: 106, r: 1.9, fill: "#1d1a19", stroke: "none" }), el("circle", { cx: 32, cy: 106, r: 1.9, fill: "#1d1a19", stroke: "none" }), zug("M19 115Q26 120 33 115", RAND, 1.8));
+    return g;
+  }
+  const plakat = () => gruppe({}, karte(302, 24, 76, 82), flamingo({ x: 340, y: 100, m: .44 }), los(360, 40, "gewinn", .85, 6)), schein = (x, y, t, f, d) => gruppe({ transform: `translate(${x} ${y}) rotate(${d})` }, kasten(-19, -10.5, 38, 21, f, { rx: 2, stroke: D, "stroke-width": 1.6 }), schrift2(0, .5, t, 12.5, "#fff"));
+  const zweiEuro = (x, y, r) => gruppe({}, el("circle", { cx: x, cy: y, r, fill: "#cdd1d6", stroke: "#5f6368", "stroke-width": 2 }), el("circle", { cx: x, cy: y, r: r * .73, fill: "#f0c64a", stroke: "#a87c1c", "stroke-width": 1.5 }), schrift2(x, y + 1, "2 €", r * .72));
+  /* Was sich nicht bewegt, wird nur einmal gezeichnet */
+  const lager = {}, einmalig = (name, f) => lager[name] ||= f();
+  function buehne(svg, { trommel = true, frauHand = null } = {}) {
+    svg.setAttribute("viewBox", "0 0 720 552"); const g = gruppe({ transform: `scale(${720 / 390})` }), add = e => (g.append(e), e); svg.replaceChildren(g);
+    add(einmalig("hinten", () => { const h = gruppe({}, kasten(0, 0, 390, 299, "#cdeafc"), kasten(0, 146, 390, 153, "#a5d089")); for (const x of [2, 388]) h.append(kasten(x - 4, 0, 8, 260, "#7a4b2a")); for (let i = 0; i < 10; i++) h.append(flaeche(`M${i * 39} 0h39v10q-19.5 13-39 0z`, i % 2 ? "#fff" : "#d6402b", { stroke: "#8d2417", "stroke-width": 1.5 })); return h; }));
+    if (trommel) { add(einmalig("frau", () => budenfrau())); add(einmalig("trommel", () => lostrommel(104, 141, 45))); if (frauHand) { const d = `M42 146Q${mix(42, frauHand[0], .4)} 186 ${frauHand}`; add(zug(d, RAND, 13)); add(zug(d, "#e9b48c", 9.6)); } } return add;
+  }
+  const theke = (add, lose = "") => { add(kasten(-4, TH, 398, 100, "#c98f56", { stroke: "#7a4b2a", "stroke-width": 2.5 })); add(kasten(0, TH, 390, 7, "#e0ad78")); [...lose].forEach((a, i) => a !== "." && add(los(...platz(i), { n: "niete", g: "gewinn", z: "zu" }[a], .68))); };
+  const HAND = [170, 148], IN = [150, 146], ZEIGT = [156, 132];
+  return {
+    weich, HAND, IN, ZEIGT, bahn, mix2, platz,
+    /* zahlt: null oder 0 bis 1 */
+    anfang(svg, { op = 1, zahlt = null }) {
+      const u = zahlt, holt = u === null ? 0 : weich(u, .5, .4), add = buehne(svg, { frauHand: u === null ? null : [mix(98, 60, holt), mix(194, 182, holt)] }), geld = u === null ? null : u < .5 ? mix2([186, 178], [120, 195], weich(u, .1, .35)) : mix2([120, 195], [74, 182], holt);
+      add(einmalig("plakat", plakat)); add(kind({ hand: [320, 158] })); add(professor({ x: 220, y: 290, gr: 190, gesicht: u === null ? "augenhoch" : "freundlich", ...(u === null ? {} : { greift: mix2([190, 180], [158, 190], weich(u, .1, .35) - weich(u, .55, .3)) }) }));
+      if (u === null) add(denkblase({ x: 92, y: 8, b: 202, h: 76, kopf: [214, 104], op }, ...[0, 1, 2, 3].map(i => los(124 + i * 32, 46, "niete", .95)), los(260, 46, "gewinn", 1.15)));
+      theke(add); add(karte(18, 210, 180, 33)); add(schrift2(44, 227, "100", 19)); add(los(80, 226.5, "zu", .85)); add(zug("M101 226.5H113", D, 4)); add(flaeche("M121 226.5l-11-7v14z", D)); add(schrift2(142, 227, "20", 19, "#b84a00")); add(los(174, 226.5, "gewinn", .85)); add(karte(216, 210, 108, 33)); add(los(242, 226.5, "zu", .85)); add(schrift2(270, 227, "=", 18)); add(schrift2(298, 227, "2 €", 18));
+      if (geld) { add(schein(geld[0] + 6, geld[1] - 6, "10 €", "#c8503f", 14)); add(schein(...geld, "20 €", "#2f6fae", -8)); }
+    },
+    /* hand: vordere Hand. haelt: { art, p, m, dreh }. fliegt: [[Mitte, Drehung]…] offene Nieten in der Luft. huepf: Punkte nach oben */
+    zieht(svg, { hand = HAND, haelt, gesicht = "freundlich", lose = "", fliegt = [], huepf = 0, mund = "froh", dreh = 0 }) {
+      const add = buehne(svg); add(einmalig("plakat", plakat)); add(kind({ mund })); add(professor({ x: 230, y: 300 - huepf, gr: 230, gesicht, greift: [hand[0], hand[1]], dreh })); theke(add, lose); if (haelt) add(los(...haelt.p, haelt.art, haelt.m || 1.8, haelt.dreh ?? -8)); for (const [p, d] of fliegt) add(los(...p, "niete", 1, d));
+    },
+    /* Er gibt vier Lose her und winkt ab */
+    schenkt(svg, u) {
+      const add = buehne(svg), g = weich(u, .08, .3), ab = weich(u, .46, .12), t = Math.max(0, u - .5) * 26, F = u < .4 ? mix2([252, 176], [286, 168], g) : mix2([286, 168], [302, 186], weich(u, .4, .12)), H = ab ? mix2([284, 172], [278 + 11 * Math.sin(t), 112 + 4 * Math.cos(t)], ab) : [F[0] - 4, F[1] + 4];
+      add(einmalig("plakat", plakat)); add(kind({ hand: u < .4 ? mix2([318, 210], [298, 174], g) : [F[0] - 4, F[1] + 6], hand2: ab ? [F[0] + 8, F[1] + 14] : null, mund: "offen" })); add(professor({ x: 216, y: 292, gr: 216, spiegel: true, gesicht: "stolz", greift: H, greift2: [192, 176] })); add(los(188, 172, "zu", 1.15, 10));
+      for (let i = 0; i < 4; i++) add(los(F[0] - 12 + i * 9, F[1] - 12 + Math.abs(i - 1.5) * 3, "zu", 1.05, -24 + i * 16)); theke(add, "nnnnnnnnnn");
+    },
+    /* Großaufnahme. licht: 0 bis 1 hinter ihm, lid: 0 ruhig, 1 gezuckt, null: Er lächelt noch ahnungslos. art: sein Los */
+    zuckt(svg, { licht = 0, lid = null, art = "niete" }) {
+      const add = buehne(svg, { trommel: false }), h = [330, 122]; if (licht) { const g = gruppe({ opacity: licht }, einmalig("licht", () => leuchten(330, 112, 125))); add(g); }
+      add(kind({ x: 296, y: 262, gr: 148, hand2: h, hand: [282, 200], mund: licht ? "offen" : "froh" })); for (const i of [0, 1, 2]) add(los(272 + i * 9, 192 + Math.abs(i - 1) * 2, "zu", 1.05, -18 + i * 18)); add(los(h[0] + 4, h[1] - 12, licht ? "gewinn" : "zu", 1.7, 8)); theke(add);
+      add(professor({ x: 132, y: 420, gr: 400, gesicht: lid === null ? "stolz" : lid ? "zucktzu" : "zuckt", greift: [58, 216] })); add(los(48, 196, art, 2.6, -8));
+    },
+    waechst(svg, u) { // Der Flamingo bläst sich auf und schiebt ihn hinaus
+      const add = buehne(svg, { trommel: false }), w = weich(u, 0, .75), s = weich(u, .25, .6), z = u > .8 ? 1.5 * Math.sin((u - .8) * 60) : 0; add(einmalig("plakat", plakat)); add(professor({ x: mix(176, 34, s), y: mix(290, 276, s), gr: 190, dreh: -19 * s, gesicht: "zuckt", haltung: { arm: [100, 130], arm2: [-60 * s, -100 * s] } })); add(flamingo({ x: mix(282, 208, w), y: TH + 3, m: mix(.4, 1.24, w), luft: mix(.1, 1, w), blick: [-.9, .2] }));
+      add(kind({ x: 350, gr: 104, hand2: [373, 162 + z], hand: [326, 178], mund: "offen" })); add(los(372, 148 + z, "gewinn", 1.05, 8)); theke(add, "nnnnnnnnnnzgzzn");
+    },
+    frage(svg, op = 1) { // Schlussbild: 2 € gegen ein geschlossenes Los
+      const add = buehne(svg, { trommel: false }); add(flamingo({ x: 318, y: TH + 3, m: .78, blick: [-.4, .6] })); add(kind({ x: 364, gr: 104, hand: [340, 176] })); add(professor({ x: 186, y: 292, gr: 184, gesicht: "augenhoch", greift: [166, 178] }));
+      add(denkblase({ x: 8, y: 6, b: 244, h: 96, kopf: [174, 112], op }, zweiEuro(62, 54, 30), los(142, 54, "zu", 2.3), schrift2(207, 55, "?", 58, LP))); theke(add, "nnnnnnnnnnzgzzn");
+    },
+    trommel: (add, x, y, r) => add(lostrommel(x, y, r)), flamingo: (add, o) => add(flamingo(o)), kind: (add, o) => add(kind(o)), professor: (add, o) => { const g = professor(o); g.classList.add("prof-da"); return add(g); }
+  };
+})();
+async function szeneLos(ziel, blase, fertig = () => {}) {
+  const nr = ++filmLauf, alt = () => nr !== filmLauf; blase.hidden = true;
+  ziel.innerHTML = '<svg class="stand" role="img" aria-label="Losbude auf dem Schulfest. Ein Kind möchte den Flamingo vom Plakat. Professor Daumen bezahlt und denkt: Nach vier Nieten kommt ein Gewinn. Er zieht fünf Lose, alle sind Nieten. Er zieht noch fünf, wieder nur Nieten. Vier weitere Lose verschenkt er ungeöffnet an das Kind und behält das fünfte. Es ist eine Niete. Hinter ihm leuchtet es golden: Das Kind hat gewonnen. Der Flamingo bläst sich auf und schiebt den Professor zur Seite. Am Ende denkt er an eine 2-Euro-Münze und ein geschlossenes Los mit Fragezeichen."></svg>'; const svg = ziel.firstChild, F = losFilm, { weich, HAND, IN, ZEIGT, mix2, bahn, platz } = F;
+  if (ruhig) { F.frage(svg); return fertig(); }
+  const lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
+  await lauf(2600, u => F.anfang(svg, { op: weich(u, 0, .12) })); if (alt()) return;
+  await lauf(1100, u => F.anfang(svg, { zahlt: u })); if (alt()) return;
+  /* Vier Nieten nacheinander, er freut sich jedes Mal mehr */
+  for (let i = 0; i < 4; i++) { await lauf(590, u => { const w = weich(u, 0, .22) - weich(u, .25, .22), auf = u > .5; F.zieht(svg, { hand: mix2(HAND, IN, w), haelt: u > .25 ? { art: auf ? "niete" : "zu", p: mix2(IN, ZEIGT, weich(u, .25, .22)), m: 1.2 + .8 * weich(u, .3, .25) } : null, fliegt: i && u < .45 ? [[bahn(ZEIGT, [120, 150], platz(i - 1), weich(u, 0, .45)), -8]] : [], lose: "n".repeat(i && u >= .45 ? i : Math.max(0, i - 1)), gesicht: ["augenhoch", "freundlich", "freundlich", "stolz"][auf ? i : Math.max(0, i - 1)], huepf: auf ? 5 * i * Math.sin(Math.PI * (u - .5) * 2) : 0 }); }); if (alt()) return; }
+  await lauf(950, u => { const k = weich(u, .4, .2); F.zieht(svg, { hand: mix2(mix2(HAND, IN, weich(u, 0, .14) - weich(u, .15, .16)), [202, 160], k), haelt: u > .15 ? { art: "zu", p: mix2(mix2(IN, ZEIGT, weich(u, .15, .16)), [205, 154], k), m: 1.8 - .5 * k } : null, fliegt: u < .3 ? [[bahn(ZEIGT, [120, 150], platz(3), weich(u, 0, .3)), -8]] : [], lose: u < .3 ? "nnn" : "nnnn", gesicht: u > .42 ? "kuss" : "stolz", dreh: -2 * k }); }); if (alt()) return;
+  await lauf(1050, u => { const k = weich(u, 0, .16); F.zieht(svg, { hand: mix2([202, 160], HAND, k), haelt: { art: u > .2 ? "niete" : "zu", p: mix2([205, 154], [152, 128], k), m: 1.3 + 1 * weich(u, .1, .2) }, lose: "nnnn", gesicht: u > .3 ? "ratlos" : "stolz", mund: u > .3 ? "ernst" : "froh" }); }); if (alt()) return;
+  /* Die nächsten vier wirft er fast ungelesen weg, sie landen auf der Theke */
+  await lauf(1000, (u, t) => { const flug = [], da = []; for (let i = 0; i < 4; i++) { const v = (t - i * 165) / 480; if (v >= 1) da.push(i); else if (v > 0) flug.push([bahn(ZEIGT, [250 + i * 22, -70], platz(5 + i), v), 500 * v]); } const s = Math.min(t, 660) / 165 * 2 * Math.PI; F.zieht(svg, { hand: t < 660 ? mix2(HAND, IN, .5 - .5 * Math.cos(s)) : HAND, fliegt: flug, lose: "nnnnn" + "n".repeat(da.length), gesicht: "stolz", mund: "offen" }); }); if (alt()) return;
+  await lauf(950, u => { const w = weich(u, 0, .15) - weich(u, .15, .15); F.zieht(svg, { hand: mix2(HAND, IN, w), haelt: u > .15 ? { art: u > .4 ? "niete" : "zu", p: mix2(IN, [152, 128], weich(u, .15, .15)), m: 1.2 + 1.1 * weich(u, .2, .2) } : null, lose: "nnnnnnnnn", gesicht: u > .45 ? "ratlos" : "stolz", mund: "ernst" }); }); if (alt()) return;
+  await lauf(1800, u => F.schenkt(svg, u)); if (alt()) return;
+  /* Der Lacher: erst sein Los, dann das Licht, dann nur sein Augenlid */
+  await lauf(3000, (u, t) => F.zuckt(svg, { art: t > 350 ? "niete" : "zu", licht: weich(t, 750, 350), lid: t < 1250 ? null : [1450, 1620, 2050, 2170, 2290, 2700].some(z => t > z && t < z + 75) ? 1 : 0 })); if (alt()) return;
+  await lauf(1600, u => F.waechst(svg, u)); if (alt()) return;
+  await lauf(1500, u => F.frage(svg, weich(u, 0, .15))); if (!alt()) fertig();
 }
-function szeneEis() {
-  const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Professor Daumen steht neben der Lostrommel. Ein Los klebt noch in seinen Haaren. Er hält eine leere Eiswaffel hoch, die Eiskugel liegt auf seinem Schuh." }));
-  const { p } = losstand(svg, { wie: ["steht", { arm: [107, 107], hand: "faust", gesicht: "verlegen" }] }); p.style.transform = ort(150, 385);
-  const add = e => (svg.append(e), e);
-  add(el("path", { d: "M188 262H222L205 306Z", fill: "#d99a4e", stroke: "#8a5a22", "stroke-width": 3, "stroke-linejoin": "round" }));
-  add(el("rect", { x: 118, y: 236, width: 34, height: 20, fill: "#ffe08a", stroke: "#8a6a3e", "stroke-width": 2, transform: "rotate(-24 135 246)" }));
-  add(el("path", { d: "M150 388Q176 372 202 388Q206 397 176 397Q146 397 150 388Z", fill: "#ff9bb8" })); add(el("circle", { cx: 176, cy: 372, r: 18, fill: "#ffb3c8", stroke: "#d46a8c", "stroke-width": 3 }));
-  $("blase-ende").textContent = "„Ein Eis für 2 € ist sicher. Dachte ich.“"; $("blase-ende").hidden = false;
+function szeneEnde() {
+  const svg = $("szene-ende").appendChild(el("svg", { class: "stand", role: "img", "aria-label": "Vor der Haustür. Professor Daumen steckt im Flamingo, und der Flamingo steckt in der Tür. Das Kind lacht." })), add = malen(svg, 440), F = losFilm, B = "#7a4b2a";
+  add(el("rect", { width: 720, height: 440, fill: "#f0d9b0" })); add(el("rect", { y: 385, width: 720, height: 55, fill: "#b9b2a6" })); add(el("rect", { x: 230, y: 40, width: 200, height: 346, fill: "#5b4636", stroke: B, "stroke-width": 14 })); add(el("path", { d: "M423 47L520 74V404L423 386Z", fill: "#2f7a5a", stroke: B, "stroke-width": 5, "stroke-linejoin": "round" })); add(el("circle", { cx: 503, cy: 236, r: 8, fill: "#f0c36a", stroke: B, "stroke-width": 2 }));
+  add(el("rect", { x: 50, y: 90, width: 120, height: 120, fill: "#cdeafc", stroke: B, "stroke-width": 10 })); add(linie([110, 90], [110, 210], { stroke: B, "stroke-width": 7 })); add(linie([50, 150], [170, 150], { stroke: B, "stroke-width": 7 }));
+  F.professor(add, { x: 330, y: 402, gr: 300, gesicht: "ratlos", haltung: { arm: [100, 130], arm2: [-100, -130] } }); F.flamingo(add, { x: 326, y: 370, m: 1.95, blick: [-.6, .5] }); F.kind(add, { x: 620, y: 412, gr: 205, hand: [560, 270], mund: "offen" });
+  $("blase-ende").textContent = "„Ich wollte nur kurz die Tür aufhalten.“"; $("blase-ende").hidden = false;
 }
 
 /* ---------- Wahrscheinlichkeit eintippen: Bruch, Kommazahl oder Prozent ---------- */
@@ -193,10 +288,10 @@ function chance(ziel, { wert, prozent = false, fehler = [], sonst, schreib = "Sc
 function anzahl(ziel, o, auchChance = false) { vorleser(ziel); aufgabe(ziel, { tol: .01, ...o }); ziel._chance = ziel._chanceWar = auchChance; if (auchChance) ziel.querySelector("input").inputMode = "text"; }
 
 /* ---------- 1 Das Los ---------- */
-/* Die Lose von der Tafel am Ende: 1 zu 50 €, 4 zu 10 €, 15 zu 2 €, 80 Nieten. 5 Nieten hat der Professor schon gezogen. Gezogen wird ohne Zurücklegen. */
-const KASTEN = () => [50, ...Array(4).fill(10), ...Array(15).fill(2), ...Array(75).fill(0)];
+/* Die Lose von der Tafel am Ende: 1 zu 50 €, 4 zu 10 €, 15 zu 2 €, 80 Nieten. Nach dem Film ist die Trommel neu gefüllt. Gezogen wird ohne Zurücklegen. */
+const KASTEN = () => [50, ...Array(4).fill(10), ...Array(15).fill(2), ...Array(80).fill(0)];
 let drin = KASTEN(), zuege = [];
-const standBild = () => { losstand($("l1"), { zuege, wie: TAUCHT }).p.style.transform = IM_FASS; };
+const standBild = () => { losstand($("l1"), { zuege }); };
 standBild();
 $("ziehen").onclick = () => {
   if (zuege.length === 10) { zuege = []; drin = KASTEN(); }
@@ -453,10 +548,10 @@ chance($("a-erwisch"), { frage: "Wie groß ist die Wahrscheinlichkeit für einen
   ok: `7 + 13 = 20 Lose. 7 davon sind Gewinne: ${br(7, 20)} = 0,35 = 35 %.`,
   fehler: [{ wert: 7 / 13, tol: .006, text: "Das ist sein Ergebnis. Er hat durch die 13 Nieten geteilt. Wie viele Lose sind es insgesamt?" }, { wert: .65, text: "Das ist die Wahrscheinlichkeit für eine Niete. Gefragt ist der Gewinn." }, { wert: 20, text: "20 Lose sind es insgesamt, das stimmt. Teile jetzt die Gewinne durch alle Lose." }],
   sonst: "Wie viele Lose sind es insgesamt? Teile die Gewinne durch diese Zahl.", hilfen: ["Alle Lose: 7 + 13 = 20.", "7 von 20 Losen sind Gewinne.", `${br(7, 20)} oder 7 : 20 = 0,35 oder 35 %.`] });
-const TAFEL = [["1", "Kopfhörer", 50], ["4", "Bälle", 10], ["15", "Stifte", 2], ["80", "Nieten", 0]];
+const TAFEL = [["1", "Flamingo", 50], ["4", "Bälle", 10], ["15", "Stifte", 2], ["80", "Nieten", 0]];
 function preistafel(svg) {
   const add = malen(svg, 330); add(schrift([40, 48], "Die 100 Lose", "t-gross", "start")); add(schrift([680, 48], "Wert", "", "end")); add(linie([30, 68], [690, 68], { stroke: "var(--text)", "stroke-width": 4 }));
-  const p = add(el("g", { class: "prof-da", "stroke-linecap": "round", "stroke-linejoin": "round" })); p.innerHTML = `<g transform="translate(425,172) rotate(180) scale(.85)">${profBild("kopfstand")}</g>`; trommel(add, 425, 318, 120, 84);
+  losFilm.flamingo(add, { x: 450, y: 312, m: 1.5 });
   TAFEL.forEach(([n, w, e], i) => { const y = 116 + i * 60, k = e ? "t-klein" : "nt"; add(schrift([85, y], n, k, "end")); add(schrift([110, y], w, k, "start")); add(schrift([680, y], (n > 1 ? "je " : "") + e + " €", k, "end")); });
 }
 function kasse(svg, v) {
@@ -479,8 +574,8 @@ anzahl($("a-lohnt"), { offen: true, frage: "Schritt 1 von 2: Wie viel Euro sind 
   if (z._letzt < 100) { const a = z.querySelector(".antwort"); kasse($("p1"), "80 €"); z.querySelector(".aufgabe>p").textContent = "Wie viel Euro Verlust macht jemand, der alle 100 Lose kauft?"; a.innerHTML = `<p><strong>Richtig.</strong> Das ist schon das Endergebnis: der Verlust, wenn jemand alle Lose kauft. Die Gewinne sind 120 € wert. ${verlustOk}</p>`; return geloest(z, a); }
   verlust(); $("a-lohnt").querySelector("input").focus({ preventScroll: true }); },
   fehler: [{ wert: 62, text: "Du hast jeden Preis nur einmal gezählt. Es gibt aber 4 Bälle und 15 Stifte." }, { wert: 20, text: "20 ist die Zahl der Gewinne. Gefragt ist, wie viel Euro sie wert sind." }, { wert: 200, text: "200 € kosten alle Lose. Gefragt ist hier erst, was die Gewinne wert sind." }, { wert: 90, text: "Da fehlen noch die 15 Stifte." }, { wert: 70, text: "Da fehlen noch die 4 Bälle: 4 · 10 €." }],
-  sonst: "Rechne jede Zeile aus: Wie viele, und wie viel ist jeder Gewinn wert?", hilfen: ["1 Kopfhörer: 50 €. 4 Bälle: 4 · 10 € = 40 €.", "15 Stifte: 15 · 2 € = 30 €. Die Nieten sind 0 € wert.", "50 + 40 + 30 = 120."] });
-szeneEis();
+  sonst: "Rechne jede Zeile aus: Wie viele, und wie viel ist jeder Gewinn wert?", hilfen: ["1 Flamingo: 50 €. 4 Bälle: 4 · 10 € = 40 €.", "15 Stifte: 15 · 2 € = 30 €. Die Nieten sind 0 € wert.", "50 + 40 + 30 = 120."] });
+szeneEnde();
 
 /* Rechnungen brechen nicht mitten in der Zeile um */
 const fest = wo => { const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { const n = t.data.replace(/ ([+−·:=]) (?=[\d?])/g, "\u00a0$1\u00a0").replace(/(\d) (?=%|€)/g, "$1\u00a0").replace(/(\d)-mal/g, "$1\u2011mal"); if (n !== t.data) t.data = n; } };
@@ -489,5 +584,5 @@ fest(document.querySelector("main"));
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
 nachAntwort("a-gedaechtnis", { satz: "„Kein Gedächtnis. Das geht mir mit meiner Brille so.“" });
 nachHilfe("a-r5", { seite: "links" });
-nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„54 %. Darum habe ich so viele Lose gekauft.“" });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„54 %. Ich hatte zu Hause schon Platz gemacht.“" });
 starten();

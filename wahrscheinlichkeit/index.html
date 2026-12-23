@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/lektion.css?v=54e3ff1db2">
-<link rel="stylesheet" href="../assets/wahrscheinlichkeit.css?v=d31a9ca332">
+<link rel="stylesheet" href="../assets/wahrscheinlichkeit.css?v=6e82b0be8b">
 <!-- blatt:stil --><link rel="stylesheet" href="../assets/arbeitsblatt.css?v=21ca749a19"><!-- /blatt:stil -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Zufall und Daten","item":"https://mathe.herrseibert.de/zufall/"},{"@type":"ListItem","position":3,"name":"Wahrscheinlichkeit","item":"https://mathe.herrseibert.de/wahrscheinlichkeit/"}]}</script>
 <!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Wahrscheinlichkeit","alternateName":"Lohnt sich das Los?","description":"Wahrscheinlichkeit verstehen: würfeln, Lose ziehen und ehrlich nachrechnen. Mit Simulation, Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/wahrscheinlichkeit/","image":"https://mathe.herrseibert.de/assets/teilen/wahrscheinlichkeit.jpg?v=be78670d","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT30M","about":{"@type":"Thing","name":"Wahrscheinlichkeit"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 9","typicalAgeRange":"14-15"}</script><!-- /suche -->
@@ -37,15 +37,15 @@
 <article class="seite film" id="los-1" data-aufgabe>
 <h1>Lohnt sich das Los?</h1>
 <div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
-<svg id="l1" class="nur-stab" role="img" aria-label="Losstand auf dem Schulfest. Der Professor steckt kopfüber in der Lostrommel. Auf dem Schild steht: 1 Los 2 Euro, 100 Lose, 20 Gewinne. Vorne ist Platz für deine 10 Lose."></svg>
-<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>5 Lose, 10 € bezahlt, nichts gewonnen.<strong>Lohnt sich das Los? Am Ende kannst du es ausrechnen.</strong></p>
+<svg id="l1" class="nur-stab" role="img" aria-label="Losstand auf dem Schulfest. Der Professor steht neben der Lostrommel. Auf dem Schild steht: 1 Los 2 Euro, 100 Lose, 20 Gewinne. Vorne ist Platz für deine 10 Lose."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>15 Lose, 30 € bezahlt, ein Flamingo.<strong>Lohnt sich das Los? Am Ende kannst du es ausrechnen.</strong></p>
 <div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
 <div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
 <p class="blase links nur-film" id="film-blase" role="status" hidden></p>
-<p class="kern nur-film">Losstand auf dem Schulfest: Am Anfang waren 100 Lose in der Trommel, davon 20 Gewinne. Ein Los kostet 2 €.</p>
-<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Zieh zuerst selbst 10 Lose.</p>
+<p class="kern nur-film">Losbude auf dem Schulfest: In der Trommel sind 100 Lose, davon 20 Gewinne. Ein Los kostet 2 €. Professor Daumen kauft 15.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Jetzt du: Zieh selbst 10 Lose.</p>
 <div class="knoepfe nur-stab"><button type="button" class="haupt" id="ziehen">Ein Los ziehen</button></div>
-<p class="meldung nur-stab" id="ziehen-text" role="status">Ein Los kostet 2 €. Am Anfang waren 100 Lose in der Trommel, davon 20 Gewinne. Die anderen heißen Nieten: Damit gewinnst du nichts.</p>
+<p class="meldung nur-stab" id="ziehen-text" role="status">Ein Los kostet 2 €. Die Trommel ist neu gefüllt: 100 Lose, davon 20 Gewinne. Die anderen heißen Nieten: Damit gewinnst du nichts.</p>
 </article>
 </section>
 
@@ -216,12 +216,12 @@
 </article>
 <article class="seite" id="lohnt" data-aufgabe>
 <h2>Lohnt sich das Los vom Anfang?</h2>
-<div class="rahmen"><svg id="p1" role="img" aria-label="Tafel vom Losstand mit 100 Losen: 1 Kopfhörer für 50 Euro, 4 Bälle für je 10 Euro, 15 Stifte für je 2 Euro, 80 Nieten für 0 Euro. Daneben steckt der Professor kopfüber in der Lostrommel."></svg></div>
+<div class="rahmen"><svg id="p1" role="img" aria-label="Tafel vom Losstand mit 100 Losen: 1 Flamingo für 50 Euro, 4 Bälle für je 10 Euro, 15 Stifte für je 2 Euro, 80 Nieten für 0 Euro. Daneben ist der Flamingo."></svg></div>
 <p id="lohnt-text">„Lohnt sich“ heißt hier: Ist ein Los im Schnitt mehr wert, als es kostet? Dafür nehmen wir alle 100 Lose zusammen. Ein Los kostet 2 €.</p>
 <div id="a-lohnt"></div>
 </article>
 <article class="seite" id="ende">
-<h2>Geschafft. Der Professor ist aus der Trommel.</h2>
+<h2>Geschafft. Der Flamingo hat ein Zuhause.</h2>
 <div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
 <p class="blase links" id="blase-ende" role="status" hidden></p>
 <p class="kern">Das Los lohnt sich nicht. Im Schnitt ist es nur 1,20 € wert, kostet aber 2 €.</p>
@@ -260,7 +260,7 @@
 <script src="../assets/kurs.js?v=737c4bae85"></script>
 <script src="../assets/figuren.js?v=b357c52ff3"></script>
 <script src="../assets/professor.js?v=0f0b8c5f64"></script>
-<script src="../assets/wahrscheinlichkeit.js?v=c9e19377a9"></script>
+<script src="../assets/wahrscheinlichkeit.js?v=af3cf55bdf"></script>
 <!-- blatt:skript --><script src="../assets/arbeitsblatt.js?v=ef3184b9b8"></script><!-- /blatt:skript -->
 </body>
 </html>

@@ -97,39 +97,127 @@ const LEDER = "#a9683a", NAHT = "#f3e2c4", BLASE = "#f6e3c9", KR = 80, BODEN = 4
 function lederKappe(x, y, R, seite, u = 1, von = [0, 0], grenze = .5) { const a = Math.acos(grenze), ps = [];
   for (let i = 0; i < 72; i++) { const w = i * 5 * GRAD - Math.PI / 2, kreis = [R * Math.cos(w), R * Math.sin(w)], q = i < 36 ? [R * Math.cos((i / 36 * 2 - 1) * a), R * Math.sin((i / 36 * 2 - 1) * a)] : [R * grenze, R * Math.sin(a) * (1 - (i - 36) / 18)], p = misch(kreis, q, u); ps.push([x + seite * p[0] + von[0] * (1 - u), y + p[1] + von[1] * (1 - u)]); }
   const g = el("g"); g.append(vieleck(ps, { fill: LEDER, stroke: "#5d3517", "stroke-width": 3 })); if (u === 1) for (let i = -3; i <= 3; i++) { const h = i * R * .22; if (Math.abs(h) < R * Math.sin(a) - 8) g.append(linie([x + seite * (R * grenze + 3), y + h], [x + seite * (R * grenze + 13), y + h], { stroke: NAHT, "stroke-width": 3 })); } return g; }
-/* Ball mit Leder. u: Die beiden Kreise liegen drauf (1) oder noch flach daneben (0), null = kein Leder. grenze 0.5 = zwei Kreise Leder, 0 = ganz bedeckt. w: Drehung beim Rollen. frage: „?“ auf der kahlen Stelle */
-const NEBEN = 172, HOCH = -100, gross = (p, t) => { const e = schrift(p, t); e.style.fontSize = "58px"; return e; };
-function lederball(add, { x, y = BODEN - KR, R = KR, u = 1, w = 0, grenze = .5, frage = false }) { const g = add(el("g", { transform: `rotate(${w} ${x} ${y})` })); g.append(el("circle", { cx: x, cy: y, r: R, fill: BLASE, stroke: "#24221f", "stroke-width": 3 }));
-  if (u === 1) for (const s of [-1, 1]) g.append(lederKappe(x, y, R, s, 1, [0, 0], grenze)); glanz(add, x, y, R, .7); add(el("circle", { cx: x, cy: y, r: R, fill: "none", stroke: "#24221f", "stroke-width": 4 }));
-  if (u !== null && u < 1) for (const s of [-1, 1]) add(lederKappe(x, y, R, s, u, [s * NEBEN, HOCH])); if (frage) { const f = add(gross([x, y], "?")); f.style.fill = "#24221f"; f.style.stroke = "#fff"; } }
+/* Ball mit Leder. grenze 0.5 = zwei Kreise Leder, 0 = ganz bedeckt. w: Drehung beim Rollen. frage: „?“ auf der kahlen Stelle */
+const gross = (p, t) => { const e = schrift(p, t); e.style.fontSize = "58px"; return e; };
+function lederball(add, { x, y = BODEN - KR, R = KR, w = 0, grenze = .5, frage = false }) { const g = add(el("g", { transform: `rotate(${w} ${x} ${y})` })); g.append(el("circle", { cx: x, cy: y, r: R, fill: BLASE, stroke: "#24221f", "stroke-width": 3 }));
+  for (const s of [-1, 1]) g.append(lederKappe(x, y, R, s, 1, [0, 0], grenze)); glanz(add, x, y, R, .7); add(el("circle", { cx: x, cy: y, r: R, fill: "none", stroke: "#24221f", "stroke-width": 4 }));
+  if (frage) { const f = add(gross([x, y], "?")); f.style.fill = "#24221f"; f.style.stroke = "#fff"; } }
 const scheibe = (x, y, R) => el("circle", { cx: x, cy: y, r: R, fill: LEDER, stroke: "#5d3517", "stroke-width": 3 });
-/* Lederrest: Das Stück, aus dem er die zwei Kreise geschnitten hat */
-const rest = (x, y, s = 1) => { const g = el("g", { transform: `translate(${x} ${y}) scale(${s})` }); g.append(el("path", { d: "M-105 26L-78-26H108L92 26ZM-68 0a34 15 0 1 0 68 0a34 15 0 1 0-68 0ZM14 0a34 15 0 1 0 68 0a34 15 0 1 0-68 0Z", fill: LEDER, "fill-rule": "evenodd", stroke: "#5d3517", "stroke-width": 3 })); return g; };
-function ballbild(svg, { ball = {}, p = null, lauf = 0, poncho = false, liegt = true, schnitt = null, wie = poncho ? ["steht", { gesicht: "verlegen" }] : "steht" }) { const add = leer(svg, 480); svg.setAttribute("viewBox", "0 -90 720 570"); add(el("rect", { y: -90, width: 720, height: 470, fill: "#e6eef2" })); add(el("rect", { y: 380, width: 720, height: 100, fill: "#b9cfa0" }));
-  if (liegt) add(rest(128, 440)); lederball(add, ball); if (schnitt !== null) for (const s of [0, 1]) { const o = [94 + 82 * s, 440], z = [ball.x + (s * 2 - 1) * NEBEN, BODEN - KR + HOCH], m = misch(o, z, schnitt); add(el("ellipse", { cx: m[0], cy: m[1], rx: mix(34, KR, schnitt), ry: mix(15, KR, schnitt), fill: LEDER, stroke: "#5d3517", "stroke-width": 3 })); }
-  if (p) { const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${p[0]} ${p[1]}) rotate(${p[2] || 0}) scale(1.8)` }); g.innerHTML = profBild(lauf ? [...(Array.isArray(wie) ? [wie[0], { ...wie[1], schritt: lauf }] : [wie, { schritt: lauf }])] : wie); svg.append(g);
-    if (poncho) { const r = el("path", { d: "M-46-52L-34-97Q0-106 40-98L52-50Q4-40-46-52Z", fill: LEDER, stroke: "#5d3517", "stroke-width": 2.5 }); g.querySelector(".kopf").before(r, el("ellipse", { cx: 3, cy: -98, rx: 21, ry: 6, fill: "#5d3517" })); } } return add; }
-const OBEN = BODEN - 2 * KR + 6, ENDE = { ball: { x: 470, w: 0 }, p: [170, 452, 0], poncho: true, liegt: false };
-async function szeneBall(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen schneidet aus einem Stück Leder zwei flache Kreise, so breit wie sein riesiger Ball. Er klebt sie auf den Ball, einen links und einen rechts. In der Mitte bleibt ein breiter Streifen frei. Er steigt auf den Ball und zieht am Leder. Der Ball rollt los, er läuft oben mit und fällt herunter. Am Ende steckt sein Kopf in einem Loch vom Lederrest."></svg>';
-  const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), bild = o => ballbild(svg, o);
-  if (ruhig) { bild(ENDE); sag("„Dem Ball ist es zu klein. Mir passt es.“"); return fertig(); }
-  const WACKELT = ["steht", { arm: [82, 100], arm2: [-82, -100], gesicht: "erschrocken" }], B = 270, PX = 645, da = [PX, 452]; bild({ ball: { x: B, u: null }, p: da, schnitt: 0 }); sag("„Aus diesem Leder schneide ich zwei Kreise. So breit wie der Ball.“"); await warte(2300); if (alt()) return;
-  await lauf(1200, u => bild({ ball: { x: B, u: null }, p: da, schnitt: weich(u, 0, 1) })); if (alt()) return;
-  sag("„Von links ist der Ball ein Kreis. Von rechts auch. Also reichen zwei Kreise.“"); await warte(3300); if (alt()) return;
-  await lauf(1300, u => bild({ ball: { x: B, u: weich(u, 0, 1) }, p: da })); if (alt()) return;
-  bild({ ball: { x: B, frage: true }, p: da }); sag("„In der Mitte fehlt noch Leder. Ich ziehe es zusammen.“"); await warte(2300); if (alt()) return;
-  await lauf(500, u => bild({ ball: { x: B }, p: [mix(PX, 430, u), 452], lauf: u * 14 + .1 })); if (alt()) return;
-  await lauf(650, u => bild({ ball: { x: B }, p: [mix(430, B, u), mix(452, OBEN, u) - 40 * Math.sin(Math.PI * u), 0], wie: ["steht", { arm: [130, 150], arm2: [-120, -150], bein1: [60, -20], bein2: [16, -50, -20] }] })); if (alt()) return; blase.hidden = true;
-  await lauf(1100, u => bild({ ball: { x: B, w: Math.sin(u * 22) * 4 }, p: [B, OBEN, Math.sin(u * 22) * 7], wie: WACKELT })); if (alt()) return;
-  const rollt = (a, b, ms) => lauf(ms, u => { const q = weich(u, 0, 1), x = mix(a, b, q); bild({ ball: { x, w: (x - B) / KR / GRAD }, p: [x, OBEN, Math.sin(u * 16) * 6], wie: WACKELT, lauf: u * ms / 55 + .1 }); });
-  await rollt(B, 520, 1100); if (alt()) return; await rollt(520, 330, 1100); if (alt()) return;
-  await lauf(850, u => bild({ ball: { x: mix(330, 470, weich(u, 0, 1)), w: (mix(330, 470, weich(u, 0, 1)) - B) / KR / GRAD }, p: [mix(330, 170, u), mix(OBEN, 452, u * u) - 150 * Math.sin(Math.PI * u), -360 * u], wie: "erschrickt" })); if (alt()) return;
-  const wx = (470 - B) / KR / GRAD; await lauf(500, u => bild({ ...ENDE, ball: { x: 470, w: wx * (1 - weich(u, 0, 1)) }, p: [170, 452 - 14 * Math.sin(Math.PI * u), 0] })); if (alt()) return;
-  sag("„Dem Ball ist es zu klein. Mir passt es.“"); await warte(2200); if (!alt()) fertig();
-}
-beimZeigen["ball-1"] = einmal(filmBuehne($("ball-1"), szeneBall));
+function ballbild(svg, { ball = {}, p = null, lauf = 0, wie = "steht" }) { const add = leer(svg, 480); svg.setAttribute("viewBox", "0 -90 720 570"); add(el("rect", { y: -90, width: 720, height: 470, fill: "#e6eef2" })); add(el("rect", { y: 380, width: 720, height: 100, fill: "#b9cfa0" }));
+  lederball(add, ball);
+  if (p) { const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${p[0]} ${p[1]}) rotate(${p[2] || 0}) scale(1.8)` }); g.innerHTML = profBild(lauf ? [...(Array.isArray(wie) ? [wie[0], { ...wie[1], schritt: lauf }] : [wie, { schritt: lauf }])] : wie); svg.append(g); } return add; }
+/* ---------- Der Film: gezeichnet nach entwurf/drehbuecher/kugel.md, Bild 390 × 260 ----------
+   Jedes Bild ist eine Funktion (b, t): b(teil) zeichnet, t sind Millisekunden seit Bildanfang. Braun ist nur das Leder. Ball und Lederkreise haben immer denselben Radius.
+   Nie zu sehen: ein dritter oder vierter Kreis. Niemand schießt, niemand holt aus. */
+const FILM = (() => {
+  const LILA = "#8a1660", RAND = "#3b2c21", TINTE = "#24221f", LEDERRAND = "#5d3517", FADEN = "#fff6df";
+  const gruppe = (attr, ...teile) => { const g = el("g", attr); g.append(...teile.filter(Boolean)); return g; };
+  const form = (d, fill, mehr = {}) => el("path", { d, fill, ...mehr }), kasten = (x, y, b, h, fill, mehr = {}) => el("rect", { x, y, width: b, height: h, fill, ...mehr }), kreis = (x, y, r, fill, mehr = {}) => el("circle", { cx: x, cy: y, r, fill, ...mehr });
+  const strich = (d, stroke = RAND, w = 2, mehr = {}) => el("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...mehr });
+  const wort = (x, y, t, gr = 16, farbe = TINTE) => { const e = el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central" }, t); e.style.cssText = `font-size:${gr}px;font-weight:700;fill:${farbe};stroke:none`; return e; };
+  const lauf = (t, ab, ms) => Math.min(Math.max((t - ab) / ms, 0), 1);
+
+  Object.assign(PROFFIGUR.GESICHT, (() => { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, G = "#8f8779", a = x => `<ellipse cx="${x}" cy="-116.5" rx="4.3" ry="5" fill="#fff" stroke="${R}" stroke-width="1.1"/>`, br = d => s(d, G, 2.6); return {
+    augenhoch: a(-9.8) + a(3.8) + '<circle cx="-9.6" cy="-119.4" r="2"/><circle cx="4" cy="-119.4" r="2"/>' + br("M-13.6-124.6q3-2 6-.8M.6-125.2q4-2.4 7.2.4") + s("M-6-98H1.6", R, 1.7),
+    ratlos: a(-9.8) + a(4) + '<circle cx="-11" cy="-114" r="2" fill="#1d1a19"/><circle cx="2.6" cy="-114" r="2" fill="#1d1a19"/>' + s("M-15-122.4l7-1.6M.4-128.4q4.4-3 8 .4", G, 2.6) + s("M-8.4-97.4q3-3 5.6-.6t5.6-1.6", R, 1.9),
+    angestrengt: s("M-14-118l6 2.4l-6 2.4M9-118.4l-7 2.6l7 2.4", R, 2) + s("M-15-121.6l8 2M.4-119.8l9-2.4", G, 2.8) + `<path d="M-9.4-101.4H5.4V-94.6H-9.4Z" fill="#fff" stroke="${R}" stroke-width="1.3" stroke-linejoin="round"/>` + s("M-9-98H5M-5.6-101.2V-94.8M-2-101.2V-94.8M1.8-101.2V-94.8", R, .9) }; })());
+  /* Die Augen gehen zum Tor (u = 1), dann kommt ein sehr kleines höfliches Lächeln (v = 1) */
+  const hoeflich = (u, v) => { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, G = "#8f8779", a = x => `<ellipse cx="${x}" cy="-116" rx="6.4" ry="7.8" fill="#fff" stroke="${R}" stroke-width="1.2"/><circle cx="${x + 1 - 5 * u}" cy="-115.4" r="2.2" fill="#1d1a19"/>`;
+    return a(-10.2) + a(4.6) + s("M-17.4-124.2L-8-129M1.6-129.4L11-124.8", G, 2.8) + s(`M-6.6-98.6Q-3 ${-98.8 + 3 * v} 1-98.8` + (v > .5 ? "M-7.6-99.6l1.4 1.4M1.8-99.8l-1.2 1.4" : ""), R, 1.8) + (v > .5 ? '<path d="M12.6-126q-3.4 5.4 0 6.8q3.6-1.4 0-6.8z" fill="#a9dcf5" stroke="#3f8fd2" stroke-width="1"/>' : ""); };
+  function professor({ x, y, gr = 150, wie = "steht", greift, greift2, spiegel = false, dreh = 0, augen, ...mehr }) {
+    const m = gr / 160, o = { ...PROFFIGUR.HALTUNG[wie], ...mehr }, r = dreh * GRAD, arm = (z, sx) => { const px = (z[0] - x) / m * (spiegel ? -1 : 1), py = (z[1] - y) / m, qx = px * Math.cos(r) + py * Math.sin(r), qy = -px * Math.sin(r) + py * Math.cos(r), dx = qx - sx, dy = qy + 86, w = Math.atan2(-dx, dy) / GRAD; return [w - 6, w + 6, Math.hypot(dx, dy) / 43.8]; };
+    if (greift) o.arm = arm(greift, -10); if (greift2) o.arm2 = arm(greift2, 12);
+    const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m}) rotate(${dreh})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = PROFFIGUR.profBild(["steht", o]); if (augen) g.querySelector(".gesicht").innerHTML = augen; return g;
+  }
+  const KINDER = [["#3f8fd2", "#8b3a1c"], ["#e8730c", "#6d431a"], ["#d6402b", "#2b211b"]];
+  function kind({ x, y, gr, nr, zeigt = false, spiegel = false, haelt = 0, mund = "ernst" }) {
+    const [hemd, haar] = KINDER[nr], m = gr / 102, k = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m})`, "stroke-linecap": "round", "stroke-linejoin": "round", stroke: RAND, "stroke-width": 1.6 }), z = (a, c) => mix(a, c, haelt);
+    k.append(strich("M-7 0V-34M7 0V-34", "#2f4870", 9), form("M-14-36Q-14-68 0-70Q14-68 14-36Z", hemd), strich(haelt ? `M-11-60L${z(-24, 2)}${z(-42, -46)}L${z(-24, 34)}${z(-42, -54)}M11-60L${z(24, 36)}${z(-42, -62)}` : `M-11-60L-24-42M11-60L${zeigt ? "36-84" : "24-42"}`, "#f2c6a0", 7), kreis(0, -84, 15, "#f2c6a0"), form("M-15-86Q-14-103 0-102Q14-103 15-86Q0-95-15-86Z", haar));
+    for (const p of [-5, 5]) k.append(kreis(p + (zeigt || haelt ? 2 : 0), -82, 1.7, "#1d1a19", { stroke: "none" })); k.append(strich({ froh: "M-5-75.5Q0-72 5-75.5", ernst: "M-4-75H5", offen: "M-1-75.5a2.4 2.6 0 1 0 3 0z" }[mund], RAND, 1.6)); return k;
+  }
+  function denkblase({ x, y, b, h, kopf, op = 1 }, ...inhalt) { const g = el("g", { opacity: op }); gedankenblase(t => g.append(gruppe({ transform: "scale(.5)" }, t)), { x: x * 2, y: y * 2, b: b * 2, h: h * 2, kopf: kopf.map(v => v * 2) }); g.append(...inhalt.filter(Boolean)); return g; }
+
+  /* Feld mit Streifen und weißem Anstoßpunkt */
+  const feld = (b, h = 150, punkt, rx = 26) => { b(kasten(0, 0, 390, 260, "#dff1fb")); b(kasten(0, h, 390, 260 - h, "#8cc36c")); for (let i = 0; i < 4; i++) b(kasten(i * 104, h, 52, 260 - h, "#97cc78")); if (punkt) b(el("ellipse", { cx: punkt[0], cy: punkt[1], rx, ry: rx * .22, fill: "#fff" })); };
+  const tor = (x, y, m = 1) => { let d = ""; for (let i = 1; i < 11; i++) d += `M${-55 + i * 10} -56V0`; for (let i = 1; i < 6; i++) d += `M-55 ${-56 + i * 9.5}H55`; return gruppe({ transform: `translate(${x} ${y}) scale(${m})` }, strich(d, "#ffffff", 1.1, { opacity: .8 }), strich("M-55 0V-56H55V0", "#8b8578", 7), strich("M-55 0V-56H55V0", "#fff", 5)); };
+  const licht = (x, y, r) => { const g = el("g"); glanz(e => (g.append(e), e), x, y, r, .7); return g; };
+  /* Zwei Kappen vom Leder von zwei Kreisen. Kahl bleibt ein Gürtel, so breit wie der Radius. auf: So weit klaffen sie zusätzlich auseinander */
+  const kappen = (x, y, r, auf = 0) => gruppe({ transform: "scale(.5)" }, ...[-1, 1].map(s => lederKappe(x * 2 + s * auf * 2, y * 2, r * 2, s)));
+  /* Ball mit Nähten. flach: 0 = Kugel, 1 = nur noch ein flacher Kreis */
+  function riesenball({ x, y, r, leder = false, dreh = 0, flach = 0 }) {
+    const F = { fill: "none", stroke: "#cdb591", "stroke-width": 1.6 }, e = Array.from({ length: 5 }, (_, k) => (k * 72 - 90) * GRAD).map(w => [Math.cos(w), Math.sin(w)]), i = gruppe({ opacity: 1 - flach }, el("polygon", { points: punkte(e.map(p => [x + p[0] * r * .3, y + p[1] * r * .3])), ...F }), ...e.map(p => linie([x + p[0] * r * .3, y + p[1] * r * .3], [x + p[0] * r * .68, y + p[1] * r * .68], F)));
+    return gruppe({}, kreis(x, y, r, BLASE), gruppe({ transform: `rotate(${dreh} ${x} ${y})` }, i, leder && kappen(x, y, r)), gruppe({ opacity: 1 - flach }, licht(x, y, r)), kreis(x, y, r, "none", { stroke: TINTE, "stroke-width": 2.6 + 2 * flach }));
+  }
+  const lederkreis = (x, y, r, leer = false) => kreis(x, y, r, leer ? "none" : LEDER, { stroke: LEDERRAND, "stroke-width": 2.4, ...(leer ? { "stroke-dasharray": "7 5" } : {}) });
+  const lederhaut = (x, y, m = 1) => form("M-34-20L-22-15Q0-20 20-15L34-22L30-6Q34 4 30 10L36 22L20 16Q0 20-20 15L-34 22L-29 8Q-33 0-29-8Z", LEDER, { transform: `translate(${x} ${y}) scale(${m})`, stroke: LEDERRAND, "stroke-width": 2, "stroke-linejoin": "round" });
+  /* Naht im Zickzack über den Gürtel. bis: 0 bis 1 genäht, weit: Abstand der Kanten in Radien, zieht: Punkt, zu dem der Faden läuft */
+  const naht = (x, y, r, { bis = 1, weit = .56, zieht } = {}) => { const n = 7 * bis, P = i => [x + (i % 2 ? 1 : -1) * r * weit, y - r * .6 + i * r * .16], p = [P(0)]; for (let i = 1; i <= Math.floor(n); i++) p.push(P(i)); if (n % 1) p.push(misch(P(Math.floor(n)), P(Math.floor(n) + 1), n % 1)); if (zieht) p.push(zieht); const d = "M" + p.map(q => q.map(v => v.toFixed(1)).join(" ")).join("L"); return gruppe({}, strich(d, LEDERRAND, 4), strich(d, FADEN, 2.2)); };
+  /* Professor im Leder: Kappen um ihn herum, in der Mitte klafft es, Kopf und Füße schauen heraus. x, y = Mitte vom Leder */
+  function imLeder({ x, y, r, dreh = 0, augen, gesicht = "erschrocken", auf = 0 }) {
+    const gr = r * 2.9, k = el("g", { transform: `translate(${x} ${y + gr * .4}) scale(${gr / 160})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); k.innerHTML = PROFFIGUR.profKopf(gesicht); if (augen) k.querySelector(".gesicht").innerHTML = augen;
+    return gruppe({ transform: `rotate(${dreh} ${x} ${y})` }, kreis(x, y, r * .985, "#5a3519", { stroke: TINTE, "stroke-width": 2.4 }), professor({ x, y: y + gr * .4, gr, gesicht, arm: [8, 0], arm2: [-8, 0] }), kappen(x, y, r, auf), naht(x, y, r, { weit: .56 + auf / r }), k);
+  }
+  const HOCKT = { bein1: [80, -34, 0], bein2: [62, -44, 0], koerper: "translate(6 17)" };
+  /* Blick durch seine Augen: Der Ball ist nur noch ein flacher Kreis. u: Augen auf, flach: Ball wird zum Umriss */
+  function durchAugen(b, u, flach, torX) {
+    const c = el("clipPath", { id: "ku-augen" }); for (const x of [128, 262]) c.append(el("ellipse", { cx: x, cy: 130, rx: 124, ry: Math.max(118 * u, .5) })); b(kasten(0, 0, 390, 260, "#1b1714")); b(c); const g = gruppe({ "clip-path": "url(#ku-augen)" }); feld(e => g.append(e), 150, [195, 208], 34); g.append(tor(torX, 152, .9), riesenball({ x: 195, y: 134, r: 70, flach })); b(g);
+  }
+
+  const BILDER = [
+    [2300, (b, t) => { // 1 Die Kinder warten, der Ball ist kahl. Wie viel Leder braucht er?
+      const da = lauf(t, 450, 250); feld(b, 150, [132, 242]); b(tor(66, 152, .9)); [[30, 226, 0, 84], [66, 238, 1, 90], [212, 230, 2, 86]].forEach(([x, y, nr, gr]) => b(kind({ x, y, nr, gr }))); b(riesenball({ x: 132, y: 196, r: 45 }));
+      b(professor({ x: 306, y: 252, gr: 158, gesicht: da ? "augenhoch" : "freundlich" })); if (da) b(denkblase({ x: 168, y: 2, b: 206, h: 88, kopf: [284, 104], op: da }, riesenball({ x: 218, y: 46, r: 23 }), strich("M290 46H254M264 37L253 46L264 55", TINTE, 5), lederhaut(325, 46, .85), wort(325, 47, "?", 28, "#fff")));
+    }],
+    [2500, (b, t) => blick(b, t, 0)], // 2 Von links sieht er einen Kreis
+    [2000, (b, t) => blick(b, t * 1.3, 1)], // 3 Von rechts noch einen. Also zwei
+    [2200, (b, t) => { // 4 Beide Kreise liegen auf dem Ball. In der Mitte ist er noch kahl
+      const u = weich(t, 250, 900), x = 196, y = 190, r = 54, da = t > 1250; feld(b, 150, [196, 246]); b(riesenball({ x, y, r, leder: u === 1 })); b(professor({ x: 332, y: 254, gr: 156, gesicht: da ? "ratlos" : "stolz", ...(da ? { greift: [262, 192] } : {}) }));
+      if (u < 1) for (const s of [-1, 1]) b(gruppe({ transform: "scale(.5)" }, lederKappe(x * 2, y * 2, r * 2, s, u, [s * 124, -260]))); b(kind({ x: 54, y: 254, gr: 98, nr: 1, mund: da ? "offen" : "ernst", zeigt: da }));
+    }],
+    [1900, (b, t) => { // 5 Er näht und zieht, zuletzt mit dem Fuß am Ball. Der Gürtel bleibt gleich breit
+      const n = lauf(t, 0, 800), zug = t > 800, w = zug ? 2.2 * Math.sin(t / 32) : 0, hand = zug ? [222 + w, 150] : [140 + 38 * (Math.floor(n * 7) % 2 ? 1 : .4), 146 + 50 * n]; feld(b, 150, [140, 246]); b(riesenball({ x: 140, y: 182, r: 64, leder: true, dreh: w * .5 })); b(naht(140, 182, 64, { bis: n, zieht: hand }));
+      b(zug ? professor({ x: 262 + w, y: 256, gr: 204, dreh: 14, gesicht: "angestrengt", greift: hand, greift2: [232 + w, 156], bein1: [88, 80, 66, 1.35], bein2: [-14, -6] }) : professor({ x: 262, y: 256, gr: 190, gesicht: "freundlich", greift: hand })); if (zug) b(strich("M330 66l14-8M336 88h16M318 44l8-12", TINTE, 2.5));
+    }],
+    [2200, (b, t) => { // 6 Der Ball schießt heraus. Das Leder steht leer, die Schnur zieht ihn hinein, es schnappt zu.
+      const X = 140, Y = 182, r = 64, raus = lauf(t, 0, 480), rein = weich(t, 850, 480), zu = weich(t, 1330, 110), auf = 15 * Math.min(lauf(t, 0, 120), 1 - zu), gr = r * 2.9, px = mix(262, X, rein), py = mix(256, Y + gr * .4, rein) - 74 * Math.sin(rein * Math.PI), hand = [mix(222, X + 26, rein), mix(150, Y - 20, rein) - 60 * Math.sin(rein * Math.PI)];
+      feld(b, 150); if (zu === 1) b(imLeder({ x: X + (t < 1700 ? 3 * Math.sin(t / 22) : 0), y: Y, r }));
+      else {
+        const figur = () => professor({ x: px, y: py, gr: mix(204, gr, rein), dreh: mix(6, 0, rein) - 24 * Math.sin(rein * Math.PI), gesicht: "erschrocken", greift: rein < 1 ? hand : [X - 14, Y + 30], ...(rein && rein < 1 ? { bein1: [62, 40, 20], bein2: [40, 20, 10] } : {}) });
+        b(kreis(X, Y, r * .985, "#5a3519", { stroke: TINTE, "stroke-width": 2.4 })); if (rein > .6) b(figur()); b(kappen(X, Y, r, auf)); b(naht(X, Y, r, { weit: .56 + auf / r, zieht: rein < 1 ? hand : null })); if (rein <= .6) b(figur()); }
+      if (raus < 1) { const x = mix(X, 60, raus), y = mix(Y, -80, raus); b(strich(`M${x + 34} ${y + 62}l${18 * raus} ${34 * raus}M${x + 6} ${y + 72}l${10 * raus} ${38 * raus}M${x + 58} ${y + 42}l${26 * raus} ${26 * raus}`, TINTE, 3)); b(riesenball({ x, y, r: 62, dreh: -80 * raus })); }
+      if (zu === 1 && t < 1900) b(strich("M58 128l-12-9M50 156h-14M222 128l12-9M230 156h14", TINTE, 3));
+    }],
+    [3100, (b, t) => { // 7 Das Kind rollt ihn auf den Anstoßpunkt und tritt zurück. Er sieht zum Tor.
+      const u = weich(t, 0, 950), rueck = weich(t, 1050, 350), x = mix(300, 214, u), tor1 = weich(t, 1600, 200), l = weich(t, 2300, 250);
+      feld(b, 128, [214, 247], 60); b(tor(66, 132, 1.05)); b(kind({ x: 30, y: 206, gr: 78, nr: 0 })); b(kind({ x: 90, y: 232, gr: 90, nr: 2 }));
+      b(imLeder({ x, y: 166, r: 77, dreh: mix(64, 5, u), augen: hoeflich(tor1, l) })); b(kind({ x: mix(x + 116, 362, rueck), y: 254, gr: 122, nr: 1, spiegel: true, haelt: 1 - rueck }));
+    }],
+    [700, b => ende(b)]
+  ];
+  /* 2, 3: Er hockt sich neben den Ball und schaut. Wir sehen, was er sieht: einen flachen Kreis. Genau der wird zum Lederkreis in der Denkblase. seite: 0 von links, 1 von rechts */
+  function blick(b, t, seite) {
+    const re = seite === 1, bx = re ? 150 : 240, auf = Math.min(lauf(t, 550, 130), 1 - lauf(t, 1500, 130)), durch = t >= 550 && t < 1630, K = re ? [[122, 58], [206, 58]] : [[178, 60]], r = 33;
+    if (durch && t < 1500) { durchAugen(b, auf, weich(t, 800, 450), re ? 60 : 330); return; }
+    const w = weich(t, 1500, 450), ziel = K[K.length - 1], neu = t >= 1500; feld(b, 150, [bx, 246]); b(tor(re ? 50 : 340, 152, .9)); b(riesenball({ x: bx, y: 196, r: 50 }));
+    b(professor({ x: re ? 316 : 74, y: 252, gr: 160, spiegel: !re, gesicht: neu && re ? "stolz" : "freundlich", ...(t < 200 ? {} : HOCKT) }));
+    if (neu || re) b(denkblase(re ? { x: 56, y: 0, b: 218, h: 116, kopf: [290, 108] } : { x: 104, y: 0, b: 148, h: 120, kopf: [104, 108] }, re && lederkreis(...K[0], r)));
+    if (neu) { const m = misch([195, 134], ziel, w); b(kreis(m[0], m[1], mix(70, r, w), BLASE, { stroke: TINTE, "stroke-width": 4 })); b(gruppe({ opacity: lauf(t, 1650, 300) }, lederkreis(m[0], m[1], mix(70, r, w)))); }
+  }
+  /* 8 Wie viele Kreise braucht er? Die Reihe ist leer und läuft aus dem Bild, ein Lederkreis liegt als Muster darin */
+  function ende(b) {
+    feld(b, 118, [68, 240]); b(riesenball({ x: 68, y: 184, r: 52 })); b(kasten(138, 122, 280, 124, "#ffffffb0", { rx: 12, stroke: LEDERRAND, "stroke-width": 3, "stroke-dasharray": "10 7" })); b(lederkreis(200, 184, 52)); b(wort(323, 170, "Wie", 30, LILA)); b(wort(323, 202, "viele?", 30, LILA));
+  }
+  const TEXT = "Drei Kinder warten vor einem Tor. Ihr riesiger Fußball hat noch kein Leder. Wie viel Leder braucht er? Professor Daumen hockt sich links neben den Ball. Von dort sieht der Ball aus wie ein flacher Kreis. Von rechts auch. Er legt zwei Kreise aus Leder auf den Ball, einen links und einen rechts. In der Mitte bleibt ein breiter Streifen kahl. Er näht einen Faden hinein und zieht. Der Ball schießt heraus, und das Leder schnappt um den Professor zu. Ein Kind rollt ihn auf den Anstoßpunkt und tritt einen Schritt zurück. Er sieht zum Tor und lächelt höflich. Am Ende liegt neben dem kahlen Ball ein Kreis aus Leder in einer leeren Reihe. Wie viele Kreise braucht man?";
+  async function szene(ziel, blase, fertig = () => {}) {
+    const lauf = ++filmLauf, alt = () => lauf !== filmLauf; blase.hidden = true; ziel.innerHTML = `<svg class="hell" viewBox="0 0 390 260" role="img" aria-label="${TEXT}"></svg>`;
+    const svg = ziel.firstChild, male = (f, t) => { svg.replaceChildren(); f(e => e && svg.append(e), t); };
+    if (ruhig) { male(ende); return fertig(); }
+    for (const [ms, f] of BILDER) { await new Promise(g => { let t = 0, vor = null; male(f, 0); requestAnimationFrame(function s(jetzt) { if (alt()) return g(); if (vor !== null) t += Math.min(jetzt - vor, 100); vor = jetzt; male(f, Math.min(t, ms)); t < ms ? requestAnimationFrame(s) : g(); }); }); if (alt()) return; }
+    fertig();
+  }
+  return { szene };
+})();
+beimZeigen["ball-1"] = einmal(filmBuehne($("ball-1"), FILM.szene));
 { const add = leer($("t1"), 400), R = 88, y = 200; for (const x of [105, 293]) add(scheibe(x, y, R)); add(zug([[398, y], [446, y]], { stroke: TEXT, "stroke-width": 6 })); add(zug([[432, y - 14], [448, y], [432, y + 14]], { stroke: TEXT, "stroke-width": 6 })); lederball(add, { x: 565, y, R, frage: true }); add(schrift([199, 330], "2 Kreise Leder")); add(schrift([565, 330], "liegen auf")); add(schrift([565, 370], "dem Riesenball")); }
 /* Schätzen: Jede Schätzung ist in Ordnung. dann(antwortfeld, Schätzung) sagt, was danach kommt. */
 function schaetzen(ziel, frage, zahlen, dann) { ziel.innerHTML = `<div class="aufgabe"><p>${frage}</p><div class="auswahl schaetzen"></div><div class="antwort" role="status"></div></div>`; const box = ziel.firstChild, aus = box.querySelector(".antwort");
@@ -296,7 +384,7 @@ schritte($("a-erwisch"), [{ frage: "Der Radius ist 15 cm. Wie viel ist r³?", ei
 /* ---------- 8 Der Riesenball ---------- */
 /* t: Das fehlende Leder schließt sich. Dann rollt der Ball los und der Professor läuft davon. */
 function riesen(t = null, masse = null) { const zu = t === null ? 0 : weich(t, 400, 2000), l = t === null ? 0 : weich(t, 3100, 2300), x = mix(420, 250, l), px = t === null ? 170 : mix(170, -90, weich(t, 2900, 1900));
-  const add = ballbild($("x1"), { ball: { x, grenze: .5 * (1 - zu), w: (x - 420) / KR / GRAD }, p: profAn ? [px, 452] : null, poncho: true, liegt: false, lauf: t !== null && t > 2900 && t < 4800 ? t / 55 : 0 });
+  const add = ballbild($("x1"), { ball: { x, grenze: .5 * (1 - zu), w: (x - 420) / KR / GRAD }, p: profAn ? [px, 452] : null, wie: ["steht", { gesicht: "verlegen" }], lauf: t !== null && t > 2900 && t < 4800 ? t / 55 : 0 });
   if (masse) { for (const q of [562, 660]) add(scheibe(q, 60, 44)); add(schrift([600, -14], "Schon darauf:")); mass(add, [420 - KR, BODEN - 2 * KR], [420 + KR, BODEN - 2 * KR], "Durchmesser 100 cm", [0, -22], "t-gross", BLAU); } }
 riesen(null, true); const G50 = 7850;
 schritte($("a-ende"), [{ frage: "Der Durchmesser ist 100 cm. Wie lang ist der Radius?", einheit: "cm", wert: 50, tol: .01, nach: () => {}, sonst: "Der Radius ist halb so lang wie der Durchmesser.", fehler: [{ wert: 200, text: "Du hast verdoppelt. Der Radius ist kürzer als der Durchmesser." }, { wert: 100, text: "100 cm geht ganz durch den Ball. Der Radius geht nur bis zur Mitte." }], hilfen: ["Der Radius ist halb so lang wie der Durchmesser.", "100 : 2 = 50."] },

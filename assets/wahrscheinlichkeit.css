@@ -1,7 +1,9 @@
 /* Lektion Wahrscheinlichkeit. Günstig / Gewinn orange, alle blau, gesucht lila, Niete grau. */
 #los-1 .pfeil{right:auto;left:.4rem;top:.4rem;bottom:auto}
-#los-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
 #los-1 .ecke{left:auto;right:.3rem}
+/* Film: Oben stehen Denkblasen, alle Knöpfe kommen nach unten */
+#los-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:auto;bottom:.4rem}
+#los-1.film .ecke{top:auto;bottom:.4rem}
 .ohne-prof #los-1 .ecke{position:absolute;padding:0}
 .formel p+p{margin-top:.5rem}
 .grenzen{list-style:none;padding:0;display:grid;gap:.4rem}
@@ -13,7 +15,6 @@ svg .gr{font-size:46px;font-weight:800}
 svg .nt{fill:var(--leise)}
 /* Der Losstand bleibt auch im Dunkelmodus hell */
 .stand{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--leise:#625d55}
-.ohne-prof #l1 .p{display:none}
 .ohne-prof .prof-da{display:none}
 /* Pfeil unter das Bild, nicht neben die Würfelreihe */
 #wurf-1 .rahmen,#regel-2 .rahmen{grid-template-columns:minmax(0,1fr)}

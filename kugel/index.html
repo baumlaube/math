@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/lektion.css?v=54e3ff1db2">
-<link rel="stylesheet" href="../assets/kugel.css?v=bdf6f490ab">
+<link rel="stylesheet" href="../assets/kugel.css?v=9f8da79b2e">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Formen und Räume","item":"https://mathe.herrseibert.de/formen/"},{"@type":"ListItem","position":3,"name":"Kugel","item":"https://mathe.herrseibert.de/kugel/"}]}</script>
 <!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Kugel","alternateName":"Wie viel Leder braucht ein Fußball?","description":"Oberfläche und Volumen der Kugel verstehen: eine Orange schälen, Wasser umfüllen, Radius und Durchmesser auseinanderhalten. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/kugel/","image":"https://mathe.herrseibert.de/assets/teilen/kugel.jpg?v=c4a631c2","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT35M","about":{"@type":"Thing","name":"Kugel"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 9 bis 10","typicalAgeRange":"14-16"}</script><!-- /suche -->
 </head>
@@ -37,12 +37,12 @@
 <h1>Wie viel Leder braucht ein Fußball?</h1>
 <div class="rahmen wechsel"><div class="bild nur-film hell" id="film-bild"></div>
 <svg id="t1" class="nur-stab" role="img" aria-label="Links zwei flache Kreise aus Leder. Ein Pfeil zeigt zum Riesenball. Dort liegt das Leder der zwei Kreise links und rechts, die Mitte ist kahl. Dort steht ein Fragezeichen."></svg>
-<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Zwei Kreise Leder waren zu wenig. Der Umhang ist der Rest, aus dem er sie geschnitten hat.</p>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Zwei Kreise Leder waren zu wenig.<strong>Wie viele Kreise braucht man?</strong></p>
 <div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
 <div class="filmecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Film noch mal ansehen" title="Film noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
 <p class="blase links nur-film" id="film-blase" role="status" hidden></p>
-<p class="kern nur-film">Professor Daumen bezieht einen riesigen Fußball mit Leder. Am Ende der Lektion rechnest du aus, wie viel Leder am Ball noch fehlt.</p>
-<p class="nur-stab" id="film-auftrag" tabindex="-1">Professor Daumen hat zwei flache Kreise aus Leder geschnitten, jeder so breit wie sein Riesenball. Einen hat er links auf den Ball geklebt, einen rechts. Das Leder von zwei Kreisen ist also schon darauf. In der Mitte ist der Ball noch kahl.</p>
+<p class="kern nur-film">Professor Daumen bezieht einen riesigen Fußball mit Leder. Er hat zwei Kreise ausgeschnitten, jeder so breit wie der Ball.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Professor Daumen hat zwei flache Kreise aus Leder geschnitten, jeder so breit wie sein Riesenball. Er klebt sie noch einmal auf, einen links und einen rechts, diesmal ohne Faden. Das Leder von zwei Kreisen ist also darauf. In der Mitte ist der Ball noch kahl.</p>
 <div class="nur-stab" id="a-t1"></div>
 </article>
 </section>
@@ -159,9 +159,9 @@
 <section data-titel="Ball" hidden>
 <article class="seite" id="ende" data-aufgabe>
 <h2>Wie viel Leder fehlt noch am Riesenball?</h2>
-<div class="rahmen"><svg id="x1" class="hell" role="img" aria-label="Der Riesenball, 100 Zentimeter breit. Das Leder von zwei Kreisen ist schon darauf, die Mitte ist kahl. Daneben steht Professor Daumen mit einem Umhang aus dem Lederrest."></svg></div>
+<div class="rahmen"><svg id="x1" class="hell" role="img" aria-label="Der Riesenball, 100 Zentimeter breit. Das Leder von zwei Kreisen ist schon darauf, die Mitte ist kahl. Daneben steht Professor Daumen."></svg></div>
 <p class="blase links" id="blase-ende" role="status" hidden></p>
-<p>Der Riesenball vom Professor hat einen Durchmesser von 100 cm. Das Leder von zwei Kreisen ist schon darauf. Jeder Kreis hatte denselben Radius wie der Ball. Der Umhang ist nur der Rest vom Ausschneiden. Er zählt nicht mit, die Nähte auch nicht.</p><div id="a-ende"></div><p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+<p>Der Riesenball vom Professor hat einen Durchmesser von 100 cm. Das Leder von zwei Kreisen ist schon darauf. Jeder Kreis hatte denselben Radius wie der Ball. Die Nähte zählen nicht mit.</p><div id="a-ende"></div><p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
 <div id="ende-merke" hidden><p>Bei der Kugel brauchst du nur den Radius:</p>
 <p class="kern"><span class="nowrap">O = 4 · π · r²</span> &nbsp; außen herum, in cm²<br><span class="nowrap">V = <span class="bruch"><i>4</i><i>3</i></span> · π · r³</span> &nbsp; innen drin, in cm³</p>
 <p>Kennst du den Durchmesser, dann halbiere ihn zuerst.</p></div>
@@ -190,6 +190,6 @@
 <script src="../assets/figuren.js?v=b357c52ff3"></script>
 <script src="../assets/professor.js?v=0f0b8c5f64"></script>
 <script src="../assets/bewegung.js?v=88708ae0c8"></script>
-<script src="../assets/kugel.js?v=0d61757e5c"></script>
+<script src="../assets/kugel.js?v=84d7fde541"></script>
 </body>
 </html>
