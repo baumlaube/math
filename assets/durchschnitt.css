@@ -1,0 +1,36 @@
+/* Lektion Diagramme und Durchschnitt. Durchschnitt orange, Zentralwert lila, Säulen blau, Gesuchtes lila. */
+.hell{--text:#24221f;--papier:#fff;--z:#8a1660;--klein:#b84a00;--gross:#1259a8;--leise:#625d55;--linie:#d9d2c5}
+.schon{display:block;font-size:1.125rem;font-weight:400;background:var(--gutbg);border-radius:.6rem;padding:.5rem .8rem;margin-bottom:.7rem}
+.nr{display:block;font-size:1rem;font-weight:400;color:var(--leise)}
+.enden{display:flex;justify-content:space-between;font-size:1rem}
+.ganz{white-space:nowrap}
+.ohne-prof .prof-da{display:none}
+svg [role=button]{cursor:pointer}
+svg [role=button]:focus{outline:none}
+svg [role=button]:focus-visible{outline:none;stroke:var(--z);stroke-width:6}
+.dreimal{margin:.6rem 0;padding-left:1.5rem}.dreimal li{margin:.3rem 0}
+/* Strichliste */
+.liste{width:100%;border-collapse:collapse;margin:.6rem 0}
+.liste th,.liste td{border-bottom:2px solid var(--linie);padding:.4rem .3rem;text-align:left;font-weight:600}
+.liste thead th{font-size:1rem;color:var(--leise)}
+.liste svg{display:block;width:8.2rem;height:2.6rem}
+.liste td:last-child{white-space:nowrap;text-align:right;font-size:1.35rem}
+.liste button{width:2.75rem;padding:0;font-size:1.4rem;font-weight:700}
+.liste button+button{margin-left:.4rem}
+.knoepfe .haupt,.aufgabe .hilfe{display:inline-flex;align-items:center;gap:.45rem}
+.regel{display:block;margin:.6rem 0;font-size:1.35rem;line-height:1.35;font-weight:700}
+.heft>li>b{white-space:nowrap}
+.kurz{width:100%;border-collapse:collapse}
+.kurz td{padding:.6rem .3rem;border-top:1px solid var(--linie);vertical-align:top;font-size:1.125rem;line-height:1.4}
+.kurz tr:first-child td{border-top:0}
+.kurz b{display:block;font-size:1.25rem}
+.kurz td:last-child{white-space:nowrap;text-align:right;font-weight:700;font-size:1.35rem}
+/* Erste Seite: Die Tafel steht unter dem Bild, das Endbild bleibt frei */
+#bus-1 .zwischen{position:static;background:#1c1a17}
+#bus-1 .pfeil.nur-film,#bus-1 .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#bus-1 .ecke,#ende .ecke{top:.2rem;right:.2rem}
+#bus-1:not(.film) .ecke{left:auto;right:.2rem}
+#film-blase,#blase-ende{width:100%}
+/* Der Wiederholknopf sitzt oben rechts, dort ist in allen Bildern Platz */
+@media (max-width:420px){.heft>li>b{font-size:1.15rem}}
+@media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding:.3rem .35rem;font-size:.95rem}.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:34rem;margin:auto}}

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Durchschnitt, Zentralwert und Diagramme einfach erklärt</title>
+<meta name="description" content="Diagramme lesen, Durchschnitt und Zentralwert (Median) berechnen: Schritt für Schritt erklärt, auch aus einer Häufigkeitstabelle. Dazu Tricks, mit denen Diagramme täuschen. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/durchschnitt/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Diagramme und Durchschnitt: Was passiert, wenn ein Millionär in den Bus steigt?">
+<meta property="og:description" content="Diagramme lesen, Durchschnitt und Zentralwert (Median) berechnen: Schritt für Schritt erklärt, auch aus einer Häufigkeitstabelle. Dazu Tricks, mit denen Diagramme täuschen. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/durchschnitt/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/durchschnitt.jpg?v=3413eaaf">
+<meta property="og:image:alt" content="Was passiert mit dem Durchschnitt, wenn ein Millionär in den Bus steigt? Szene mit Professor Daumen aus der Lektion Durchschnitt und Zentralwert.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="../assets/lektion.css?v=b6de40dcd2">
+<link rel="stylesheet" href="../assets/durchschnitt.css?v=c9f6991d80">
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Durchschnitt und Zentralwert","alternateName":"Was passiert mit dem Durchschnitt, wenn ein Millionär in den Bus steigt?","description":"Diagramme lesen, Durchschnitt und Zentralwert (Median) berechnen: Schritt für Schritt erklärt, auch aus einer Häufigkeitstabelle. Dazu Tricks, mit denen Diagramme täuschen. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/durchschnitt/","image":"https://mathe.herrseibert.de/assets/teilen/durchschnitt.jpg?v=3413eaaf","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT50M","about":{"@type":"Thing","name":"Durchschnitt und Zentralwert"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 6 bis 7","typicalAgeRange":"11-13"}</script><!-- /suche -->
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../zufall/">Zufall und Daten</a></li><li><a href="./" id="pfad-lektion">Diagramme und Durchschnitt</a></li><li aria-current="page" id="pfad-hier">Der Bus</li></ol></nav>
+<nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Der Bus" hidden>
+<article class="seite film" id="bus-1" data-aufgabe>
+<h1>Was passiert mit dem Durchschnitt, wenn ein Millionär in den Bus steigt?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="b-bus-1" class="nur-stab" role="group" aria-label="Fünf Leute im Bus. Sie haben 4 Euro, 8 Euro, 12 Euro, 16 Euro und 1 000 000 Euro dabei. Ein Eis kostet 50 Euro."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Die Schilder zeigen, wie viel Geld jeder dabeihat. Seit der Millionär da ist, sagt der Professor: „Im Durchschnitt sind jetzt alle reich.“ Darum verlangt er 50&nbsp;€ für ein Eis. Niemand kauft eines.<strong>Sind jetzt alle reich?</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Professor Daumen verkauft Eis im Bus. Vier Leute sitzen drin. Dann steigt ein Millionär ein.</p>
+<p class="nur-stab">Der Professor verkauft Eis im Bus. Über jedem steht, wie viel Geld er dabeihat. Als der Millionär einsteigt, sagt der Professor: „Im Durchschnitt sind jetzt alle reich.“ Darum kostet ein Eis jetzt 50&nbsp;€. Sind wirklich alle reich?</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Tipp im Bild jeden an, der 50&nbsp;€ bezahlen kann.</p>
+<div class="nur-stab" id="a-bus-1"></div>
+</article>
+</section>
+
+<section data-titel="Diagramme" hidden>
+<article class="seite" id="strich" data-aufgabe>
+<h2>Mach eine Strichliste.</h2>
+<p>Der Professor fragt 12 Leute nach ihrer Lieblingssorte. Im Bild stehen die Antworten.</p>
+<div class="rahmen"><svg id="b-strich" role="img" aria-label="Zwölf Antworten: Schoko, Vanille, Schoko, Erdbeere, Schoko, Vanille, Schoko, Schoko, Vanille, Erdbeere, Vanille, Schoko."></svg></div>
+<p>Mach mit + für jede Antwort einen Strich. Der fünfte Strich geht quer durch die vier davor. So zählt man später schneller.</p>
+<div id="a-strich"></div>
+</article>
+<article class="seite" id="saeule" data-aufgabe>
+<h2>Wie viele Kugeln waren es am Mittwoch?</h2>
+<p>Das ist ein Säulendiagramm. Schau bei jedem Diagramm zuerst auf drei Dinge:</p><ol class="dreimal"><li><b>Überschrift:</b> Worum geht es?</li><li><b>Achsen:</b> Was steht unten, was steht links?</li><li><b>Einteilung:</b> Wie viel ist es von einer Linie zur nächsten?</li></ol>
+<div class="rahmen"><svg id="b-saeule" role="img" aria-label="Säulendiagramm: Verkaufte Eiskugeln von Montag bis Freitag. Links stehen die Zahlen 0, 20, 40 und 60. Dazwischen liegt immer noch eine Linie. Die Säule vom Mittwoch endet eine Linie über der 40."></svg></div>
+<div id="a-saeule"></div>
+</article>
+<article class="seite" id="balken" data-aufgabe>
+<h2>Wie viele Leute stiegen am Markt ein?</h2>
+<p>Hier liegen die Säulen quer. Das heißt Balkendiagramm. Der Balken vom Markt endet zwischen zwei Linien. Dann schätzt du.</p>
+<div class="rahmen"><svg id="b-balken" role="img" aria-label="Balkendiagramm: Eingestiegene Leute im Mai. Unten stehen die Zahlen 0, 100, 200, 300 und 400. Der Balken vom Markt endet zwischen 200 und 300, näher an der 300."></svg></div>
+<div id="a-balken"></div>
+</article>
+<article class="seite" id="stellen" data-aufgabe>
+<h2>Stell die zwei Säulen richtig ein.</h2>
+<p class="kern">Samstag: 90 Kugeln<br>Sonntag: 70 Kugeln</p><p>Zieh die Säulen im Bild nach oben oder unten. Oder nimm die Regler. Der obere Rand der Säule zeigt den Wert.</p>
+<div class="rahmen"><svg id="b-stellen" role="img" aria-label="Säulendiagramm mit zwei Säulen, die du verstellen kannst. Links stehen die Zahlen 0, 40, 80 und 120. Dazwischen liegt immer noch eine Linie."></svg></div>
+<div id="a-stellen"></div>
+</article>
+<article class="seite" id="arten" data-aufgabe>
+<h2>Welches Diagramm passt am besten?</h2>
+<p>Es gibt verschiedene Diagramme. Unter jedem steht, was es besonders gut zeigt.</p>
+<div class="rahmen"><svg id="b-arten" role="img" aria-label="Vier kleine Diagramme: Säulendiagramm, Balkendiagramm, Liniendiagramm und Kreisdiagramm."></svg></div>
+<div id="a-arten"></div>
+</article>
+</section>
+
+<section data-titel="Durchschnitt" hidden>
+<article class="seite" id="tuerme" data-aufgabe>
+<h2>Verteil das Geld gerecht.</h2>
+<p>Vier Kinder wollen Eis kaufen. Jede Münze ist 1&nbsp;€. Am Ende sollen alle vier gleich viel haben.</p>
+<div class="rahmen"><svg id="b-tuerme" role="group" aria-label="Vier Türme aus Münzen: Ada 2 Euro, Ben 7 Euro, Cem 3 Euro, Dana 4 Euro."></svg></div>
+<p class="kern">Tipp einen Turm an und nimm eine Münze. Tipp dann den Turm an, auf den sie soll.</p>
+<div id="a-tuerme"></div>
+</article>
+<article class="seite" id="summe" data-aufgabe>
+<h2>Wie viel bekommt jeder, wenn wir gerecht verteilen?</h2>
+<p>Einzeln umlegen dauert lange. Schneller geht es so: Alle legen ihr Geld auf einen Haufen. Dann bekommt jeder gleich viel.</p>
+<div class="rahmen"><svg id="b-summe" role="img" aria-label="Vier Türme aus Münzen: Ada 6 Euro, Ben 1 Euro, Cem 8 Euro, Dana 5 Euro."></svg></div>
+<div id="a-summe"></div>
+</article>
+<article class="seite" id="null" data-aufgabe>
+<h2>Am Dienstag hat niemand Eis gekauft.</h2>
+<p>Das Bild zeigt, wie viele Becher Eis der Professor von Montag bis Freitag verkauft hat. Du weißt schon: Durchschnitt = Summe&nbsp;:&nbsp;Anzahl. Hier ist die Summe die Zahl aller Becher. Die Anzahl ist die Zahl der Tage.</p>
+<div class="rahmen"><svg id="b-null" role="img" aria-label="Türme aus Bechern: Montag 4, Dienstag 0, Mittwoch 5, Donnerstag 3, Freitag 8."></svg></div>
+<div id="a-null"></div>
+</article>
+<article class="seite" id="noten" data-aufgabe>
+<h2>Wie gut war die Klasse im Durchschnitt?</h2>
+<p>Die Klasse hat eine Mathearbeit geschrieben. In dieser Tabelle steht, wie oft jede Note vorkam. Das heißt Häufigkeitstabelle. Ein Beispiel: Die Note 2 gab es 3-mal.</p><p>Andere Noten gab es nicht.</p>
+<div class="rahmen"><svg id="b-noten" role="img" aria-label="Häufigkeitstabelle: Die Note 1 gab es 4-mal, die Note 2 gab es 3-mal, die Note 3 gab es 2-mal, die Note 5 gab es 1-mal."></svg></div>
+<div id="a-noten"></div>
+</article>
+<article class="seite" id="heft">
+<h2>So steht es im Heft: Durchschnitt aus einer Tabelle</h2>
+<p>Die Tabelle sagt: 3 Kunden kaufen je 1 Kugel, 4 Kunden je 2 Kugeln, 1 Kunde kauft 3 Kugeln.</p><p>Gefragt ist: Wie viele Kugeln kauft ein Kunde im Durchschnitt?</p>
+<div class="rahmen"><svg id="b-heft" role="img" aria-label="Häufigkeitstabelle: 3 Kunden kaufen 1 Kugel, 4 Kunden kaufen 2 Kugeln, 1 Kunde kauft 3 Kugeln."></svg></div>
+<div class="tafel" id="heft-1"></div>
+<p>1,75 Kugeln kauft niemand. Das macht nichts: Der Durchschnitt darf eine Zahl sein, die gar nicht vorkommt. Wie man mit Komma teilt, steht bei den <a href="../kommazahlen/">Kommazahlen</a>.</p>
+</article>
+<article class="seite" id="fehlt" data-aufgabe>
+<h2>Wie viele Becher muss er am Donnerstag verkaufen?</h2>
+<p>Der Professor will an vier Tagen im Durchschnitt 30 Becher am Tag verkaufen. Drei Tage sind vorbei: Montag 25 Becher, Dienstag 40, Mittwoch 20.</p>
+<div class="rahmen"><svg id="b-fehlt" role="img" aria-label="Säulendiagramm von Montag bis Donnerstag. Eine gestrichelte Linie zeigt das Ziel: Durchschnitt 30 Becher. Zuerst sind alle vier Säulen 30 hoch, danach Montag 25, Dienstag 40, Mittwoch 20, und der Donnerstag ist gesucht."></svg></div>
+<div id="a-fehlt"></div>
+</article>
+</section>
+
+<section data-titel="Zentralwert" hidden>
+<article class="seite" id="ordnen" data-aufgabe>
+<h2>Welcher Wert steht in der Mitte?</h2>
+<p>Fünf Leute sagen, wie viele Minuten sie auf den Bus gewartet haben. Wir suchen den Wert in der Mitte. Dafür müssen die Werte der Größe nach stehen.</p>
+<div class="rahmen"><svg id="b-ordnen" role="group" aria-label="Fünf Karten mit den Zahlen 9, 4, 15, 6 und 11."></svg></div>
+<div id="a-ordnen"></div>
+</article>
+<article class="seite" id="gerade" data-aufgabe>
+<h2>Und wenn zwei Werte in der Mitte stehen?</h2>
+<p>Diesmal haben sechs Leute geantwortet. Ordne die Werte auf Papier der Größe nach. Dann stehen zwei Werte in der Mitte. Der Zentralwert liegt genau in der Mitte zwischen diesen beiden.</p>
+<div class="rahmen"><svg id="b-gerade" role="img" aria-label="Sechs Karten mit den Zahlen 5, 3, 13, 25, 8 und 12."></svg></div>
+<div id="a-gerade"></div>
+</article>
+<article class="seite" id="schieber" data-aufgabe>
+<h2>Eine Person bekommt immer mehr Geld.</h2>
+<p>Jeder Punkt ist eine Person im Bus. Unter dem Punkt liest du ab, wie viel Geld sie hat. Die vier grauen haben 10&nbsp;€, 20&nbsp;€, 30&nbsp;€ und 40&nbsp;€. Das Geld der fünften Person, blau, stellst du ein.</p>
+<div class="rahmen"><svg id="b-schieber" role="img" aria-label="Ein Zahlenstrahl von 0 bis 120 Euro mit fünf Punkten bei 10, 20, 30, 40 und 50. Durchschnitt und Zentralwert liegen beide bei 30 Euro."></svg></div>
+<div id="a-schieber"></div>
+</article>
+<article class="seite" id="bus-2" data-aufgabe>
+<h2>Der Durchschnitt im Bus: erst ohne, dann mit Millionär</h2>
+<p>Zurück zum Anfang: Vier Leute sitzen im Bus, der Millionär kommt erst im zweiten Schritt. Über jedem steht, wie viel Geld er dabeihat. Der Professor zählt nicht mit. Er hat den Preis noch nicht erhöht, darum kostet ein Eis noch 2&nbsp;€.</p>
+<div class="rahmen"><svg id="b-bus-2" role="img" aria-label="Vier Leute im Bus mit 4 Euro, 8 Euro, 12 Euro und 16 Euro. Der Durchschnitt ist gesucht."></svg></div>
+<div id="a-bus-2"></div>
+</article>
+<article class="seite" id="spannweite" data-aufgabe>
+<h2>Wie alt sind die Leute im Bus?</h2>
+<p>Jeder Punkt ist eine Person. Zwei neue Wörter:</p><p><b>Häufigster Wert:</b> der Wert, der am häufigsten vorkommt.<br><b>Spannweite:</b> der größte Wert minus der kleinste Wert.</p>
+<div class="rahmen"><svg id="b-spannweite" role="img" aria-label="Punktdiagramm vom Alter der Leute im Bus: dreimal 11 Jahre, einmal 12, zweimal 13, einmal 15, einmal 20 Jahre."></svg></div>
+<div id="a-spannweite"></div>
+</article>
+</section>
+
+<section data-titel="Kreis" hidden>
+<article class="seite" id="kreis" data-aufgabe>
+<h2>Wie groß wird das Stück für Schoko?</h2>
+<p>Der Professor hat 50 Eis verkauft, 15 davon waren Schoko. Er zeichnet ein Kreisdiagramm. Der ganze Kreis steht für alle 50 Eis. Das sind 100&nbsp;%. Ein ganzer Kreis hat 360°.</p>
+<div class="rahmen"><svg id="b-kreis" role="img" aria-label="Ein Kreis für 50 verkaufte Eis. Von der Mitte geht eine Linie nach oben. Das Stück für 15 Eis mit Schoko fehlt noch."></svg></div>
+<p class="neben">Zum Nachschauen: <a href="../prozent/">Prozent</a> und <a href="../kreisteile/">Kreisteile</a></p>
+<div id="a-kreis"></div>
+</article>
+</section>
+
+<section data-titel="Täuschen" hidden>
+<article class="seite" id="achse" data-aufgabe>
+<h2>Hat er wirklich doppelt so viel verkauft?</h2>
+<p>Der Professor zeigt sein Plakat und sagt: „Dieses Jahr habe ich doppelt so viel verkauft wie letztes Jahr!“</p>
+<div class="rahmen"><svg id="b-achse" role="img" aria-label="Säulendiagramm: Verkaufte Eiskugeln, letztes Jahr 4800, dieses Jahr 5000. Die Achse links beginnt bei 4600. Darum ist die zweite Säule doppelt so hoch wie die erste."></svg></div>
+<div id="a-achse"></div>
+</article>
+<article class="seite" id="bilder" data-aufgabe>
+<h2>Ist das große Bild auch 2-mal so groß?</h2>
+<p>Letzte Woche hat der Professor 10 Packungen Eis verkauft, diese Woche 20. Das ist 2-mal so viel. Auf dem Plakat macht er die Packung doppelt so hoch und doppelt so breit.</p>
+<div class="rahmen"><svg id="b-bilder" role="img" aria-label="Links eine kleine Eispackung, darunter 10 Packungen. Rechts eine Eispackung, doppelt so hoch und doppelt so breit, darunter 20 Packungen."></svg></div>
+<div id="a-bilder"></div>
+</article>
+<article class="seite" id="abstaende" data-aufgabe>
+<h2>Ging es wirklich gleichmäßig nach oben?</h2>
+<p>Das ist ein Liniendiagramm. Es zeigt, wie viele Leute an einem Tag mit dem Bus fuhren. Die Linie ist ganz gerade.</p>
+<div class="rahmen"><svg id="b-abstaende" role="img" aria-label="Liniendiagramm: Fahrgäste an einem Tag. 2018 waren es 100, 2019 waren es 200, 2020 waren es 300, 2024 waren es 400. Die vier Jahre stehen unten in gleichem Abstand."></svg></div>
+<div id="a-abstaende"></div>
+</article>
+</section>
+
+<section data-titel="Üben" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Jetzt übst du.</h2>
+<p id="ueb-gegeben"></p>
+<div class="rahmen"><svg id="b-ueben" role="img"></svg></div>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">0 von 3 Aufgaben richtig.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
+</article>
+</section>
+
+<section data-titel="Erwisch ihn!" hidden>
+<article class="seite" id="erwisch" data-aufgabe>
+<h2>Finde den Fehler vom Professor.</h2>
+<p>Der Professor will wissen: Wie viele Kugeln kauft ein Kunde im Durchschnitt? In der Tabelle stehen seine Kunden von heute: 5 Kunden kauften je 1 Kugel, 3 Kunden je 2 Kugeln und 2 Kunden je 4 Kugeln.</p>
+<div class="rahmen"><svg id="b-erwisch" role="img" aria-label="Häufigkeitstabelle: 5 Kunden kaufen 1 Kugel, 3 Kunden kaufen 2 Kugeln, 2 Kunden kaufen 4 Kugeln. Darunter hält der Professor eine Waffel mit 6 Kugeln."></svg></div>
+<p>Er kommt auf etwa 6 Kugeln und macht darum jedem Kunden eine Waffel mit 6 Kugeln. Das ist falsch.</p>
+<p class="kern">Tipp in seiner Rechnung die erste falsche Zeile an.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+<div id="a-erwisch"></div>
+</article>
+<article class="seite" id="ende">
+<h2>Geschafft. Jetzt kostet ein Eis wieder 2&nbsp;€.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p class="kern">Steigt ein Millionär ein, springt der Durchschnitt weit nach oben. Die anderen haben trotzdem nicht mehr Geld. Der Zentralwert stieg hier nur von 10&nbsp;€ auf 12&nbsp;€.</p><p>Jeder der vier hat 2&nbsp;€ für sein Eis bezahlt. Darum zeigen die Schilder jetzt 2&nbsp;€ weniger.</p>
+<h3>Für dein Heft</h3>
+<p>Vier Kinder essen Eis: 9, 3, 5 und 3 Kugeln. Geordnet: 3, 3, 5, 9.</p>
+<div class="tafel"><table class="kurz"><tr><td><b>Durchschnitt</b>Summe : Anzahl, <span class="ganz">20 : 4</span></td><td>5</td></tr><tr><td><b>Zentralwert (Median)</b>ordnen, dann die Mitte: zwischen 3 und 5</td><td>4</td></tr><tr><td><b>Häufigster Wert</b>kommt am häufigsten vor</td><td>3</td></tr><tr><td><b>Spannweite</b>größter minus kleinster Wert, <span class="ganz">9 − 3</span></td><td>6</td></tr></table></div>
+<p>Weiter geht es mit der <a href="../wahrscheinlichkeit/">Wahrscheinlichkeit</a>.</p>
+<p class="neben"><a href="../zufall/">Zurück zu Zufall und Daten</a></p>
+</article>
+</section>
+
+<!-- fragen --><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Wie berechnet man den Durchschnitt?</h3>
+<p>Zähl alle Werte zusammen und teil durch die Anzahl der Werte. Aus 6, 1, 8 und 5 wird 20 : 4 = 5. <a href="#summe">Schritt für Schritt</a></p>
+<h3>Zählt die Null beim Durchschnitt mit?</h3>
+<p>Ja. Ein Tag ohne Verkauf ist auch ein Tag. Die Null ändert die Summe nicht, aber die Anzahl wird größer. <a href="#null">Schritt für Schritt</a></p>
+<h3>Was ist der Unterschied zwischen Durchschnitt und Zentralwert?</h3>
+<p>Der Durchschnitt verteilt alles gleichmäßig. Der Zentralwert (Median) steht in der Mitte, wenn man die Werte der Größe nach ordnet. Ein einzelner riesiger Wert zieht den Durchschnitt stark nach oben, den Zentralwert kaum. <a href="#bus-2">Schritt für Schritt</a></p>
+<h3>Wie findet man den Zentralwert bei einer geraden Anzahl?</h3>
+<p>Ordne die Werte. In der Mitte stehen zwei. Der Zentralwert liegt genau zwischen ihnen: Zähl sie zusammen und teil durch 2. <a href="#gerade">Schritt für Schritt</a></p>
+<h3>Wie kann ein Diagramm täuschen?</h3>
+<p>Zum Beispiel, wenn die Achse nicht bei 0 anfängt. Dann sieht ein kleiner Unterschied riesig aus. Schau immer zuerst auf die Zahlen an der Achse. <a href="#achse">Schritt für Schritt</a></p>
+</details><!-- /fragen -->
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=d8f5d74f94"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=19cbcdf11b"></script>
+<script src="../assets/bewegung.js?v=88708ae0c8"></script>
+<script src="../assets/durchschnitt.js?v=365577795b"></script>
+</body>
+</html>
