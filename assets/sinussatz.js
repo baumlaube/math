@@ -229,9 +229,9 @@ $("ecke").oninput();
 beimZeigen["stab-1"] = einmal(filmBuehne($("stab-1"), szeneFilm("sinussatz-1", FILMTEXT, schlussbild)));
 
 /* Ein rechter Winkel aus Pappe wird an jede Ecke gelegt. Er passt nirgends. */
-const D2 = loes({ c: 10 }, { a: 50, b: 60 }), b2 = t => {
-  let P; const o = { farbig: [], winkel: { a: "50°", b: "60°", c: "70°" }, hoehe: 390 }; P = figur("b2", D2, o); if (t === undefined) return;
-  const n = Math.min(Math.floor(t / 1300), 2), k = ALLE[n], u = Math.min((t % 1300) / 350, 1); if (t >= 3900) return;
+const D2 = loes({ c: 10 }, { a: 50, b: 60 }), b2 = (n, t) => { // n: an welcher Ecke der rechte Winkel anliegt
+  let P; const o = { farbig: [], winkel: { a: "50°", b: "60°", c: "70°" }, hoehe: 390 }; P = figur("b2", D2, o); if (n === undefined) return;
+  const k = ALLE[n], u = Math.min(t / 350, 1);
   const [y, z] = andere(k), e = einheit(P[k], P[y]), f = einheit(P[k], P[z]); let q = [-e[1], e[0]]; if (q[0] * f[0] + q[1] * f[1] < 0) q = q.map(v => -v);
   const r = 150, V = P[k], g = el("g", { opacity: u }); g.append(el("polygon", { points: punkte([V, [V[0] + e[0] * r, V[1] + e[1] * r], [V[0] + q[0] * r, V[1] + q[1] * r]]), fill: "#d6382b", "fill-opacity": .28, stroke: "#d6382b", "stroke-width": 4, "stroke-linejoin": "round" })); $("b2").append(g); rechtsZeichen(x => (g.append(x), x), V, P[y], [V[0] + q[0], V[1] + q[1]], "#d6382b", 30);
 };
@@ -240,7 +240,7 @@ auswahl($("a-b2"), { frage: "Welche Seite ist die Hypotenuse?", antworten: [
   ["Die linke Seite", false, "Gegenüber von der linken Seite sind 60°. Die Hypotenuse liegt gegenüber von 90°. Such zuerst den rechten Winkel."],
   ["Die rechte Seite", false, "Gegenüber von der rechten Seite sind 50°. Die Hypotenuse liegt gegenüber von 90°. Such zuerst den rechten Winkel."],
   ["Die untere Seite", false, "Die untere Seite ist die längste, aber gegenüber sind nur 70°. Hypotenuse heißt sie nur, wenn dort 90° sind."],
-  ["Keine", true, "Die Hypotenuse liegt gegenüber vom rechten Winkel. Hier sind es 50°, 60° und 70°, ein rechter Winkel ist nicht dabei. Darum passen Pythagoras und Sinus = Gegenkathete : Hypotenuse hier nicht. Du bekommst jetzt zwei neue Sätze."]], dann: () => bewegung($("b2"), 4000, b2) });
+  ["Keine", true, "Die Hypotenuse liegt gegenüber vom rechten Winkel. Hier sind es 50°, 60° und 70°, ein rechter Winkel ist nicht dabei. Darum passen Pythagoras und Sinus = Gegenkathete : Hypotenuse hier nicht. Du bekommst jetzt zwei neue Sätze."]], dann: () => mitTipp($("b2"), [0, 1, 2].map(n => [400, t => b2(n, t), n < 2 ? "An die nächste Ecke legen" : ""])) });
 
 /* ---------- Paare ---------- */
 {
@@ -282,7 +282,7 @@ zweiSchritte("a-hoehe", { frage: "Wie hoch ist h im linken Dreieck?", einheit: "
   fehler: [{ wert: 10 * cos(30), text: "Du hast den Kosinus genommen. h liegt gegenüber von 30°, dazu passt der Sinus." }, { wert: 10 / sin(30), text: "Du hast geteilt. Aus sin 30° = h : 10 wird h = 10 · sin 30°." }, { wert: 10 * Math.abs(Math.sin(30)), text: DEG }, { wert: 10 * sin(50), text: "50° gehört zum rechten Dreieck. Nimm links die 30°." }],
   sonst: "Schau nur auf das linke Dreieck. Es hat einen rechten Winkel, und 10 cm ist seine Hypotenuse.", hilfen: ["Links ist b = 10 cm die Hypotenuse. h liegt gegenüber von 30°.", "sin 30° = h : 10, also h = 10 · sin 30°.", "sin 30° = 0,5. Also ist h = 5 cm."] },
 { frage: "Wie lang ist a? Schau jetzt ins rechte Dreieck. Runde auf eine Stelle nach dem Komma.", einheit: "cm", ...genau(DH.s.a, 1), ok: "sin 50° = 5 : a, also a = 5 : sin 50° ≈ 6,5 cm. Die Höhe h ist in beiden Teildreiecken dieselbe. Über sie kommst du von einer Seite zur anderen.",
-  dann: () => bewegung($("h1"), 3200, t => h1("h = 5 cm", "a ≈ 6,5 cm", { hell: [1, weich(t, 0, 500)], ...(() => { const u = weich(t, 700, 700) * (1 - weich(t, 2400, 700)); return { zug: 34 * u, h: u > .02 ? "h" : "h = 5 cm" }; })() })),
+  dann: () => bewegung($("h1"), 4900, t => h1("h = 5 cm", "a ≈ 6,5 cm", { hell: [1, weich(t, 0, 500)], ...(() => { const u = weich(t, 700, 700) * (1 - weich(t, 4100, 700)); return { zug: 34 * u, h: u > .02 ? "h" : "h = 5 cm" }; })() })),
   fehler: [{ wert: 5 * sin(50), text: "Du hast malgenommen. a ist die Hypotenuse und steht unten: sin 50° = 5 : a. Also teilen." }, { wert: 5 / cos(50), text: "Du hast den Kosinus genommen. h liegt gegenüber von 50°, dazu passt der Sinus." }, { wert: 5 / Math.abs(Math.sin(50)), text: DEG }, { wert: 10, text: "10 cm ist b, die andere Seite." }],
   sonst: "Im rechten Dreieck ist a die Hypotenuse. h = 5 cm liegt gegenüber von 50°.", hilfen: ["Rechts ist a die Hypotenuse. h = 5 cm liegt gegenüber von 50°.", "sin 50° = 5 : a, also a = 5 : sin 50°.", "5 : 0,766… = 6,52…, gerundet 6,5."] });
 
@@ -356,8 +356,8 @@ waehle($("a-zwei"), { frage: "Schritt 1 von 2: Passen die 59° zu β im Bild?", 
   ["Ja, β hat 59°", false, "59° ist kleiner als ein rechter Winkel. Vergleich β im Bild mit einer Ecke von deinem Heft."],
   ["Nein, β ist kleiner als 59°", false, "Vergleich β im Bild mit einer Ecke von deinem Heft. Die Ecke hat 90°."],
   ["Nein, β ist größer als 90°", true, "Auch der Sinus vom großen Winkel ist 0,857. Der Rechner nennt nur den kleinen."]], dann: () => {
-  $("zwei-text").hidden = false; bewegung($("z1"), 3900, t => { zwei("β = ?", weich(t, 300, 1500) * (t < 2400 ? 1 : 0), weich(t, 1500, 700)); for (const e of $("z1").querySelectorAll('[data-w="g"]')) blinkt(e, t, 2300); });
-  aufgabe($("a-zwei-b"), { frage: "Schritt 2 von 2: Wie groß ist β links im blauen Dreieck?", einheit: "°", wert: 121, tol: .3, dann: () => bewegung($("z1"), 3400, t => zwei("β = 121°", weich(t, 400, 1100) * (1 - weich(t, 1900, 1100)))),
+  $("zwei-text").hidden = false; bewegung($("z1"), 5000, t => { zwei("β = ?", weich(t, 300, 1500) * (t < 4800 ? 1 : 0), weich(t, 1500, 700)); for (const e of $("z1").querySelectorAll('[data-w="g"]')) blinkt(e, t, 2300); });
+  aufgabe($("a-zwei-b"), { frage: "Schritt 2 von 2: Wie groß ist β links im blauen Dreieck?", einheit: "°", wert: 121, tol: .3, dann: () => bewegung($("z1"), 5200, t => zwei("β = 121°", weich(t, 400, 1100) * (1 - weich(t, 4000, 1100)))),
   ok: "β und die 59° daneben liegen auf einer geraden Linie: 180° − 59° = 121°. <strong>Wann musst du aufpassen?</strong> Wenn du den Winkel gegenüber der längeren von zwei bekannten Seiten suchst. Ist er im Bild größer als 90°, rechne 180° minus Anzeige. Sonst stimmt die Anzeige.",
   fehler: [{ wert: 59, text: "59° ist kleiner als 90°. β ist im Bild größer als 90°. Die 59° liegen rechts neben β." }, { wert: 81, text: "Das ist der dritte Winkel im großen Dreieck. Gesucht ist β." }, { wert: 31, text: "Du hast 90 − 59 gerechnet. Auf der geraden Linie sind es aber 180°." }, { wert: 140, text: "180° − 40° sind die beiden anderen Winkel zusammen, β und der Winkel oben." }, { wert: 149, text: "Du hast 90 + 59 gerechnet. Schau auf die gerade Linie unten: Sie hat 180°." }],
   sonst: "Beide orangen Strecken sind 6 cm lang. Welche Winkel sind in dem Dreieck zwischen ihnen gleich groß?", hilfen: ["Beide orangen Strecken sind 6 cm lang. Das Dreieck zwischen ihnen hat darum unten zwei gleiche Winkel: links auch 59°.", "Dieser Winkel und β liegen nebeneinander auf einer geraden Linie. Zusammen sind sie 180°.", "β = 180° − 59° = 121°."] }); inSicht($("a-zwei-b")); } });

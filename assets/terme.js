@@ -234,7 +234,8 @@ folge($("a-preis"), [
     ["5 · x", false, "Hier würdest du 5 Pizzen bezahlen. Es sind 3 Pizzen und 2 € für die Lieferung."],
     ["3 · x + 2", true, "3-mal der Preis, dazu 2 €. Das x hält den Platz frei. Wenn du den Preis kennst, setzt du ihn für x ein. Kürzer schreibt man 3x + 2."],
     ["3 + x + 2", false, "Hier bezahlst du nur eine Pizza und dazu noch 3 €. Es sind 3 Pizzen, also 3-mal der Preis."]],
-    dann: laeuft("b-preis", 5200, t => { const p = t < 1000 ? "8" : t < 2000 ? "9" : t < 3000 ? "10" : "x"; preisBild(p, t < 5200 ? `3 · ${p} + 2` : "3x + 2"); }, "Der Preis wechselt: 3 mal 8 plus 2, 3 mal 9 plus 2, 3 mal 10 plus 2. Für jeden Preis x gilt 3 mal x plus 2, kurz 3x + 2.", 6) }]);
+    dann: () => { $("b-preis").setAttribute("aria-label", "Der Preis wechselt: 3 mal 8 plus 2, 3 mal 9 plus 2, 3 mal 10 plus 2. Für jeden Preis x gilt 3 mal x plus 2, kurz 3x + 2.");
+      mitTipp($("b-preis"), [["8", "Preis: 9 €"], ["9", "Preis: 10 €"], ["10", "Für jeden Preis: x"]].map(([p, w]) => [100, () => preisBild(p, `3 · ${p} + 2`), w]).concat([[2800, t => preisBild("x", t < 2800 ? "3 · x + 2" : "3x + 2")]]), 6); } }]);
 
 const SX = 360 - breite(3, 2) / 2;
 const setz1 = t => { const add = leeren($("b-setz-1"), 262), auf = t >= 700; bunt(add, 360, 46, "3x + 2", 60); reihe(add, SX, 162, 3, 2, { blocke: auf ? 4 : 0 });

@@ -391,7 +391,7 @@ folge($("a-jede"), [{ frage: "Für welche Zahl x stimmt die Gleichung?", antwort
   ["Für jede Zahl", true, "Ohne Klammer steht links auch 2x + 6. Auf beiden Seiten liegt also dasselbe. Nimmst du auf beiden Seiten 2x weg, bleibt 6 = 6. Das stimmt immer. Die Gleichung hat unendlich viele Lösungen."],
   ["Für keine Zahl", false, "Probier eine aus, zum Beispiel x = 1: Links 2 · 4 = 8, rechts 2 + 6 = 8. Das ist gleich."],
   ["Nur für x = 3", false, "x = 3 passt: Links 2 · 6 = 12, rechts 6 + 6 = 12. Probier aber auch eine andere Zahl aus, zum Beispiel x = 1."]] }],
-  { zeig: i => i ? bewegung($("b-jede"), 5600, t => { const n = t < 500 || t >= 5000 ? null : [1, 5, 10][Math.min(2, Math.floor((t - 500) / 1500))]; zeichneWaage($("b-jede"), { ...J0, text: n ?? "x", gleichung: n ? [2 * (n + 3) + " kg", 2 * n + 6 + " kg"] : t < 500 ? J0.gleichung : ["2x + 6", "2x + 6"] }); }) : zeichneWaage($("b-jede"), { ...J0, halt: true }) });
+  { zeig: i => i ? mitTipp($("b-jede"), [[1, "x = 5 probieren"], [5, "x = 10 probieren"], [10, "Zurück zu x"], [null, ""]].map(([n, w]) => [100, () => zeichneWaage($("b-jede"), { ...J0, text: n ?? "x", gleichung: n ? [2 * (n + 3) + " kg", 2 * n + 6 + " kg"] : ["2x + 6", "2x + 6"] }), w])) : zeichneWaage($("b-jede"), { ...J0, halt: true }) });
 
 /* ---------- 5 Im Alltag ---------- */
 function shirts(svg, a, b, summe) {

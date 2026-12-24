@@ -251,14 +251,14 @@ function wegnehmen(svg, t, { a, b, neu = "", S = 270, B = 81, s1 = "", e = "", r
     const o = add(gross(schrift([360, y + S + 98], ""), 38)); o.setAttribute("xml:space", "preserve"); konto.forEach(([w, f], i) => { const n = el("tspan", { class: f }, w + (i < konto.length - 1 ? " " : "")); if (t < [0, 1500, 3100, 5500, 5800][i]) n.setAttribute("visibility", "hidden"); o.append(n); }); }
   return add;
 }
-const KONTO = (a, s, e, rest) => [[a, "t-klein"], ["− " + s, "t-gross"], ["− " + s, "t-gross"], ["+ " + e, "t-z"], ...(rest ? [["= " + rest, ""]] : [])], WEG = 6600;
+const KONTO = (a, s, e, rest) => [[a, "t-klein"], ["− " + s, "t-gross"], ["− " + s, "t-gross"], ["+ " + e, "t-z"], ...(rest ? [["= " + rest, ""]] : [])], wegSchritte = (id, o) => { const w = t => wegnehmen($(id), t, o); mitTipp($(id), [[1600, w, "Zweiten Streifen wegnehmen"], [1400, t => w(1900 + t), "Eine Ecke zurücklegen"], [2400, t => w(4200 + t)]], 92); };
 const W10 = { a: "10 m", b: "3 m", neu: "7 m" }; wegnehmen($("m1"), -1, W10);
-auswahl($("a-minus"), { frage: "Übrig sind 49 m². Warum kommt der Professor nur auf 40?", dann: () => spiel($("m1"), WEG, t => wegnehmen($("m1"), t, { ...W10, s1: "30 m²", e: "9 m²", rest: "49 m²", konto: KONTO("100", "30", "9", "49") })), antworten: [
+auswahl($("a-minus"), { frage: "Übrig sind 49 m². Warum kommt der Professor nur auf 40?", dann: () => wegSchritte("m1", { ...W10, s1: "30 m²", e: "9 m²", rest: "49 m²", konto: KONTO("100", "30", "9", "49") }), antworten: [
   ["Er hätte nur einen Streifen abziehen dürfen.", false, "Das Beet wird kürzer und schmaler. Es fallen also beide Streifen weg."],
   ["Er hat die Ecke zweimal abgezogen.", true, "Die Ecke, 3 m mal 3 m, steckt in beiden Streifen. Im Beet ist sie aber nur einmal da. Darum kommen 9 m² einmal zurück: 100 − 30 − 30 + 9 = 49."],
   ["Er hat die Ecke vergessen und muss sie noch abziehen.", false, "Dann wären es nur 31 m², also noch weniger. Schau, wo die beiden Streifen übereinander liegen."]] });
 const WAB = { a: "a", b: "b", neu: "a − b", s1: "ab", e: "b²", rest: "(a − b)²", konto: KONTO("a²", "ab", "b²", "(a − b)²") };
-wegnehmen($("m2"), 1e6, WAB); beimZeigen["minus-2"] = einmal(() => spiel($("m2"), WEG, t => wegnehmen($("m2"), t, WAB)));
+wegnehmen($("m2"), 1e6, WAB); beimZeigen["minus-2"] = einmal(() => wegSchritte("m2", WAB));
 
 /* (2x)²: das große Quadrat und ein kleines daneben. u: vier kleine fliegen hinein */
 function zweiX(svg, t = -1) {
@@ -282,7 +282,7 @@ kette($("a-m"), i => `(2x − 5)² = <span class="t1">4x²</span> − ${kasten
   { frage: "Schritt 2 von 3: Du ziehst zwei solche Streifen ab. Welche Zahl steht im ersten Kästchen vor dem x?", wert: 20, ok: "2 · 10x = 20x.",
     fehler: [{ wert: 10, text: "10x hat nur ein Streifen. Du ziehst aber zwei ab." }, { wert: -20, text: "20 stimmt. Das Minus steht schon da, tipp nur die Zahl ein." }, { wert: 100, text: "Du hast 10 · 10 gerechnet. Es sind aber zwei Streifen, also 2 · 10." }, { wert: 25, text: "25 ist die Ecke, 5 · 5. Gefragt sind die Streifen." }],
     sonst: "Ein Streifen hat 10x. Es sind zwei Streifen.", hilfen: ["Ein Streifen hat 10x. Du ziehst zwei ab.", "2 · 10 = 20, also 20x."] },
-  { frage: "Schritt 3 von 3: Die Ecke war in beiden Streifen. Welche Zahl kommt wieder dazu?", wert: 25, dann: () => spiel($("m4"), WEG, t => wegnehmen($("m4"), t, { ...W2X, s1: "10x", e: "25", konto: KONTO("4x²", "10x", "25") })),
+  { frage: "Schritt 3 von 3: Die Ecke war in beiden Streifen. Welche Zahl kommt wieder dazu?", wert: 25, dann: () => wegSchritte("m4", { ...W2X, s1: "10x", e: "25", konto: KONTO("4x²", "10x", "25") }),
     ok: "5 · 5 = 25. Die Ecke wurde zweimal abgezogen, also kommt sie einmal zurück: (2x − 5)² = 4x² − 20x + 25.",
     fehler: [{ wert: -25, text: "Die Ecke ist schon zweimal abgezogen. Noch einmal minus wäre zu viel. Sie kommt wieder dazu: Das Plus steht schon da." }, { wert: 10, text: "Du hast 5 · 2 gerechnet. 5² heißt aber 5 · 5." }, { wert: 5, text: "5 ist die Seite der Ecke. Gefragt ist ihre Fläche." }, { wert: 50, text: "Die Ecke steckt zweimal in den Streifen, aber zurück kommt sie nur einmal." }],
     sonst: "Die Ecke ist 5 lang und 5 breit.", hilfen: ["Die Ecke ist ein Quadrat mit der Seite 5.", "5 · 5 = 25."] }]);

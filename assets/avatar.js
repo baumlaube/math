@@ -9,6 +9,7 @@ const TAG = 864e5, RUHT_NACH = 6, PAUSE = [20, 40];
    regungen: Name → Dauer in Sekunden. antippen: was nur beim Antippen kommt, dauer dazu. */
 const FASSUNGEN = [
   { bild: "winter", von: "12-01", bis: "02-28", schnee: 5, regungen: { winken: 4.1, schneeball: 4.8, schneuzen: 4.5, zwinkern: 2.3 }, antippen: "muetze", dauer: 4.9 },
+  { bild: "grund", regungen: { winken: 4.1, peilen: 4.6, schneuzen: 4.5, zwinkern: 2.3 }, antippen: "brille", dauer: 4.7 }, // ohne Tage: gilt immer, wenn nichts anderes passt
 ];
 
 const zwei = n => String(n).padStart(2, "0");

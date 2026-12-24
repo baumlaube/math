@@ -275,7 +275,7 @@ drehHoehe(0); beimZeigen["drei-3"] = einmal(() => { $("d3a").closest(".rahmen").
 dreiLinien($("d3"));
 wahl("a-d3", "Welche Linie ist die Höhe auf der blauen Seite?", [
   ["p", false, "p geht im Bild gerade nach unten. Aber trifft p die blaue Seite im rechten Winkel?"], ["q", true, "q trifft die blaue Seite im rechten Winkel. Schau ins Bild: Jede Seite kann Grundseite sein. Zu jeder gibt es eine eigene Höhe. Die Fläche ist immer dieselbe."], ["r", false, "r trifft die blaue Seite schräg. Du brauchst den rechten Winkel."]],
-  () => bewegung($("d3"), 6200, t => dreiLinien($("d3"), t < 1600 ? 0 : t < 3200 ? 1 : t < 4800 ? 2 : 0, true)));
+  () => mitTipp($("d3"), [0, 1, 2].map(s => [100, () => dreiLinien($("d3"), s, true), s < 2 ? "Nächste Seite als Grundseite" : ""])));
 
 /* Ein Dreieck A(0|0), B(g|0), Spitze (s|h). passt: Platz für das zweite, gestrichelte Dreieck */
 function einDreieck(svg, { g, h, s, text = {}, passt = null }) {

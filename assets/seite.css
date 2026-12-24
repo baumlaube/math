@@ -219,5 +219,5 @@ body .quellen a{padding-block:.3rem}
 .avatar .weg .schnee i{animation-play-state:paused}
 @keyframes avatar-flocke{0%{opacity:0;transform:translate(0,0)}8%{opacity:.9}35%{transform:translate(180%,1000%)}70%{transform:translate(-60%,2300%)}92%{opacity:.9}100%{opacity:0;transform:translate(120%,3700%)}}
 @media (max-width:21.9rem){.avatar{display:none}}
-@media (min-width:48rem){.avatar{--b:150px}}
+@media (min-width:52rem){.avatar{--b:150px}}
 @media (min-width:64rem){.avatar{--b:240px}}

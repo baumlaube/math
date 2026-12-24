@@ -337,20 +337,20 @@ aufgabe($("a-tabelle"), { frage: "Angenommen, ein Eis kostet 3 €. Was müsste 
 /* ---------- 3 Abziehen ---------- */
 /* Die Waage steht die ganze Zeit gerade. t: x + y und 5 Blöcke gehen gleichzeitig weg, der Rest rückt in die Mitte. */
 function euroWaage(svg, t = 0) {
-  const add = leer(svg, 492), weg = weich(t, 700, 1000), rueck = weich(t, 1800, 600), y = 282, M = [160, 560];
+  const add = leer(svg, 492), weg = weich(t, 700, 1000), rueck = weich(t, 3100, 600), y = 282, M = [160, 560];
   add(linie([20, 345], [700, 345], { stroke: "var(--leise)", "stroke-width": 3 })); add(el("path", { d: "M352 62L354 332H366L368 62Z", fill: "#7d6a55" })); add(el("rect", { x: 305, y: 330, width: 110, height: 14, rx: 5, fill: "#7d6a55" }));
   add(linie([M[0], 62], [M[1], 62], { stroke: "#7d6a55", "stroke-width": 12 })); add(el("circle", { cx: 360, cy: 62, r: 12, fill: "#d99a00" }));
   for (const x of M) { add(el("path", { d: `M${x - 124} ${y}L${x} 62L${x + 124} ${y}`, fill: "none", stroke: "#a89a86", "stroke-width": 3 })); add(el("path", { d: `M${x - 130} ${y}H${x + 130}L${x + 108} ${y + 13}H${x - 108}Z`, fill: "#d99a00", stroke: "#7a5600", "stroke-width": 2 })); }
   const stueck = (g, da, dx) => { if (da) g.setAttribute("transform", `translate(${dx * rueck} 0)`); else { g.setAttribute("transform", `translate(0 ${-130 * weg})`); g.setAttribute("opacity", 1 - weg); } add(g); };
   ["x", "x", "y"].forEach((s, i) => { const X = M[0] - 102 + i * 70, g = el("g"); g.append(el("rect", { x: X, y: y - 60, width: 64, height: 58, rx: 6, fill: "#fff", stroke: s === "x" ? "#8a1660" : "#b84a00", "stroke-width": 5 })); const e = gross([X + 32, y - 30], s, "", "middle", 42); e.style.cssText += `;fill:${s === "x" ? "#8a1660" : "#b84a00"};stroke:none`; g.append(e); stueck(g, i === 0, 70); });
   for (let i = 0; i < 7; i++) { const X = M[1] - 82 + (i % 4) * 42, Y = y - 34 - Math.floor(i / 4) * 36, da = i < 2, g = el("g"); g.append(el("rect", { x: X, y: Y, width: 38, height: 32, rx: 4, fill: "#3b7fc4", stroke: "#123f70", "stroke-width": 2 })); stueck(g, da, 42); }
-  const text = t < 500 ? ["2x + y", "7"] : t < 2400 ? ["2x + y − (x + y)", "7 − 5"] : ["x", "2"];
-  text.forEach((s, i) => { const e = bunt([M[i], 386], s, t >= 500 && t < 2400 ? 36 : 44); e.setAttribute("text-anchor", "middle"); add(e); }); add(gross([390, 386], "=", "", "middle", 44));
+  const text = t < 500 ? ["2x + y", "7"] : t < 3700 ? ["2x + y − (x + y)", "7 − 5"] : ["x", "2"];
+  text.forEach((s, i) => { const e = bunt([M[i], 386], s, t >= 500 && t < 3700 ? 36 : 44); e.setAttribute("text-anchor", "middle"); add(e); }); add(gross([390, 386], "=", "", "middle", 44));
   add(el("rect", { x: 14, y: 420, width: 692, height: 62, rx: 12, fill: "var(--tipp)" })); add(gross([34, 452], "Zettel II:", "", "start", 38)); const zwei = bunt([250, 452], "x + y = 5", 44); for (const e of [zwei, svg.lastChild]) e.style.stroke = "none"; add(zwei);
   svg.setAttribute("aria-label", t < 500 ? "Waage im Gleichgewicht. Links liegen zwei Kästchen x und ein Kästchen y, rechts 7 Blöcke. Darunter steht Zettel II: x + y = 5." : "Waage im Gleichgewicht. Links liegt noch ein Kästchen x, rechts liegen 2 Blöcke.");
 }
 euroWaage($("w1"));
-aufgabe($("a-waage"), { frage: "Du nimmst links ein x und ein y weg. Wie viel Euro musst du rechts wegnehmen, damit die Waage gerade bleibt?", einheit: "€", wert: 5, dann: () => bewegung($("w1"), 2900, t => euroWaage($("w1"), t)),
+aufgabe($("a-waage"), { frage: "Du nimmst links ein x und ein y weg. Wie viel Euro musst du rechts wegnehmen, damit die Waage gerade bleibt?", einheit: "€", wert: 5, dann: () => bewegung($("w1"), 4200, t => euroWaage($("w1"), t)),
   ok: "x + y und 5 sind gleich viel, das sagt Gleichung II. Darum nimmst du auf beiden Seiten der Gleichung gleich viel weg, und die Waage bleibt gerade. Übrig bleibt x = 2.",
   fehler: [{ wert: 2, text: "2 € bleiben am Ende rechts liegen. Gefragt ist, wie viel du wegnimmst." }, { wert: 7, text: "Dann wäre rechts nichts mehr. Links liegt aber noch ein x." }, { wert: 3, text: "3 € ist nur y. Du nimmst links aber x und y weg." }],
   sonst: "Wie viel sind x und y zusammen? Schau auf Gleichung II.", hilfen: ["Rechts muss genauso viel weg wie links.", "Links nimmst du x + y weg. Gleichung II sagt: x + y = 5.", "Also nimmst du rechts 5 € weg."] });

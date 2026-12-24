@@ -74,7 +74,7 @@ function summe(svg, { a, b, op = 1, ganz = 1, kuerzen = null, lea = false }, t =
 }
 const danach = (id, ms, bild) => bewegung($(id), ms, bild, 93);
 /* Wie danach, aber ohne Wiederholknopf: Auf der ersten Seite stehen dort schon die Knöpfe vom Film */
-function spiel(svg, ms, bild) { svg.closest(".rahmen").classList.add("klebt"); if (ruhig) return bild(ms); let start = null; const ab = performance.now(); bild(0); requestAnimationFrame(function s(t) { if (start === null && t - ab > 700) start = t; if (start !== null) bild(Math.min(t - start, ms)); if (start === null || t - start < ms) requestAnimationFrame(s); }); }
+function spiel(svg, ms, bild) { svg.closest(".rahmen").classList.add("klebt"); if (ruhig) return bild(ms); let start = null; const ab = performance.now(), fremd = neuGezeichnet(svg); bild(0); requestAnimationFrame(function s(t) { if (fremd()) return; if (start === null && t - ab > 700) start = t; if (start !== null) { bild(Math.min(t - start, ms)); fremd.merken(); } if (start === null || t - start < ms) requestAnimationFrame(s); }); }
 const heft = zeilen => heftSchritte(zeilen).replace(/<li>.*?<\/li>/g, br);
 /* Bild zu einer Plus- oder Minus-Aufgabe: laufen(von, bis) spielt den Abschnitt ab */
 const summeIn = (id, o) => { summe($(id), o); return (von = 0, ende = GEHT) => danach(id, ende - von, t => summe($(id), o, von + t)); };

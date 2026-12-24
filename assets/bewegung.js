@@ -9,6 +9,8 @@ const misch = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u);
 /* Spielt bild(0) bis bild(ms) ab und setzt den Wiederholknopf ins Bild. links: Mitte vom Knopf in Prozent der Bildbreite, sonst sitzt er oben links.
    Das Bild klebt ab jetzt oben am Bildschirm, damit man es sieht, wenn die Seite zur Rückmeldung rollt. Die Uhr läuft erst, wenn es zu sehen ist. */
 const laeufe = new WeakMap();
+/* Hat eine andere Stelle das Bild neu gezeichnet, seit zuletzt gemerkt wurde? Der erste Aufruf merkt nur. Wer weitertippt, während noch etwas läuft, soll nicht wieder das alte Bild sehen. */
+function neuGezeichnet(svg) { let mein; const f = () => { if (mein === undefined) mein = svg.firstChild; return svg.firstChild !== mein; }; f.merken = () => { mein = svg.firstChild; }; return f; }
 function bewegung(svg, ms, bild, links = null) {
   const lauf = (laeufe.get(svg) || 0) + 1, rahmen = svg.closest(".rahmen"); laeufe.set(svg, lauf); rahmen.classList.add("klebt");
   if (ruhig) return bild(ms);
@@ -16,15 +18,33 @@ function bewegung(svg, ms, bild, links = null) {
   const ecke = document.createElement("div"); ecke.className = "ecke"; if (links !== null) ecke.style.cssText = `left:calc(${links}% - 1.375rem);top:.1rem`;
   ecke.innerHTML = `<button type="button" class="rund" aria-label="Noch mal ansehen" title="Noch mal ansehen">${symbol("arrow-clockwise")}</button>`;
   ecke.firstChild.onclick = () => bewegung(svg, ms, bild, links); rahmen.append(ecke);
-  const gerufen = performance.now(); let start = null;
+  const gerufen = performance.now(), fremd = neuGezeichnet(svg); let start = null;
   bild(0);
   requestAnimationFrame(function s(t) {
     if (laeufe.get(svg) !== lauf) return;
+    if (fremd()) return ecke.remove(); // Im Bild steht schon die nächste Aufgabe
     const r = svg.getBoundingClientRect(); if (!r.height) return bild(ms); // Seite verlassen
     if (start === null && t - gerufen > 600 && Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) > .7 * r.height) start = t; // erst rollt die Seite, dann bewegt sich das Bild
-    if (start !== null) bild(Math.min(t - start, ms));
+    if (start !== null) { bild(Math.min(t - start, ms)); fremd.merken(); }
     if (start === null || t - start < ms) requestAnimationFrame(s);
   });
+}
+
+/* Erklärung in mehreren Ständen: Jeder Stand bleibt stehen, bis man weitertippt. teile: [ms, bild(t), Aufschrift vom Knopf zum nächsten Teil].
+   Der Knopf steht unter dem Bild und verdeckt nichts. Er trägt die Klasse ecke, damit er wie der Wiederholknopf verschwindet, wenn eine neue Aufgabe kommt.
+   Wer während der Bewegung tippt, sieht zuerst ihren fertigen Stand. */
+function mitTipp(svg, teile, links = null, i = 0) {
+  const [ms, bild, weiter] = teile[i], rahmen = svg.closest(".rahmen"); let steht = ruhig, meins = true; // meins: die letzte Änderung am Bild kam von hier
+  rahmen.querySelector(".ecke")?.remove(); bewegung(svg, ms, t => { if (t >= ms) steht = true; meins = true; bild(t); }, links);
+  let ecke = rahmen.querySelector(".ecke");
+  if (!weiter) { if (ecke) ecke.firstChild.onclick = () => mitTipp(svg, teile, links); return; }
+  if (!ecke) rahmen.append(ecke = document.createElement("div"));
+  ecke.className = "ecke weitertippen"; ecke.style.cssText = ""; ecke.innerHTML = `<button type="button">${weiter}</button>`;
+  new MutationObserver((_, w) => { if (!ecke.isConnected) w.disconnect(); else if (steht && !meins) { ecke.remove(); w.disconnect(); } meins = false; }).observe(svg, { childList: true }); // die nächste Aufgabe hat neu gezeichnet: Der Knopf passt nicht mehr
+  ecke.firstChild.onclick = () => {
+    if (!steht) { laeufe.set(svg, (laeufe.get(svg) || 0) + 1); steht = meins = true; return bild(ms); }
+    mitTipp(svg, teile, links, i + 1); rahmen.querySelector(".ecke button")?.focus({ preventScroll: true });
+  };
 }
 
 /* Ein Name fliegt ab der Zeit ab vom Punkt von an seinen Platz. Wenn er ankommt, blinken die Dinge, die so heißen. */
