@@ -15,13 +15,6 @@
 .zahlen .gut{border-color:var(--gut);background:var(--gutbg);color:inherit}
 .karte{display:block;text-align:center;font-size:2rem;font-weight:700;line-height:1.2;margin:.3rem 0 .8rem}
 .arten{display:flex;flex-wrap:wrap;gap:.5rem}.arten button{flex:1 1 5rem;font-weight:700;font-size:1.2rem}
-/* Unter dem Film steht die Tafel, das Schlussbild bleibt frei */
-#bonbons-1 .zwischen{position:static;background:#1c1a17}
-#bonbons-1:not(.film) .ecke{left:auto;right:.3rem}
-#bonbons-1.film .rahmen{padding-bottom:3.6rem}
-#bonbons-1.film .rahmen:has(.zwischen:not([hidden])){padding-bottom:0}
-#bonbons-1.film .ecke{top:auto;bottom:.4rem;left:.4rem;right:auto}
-.ohne-prof #bonbons-1 .ecke{position:absolute}
 #ende .rahmen{position:relative;top:0}
 #film-blase,#blase-ende{width:100%;box-sizing:border-box}
 #film-blase:before,#blase-ende:before{left:calc(var(--sp,9%) - .5rem)}
@@ -30,3 +23,6 @@
 #a-zwei-fragen .arten button{font-size:1.1rem}
 #b-verteilen-1{cursor:pointer}
 #b-aufteilen-1 [role=button]:focus-visible{outline:none;stroke:var(--z);stroke-width:4}
+/* Nach dem Film stehen die Knöpfe unten links auf dem Tischtuch */
+#bonbons-1:not(.film) .ecke{top:auto;right:auto;bottom:.3rem;left:.3rem}
+.ohne-prof #bonbons-1 .ecke{position:absolute}
