@@ -273,7 +273,7 @@ function probierZettel() {
   const [a, b] = d.querySelectorAll("button"), z = () => { d.querySelector("b").textContent = lesen() + " €"; a.disabled = lesen() <= 1; b.disabled = lesen() >= max; };
   a.onclick = () => { setzen(lesen() - 1); z(); probierZettel(); }; b.onclick = () => { setzen(lesen() + 1); z(); probierZettel(); }; z(); $("steller").append(d);
 });
-probierZettel(); beimZeigen["eis-1"] = einmal(filmBuehne($("eis-1"), szeneAutomat));
+probierZettel(); beimZeigen["eis-1"] = einmal(filmBuehne($("eis-1"), szeneFilm("zwei-unbekannte-1", AUTOMATTEXT)));
 
 const ZWEI = "Zettel I: 2 Eis und 1 Limo, zusammen 7 Euro. Zettel II: 1 Eis und 1 Limo, zusammen 5 Euro.";
 function beide(svg, { ohne = 0, unten = 0, titel = ["Zettel I", "Zettel II"], a = I_EIS, b = II_EIS, sa = "7 €", sb = "5 €" } = {}) {
