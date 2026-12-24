@@ -185,44 +185,21 @@ const UMMS = 300 + 3 * TAKT + 300;
 const RB = { x: 400, y: 446, R: 75, H: 180 * CN };
 /* Letzte Aufgabe wie im Film: 1 m weit, 2,4 m hoch, 1,2 Bildpunkte je Zentimeter */
 const RE = { x: 400, y: 446, R: 60, H: 288 * CN, gr: 1.2 };
-/* v: Inhalt der Riesentüte, giess: sie ist gekippt, p: Professor [x, y, Drehung], stand: Wasser im Becher (0 bis 1), klar: Becher durchsichtig, spritz: 0 bis 1 */
-function riesenbild(svg, { v = 1, giess = false, p = null, stand = 0, klar = false, spritz = 0, nass = false, wie = nass ? "verlegen" : "steht", B = RB }) {
+/* v: Inhalt der Riesentüte, giess: sie ist gekippt, p: Professor [x, y, Drehung], stand: Wasser im Becher (0 bis 1) */
+function riesenbild(svg, { v = 1, giess = false, p = null, stand = 0, wie = "steht", B = RB }) {
   const add = leer(svg, 500), { x, y, R, H, gr = 1.5 } = B, lip = [x - R + 14, y - H - 26], o = y - H;
   add(el("rect", { width: 720, height: 340, fill: "#e6eef2" })); add(el("rect", { y: 340, width: 720, height: 160, fill: "#cdb48f" }));
   const w = giess ? neigung(R, H, v) : 0, A = drehPunkt([-2 * R, 0], w); for (const q of [A, [0, 0]]) { const a = [lip[0] + q[0], lip[1] + q[1]], b = [a[0], -10]; add(linie(a, b, { stroke: "#7a5c33", "stroke-width": 9 })); add(linie(a, b, { stroke: "#e6cf9f", "stroke-width": 4, "stroke-dasharray": "5 9" })); add(el("circle", { cx: a[0], cy: a[1], r: 9, fill: "#7a5c33" })); } // zwei gerade Seile, sonst sieht es aus wie ein zweiter Kegel
-  add(ellipse(x, o, R, { fill: klar ? "#f7fbfd" : "#8f979f" })); if (klar) add(el("path", { d: `M${x - R} ${o}V${y}A${R} ${R * SN} 0 0 0 ${x + R} ${y}V${o}Z`, fill: "#fff", "fill-opacity": .5 }));
-  if (p) { const g = profEcht(svg, p, wie, gr); if (p[3]) { const c = el("clipPath", { id: `im-becher-${klar ? 2 : 1}` }), h = el("g", { "clip-path": `url(#${c.id})` }); c.append(el("path", { d: `M0-300H720V${o}H${x + R}V${y}A${R} ${R * SN} 0 0 1 ${x - R} ${y}V${o}H0Z` })); g.before(c, h); h.append(g); } } // im Becher ragt nichts durch die Wand
-  if (giess && v > .02 && v < .98) add(linie([lip[0] + 5, lip[1]], [lip[0] + 9, klar ? y - H * stand : o + 14], { stroke: WASSER, "stroke-width": 11 }));
-  if (klar) { zyl(add, { x, y, R, h: H, glas: true, voll: stand }); }
-  else { add(el("path", { d: `M${x - R} ${o}V${y}A${R} ${R * SN} 0 0 0 ${x + R} ${y}V${o}A${R} ${R * SN} 0 0 1 ${x - R} ${o}Z`, fill: "#d9534a", stroke: "#24221f", "stroke-width": 4, "stroke-linejoin": "round" })); add(el("path", { d: HALB(x, o, R, false), fill: "none", stroke: "#24221f", "stroke-width": 4 }));
-    for (const q of [-.6, 0, .6]) add(linie([x + q * R, o + 26 + R * SN * Math.sqrt(1 - q * q)], [x + q * R, y - 14 + R * SN * Math.sqrt(1 - q * q)], { stroke: "#fff", "stroke-width": 13, opacity: .75 })); }
-  if (nass) { add(el("ellipse", { cx: x + 118, cy: y + 22, rx: 62, ry: 13, fill: WASSER })); for (const [a, b] of [[-46, -96], [-20, -122], [58, -116], [84, -84], [96, -20], [92, 40]]) add(el("path", { d: `M${x + a} ${o + b}q-9 14 0 18q9 -4 0 -18z`, fill: WASSER, stroke: "#2f7fae", "stroke-width": 2 })); } // Pfütze und Tropfen
-  if (spritz) for (const [a, b, r] of [[-60, 70, 7], [-28, 110, 6], [6, 90, 8], [34, 118, 6], [66, 74, 7]]) add(el("circle", { cx: x + a * (.5 + spritz * .7), cy: o - b * Math.sin(Math.PI * spritz), r, fill: WASSER, opacity: spritz < 1 ? 1 : 0 }));
+  add(ellipse(x, o, R, { fill: "#f7fbfd" })); add(el("path", { d: `M${x - R} ${o}V${y}A${R} ${R * SN} 0 0 0 ${x + R} ${y}V${o}Z`, fill: "#fff", "fill-opacity": .5 }));
+  if (p) { const g = profEcht(svg, p, wie, gr); if (p[3]) { const c = el("clipPath", { id: "im-becher" }), h = el("g", { "clip-path": `url(#${c.id})` }); c.append(el("path", { d: `M0-300H720V${o}H${x + R}V${y}A${R} ${R * SN} 0 0 1 ${x - R} ${y}V${o}H0Z` })); g.before(c, h); h.append(g); } } // im Becher ragt nichts durch die Wand
+  if (giess && v > .02 && v < .98) add(linie([lip[0] + 5, lip[1]], [lip[0] + 9, y - H * stand], { stroke: WASSER, "stroke-width": 11 }));
+  zyl(add, { x, y, R, h: H, glas: true, voll: stand });
   tuete(add, { lip, R, H, v, giess, deck: 1 });
   return add;
 }
-const BEUGT = { arm: [110, 140], arm2: [96, 136], bein1: [10, -6], bein2: [-10, -14] }, FALLT = (t = 0) => ["steht", { arm: [150, 172], arm2: [130, 166], bein1: [20 + 14 * Math.sin(t), -16 + 20 * Math.sin(t), -10], bein2: [-6 - 14 * Math.sin(t), -40 - 20 * Math.sin(t), -20], gesicht: "erschrocken" }];
 function profEcht(svg, [x, y, w = 0], wie, gr = 1.5) { const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${y}) rotate(${w}) scale(${gr})` }); g.innerHTML = profBild(wie); svg.append(g); return g; }
-const DRIN = [RB.x + 16, RB.y + 4, 0, true], DRAUSSEN = [600, 458, 0];
-async function szeneBecher(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Neben einem riesigen Becher hängt eine genauso hohe und genauso breite Eistüte mit Wasser. Sie wird in den Becher geleert. Professor Daumen beugt sich über den Rand, um zu trinken, und fällt kopfüber hinein. Dann steht er im Becher und kommt nicht mehr heraus."></svg>';
-  const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), bild = o => riesenbild(svg, o);
-  if (ruhig) { bild({ v: 0, p: DRIN, nass: true }); sag("„Der Becher ist doch nicht voll.“"); return fertig(); }
-  bild({ p: DRAUSSEN }); sag("„Die Tüte ist so weit und so hoch wie der Becher. Also macht eine Tüte ihn voll.“"); await warte(3200); if (alt()) return;
-  await lauf(2200, u => bild({ v: 1 - weich(u, 0, .95), giess: true, p: DRAUSSEN })); if (alt()) return;
-  sag("„Voll! Jetzt trinke ich.“"); await warte(900); if (alt()) return;
-  await lauf(900, u => bild({ v: 0, p: [mix(600, 520, u), 458, Math.sin(u * 18) * 3], wie: ["steht", { schritt: u * 11 }] })); if (alt()) return;
-  await lauf(900, u => bild({ v: 0, p: [mix(520, 512, u), mix(458, 440, u), -38 * weich(u, 0, 1)], wie: ["steht", BEUGT] })); if (alt()) return;
-  await warte(500); if (alt()) return; blase.hidden = true;
-  await lauf(650, u => bild({ v: 0, p: [mix(512, 402, u), mix(440, 180, Math.sin(u * Math.PI / 2)), mix(-38, -180, u)], wie: FALLT(u * 9) })); if (alt()) return;
-  await lauf(260, u => bild({ v: 0, p: [402, mix(180, 222, u), -180, true], wie: FALLT(9) })); if (alt()) return;
-  await lauf(1600, u => bild({ v: 0, p: [402 + Math.sin(u * 26) * 5, 222, -180 + Math.sin(u * 26) * 6, true], wie: FALLT(9 + u * 26), spritz: Math.min(1, u * 2) })); if (alt()) return;
-  await lauf(700, u => bild({ v: 0, p: [402, mix(222, 560, u), -180, true], wie: FALLT(35) })); if (alt()) return;
-  await lauf(700, u => bild({ v: 0, p: [DRIN[0], mix(690, DRIN[1], weich(u, 0, 1)), 0, true], nass: true })); if (alt()) return;
-  sag("„Der Becher ist doch nicht voll.“"); await warte(2200); if (!alt()) fertig();
-}
-beimZeigen["becher-1"] = einmal(filmBuehne($("becher-1"), szeneFilm("kegel-1", "Eine riesige Glastüte voll Wasser hängt neben einem leeren Glasbecher. Beide sind gleich hoch und oben gleich weit. Die Tüte wird in den Becher geleert. Professor Daumen schaut weg und setzt Badekappe und Schwimmbrille auf. Er springt vom Sprungturm in den Becher. Das Wasser reicht ihm nur bis zur Hüfte. Trotzdem macht er Schwimmzüge. Ein Kind fragt sich, wie viele volle Tüten der Becher braucht.", szeneBecher)));
+const DRIN = [RB.x + 16, RB.y + 4, 0, true];
+beimZeigen["becher-1"] = einmal(filmBuehne($("becher-1"), szeneFilm("kegel-1", "Eine riesige Glastüte voll Wasser hängt neben einem leeren Glasbecher. Beide sind gleich hoch und oben gleich weit. Die Tüte wird in den Becher geleert. Professor Daumen schaut weg und setzt Badekappe und Schwimmbrille auf. Er springt vom Sprungturm in den Becher. Das Wasser reicht ihm nur bis zur Hüfte. Trotzdem macht er Schwimmzüge. Ein Kind fragt sich, wie viele volle Tüten der Becher braucht.")));
 umfuellen($("t1"), null, { vergleich: true });
 /* Schätzen: Jede Schätzung ist in Ordnung, danach zeigt das Umfüllen, wie es ist. */
 { const ziel = $("a-t1"); ziel.innerHTML = '<div class="aufgabe"><p>Schätz zuerst: Wie viele volle Eistüten füllen den Becher genau?</p><div class="auswahl schaetzen"></div><div class="antwort" role="status"></div></div>';
@@ -453,7 +430,7 @@ function popcorn(t) { const o = pop("e2", { h: t > 1600 ? "15 cm" : null, V: t >
 /* ---------- 9 Der Riesenbecher ---------- */
 const rest = (t = null) => { const n = t === null ? 0 : Math.min(2, Math.max(0, Math.floor((t - 400) / 2600))), u = t === null || t < 400 || n >= 2 ? 0 : ((t - 400) / 2600) % 1, raus = weich(u, .12, .7), stand = (1 + n + raus) / 3, hebt = (stand - 1 / 3) * RE.H, aus = t === null ? 0 : weich(t, 6300, 1300);
   const p = aus ? [mix(DRIN[0], 620, aus), mix(DRIN[1] - RE.H * 2 / 3, 462, aus) - 60 * Math.sin(Math.PI * aus), 0] : [DRIN[0], DRIN[1] - hebt, u ? Math.sin(t / 160) * 3 : 0, true];
-  riesenbild($("x1"), { B: RE, v: u > .1 ? 1 - raus : u / .1, giess: u > .1 && u < .9, stand, klar: true, p: profAn ? p : null, wie: aus === 1 ? "stolz" : aus ? "erschrickt" : "steht" }); };
+  riesenbild($("x1"), { B: RE, v: u > .1 ? 1 - raus : u / .1, giess: u > .1 && u < .9, stand, p: profAn ? p : null, wie: aus === 1 ? "stolz" : aus ? "erschrickt" : "steht" }); };
 rest(); mass(e => ($("x1").append(e), e), [RE.x + RE.R, RE.y], [RE.x + RE.R, RE.y - RE.H], "240 cm", [22, 0], "t-h", HK); { const o = RE.y - RE.H - 26, x = RE.x - 2 * RE.R + 14; $("x1").append(linie([x, o], [x + RE.R, o], { stroke: RAD, "stroke-width": 7 }), schrift([x + RE.R / 2 + 12, o - 46], "50 cm", "t-klein")); }
 const XV = [{ wert: 1884, tol: 4, text: "So viel passt in den ganzen Becher. Eine Tüte ist aber schon darin." }];
 schritte($("a-ende"), [{ frage: "Wie viele Kubikzentimeter passen in die Riesentüte? Runde auf ganze Kubikzentimeter.", einheit: "cm³", ...mitPi(p => p * 200000), nach: () => {}, sonst: fast3(628000, "Grundfläche mal Körperhöhe, und davon ein Drittel."), fehler: kegelFalsch(50, 240), hilfen: ["Grundfläche: 3,14 · 50² = 3,14 · 2500 = 7850 cm².", "Mal die Körperhöhe: 7850 · 240 = 1884000. So viel passt in den Becher.", "Davon ein Drittel: 1884000 : 3 = 628000."] },

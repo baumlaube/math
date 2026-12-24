@@ -390,7 +390,7 @@ function leseChance(t) {
 }
 function vorleser(ziel) {
   if (ziel._vor) return; ziel._vor = true; let feld, roh;
-  ziel.addEventListener("submit", () => { feld = ziel.querySelector("input"); roh = feld.value; if (ziel._chance) { const n = leseChance(roh); feld.value = isNaN(n) ? "" : String(+n.toFixed(8)); } ziel._letzt = lies(feld.value); }, true);
+  ziel.addEventListener("submit", () => { feld = ziel.querySelector("input"); roh = feld.value; if (ziel._chance) { ziel._prozent = /(%|prozent)$/i.test(roh.trim()); const n = leseChance(roh); feld.value = isNaN(n) ? "" : String(+n.toFixed(8)); } ziel._letzt = lies(feld.value); }, true);
   ziel.addEventListener("submit", () => {
     if (!ziel._chanceWar) return; feld.value = roh; if (!feld.isConnected) return;
     if (isNaN(ziel._letzt)) ziel.querySelector(".antwort").innerHTML = /\d\s*[·*×x+]\s*\d/.test(roh) ? "<p>Das ist eine Rechnung. Tipp hier nur das Ergebnis ein.</p>" : "<p>Das kann ich nicht lesen. Schreib zum Beispiel 3/4 oder 0,75 oder 75 %.</p>";
@@ -402,7 +402,7 @@ function chance(ziel, { wert, prozent = false, fehler = [], sonst, schreib = "Sc
   const f = prozent ? fehler.flatMap(x => [{ ...x, wert: x.wert * 100, tol: .6 }, { ...x, tol: .005 }])
     : [...fehler.map(x => ({ tol: .005, ...x })), { wert: wert * 100, tol: .5, text: "Fast fertig. Du meinst sicher Prozent. Schreib das Zeichen % dazu." }];
   vorleser(ziel);
-  aufgabe(ziel, { einheit: prozent ? "%" : "", wert: prozent ? wert * 100 : wert, auch: wert, tol: prozent ? .05 : .005, fehler: f, ...rest,
+  aufgabe(ziel, { einheit: prozent ? "%" : "", wert: prozent ? wert * 100 : wert, auch: wert, tol: prozent ? .05 : .005, fehler: f, ...(prozent ? {} : { stellen: 2, alsText: x => ziel._prozent ? zahl(x * 100) + " %" : zahl(x, 4) }), ...rest,
     sonst: n => !prozent && n > 1 ? "Eine Wahrscheinlichkeit liegt zwischen 0 und 1. Meinst du Prozent? Dann schreib das Zeichen % dazu." : !prozent && Math.abs(n - wert) < .035 ? "Fast. Schreib es als Bruch, oder nimm zwei Stellen nach dem Komma." : sonst });
   ziel._chance = ziel._chanceWar = !prozent;
   const feld = ziel.querySelector("input"); feld.inputMode = "text"; feld.setAttribute("aria-label", prozent ? "Deine Antwort in Prozent" : "Deine Antwort als Bruch, Kommazahl oder Prozent"); // Handy: / und % gibt es nur auf der vollen Tastatur

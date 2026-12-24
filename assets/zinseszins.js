@@ -146,7 +146,7 @@ function reihe(ziel, schritte, wie = "Schritt") {
 }
 /* Gerundete Zwischenwerte gelten: 1 Cent je Jahr oder ein Zehntausendstel vom Ergebnis. Wer abweicht, erfährt den genauen Wert. */
 const spiel = (E, n) => Math.max((n + 1) * .01, E * 1.1e-4);
-const cent = (ziel, soll) => { const v = lies(ziel.querySelector("input").value), p = ziel.querySelector(".antwort p"); if (Math.abs(v - soll) > .0055) p.insertAdjacentHTML("beforeend", ` Bei dir sind es ${geld(v)}. Du hast unterwegs gerundet, das gilt auch.`); };
+const cent = (ziel, soll) => { const v = lies(ziel.querySelector("input").value), p = ziel.querySelector(".antwort p"); if (Math.abs(v - soll) > .0055 && !ziel.querySelector(".genauer")) p.insertAdjacentHTML("beforeend", ` Bei dir sind es ${geld(v)}. Du hast unterwegs gerundet, das gilt auch.`); };
 const sieb = (alle, soll, tol) => alle.filter(([w], i) => w > 0 && Math.abs(w - soll) > tol + .01 && !alle.slice(0, i).some(([v]) => Math.abs(v - w) <= tol + .01)).map(([wert, text]) => ({ wert, text, tol }));
 /* Typische Irrwege. rueck: Das Kapital am Anfang ist gesucht. */
 function irrwege({ K, p, n, rueck = false }) {

@@ -131,36 +131,7 @@ function laufen(q, ms, vor = 1) {
 }
 
 const warte = ms => new Promise(f => setTimeout(f, ruhig ? 0 : ms));
-/* Anfang: Er peilt über den Daumen. Damit der Daumen den Baum verdeckt, muss er rückwärts. Genau dort ist der Teich.
-   Gerechnet: Auge bei x − 10, Daumen 43 davor und rund 20 hoch, Baum 200 hoch. Es passt bei 440 Abstand, also x = 556. */
 let filmLauf = 0;
-async function szeneTeich(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf;
-  const sag = t => { blase.textContent = t; blase.hidden = false; };
-  const q = buehne(ziel, "Professor Daumen hält den Daumen vor sein Auge und peilt eine Tanne an. Er geht rückwärts, bis der Daumen sie verdeckt, und fällt in einen Teich."), p = q(".platz");
-  const stell = x => {
-    p.style.transform = ort(x, 246);
-    q(".oben").setAttribute("d", `M${x - 10} 131L106 45`); q(".unten").setAttribute("d", `M${x - 10} 131L106 245`);
-  };
-  ziel.firstChild.setAttribute("viewBox", "0 -60 720 360"); ziel.firstChild.style.background = "#cdeafc"; // gleich groß wie die Stab-Szene
-  stell(ruhig ? 535 : 330); q(".peilen").style.opacity = .8;
-  if (ruhig) { sag("„Noch ein kleines Stück zurück …“ Hinter ihm ist ein Teich."); return fertig(); }
-  sag("„Der Baum ist größer als mein Daumen.“");
-  await warte(1900); if (alt()) return;
-  sag("„Von weiter weg sieht er kleiner aus …“");
-  laufen(q, 2600, -1);
-  await new Promise(f => { const t0 = performance.now(); (function g(t) { const u = Math.min(Math.max((t - t0) / 2600, 0), 1); stell(330 + 205 * u); u < 1 && !alt() ? requestAnimationFrame(g) : f(); })(t0); });
-  if (alt()) return;
-  sag("„Gleich passt es!“");
-  await warte(1000); if (alt()) return;
-  q(".peilen").style.opacity = 0; blase.hidden = true; profHaltung(p, "erschrickt");
-  await bewege(p, [{ transform: ort(535, 246) }, { transform: ort(565, 244, 14) }, { transform: ort(590, 400, 30) }], 650, { easing: "ease-in" });
-  q(".tropfen").animate([{ opacity: 1, transform: "translateY(40px)" }, { opacity: 1, transform: "translateY(-25px)", offset: .5 }, { opacity: 0, transform: "translateY(40px)" }], 700);
-  profHaltung(p, "verlegen"); q(".ente").style.opacity = 1;
-  await bewege(p, [{ transform: ort(590, 420) }, { transform: ort(590, 325) }], 900); if (alt()) return;
-  sag("„Jetzt hätte es gepasst.“");
-  await warte(1700); if (!alt()) fertig();
-}
 /* Nach dem Baum: Er steigt heraus, entschuldigt sich beim Baum, ein Ast wehrt sich. */
 async function szeneRettung(ziel, blase, spruch) {
   const q = buehne(ziel, "Professor Daumen steigt aus dem Teich, geht zum Baum und verbeugt sich. Ein Ast trifft ihn am Kopf."), p = q(".platz");
@@ -200,19 +171,20 @@ function gedankenblase(add, { x, y, b, h, kopf, op = 1 }) {
    Im HTML: .seite.film mit film-bild, film-blase, zwischen, film-weiter, film-nochmal, film-noch, prof-aus, film-auftrag. */
 let profAn = true;
 /* Szene als 3D-Film aus assets/filme/: NAME.webm, NAME.mp4, NAME-anfang.jpg, NAME-ende.jpg.
-   Lässt er sich nicht abspielen, läuft die gezeichnete Szene (ersatz). Bei „weniger Bewegung“ steht nur das Schlussbild da. */
-function szeneFilm(name, text, ersatz) {
+   Lässt er sich nicht abspielen oder soll sich weniger bewegen, steht sein Schlussbild da. */
+function szeneFilm(name, text) {
   return function (ziel, blase, fertig = () => {}) {
     const lauf = ++filmLauf, alt = () => lauf !== filmLauf, ort = `../assets/filme/${name}`;
+    const schluss = () => { ziel.innerHTML = `<img class="film3d" src="${ort}-ende.jpg" width="780" height="520" alt="${text}">`; fertig(); };
     blase.hidden = true;
-    if (ruhig) { ziel.innerHTML = `<img class="film3d" src="${ort}-ende.jpg" width="780" height="520" alt="${text}">`; return fertig(); }
+    if (ruhig) return schluss();
     ziel.innerHTML = `<video class="film3d" width="780" height="520" muted playsinline preload="auto" poster="${ort}-anfang.jpg" role="img" aria-label="${text}"></video>`;
     const v = ziel.firstChild; v.muted = true;
-    let weg = false; const notfall = () => { if (weg || alt()) return; weg = true; ersatz(ziel, blase, fertig); };
+    let weg = false; const notfall = () => { if (weg || alt()) return; weg = true; v.onended = null; v.pause(); schluss(); };
     [["mp4", "video/mp4"], ["webm", "video/webm"]].forEach(([e, t], i, a) => { const q = document.createElement("source"); q.type = t; q.src = `${ort}.${e}`; if (i === a.length - 1) q.onerror = notfall; v.append(q); });
     v.ontimeupdate = () => { if (alt()) v.pause(); };
     v.onended = () => setTimeout(() => { if (!alt()) fertig(); }, 1500);
-    setTimeout(() => { if (!v.currentTime && !document.hidden) notfall(); }, 6000); // lädt nicht: gezeichnete Szene
+    setTimeout(() => { if (!v.currentTime && !document.hidden) notfall(); }, 6000); // lädt nicht
     const p = v.play(); if (p) p.catch(e => { if (e.name === "NotAllowedError") notfall(); });
   };
 }
@@ -313,3 +285,5 @@ function nachAntwort(id, was) {
 function nachHilfe(id, was) {
   let war = false; $(id).addEventListener("click", ev => { if (war || !ev.target.closest(".hilfe")) return; war = true; profGast([...$(id).querySelectorAll(".antwort")].pop(), was); });
 }
+
+/* Stand 24.12.2026 */

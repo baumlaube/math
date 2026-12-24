@@ -191,10 +191,7 @@ function markt(svg, { x = 430, y = 400, haltung = "steht", R = 0, dreh = 0, turm
   return p;
 }
 const HOCH = { x: 430, y: 322, haltung: ["haengt", { gesicht: "freundlich" }], R: 215, kinder: 2 };
-/* Lässt sich der 3D-Film nicht abspielen, steht sein Schlussbild da */
-const FILMTEXT = "Auf dem Stadtfest bekommt jeder Mensch einen Luftballon. Professor Daumen rechnet an einer Tafel aus, wie viele er braucht: erst für 12 Kinder und 3 Helfer, dann für 1248 Kinder und 85 Helfer. Beide Male schiebt er die untere Zahl an den linken Rand. Heraus kommen 42 und 9748. Die vielen Ballons heben ihn in die Luft. Dort rückt er mit dem Schuh die schiefe 85 gerade.";
-function schlussbild(ziel, blase, fertig = () => {}) { filmLauf++; blase.hidden = true; ziel.innerHTML = `<img class="film3d" src="../assets/filme/luftballons-1-ende.jpg" width="780" height="520" alt="${FILMTEXT}">`; fertig(); }
-beimZeigen["ballon-1"] = einmal(filmBuehne($("ballon-1"), szeneFilm("luftballons-1", FILMTEXT, schlussbild)));
+beimZeigen["ballon-1"] = einmal(filmBuehne($("ballon-1"), szeneFilm("luftballons-1", "Auf dem Stadtfest bekommt jeder Mensch einen Luftballon. Professor Daumen rechnet an einer Tafel aus, wie viele er braucht: erst für 12 Kinder und 3 Helfer, dann für 1248 Kinder und 85 Helfer. Beide Male schiebt er die untere Zahl an den linken Rand. Heraus kommen 42 und 9748. Die vielen Ballons heben ihn in die Luft. Dort rückt er mit dem Schuh die schiefe 85 gerade.")));
 markt($("b-ballon"), { ...HOCH, sag: "Professor Daumen hängt an 9748 Luftballons in der Luft. Auf der Tafel steht: 1248 Kinder, 85 Helfer, bestellt 9748." });
 reihe($("a-ballon"), [{ frage: "Jedes Kind und jeder Helfer bekommt 1 Luftballon. Wie viele Luftballons braucht er ungefähr?", antworten: [["ungefähr 1 300", true, "1 248 ist ungefähr 1 200, und 85 ist ungefähr 100. Zusammen sind das etwa 1 300. Bestellt hat er 9 748. Welcher Fehler ihm passiert ist, findest du am Ende heraus."], ["ungefähr 2 100", false, "Zu den 1 248 Kindern kommen nur 85 Helfer. Das sind nicht einmal 100."], ["ungefähr 9 700", false, "So viele hat er bestellt. Zu den 1 248 Kindern kommen aber nur 85 Helfer."]] }]);
 

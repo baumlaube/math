@@ -80,10 +80,37 @@ function starten() {
 const lies = t => { const s = t.trim().replace(/^[a-z]\s*=\s*/i, "").replace(/\s*[a-zäöüß°²³%€]+\.?$/i, "").replace(/^[−–-]\s*/, "-").replace(/^\+\s*/, "").replace(",", "."); const b = s.match(/^(-?\d+)\s*\/\s*([1-9]\d*)$/); return b ? b[1] / b[2] : /^-?\d+(\.\d+)?$/.test(s) ? +s : NaN; };
 const nahe = (a, b, tol) => Math.abs(a - b) <= tol + 1e-9;
 
+/* Gilt eine Antwort nur dank der Toleranz, sagt ein kurzer Satz, wie es genauer heißt. Im Zweifel kommt kein Satz.
+   Die verlangte Genauigkeit steht im Feld stellen, sonst in der Frage („Runde auf …“). Steht dort nichts, zählt ein glatter Wert ganz und sonst so viele Stellen, wie jemand getippt hat. */
+const genauerSatz = (() => {
+const runde = (x, d) => { const [a, b = 0] = String(Math.abs(x)).split("e"); return Math.sign(x) * +(Math.round(+(a + "e" + (+b + d))) + "e-" + d); };
+function rundeAuf(t) { // Stellen nach dem Komma. undefined: davon steht nichts da. null: nicht sicher zu erkennen
+  const WORT = { ein: 1, eine: 1, zwei: 2, drei: 3, vier: 4, cent: 2, zehntel: 1, hundertstel: 2, tausendstel: 3 }, da = new Set();
+  for (const [, m, z] of t.matchAll(/\brund(?:e|en|est)\b([^.?!:]*?)\bauf\s+([^.?!]*)/gi)) { if (/nicht/i.test(m)) continue; const w = z.match(/^(\d+|ein|eine|zwei|drei|vier)\s+(?:Stellen?|Nachkommastellen?|Dezimalstellen?)\b|^(Cent|Zehntel|Hundertstel|Tausendstel|ganze)\b/i), k = (w?.[1] || w?.[2] || "").toLowerCase(); da.add(!w ? null : k === "ganze" ? 0 : WORT[k] ?? +k); }
+  return da.size ? da.size === 1 ? [...da][0] : null : undefined;
+}
+return function (roh, n, { frage, ok, wert, auch, tol, stellen, umfeld = "", alsText }) {
+  const nackt = t => String(t ?? "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " "), gleich = (a, b) => Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(a)); frage = nackt(frage); ok = nackt(ok); wert = +wert; auch = +auch;
+  if (/\bmiss\b|zeichnung|schätz|ungefähr|überschl|\betwa\b|\blies\b|\bablesen\b/i.test(frage) || n === wert || n === auch) return ""; // Messen und Schätzen darf abweichen
+  const nah = [wert, auch].filter((w, i) => nahe(n, w, i ? .006 : tol)), glatt = w => [0, 1, 2, 3].find(d => gleich(runde(w, d), w)), k = /\//.test(roh) ? 9 : (roh.match(/[.,](\d+)/)?.[1] || "").length; if (!nah.length) return "";
+  let d = stellen ?? rundeAuf(frage) ?? (rundeAuf(frage) === null ? null : rundeAuf(umfeld)); if (d === null) return ""; if (!nahe(n, wert, tol) && !nahe(wert, auch, tol)) d = undefined; // schon das Ergebnis vom nächsten Schritt
+  const soll = w => d ?? glatt(w) ?? k, passt = w => { const m = soll(w); return gleich(n, w) || gleich(n, runde(w, Math.max(k, m))) || k > m && gleich(runde(n, m), runde(w, m)); };
+  if (nah.some(passt) || d === undefined && nah.every(w => glatt(w) === undefined) && k > 2) return "";
+  const w = nah.sort((a, b) => String(b).length - String(a).length)[0], m = soll(w), x = runde(w, m), glattD = d !== undefined && glatt(w) <= m;
+  if (gleich(x, n) || Math.abs(n - w) <= Math.abs(x - w) || glattD && k > m) return ""; // der Satz wäre nicht genauer, oder wert ist selbst schon gerundet
+  const rund = /π|3,14|kreis|kugel|kegel|zylinder/i.test(ok + frage + umfeld); if (rund && !gleich(runde(w * 1.00026, m), runde(w * .99974, m))) return ""; // die π-Taste und 3,14 geben Verschiedenes
+  if (rund) for (const p of [3.14, 3.142, 3.1416]) for (const h of [1, .5, 1 / 3, -1, -.5, -1 / 3]) if (gleich(runde(w * (p / Math.PI) ** h, Math.max(k, m)), n) || gleich(runde(w * (p / Math.PI) ** h, m), n)) return ""; // mit 3,14 gerechnet
+  const drin = (ok.replace(/(\d)[\s\u00a0\u202f](?=\d{3}(?!\d))/g, "$1").replace(/−/g, "-").match(/-?\d+(?:,\d+)?/g) || []).map(z => +z.replace(",", ".")).filter(z => nahe(z, w, Math.max(tol, .006))); // die Erklärung darf nichts anderes sagen
+  if (drin.some(z => gleich(z, n)) || drin.length && !drin.some(z => gleich(z, x) || gleich(z, w))) return "";
+  const t = alsText ? alsText(x) : (glatt(x) === undefined || d === undefined ? String(x) : x.toFixed(m)).replace(".", ",").replace("-", "−"), verlangt = d !== undefined;
+  return `Genauer sind es ${t}.` + (!verlangt || stellen !== undefined && glattD || /%/.test(t) ? "" : k < m ? ` Runde auf ${m === 2 && /\bauf Cent\b/i.test(frage) ? "Cent." : ["", "eine Stelle", "zwei Stellen", "drei Stellen", "vier Stellen"][m] + " nach dem Komma."}` : " Runde erst am Ende.");
+}
+})();
+
 /* Zahl eintippen. fehler: [{ wert, text }] erkennt typische Irrwege, hilfen: Schritt für Schritt bis zur Lösung. */
-function aufgabe(ziel, { frage, einheit = "m", wert, auch = wert, tol = .05, ok, fehler = [], sonst, hilfen = [], dann, offen = false }) {
+function aufgabe(ziel, { frage, einheit = "m", wert, auch = wert, tol = .05, ok, fehler = [], sonst, hilfen = [], dann, offen = false, stellen, alsText }) {
   ziel.hidden = false;
-  ziel.innerHTML = `<div class="aufgabe"><p>${frage}</p><form class="eingabe"><input type="text" inputmode="decimal" autocomplete="off" aria-label="Deine Antwort${einheit ? " in " + einheit : ""}"><span>${einheit}</span>
+  ziel.innerHTML = `<div class="aufgabe">${ziel._notiz || ""}<p>${frage}</p><form class="eingabe"><input type="text" inputmode="decimal" autocomplete="off" aria-label="Deine Antwort${einheit ? " in " + einheit : ""}"><span>${einheit}</span>
     <button class="haupt">${symbol("check")}Prüfen</button><button type="button" class="hilfe">${symbol("lightbulb")}<span>Hilf mir</span></button></form><div class="antwort" role="status"></div></div>`;
   const box = ziel.firstChild, feld = box.querySelector("input"), aus = box.querySelector(".antwort"), h = box.querySelector(".hilfe");
   let versuche = 0, stufe = 0, zu = false;
@@ -93,16 +120,21 @@ function aufgabe(ziel, { frage, einheit = "m", wert, auch = wert, tol = .05, ok,
   box.querySelector("form").onsubmit = e => {
     e.preventDefault(); if (zu) return;
     const n = lies(feld.value);
-    if (isNaN(n)) return zeig("<p>Tipp bitte eine Zahl ein, zum Beispiel 7,5.</p>", "hinweis");
+    if (isNaN(n)) return zeig(`<p>Tipp bitte eine Zahl ein, zum Beispiel ${nahe(7.5, wert, tol) || nahe(7.5, auch, .006) ? "12,5" : "7,5"}.</p>`, "hinweis");
     if (nahe(n, wert, tol) || nahe(n, auch, .006)) {
       zu = true; feld.readOnly = true; box.classList.add("geloest");
       box.querySelector(".haupt").hidden = true; h.hidden = true;
-      zeig(`<p><strong>Richtig.</strong> ${ok}</p>`, "ok"); if (!offen) geloest(ziel, aus); dann && dann(versuche, stufe); return;
+      zeig(`<p><strong>Richtig.</strong> ${ok}</p>`, "ok"); if (!offen) geloest(ziel, aus);
+      let satz = ""; try { satz = genauerSatz(feld.value, n, { frage, ok, wert, auch, tol, stellen, alsText, umfeld: [...(ziel.closest(".seite")?.children || [])].filter(e => !e.contains(ziel) && !e.hidden).map(e => e.textContent).join(" . ") }); } catch { } // der Zusatz darf eine richtige Antwort nie aufhalten
+      const html = satz && `<div class="genauer">${satz}</div>`;
+      if (html) { aus.insertAdjacentHTML("beforeend", html); ziel._notiz = html.replace(">", ">Zum Schritt davor: "); } dann && dann(versuche, stufe); delete ziel._notiz; // zeigt die Lektion sofort den nächsten Schritt, steht der Satz dort
+      if (html && aus.isConnected && !aus.querySelector(".genauer") && /\bok\b/.test(aus.className)) aus.insertAdjacentHTML("beforeend", html); // die Lektion hat den Text ausgetauscht
+      return;
     }
     versuche++;
     const f = fehler.find(x => nahe(n, x.wert, x.tol ?? tol));
     let t = `<p>${f ? f.text : typeof sonst === "function" ? sonst(n) : sonst}</p>`;
-    if (versuche >= 2 && hilfen.length) {
+    if ((versuche >= 2 || stufe) && hilfen.length) {
       stufe = Math.min(stufe + 1, hilfen.length);
       t += `<p><strong>Wir gehen es zusammen durch:</strong></p>` + hilfeText();
       if (stufe === hilfen.length) h.hidden = true; else h.lastChild.textContent = "Noch ein Schritt";
