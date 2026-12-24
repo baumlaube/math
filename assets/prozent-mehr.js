@@ -372,7 +372,7 @@ function ueben() {
     } });
   if (!gefuehrt) { bild("ziel"); return lang(); }
   bild("eins");
-  aufgabe($("a-ueben"), { offen: true, auch: l, frage: "Schritt 1 von 2: " + faktorFrage, einheit: "", wert: f, tol: .001, ok: "", hilfen: fz, fehler: faktorFehler(p).filter(x => Math.abs(x.wert - l) > .01), sonst: "Wie viel Prozent vom alten Preis sind es jetzt? Teile durch 100.",
+  aufgabe($("a-ueben"), { offen: true, auch: l, tolAuch: .006, frage: "Schritt 1 von 2: " + faktorFrage, einheit: "", wert: f, tol: .001, ok: "", hilfen: fz, fehler: faktorFehler(p).filter(x => Math.abs(x.wert - l) > .01), sonst: "Wie viel Prozent vom alten Preis sind es jetzt? Teile durch 100.",
     dann: () => { const schon = nahe(lies($("a-ueben").querySelector("input").value), l, .006); fig.erst = false; bild("zwei"); $("ueb-gegeben").innerHTML = `${text} <strong class="gut">Richtig, der Prozentfaktor ist ${zahl(f)}.</strong>`; lang(); if (schon) return vorab($("a-ueben"), l); $("a-ueben").querySelector("input").focus({ preventScroll: true }); } });
 }
 $("ueb-neu").onclick = () => { ueben(); $("ueb-gegeben").scrollIntoView({ block: "center" }); };

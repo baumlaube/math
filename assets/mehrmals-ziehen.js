@@ -271,20 +271,24 @@ function leseChance(t) {
 }
 function vorleser(ziel) {
   if (ziel._vor) return; ziel._vor = true; let feld, roh;
-  ziel.addEventListener("submit", () => { feld = ziel.querySelector("input"); roh = feld.value; if (ziel._chance) { ziel._prozent = /(%|prozent)$/i.test(roh.trim()); const n = leseChance(roh); feld.value = isNaN(n) ? "" : String(+n.toFixed(8)); } ziel._letzt = lies(feld.value); }, true);
+  ziel.addEventListener("submit", () => { feld = ziel.querySelector("input"); roh = feld.value; if (ziel._chance) { ziel._prozent = /(%|prozent)$/i.test(roh.trim()); const n = leseChance(roh); feld.value = isNaN(n) ? "" : String(+n.toFixed(8)).replace(".", ","); } ziel._roh = roh; ziel._letzt = lies(feld.value); }, true);
   ziel.addEventListener("submit", () => {
     if (!ziel._chanceWar) return; feld.value = roh; if (!feld.isConnected) return;
     if (isNaN(ziel._letzt)) ziel.querySelector(".antwort").innerHTML = /\d\s*[·*×x+]\s*\d/.test(roh) ? "<p>Das ist eine Rechnung. Tipp hier nur das Ergebnis ein.</p>" : "<p>Das kann ich nicht lesen. Schreib zum Beispiel 3/4 oder 0,75 oder 75 %.</p>";
     else if (!feld.readOnly) feld.select();
+    const grob = ziel._prozent && ziel.querySelector(".antwort.runden p"); if (grob && /zu grob/.test(grob.textContent)) grob.textContent = "Fast. Das ist zu grob gerundet. Runde auf ganze Prozent.";
   });
 }
+/* Ein Bruch muss genau stimmen: 3/47 ist nicht 3/50. Eine Kommazahl darf gerundet sein, außer sie ist mit drei oder mehr Stellen genau ein typischer Fehler. */
+const istBruch = t => /\d\s*(von|:|\/|⁄)\s*\d+$/i.test(t.trim()), stellenVon = t => (t.match(/[.,](\d+)/)?.[1] || "").length + (/(%|prozent)$/i.test(t.trim()) ? 2 : 0);
+const streng = (t, n, richtig, fehler) => { if (istBruch(t)) return 1e-7; const k = stellenVon(t), e = .51 * 10 ** -k; return k > 2 && !richtig.some(w => nahe(n, w, 2 * e)) && fehler.some(f => nahe(n, f.wert, e)) ? e : undefined; };
 /* fehler: wert als Kommazahl. prozent: true, wenn am Feld schon % steht */
 function chance(ziel, { wert, prozent = false, fehler = [], sonst, schreib = "Schreib einen Bruch, eine Kommazahl oder Prozent mit %. Du musst nicht kürzen. Runden darfst du auch: Kommazahlen auf zwei Stellen, Prozent auf ganze Prozent.", ...rest }) {
   const f = prozent ? fehler.flatMap(x => [{ ...x, wert: x.wert * 100, tol: .6 }, { ...x, tol: .005 }])
     : [...fehler.map(x => ({ tol: .005, ...x })), { wert: wert * 100, tol: .5, text: "Fast fertig. Du meinst sicher Prozent. Schreib das Zeichen % dazu." }];
   vorleser(ziel);
-  aufgabe(ziel, { einheit: prozent ? "%" : "", wert: prozent ? wert * 100 : wert, auch: wert, tol: prozent ? .05 : .005, fehler: f, ...(prozent ? {} : { stellen: 2, alsText: x => ziel._prozent ? zahl(x * 100) + " %" : zahl(x, 4) }), ...rest,
-    sonst: n => !prozent && n > 1 ? "Eine Wahrscheinlichkeit liegt zwischen 0 und 1. Meinst du Prozent? Dann schreib das Zeichen % dazu." : !prozent && Math.abs(n - wert) < .035 ? "Fast. Schreib es als Bruch, oder nimm zwei Stellen nach dem Komma." : sonst });
+  aufgabe(ziel, { ...(prozent ? {} : { enger: n => streng(ziel._roh, n, [wert, rest.auch ?? wert], fehler) }), einheit: prozent ? "%" : "", wert: prozent ? wert * 100 : wert, auch: wert, tol: prozent ? .05 : .005, fehler: f, ...(prozent ? {} : { stellen: 2, alsText: x => ziel._prozent ? zahl(x * 100) + " %" : zahl(x, 4) }), ...rest,
+    sonst: n => !prozent && n > 1 ? "Eine Wahrscheinlichkeit liegt zwischen 0 und 1. Meinst du Prozent? Dann schreib das Zeichen % dazu." : !prozent && istBruch(ziel._roh) && Math.abs(n - wert) < .005 && /\D10+$/.test(ziel._roh.trim()) ? "Das ist gerundet. Schreib den genauen Bruch." : !prozent && !istBruch(ziel._roh) && n && Math.abs(n - wert) < .999 * 10 ** -Math.min(2, stellenVon(ziel._roh)) && Math.abs(n - wert) < .05 ? "Fast. Schreib es als Bruch, oder runde auf zwei Stellen nach dem Komma." : typeof sonst === "function" ? sonst(n) : sonst });
   ziel._chance = ziel._chanceWar = !prozent;
   const feld = ziel.querySelector("input"); feld.inputMode = "text"; feld.setAttribute("aria-label", prozent ? "Deine Antwort in Prozent" : "Deine Antwort als Bruch, Kommazahl oder Prozent"); // Handy: / und % gibt es nur auf der vollen Tastatur
   if (!prozent) { feld.nextElementSibling.remove(); ziel.querySelector("form").insertAdjacentHTML("afterend", `<p class="schreib">${schreib}</p>`); }
@@ -458,7 +462,7 @@ auswahl($("a-m1"), { frage: "„Mindestens eine Sechs“ hat nicht geklappt. Was
   ["Zwei Sechsen", false, "Zwei Sechsen sind auch „mindestens eine“. Gesucht ist der Fall, in dem es nicht geklappt hat."],
   ["Gar keine Sechs", true, "3 von den 4 Fällen passen zu „mindestens eine Sechs“. Nur einer bleibt übrig: bei beiden Würfen keine Sechs. Das ist das <strong>Gegenteil</strong>. Es ist leichter zu rechnen, denn es ist nur ein Pfad."]], dann: () => zeigen("m1", 2600, vierWuerfe) });
 zweiSchritte($("a-m2"), { frage: "Wie wahrscheinlich ist es, dass bei <u>beiden</u> Würfen keine Sechs kommt?", wert: 25 / 36, ok: `${br(5, 6)} · ${br(5, 6)} = ${br(25, 36)}. So oft kommt gar keine Sechs.`,
-  fehler: [{ wert: 5 / 6, text: "Das ist nur ein Wurf. Bei beiden Würfen darf keine Sechs kommen. Also malnehmen." }, { wert: 1 / 36, text: "Das sind zwei Sechsen. Gesucht ist: bei beiden Würfen keine Sechs." }, { wert: 10 / 6, tol: .01, text: "Mehr als 1 geht nicht. Entlang eines Pfades wird malgenommen." }, { wert: 1 / 6, text: "Das ist eine Sechs bei einem Wurf. Bei wie vielen von 6 Seiten ist es keine Sechs?" }], sonst: "Bei einem Wurf sind 5 von 6 Seiten keine Sechs. Das muss zweimal passieren.", hilfen: [`Ein Wurf: Die 1, 2, 3, 4 und 5 sind keine Sechs. Das sind 5 von 6 Seiten, also ${br(5, 6)}.`, `Das muss bei beiden Würfen passieren: ${br(5, 6)} · ${br(5, 6)}.`, `5 · 5 = 25 und 6 · 6 = 36, also ${br(25, 36)}.`] },
+  fehler: [{ wert: 5 / 6, text: "Das ist nur ein Wurf. Bei beiden Würfen darf keine Sechs kommen. Also malnehmen." }, { wert: 1 / 36, text: "Das sind zwei Sechsen. Gesucht ist: bei beiden Würfen keine Sechs." }, { wert: 2 / 3, text: "Hast du 1/6 zweimal abgezogen? Rechne 5/6 · 5/6." }, { wert: 10 / 6, tol: .01, text: "Mehr als 1 geht nicht. Entlang eines Pfades wird malgenommen." }, { wert: 1 / 6, text: "Das ist eine Sechs bei einem Wurf. Bei wie vielen von 6 Seiten ist es keine Sechs?" }], sonst: "Bei einem Wurf sind 5 von 6 Seiten keine Sechs. Das muss zweimal passieren.", hilfen: [`Ein Wurf: Die 1, 2, 3, 4 und 5 sind keine Sechs. Das sind 5 von 6 Seiten, also ${br(5, 6)}.`, `Das muss bei beiden Würfen passieren: ${br(5, 6)} · ${br(5, 6)}.`, `5 · 5 = 25 und 6 · 6 = 36, also ${br(25, 36)}.`] },
   { frage: "Wie wahrscheinlich ist dann <u>mindestens eine</u> Sechs?", wert: 11 / 36, ok: `1 − ${br(25, 36)} = ${br(36, 36)} − ${br(25, 36)} = ${br(11, 36)} ≈ 31 %.`,
   fehler: [{ wert: 25 / 36, text: "Das ist: keine Sechs. Gesucht ist der Rest bis 1." }, { wert: 1 / 3, text: "Hast du 1/6 + 1/6 gerechnet? Dann wäre bei 6 Würfen eine Sechs sicher. Das stimmt nicht. Rechne 1 minus „keine Sechs“." }, { wert: 1 / 36, text: "Das sind zwei Sechsen. Eine reicht aber schon." }, { wert: 10 / 36, text: "Das ist genau eine Sechs. Zwei Sechsen gelten auch." }], sonst: "Beides zusammen ist 1. Nimm „keine Sechs“ davon weg.", hilfen: ["Keine Sechs oder mindestens eine: Eins von beiden passiert sicher. Zusammen ist es 1, also 100 %.", `1 ist dasselbe wie ${br(36, 36)}.`, `${br(36, 36)} − ${br(25, 36)} = ${br(11, 36)}.`] },
   { zwischen: () => gegenBild($("m2"), [25, 36], "?"), dann: () => zeigen("m2", 3400, wurfTabelle) });
@@ -548,7 +552,7 @@ function ueben() {
   fig = a; a.jetzt = a.wert; $("ueb-neu").classList.remove("haupt");
   a.bild($("s7"), gefuehrt); $("s7").setAttribute("aria-label", a.label); $("ueb-gegeben").textContent = a.text;
   const ziel = $("a-ueben"); if (a.wahl) return wahlUeben(ziel, a);
-  const sauber = (l, w) => l.filter((f, i) => Math.abs(f.wert - w) > .0101 && !l.slice(0, i).some(g => Math.abs(g.wert - f.wert) < .006));
+  const sauber = (l, w) => l.filter((f, i) => Math.abs(f.wert - w) > 1e-6 && !l.slice(0, i).some(g => Math.abs(g.wert - f.wert) < 1e-6)).map(f => Math.abs(f.wert - w) < .0101 ? { ...f, tol: .0006 } : f); // nah an der Lösung nur, wenn er genau getroffen ist
   const danach = () => { if (a.danach) { a.danach($("s7")); inSicht(ziel.querySelector(".antwort")); } };
   const zwei = (vorn = "") => { a.jetzt = a.wert; if (vorn) a.bild($("s7"), false); (a.chance ? chance : anzahl)(ziel, { frage: vorn + a.frage, wert: a.wert, ok: a.ok, fehler: sauber(a.fehler, a.wert), sonst: a.sonst, offen: true, hilfen: vorn ? a.hilfen.slice(1) : a.hilfen, ...(a.einheit ? { einheit: a.einheit } : {}),
     dann: (v, stufe) => { gezaehlt(stufe < (vorn ? a.hilfen.length - 1 : a.hilfen.length), "Diese stand schon in der Hilfe."); danach(); } }); };

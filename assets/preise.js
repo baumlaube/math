@@ -16,7 +16,7 @@ const spiel = (svg, ms, bild) => bewegung(svg, ms, bild), name = (svg, t) => svg
 const vorlesen = t => String(t || "noch leer").replace("?", "gesucht");
 
 /* kurs.js liest Zahlen ohne ‰ und ohne Lücke bei den Tausendern. Beides wegnehmen, bevor geprüft wird. */
-document.addEventListener("submit", e => { const i = e.target.querySelector?.("input[type=text]"); if (i && !i.readOnly) i.value = i.value.replace(/\s*(‰|Promille)\s*$/i, "").replace(/(\d)[\s\u00a0.](?=\d{3}(\D|$))/g, "$1"); }, true);
+document.addEventListener("submit", e => { const i = e.target.querySelector?.("input[type=text]"); if (i && !i.readOnly) { i.value = i.value.replace(/\s*(‰|Promille)\s*$/i, ""); if (!/(^|\D)0\.\d/.test(i.value)) i.value = i.value.replace(/(\d)[\s\u00a0.](?=\d{3}(\D|$))/g, "$1"); } }, true);
 /* „40 €“, „3 ‰“ und Rechnungen brechen nicht mitten in der Zeile um */
 const festMachen = t => t.replace(/(\d) (?=\d{3}(\D|$))/g, "$1\u00a0").replace(/(^|[ \u00a0(„])([+−·:=]) (?=[\d?(])/g, "$1$2\u00a0").replace(/([\d?…]) (?=€|%|‰|kg|g\b|m\b)/g, "$1\u00a0");
 function festIn(e) {

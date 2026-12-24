@@ -7,7 +7,7 @@ const fest = t => t.replace(/\b([Aabu]) = (?=\S)/g, "$1\u00a0=\u00a0").replace(/
 /* 10 000 mit Lücke, wie im Heft */
 const T = n => n >= 10000 ? String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0") : zahl(n);
 /* „10 000“ und „10.000“ sind dieselbe Eingabe wie „10000“ */
-document.addEventListener("submit", e => { const i = e.target.querySelector("input"); if (i) i.value = i.value.replace(/(\d)[\s\u00a0.](?=\d{3}(?!\d))/g, "$1"); }, true);
+document.addEventListener("submit", e => { const i = e.target.querySelector("input"); if (i && !/(^|\D)0\.\d/.test(i.value)) i.value = i.value.replace(/(\d)[\s\u00a0.](?=\d{3}(?!\d))/g, "$1"); }, true);
 
 /* ---------- Zeichenfläche ---------- */
 /* Punkte in den Einheiten der Aufgabe, y nach oben. P: Aufgabe → Bild */

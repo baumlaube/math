@@ -193,20 +193,24 @@ function leseChance(t) {
 }
 function vorleser(ziel) {
   if (ziel._vor) return; ziel._vor = true; let feld, roh;
-  ziel.addEventListener("submit", () => { feld = ziel.querySelector("input"); roh = feld.value; if (ziel._chance) { ziel._prozent = /(%|prozent)$/i.test(roh.trim()); const n = leseChance(roh); feld.value = isNaN(n) ? "" : String(+n.toFixed(8)); } ziel._letzt = lies(feld.value); }, true);
+  ziel.addEventListener("submit", () => { feld = ziel.querySelector("input"); roh = feld.value; if (ziel._chance) { ziel._prozent = /(%|prozent)$/i.test(roh.trim()); const n = leseChance(roh); feld.value = isNaN(n) ? "" : String(+n.toFixed(8)).replace(".", ","); } ziel._roh = roh; ziel._letzt = lies(feld.value); }, true);
   ziel.addEventListener("submit", () => {
     if (!ziel._chanceWar) return; feld.value = roh; if (!feld.isConnected) return;
     if (isNaN(ziel._letzt)) ziel.querySelector(".antwort").innerHTML = "<p>Das kann ich nicht lesen. Schreib zum Beispiel 3/4 oder 0,75 oder 75 %.</p>";
     else if (!feld.readOnly) feld.select();
+    const grob = ziel._prozent && ziel.querySelector(".antwort.runden p"); if (grob && /zu grob/.test(grob.textContent)) grob.textContent = "Fast. Das ist zu grob gerundet. Runde auf ganze Prozent.";
   });
 }
+/* Ein Bruch muss genau stimmen: 3/47 ist nicht 3/50. Eine Kommazahl darf gerundet sein, außer sie ist mit drei oder mehr Stellen genau ein typischer Fehler. */
+const istBruch = t => /\d\s*(von|:|\/|⁄)\s*\d+$/i.test(t.trim()), stellenVon = t => (t.match(/[.,](\d+)/)?.[1] || "").length + (/(%|prozent)$/i.test(t.trim()) ? 2 : 0);
+const streng = (t, n, richtig, fehler) => { if (istBruch(t)) return 1e-7; const k = stellenVon(t), e = .51 * 10 ** -k; return k > 2 && !richtig.some(w => nahe(n, w, 2 * e)) && fehler.some(f => nahe(n, f.wert, e)) ? e : undefined; };
 /* fehler: wert als Kommazahl. prozent: true, wenn am Feld schon % steht */
 function chance(ziel, { wert, prozent = false, fehler = [], sonst, schreib = "Schreib einen Bruch, eine Kommazahl oder Prozent mit %. Alles gilt.", ...rest }) {
   const f = prozent ? fehler.flatMap(x => [{ ...x, wert: x.wert * 100, tol: .6 }, { ...x, tol: .005 }])
     : [...fehler.map(x => ({ tol: .005, ...x })), { wert: wert * 100, tol: .5, text: "Fast fertig. Du meinst sicher Prozent. Schreib das Zeichen % dazu." }];
   vorleser(ziel);
-  aufgabe(ziel, { einheit: prozent ? "%" : "", wert: prozent ? wert * 100 : wert, auch: wert, tol: prozent ? .05 : .005, fehler: f, ...(prozent ? {} : { alsText: x => ziel._prozent ? zahl(x * 100) + " %" : zahl(x, 4) }), ...rest,
-    sonst: n => !prozent && n > 1 ? "Eine Wahrscheinlichkeit liegt zwischen 0 und 1. Meinst du Prozent? Dann schreib das Zeichen % dazu." : !prozent && Math.abs(n - wert) < .035 ? "Fast. Schreib es als Bruch, oder nimm zwei Stellen nach dem Komma." : sonst });
+  aufgabe(ziel, { ...(prozent ? {} : { enger: n => streng(ziel._roh, n, [wert, rest.auch ?? wert], fehler) }), einheit: prozent ? "%" : "", wert: prozent ? wert * 100 : wert, auch: wert, tol: prozent ? .05 : .005, fehler: f, ...(prozent ? {} : { alsText: x => ziel._prozent ? zahl(x * 100) + " %" : zahl(x, 4) }), ...rest,
+    sonst: n => !prozent && n > 1 ? "Eine Wahrscheinlichkeit liegt zwischen 0 und 1. Meinst du Prozent? Dann schreib das Zeichen % dazu." : !prozent && istBruch(ziel._roh) && Math.abs(n - wert) < .005 && /\D10+$/.test(ziel._roh.trim()) ? "Das ist gerundet. Schreib den genauen Bruch." : !prozent && !istBruch(ziel._roh) && n && Math.abs(n - wert) < .999 * 10 ** -Math.min(2, stellenVon(ziel._roh)) && Math.abs(n - wert) < .05 ? "Fast. Schreib es als Bruch, oder runde auf zwei Stellen nach dem Komma." : typeof sonst === "function" ? sonst(n) : sonst });
   ziel._chance = ziel._chanceWar = !prozent;
   const feld = ziel.querySelector("input"); feld.inputMode = "text"; feld.setAttribute("aria-label", prozent ? "Deine Antwort in Prozent" : "Deine Antwort als Bruch, Kommazahl oder Prozent"); // Handy: / und % gibt es nur auf der vollen Tastatur
   if (!prozent) { feld.nextElementSibling.remove(); ziel.querySelector("form").insertAdjacentHTML("afterend", `<p class="schreib">${schreib}</p>`); }
@@ -399,7 +403,7 @@ const NIMM = {
       falsch: i => i < 2 && (i ? b.g > a.g : a.g > b.g) ? "Dort sind mehr Gewinne, aber auch mehr Lose. Rechne für beide Trommeln: Gewinne durch alle Lose." : "Rechne für beide Trommeln aus: Gewinne durch alle Lose. Dann vergleiche." };
   },
   gedaechtnis() {
-    const k = wuerfel([4, 5, 6]), m = Math.random() < .5, w = [...Array(k)].map(() => 1 + Math.floor(Math.random() * 5)), p = m ? .5 : 1 / 6;
+    const m = Math.random() < .5, k = wuerfel(m ? [4, 5, 6] : [4, 6, 7]), w = [...Array(k)].map(() => 1 + Math.floor(Math.random() * 5)), p = m ? .5 : 1 / 6;
     return { zahl: [k, m], bild: s => m ? muenzen(s, [...Array(k).fill("Kopf"), "?"]) : reihe(s, [...w, "?"]), label: m ? `${k} Münzen zeigen Kopf, dann kommt ein Fragezeichen.` : `${k} Würfel ohne Sechs: ${w.join(", ")}. Dann kommt ein Fragezeichen.`,
       text: m ? `Du wirfst eine normale Münze. Sie zeigt entweder Kopf oder Zahl. ${k}-mal kam Kopf.` : `Du würfelst mit einem normalen Würfel. ${k}-mal kam keine Sechs.`,
       chance: true, frage: `Wie groß ist die Wahrscheinlichkeit, dass beim nächsten Wurf ${m ? "Zahl" : "eine Sechs"} kommt?`, wert: p, ok: `${KENNT} Es bleibt bei ${m ? `${br(1, 2)} = 50 %` : `${br(1, 6)}, ungefähr 17 %`}.`,
@@ -453,7 +457,7 @@ function ueben() {
   fig = a; a.jetzt = a.wert; $("ueb-neu").classList.remove("haupt");
   a.bild($("s7")); $("s7").setAttribute("aria-label", a.label); $("ueb-gegeben").textContent = a.text;
   const ziel = $("a-ueben"); if (a.wahl) return wahlUeben(ziel, a);
-  const fehler = a.fehler.filter((f, i) => Math.abs(f.wert - a.wert) > .006 && !a.fehler.slice(0, i).some(g => Math.abs(g.wert - f.wert) < .006));
+  const fehler = a.fehler.filter((f, i) => Math.abs(f.wert - a.wert) > 1e-6 && !a.fehler.slice(0, i).some(g => Math.abs(g.wert - f.wert) < 1e-6)).map(f => Math.abs(f.wert - a.wert) < .0101 ? { ...f, tol: .0006 } : f); // nah an der Lösung nur, wenn er genau getroffen ist
   const zwei = (vorn = "") => { a.jetzt = a.wert; (a.chance ? chance : anzahl)(ziel, { frage: vorn + a.frage, wert: a.wert, ok: a.ok, fehler, sonst: a.sonst, offen: true, hilfen: vorn ? a.hilfen.slice(1) : a.hilfen, ...(a.einheit ? { einheit: a.einheit } : {}), ...(a.prozent ? { prozent: true } : {}),
     dann: (v, stufe) => gezaehlt(stufe < (vorn ? a.hilfen.length - 1 : a.hilfen.length), "Diese stand schon in der Hilfe.") }); };
   if (!gefuehrt) return zwei();

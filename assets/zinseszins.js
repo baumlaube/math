@@ -403,7 +403,7 @@ function ueben() {
     } });
   if (!gefuehrt) { bild("ziel"); return lang(); }
   bild("eins");
-  aufgabe($("a-ueben"), { offen: true, auch: l, frage: "Schritt 1 von 2: " + faktorFrage, einheit: "", wert: q, tol: .0004, ok: "", hilfen: faktorHilfe(p), fehler: faktorFehler(p), sonst: n => nahe(n, l, tol) ? "Das ist schon das Endergebnis. Schreib hier noch q hin." : "Wie viel Prozent sind es nach einem Jahr? Schreib das als Kommazahl.",
+  aufgabe($("a-ueben"), { offen: true, auch: l, tolAuch: .006, frage: "Schritt 1 von 2: " + faktorFrage, einheit: "", wert: q, tol: .0004, ok: "", hilfen: faktorHilfe(p), fehler: faktorFehler(p), sonst: n => nahe(n, l, tol) ? "Das ist schon das Endergebnis. Schreib hier noch q hin." : "Wie viel Prozent sind es nach einem Jahr? Schreib das als Kommazahl.",
     dann: () => { const w = lies($("a-ueben").querySelector("input").value), schon = !nahe(w, q, .0004); fig.erst = false; bild("zwei"); $("ueb-gegeben").innerHTML = `${text} <strong class="gut">Der Zinsfaktor ist q = ${qT}.</strong>`; lang(); if (schon) return vorab($("a-ueben"), w); $("a-ueben").querySelector("input").focus({ preventScroll: true }); } });
 }
 $("ueb-neu").onclick = () => { ueben(); $("ueb-gegeben").scrollIntoView({ block: "center" }); };
