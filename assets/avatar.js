@@ -1,14 +1,14 @@
 /* Professor am Fensterbrett der Startseite. Bilder in assets/avatar/, gebaut mit entwurf/3d/avatar/.
-   Er kommt nach dem Laden, winkt einmal und wartet. Alle 20 bis 40 Sekunden eine Regung, nach RUHT_NACH ruht er. Bei „weniger Bewegung“ nur das Standbild.
+   Er kommt nach dem Laden, winkt einmal und wartet. Alle 20 bis 40 Sekunden eine Regung, erst der Reihe nach wie in der Liste, dann zufällig, nach RUHT_NACH ruht er. Bei „weniger Bewegung“ nur das Standbild.
    Zum Prüfen: ?datum=2026-07-15 stellt den Tag, ?regung=winken spielt nur diese, ?eilig wartet nur 2 Sekunden. */
 {
 const platz = document.querySelector(".avatar"), adresse = document.currentScript.src, WEG = adresse.replace(/avatar\.js.*/, "avatar/"), V = adresse.split("?")[1] || "", frage = new URLSearchParams(location.search);
 const TAG = 864e5, RUHT_NACH = 6, PAUSE = [20, 40];
 
 /* Fassungen: von oben nach unten, die erste passende gilt. Tage als „Monat-Tag“ (auch über Neujahr) oder als Abstand zum Ostersonntag.
-   regungen: Name → Dauer in Sekunden. antippen: was beim Antippen kommt. */
+   regungen: Name → Dauer in Sekunden. antippen: was nur beim Antippen kommt, dauer dazu. */
 const FASSUNGEN = [
-  { bild: "winter", von: "12-01", bis: "02-28", schnee: 5, regungen: { winken: 4.1 }, antippen: "winken" },
+  { bild: "winter", von: "12-01", bis: "02-28", schnee: 5, regungen: { winken: 4.1, schneeball: 4.8, schneuzen: 4.5, zwinkern: 2.3 }, antippen: "muetze", dauer: 4.9 },
 ];
 
 const zwei = n => String(n).padStart(2, "0");
@@ -31,13 +31,15 @@ async function los() {
   const fenster = document.createElement("div"); fenster.className = "fenster";
   fenster.innerHTML = '<span class="brett"></span>' + (ruhig.matches ? '<span class="knopf"></span>' : '<button class="knopf" type="button" aria-label="Professor Daumen antippen"></button>'); // ohne Bewegung gibt es nichts auszulösen
   const knopf = fenster.lastChild; if (ruhig.matches) steht.alt = "Professor Daumen schaut über ein Fensterbrett"; knopf.append(steht); platz.append(fenster);
-  let sichtbar = false, dran = false, zahl = 0, letzte = "", uhr = 0;
+  let sichtbar = false, dran = false, zahl = 0, letzte = "", uhr = 0; const gesehen = new Set(); // erst der Reihe nach, dann zufällig
   if (!ruhig.matches) { // er taucht hinter dem Brett auf, dann legt er die Hände darauf
     const kopf = document.createElement("span"); kopf.className = "kommt"; kopf.append(steht.cloneNode()); steht.style.opacity = 0; knopf.append(kopf); dran = true;
     if (f.schnee) { const s = document.createElement("span"); s.className = "schnee"; s.innerHTML = "<i></i>".repeat(f.schnee); knopf.prepend(s); }
     setTimeout(() => { steht.style.opacity = ""; }, 700); setTimeout(() => { kopf.remove(); dran = false; }, 950);
   }
   const geht = () => sichtbar && !document.hidden && !ruhig.matches && !dran;
+  let zuletzt = 0; for (const e of ["scroll", "wheel", "touchmove", "keydown", "input"]) addEventListener(e, () => { zuletzt = performance.now(); }, { passive: true, capture: true });
+  const stoert = () => performance.now() - zuletzt < 1500; // nie, während jemand scrollt oder tippt
   /* Eine Regung ist ein bewegtes WebP. Frisch als Blob geladen beginnt es immer vorn. Erstes und letztes Bild gleichen dem Standbild. */
   async function spiele(n) {
     if (!geht()) return false;
@@ -45,13 +47,13 @@ async function los() {
     try {
       spiele.lager ??= {}; const b = spiele.lager[n] ??= await fetch(quelle(f.bild + "-" + n)).then(r => { if (!r.ok) throw r; return r.blob(); });
       const url = URL.createObjectURL(b), i = neu("regt", url); await i.decode(); knopf.append(i); await warte(60); steht.style.opacity = 0;
-      await warte(f.regungen[n] * 1000 + 150); steht.style.opacity = ""; await warte(60); i.remove(); URL.revokeObjectURL(url); letzte = n; return true;
+      await warte((f.regungen[n] ?? f.dauer) * 1000 + 150); steht.style.opacity = ""; await warte(60); i.remove(); URL.revokeObjectURL(url); letzte = n; gesehen.add(n); return true;
     } catch { steht.style.opacity = ""; return false; } finally { dran = false; delete fenster.dataset.regung; }
   }
   const plane = s => { clearTimeout(uhr); if (zahl < RUHT_NACH && !sparen) uhr = setTimeout(weiter, (frage.has("eilig") ? 2 : s) * 1000); };
   async function weiter() {
-    if (!geht()) return plane(3);
-    const alle = Object.keys(f.regungen), rest = alle.filter(n => n !== letzte), nur = frage.get("regung"), n = nur in f.regungen ? nur : !zahl ? "winken" : rest[Math.floor(Math.random() * rest.length)];
+    if (!geht() || stoert()) return plane(2);
+    const alle = Object.keys(f.regungen), neue = alle.filter(n => !gesehen.has(n)), rest = neue.length ? neue.slice(0, 1) : alle.filter(n => n !== letzte), nur = frage.get("regung"), n = nur && (nur in f.regungen || nur === f.antippen) ? nur : rest[Math.floor(Math.random() * rest.length)];
     if (n && await spiele(n)) zahl++; else if (!n) return; // nichts Neues mehr
     plane(PAUSE[0] + Math.random() * (PAUSE[1] - PAUSE[0]));
   }
