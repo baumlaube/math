@@ -201,14 +201,130 @@ woerterAntippen({
   Striche: ["|<span class='ol'>CD</span>| heißt: die Länge von C bis D. Der Strich darüber sagt „Strecke“, die Striche daneben sagen „Länge“.", bildchen('<path d="M15 40H105M15 30v20M105 30v20"/>')]
 });
 
+/* ---------- Der Film: gezeichnet nach entwurf/drehbuecher/x-figur.md, Bild 390 × 260 ----------
+   Jedes Bild ist eine Funktion (b, t): b(teil) zeichnet, t sind Millisekunden seit Bildanfang. */
+const FILM = (() => {
+  const FARBEN = ["#e2453b", "#f7c600", "#3f8fd2", "#4aa85a", "#e8730c", "#b04a9c"], RAND = "#3b2c21", KREIDE = "#fff", GELB = "#ffd84a", LILA = "#8a1660";
+  const gruppe = ({ "data-mass": _, ...attr }, ...teile) => { const g = el("g", attr); g.append(...teile.filter(Boolean)); return g; };
+  const flaeche = (d, fill, mehr = {}) => el("path", { d, fill, ...mehr });
+  const zug = (d, stroke = RAND, w = 2, mehr = {}) => el("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...mehr });
+  const zahlwert = (x, y, t, gr = 40, farbe = "#fff", mehr = {}) => el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central", style: `font:700 ${gr}px system-ui,sans-serif;fill:${farbe};stroke:none`, ...mehr }, t);
+  Object.assign(PROFFIGUR.GESICHT, (() => {
+    const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, br = d => s(d, "#8f8779", 2.6), a = x => `<ellipse cx="${x}" cy="-116.5" rx="4.3" ry="5" fill="#fff" stroke="${R}" stroke-width="1.1"/>`;
+    return {
+      augenhoch: a(-9.8) + a(3.8) + `<circle cx="-9.6" cy="-119.4" r="2"/><circle cx="4" cy="-119.4" r="2"/>` + br("M-13.6-124.6q3-2 6-.8M.6-125.2q4-2.4 7.2.4") + s("M-6-98H1.6", R, 1.7),
+      selig: `<path d="M-13.6-116h7.6a3.8 4.4 0 0 1-7.6 0zM-.2-116h7.8a3.9 4.4 0 0 1-7.8 0z" fill="#fff"/><path d="M-11.8-116h3.6a1.8 2 0 0 1-3.6 0zM1.6-116h3.6a1.8 2 0 0 1-3.6 0z" fill="#1d1a19"/>` + s("M-14-116H-5.6M-.6-116H8", R, 2.2) + br("M-13.6-122.4q3-2.6 6-1.2M.6-123.4q4-2.6 7.2 0") + s("M-8-99.6Q-2.6-94.6 3.6-100.6", R, 1.8),
+      staunt: a(-9.8) + a(3.8) + `<circle cx="-11" cy="-116" r="1.9"/><circle cx="2.6" cy="-116" r="1.9"/>` + br("M-14.6-127.6q3.4-3.4 6.8-1.4M.4-129q4-3 7.8 0") + s("M-6.4-97.6Q-2.8-99.6 1-97.6", R, 1.8),
+      mitleidig: a(-9.8) + `<circle cx="-11" cy="-116" r="1.9"/>` + s("M-.4-117.4Q3.4-113.4 7.4-117", R, 2) + br("M-14.4-121.6L-7.8-125.4M.4-126L7.8-121.6") + `<ellipse cx="-3.4" cy="-97.6" rx="2" ry="1.7" fill="#b5695a" stroke="${R}" stroke-width="1.1"/>` + s("M-7.4-99.4l1.4 1.2M.8-99.8l-1.4 1.4", R, 1)
+    };
+  })());
+  function professor({ x, y, gr = 160, haltung = "steht", gesicht, greift, greift2, spiegel = false, dreh = 0, um = [0, 0], mehr = {} }) {
+    const m = gr / 160, o = { ...(typeof haltung === "string" ? PROFFIGUR.HALTUNG[haltung] : haltung), ...mehr }; if (gesicht) o.gesicht = gesicht;
+    const arm = (ziel, sx) => { const r = dreh * Math.PI / 180, px = (ziel[0] - x) / m * (spiegel ? -1 : 1) - um[0], py = (ziel[1] - y) / m - um[1], qx = px * Math.cos(r) + py * Math.sin(r) + um[0], qy = -px * Math.sin(r) + py * Math.cos(r) + um[1], dx = qx - sx, dy = qy + 86, w = Math.atan2(-dx, dy) * 180 / Math.PI; return [w - 6, w + 6, Math.hypot(dx, dy) / 43.8]; };
+    if (greift) o.arm = arm(greift, -10); if (greift2) o.arm2 = arm(greift2, 12);
+    const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m}) rotate(${dreh} ${um[0]} ${um[1]})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(o); return g;
+  }
+  const HEMD = ["#2f9c57", "#e8730c", "#3f8fd2", "#b04a9c", "#d6402b", "#2a9a9a"], HAAR = ["#6d431a", "#2b211b", "#c98a2c", "#8b3a1c"];
+  function mensch({ x, y, gr = 100, nr = 0, helfer = false, ballon: f = null, br = 9, zeigt = false, schnur = 1.2, spiegel = false, mund = "froh", haelt = false }) {
+    const m = gr / (helfer ? 112 : 102), k = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m})`, "stroke-linecap": "round", "stroke-linejoin": "round", stroke: RAND, "stroke-width": Math.max(1.6, .55 / m) }), hoch = f != null;
+    k.append(zug("M-7 0V-34M7 0V-34", helfer ? "#37312e" : "#2f4870", 9), flaeche("M-14-36Q-14-68 0-70Q14-68 14-36Z", helfer ? "#f3f1ec" : HEMD[nr % 6]));
+    if (helfer) k.append(flaeche("M-14-36Q-14-66-5-69L-3-36ZM14-36Q14-66 5-69L3-36Z", "#ff7a1a"));
+    k.append(zug(`M-11-60L-${hoch ? "25-90" : haelt ? "2-46L34-54" : "24-42"}M11-60L${zeigt ? "36-84" : haelt ? "36-62" : "24-42"}`, "#f2c6a0", 7), el("circle", { cy: -84, r: 15, fill: "#f2c6a0" }));
+    k.append(helfer ? flaeche("M-15-88Q-14-108 0-108Q14-108 15-88H24Q25-83 18-83H-15Z", "#d6402b") : flaeche("M-15-86Q-14-103 0-102Q14-103 15-86Q0-95-15-86Z", HAAR[(nr * 7 + 1) % 4]));
+    for (const p of [-5, 5]) k.append(el("circle", { cx: p + (zeigt ? 2 : 0), cy: -82, r: 1.7, fill: "#1d1a19", stroke: "none" })); k.append(zug({ froh: "M-5-75.5Q0-72 5-75.5", ernst: "M-4-75H5", traurig: "M-5-74Q0-77.5 5-74", offen: "M-1-75.5a2.4 2.6 0 1 0 3 0z" }[mund], RAND, 1.6));
+    if (!hoch) return k;
+    const hx = x - 25 * m * (spiegel ? -1 : 1), hy = y - 90 * m; return gruppe({}, zug(`M${hx} ${hy}V${hy - br * schnur}`, "#625d55", Math.max(.7, br * .1)), k, ballon(hx, hy - br * (schnur + 1), br, f));
+  }
+  const ballon = (x, y, r = 15, f = 0, farbe) => gruppe({}, flaeche(`M${x} ${y + r * .92}l${-r * .2} ${r * .28}h${r * .4}z`, farbe || FARBEN[f % 6], { stroke: RAND, "stroke-width": Math.min(1.6, r * .11) }), el("ellipse", { cx: x, cy: y, rx: r * .9, ry: r, fill: farbe || FARBEN[f % 6], stroke: RAND, "stroke-width": Math.min(1.8, r * .12) }), el("circle", { cx: x - r * .3, cy: y - r * .35, r: r * .2, fill: "#fff", "fill-opacity": .7 }));
+  const boden = (y, himmel = "#dff1fb", gras = "#a5d089") => gruppe({}, el("rect", { width: 390, height: 260, fill: himmel }), el("rect", { y, width: 390, height: 260 - y, fill: gras }));
+  function denkblase({ x, y, b, h, kopf }, ...inhalt) { const g = el("g"), m = .5; gedankenblase(t => g.append(gruppe({ transform: `scale(${m})` }, t)), { x: x / m, y: y / m, b: b / m, h: h / m, kopf: kopf.map(v => v / m) }); g.append(...inhalt); return g; }
+  const pfeil = (d, ende, winkel, farbe = GELB, w = 4) => gruppe({}, zug(d, farbe, w), flaeche("M0 0L-11-7.5V7.5Z", farbe, { transform: `translate(${ende}) rotate(${winkel}) translate(6 0) scale(${w / 4})`, stroke: farbe, "stroke-width": 1, "stroke-linejoin": "round" }));
+  const schrift2 = (x, y, t, gr = 16, farbe = "#24221f", anker = "middle") => zahlwert(x, y, t, gr, farbe, { "text-anchor": anker }), kasten = (x, y, b, h, fill, mehr = {}) => el("rect", { x, y, width: b, height: h, fill, ...mehr });
+  const kreisend = (cx, cy, r, von, bis) => { const P = w => [cx + r * Math.sin(w * Math.PI / 180), cy - r * Math.cos(w * Math.PI / 180)].map(v => v.toFixed(1)).join(" "); return `M${P(von)}A${r} ${r} 0 ${Math.abs(bis - von) > 180 ? 1 : 0} ${bis > von ? 1 : 0} ${P(bis)}`; };
+  const kreispfeil = (cx, cy, r, von, bis, farbe = LILA, w = 4) => { const a = bis * Math.PI / 180; return pfeil(kreisend(cx, cy, r, von, bis - Math.sign(bis - von) * 4), [cx + r * Math.sin(a), cy - r * Math.cos(a)], bis > von ? bis : bis + 180, farbe, w); };
+  const pinsel = (x, y, farbe, w = 0, m = 1) => { const g = el("g", { transform: `translate(${x} ${y}) rotate(${w}) scale(${m})` }); g.append(zug("M0 14V-16", "#a86b32", 6), kasten(-10, -26, 20, 10, "#9aa3ad"), flaeche("M-10-26h20l-3-20h-14z", farbe, { stroke: "#24221f", "stroke-width": 1.6, "stroke-linejoin": "round" })); return g; };
+  Object.assign(PROFFIGUR.GESICHT, (() => { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, G = "#8f8779";
+    return { zuckt: `<ellipse cx="-10.4" cy="-116" rx="6.6" ry="8" fill="#fff" stroke="${R}" stroke-width="1.2"/><circle cx="-11" cy="-115.6" r="1.8" fill="#1d1a19"/><path d="M-1.4-115.4Q4.6-111 10.8-115.8Q9.6-109.6 4.6-109.6Q-.4-109.6-1.4-115.4Z" fill="#fff" stroke="${R}" stroke-width="1"/><circle cx="4" cy="-112.6" r="1.7" fill="#1d1a19"/><path d="M-2-115.4Q4.6-124 11.2-115.8Q4.6-111-2-115.4Z" fill="#e9b48c" stroke="${R}" stroke-width="1.2"/>` + s("M-17-127.6q4-3.6 9-1.4M0-122.4q5-1 10.6-4.4", G, 2.8) + s("M13.4-119l3.4-2M14-115.8h3.8M13.4-112.8l3.2 1.8", "#c22a22", 1.5) + `<path d="M-11.6-101.4Q-2-96.4 10.4-104Q7-90.4-1.8-90.6Q-9.6-91-11.6-101.4Z" fill="#fff" stroke="${R}" stroke-width="1.4"/>` + s("M-10-97.4Q-1.6-93.4 8.8-98.4", R, .9),
+      kuss: s("M-13.6-115.6q3.4 3 7 0M0-115.6q3.8 3.2 8 0", R, 2) + s("M-14-122.6q3-2.4 6.4-1M.4-123.6q4-2.6 7.6 0", G, 2.6) + `<path d="M-6.4-100.2q3-2.6 4.6.4q3-1.8 2.8 1.2q-.6 1.6-2 1.6q1.6 1.2.2 3q-2.4 1.6-4.4-.8z" fill="#c9675c" stroke="${R}" stroke-width="1"/>`,
+      ratlos: `<ellipse cx="-9.8" cy="-116" rx="4.6" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.1"/><circle cx="-11" cy="-114" r="2" fill="#1d1a19"/><ellipse cx="4" cy="-116" rx="4.6" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.1"/><circle cx="2.6" cy="-114" r="2" fill="#1d1a19"/>` + s("M-15-122.4l7-1.6M.4-128.4q4.4-3 8 .4", G, 2.6) + s("M-8.4-97.4q3-3 5.6-.6t5.6-1.6", R, 1.9) }; })());
+  const SOCKENROT = "#d6402b", SOCKENGRUEN = "#2f9c57";
+  function socke({ x, y, m = 1, f = "R", dreh = 0, spiegel = false }) {
+    const g = el("g", { transform: `translate(${x} ${y}) rotate(${dreh}) scale(${spiegel ? -m : m} ${m})`, "data-mass": f === "R" ? "Socke rot" : "Socke grün" }), d = "M-7-40H7V-6Q7 1 0 1H-15Q-22 1-22-5Q-22-11-15-12Q-7-13-7-20Z", w = (p, b = 3.4) => zug(p, "#fff", b, { "stroke-linecap": "butt" });
+    g.append(flaeche(d, f === "R" ? SOCKENROT : SOCKENGRUEN)); if (f === "R") g.append(w("M-7-32H7M-7-24H7M-7-16H7"), w("M-15.6-12V1M-8-12.6L-6.6 1", 3)); else g.append(...[[-3, -34], [3.4, -28], [-3, -22], [3.4, -15], [-3, -9], [-10, -5], [-17, -6], [2.4, -4]].map(([a, b]) => el("circle", { cx: a, cy: b, r: 1.9, fill: "#fff" })));
+    g.append(flaeche(d, "none", { stroke: RAND, "stroke-width": 2, "stroke-linejoin": "round" })); return g;
+  }
+  function kind({ blick = [0, 0], socken, spiegel = false, ...o }) {
+    const m = (o.gr || 100) / 102, g = gruppe({ transform: `translate(${o.x} ${o.y}) scale(${spiegel ? -m : m} ${m})` });
+    for (const p of [-5.6, 5.6]) g.append(el("circle", { cx: p + (o.zeigt ? 1 : 0), cy: -83, r: 4.3, fill: "#fff", stroke: RAND, "stroke-width": 1 }), el("circle", { cx: p + (o.zeigt ? 1 : 0) + blick[0] * 2.4, cy: -83 + blick[1] * 2.4, r: 2, fill: "#1d1a19" }));
+    if (socken) g.append(socke({ x: -8, y: 1, m: .62, f: socken[0] }), socke({ x: 9, y: 1, m: .62, f: socken[1] })); else g.append(...[-7, 7].map(p => zug(`M${p}-2H${p - 6}`, "#37312e", 7)));
+    return gruppe({}, mensch({ ...o, spiegel }), g);
+  }
+  const LOCHHOCH = 1.6, wandhoehe = (h, d) => LOCHHOCH - (h - LOCHHOCH) * 5 / d;
+  const xbaum = (x, y, h, kopf = false) => gruppe({ transform: `translate(${x} ${y}) scale(${h / 100} ${kopf ? -h / 100 : h / 100})` }, flaeche("M-6 0Q-4-20-5-44H5Q4-20 7 0Z", "#8a5a34", { stroke: "#4e3018", "stroke-width": 2 }), zug("M3-30Q16-34 25-33", "#8a5a34", 3.4), flaeche("M-28-38Q-42-44-36-58Q-40-74-24-80Q-18-100 0-99Q20-101 25-82Q40-76 36-60Q42-44 28-38Q10-32-28-38Z", "#4aa85a", { stroke: "#22552f", "stroke-width": 2.2 }), ...[[-14, -56], [12, -72], [18, -50], [-8, -82]].map(([a, b]) => el("circle", { cx: a, cy: b, r: 3.6, fill: "#e2453b", stroke: "#7d2b22", "stroke-width": 1 })));
+  function armkind({ x, y, gr = 100, nr = 2, kopf = false, ...o }) { const m = gr / 102, k = gruppe({}, kind({ x: 0, y: 0, gr: 102, nr, ...o })), haut = "#f2c6a0"; k.querySelectorAll("path").forEach(p => { if (p.getAttribute("stroke") === haut) p.setAttribute("d", "M-11-60L-22-84L-18-118M11-60L22-84L18-118"); }); return gruppe({ transform: `translate(${x} ${y}) scale(${m}) ${kopf ? "rotate(180) translate(0 120)" : ""}` }, k); }
+  const eckblatt = (x, y, b, h, dreh = 0) => gruppe({ transform: `translate(${x} ${y}) rotate(${dreh})` }, kasten(-b / 2, -h / 2, b, h, "#fffdf2", { stroke: "#b7aa8a", "stroke-width": 2 }), flaeche(`M${-b / 2} ${-h / 2}h34l-34 34z`, "#e2453b", { stroke: "#7d2b22", "stroke-width": 1.5 }));
+  const vogel = (x, y, m = 1, kopf = false) => gruppe({ transform: `translate(${x} ${y}) scale(${m} ${kopf ? -m : m})` }, zug("M-2 0v-5M3 0v-5", "#7a4b2a", 1.8), flaeche("M-14-12Q-10-23 1-21Q10-20 12-10L20-12L13-5Q2 0-8-5Q-13-8-14-12Z", "#3f8fd2", { stroke: RAND, "stroke-width": 1.8 }), flaeche("M-14-14L-21-11L-13-9Z", "#f7a600", { stroke: RAND, "stroke-width": 1.2 }), el("circle", { cx: -8, cy: -15, r: 1.7, fill: "#1d1a19" }));
+  Object.assign(PROFFIGUR.GESICHT, (() => { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, G = "#8f8779", a = x => `<ellipse cx="${x}" cy="-115.6" rx="6.8" ry="8.2" fill="#fff" stroke="${R}" stroke-width="1.2"/><circle cx="${x - 1.8}" cy="-118.4" r="3.2" fill="#1d1a19"/><circle cx="${x - 2.8}" cy="-119.6" r="1" fill="#fff"/>`;
+    return { bittend: a(-10.6) + a(4.8) + s("M-18-124.4L-7.4-129.4M1-130.4L11.4-124.8", G, 3) + s("M-9-99.4Q-3-94.6 4-100", R, 2.2) }; })());
+  const lauf = (t, ab, ms) => Math.min(Math.max((t - ab) / ms, 0), 1), weich = (t, ab, ms) => { const u = lauf(t, ab, ms); return u * u * (3 - 2 * u); }, von = (a, b, u) => a + (b - a) * u, blass = (op, ...teile) => gruppe({ opacity: op }, ...teile);
+  const male = (svg, f, t = 1e9) => { svg.replaceChildren(); f(e => e && svg.append(e), t); };
+  // Lochkamera mit den Maßen der Lektion. Nie zu sehen: Lichtstrahlen, die sich im Loch kreuzen (das ist die erste Aufgabe), und Maße.
+  const FW = 250, MW = 76, WY = h => FW - h * MW; // Innenansicht: 1 m = 76 Punkte
+  /* Kind mit erhobenen Armen, w Grad um seine Mitte gedreht. y = Boden, bei 180 stehen die Hände dort */
+  const drehkind = (x, y, gr, w) => gruppe({ transform: `translate(${x} ${y - 60 * gr / 102}) rotate(${w}) translate(0 ${60 * gr / 102})` }, armkind({ x: 0, y: 0, gr, nr: 0 }));
+  const wandbild = b => { b(xbaum(246, WY(wandhoehe(0, 15)), 2 * MW, true)); b(gruppe({ transform: `translate(324 ${WY(wandhoehe(0, 6))}) scale(1 -1)` }, kind({ x: 0, y: 0, gr: 1.3 * 5 / 6 * MW, nr: 0 }))); };
+  const grosserpinsel = (x, y) => pinsel(x, y, "#4aa85a", 40, 1.25);
+  /* Er dreht das Blatt um w Grad. Das Bild an der Wand bleibt, wie es ist */
+  const innen = (b, w, prof) => { b(kasten(0, 0, 390, 260, "#3a3550")); b(kasten(0, FW - 6, 390, 20, "#29253a")); b(kasten(150, 9, 224, WY(1.6) - 9, "#6f9a5c")); b(kasten(150, WY(1.6), 224, 243 - WY(1.6), "#7fa9c4")); b(gruppe({ transform: `rotate(${w} 262 126)` }, kasten(168, 28, 188, 196, "#fffdf2", { stroke: "#b7aa8a", "stroke-width": 2, opacity: .82 }), flaeche("M168 28h44l-44 44z", "#e2453b", { stroke: "#7d2b22", "stroke-width": 1.5 }))); wandbild(b); b(professor({ x: 78, y: FW + 2, gr: 1.8 * MW, spiegel: true, ...prof })); };
+  const warum = (x, y) => gruppe({ transform: `translate(${x} ${y})` }, xbaum(-62, 34, 68), pfeil("M-26 0H4", [10, 0], 0, "#24221f", 5), kasten(24, -40, 56, 80, "#fffdf2", { stroke: "#b7aa8a", "stroke-width": 2 }), xbaum(52, -34, 68, true), zahlwert(102, 2, "?", 44, LILA));
+  /* Hütte im Schnitt neben der Wiese. licht: Loch und Lichtstrahl nach innen, bild: das Bild an der Wand (je 0 bis 1). w: So weit ist das Kind gedreht, vogelkopf: Der Vogel hängt */
+  const L = 232, LY = 128, halb = (b, { licht = 1, bild = 1, w = 0, arme = false, blatt = 0, vogelkopf = false, h = 126, x = 340 } = {}) => {
+    b(kasten(0, 0, L, 260, "#3a3550")); b(kasten(0, 244, L, 20, "#29253a")); b(kasten(L, 0, 400, 260, "#cdeafc")); b(kasten(L, 186, 400, 90, "#8cc36c")); b(eckblatt(74, 126, 132, 212, blatt));
+    if (bild < 1) b(kasten(6, 18, 136, 216, "#3a3550", { opacity: .8 * (1 - bild) }));
+    if (bild) b(blass(bild, kasten(9, 21, 130, 92, "#8cc36c", { opacity: .3 }), kasten(9, 113, 130, 118, "#8fd0f5", { opacity: .3 }), xbaum(58, 74, 146, true), vogel(82, 108, .5, !vogelkopf), arme ? drehkind(114, 100, 60, 180 - w) : gruppe({ transform: "translate(114 30) scale(1 -1)" }, kind({ x: 0, y: 0, gr: 62, nr: 0 }))));
+    if (licht) b(flaeche(`M${L - 6} ${LY - 6}L${von(L, 140, licht)} ${von(LY - 6, 22, licht)}V${von(LY + 6, 230, licht)}L${L - 6} ${LY + 6}Z`, "#ffe680", { opacity: .55 }));
+    for (const [y, g] of [[-4, LY + 4 - 9], [LY + 9, 130]]) b(kasten(L - 8, y, 16, g, "#b8794a", { stroke: "#5a3018", "stroke-width": 2 })); if (licht) b(kasten(L - 7, LY - 9, 14, 18, "#fffbe0"));
+    b(xbaum(x, 214, h)); b(vogel(x + h * .235, 214 - h * .33, h / 230, vogelkopf)); };
+  const BILDER = [
+    [3900, (b, t) => { // 1 Erst fällt Licht durch das Loch, dann steht das Bild an der Wand, auf dem Kopf. Warum?
+      const f = lauf(t, 1500, 300); halb(b, { licht: weich(t, 200, 500), bild: lauf(t, 700, 450) }); b(kind({ x: 272, y: 238, gr: 78, nr: 0, blick: [-1, 0] })); b(professor({ x: 184, y: 250, gr: 124, gesicht: t < 900 ? "freundlich" : "ratlos" })); if (f) b(blass(f, denkblase({ x: 138, y: -6, b: 252, h: 98, kopf: [196, 128] }, warum(250, 42))));
+    }],
+    [1800, (b, t) => { // 2 Er will abmalen und stutzt
+      const h = [148 - 10 * weich(t, 700, 400), 152]; innen(b, 0, { gesicht: t > 700 ? "ratlos" : "freundlich", greift: h }); b(grosserpinsel(...h));
+    }],
+    [2300, (b, t) => { // 3 Er dreht das Blatt einmal um. Das Bild bleibt, wie es ist
+      const u = weich(t, 250, 1300), w = 180 * u, a = (w + 218) * Math.PI / 180, r = 118, h = u && u < 1 ? [Math.min(262 + r * Math.cos(a), 176), von(150, 120, u) + 8 * Math.sin(t / 90)] : [166, 150]; innen(b, w, { gesicht: u === 1 ? "erschrocken" : "freundlich", greift: h, greift2: [h[0] - 4, h[1] + 34] }); if (u > .02 && u < .98) { b(kreispfeil(262, 126, 112, -58, -6, "#e8730c", 7)); b(kreispfeil(262, 126, 112, 122, 174, "#e8730c", 7)); }
+    }],
+    [2900, (b, t) => { // 4 Das Kind macht draußen einen Handstand. An der Wand dreht es sich mit
+      const u = weich(t, 600, 1100), w = 180 * u, froh = u === 1; halb(b, { arme: t > 300, w, blatt: 180 }); b(t > 300 ? drehkind(272, 244 - 12 * Math.sin(Math.PI * u), 80, w) : kind({ x: 272, y: 244, gr: 80, nr: 0 })); b(professor({ x: 188, y: 250, gr: 124, gesicht: froh ? "stolz" : "ratlos", ...(froh ? { greift: [142, 88 + 4 * Math.sin(t / 60)] } : {}) }));
+    }],
+    [2500, (b, t) => { // 5 Stille. Er schaut bittend zum Baum. Der Vogel macht schon mit
+      const v = t > 1400; b(boden(170, "#cdeafc", "#8cc36c")); b(xbaum(300, 232, 226)); b(vogel(357, 158, 1, v)); const h = weich(t, 500, 300); b(professor({ x: 128, y: 252, gr: 206, spiegel: true, gesicht: h ? "bittend" : "freundlich", ...(h ? { greift: [von(160, 196, h), von(200, 160, h)], greift2: [von(156, 194, h), von(206, 168, h)] } : {}) })); b(drehkind(36, 250, 84, 180));
+    }],
+    [500, b => ende(b)]
+  ];
+  /* 6 Kind und Vogel stehen an der Wand richtig, der Baum nicht. Warum? */
+  function ende(b) {
+    halb(b, { arme: true, w: 180, blatt: 180, vogelkopf: true }); b(drehkind(272, 244, 80, 180)); b(professor({ x: 194, y: 250, gr: 124, gesicht: "augenhoch" })); b(el("circle", { cx: 58, cy: 168, r: 27, fill: "#fff" })); b(zahlwert(58, 169, "?", 48, LILA));
+  }
+  const TEXT = "Eine dunkle Hütte mit einem kleinen Loch, davor ein Kind und ein Baum. Licht fällt durch das Loch. An der Wand in der Hütte erscheinen beide auf dem Kopf. Professor Daumen dreht sein Zeichenblatt um, das Bild steht trotzdem auf dem Kopf. Das Kind macht draußen einen Handstand, nun steht es an der Wand richtig herum. Der Baum nicht. Der Professor schaut ihn bittend an. Die Frage ist noch offen.";
+  async function szene(ziel, blase, fertig = () => {}) {
+    const nr = ++filmLauf, alt = () => nr !== filmLauf; blase.hidden = true; ziel.innerHTML = `<svg class="hell" viewBox="0 0 390 260" role="img" aria-label="${TEXT}"></svg>`;
+    const svg = ziel.firstChild; if (ruhig) { male(svg, ende); return fertig(); }
+    for (const [ms, f] of BILDER) { await new Promise(g => { let t = 0, vor = null; male(svg, f, 0); requestAnimationFrame(function s(jetzt) { if (alt()) return g(); if (vor !== null) t += Math.min(jetzt - vor, 100); vor = jetzt; male(svg, f, Math.min(t, ms)); t < ms ? requestAnimationFrame(s) : g(); }); }); if (alt()) return; }
+    male(svg, ende); fertig();
+  }
+  return { szene, male, ende };
+})();
+
 /* ---------- Start ---------- */
-beimZeigen["huette-1"] = einmal(filmBuehne($("huette-1"), szeneHuette));
+beimZeigen["huette-1"] = einmal(filmBuehne($("huette-1"), FILM.szene));
 beimZeigen["um-1"] = einmal(umStart);
 beimZeigen["teich-3"] = einmal(() => szeneSchwimmer($("szene-teich"), $("blase-teich"), "„Moment, ich messe noch. Drei Meter habe ich schon.“"));
 beimZeigen["ueben"] = einmal(() => ueben()); // erst sichtbar lassen sich Beschriftungen messen
 $("punkt").oninput();
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
-nachAntwort("a-um2", { satz: "„Eine halbe Drehung. Das kenne ich vom Kopfstand.“" });
+nachAntwort("a-um2", { satz: "„Eine halbe Drehung. Wie beim Handstand.“" });
 nachHilfe("a-ac", { seite: "links" });
 nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„Ich habe durch Z hindurch gemessen. Da war kein Schild.“" });
 starten();

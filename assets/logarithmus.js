@@ -139,45 +139,134 @@ function kammer(svg, { sag = "", nacht = false } = {}) {
   return { p, q, regen, wolken, deckel, kiste, nass, inHand, g, jahr: n => { q(".jahr").textContent = n; q(".jahr").style.fill = n === "?" ? "#8a1660" : "#24221f"; q(".jahr").style.fontSize = n === "?" ? "60px" : "46px"; }, spar: t => { q(".spar").textContent = t; q(".spar").style.fill = t.includes("?") ? "#8a1660" : "#b84a00"; }, stell: (x, y, w = 0) => { p.style.transform = ort(x, y, w); },
     grau: () => { q(".luft").setAttribute("fill", "#a9b8c6"); q(".lochluft").setAttribute("fill", "#a9b8c6"); wolken.setAttribute("opacity", 1); regen.setAttribute("opacity", 1); nass.setAttribute("opacity", 1); } };
 }
-const SAEGE = '<path d="M-19-156L-31-232L-10-228L-13-156Z" fill="#c9ced6" stroke="#4a4f58" stroke-width="2"/><path d="M-31-232l5 6l-3 7l5 5l-3 8l5 5l-3 8l5 5l-3 8l5 5l-3 8l4 5" fill="none" stroke="#4a4f58" stroke-width="2"/>', HOCH = ["steht", { arm: [168, 178, 1.72], hand: "faust", gesicht: "peilt" }];
-const SCHIRM = '<path d="M-22-106V-190" stroke="#24221f" stroke-width="3.5" fill="none"/><path d="M-84-180Q-76-226-16-228Q44-226 52-180Q40-190 26-180Q12-190-2-180Q-16-190-30-180Q-44-190-58-180Q-70-190-84-180Z" fill="#c22a22" stroke="#6b1410" stroke-width="2.5"/>', IMREGEN = ["steht", { arm: [150, 176], arm2: [-14, 4], hand: "faust", gesicht: "verlegen" }];
-const endbild = z => { z.jahr(2); z.spar("zu wenig"); z.grau(); z.deckel.style.transform = ort(646, 300, -82); z.kiste.remove(); profHaltung(z.p, IMREGEN); z.inHand(SCHIRM); z.stell(505, 370); };
-const NASS = "„2 Jahre um. Es reicht immer noch nicht.“";
-/* Denkblase: Aus 1000 € sollen 2000 € werden, wie viele Jahre? Danach sein Denkfehler */
-const GELD_BLASE = { x: 14, y: -274, b: 660, h: 250, kopf: [505, 122] };
-const wieVieleJahre = g => { g.append(el("ellipse", { cx: 158, cy: -176, rx: 42, ry: 29, fill: "#f2a5b5", stroke: "#8c4356", "stroke-width": 4 }), el("path", { d: "M132 -150v12M182 -150v12M126 -198l-4-15 18 8M150 -205h18", fill: "none", stroke: "#8c4356", "stroke-width": 6, "stroke-linecap": "round" }), el("circle", { cx: 131, cy: -183, r: 4, fill: "#24221f" })); denkText(g, 160, -108, "1000 €", 42);
-  denkText(g, 336, -202, "? Jahre", 50, DENKFRAGE); denkPfeil(g, [236, -160], [436, -160]); denkText(g, 336, -124, "+ 5 % im Jahr", 32);
-  g.append(el("path", { d: "M478 -160l72-30 8 20-72 30zM550 -196l28-11 12 28-28 11z", fill: "#2f6f9f", stroke: "#1d3f5c", "stroke-width": 4 })); denkText(g, 528, -108, "2000 €", 42, "#b84a00"); };
-const zweiJahre = g => { denkText(g, 344, -184, "2 : 1,05 ≈ 2", 56); denkText(g, 344, -112, "also 2 Jahre", 50, "#b84a00"); };
-/* Balken im freien Himmel: So wächst das Geld, dort ist das Ziel. jahre: bis zu dieser Zahl von Jahren, auch dazwischen */
-function geldbalken(svg, jahre, frage) {
-  svg.querySelector(".balken")?.remove(); const g = el("g", { class: "balken" }), X = v => 156 + .225 * v; svg.append(g);
-  g.append(el("rect", { x: 24, y: -272, width: 672, height: 196, rx: 14, fill: "#fff", stroke: "#24221f", "stroke-width": 4 })); g.append(linie([X(2000), -226], [X(2000), -86], { stroke: "#b84a00", "stroke-width": 7 })); denkText(g, X(2000), -248, "2000 €", 38, "#b84a00");
-  for (let j = 0; j <= Math.ceil(jahre); j++) { const y = -208 + j * 46, v = 1000 * 1.05 ** Math.min(j, jahre); g.append(el("rect", { x: X(0), y: y - 17, width: X(v) - X(0), height: 34, fill: "#f2a5b5", stroke: "#8c4356", "stroke-width": 3 })); denkText(g, 90, y, `Jahr ${j}`, 34); if (j <= jahre) denkText(g, X(500), y, `${[1000, 1050, 1102][j]} €`, 32); }
-  if (frage) denkText(g, (X(1102) + X(2000)) / 2, -156, "? Jahre", 46, DENKFRAGE);
-}
-async function szeneLoch(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = "<svg></svg>"; const svg = ziel.firstChild, z = kammer(svg, { sag: "Professor Daumen steht in seiner Dachkammer. In seiner Denkblase sollen aus 1000 Euro im Sparschwein 2000 Euro für ein Fernrohr werden, mit 5 Prozent mehr in jedem Jahr. Wie viele Jahre dauert das? Er denkt: 2 geteilt durch 1,05 ist ungefähr 2, also 2 Jahre. Er sägt schon ein Loch für das Fernrohr ins Dach. Balken zeigen das Geld: Nach 2 Jahren ist es kaum mehr als am Anfang, bis 2000 Euro fehlt noch fast die Hälfte. Dort steht: Wie viele Jahre? Es regnet durch das Loch." });
-  svg.setAttribute("viewBox", "0 -280 720 680"); z.q(".luft").setAttribute("y", -280); z.q(".luft").setAttribute("height", 390);
-  if (ruhig) { endbild(z); geldbalken(svg, 2, true); sag(NASS); return fertig(); }
-  const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, t - t0); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  z.stell(505, 318); await warte(500); if (alt()) return;
-  await denkAblauf(svg, alt, GELD_BLASE, wieVieleJahre, zweiJahre); if (alt()) return;
-  sag("„Dann säge ich das Loch schon mal.“"); profHaltung(z.p, HOCH); const s = z.inHand(SAEGE);
-  await zeit(1700, (_, t) => s.setAttribute("transform", `translate(0 ${Math.sin(t / 90) * 9})`)); if (alt()) return;
-  blase.hidden = true; s.remove(); profHaltung(z.p, "erschrickt");
-  await bewege(z.deckel, [{ transform: ort(502, 93) }, { transform: ort(610, 190, 60) }, { transform: ort(646, 300, -82) }], 600, { easing: "ease-in" }); z.deckel.style.transform = ort(646, 300, -82); if (alt()) return;
-  geldbalken(svg, 0); await warte(900); if (alt()) return;
-  z.jahr(1); z.spar("zu wenig"); z.grau(); z.kiste.remove(); z.stell(505, 370); const tropfen = z.regen.animate([{ transform: "translate(4px,-14px)" }, { transform: "translate(-4px,14px)" }], { duration: 260, iterations: Infinity });
-  await zeit(700, u => geldbalken(svg, Math.max(u, .01))); if (alt()) return; await warte(500); if (alt()) return; profHaltung(z.p, IMREGEN); z.inHand(SCHIRM); await warte(700); if (alt()) return;
-  z.jahr(2); await zeit(700, u => geldbalken(svg, 1.01 + .99 * u)); if (alt()) return; await warte(1000); if (alt()) return;
-  sag(NASS); geldbalken(svg, 2, true); await warte(2000); tropfen.cancel(); if (!alt()) fertig();
-}
+/* ---------- Der Film: gezeichnet nach entwurf/drehbuecher/logarithmus.md, Bild 390 × 260 ----------
+   Jedes Bild ist eine Funktion (b, t): b(teil) zeichnet, t sind Millisekunden seit Bildanfang. */
+const FILM = (() => {
+  const FARBEN = ["#e2453b", "#f7c600", "#3f8fd2", "#4aa85a", "#e8730c", "#b04a9c"], RAND = "#3b2c21", KREIDE = "#fff", GELB = "#ffd84a", LILA = "#8a1660";
+  const gruppe = ({ "data-mass": _, ...attr }, ...teile) => { const g = el("g", attr); g.append(...teile.filter(Boolean)); return g; };
+  const flaeche = (d, fill, mehr = {}) => el("path", { d, fill, ...mehr });
+  const zug = (d, stroke = RAND, w = 2, mehr = {}) => el("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...mehr });
+  const zahlwert = (x, y, t, gr = 40, farbe = "#fff", mehr = {}) => el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central", style: `font:700 ${gr}px system-ui,sans-serif;fill:${farbe};stroke:none`, ...mehr }, t);
+  Object.assign(PROFFIGUR.GESICHT, (() => {
+    const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, br = d => s(d, "#8f8779", 2.6), a = x => `<ellipse cx="${x}" cy="-116.5" rx="4.3" ry="5" fill="#fff" stroke="${R}" stroke-width="1.1"/>`;
+    return {
+      augenhoch: a(-9.8) + a(3.8) + `<circle cx="-9.6" cy="-119.4" r="2"/><circle cx="4" cy="-119.4" r="2"/>` + br("M-13.6-124.6q3-2 6-.8M.6-125.2q4-2.4 7.2.4") + s("M-6-98H1.6", R, 1.7),
+      selig: `<path d="M-13.6-116h7.6a3.8 4.4 0 0 1-7.6 0zM-.2-116h7.8a3.9 4.4 0 0 1-7.8 0z" fill="#fff"/><path d="M-11.8-116h3.6a1.8 2 0 0 1-3.6 0zM1.6-116h3.6a1.8 2 0 0 1-3.6 0z" fill="#1d1a19"/>` + s("M-14-116H-5.6M-.6-116H8", R, 2.2) + br("M-13.6-122.4q3-2.6 6-1.2M.6-123.4q4-2.6 7.2 0") + s("M-8-99.6Q-2.6-94.6 3.6-100.6", R, 1.8),
+      staunt: a(-9.8) + a(3.8) + `<circle cx="-11" cy="-116" r="1.9"/><circle cx="2.6" cy="-116" r="1.9"/>` + br("M-14.6-127.6q3.4-3.4 6.8-1.4M.4-129q4-3 7.8 0") + s("M-6.4-97.6Q-2.8-99.6 1-97.6", R, 1.8),
+      mitleidig: a(-9.8) + `<circle cx="-11" cy="-116" r="1.9"/>` + s("M-.4-117.4Q3.4-113.4 7.4-117", R, 2) + br("M-14.4-121.6L-7.8-125.4M.4-126L7.8-121.6") + `<ellipse cx="-3.4" cy="-97.6" rx="2" ry="1.7" fill="#b5695a" stroke="${R}" stroke-width="1.1"/>` + s("M-7.4-99.4l1.4 1.2M.8-99.8l-1.4 1.4", R, 1)
+    };
+  })());
+  function professor({ x, y, gr = 160, haltung = "steht", gesicht, greift, greift2, spiegel = false, dreh = 0, um = [0, 0], mehr = {} }) {
+    const m = gr / 160, o = { ...(typeof haltung === "string" ? PROFFIGUR.HALTUNG[haltung] : haltung), ...mehr }; if (gesicht) o.gesicht = gesicht;
+    const arm = (ziel, sx) => { const r = dreh * Math.PI / 180, px = (ziel[0] - x) / m * (spiegel ? -1 : 1) - um[0], py = (ziel[1] - y) / m - um[1], qx = px * Math.cos(r) + py * Math.sin(r) + um[0], qy = -px * Math.sin(r) + py * Math.cos(r) + um[1], dx = qx - sx, dy = qy + 86, w = Math.atan2(-dx, dy) * 180 / Math.PI; return [w - 6, w + 6, Math.hypot(dx, dy) / 43.8]; };
+    if (greift) o.arm = arm(greift, -10); if (greift2) o.arm2 = arm(greift2, 12);
+    const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m}) rotate(${dreh} ${um[0]} ${um[1]})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(o); return g;
+  }
+  const HEMD = ["#2f9c57", "#e8730c", "#3f8fd2", "#b04a9c", "#d6402b", "#2a9a9a"], HAAR = ["#6d431a", "#2b211b", "#c98a2c", "#8b3a1c"];
+  function mensch({ x, y, gr = 100, nr = 0, helfer = false, ballon: f = null, br = 9, zeigt = false, schnur = 1.2, spiegel = false, mund = "froh", haelt = false }) {
+    const m = gr / (helfer ? 112 : 102), k = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m})`, "stroke-linecap": "round", "stroke-linejoin": "round", stroke: RAND, "stroke-width": Math.max(1.6, .55 / m) }), hoch = f != null;
+    k.append(zug("M-7 0V-34M7 0V-34", helfer ? "#37312e" : "#2f4870", 9), flaeche("M-14-36Q-14-68 0-70Q14-68 14-36Z", helfer ? "#f3f1ec" : HEMD[nr % 6]));
+    if (helfer) k.append(flaeche("M-14-36Q-14-66-5-69L-3-36ZM14-36Q14-66 5-69L3-36Z", "#ff7a1a"));
+    k.append(zug(`M-11-60L-${hoch ? "25-90" : haelt ? "2-46L34-54" : "24-42"}M11-60L${zeigt ? "36-84" : haelt ? "36-62" : "24-42"}`, "#f2c6a0", 7), el("circle", { cy: -84, r: 15, fill: "#f2c6a0" }));
+    k.append(helfer ? flaeche("M-15-88Q-14-108 0-108Q14-108 15-88H24Q25-83 18-83H-15Z", "#d6402b") : flaeche("M-15-86Q-14-103 0-102Q14-103 15-86Q0-95-15-86Z", HAAR[(nr * 7 + 1) % 4]));
+    for (const p of [-5, 5]) k.append(el("circle", { cx: p + (zeigt ? 2 : 0), cy: -82, r: 1.7, fill: "#1d1a19", stroke: "none" })); k.append(zug({ froh: "M-5-75.5Q0-72 5-75.5", ernst: "M-4-75H5", traurig: "M-5-74Q0-77.5 5-74", offen: "M-1-75.5a2.4 2.6 0 1 0 3 0z" }[mund], RAND, 1.6));
+    if (!hoch) return k;
+    const hx = x - 25 * m * (spiegel ? -1 : 1), hy = y - 90 * m; return gruppe({}, zug(`M${hx} ${hy}V${hy - br * schnur}`, "#625d55", Math.max(.7, br * .1)), k, ballon(hx, hy - br * (schnur + 1), br, f));
+  }
+  const ballon = (x, y, r = 15, f = 0, farbe) => gruppe({}, flaeche(`M${x} ${y + r * .92}l${-r * .2} ${r * .28}h${r * .4}z`, farbe || FARBEN[f % 6], { stroke: RAND, "stroke-width": Math.min(1.6, r * .11) }), el("ellipse", { cx: x, cy: y, rx: r * .9, ry: r, fill: farbe || FARBEN[f % 6], stroke: RAND, "stroke-width": Math.min(1.8, r * .12) }), el("circle", { cx: x - r * .3, cy: y - r * .35, r: r * .2, fill: "#fff", "fill-opacity": .7 }));
+  function denkblase({ x, y, b, h, kopf }, ...inhalt) { const g = el("g"), m = .5; gedankenblase(t => g.append(gruppe({ transform: `scale(${m})` }, t)), { x: x / m, y: y / m, b: b / m, h: h / m, kopf: kopf.map(v => v / m) }); g.append(...inhalt); return g; }
+  const pfeil = (d, ende, winkel, farbe = GELB, w = 4) => gruppe({}, zug(d, farbe, w), flaeche("M0 0L-11-7.5V7.5Z", farbe, { transform: `translate(${ende}) rotate(${winkel}) translate(6 0) scale(${w / 4})`, stroke: farbe, "stroke-width": 1, "stroke-linejoin": "round" }));
+  const striche = (farbe, w, ...d) => gruppe({}, ...d.map(p => zug(p, farbe, w)));
+  const schrift2 = (x, y, t, gr = 16, farbe = "#24221f", anker = "middle") => zahlwert(x, y, t, gr, farbe, { "text-anchor": anker }), kasten = (x, y, b, h, fill, mehr = {}) => el("rect", { x, y, width: b, height: h, fill, ...mehr });
+  Object.assign(PROFFIGUR.GESICHT, (() => { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, G = "#8f8779";
+    return { zuckt: `<ellipse cx="-10.4" cy="-116" rx="6.6" ry="8" fill="#fff" stroke="${R}" stroke-width="1.2"/><circle cx="-11" cy="-115.6" r="1.8" fill="#1d1a19"/><path d="M-1.4-115.4Q4.6-111 10.8-115.8Q9.6-109.6 4.6-109.6Q-.4-109.6-1.4-115.4Z" fill="#fff" stroke="${R}" stroke-width="1"/><circle cx="4" cy="-112.6" r="1.7" fill="#1d1a19"/><path d="M-2-115.4Q4.6-124 11.2-115.8Q4.6-111-2-115.4Z" fill="#e9b48c" stroke="${R}" stroke-width="1.2"/>` + s("M-17-127.6q4-3.6 9-1.4M0-122.4q5-1 10.6-4.4", G, 2.8) + s("M13.4-119l3.4-2M14-115.8h3.8M13.4-112.8l3.2 1.8", "#c22a22", 1.5) + `<path d="M-11.6-101.4Q-2-96.4 10.4-104Q7-90.4-1.8-90.6Q-9.6-91-11.6-101.4Z" fill="#fff" stroke="${R}" stroke-width="1.4"/>` + s("M-10-97.4Q-1.6-93.4 8.8-98.4", R, .9),
+      kuss: s("M-13.6-115.6q3.4 3 7 0M0-115.6q3.8 3.2 8 0", R, 2) + s("M-14-122.6q3-2.4 6.4-1M.4-123.6q4-2.6 7.6 0", G, 2.6) + `<path d="M-6.4-100.2q3-2.6 4.6.4q3-1.8 2.8 1.2q-.6 1.6-2 1.6q1.6 1.2.2 3q-2.4 1.6-4.4-.8z" fill="#c9675c" stroke="${R}" stroke-width="1"/>`,
+      ratlos: `<ellipse cx="-9.8" cy="-116" rx="4.6" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.1"/><circle cx="-11" cy="-114" r="2" fill="#1d1a19"/><ellipse cx="4" cy="-116" rx="4.6" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.1"/><circle cx="2.6" cy="-114" r="2" fill="#1d1a19"/>` + s("M-15-122.4l7-1.6M.4-128.4q4.4-3 8 .4", G, 2.6) + s("M-8.4-97.4q3-3 5.6-.6t5.6-1.6", R, 1.9) }; })());
+  const saege = (x, y, w = 0, m = 1) => gruppe({ transform: `translate(${x} ${y}) rotate(${w}) scale(${m})` }, flaeche("M0-8L-56-2V3L-50 7L-44 3L-38 7L-32 4L-26 8L-20 5L-14 9L-8 6L0 10Z", "#c9d2da", { stroke: "#24221f", "stroke-width": 1.6, "stroke-linejoin": "round" }), flaeche("M-2-11H12Q20-10 20 2Q18 13 8 13H-2Z", "#a86b32", { stroke: "#24221f", "stroke-width": 1.8 }), el("ellipse", { cx: 9, cy: 1, rx: 4.5, ry: 5.5, fill: "#fff" }));
+  const SOCKENROT = "#d6402b", SOCKENGRUEN = "#2f9c57";
+  function socke({ x, y, m = 1, f = "R", dreh = 0, spiegel = false }) {
+    const g = el("g", { transform: `translate(${x} ${y}) rotate(${dreh}) scale(${spiegel ? -m : m} ${m})`, "data-mass": f === "R" ? "Socke rot" : "Socke grün" }), d = "M-7-40H7V-6Q7 1 0 1H-15Q-22 1-22-5Q-22-11-15-12Q-7-13-7-20Z", w = (p, b = 3.4) => zug(p, "#fff", b, { "stroke-linecap": "butt" });
+    g.append(flaeche(d, f === "R" ? SOCKENROT : SOCKENGRUEN)); if (f === "R") g.append(w("M-7-32H7M-7-24H7M-7-16H7"), w("M-15.6-12V1M-8-12.6L-6.6 1", 3)); else g.append(...[[-3, -34], [3.4, -28], [-3, -22], [3.4, -15], [-3, -9], [-10, -5], [-17, -6], [2.4, -4]].map(([a, b]) => el("circle", { cx: a, cy: b, r: 1.9, fill: "#fff" })));
+    g.append(flaeche(d, "none", { stroke: RAND, "stroke-width": 2, "stroke-linejoin": "round" })); return g;
+  }
+  function kind({ blick = [0, 0], socken, spiegel = false, ...o }) {
+    const m = (o.gr || 100) / 102, g = gruppe({ transform: `translate(${o.x} ${o.y}) scale(${spiegel ? -m : m} ${m})` });
+    for (const p of [-5.6, 5.6]) g.append(el("circle", { cx: p + (o.zeigt ? 1 : 0), cy: -83, r: 4.3, fill: "#fff", stroke: RAND, "stroke-width": 1 }), el("circle", { cx: p + (o.zeigt ? 1 : 0) + blick[0] * 2.4, cy: -83 + blick[1] * 2.4, r: 2, fill: "#1d1a19" }));
+    if (socken) g.append(socke({ x: -8, y: 1, m: .62, f: socken[0] }), socke({ x: 9, y: 1, m: .62, f: socken[1] })); else g.append(...[-7, 7].map(p => zug(`M${p}-2H${p - 6}`, "#37312e", 7)));
+    return gruppe({}, mensch({ ...o, spiegel }), g);
+  }
+  Object.assign(PROFFIGUR.GESICHT, (() => { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, G = "#8f8779", a = (x, dy = 0) => `<ellipse cx="${x}" cy="-116" rx="7" ry="8.4" fill="#fff" stroke="${R}" stroke-width="1.2"/><circle cx="${x - 3.4}" cy="${-118 + dy}" r="2.7" fill="#1d1a19"/><circle cx="${x - 4.2}" cy="${-119 + dy}" r=".9" fill="#fff"/>`;
+    const rest = s("M-18-126.4q4.8-5 10-2.6M.6-128.8q5.8-4.6 11 .6", G, 3) + s("M-10-99.4Q-2.6-93.6 5.6-101M-11.4-100.6l2 .4M5.6-103.4l1.2 3.4", R, 2.1);
+    return { erwartung: a(-10.4) + a(5) + rest, balkenblick: a(-10.4, 5.4) + a(5, 5.4) + rest }; })());
+  const sprechkasten = (x, y, b, h, spitze, ...innen) => { const cx = x + b / 2, cy = y + h / 2, d = Math.hypot(spitze[0] - cx, spitze[1] - cy), n = [-(spitze[1] - cy) / d * 9, (spitze[0] - cx) / d * 9]; return gruppe({}, kasten(x, y, b, h, "#fff", { rx: 12, stroke: "#24221f", "stroke-width": 2.4 }), flaeche(`M${cx + n[0]} ${cy + n[1]}L${spitze}L${cx - n[0]} ${cy - n[1]}Z`, "#fff", { stroke: "#24221f", "stroke-width": 2.4, "stroke-linejoin": "round" }), kasten(x + 1.2, y + 1.2, b - 2.4, h - 2.4, "#fff", { rx: 11 }), ...innen); };
+  const vogel = (x, y, m = 1, kopf = false) => gruppe({ transform: `translate(${x} ${y}) scale(${m} ${kopf ? -m : m})` }, zug("M-2 0v-5M3 0v-5", "#7a4b2a", 1.8), flaeche("M-14-12Q-10-23 1-21Q10-20 12-10L20-12L13-5Q2 0-8-5Q-13-8-14-12Z", "#3f8fd2", { stroke: RAND, "stroke-width": 1.8 }), flaeche("M-14-14L-21-11L-13-9Z", "#f7a600", { stroke: RAND, "stroke-width": 1.2 }), el("circle", { cx: -8, cy: -15, r: 1.7, fill: "#1d1a19" }));
+  const GOLD = "#f0c04a", GOLDRAND = "#8a6414";
+  function geldsaeule({ x, y, h, b = 60, jahre = 0, marke = false, luecke = false, text = "1000 €", scheibe = "#fff0a0" }) {
+    const ry = b * .13, st = { stroke: GOLDRAND, "stroke-width": 2, "stroke-linejoin": "round" }, teil = (u, o, f) => flaeche(`M${x - b / 2} ${y - u}A${b / 2} ${ry} 0 0 0 ${x + b / 2} ${y - u}V${y - o}A${b / 2} ${ry} 0 0 1 ${x - b / 2} ${y - o}Z`, f, st), g = gruppe({ "data-mass": `Geld ${zahl(1000 * 1.05 ** jahre, 2)} €` }, teil(0, h, GOLD)); let H = h;
+    for (let i = 0; i < jahre; i++) { g.append(teil(H, H * 1.05, i % 2 ? "#ffe27a" : scheibe)); H *= 1.05; } g.append(el("ellipse", { cx: x, cy: y - H, rx: b / 2, ry, fill: jahre ? "#fff6c8" : "#ffdf80", ...st }));
+    if (text) g.append(schrift2(x, y - h * .45, text, b * .27)); if (luecke) g.append(kasten(x - b / 2, y - 2 * h, b, 2 * h - H - ry, LILA, { opacity: .13 }), zug(`M${x - b / 2} ${y - 2 * h}V${y - H}M${x + b / 2} ${y - 2 * h}V${y - H}`, LILA, 2.6, { "stroke-dasharray": "6 5" }));
+    if (marke) g.append(zug(`M${x - b * .8} ${y - 2 * h}H${x + b * .8}`, "#c22a22", 4), kasten(x + b * .8, y - 2 * h - 12, 62, 24, "#fff", { rx: 4, stroke: "#c22a22", "stroke-width": 2 }), schrift2(x + b * .8 + 31, y - 2 * h + 1, "2000 €", 16, "#c22a22")); return g;
+  }
+  const fernrohr = (x, y, m = 1, preis = true) => gruppe({ transform: `translate(${x} ${y}) scale(${m})` }, zug("M0-52L-20 0M0-52L20 0M0-52V-4", "#7a4b2a", 4), gruppe({ transform: "translate(0 -56) rotate(-28)" }, kasten(-34, -7, 40, 14, "#8a5bb0", { rx: 2, stroke: RAND, "stroke-width": 2 }), kasten(4, -10, 40, 20, "#a878cc", { rx: 2, stroke: RAND, "stroke-width": 2 }), kasten(42, -12, 7, 24, "#e6d08a", { stroke: RAND, "stroke-width": 1.8 }), kasten(-41, -5, 8, 10, "#e6d08a", { stroke: RAND, "stroke-width": 1.8 })), ...(preis ? [kasten(-33, -34, 66, 22, "#fff", { rx: 3, stroke: "#c22a22", "stroke-width": 2 }), schrift2(0, -22, "2000 €", 16, "#c22a22")] : []));
+  const jahrblatt = (x, y, t, dreh = 0, m = 1) => gruppe({ transform: `translate(${x} ${y}) rotate(${dreh}) scale(${m})` }, kasten(-24, -20, 48, 42, "#fff", { rx: 3, stroke: "#6d675a", "stroke-width": 2 }), kasten(-24, -20, 48, 12, "#c22a22", { rx: 2 }), schrift2(0, 8, t, 14));
+  const dachkammer = (loch = 0, b = 74, himmel = "#cdeafc") => { const g = gruppe({}, kasten(0, 0, 390, 260, "#e8d5b8"), kasten(0, 214, 390, 50, "#b98a5a"), linie([0, 214], [390, 214], { stroke: "#7f5f40", "stroke-width": 3 }), flaeche("M0 0H390V34H0Z", "#a8693f", { stroke: "#5f3a20", "stroke-width": 2 }), ...Array.from({ length: 6 }, (_, i) => zug(`M${30 + i * 66} 0V34`, "#7a4a2a", 3))); if (loch) g.append(flaeche(`M${loch - b / 2} -4L${loch - b / 2 - 3} 12L${loch - b / 2 + 4} 22L${loch - b / 2} 36H${loch + b / 2}L${loch + b / 2 - 4} 20L${loch + b / 2 + 3} 8V-4Z`, himmel, { stroke: "#5f3a20", "stroke-width": 2.5 })); return g; };
+  const laubblatt = (x, y, w = 0, f = "#d9812a") => gruppe({ transform: `translate(${x} ${y}) rotate(${w})` }, flaeche("M0-8Q9-2 0 9Q-9-2 0-8Z", f, { stroke: "#7a4312", "stroke-width": 1.4 }), zug("M0-5V13", "#7a4312", 1.3));
+  const vogelnest = (x, y, m = 1) => gruppe({ transform: `translate(${x} ${y}) scale(${m})` }, vogel(-2, -6, 1.15), flaeche("M-30-10Q0 2 30-10Q28 12 0 13Q-28 12-30-10Z", "#a87a42", { stroke: "#5f3f20", "stroke-width": 2 }), striche("#6b4720", 2, "M-26-4L-6 8M-12-3L12 9M4-3L24 4M-20 5L6 0M26-5L4 9"));
+  Object.assign(PROFFIGUR.GESICHT, (() => { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, G = "#8f8779", a = x => `<ellipse cx="${x}" cy="-115.6" rx="6.4" ry="8" fill="#fff" stroke="${R}" stroke-width="1.2"/><circle cx="${x + .6}" cy="-120.4" r="2.6" fill="#1d1a19"/>`;
+    return { tapfer: a(-10.4) + a(4.8) + s("M-17-128.6q5-2.6 10 0M.2-130q5-2.4 10.6 1.4", G, 3) + `<path d="M-12.6-101.4H6.6L4.6-95H-10.4Z" fill="#fff" stroke="${R}" stroke-width="1.6"/>` + s("M-6.6-101v6M-1.4-101v6M3-101v6M-15-103.4l3 2.6M9-103.4l-3 2.6", R, 1) }; })());
+  const lauf = (t, ab, ms) => Math.min(Math.max((t - ab) / ms, 0), 1), weich = (t, ab, ms) => { const u = lauf(t, ab, ms); return u * u * (3 - 2 * u); }, von = (a, b, u) => a + (b - a) * u, blass = (op, ...teile) => gruppe({ opacity: op }, ...teile);
+  const male = (svg, f, t = 1e9) => { svg.replaceChildren(); f(e => e && svg.append(e), t); };
+  // Die Geldsäule ist genau: Jahr für Jahr mal 1,05, die rote Linie liegt bei doppelter Höhe. Nie zu sehen: 1050 €, 1102,50 €, 14 oder 15 Jahre.
+  const fragejahre = (x, y) => gruppe({ transform: `translate(${x} ${y})` }, geldsaeule({ x: -96, y: 34, h: 32, b: 50, text: "" }), schrift2(-96, 20, "1000 €", 14), pfeil("M-62 6H50", [54, 6], 0, "#24221f", 5), geldsaeule({ x: 90, y: 34, h: 64, b: 50, text: "" }), schrift2(90, 8, "2000 €", 14), zahlwert(-5, -17, "? Jahre", 25, LILA), schrift2(-4, 27, "+ 5 % im Jahr", 17, "#1259a8"));
+  const zweijahre = (x, y) => gruppe({ transform: `translate(${x} ${y})` }, geldsaeule({ x: -72, y: 34, h: 32, b: 46, text: "" }), pfeil("M-42 12H22", [26, 12], 0, "#24221f", 5), schrift2(-8, -8, "2 Jahre", 20, "#b84a00"), geldsaeule({ x: 62, y: 34, h: 64, b: 46, text: "" }));
+  /* Wunsch vom Kind: Das Fernrohr schaut durch ein Loch im Dach zu den Sternen */
+  const durchsDach = (x, y) => gruppe({ transform: `translate(${x} ${y})` }, kasten(-70, -48, 140, 96, "#26345e", { rx: 6 }), ...[[-48, -34, 4], [-20, -26, 3], [14, -36, 5], [46, -28, 6], [58, -8, 3], [-56, -10, 3]].map(([a, c, r]) => flaeche(`M${a} ${c - r}L${a + r * .3} ${c - r * .3}L${a + r} ${c}L${a + r * .3} ${c + r * .3}L${a} ${c + r}L${a - r * .3} ${c + r * .3}L${a - r} ${c}L${a - r * .3} ${c - r * .3}Z`, "#ffe27a")), flaeche("M-70 48V28L-70 10H-14V48Z", "#e8d5b8"), kasten(-14, 22, 84, 26, "#e8d5b8"), kasten(-70, 8, 50, 11, "#a8693f", { stroke: "#5f3a20", "stroke-width": 1.6 }), kasten(24, 8, 46, 11, "#a8693f", { stroke: "#5f3a20", "stroke-width": 1.6 }), kasten(-20, 19, 44, 6, "#e8d5b8"), gruppe({ transform: "translate(-10 52) scale(.72)" }, fernrohr(0, 0, 1, false)));
+  const nest = { x: 176, y: 76, m: 1.25 }, dach = (b, ...p) => b(dachkammer(...p));
+  const BILDER = [
+    [2300, (b, t) => { // 1 Das Kind will durchs Dach die Sterne sehen. Das Fernrohr kostet 2000 €
+      const s = lauf(t, 350, 250); dach(b); b(fernrohr(330, 242, 1.2)); b(geldsaeule({ x: 146, y: 242, h: 62, b: 62 })); b(professor({ x: 56, y: 246, gr: 146, spiegel: true, gesicht: "freundlich" })); b(kind({ x: 250, y: 242, gr: 102, nr: 5, zeigt: true, blick: [-.8, -.2], mund: "froh" })); if (s) b(blass(s, sprechkasten(150, 6, 156, 112, [250, 146], durchsDach(228, 62))));
+    }],
+    [3100, (b, t) => { // 2 Aus 1000 € sollen 2000 € werden, jedes Jahr kommen 5 % dazu. Wie viele Jahre?
+      dach(b); b(fernrohr(330, 242, 1.2)); b(geldsaeule({ x: 146, y: 242, h: 62, b: 62 })); b(kind({ x: 250, y: 242, gr: 102, nr: 5, blick: [-.8, -.4] })); b(professor({ x: 56, y: 246, gr: 146, spiegel: true, gesicht: "augenhoch" })); b(blass(lauf(t, 0, 300), denkblase({ x: 64, y: -8, b: 310, h: 136, kopf: [88, 118] }, fragejahre(220, 58))));
+    }],
+    [2600, (b, t) => { // 3 Er denkt: 2 Jahre. Und sägt schon das Loch ins Dach
+      const s = t > 1100, z = s ? 9 * Math.sin(t / 60) : 0, auf = lauf(t, 1100, 1200); dach(b, s && 322, von(6, 62, auf)); b(geldsaeule({ x: 60, y: 244, h: 62, b: 60 })); b(kind({ x: 166, y: 244, gr: 100, nr: 5, blick: [.8, -.9], mund: s ? "offen" : "froh" }));
+      b(professor({ x: 290, y: 246, gr: 168, spiegel: true, gesicht: "stolz", ...(s ? { greift: [340, 44 + z] } : {}) })); if (s) { b(saege(344, 38 + z, 100, .8)); b(gruppe({}, ...[0, 1, 2, 3, 4].map(i => el("circle", { cx: 334 + i * 7, cy: 44 + (t / 7 + i * 47) % 190, r: 2, fill: "#d9a866" })))); }
+      b(denkblase({ x: 34, y: 34, b: 222, h: 106, kopf: [252, 116] }, zweijahre(148, 86)));
+    }],
+    [2300, (b, t) => { // 4 Nach einem Jahr: eine dünne Scheibe, + 5 %. Laub fällt herein
+      const k = lauf(t, 200, 250), u = weich(t, 700, 500); dach(b, 290, 84); b(geldsaeule({ x: 78, y: 246, h: 98, b: 84, jahre: 0, marke: true })); if (u) b(gruppe({ transform: `translate(0 ${-60 * (1 - u)})`, opacity: u }, scheibe(1))); if (u === 1) { b(schrift2(166, 153, "+ 5 %", 23, "#7a560c")); b(pfeil("M134 151L130 149", [127, 148], 185, "#7a560c", 4)); }
+      if (k) b(blass(k, jahrblatt(208, 92, "1 Jahr", -10, 1.15))); b(professor({ x: 288, y: 248, gr: 164, gesicht: "erwartung" })); for (const [x, v, w] of [[262, 0, 30], [312, 70, -40], [334, 130, 70], [250, 190, -20], [300, 40, 10]]) { const y = 20 + (v + t / 11) % 226; b(laubblatt(x + 9 * Math.sin(y / 17), y, w + y * 1.4)); }
+    }],
+    [2500, (b, t) => { // 5 Nach zwei Jahren: noch eine. Bis 2000 € fehlt fast alles. Schnee fällt auf ihn
+      const k = lauf(t, 200, 250), u = weich(t, 600, 500), h = lauf(t, 0, 1700); dach(b, 290, 84, "#aebccb"); b(geldsaeule({ x: 78, y: 246, h: 98, b: 84, jahre: 1, marke: true, luecke: u === 1 })); if (u) b(gruppe({ transform: `translate(0 ${-55 * (1 - u)})`, opacity: u }, scheibe(2)));
+      b(jahrblatt(160, 94, "1 Jahr", -10, 1)); if (k) b(blass(k, jahrblatt(214, 132, "2 Jahre", 6, 1.15))); b(professor({ x: 288, y: 248, gr: 164, gesicht: "erschrocken" })); for (let i = 0; i < 26; i++) b(el("circle", { cx: 250 + (i * 37.7) % 80 + 4 * Math.sin(t / 300 + i), cy: 30 + (i * 61.8 + t / 9) % 214, r: 2.6 + i % 3 * .7, fill: "#fff", stroke: "#a9bccb", "stroke-width": 1 }));
+      const weiss = { stroke: "#a9bccb", "stroke-width": 1.8 }; b(gruppe({ transform: `translate(0 ${100 * (1 - h)}) scale(1 ${h})` }, flaeche("M250 100Q262 80 286 84Q312 80 324 102Q306 92 288 97Q268 92 250 100Z", "#fff", weiss))); b(gruppe({ transform: `translate(0 ${252 * (1 - h)}) scale(1 ${h})` }, flaeche("M232 252Q250 238 288 241Q330 238 350 252Z", "#fff", weiss)));
+    }],
+    [2500, (b, t) => { // 6 Stille. Er sitzt kerzengerade, in seinen Haaren brütet ein Vogel
+      const w = t > 1300 && t < 1900 ? 1.6 * Math.sin(t / 45) : 0; dach(b, 176, 150); b(professor({ x: 176, y: 244, gr: 226, haltung: "sitzt", gesicht: t > 700 ? "tapfer" : "ratlos" })); b(gruppe({ transform: `rotate(${w} 176 80)` }, vogelnest(nest.x, nest.y, nest.m))); b(kind({ x: 330, y: 240, gr: 128, nr: 5, blick: [-.9, -.8], mund: "froh" })); b(geldsaeule({ x: 40, y: 246, h: 50, b: 44, jahre: 2, text: "" }));
+    }],
+    [500, b => ende(b)]
+  ];
+  /* Nur die Scheibe vom Jahr n. Sie liegt genau dort, wo geldsaeule sie zeichnet */
+  function scheibe(n) { const g = geldsaeule({ x: 78, y: 246, h: 98, b: 84, jahre: n, text: "" }); [...g.children].slice(0, n).forEach(e => e.remove()); return g; }
+  /* 7 Das Geld ist noch weit von der Linie weg. Wie viele Jahre? */
+  function ende(b) {
+    dach(b, 290, 100); b(geldsaeule({ x: 78, y: 246, h: 98, b: 84, jahre: 2, marke: true, luecke: true })); b(zahlwert(78, 98, "?", 54, LILA)); b(zahlwert(172, 100, "Jahre", 32, LILA)); b(professor({ x: 280, y: 246, gr: 184, haltung: "sitzt", gesicht: "augenhoch" })); b(vogelnest(280, 107, .98));
+  }
+  const TEXT = "In einer Dachkammer steht eine Säule aus Geld, 1000 Euro. Ein Kind möchte mit einem Fernrohr durch das Dach zu den Sternen schauen. Das Fernrohr kostet 2000 Euro. Jedes Jahr kommen 5 Prozent dazu. Professor Daumen denkt, nach 2 Jahren ist es doppelt so viel, und sägt schon ein Loch ins Dach. Nach einem Jahr liegt eine dünne Scheibe auf der Säule, 5 Prozent mehr. Nach 2 Jahren sind es zwei dünne Scheiben. Bis 2000 Euro fehlt noch fast alles. Laub und Schnee fallen durch das Loch, und ein Vogel brütet in seinen Haaren. Die Frage ist noch offen.";
+  async function szene(ziel, blase, fertig = () => {}) {
+    const nr = ++filmLauf, alt = () => nr !== filmLauf; blase.hidden = true; ziel.innerHTML = `<svg class="hell" viewBox="0 0 390 260" role="img" aria-label="${TEXT}"></svg>`;
+    const svg = ziel.firstChild; if (ruhig) { male(svg, ende); return fertig(); }
+    for (const [ms, f] of BILDER) { await new Promise(g => { let t = 0, vor = null; male(svg, f, 0); requestAnimationFrame(function s(jetzt) { if (alt()) return g(); if (vor !== null) t += Math.min(jetzt - vor, 100); vor = jetzt; male(svg, f, Math.min(t, ms)); t < ms ? requestAnimationFrame(s) : g(); }); }); if (alt()) return; }
+    male(svg, ende); fertig();
+  }
+  return { szene, male, ende };
+})();
 
 /* ---------- 1 Das Loch im Dach ---------- */
-beimZeigen["loch-1"] = einmal(filmBuehne($("loch-1"), szeneLoch));
-{ const z = kammer($("b1"), { sag: "Auf dem Kalender steht: Jahr Fragezeichen. Im Sparschwein sollen dann 2000 Euro sein. An der Wand hängt das Bild vom Fernrohr für 2000 Euro. Es regnet durch das Loch im Dach. Professor Daumen steht mit einem Schirm darunter." }); endbild(z); z.jahr("?"); z.spar("2000 €"); }
+beimZeigen["loch-1"] = einmal(filmBuehne($("loch-1"), FILM.szene));
+{ const s = $("b1"); s.classList.add("hell"); s.setAttribute("viewBox", "0 0 390 260"); s.setAttribute("aria-label", "In der Dachkammer steht eine Säule aus Geld, 1000 Euro und zwei dünne Scheiben. Die rote Linie bei 2000 Euro liegt viel höher. In der Lücke steht: Wie viele Jahre? Professor Daumen sitzt unter dem Loch im Dach, in seinen Haaren brütet ein Vogel."); FILM.male(s, FILM.ende); }
 let tipp = 0;
 { const ziel = $("a-tipp"); ziel.innerHTML = `<div class="aufgabe"><p>Was vermutest du: Wie viele Jahre dauert es, bis aus 1000 € mindestens 2000 € werden?</p><div class="auswahl"></div><div class="antwort" role="status"></div></div>`;
   const aus = ziel.querySelector(".antwort");

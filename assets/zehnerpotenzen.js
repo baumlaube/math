@@ -140,33 +140,134 @@ const REICH = 44, FUSS = 446;
 const REICHT = ["steht", { arm: [165, 169, 1.66] }];
 const stelle = (g, x, y, blick = 1, reckt = false) => { g.setAttribute("transform", `translate(${x} ${y}) scale(${1.62 * blick} 1.62)`); if (g.reckt !== reckt) { g.reckt = reckt; profHaltung(g, reckt ? REICHT : "verlegen"); } };
 
-async function szeneTafel(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; };
-  blase.hidden = true;
-  ziel.innerHTML = '<svg viewBox="0 0 720 480" role="img" aria-label="Professor Daumen schreibt an die Tafel, wie viel Gramm ein Wasserteilchen wiegt: 0,000 und immer mehr Nullen. Sie füllt die ganze Tafel, bis endlich die 3 kommt. Dann zählt er die Nullen mit dem Finger und wischt sie dabei weg. Übrig sind 0,0 am Anfang und 3 g am Ende."><g></g><g></g></svg>';
-  const svg = ziel.firstChild, [hinten, vorn] = svg.children, p = figur(vorn), q = s => p.querySelector(s);
-  const bild = (n, weg) => { hinten.replaceChildren(); const add = e => (hinten.append(e), e); raum(add); kreidezahl(add, n, weg); };
-  const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  const ENDE = () => { bild(25, 0); stelle(p, 196, FUSS + 16, -1); };
-  if (ruhig) { ENDE(); sag("„Ich zähle noch einmal nach.“"); return fertig(); }
-  bild(0); stelle(p, WX(0) - REICH, FUSS, -1, true); sag("„Ein Wasserteilchen ist sehr leicht.“"); await warte(1200); if (alt()) return;
-  laufen(q, 5200);
-  const schreib = (a, b, ms) => zeit(ms, u => { const n = a + (b - a) * u; bild(Math.floor(n)); stelle(p, WX(n) - REICH, FUSS + 3 * Math.sin(n * 6), -1, true); });
-  await schreib(0, 13, 2700); if (alt()) return;
-  sag("„Noch eine Null. Und noch eine.“"); await schreib(13, 25, 2500); if (alt()) return;
-  bild(25); sag("„Fertig. Jetzt zähle ich die Nullen.“"); await warte(1700); if (alt()) return;
-  // Er dreht sich um und fährt mit dem Finger zurück. Jede Null, die er berührt, ist danach weg
-  sag("„1, 2, 3, 4 …“"); laufen(q, 3700); const von = WX(22) + 14, bis = WX(2) - 10;
-  await zeit(3700, u => { const x = von + (bis - von) * u; bild(25, x); stelle(p, x + REICH, FUSS, 1, true); }); if (alt()) return;
-  blase.hidden = true; profGesicht(p, "erschrocken"); await warte(700); if (alt()) return;
-  ENDE(); sag("„Ich zähle noch einmal nach.“"); await warte(1900); if (!alt()) fertig();
-}
+/* ---------- Der Film: gezeichnet nach entwurf/drehbuecher/zehnerpotenzen.md, Bild 390 × 260 ----------
+   Jedes Bild ist eine Funktion (b, t): b(teil) zeichnet, t sind Millisekunden seit Bildanfang. */
+const FILM = (() => {
+  const FARBEN = ["#e2453b", "#f7c600", "#3f8fd2", "#4aa85a", "#e8730c", "#b04a9c"], RAND = "#3b2c21", KREIDE = "#fff", GELB = "#ffd84a", LILA = "#8a1660";
+  const gruppe = ({ "data-mass": _, ...attr }, ...teile) => { const g = el("g", attr); g.append(...teile.filter(Boolean)); return g; };
+  const flaeche = (d, fill, mehr = {}) => el("path", { d, fill, ...mehr });
+  const zug = (d, stroke = RAND, w = 2, mehr = {}) => el("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...mehr });
+  const zahlwert = (x, y, t, gr = 40, farbe = "#fff", mehr = {}) => el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central", style: `font:700 ${gr}px system-ui,sans-serif;fill:${farbe};stroke:none`, ...mehr }, t);
+  Object.assign(PROFFIGUR.GESICHT, (() => {
+    const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, br = d => s(d, "#8f8779", 2.6), a = x => `<ellipse cx="${x}" cy="-116.5" rx="4.3" ry="5" fill="#fff" stroke="${R}" stroke-width="1.1"/>`;
+    return {
+      augenhoch: a(-9.8) + a(3.8) + `<circle cx="-9.6" cy="-119.4" r="2"/><circle cx="4" cy="-119.4" r="2"/>` + br("M-13.6-124.6q3-2 6-.8M.6-125.2q4-2.4 7.2.4") + s("M-6-98H1.6", R, 1.7),
+      selig: `<path d="M-13.6-116h7.6a3.8 4.4 0 0 1-7.6 0zM-.2-116h7.8a3.9 4.4 0 0 1-7.8 0z" fill="#fff"/><path d="M-11.8-116h3.6a1.8 2 0 0 1-3.6 0zM1.6-116h3.6a1.8 2 0 0 1-3.6 0z" fill="#1d1a19"/>` + s("M-14-116H-5.6M-.6-116H8", R, 2.2) + br("M-13.6-122.4q3-2.6 6-1.2M.6-123.4q4-2.6 7.2 0") + s("M-8-99.6Q-2.6-94.6 3.6-100.6", R, 1.8),
+      staunt: a(-9.8) + a(3.8) + `<circle cx="-11" cy="-116" r="1.9"/><circle cx="2.6" cy="-116" r="1.9"/>` + br("M-14.6-127.6q3.4-3.4 6.8-1.4M.4-129q4-3 7.8 0") + s("M-6.4-97.6Q-2.8-99.6 1-97.6", R, 1.8),
+      mitleidig: a(-9.8) + `<circle cx="-11" cy="-116" r="1.9"/>` + s("M-.4-117.4Q3.4-113.4 7.4-117", R, 2) + br("M-14.4-121.6L-7.8-125.4M.4-126L7.8-121.6") + `<ellipse cx="-3.4" cy="-97.6" rx="2" ry="1.7" fill="#b5695a" stroke="${R}" stroke-width="1.1"/>` + s("M-7.4-99.4l1.4 1.2M.8-99.8l-1.4 1.4", R, 1)
+    };
+  })());
+  function professor({ x, y, gr = 160, haltung = "steht", gesicht, greift, greift2, spiegel = false, dreh = 0, um = [0, 0], mehr = {} }) {
+    const m = gr / 160, o = { ...(typeof haltung === "string" ? PROFFIGUR.HALTUNG[haltung] : haltung), ...mehr }; if (gesicht) o.gesicht = gesicht;
+    const arm = (ziel, sx) => { const r = dreh * Math.PI / 180, px = (ziel[0] - x) / m * (spiegel ? -1 : 1) - um[0], py = (ziel[1] - y) / m - um[1], qx = px * Math.cos(r) + py * Math.sin(r) + um[0], qy = -px * Math.sin(r) + py * Math.cos(r) + um[1], dx = qx - sx, dy = qy + 86, w = Math.atan2(-dx, dy) * 180 / Math.PI; return [w - 6, w + 6, Math.hypot(dx, dy) / 43.8]; };
+    if (greift) o.arm = arm(greift, -10); if (greift2) o.arm2 = arm(greift2, 12);
+    const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m}) rotate(${dreh} ${um[0]} ${um[1]})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(o); return g;
+  }
+  const HEMD = ["#2f9c57", "#e8730c", "#3f8fd2", "#b04a9c", "#d6402b", "#2a9a9a"], HAAR = ["#6d431a", "#2b211b", "#c98a2c", "#8b3a1c"];
+  function mensch({ x, y, gr = 100, nr = 0, helfer = false, ballon: f = null, br = 9, zeigt = false, schnur = 1.2, spiegel = false, mund = "froh", haelt = false }) {
+    const m = gr / (helfer ? 112 : 102), k = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m})`, "stroke-linecap": "round", "stroke-linejoin": "round", stroke: RAND, "stroke-width": Math.max(1.6, .55 / m) }), hoch = f != null;
+    k.append(zug("M-7 0V-34M7 0V-34", helfer ? "#37312e" : "#2f4870", 9), flaeche("M-14-36Q-14-68 0-70Q14-68 14-36Z", helfer ? "#f3f1ec" : HEMD[nr % 6]));
+    if (helfer) k.append(flaeche("M-14-36Q-14-66-5-69L-3-36ZM14-36Q14-66 5-69L3-36Z", "#ff7a1a"));
+    k.append(zug(`M-11-60L-${hoch ? "25-90" : haelt ? "2-46L34-54" : "24-42"}M11-60L${zeigt ? "36-84" : haelt ? "36-62" : "24-42"}`, "#f2c6a0", 7), el("circle", { cy: -84, r: 15, fill: "#f2c6a0" }));
+    k.append(helfer ? flaeche("M-15-88Q-14-108 0-108Q14-108 15-88H24Q25-83 18-83H-15Z", "#d6402b") : flaeche("M-15-86Q-14-103 0-102Q14-103 15-86Q0-95-15-86Z", HAAR[(nr * 7 + 1) % 4]));
+    for (const p of [-5, 5]) k.append(el("circle", { cx: p + (zeigt ? 2 : 0), cy: -82, r: 1.7, fill: "#1d1a19", stroke: "none" })); k.append(zug({ froh: "M-5-75.5Q0-72 5-75.5", ernst: "M-4-75H5", traurig: "M-5-74Q0-77.5 5-74", offen: "M-1-75.5a2.4 2.6 0 1 0 3 0z" }[mund], RAND, 1.6));
+    if (!hoch) return k;
+    const hx = x - 25 * m * (spiegel ? -1 : 1), hy = y - 90 * m; return gruppe({}, zug(`M${hx} ${hy}V${hy - br * schnur}`, "#625d55", Math.max(.7, br * .1)), k, ballon(hx, hy - br * (schnur + 1), br, f));
+  }
+  const ballon = (x, y, r = 15, f = 0, farbe) => gruppe({}, flaeche(`M${x} ${y + r * .92}l${-r * .2} ${r * .28}h${r * .4}z`, farbe || FARBEN[f % 6], { stroke: RAND, "stroke-width": Math.min(1.6, r * .11) }), el("ellipse", { cx: x, cy: y, rx: r * .9, ry: r, fill: farbe || FARBEN[f % 6], stroke: RAND, "stroke-width": Math.min(1.8, r * .12) }), el("circle", { cx: x - r * .3, cy: y - r * .35, r: r * .2, fill: "#fff", "fill-opacity": .7 }));
+  const tafel = (x, y, b, h, beine = 0) => gruppe({}, ...(beine ? [zug(`M${x + b * .14} ${y + h}V${y + h + beine}M${x + b * .86} ${y + h}V${y + h + beine}`, "#7a4b2a", 7)] : []), el("rect", { x, y, width: b, height: h, rx: 5, fill: "#2c5446", stroke: "#8a5a32", "stroke-width": 6 }));
+  function denkblase({ x, y, b, h, kopf }, ...inhalt) { const g = el("g"), m = .5; gedankenblase(t => g.append(gruppe({ transform: `scale(${m})` }, t)), { x: x / m, y: y / m, b: b / m, h: h / m, kopf: kopf.map(v => v / m) }); g.append(...inhalt); return g; }
+  const pfeil = (d, ende, winkel, farbe = GELB, w = 4) => gruppe({}, zug(d, farbe, w), flaeche("M0 0L-11-7.5V7.5Z", farbe, { transform: `translate(${ende}) rotate(${winkel}) translate(6 0) scale(${w / 4})`, stroke: farbe, "stroke-width": 1, "stroke-linejoin": "round" }));
+  const schrift2 = (x, y, t, gr = 16, farbe = "#24221f", anker = "middle") => zahlwert(x, y, t, gr, farbe, { "text-anchor": anker }), kasten = (x, y, b, h, fill, mehr = {}) => el("rect", { x, y, width: b, height: h, fill, ...mehr });
+  Object.assign(PROFFIGUR.GESICHT, (() => { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, G = "#8f8779";
+    return { zuckt: `<ellipse cx="-10.4" cy="-116" rx="6.6" ry="8" fill="#fff" stroke="${R}" stroke-width="1.2"/><circle cx="-11" cy="-115.6" r="1.8" fill="#1d1a19"/><path d="M-1.4-115.4Q4.6-111 10.8-115.8Q9.6-109.6 4.6-109.6Q-.4-109.6-1.4-115.4Z" fill="#fff" stroke="${R}" stroke-width="1"/><circle cx="4" cy="-112.6" r="1.7" fill="#1d1a19"/><path d="M-2-115.4Q4.6-124 11.2-115.8Q4.6-111-2-115.4Z" fill="#e9b48c" stroke="${R}" stroke-width="1.2"/>` + s("M-17-127.6q4-3.6 9-1.4M0-122.4q5-1 10.6-4.4", G, 2.8) + s("M13.4-119l3.4-2M14-115.8h3.8M13.4-112.8l3.2 1.8", "#c22a22", 1.5) + `<path d="M-11.6-101.4Q-2-96.4 10.4-104Q7-90.4-1.8-90.6Q-9.6-91-11.6-101.4Z" fill="#fff" stroke="${R}" stroke-width="1.4"/>` + s("M-10-97.4Q-1.6-93.4 8.8-98.4", R, .9),
+      kuss: s("M-13.6-115.6q3.4 3 7 0M0-115.6q3.8 3.2 8 0", R, 2) + s("M-14-122.6q3-2.4 6.4-1M.4-123.6q4-2.6 7.6 0", G, 2.6) + `<path d="M-6.4-100.2q3-2.6 4.6.4q3-1.8 2.8 1.2q-.6 1.6-2 1.6q1.6 1.2.2 3q-2.4 1.6-4.4-.8z" fill="#c9675c" stroke="${R}" stroke-width="1"/>`,
+      ratlos: `<ellipse cx="-9.8" cy="-116" rx="4.6" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.1"/><circle cx="-11" cy="-114" r="2" fill="#1d1a19"/><ellipse cx="4" cy="-116" rx="4.6" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.1"/><circle cx="2.6" cy="-114" r="2" fill="#1d1a19"/>` + s("M-15-122.4l7-1.6M.4-128.4q4.4-3 8 .4", G, 2.6) + s("M-8.4-97.4q3-3 5.6-.6t5.6-1.6", R, 1.9) }; })());
+  const SOCKENROT = "#d6402b", SOCKENGRUEN = "#2f9c57";
+  function socke({ x, y, m = 1, f = "R", dreh = 0, spiegel = false }) {
+    const g = el("g", { transform: `translate(${x} ${y}) rotate(${dreh}) scale(${spiegel ? -m : m} ${m})`, "data-mass": f === "R" ? "Socke rot" : "Socke grün" }), d = "M-7-40H7V-6Q7 1 0 1H-15Q-22 1-22-5Q-22-11-15-12Q-7-13-7-20Z", w = (p, b = 3.4) => zug(p, "#fff", b, { "stroke-linecap": "butt" });
+    g.append(flaeche(d, f === "R" ? SOCKENROT : SOCKENGRUEN)); if (f === "R") g.append(w("M-7-32H7M-7-24H7M-7-16H7"), w("M-15.6-12V1M-8-12.6L-6.6 1", 3)); else g.append(...[[-3, -34], [3.4, -28], [-3, -22], [3.4, -15], [-3, -9], [-10, -5], [-17, -6], [2.4, -4]].map(([a, b]) => el("circle", { cx: a, cy: b, r: 1.9, fill: "#fff" })));
+    g.append(flaeche(d, "none", { stroke: RAND, "stroke-width": 2, "stroke-linejoin": "round" })); return g;
+  }
+  function kind({ blick = [0, 0], socken, spiegel = false, ...o }) {
+    const m = (o.gr || 100) / 102, g = gruppe({ transform: `translate(${o.x} ${o.y}) scale(${spiegel ? -m : m} ${m})` });
+    for (const p of [-5.6, 5.6]) g.append(el("circle", { cx: p + (o.zeigt ? 1 : 0), cy: -83, r: 4.3, fill: "#fff", stroke: RAND, "stroke-width": 1 }), el("circle", { cx: p + (o.zeigt ? 1 : 0) + blick[0] * 2.4, cy: -83 + blick[1] * 2.4, r: 2, fill: "#1d1a19" }));
+    if (socken) g.append(socke({ x: -8, y: 1, m: .62, f: socken[0] }), socke({ x: 9, y: 1, m: .62, f: socken[1] })); else g.append(...[-7, 7].map(p => zug(`M${p}-2H${p - 6}`, "#37312e", 7)));
+    return gruppe({}, mensch({ ...o, spiegel }), g);
+  }
+  const sprechkasten = (x, y, b, h, spitze, ...innen) => { const cx = x + b / 2, cy = y + h / 2, d = Math.hypot(spitze[0] - cx, spitze[1] - cy), n = [-(spitze[1] - cy) / d * 9, (spitze[0] - cx) / d * 9]; return gruppe({}, kasten(x, y, b, h, "#fff", { rx: 12, stroke: "#24221f", "stroke-width": 2.4 }), flaeche(`M${cx + n[0]} ${cy + n[1]}L${spitze}L${cx - n[0]} ${cy - n[1]}Z`, "#fff", { stroke: "#24221f", "stroke-width": 2.4, "stroke-linejoin": "round" }), kasten(x + 1.2, y + 1.2, b - 2.4, h - 2.4, "#fff", { rx: 11 }), ...innen); };
+  function armkind({ x, y, gr = 100, nr = 2, kopf = false, ...o }) { const m = gr / 102, k = gruppe({}, kind({ x: 0, y: 0, gr: 102, nr, ...o })), haut = "#f2c6a0"; k.querySelectorAll("path").forEach(p => { if (p.getAttribute("stroke") === haut) p.setAttribute("d", "M-11-60L-22-84L-18-118M11-60L22-84L18-118"); }); return gruppe({ transform: `translate(${x} ${y}) scale(${m}) ${kopf ? "rotate(180) translate(0 120)" : ""}` }, k); }
+  const WTZAHL = "0" + "0".repeat(22) + "3", wtort = (x, w, i) => x + i * w + (i ? w * .42 : 0);
+  function wtzahl({ x, y, w = 14, bis = 25, weg = 0, farbe = "#fff" }) {
+    const g = gruppe({ "data-mass": "22 Nullen nach dem Komma" }), gr = w * 1.72; for (let i = 0; i < Math.min(bis, 24); i++) { if (weg && i > 22 - weg && i < 23) continue; g.append(schrift2(wtort(x, w, i), y, WTZAHL[i], gr, farbe)); if (!i && bis > 1) g.append(schrift2(x + w * .72, y, ",", gr, farbe)); }
+    if (bis > 24) g.append(schrift2(wtort(x, w, 24) + w * .3, y, "g", gr, farbe));
+    if (weg) { const a = wtort(x, w, 23 - weg) - w * .4, b = wtort(x, w, 22) + w * .4; for (const [d, h, o] of [[-w * .5, w * .8, .18], [w * .25, w, .15], [w * .7, w * .5, .2]]) { let p = `M${a} ${y + d}`; for (let X = a + 14, i = 0; X < b; X += 14, i++) p += `L${X} ${y + d + (i % 2 ? 2.5 : -2.5)}`; g.append(zug(p + `L${b} ${y + d}`, farbe, h, { "stroke-opacity": o })); } } return g;
+  }
+  const wasserteilchen = (x, y, m = 1) => gruppe({ transform: `translate(${x} ${y}) scale(${m})` }, ...[[-13, 9, 8, "#fff"], [13, 9, 8, "#fff"], [0, -3, 13, "#4a9ede"]].map(([a, b, r, f]) => el("circle", { cx: a, cy: b, r, fill: f, stroke: "#24506e", "stroke-width": 2 })), zug("M-6-8q2-4 6-4", "#fff", 2.4));
+  const wasserglas = (x, y, m = 1) => gruppe({ transform: `translate(${x} ${y}) scale(${m})` }, flaeche("M-15-36L-12 0H12L15-36Z", "#7cc4ee"), zug("M-17-48L-12 0H12L17-48", "#5c8fae", 3));
+  const wtschild = (x, y, m = 1, text = "?") => gruppe({ transform: `translate(${x} ${y}) scale(${m})` }, kasten(-40, -23, 80, 46, "#fffdf2", { rx: 3, stroke: "#8a5a32", "stroke-width": 3 }), wasserteilchen(-24, -6, .56), schrift2(-10, -6, "=", 15), kasten(-1, -17, 36, 21, "#fff", { stroke: "#9b9184", "stroke-width": 1.4, "stroke-dasharray": "3 3" }), text === "?" ? zahlwert(10, -6, "?", 18, LILA) : gruppe({}), schrift2(26, -5, "g", 14), schrift2(0, 13, "1 Teilchen", 11));
+  const klebenullen = (...p) => gruppe({}, ...p.map(([x, y, s = 13, d = 0]) => gruppe({ transform: `translate(${x} ${y}) rotate(${d})` }, schrift2(0, 0, "0", s, "#fff"))));
+  Object.assign(PROFFIGUR.GESICHT, (() => { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, G = "#8f8779", a = x => `<ellipse cx="${x}" cy="-115.6" rx="6.2" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.2"/><circle cx="${x - 2.6}" cy="-117" r="2.4" fill="#1d1a19"/>`;
+    return { sucht: a(-10.4) + a(4.6) + s("M-18-125.4L-7.4-121.6M0-121.8L11-126.6", G, 3.2) + s("M-4.6-128l.6-4M-1-128.6l0-4", R, 1.2) + s("M-8-97.4Q-2.6-99.6 3-97", R, 2) }; })());
+  const schwamm = (x, y, m = 1, dreh = 0) => gruppe({ transform: `translate(${x} ${y}) rotate(${dreh}) scale(${m})` }, kasten(-15, -9, 30, 19, "#f2c230", { rx: 4, stroke: RAND, "stroke-width": 2 }), ...[[-8, -3], [2, 3], [8, -4], [-3, 5], [9, 4]].map(([a, b]) => el("circle", { cx: a, cy: b, r: 1.9, fill: "#b98a12" })));
+  const lauf = (t, ab, ms) => Math.min(Math.max((t - ab) / ms, 0), 1), weich = (t, ab, ms) => { const u = lauf(t, ab, ms); return u * u * (3 - 2 * u); }, von = (a, b, u) => a + (b - a) * u, blass = (op, ...teile) => gruppe({ opacity: op }, ...teile);
+  const male = (svg, f, t = 1e9) => { svg.replaceChildren(); f(e => e && svg.append(e), t); };
+  // An der Tafel stehen immer 0, dann genau 22 Nullen, dann 3. Nie zu sehen: eine Hochzahl, die Anzahl der Nullen, Nullen in Dreiergruppen.
+  const raumbild = (b, y = 206) => { b(kasten(0, 0, 390, 260, "#c3cde0")); b(kasten(0, y, 390, 260 - y, "#c9a27a")); b(linie([0, y], [390, y], { stroke: "#7f5f40", "stroke-width": 3 })); };
+  const T = { x: 25, y: 64, w: 13.7 }, wand = (b, o = {}) => { raumbild(b); b(tafel(8, 22, 374, 82)); b(wtzahl({ ...T, ...o })); };
+  const frage = (x, y, m = 1) => gruppe({ transform: `translate(${x} ${y}) scale(${m})` }, wasserglas(-106, 22, .9), zug("M-100 0L-66-22M-100 8L-66 26", "#5c8fae", 1.8, { "stroke-dasharray": "3 4" }), el("circle", { cx: -56, cy: 2, r: 26, fill: "#e3f3fc", stroke: "#5c8fae", "stroke-width": 2.5 }), wasserteilchen(-56, 1, 1), schrift2(-18, 2, "=", 28), zahlwert(12, 1, "?", 40, LILA), schrift2(46, 3, "g", 30));
+  const tisch = b => { b(kasten(228, 168, 96, 9, "#b9834d", { stroke: "#7f5f40", "stroke-width": 2 })); b(kasten(238, 177, 76, 58, "#a8743f")); b(wasserglas(296, 168, 1.2)); };
+  /* Das Kind schüttelt den Kopf: Kopf und Augen gehen hin und her */
+  const kopfschuetteln = (k, x) => { const [koerper, augen] = k.children, i = [...koerper.children].findIndex(e => e.getAttribute("r") === "15"); [...koerper.children].slice(i).forEach(e => e.setAttribute("transform", `translate(${x} 0)`)); [...augen.children].filter(e => e.tagName === "circle").forEach(e => e.setAttribute("transform", `translate(${x * 1.9} 0)`)); return k; };
+  const NULLEN = [[232, 162, 13, 20], [212, 132, 13, -20], [226, 190, 13, 10], [244, 178, 13, 35], [216, 176, 13, -30], [238, 200, 13, 0]];
+  const BILDER = [
+    [3100, (b, t) => { // 1 Das Kind braucht die Zahl für ein kleines Schild: Wie viel wiegt ein Wasserteilchen?
+      const da = lauf(t, 700, 300); raumbild(b); tisch(b); b(kind({ x: 178, y: 238, gr: 116, nr: 3, haelt: true, blick: [da ? -.8 : .9, .1] })); b(wtschild(236, 142, .95)); b(professor({ x: 56, y: 242, gr: 158, spiegel: true, gesicht: da ? "augenhoch" : "freundlich" })); if (da) b(blass(da, denkblase({ x: 82, y: -4, b: 246, h: 104, kopf: [88, 106] }, frage(232, 46))));
+    }],
+    [2500, (b, t) => { // 2 Er schreibt und schreibt, immer schneller. Lauter Nullen
+      const n = 1 + Math.floor(21 * Math.pow(lauf(t, 100, 2300), 1.6)), X = wtort(T.x, T.w, n), y = 72 + 2.5 * Math.sin(t / 40); wand(b, { bis: n }); b(professor({ x: X + 38, y: 248, gr: 158, gesicht: n > 12 ? "ratlos" : "freundlich", greift: [X, y] })); b(kasten(X - 7, y - 8, 9, 5, "#fff", { stroke: "#8d8573", "stroke-width": 1 }));
+      const k = X + 38 < 170 ? 330 : 60; b(kind({ x: k, y: 244, gr: 108, nr: 3, blick: [k < 100 ? .8 : -.8, -.9], mund: "offen", haelt: true, spiegel: k > 100 })); b(wtschild(k < 100 ? 116 : 274, 178, .8));
+    }],
+    [3000, (b, t) => { // 3 Das Kind hält das Schild hoch. Die Zahl steht darauf und ragt weit hinaus. Er denkt: kürzer! und greift zum Schwamm
+      const u = weich(t, 300, 1000), d = lauf(t, 1650, 250); raumbild(b, 214); b(tafel(8, 5, 374, 46)); b(wtzahl({ ...T, y: 29 }));
+      b(armkind({ x: 70, y: 256, gr: 104, nr: 3, blick: [.8, -.6], mund: u === 1 ? "traurig" : "ernst" })); b(kasten(16, 62, 108, 70, "#fffdf2", { rx: 3, stroke: "#8a5a32", "stroke-width": 4 })); b(wasserteilchen(38, 78, .62)); b(schrift2(84, 78, "1 Teilchen", 12.5));
+      if (u) { b(kasten(23, 90, 18 + 338 * u, 30, "#fff7c9", { stroke: "#c7a93a", "stroke-width": 2 })); b(wtzahl({ x: 34, y: 105, w: 12.9, farbe: "#24221f", bis: 1 + Math.floor(24 * u) })); } for (const x of [51, 89]) b(el("circle", { cx: x, cy: 134, r: 6.5, fill: "#f2c6a0", stroke: RAND, "stroke-width": 1.5 }));
+      const h = [von(346, 300, d), von(214, 196, d)]; b(professor({ x: 330, y: 256, gr: 116, gesicht: d ? "stolz" : u === 1 ? "erschrocken" : "stolz", ...(d ? { greift: h } : {}) })); if (d) { b(schwamm(h[0] - 4, h[1] - 4, .9, -8)); b(blass(d, denkblase({ x: 154, y: 124, b: 146, h: 68, kopf: [308, 170] }, schrift2(227, 158, "kürzer!", 25, "#b84a00")))); }
+    }],
+    [2100, (b, t) => { // 4 Er wischt die Nullen von hinten weg. Sie bleiben an ihm kleben
+      const weg = 1 + Math.floor(20 * lauf(t, 0, 2000)), X = wtort(T.x, T.w, 23 - weg), y = 74 + 5 * Math.sin(t / 45), px = X + 40, k = px > 210 ? 56 : 330; wand(b, { weg }); b(professor({ x: px, y: 250, gr: 158, gesicht: "freundlich", greift: [X, y] })); b(schwamm(X + 4, y - 9, 1.15, -6)); b(klebenullen(...NULLEN.slice(0, Math.ceil(weg / 3.5)).map(([a, c, s, w]) => [a - 226 + px, c, s, w])));
+      b(kind({ x: k, y: 248, gr: 108, nr: 3, blick: [k < 100 ? .9 : -.9, -.8], mund: "offen" }));
+    }],
+    [2700, (b, t) => { // 5 Übrig sind 0,0 und 3 g. „0,03 g?“ Das Kind schüttelt den Kopf
+      const s = lauf(t, 450, 200), n = t > 1150, w = n ? Math.sin((t - 1150) / 85) : 0; wand(b, { weg: 21 }); b(professor({ x: 92, y: 250, gr: 158, spiegel: true, gesicht: n && t > 1900 ? "erschrocken" : "stolz" })); b(klebenullen([84, 158, 13, 20], [102, 174, 13, -15], [76, 184, 13, 40], [98, 196, 13, 0], [88, 130, 13, 10]));
+      if (s) b(blass(s, sprechkasten(136, 116, 118, 46, [112, 158], schrift2(195, 140, "0,03 g?", 27)))); b(kopfschuetteln(kind({ x: 318, y: 250, gr: 124, nr: 3, blick: [-.8, 0], mund: n ? "traurig" : "ernst" }), 4 * w)); if (n) b(zug("M288 132q-9 14 0 28M280 136q-7 10 0 20M348 132q9 14 0 28M356 136q7 10 0 20", "#24221f", 2.6));
+    }],
+    [2500, (b, t) => { // 6 Nah: Er sucht die Nullen an der Tafel. Sie kleben an ihm, das Kind zählt dort weiter
+      const w = 5 * Math.sin(t / 260), z = Math.floor(t / 420) % 3; b(kasten(0, 0, 390, 260, "#2c5446")); b(kasten(0, 0, 390, 10, "#8a5a32")); b(professor({ x: 164, y: 372, gr: 330, gesicht: "sucht", greift: [84 + w * 2, 96 + w] })); b(klebenullen([143, 145, 26, 10], [190, 214, 28, 15], [212, 236, 28, -20], [170, 246, 28, 8], [146, 224, 28, -12], [204, 196, 26, 30], [118, 196, 24, 25], [228, 110, 24, -10]));
+      b(kind({ x: 318 + z * 2, y: 318 + [0, 5, 10][z], gr: 230, nr: 3, zeigt: true, spiegel: true, blick: [.9, .1], mund: z % 2 ? "ernst" : "offen" }));
+    }],
+    [500, b => ende(b)]
+  ];
+  /* 7 Das kleine Schild: So passt die Zahl nicht. Geht das kürzer? */
+  function ende(b) {
+    raumbild(b, 222); b(kasten(24, 214, 340, 12, "#b9834d", { stroke: "#7f5f40", "stroke-width": 2 })); b(kasten(46, 104, 214, 110, "#fffdf2", { rx: 4, stroke: "#8a5a32", "stroke-width": 5 })); b(wasserteilchen(80, 136, 1)); b(schrift2(168, 136, "1 Teilchen", 25)); b(kasten(58, 162, 190, 40, "#fff", { stroke: "#9b9184", "stroke-width": 2 })); b(schrift2(153, 183, "0,00000000…", 28));
+    b(pfeil("M112 56Q72 68 76 92", [77, 97], 85, LILA, 5)); b(zahlwert(204, 50, "kürzer?", 48, LILA)); b(professor({ x: 332, y: 372, gr: 262, gesicht: "augenhoch" })); b(klebenullen([314, 196, 22, 15], [342, 236, 22, -20], [320, 246, 22, 30]));
+  }
+  const TEXT = "Ein Kind braucht für ein kleines Schild die Zahl: Wie viel Gramm wiegt ein Wasserteilchen? Professor Daumen schreibt 0,000 und immer mehr Nullen an die Tafel, bis endlich die 3 kommt. Das Kind hält das Schild hoch: Die Zahl ragt weit darüber hinaus. Er denkt: kürzer! Und wischt die Nullen mit dem Schwamm weg. Übrig ist 0,03 Gramm. Das Kind schüttelt den Kopf. Die Nullen kleben an seiner Jacke, und das Kind zählt dort weiter. Auf dem Schild steht nur der Anfang der Zahl. Geht das kürzer?";
+  async function szene(ziel, blase, fertig = () => {}) {
+    const nr = ++filmLauf, alt = () => nr !== filmLauf; blase.hidden = true; ziel.innerHTML = `<svg class="hell" viewBox="0 0 390 260" role="img" aria-label="${TEXT}"></svg>`;
+    const svg = ziel.firstChild; if (ruhig) { male(svg, ende); return fertig(); }
+    for (const [ms, f] of BILDER) { await new Promise(g => { let t = 0, vor = null; male(svg, f, 0); requestAnimationFrame(function s(jetzt) { if (alt()) return g(); if (vor !== null) t += Math.min(jetzt - vor, 100); vor = jetzt; male(svg, f, Math.min(t, ms)); t < ms ? requestAnimationFrame(s) : g(); }); }); if (alt()) return; }
+    male(svg, ende); fertig();
+  }
+  return { szene, male, ende };
+})();
 
 /* ---------- 1 Die Tafel ---------- */
 { const add = leeren($("p1"), 330, 0), rosa = (e, g) => { gr(e, g).style.cssText += `;fill:#ffc4e6;stroke:none`; }; $("p1").setAttribute("aria-label", "Die Zahl an der Tafel: vorn 0,0, dann verwischte Nullen, am Ende 3 g. Wie schreibt man das kurz?");
   add(el("rect", { width: 720, height: 330, fill: TAFEL })); add(kreide([696, 56], "1 Wasserteilchen:", 40, "end")); add(kreide([36, 158], "0,0", 76, "start")); wisch(add, 175, 545, 158, 1.7); add(kreide([684, 158], "3 g", 76, "end"));
   rosa(add(schrift([360, 266], "Wie schreibt man das kurz?")), 46); }
-beimZeigen["tafel-1"] = einmal(filmBuehne($("tafel-1"), szeneTafel));
+beimZeigen["tafel-1"] = einmal(filmBuehne($("tafel-1"), FILM.szene));
 waehle($("a-fehlt"), { frage: "Man will nicht alle Nullen hinschreiben. Welche Angaben reichen, damit jeder die ganze Zahl wieder aufschreiben kann?", antworten: [
   ["Nur die 3", false, "Dann weiß niemand, wie klein die Zahl ist. 0,3 und 0,003 haben auch nur eine 3."],
   ["Die 3 und wie viele Nullen davor stehen", true, "Damit ist alles klar. So eine kurze Schreibweise gibt es wirklich: Eine kleine Zahl sagt, wie weit die 3 hinter dem Komma steht. Wie das genau geht, lernst du jetzt."],

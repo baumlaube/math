@@ -224,7 +224,12 @@ function filmBuehne(s, szene) {
   const los = () => {
     if (!profAn) return dran();
     s.classList.add("film"); $("zwischen").hidden = true; stellen(vor, false);
-    szene($("film-bild"), $("film-blase"), () => { $("zwischen").hidden = false; });
+    szene($("film-bild"), $("film-blase"), () => {
+      $("zwischen").hidden = false;
+      // Liegt „Weiter“ unter dem Bildschirmrand, rutscht die Seite so weit hoch. Wer schon weitergescrollt hat, bleibt, wo er ist.
+      const r = s.querySelector(".rahmen").getBoundingClientRect();
+      if (r.top >= 0 && r.top < innerHeight && !matchMedia("(prefers-reduced-motion:reduce)").matches) inSicht($("film-weiter"));
+    });
   };
   $("film-noch").onclick = $("film-nochmal").onclick = los;
   $("prof-aus").onclick = e => {

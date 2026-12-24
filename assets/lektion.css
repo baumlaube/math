@@ -131,7 +131,7 @@ summary{cursor:pointer;min-height:2.75rem;padding:.5rem 0}
 .zwischen p{margin:0;font-size:1.1rem;font-weight:600}.zwischen strong{display:block;font-size:1.5rem;line-height:1.2}
 .zwischen .wahl{display:flex;flex-wrap:nowrap;margin:0;justify-content:center;gap:.5rem}
 .zwischen .wahl button{margin:0;background:transparent;border:2px solid #fff;color:#fff}
-.zwischen #film-weiter{background:#fff;color:#1c1a17;flex-direction:row-reverse}
+.zwischen #film-weiter{scroll-margin-bottom:1rem;background:#fff;color:#1c1a17;flex-direction:row-reverse}
 .film .zwischen:not([hidden])~*{display:none!important}
 .mit-ecke{position:relative}
 /* X-Figur: Rechts im Bild steht der Baum, der Pfeil kommt in den freien Himmel */

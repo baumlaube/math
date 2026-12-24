@@ -19,7 +19,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/lektion.css?v=54e3ff1db2">
+<link rel="stylesheet" href="../assets/lektion.css?v=5670748256">
+<style>/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
+#huette-1.film .zwischen{position:static;background:#1c1a17}
+#huette-1.film .pfeil.nur-film,#huette-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#huette-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
+@media (min-width:52rem){#huette-1.film .rahmen{max-width:clamp(20rem,calc((100vh - 29rem) * 1.5),36rem);margin-inline:auto}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Formen und Räume","item":"https://mathe.herrseibert.de/formen/"},{"@type":"ListItem","position":3,"name":"X-Figur","item":"https://mathe.herrseibert.de/x-figur/"}]}</script>
 <!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Strahlensätze: X-Figur","alternateName":"Warum steht der Baum auf dem Kopf?","description":"Strahlensätze in der X-Figur verstehen: Dreh das kleine Dreieck und rechne wie immer. Mit Übungen, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/x-figur/","image":"https://mathe.herrseibert.de/assets/teilen/x-figur.jpg?v=99df7728","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT20M","about":{"@type":"Thing","name":"Strahlensätze: X-Figur"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 9 bis 10","typicalAgeRange":"14-16"}</script><!-- /suche -->
 </head>
@@ -36,11 +41,11 @@
 <h1>Warum steht das Bild vom Baum auf dem Kopf?</h1>
 <div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
 <svg id="h1" class="nur-stab" role="img" aria-label="Links eine dunkle Hütte mit einem kleinen Loch, rechts ein Baum. Vom Baum geht ein Strahl durch das Loch bis zur Rückwand."></svg>
-<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Der Kopfstand hilft nicht.<strong>Finde den Grund!</strong></p>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Blatt umdrehen hilft nicht.<strong>Warum steht der Baum auf dem Kopf?</strong></p>
 <div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
 <div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
 <p class="blase links nur-film" id="film-blase" role="status" hidden></p>
-<p class="kern nur-film">Die Hütte ist dunkel. Licht kommt nur durch ein kleines Loch.</p>
+<p class="kern nur-film">Die Hütte ist dunkel. Licht kommt nur durch ein kleines Loch. Professor Daumen will den Baum abmalen.</p>
 <p class="kern nur-stab" id="film-auftrag" tabindex="-1">Der rote Punkt rechts sitzt unten am Baum. Schieb ihn mit dem Regler bis zur Spitze. Wohin wandert der Punkt in der Hütte?</p>
 <label class="regler nur-stab"><span class="neben">Punkt am Baum</span><input type="range" id="punkt" min="0" max="6" step="0.25" value="0"></label>
 <p class="meldung nur-stab" id="punkt-text" role="status"></p>
@@ -196,8 +201,8 @@
 <footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
 <script src="../assets/kurs.js?v=737c4bae85"></script>
 <script src="../assets/figuren.js?v=b357c52ff3"></script>
-<script src="../assets/professor.js?v=0f0b8c5f64"></script>
+<script src="../assets/professor.js?v=ca979e7045"></script>
 <script src="../assets/bewegung.js?v=88708ae0c8"></script>
-<script src="../assets/x-figur.js?v=83e59dcfb4"></script>
+<script src="../assets/x-figur.js?v=ff87191605"></script>
 </body>
 </html>
