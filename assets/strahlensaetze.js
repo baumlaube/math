@@ -339,7 +339,7 @@ function ueben(versuch = 0) {
   const gefuehrt = nr < 3; nr++;
   const gleich = wie === "gleich" && fig && !irrwege("y", fig.a).some(f => Math.abs(f.wert - LOESUNG.y(fig.a)) < .11);
   if (!gleich) fig = { a: neueZahlen(art, stufe), dreh: wie === "dreh" ? wuerfel(DREHUNGEN) : 0, spiegel: wie === "dreh" && Math.random() < .5 };
-  const a = fig.a, z = n => zahl(n, 1), l = LOESUNG[art](a), kk = z(a.k) === zahl(a.k, 6) ? z(a.k) : `(${z(a.zc)} : ${z(a.za)})`;
+  fig.art = art; const a = fig.a, z = n => zahl(n, 1), l = LOESUNG[art](a), kk = z(a.k) === zahl(a.k, 6) ? z(a.k) : `(${z(a.zc)} : ${z(a.za)})`;
   const ganz = nr > 4 && art !== "ac" && Math.random() < .5; // ZC direkt gegeben statt AC
   const text = { ZA: z(a.za) }, gegeben = [["AB und CD sind parallel"], ["ZA", a.za]];
   if (art !== "ac") { text[ganz ? "ZC" : "AC"] = ganz ? z(a.zc) : z(a.ac); gegeben.push(ganz ? ["ZC", a.zc] : ["AC", a.ac]); }
@@ -389,6 +389,7 @@ function ueben(versuch = 0) {
     dann: () => { const w = $("ueb-gegeben"); w.insertAdjacentHTML("beforeend", `<br><strong>Richtig.</strong> Genauso ist CD ${kk}-mal so lang wie AB und ZD ${kk}-mal so lang wie ZB.`); lang(); $("a-ueben").querySelector("input").focus({ preventScroll: true }); } });
 }
 $("ueb-neu").onclick = () => { ueben(); $("s7").scrollIntoView({ block: "center" }); };
+window.pruefLoesung = () => { const { za, zb, zc, ab, cd } = fig.a, k = zc / za; return /^Zuerst/.test($("a-ueben").querySelector(".aufgabe>p").textContent) ? k : { x: ab * k, y: zb * k - zb, ab: cd / k, ac: za * cd / ab - za }[fig.art]; }; // für tools/pruefen.mjs, eigener Rechenweg
 
 /* ---------- 8 Erwisch ihn ---------- */
 const ZEILEN = [["Der Schatten vom Stab ist 3 : 2 = 1,5-mal so lang wie der Stab.", "Diese Zeile stimmt."],

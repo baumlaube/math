@@ -150,7 +150,7 @@ function bau(id, svg, { kasten, start = [], schritte, ok, offen = false, dann, r
         zeichne(K, vorher(i), [], 0, { dinge: [Pt(p, "?", nach, LI, { gross: 12 })] }); };
       const setz = q => { p = [Math.min(Math.max(q[0], tu.x[0]), tu.x[1]), Math.min(Math.max(q[1], tu.y[0]), tu.y[1])]; sag("", ""); zeig(); };
       d.onclick = ev => { const b = ev.target.closest("button"); if (b) setz([p[0] + +b.dataset.x, p[1] + +b.dataset.y]); }; svg.onclick = ev => setz(K.zurueck(stelle(ev)).map(Math.round)); zeig();
-      const b = document.createElement("button"); b.type = "button"; b.className = "haupt"; b.textContent = `Hier liegt ${tu.name}`; b.onclick = () => { if (p[0] === tu.ziel[0] && p[1] === tu.ziel[1]) { geschafftSchritt(); return abspielen(); } sag(tu.fehl(p) || tu.hilfe, "hinweis"); };
+      const b = document.createElement("button"); b.type = "button"; b.className = "haupt"; b.textContent = `Hier liegt ${tu.name}`; b.onclick = () => { if (weite(p, tu.ziel) < .01) { /* gedrehte Punkte haben Rundungsreste */ geschafftSchritt(); return abspielen(); } sag(tu.fehl(p) || tu.hilfe, "hinweis"); };
       reihe(b, hilfeKnopf((n, h) => { if (n > 1) { setz(tu.ziel); h.hidden = true; sag(`Dort liegt ${tu.name}. Drück auf den blauen Knopf.`, "hinweis"); } else sag(tu.hilfe, "hinweis"); })); },
     tipp(tu) { const liste = holen(tu.wo, w).map(z => ({ ...z })), da = []; treffer = liste; let daneben = 0;
       const winken = () => liste.filter(z => z.ok && !da.includes(z)).forEach(z => { z.e.classList.add("winkt"); z.e.setAttribute("stroke", LI); z.e.removeAttribute("stroke-dasharray"); });

@@ -1,9 +1,11 @@
 "use strict";
 /* Prüfung üben ohne Taschenrechner: Zweig wählen, acht gemischte Aufgaben, am Ende die wackligen mit Link zur Lektion.
    Aufgaben stehen in pruefung-ohne-rechner-typen.js. aufgabe() und lies() kommen aus kurs.js, starten() wird hier nicht gebraucht.
-   Gespeichert wird nichts. Nur das Ergebnis liegt in history.state, damit „Zurück“ aus einer Lektion wieder hierher führt. */
+   Gespeichert wird nichts. Nur das Ergebnis liegt in history.state, damit „Zurück“ aus einer Lektion wieder hierher führt.
+   Jede Aufgabe ist ein eigener Schritt im Verlauf ({ r: Runde, i: Stelle, t: Aufgabentypen, s: Ergebnisse bis dahin }).
+   „Zurück“ zeigt so die vorige Aufgabe mit denselben Zahlen, nach dem Neuladen mit neuen. Beim zweiten Mal zählt weiter der erste Versuch. */
 const ANZAHL = 8, ZWEIGE = { mittelschule: ["MS", "Mittelschule"], "realschule-2": ["R2", "Realschule, Gruppe II und III"], "realschule-1": ["R1", "Realschule, Gruppe I"] };
-let zweig = "", reihe = [], stelle = 0, ergebnis = [], vorige = [], gast = -1;
+let zweig = "", reihe = [], stelle = 0, ergebnis = [], vorige = [], gast = -1, nr = 0, runden = {}; // runden: Zahlen der Aufgaben, nur im Speicher
 
 const teil = id => { ["wahl", "runde", "ergebnis"].forEach(x => { $(x).hidden = x !== id; }); scrollTo(0, 0); const h = $(id).querySelector("h1,h2"); h.tabIndex = -1; h.focus({ preventScroll: true }); };
 const pfad = () => { $("pfad-hier").hidden = !zweig; $("pfad-hier").textContent = zweig ? ZWEIGE[zweig][1] : ""; };
@@ -27,9 +29,9 @@ function frisch(t) { let a, s, i = 0; do { a = t.f(ZWEIGE[zweig][0]); s = a.text
 /* Satz für unbekannte falsche Zahlen. Er verweist nur auf „Hilf mir“, solange es den Knopf noch gibt. */
 const SCHRITTE = "Das passt noch nicht. Rechne die Schritte auf deinem Blatt mit:";
 function stelleAufgabe() {
-  const t = reihe[stelle], a = frisch(t), ziel = $("a-runde"), dann = (versuche, stufe) => { ergebnis[stelle] = versuche || stufe ? 0 : 1; $("weg").hidden = true; const w = $("weiter"); w.hidden = false; w.lastChild.textContent = stelle < reihe.length - 1 ? "Nächste Aufgabe" : "Zum Ergebnis"; leisteZeigen(); inSicht(w);
+  const t = reihe[stelle], a = runden[nr].aufgaben[stelle] ??= frisch(t), ziel = $("a-runde"), dann = (versuche, stufe) => { ergebnis[stelle] ??= versuche || stufe ? 0 : 1; $("weg").hidden = true; const w = $("weiter"); w.hidden = false; w.lastChild.textContent = stelle < reihe.length - 1 ? "Nächste Aufgabe" : "Zum Ergebnis"; leisteZeigen(); inSicht(w);
     if (stelle === gast) profGast(ziel.querySelector(".antwort"), { gesicht: "freundlich" }); };
-  $("nr").textContent = `Aufgabe ${stelle + 1} von ${reihe.length}`; $("text").innerHTML = a.text || ""; $("text").hidden = !a.text; $("gross").innerHTML = a.gross || ""; $("gross").hidden = !a.gross; $("bild").innerHTML = a.bild || ""; $("bild").hidden = !a.bild; $("weiter").hidden = true; $("weg").hidden = false;
+  $("nr").textContent = `Aufgabe ${stelle + 1} von ${reihe.length}`; $("text").innerHTML = a.text || ""; $("text").hidden = !a.text; $("gross").innerHTML = a.gross || ""; $("gross").hidden = !a.gross; $("bild").innerHTML = a.bild || ""; $("bild").hidden = !a.bild; $("weiter").hidden = true; $("weg").hidden = false; $("weg").lastChild.textContent = ergebnis[stelle] === undefined ? "Überspringen" : "Weiter";
   const frage = a.frage + (a.hinweis ? ` <small>${a.hinweis}</small>` : "");
   let falsch = 0;
   if (a.antworten) waehlen(ziel, { ...a, frage, dann });
@@ -39,7 +41,8 @@ function stelleAufgabe() {
   leisteZeigen(); teil("runde");
 }
 function leisteZeigen() { $("balken").innerHTML = reihe.map((_, i) => `<i class="${i === stelle ? "hier" : i < stelle ? "war" : ""}"></i>`).join(""); }
-function weiter() { if (++stelle < reihe.length) return stelleAufgabe(); vorige = reihe; history.replaceState({ e: reihe.map((t, i) => [TEILA.TYPEN.indexOf(t), ergebnis[i]]) }, ""); zeigErgebnis(); }
+const platz = () => ({ r: nr, i: stelle, t: reihe.map(t => TEILA.TYPEN.indexOf(t)), s: [...ergebnis] });
+function weiter() { if (++stelle < reihe.length) { history.pushState(platz(), ""); return stelleAufgabe(); } vorige = reihe; history.pushState({ e: reihe.map((t, i) => [TEILA.TYPEN.indexOf(t), ergebnis[i]]) }, ""); zeigErgebnis(); }
 
 function zeigErgebnis() {
   const zeile = (t, link) => `<li><span data-symbol="${link ? "arrow-right" : "check"}"></span><span>${t.k}${link ? `<br><a href="../${t.l}/${t.st && "#" + t.st}">Zur Lektion „${t.n}“</a>` : ""}</span></li>`, da = reihe.map((t, i) => [t, ergebnis[i]]), sass = da.filter(x => x[1]).map(x => x[0]), wack = da.filter(x => !x[1]).map(x => x[0]);
@@ -47,18 +50,19 @@ function zeigErgebnis() {
   $("sass").hidden = !sass.length; $("sass-liste").innerHTML = sass.map(t => zeile(t)).join(""); $("wacklig").hidden = !wack.length; $("wacklig-liste").innerHTML = wack.map(t => zeile(t, true)).join("");
   $("nochmal").hidden = !wack.length; $("neu").classList.toggle("haupt", !wack.length); symboleSetzen($("ergebnis")); teil("ergebnis");
 }
-function beginne(r) { reihe = r; stelle = 0; ergebnis = []; gast = 2 + Math.floor(Math.random() * 4); profGast.da = 0; stelleAufgabe(); }
+function beginne(r) { reihe = r; stelle = 0; ergebnis = []; runden[nr = Date.now()] = { reihe, ergebnis, aufgaben: [] }; history.replaceState(platz(), ""); gast = 2 + Math.floor(Math.random() * 4); profGast.da = 0; stelleAufgabe(); }
 const neueRunde = () => beginne(TEILA.runde(ZWEIGE[zweig][0], ANZAHL, vorige.map(t => t.k)));
 
 /* Adresse: ohne # die Auswahl, #mittelschule usw. eine Runde */
 function lesen() {
   const z = location.hash.slice(1), e = history.state?.e;
   zweig = ZWEIGE[z] ? z : ""; pfad(); if (!zweig) return teil("wahl");
-  if (!e) { vorige = []; return neueRunde(); }
+  if (!e) { const { r, i, t, s } = history.state || {}; if (!t) { vorige = []; return neueRunde(); }
+    const runde = runden[r] ??= { reihe: t.map(x => TEILA.TYPEN[x]), ergebnis: s, aufgaben: [] }; nr = r; stelle = i; ({ reihe, ergebnis } = runde); return stelleAufgabe(); }
   reihe = e.map(x => TEILA.TYPEN[x[0]]); ergebnis = e.map(x => x[1]); vorige = reihe; zeigErgebnis();
 }
 document.querySelectorAll("#wahl [data-zweig]").forEach(b => { b.onclick = () => { history.pushState(null, "", "#" + b.dataset.zweig); lesen(); }; });
-$("weiter").onclick = weiter; $("weg").onclick = () => { ergebnis[stelle] = 0; weiter(); };
+$("weiter").onclick = weiter; $("weg").onclick = () => { ergebnis[stelle] ??= 0; weiter(); };
 $("neu").onclick = () => { history.pushState(null, "", "#" + zweig); neueRunde(); };
 $("nochmal").onclick = () => { const w = reihe.filter((_, i) => !ergebnis[i]); history.pushState(null, "", "#" + zweig); beginne(w); };
 document.querySelectorAll(".zur-wahl").forEach(b => { b.onclick = () => { history.pushState(null, "", location.pathname); lesen(); }; });

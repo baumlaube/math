@@ -183,6 +183,7 @@ function ueben(versuch = 0) {
     dann: () => { $("ueb-gegeben").insertAdjacentHTML("beforeend", `<br><strong>Richtig.</strong> Genauso ist CD ${kk}-mal so lang wie AB und ZD ${kk}-mal so lang wie ZB.`); lang(); $("a-ueben").querySelector("input").focus({ preventScroll: true }); } });
 }
 $("ueb-neu").onclick = () => { ueben(); $("s7").scrollIntoView({ block: "center" }); };
+window.pruefLoesung = () => { const { za, zb, zc, ab, cd } = fig.a, k = zc / za; return /^Zuerst/.test($("a-ueben").querySelector(".aufgabe>p").textContent) ? k : { x: ab * k, g: ab * k, y: zb * k, ab: cd / k, zc: za * cd / ab }[fig.art]; }; // für tools/pruefen.mjs, eigener Rechenweg
 
 /* ---------- 6 Erwisch ihn ---------- */
 for (const i of ["e1", "e2"]) xfigur($(i), { za: 2, zb: 2.5, ab: 3, k: 4, text: { ZA: "2", AC: "10", AB: "3", CD: "?" }, hoehe: 460 });
