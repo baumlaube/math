@@ -24,16 +24,11 @@ svg [role=button]{cursor:pointer}
 svg [role=button]:focus-visible{outline:none;stroke:var(--z);stroke-width:7}
 .auftrag{display:block;font-size:1.2rem}
 .blase small{display:block;font-size:.9rem;font-weight:400}
-/* Erste Seite: Die Tafel und „Überspringen“ stehen unter dem Bild, das Endbild bleibt frei */
-#krug-1 .zwischen{position:static;background:#1c1a17}
-#krug-1 .zwischen strong{margin:.2rem 0}
-#krug-1 .pfeil{top:24%;right:.4rem}
-#krug-1 .pfeil.nur-film,#krug-1 .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-/* Oben rechts hängt der Zettel, darum sitzen die Knöpfe links */
-#krug-1 .ecke{right:auto;left:.3rem}
 #film-blase,#blase-ende{width:100%}
 /* Der Wiederholknopf sitzt unten rechts, dort ist in allen Bildern Platz. */
-.seite:not(.film):not(#krug-1):not(#ende) .ecke{top:auto!important;bottom:.3rem}
+.seite:not(.film):not(#ende) .ecke{top:auto!important;bottom:.3rem}
+/* Nach dem Film: Unten im Bild stehen die Maße, darum liegen die Knöpfe unter dem Bild */
+#huette-1:not(.film) .ecke{position:static;margin:.6rem .3rem .3rem}
 @media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding:.3rem .25rem;font-size:.92rem}}
 
 #ende .ecke{left:.3rem!important;right:auto;top:.3rem!important}

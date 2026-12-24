@@ -146,65 +146,38 @@ function irrGemischt(G1, a, G2, b, op) {
   return l;
 }
 
-/* ---------- 1 Der Krug ---------- */
-/* 1 Liter ist in jedem Gefäß LIT hoch und GW breit. Darum darf man die Höhen vergleichen. */
-const LIT = 220, GW = 76, TISCH = 350, PX = 130, PS = 1.7, ORANGE = "#f39a2d", KIWI = "#7fae3c", MISCH = "#b9a436", ORT = { krug: 262, orange: 400, kiwi: 540 }, HAND = [236, 168];
-const HAELT = { ...PROFFIGUR.HALTUNG.steht, hand: "faust", gesicht: "peilt" };
-/* Unterarm und Oberarm so, dass die vordere Hand am Punkt p ist */
-const greift = p => { const d = [p[0] - PX - 10 * PS, p[1] - 424 + 86 * PS], w = Math.atan2(d[0], d[1]) / GRAD, l = Math.hypot(...d) / PS / 44; return { ...HAELT, arm: [w - 6, w + 6, l / Math.cos(6 * GRAD)] }; };
-function figurProf(add, x, y, s, haltung) { const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${y}) scale(${-s} ${s})` })); p.innerHTML = PROF; profHaltung(p, haltung); return p; }
-/* Teil vom Vieleck, das unter der Höhe y liegt */
-const unter = (ps, y) => ps.flatMap((p, i) => { const q = ps[(i + 1) % ps.length], a = p[1] >= y, b = q[1] >= y, s = a !== b ? [[p[0] + (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1]), y]] : []; return a ? [p, ...s] : s; });
-const inhalt = ps => Math.abs(ps.reduce((s, p, i) => { const q = ps[(i + 1) % ps.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
-/* Glas für cap Liter mit menge Liter darin. p: Mitte der linken Wand, w: gekippt in Grad. Es läuft aus, was beim Kippen nicht mehr hineinpasst. Gibt Rest und Ausguss zurück. */
-function glas(add, p, cap, menge, farbe, w = 0) {
-  const h = cap * LIT, c = Math.cos(w * GRAD), s = Math.sin(w * GRAD), D = ([x, y]) => [p[0] + x * c - y * s, p[1] + x * s + y * c], e = [[0, -h / 2], [GW, -h / 2], [GW, h / 2], [0, h / 2]].map(D), lippe = e[1]; let rest = menge;
-  if (w > 0) rest = Math.min(menge, inhalt(unter(e, Math.max(e[0][1], lippe[1]))) / GW / LIT);
-  add(vieleck(e, { fill: "#fff", "fill-opacity": .85 })); if (rest > .002) { let o = Math.min(...e.map(q => q[1])), u = Math.max(...e.map(q => q[1])); for (const _ of bis(24)) { const m = (o + u) / 2; if (inhalt(unter(e, m)) / GW / LIT > rest) o = m; else u = m; } add(vieleck(unter(e, u), { fill: farbe })); }
-  add(el("polyline", { points: punkte([e[0], e[3], e[2], e[1]]), fill: "none", stroke: "#4a5563", "stroke-width": 5, "stroke-linejoin": "round", "stroke-linecap": "round" })); return { rest, lippe };
+/* ---------- 1 Die Hütte ---------- */
+/* 1 Meter ist im Bild 150 Einheiten mal Maßstab k. Darum darf man die Längen vergleichen: Dackel 75, Katze 50, Hütte 60. */
+const METER = 150, OR = "#c65d00", GR = "#2f7d32", BL = "#1259a8", LL = "#8a1660", DUNKEL = "#24221f";
+const DACKEL = '<path d="M70-19Q75-26 73-36" fill="none" stroke="#9a5a2b" stroke-width="5"/><path d="M28-10V-2M68-10V-2" stroke="#7a4520" stroke-width="6"/><path d="M22-10V-2M62-10V-2" stroke="#9a5a2b" stroke-width="6"/><path d="M20-25Q45-28 68-25Q75-23 75-15Q74-7 66-7H24Q16-8 16-16Z" fill="#b06a33"/><path d="M0-27Q2-32 10-33Q14-41 23-39Q31-36 29-26Q27-17 18-18Q12-22 4-22Q0-23 0-27Z" fill="#b06a33"/><path d="M20-38Q31-36 31-24Q29-15 23-18Q18-26 20-38Z" fill="#7a4520"/><circle cx="2.5" cy="-28.5" r="2.8" fill="#1d1a19"/><circle cx="13" cy="-32" r="1.8" fill="#1d1a19"/><path d="M22-19Q26-14 25-9" fill="none" stroke="#e8730c" stroke-width="4"/>';
+const KATZE = '<path d="M46-18Q51-25 47-37Q45-43 48-45" fill="none" stroke="#8d8f97" stroke-width="5"/><path d="M22-10V-2M45-10V-2" stroke="#6d6f78" stroke-width="5"/><path d="M17-10V-2M40-10V-2" stroke="#8d8f97" stroke-width="5"/><path d="M14-24Q30-27 44-24Q50-21 50-15Q49-7 43-7H18Q12-8 12-15Z" fill="#a3a5ae"/><path d="M3-38L5-45L10-40H15L20-45L22-37Q24-24 12-23Q0-24 3-38Z" fill="#a3a5ae"/><circle cx="8" cy="-33" r="1.8" fill="#1d1a19"/><circle cx="16" cy="-33" r="1.8" fill="#1d1a19"/><path d="M10-28.5L12-27L14-28.5" fill="none" stroke="#1d1a19" stroke-width="1.2"/><path d="M16-22Q20-17 18-11" fill="none" stroke="#3f9d46" stroke-width="4"/>';
+const tier = (add, x, y, k, bild) => { const g = add(el("g", { transform: `translate(${x} ${y}) scale(${k})`, "stroke-linecap": "round", "stroke-linejoin": "round" })); g.innerHTML = bild; return g; };
+/* Hütte: b Meter lang, h hoch, linke untere Ecke x, y. offen: man sieht hinein */
+function huette(add, x, y, k, b, h, offen = false) {
+  const w = b * METER * k, d = h * .32, s = Math.min(24, w * .15), rand = { stroke: DUNKEL, "stroke-width": 3 };
+  add(rechteck(x, y - h + d, w, h - d, { fill: offen ? "#f7e6c4" : "#e3b26c", ...rand }));
+  if (!offen) for (let q = 12 * k; q < w - 4; q += 12 * k) add(linie([x + q, y - h + d], [x + q, y], { stroke: "#b98744", "stroke-width": 2 }));
+  add(vieleck([[x - 4, y - h + d], [x + s, y - h], [x + w - s, y - h], [x + w + 4, y - h + d]], { fill: "#3f7fc4", ...rand }));
 }
-/* o, k: { p, w, menge } für Orangensaft und Kiwisaft. krug: { cap, hoch: wie weit er noch in der Luft ist, o, k: Inhalt }. see: Liter daneben, laeuft: es läuft gerade über. zettel: Brüche auf dem Zettel */
-const AUFTISCH = (x, cap) => [x, TISCH - 3 - cap * LIT / 2];
-function kueche(svg, { prof = "steht", o = {}, k = {}, krug = { cap: .4 }, see = 0, laeuft = false, zettel = [[1, 2], "+", [1, 3], "=", [2, 5]], zehntel = 0, seeText = null, schild = true, falsch = false }) {
-  const add = leer(svg, 440); add(rechteck(0, 0, 720, 440, { fill: "#fbf1dc" })); add(rechteck(0, 392, 720, 48, { fill: "#d9c3a0" }));
-  if (zettel) { add(vieleck([[352, 14], [706, 10], [708, 122], [354, 126]], { fill: "#fff", stroke: "#b9b2a6", "stroke-width": 3 })); add(scheibe(374, 30, 8, { fill: "#c22a22" })); rechnung(add, [530, 72], zettel, 36); if (falsch) { add(rechteck(552, 134, 152, 42, { rx: 8, fill: "#b3261e" })); const w = add(schrift([628, 156], "✗ falsch")); w.style.fill = "#fff"; w.style.stroke = "none"; w.style.fontWeight = "700"; w.style.fontSize = "30px"; } }
-  if (see > 0) { const r = 40 + 190 * see; add(el("ellipse", { cx: 132, cy: 424, rx: Math.min(r, 128), ry: 5 + 20 * see, fill: ORANGE })); if (see > .12) add(el("ellipse", { cx: 146, cy: 425, rx: Math.min(r * .62, 80), ry: 3 + 12 * see, fill: MISCH })); }
-  if (profAn) figurProf(add, PX, 424, PS, prof);
-  add(rechteck(204, TISCH, 516, 90, { fill: "#c98f56" })); add(rechteck(196, TISCH, 524, 12, { rx: 4, fill: "#9a6534" }));
-  const ko = krug.o || 0, kk = krug.k || 0, hoch = krug.hoch || 0, x = ORT.krug, h = krug.cap * LIT, y = TISCH - 3 - h - hoch, strahl = [];
-  if (hoch < 500) { add(rechteck(x, y, GW, h, { fill: "#fff", "fill-opacity": .85 })); if (ko + kk > 0) { const f = { x, y: y + h - (ko + kk) * LIT, width: GW, height: (ko + kk) * LIT }; add(el("rect", { ...f, fill: ORANGE })); if (kk) add(el("rect", { ...f, fill: MISCH, opacity: Math.min(1, kk / (ko + kk) / .4) })); }
-    add(el("path", { d: `M${x + GW} ${y + 16}q30 2 28 ${h * .3}t-28 ${h * .34}`, fill: "none", stroke: "#2f6f8f", "stroke-width": 8 })); add(el("path", { d: `M${x} ${y}V${y + h}H${x + GW}V${y}`, fill: "none", stroke: "#2f6f8f", "stroke-width": 6, "stroke-linejoin": "round", "stroke-linecap": "round" })); }
-  if (see > 0) { const f = kk ? MISCH : ORANGE; if (laeuft) for (const q of [x - 7, x + GW]) add(rechteck(q, y - 4, 7, h + 4, { fill: f, rx: 3 })); add(rechteck(196, TISCH - 5, Math.min(150 + 120 * see, 200), 8, { rx: 4, fill: ORANGE })); add(rechteck(190, TISCH - 4, laeuft ? 11 : 6, 72, { rx: 4, fill: f })); }
-  const A = { p: AUFTISCH(ORT.orange, .5), w: 0, menge: .5, ...o }, B = { p: AUFTISCH(ORT.kiwi, 1 / 3), w: 0, menge: 1 / 3, ...k }, g1 = glas(add, A.p, .5, A.menge, ORANGE, A.w), g2 = glas(add, B.p, 1 / 3, B.menge, KIWI, B.w);
-  for (const [g, m, f] of [[g1, A, ORANGE], [g2, B, KIWI]]) if (m.fliesst) { const u = y + h - Math.min(krug.cap, ko + kk) * LIT; add(el("path", { d: `M${g.lippe[0] - 4} ${g.lippe[1]}Q${g.lippe[0] + 9} ${g.lippe[1] + 8} ${g.lippe[0] + 9} ${u}`, fill: "none", stroke: f, "stroke-width": 10, "stroke-linecap": "round" })); }
-  if (zehntel) for (const [q, cap, n] of [[x, .4, 4], [ORT.orange, .5, 5]]) { for (const i of bis(n)) { const yy = TISCH - 3 - (i + 1) * LIT / 10; add(linie([q, yy], [q + GW * zehntel, yy], { stroke: NEN, "stroke-width": 3 })); if (zehntel === 1) { const e = add(schrift([q + GW / 2, yy + 12], String(i + 1), "t-gross")); e.style.fontSize = "20px"; } } }
-  if (schild) for (const [q, z, n, da] of [[x, ...(krug.cap === 1 ? ["", ""] : [2, 5]), hoch < 5], [ORT.orange, 1, 2, true], [ORT.kiwi, 1, 3, true]]) if (da) { if (z) zBruch(add, [q + 4, 401], z, n, { g: 30 }); const e = add(schrift([q + (z ? 24 : -8), 401], z ? "Liter" : "1 Liter", "", "start")); e.style.fontSize = "28px"; }
-  if (seeText) { const e = add(schrift([36, 372], seeText, "t-z")); e.style.fontSize = "60px"; }
-  return { g1, g2 };
+/* Länge mit Strich an beiden Enden, darunter der Bruch oder „? m“ */
+function laenge(add, x, w, y, wert, f, g = 32) {
+  const a = { stroke: f, "stroke-width": 5 }; add(linie([x + 3, y], [x + w - 3, y], a)); for (const q of [x + 3, x + w - 3]) add(linie([q, y - 10], [q, y + 10], a));
+  const m = x + w / 2, text = (q, t, anker, px) => { const e = add(schrift([q, y + 46], t, "", anker)); e.style.fontSize = px + "px"; e.style.fill = f; e.style.stroke = "none"; e.style.fontWeight = "700"; };
+  if (wert === "?") return text(m, "? m", "middle", 44);
+  const br = zBruch(add, [m - 16, y + 46], ...wert, { g, farbig: false }); br.querySelectorAll("text").forEach(e => { e.style.fill = f; e.style.stroke = "none"; e.style.fontWeight = "700"; }); br.querySelector("line,path,polyline")?.setAttribute("stroke", f); text(m + 8 + String(wert[1]).length * g * .3, "m", "start", 30);
 }
-const NACHHER = { prof: "verlegen", o: { menge: 0 }, k: { menge: 0 }, krug: { cap: .4, o: .24, k: .16 }, see: 5 / 6 - .4 };
-const spricht = (blase, t) => { blase.innerHTML = `<small>Professor Daumen:</small> ${br(t)}`; blase.hidden = false; };
-async function szeneKrug(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="An der Wand hängt ein Zettel: ein Halb plus ein Drittel gleich zwei Fünftel. Professor Daumen stellt einen Krug für zwei Fünftel Liter auf den Tisch. Er gießt den halben Liter Orangensaft hinein, der Krug läuft schon über. Er gießt auch noch den Kiwisaft dazu. Der Saft läuft über den Tisch auf seine Schuhe."></svg>';
-  const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), W = u => u * u * (3 - 2 * u);
-  if (ruhig) { kueche(svg, NACHHER); sag("„Der Zettel ist trocken geblieben.“"); return fertig(); }
-  kueche(svg, { krug: { cap: .4, hoch: 999 } }); sag("„1/2 Liter und 1/3 Liter. Das sind 2/5 Liter.“"); await warte(1500); if (alt()) return;
-  sag("„Dann reicht dieser Krug.“"); await lauf(450, u => kueche(svg, { krug: { cap: .4, hoch: 300 * (1 - u * u) } })); await warte(450); if (alt()) return;
-  const krugMit = (p, erst) => { const voll = Math.min(p, .4), k = erst ? 0 : Math.min(.16, (p - .5) * .6); return { cap: .4, o: voll - k, k }; };
-  const giesst = async (was, cap, erst) => { const a = AUFTISCH(ORT[was], cap), schluessel = erst ? "o" : "k", anderes = erst ? {} : { o: { menge: 0 } }, vor = erst ? 0 : .5, see = p => Math.max(0, p - .4), hat = r => vor + cap - r;
-    const mal = (m, prof, p, laeuft = false) => kueche(svg, { prof, ...anderes, [schluessel]: m, krug: krugMit(p, erst), see: see(p), laeuft });
-    await lauf(400, u => { const v = W(u), p = [mix(a[0], HAND[0], v), mix(a[1], HAND[1], v) - 60 * Math.sin(v * Math.PI)]; mal({ p }, v > .45 ? greift(p) : HAELT, vor); }); if (alt()) return;
-    await lauf(900, u => { const w = 95 * u, prob = glas(() => 0, HAND, cap, cap, "", w).rest, p = hat(prob); mal({ p: HAND, w, fliesst: prob < cap - .002 && prob > .004 }, greift(HAND), p, p > .4 && prob > .004); }); if (alt()) return;
-    await lauf(250, u => { const v = W(u), p = [mix(HAND[0], a[0], v), mix(HAND[1], a[1], v)]; mal({ p, w: 95 * (1 - v), menge: 0 }, v < .3 ? greift(p) : HAELT, vor + cap); }); };
-  await giesst("orange", .5, true); if (alt()) return; sag("„Komisch. Auf dem Zettel passt es.“"); await warte(700); if (alt()) return;
-  await giesst("kiwi", 1 / 3, false); if (alt()) return; kueche(svg, { ...NACHHER, prof: "erschrickt" }); blase.hidden = true; await warte(400); if (alt()) return;
-  kueche(svg, NACHHER); sag("„Der Zettel ist trocken geblieben.“"); await warte(700); if (!alt()) fertig();
+/* Hütte und Tiere stehen nebeneinander. t: nach der Aufgabe kommt ein Meterband dazu, an dem beide Tiere gemessen werden */
+function hof(t = null) {
+  const add = leer($("k1"), t === null ? 300 : 410), k = 3.1, y = 196, M = METER * k, H = 14, D = 224; add(rechteck(0, y - 6, 720, 14, { fill: "#d9c3a0" }));
+  huette(add, H, y, k, .4, 164); tier(add, D, y, k, DACKEL); tier(add, D + M / 2, y, k, KATZE);
+  laenge(add, H, M * .4, 222, [2, 5], BL); laenge(add, D, M / 2, 222, [1, 2], OR); laenge(add, D + M / 2, M / 3, 222, [1, 3], GR); if (t === null) return;
+  const u = weich(t, 200, 900), v = weich(t, 1300, 500); add(rechteck(D, 316, M * u, 34, { fill: "#f6df8a", stroke: DUNKEL, "stroke-width": 3 })); if (u < 1) return;
+  for (const [q, s] of [[0, "0 m"], [.5, [1, 2]], [1, "1 m"]]) { add(linie([D + M * q, 316], [D + M * q, 350], { stroke: DUNKEL, "stroke-width": 4 })); if (Array.isArray(s)) { zBruch(add, [D + M * q - 12, 380], ...s, { g: 24, farbig: false }); add(schrift([D + M * q + 4, 380], "m", "", "start")).style.fontSize = "24px"; } else { const e = add(schrift([D + M * q - (q ? 12 : -14), 374], s)); e.style.fontSize = "24px"; } }
+  if (v) add(linie([D + M * 5 / 6, 306], [D + M * 5 / 6, 306 + 44 * v], { stroke: LL, "stroke-width": 7, "stroke-dasharray": "10 6" }));
 }
-const zehntelBild = t => kueche($("k1"), { ...NACHHER, o: { menge: .5 * weich(t, 200, 700) }, krug: { cap: .4, o: .4 }, zehntel: weich(t, 1000, 600), falsch: t > 1600 });
-kueche($("k1"), NACHHER); beimZeigen["krug-1"] = einmal(filmBuehne($("krug-1"), szeneKrug));
-wahl($("a-k1"), { frage: "Schau nur auf den Orangensaft und den Krug. Was ist mehr?", antworten: [["1/2 Liter", true, "1/2 = 5/10 und 2/5 = 4/10. Schon der Orangensaft allein ist zu viel für den Krug, und der Kiwisaft kommt noch dazu. Also kann 1/2 + 1/3 nicht 2/5 sein. Wie du richtig rechnest, lernst du jetzt."], ["2/5 Liter", false, "2 und 5 sind die größeren Zahlen, das stimmt. Vergleiche aber im Bild: Welches Gefäß ist höher, das Glas für 1/2 Liter oder der Krug?"], ["Beides ist gleich viel.", false, "Vergleiche im Bild die Höhe vom Glas für 1/2 Liter und vom Krug. Beide sind gleich breit."]], dann: () => spiel($("k1"), 1700, zehntelBild) });
-$("prof-aus").addEventListener("click", () => setTimeout(() => { if (!$("a-k1").querySelector(".geloest")) kueche($("k1"), NACHHER); else zehntelBild(1700); if (!$("a-z1").querySelector(".geloest")) kueche($("z1"), $("a-z1").textContent.includes("Schritt 2") ? FRAGE2 : FRAGE1); }));
+const FILMTEXT = "Auf einer Werkbank stehen ein Dackel und eine Katze hintereinander. Der Dackel ist ein halber Meter lang, die Katze ein Drittel Meter. Professor Daumen fragt sich, wie lang eine Hütte für beide sein muss. Er denkt: 1 plus 1 gleich 2 und 2 plus 3 gleich 5, also zwei fünftel Meter. Er stellt eine Hütte hin, die zwei fünftel Meter lang ist. Der Dackel läuft hinein und schaut vorn schon heraus. Der Professor schiebt auch noch die Katze hinterher. Da heben die beiden die Hütte hoch und laufen fröhlich mit ihr davon. Eine Karte zeigt: Schon der Dackel allein ist länger als die Hütte. Zwei fünftel Meter ist falsch. Am Schluss stehen Dackel, Katze und Hütte wieder da. Die Frage ist noch offen.";
+hof(); beimZeigen["huette-1"] = einmal(filmBuehne($("huette-1"), szeneFilm("brueche-plus-1", FILMTEXT)));
+wahl($("a-k1"), { frage: "Wie lang sind Dackel und Katze hintereinander?", antworten: [["kürzer als 1/2 m", false, "Der Dackel allein ist schon 1/2 m lang. Die Katze kommt noch dazu."], ["zwischen 1/2 m und 1 m", true, "Der Dackel allein ist 1/2 m lang, die Katze kommt noch dazu. Für 1 m müsste auch die Katze 1/2 m lang sein. Sie ist aber kürzer. Also kann 1/2 + 1/3 nicht 2/5 sein, denn 2/5 ist kleiner als 1/2. Wie du richtig rechnest, lernst du jetzt."], ["länger als 1 m", false, "1 m sind zwei halbe Meter. Der Dackel ist 1/2 m lang. Ist die Katze auch 1/2 m lang?"]], dann: () => spiel($("k1"), 1900, hof) });
 
 /* ---------- 2 Gleiche Teile ---------- */
 const g1 = summeIn("g1", { a: [2, 7], b: [3, 7] });
@@ -241,7 +214,7 @@ $("c2-pruefen").onclick = () => { if (bankZu) return; const m = $("c2-text"), sa
 const c3 = summeIn("c3", { a: [1, 2], b: [1, 3] });
 schritte($("a-c3"), [{ frage: "Wie viele Sechstel sind 1/2?", einheit: "Sechstel", von: 6, wert: 3, sonst: "Mal wie viel wird aus der 2 die 6? Nimm oben mal dieselbe Zahl.", fehler: [{ wert: 1, text: "Unten nimmst du mal 3. Oben musst du auch mal 3 nehmen." }, { wert: 5, text: "Du hast oben und unten 4 dazugezählt. Beim Erweitern nimmst du mal." }, { wert: 2, text: "2 Sechstel sind 1/3. Hier ist 1/2 gefragt." }], hilfen: ["2 · 3 = 6. Oben also auch mal 3.", "1 · 3 = 3. Also 1/2 = 3/6."], nach: () => c3(0, 1000) },
   { frage: "Wie viele Sechstel sind 1/3?", einheit: "Sechstel", von: 6, wert: 2, sonst: "Mal wie viel wird aus der 3 die 6? Nimm oben mal dieselbe Zahl.", fehler: [{ wert: 1, text: "Unten nimmst du mal 2. Oben musst du auch mal 2 nehmen." }, { wert: 4, text: "Du hast oben und unten 3 dazugezählt. Beim Erweitern nimmst du mal." }, { wert: 3, text: "3 Sechstel sind 1/2. Hier ist 1/3 gefragt." }], hilfen: ["3 · 2 = 6. Oben also auch mal 2.", "1 · 2 = 2. Also 1/3 = 2/6."], nach: () => c3(1000, 1800) },
-  { frage: "Du hast 3/6 und 2/6. Wie viel ist das zusammen?", z: 5, n: 6, sonst: "Jetzt sind alle Teile Sechstel. Zähl nur, wie viele es sind.", fehler: [["2/5", "So hat der Professor gerechnet, und der Krug lief über. Rechne mit 3/6 und 2/6."], ["5/12", "5 Teile stimmt. Es sind aber immer noch Sechstel. Der Nenner bleibt."], ...irrwege([1, 2], [1, 3])], hilfen: ["3 Sechstel und noch 2 Sechstel.", "3/6 + 2/6 = 5/6."], ok: "3/6 + 2/6 = 5/6. Der Professor hat Halbe und Drittel zusammengezählt, als wären sie gleich groß. Darum war 2/5 falsch.", dann: () => c3(1800, 3600) }]);
+  { frage: "Du hast 3/6 und 2/6. Wie viel ist das zusammen?", z: 5, n: 6, sonst: "Jetzt sind alle Teile Sechstel. Zähl nur, wie viele es sind.", fehler: [["2/5", "So hat der Professor gerechnet, und die Hütte war zu kurz. Rechne mit 3/6 und 2/6."], ["5/12", "5 Teile stimmt. Es sind aber immer noch Sechstel. Der Nenner bleibt."], ...irrwege([1, 2], [1, 3])], hilfen: ["3 Sechstel und noch 2 Sechstel.", "3/6 + 2/6 = 5/6."], ok: "3/6 + 2/6 = 5/6. Der Professor hat Halbe und Drittel zusammengezählt, als wären sie gleich groß. Darum war 2/5 falsch.", dann: () => c3(1800, 3600) }]);
 
 const LEA = { a: [2, 3], b: [1, 4], lea: true }; summe($("c4"), LEA);
 wahl($("a-c4"), { frage: "Lea hat geschrieben: 2/3 = 2/12 und 1/4 = 1/12. Was ist falsch?", antworten: [["Der Nenner 12 passt nicht.", false, "12 steht in der Dreierreihe und in der Viererreihe. Der Nenner passt. Schau auf die Zähler."], ["Sie hat die Zähler nicht mitgeändert.", true, "Aus der 3 wird 12 mit mal 4, also wird auch aus der 2 oben eine 8: 2/3 = 8/12. Genauso ist 1/4 = 3/12. Zusammen sind das 11/12."], ["Sie muss auch die Nenner zusammenzählen.", false, "Der Nenner sagt, wie groß die Teile sind. Zwölftel bleiben Zwölftel. Schau, ob 2/12 wirklich gleich viel ist wie 2/3."]], dann: () => danach("c4", 3700, t => summe($("c4"), { ...LEA, lea: false }, t)) });
@@ -421,15 +394,19 @@ $("zeilen").querySelectorAll("button").forEach(b => { b.addEventListener("click"
 new MutationObserver(() => { const m = $("zeilen-text"); if (m.className.includes("hinweis") && /\d\/\d/.test(m.textContent)) m.innerHTML = br(m.textContent); }).observe($("zeilen-text"), { childList: true });
 bruchfeld($("a-h2"), { frage: "Wie viel Meter Seil bleiben wirklich übrig? Links die Ganzen, rechts der Bruch.", g: 2, z: 2, n: 4, gemischt: true, einheit: "m", sonst: "Wechsle 1 Ganzes in 4 Viertel. Dann sind vorne nur noch 3 Ganze.", fehler: [["3_2/4", "Das hat auch der Professor. Wenn du 1 Ganzes wechselst, sind vorne nur noch 3 Ganze da."], ...irrGemischt(4, [1, 4], 1, [3, 4], -1)], hilfen: ["Wechsle 1 Ganzes: 4_1/4 = 3_5/4.", "3 − 1 = 2 und 5/4 − 3/4 = 2/4.", "Es bleiben 2_2/4 m, gekürzt 2_1/2 m."], ok: "4_1/4 = 3_5/4. Dann ist 3 − 1 = 2 und 5/4 − 3/4 = 2/4. Der Rest ist 2_2/4 m = 2_1/2 m lang.", dann: () => danach("h2", 2000, t => seil("h2", { ab: weich(t, 200, 700), u: weich(t, 1000, 500), rest: t > 1600 ? [2, 1, 2] : null })) });
 
-/* ---------- 9 Der Saft ---------- */
-const FRAGE1 = { ...NACHHER, zettel: [[1, 2], "+", [1, 3], "=", ["?", "?"]] }, FRAGE2 = { ...NACHHER, zettel: [[1, 2], "+", [1, 3], "=", [5, 6]], seeText: "?" }; kueche($("z1"), FRAGE1);
-/* Zum Schluss nimmt er einen Krug für 1 Liter */
-function passt(t) {
-  const hoch = 300 * (1 - weich(t, 1500, 700)), weg = weich(t, 700, 600), p = weich(t, 2500, 1100) * .5, q = weich(t, 3800, 900) / 3, gross = t >= 1500; if (t >= 4900 && profAn && $("blase-ende").hidden) (spricht($("blase-ende"), "„Diesmal passt alles hinein. Und die 13/30? Darin stehe ich.“"), inSicht($("blase-ende")));
-  const neu = { o: { menge: t < 1500 ? .5 * weg : .5 - p }, k: { menge: t < 1500 ? weg / 3 : 1 / 3 - q } };
-  kueche($("z1"), { ...NACHHER, ...neu, prof: t >= 4900 ? "stolz" : "verlegen", krug: gross ? { cap: 1, hoch, o: p, k: q } : { ...NACHHER.krug, hoch: 700 * weg }, zettel: t < 1500 ? [[5, 6], "−", [2, 5], "=", [13, 30]] : [[1, 2], "+", [1, 3], "=", [5, 6]] });
+/* ---------- 9 Die Hütte ---------- */
+/* Beide Tiere stehen in der Hütte. Sie ist nur 2/5 m lang, der Rest fehlt und ist gestrichelt. schritt 1: Länge von beiden gesucht, 2: fehlendes Stück gesucht. t: das Stück wird angebaut */
+function schlusshof(schritt, t = null) {
+  const add = leer($("z1"), 440), k = 4.4, y = 226, M = METER * k, X = 84, L = M * 5 / 6, u = t === null ? 0 : weich(t, 300, 1100);
+  add(rechteck(0, y - 6, 720, 14, { fill: "#d9c3a0" })); huette(add, X, y, k, .4 + 13 / 30 * u, 214, true);
+  if (u < 1) add(vieleck([[X + M * (.4 + 13 / 30 * u) + 6, y - 146], [X + L, y - 146], [X + L, y], [X + M * (.4 + 13 / 30 * u) + 6, y]], { fill: "none", stroke: LL, "stroke-width": 4, "stroke-dasharray": "12 9" }));
+  tier(add, X, y, k * .985, DACKEL); tier(add, X + M / 2, y, k * .985, KATZE);
+  if (schritt === 1) { laenge(add, X, M / 2, 256, [1, 2], OR); laenge(add, X + M / 2, M / 3, 256, [1, 3], GR); laenge(add, X, L, 356, "?", LL); }
+  else { laenge(add, X, M * .4, 256, [2, 5], BL); laenge(add, X + M * .4, L - M * .4, 256, u === 1 ? [13, 30] : "?", LL); laenge(add, X, L, 356, [5, 6], DUNKEL); }
 }
-schritte($("a-z1"), [{ frage: "Wie viel Liter Saft hat er insgesamt eingegossen? Rechne 1/2 + 1/3.", z: 5, n: 6, einheit: "Liter", sonst: "Such eine Zahl, die in der Zweierreihe und in der Dreierreihe steht.", fehler: [["2/5", "Das steht auch auf dem Zettel vom Professor. So viel passt in den Krug, aber der ist übergelaufen."], ...irrwege([1, 2], [1, 3])], hilfen: ["Gemeinsamer Nenner: 6.", "1/2 = 3/6 und 1/3 = 2/6.", "3/6 + 2/6 = 5/6."], ok: "", nach: () => kueche($("z1"), FRAGE2) },
-  { frage: "Er hat 5/6 Liter eingegossen. 2/5 Liter sind noch im Krug. Wie viel Liter sind danebengelaufen?", z: 13, n: 30, einheit: "Liter", sonst: "Zieh vom ganzen Saft ab, was noch im Krug ist. Such dafür eine Zahl, die in der Sechserreihe und in der Fünferreihe steht.", fehler: [["3/1", "3/1 sind 3 Liter. So viel Saft gab es gar nicht. Mach zuerst die Nenner gleich, dann zieh nur die Zähler ab."], ...irrwege([5, 6], [2, 5], -1).map(([q, t]) => [q, t.replace("Hier steht ein Minus.", "Danebengelaufen ist aber weniger, als er eingegossen hat.").replace("Das ist das Stück, das du wegnimmst. Gefragt ist, was übrig bleibt.", "So viel ist noch im Krug. Gefragt ist, was danebengelaufen ist.").replace(/^Das ist erst der eine Bruch\..*/, "So viel hat er insgesamt eingegossen. Ein Teil davon ist noch im Krug.")])], hilfen: ["Rechne 5/6 − 2/5. Gemeinsamer Nenner: 30.", "5/6 = 25/30 und 2/5 = 12/30.", "25/30 − 12/30 = 13/30."], ok: "5/6 = 25/30 und 2/5 = 12/30. 25/30 − 12/30 = 13/30. Fast ein halber Liter ist danebengelaufen. Ein Krug für 1 Liter reicht: 5/6 sind weniger als 1.",
-    dann: () => { $("ende-merke").hidden = false; danach("z1", 5100, passt); } }]);
+schlusshof(1);
+const fertigeHuette = t => { schlusshof(2, t); if (t >= 1700 && profAn && $("blase-ende").hidden) { $("blase-ende").innerHTML = "<small>Professor Daumen:</small> „Jetzt passen beide hinein. Mein Hammer liegt leider auch noch drin.“"; $("blase-ende").hidden = false; inSicht($("blase-ende")); } };
+schritte($("a-z1"), [{ frage: "Wie viel Meter lang sind beide Tiere zusammen? Rechne 1/2 + 1/3.", z: 5, n: 6, einheit: "m", sonst: "Such eine Zahl, die in der Zweierreihe und in der Dreierreihe steht.", fehler: [["2/5", "Das hat auch der Professor gerechnet. So lang ist nur seine Hütte, und sie ist zu kurz."], ...irrwege([1, 2], [1, 3])], hilfen: ["Gemeinsamer Nenner: 6.", "1/2 = 3/6 und 1/3 = 2/6.", "3/6 + 2/6 = 5/6."], ok: "", nach: () => schlusshof(2) },
+  { frage: "Beide Tiere sind zusammen 5/6 m lang. Die Hütte ist nur 2/5 m lang. Wie viel Meter Hütte fehlen?", z: 13, n: 30, einheit: "m", sonst: "Zieh von der ganzen Länge ab, was schon gebaut ist. Such dafür eine Zahl, die in der Sechserreihe und in der Fünferreihe steht.", fehler: [["3/1", "3/1 m sind 3 m. So lang sind beide Tiere zusammen nicht. Mach zuerst die Nenner gleich, dann zieh nur die Zähler ab."], ...irrwege([5, 6], [2, 5], -1).map(([q, t]) => [q, t.replace("Hier steht ein Minus.", "Das fehlende Stück ist aber kürzer als beide Tiere zusammen.").replace("Das ist das Stück, das du wegnimmst. Gefragt ist, was übrig bleibt.", "So lang ist die Hütte schon. Gefragt ist, was noch fehlt.").replace(/^Das ist erst der eine Bruch\..*/, "So lang sind beide Tiere zusammen. Ein Teil davon ist schon gebaut.")])], hilfen: ["Rechne 5/6 − 2/5. Gemeinsamer Nenner: 30.", "5/6 = 25/30 und 2/5 = 12/30.", "25/30 − 12/30 = 13/30."], ok: "5/6 = 25/30 und 2/5 = 12/30. 25/30 − 12/30 = 13/30. Es hat also mehr als die Hälfte der Hütte gefehlt.",
+    dann: () => { $("ende-merke").hidden = false; danach("z1", 1900, fertigeHuette); } }]);
 starten();
