@@ -9,9 +9,6 @@
 svg.hell{background:#fff}
 .blase small{display:block;font-size:.9rem;font-weight:400}
 @media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding-inline:.3rem;font-size:.92rem}}
-/* Film: Knöpfe oben am Rand, die Tafel danach steht unter dem Bild. Das Schlussbild ist der Witz und bleibt frei. */
-.filmecke{position:absolute;top:.3rem;right:.3rem;display:flex;gap:.3rem;z-index:1}
-#zaun-1 .zwischen{position:static}
 .stueck{cursor:pointer;outline-offset:4px}
 .ohne-prof .prof{display:none}
 /* Zaun oder Rasen: je Zeile ein kleines Bild und zwei Knöpfe */
@@ -27,9 +24,3 @@ svg.hell{background:#fff}
 .heft-zwei h3{margin-top:.6em}
 /* Was nach der Lösung darunter steht, schiebt sich beim Rollen über das klebende Bild */
 #ende-merke,#l-heft,.nachher{position:relative;z-index:3;background:var(--bg)}
-/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
-#zaun-1.film .zwischen{position:static;background:#1c1a17}
-#zaun-1.film .pfeil.nur-film,#zaun-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#zaun-1.film .filmecke{top:auto;right:auto;bottom:.4rem;left:.4rem;padding:0}
-#zaun-1 #film-blase{min-width:14rem}
-@media (min-width:52rem){#zaun-1.film .rahmen{max-width:clamp(22rem,calc((100vh - 32rem) * 0.95),32rem)}}

@@ -96,36 +96,8 @@ function gartenSchraeg(svg, { B = 8, D = 6, m = 58, pfad = ZAUN, zaun = 0, prof 
   teile.sort((a, b) => b[0] - a[0]).forEach(t => t[1]());
   if (masse) { an(add, P([0, 0]), P([B, 0]), `${B} m`, "u", "t-gross"); an(add, P([0, 0]), P([0, D]), `${D} m`, "l", "t-hd"); }
 }
-/* Film, Bild 2: der Garten genau von oben, damit man beide Runden vom Zaun sieht. zaun: so viele Meter stehen schon, prof: Füße in Metern, gang: läuft gerade */
-function bauplatz(svg, { zaun = 48, prof = [4, 1.9], haltung = "verlegen", gang = null } = {}) {
-  svg.setAttribute("viewBox", "0 0 720 470"); svg.replaceChildren(); const add = e => (svg.append(e), e), m = 50, P = ([x, y]) => [150 + x * m, 404 - y * m]; add(el("rect", { width: 720, height: 470, fill: KIES })); add(vieleck(kasten(0, 0, 8, 6).map(P), { fill: GRAS }));
-  const w = anfang(ZAUN, zaun).map(P); add(weg(w, { stroke: HOLZ, "stroke-width": 13 })); add(weg(w, { stroke: "#fff", "stroke-width": 2, "stroke-dasharray": "2 10" }));
-  const [x, y] = P(prof), e = profBei(add, x, y, .82, haltung); if (gang !== null) for (const [n, k] of [["1", 0], ["2", 1]]) { const v = gang * 3 + k * Math.PI, o = 24 * Math.sin(v), u = o - 36 * Math.max(Math.cos(v), 0); PROFFIGUR.beinStellen(e.querySelector(".bein" + n), [o, u, u * .55], k); }
-  const rest = 48 - zaun, q = w[w.length - 1]; if (rest > .2) { const R = 10 + 13 * Math.sqrt(rest / 48); add(el("circle", { cx: q[0], cy: q[1], r: R, fill: "#c08a4e", stroke: "#5c3a1a", "stroke-width": 4 })); add(el("circle", { cx: q[0], cy: q[1], r: R * .45, fill: "none", stroke: "#5c3a1a", "stroke-width": 3 })); }
-  ente(add, 640, 330, 1.7); an(add, P([0, 0]), P([8, 0]), "8 m", "u", "t-gross"); an(add, P([0, 0]), P([0, 6]), "6 m", "l", "t-hd");
-}
-const amZaun = s => { const w = anfang(ZAUN, s), p = w[w.length - 1]; return [Math.min(Math.max(p[0], 1.9), 6.1), Math.min(Math.max(p[1] - .6, 1.4), 2.6)]; }; // er baut von innen
-/* Denkblase: der Garten von oben, der Rand leuchtet. Wie viele Meter sind das? */
-const ZAUN_BLASE = { x: 112, y: -190, b: 500, h: 264, kopf: [366, 172] };
-const gartenKlein = (g, rand) => { g.append(el("rect", { x: 236, y: -138, width: 176, height: 132, fill: GRAS, stroke: rand || "#4a7a34", "stroke-width": rand ? 14 : 4 })); denkText(g, 196, -72, "6", 48); denkText(g, 324, 26, "8", 48); };
-const wieVielZaun = g => { gartenKlein(g, DENKFRAGE); denkText(g, 500, -70, "? m", 84, DENKFRAGE); };
-const malGerechnet = g => { gartenKlein(g); denkText(g, 324, -72, "8 · 6", 52); denkText(g, 502, -70, "= 48", 66, "#b84a00"); }; // sein Denkfehler: rechnet die Fläche
-const zuVielZaun = g => { gartenKlein(g, DENKFRAGE); denkText(g, 500, -70, "48 m", 60, "#b84a00"); };
-async function szeneZaun(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht in seinem Garten, 8 Meter lang und 6 Meter breit. In seiner Denkblase leuchtet der Rand vom Garten, daneben steht ein Fragezeichen: Wie viele Meter Zaun? Dann denkt er: 8 mal 6 gleich 48. Er baut einen Zaun einmal um den Garten herum. Es ist noch Zaun übrig. Er baut innen weiter, immer im Kreis, bis er mitten im Zaun steht. Draußen sieht ihm eine Ente zu. In der Denkblase steht 48 Meter mit dem Schild: falsch. Danach steht dort wieder die Frage."></svg>';
-  const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), MITTE = [4, 1.9];
-  const bild = o => { bauplatz(svg, o); denkRaum(svg, 200, KIES); }, schluss = "„Und wo ist jetzt der Ausgang?“";
-  if (ruhig) { bild(); denkBlase(svg, ZAUN_BLASE, wieVielZaun); sag(schluss); return fertig(); }
-  bild({ zaun: .5, prof: MITTE, haltung: { arm: [40, 150] } }); await warte(700); if (alt()) return;
-  await denkAblauf(svg, alt, ZAUN_BLASE, wieVielZaun, malGerechnet); if (alt()) return;
-  sag("„Ich kaufe 48 m Zaun.“"); await lauf(1900, u => { const s = .5 + 27.5 * u, a = amZaun(s), v = Math.min(u * 6, 1); bild({ zaun: s, prof: misch(MITTE, a, v), haltung: "steht", gang: s }); }); if (alt()) return;
-  bild({ zaun: 28, prof: amZaun(28), haltung: "stolz" }); sag("„Fertig! Komisch, es ist noch Zaun übrig.“"); await warte(1200); if (alt()) return;
-  await lauf(1800, u => { const s = 28 + 20 * u; bild({ zaun: s, prof: misch(amZaun(s), MITTE, u * u), haltung: "steht", gang: s }); }); if (alt()) return;
-  blase.hidden = true; bild({ haltung: "erschrickt" }); await warte(500); if (alt()) return;
-  bild(); sag(schluss); await denkFalsch(svg, alt, ZAUN_BLASE, zuVielZaun, { x: 500, y: -12 }); if (alt()) return; await denkBlende(denkBlase(svg, ZAUN_BLASE, wieVielZaun), 0, 1); await warte(1300); if (!alt()) fertig();
-}
-beimZeigen["zaun-1"] = einmal(filmBuehne($("zaun-1"), szeneZaun));
+const FILMTEXT = "Professor Daumen steht vor seinem Garten, 8 Meter lang und 6 Meter breit. In der Denkblase leuchtet der Rand vom Garten: Wie viele Meter Zaun braucht der Garten? Er zählt in Gedanken die Kästchen innen, rechnet 8 mal 6 gleich 48 und kauft eine große Rolle mit 48 Metern Zaun. Der Zaun steht einmal um den Garten herum, aber eine dicke Rolle ist übrig. Er lehnt sich an die Rolle. Sie rollt los und stellt immer weiter Zaun auf. Er rennt hinterher, eine Ente geht mit. Zwei Karten zeigen: 48 Kästchen stimmt, 48 Meter Zaun ist falsch. Gesucht ist der Rand. Am Schluss steht der Garten mit Zaun da, 8 Meter lang und 6 Meter breit. Die Frage ist noch offen.";
+beimZeigen["zaun-1"] = einmal(filmBuehne($("zaun-1"), szeneFilm("umfang-flaeche-1", FILMTEXT)));
 
 /* Garten genau von oben. Innere Stücke in weg sind durchgestrichen (orange) */
 const RAND4 = [[[0, 0], [8, 0]], [[8, 0], [8, 6]], [[8, 6], [0, 6]], [[0, 6], [0, 0]]], INNEN4 = INNEN.slice(1).map((p, i) => [INNEN[i], p]);
