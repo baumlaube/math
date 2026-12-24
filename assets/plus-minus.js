@@ -134,69 +134,33 @@ function paarSuche(ziel, s) {
 }
 const paarBild = (svg, summe) => (da, v) => { const add = neuBild(svg, 170); if (v) text(add, 360, 60, `${v} + ? = ${summe}`, 52, "t-z"); else if (!da.length) text(add, 360, 60, `zusammen ${summe}`, 52, "t-z"); da.forEach(([a, b], i) => text(add, da.length > 3 ? 100 + i * 173 : 130 + i * 230, v || !da.length ? 126 : 86, `${a} + ${b}`, 38, "t-gross")); name(svg, `Gesucht sind zwei Zahlen, die zusammen ${summe} ergeben. Gefunden: ${da.map(p => p.join(" + ")).join(", ") || "noch keine"}.`); };
 
-/* ---------- 1 Der Teppich ---------- */
-/* Ein Brett ist 6,4 breit. Der Flur geht von Brett 0 bis 100. Prof. Daumen misst dann etwa 20 Bretter, 2 m. */
-const FL = 40, BR = 6.4, FO = 338, FU = 388, B = v => FL + v * BR;
-/* Falte: Auf 9 Bretter Breite liegen 9 + e Bretter Teppich. Höhe so, dass die Bogenlänge genau stimmt. */
-const FB = 9, faltenHoehe = (() => { const l = h => { let s = 0, v = 0; for (let i = 1; i <= 80; i++) { const y = h * Math.sin(Math.PI * i / 80) ** 2; s += Math.hypot(FB * BR / 80, y - v); v = y; } return s; }, tab = reihe(41).map(k => { const ziel = (FB + k / 4) * BR; let a = 0, b = 90; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; l(m) < ziel ? a = m : b = m; } return a; }); return e => tab[Math.round(kleinst(e, 0, 10) * 4)]; })();
-/* falten: [[Mitte in Brettern, überschüssige Bretter]] */
-function flur(svg, { neu = 0, falten = [], rolle = null, zettel = 0, blase = 0, prof = null, px = 52, py = 0, blick = 1, text47 = false, drei = false, notiz = "", haengt = 0, frage = false } = {}) {
-  svg.setAttribute("viewBox", "0 0 720 446"); svg.replaceChildren(); svg.classList.add("hell"); const add = e => (svg.append(e), e), hub = v => falten.reduce((s, [m, e]) => s + (Math.abs(v - m) < FB / 2 ? faltenHoehe(e) * Math.cos(Math.PI * (v - m) / FB) ** 2 : 0), 0);
-  add(kasten(0, 0, 720, 446, { fill: "#e9e3d3" })); add(kasten(0, FO - 14, 720, 14, { fill: "#fbf7ec", stroke: "#b5a98f", "stroke-width": 2 }));
-  add(kasten(FL, FO, 100 * BR, FU - FO, { fill: "#d9b27c" })); reihe(101).forEach(i => add(linie([B(i), FO], [B(i), FU], { stroke: i % 10 ? "#a77f4a" : "#6d4a22", "stroke-width": i % 10 ? 1 : 2.6 })));
-  for (const x of [0, B(100)]) add(kasten(x, 0, 40, FU, { fill: "#b9ab90", stroke: "#8b7d62", "stroke-width": 3 })); add(kasten(0, FU, 720, 60, { fill: "#fff" }));
-  const bahn = (a, b, f) => { if (b <= a) return; const n = Math.max(2, Math.ceil((b - a) * 2)), v = reihe(n + 1).map(i => a + (b - a) * i / n); add(el("polygon", { points: punkte([...v.map(q => [B(q), FO + 5 - hub(q)]), ...v.reverse().map(q => [B(q), FU - 4 - hub(q)])]), fill: f, stroke: RAND, "stroke-width": 2.5, "stroke-linejoin": "round" })); };
-  falten.forEach(([m, e]) => e > .5 && add(el("ellipse", { cx: B(m), cy: FU - 6, rx: FB * BR / 2, ry: 5, fill: "#4a3418" })));
-  bahn(0, 63, BLAU); bahn(63, 63 + neu, ORANGE);
-  const weiss = (x, y, t) => { const e = text(add, x, y, t, 34); e.style.fill = "#fff"; e.style.stroke = "#3b2c21"; }; weiss(B(24), (FO + FU) / 2, "63"); if (text47) weiss(B(falten.some(f => Math.abs(f[0] - 86) < 9) ? 72 : 86), (FO + FU) / 2, drei ? "37" : "47");
-  if (rolle) { const [v, r] = rolle; add(el("ellipse", { cx: B(v), cy: FU - 6 - r, rx: r, ry: r, fill: ORANGE, stroke: RAND, "stroke-width": 3 })); reihe(3).forEach(i => add(el("circle", { cx: B(v), cy: FU - 6 - r, r: r * (.75 - i * .24), fill: "none", stroke: RAND, "stroke-width": 1.8 }))); }
-  if (zettel > 0) { const g = add(el("g", { opacity: kleinst(zettel * 4, 0, 1) })), z = (y, t, ab, kl = "") => { const e = gr(schrift([176, y], t, kl), 34); if (zettel < ab) e.setAttribute("opacity", 0); g.append(e); }; g.append(kasten(56, 34, 240, 164, { rx: 6, fill: "#fff", stroke: "#8a6a3e", "stroke-width": 7 })); z(66, "60 + 40 = 100", .1); z(112, "3 + 7 = 10", .45); z(164, "40 + 7 = 47", .8, "t-klein"); }
-  if (haengt > 0) { const g = add(el("g")); g.append(kasten(B(92) - 5 * BR + (1 - haengt) * 0, 60 + (1 - haengt) * 285, 10 * BR, 84, { fill: ORANGE, stroke: RAND, "stroke-width": 3 })); if (haengt === 1) g.append(linie([B(87) - 8, 60], [B(97) + 8, 60], { stroke: "#6d4a22", "stroke-width": 7 })); const e = gr(schrift([B(92), 102 + (1 - haengt) * 285], "10"), 34); e.style.fill = "#fff"; e.style.stroke = "#3b2c21"; g.append(e); }
-  add(linie([B(0), 402], [B(0), 424], { stroke: "#24221f", "stroke-width": 3 })); add(linie([B(100), 402], [B(100), 424], { stroke: "#24221f", "stroke-width": 3 })); add(linie([B(0), 413], [B(100), 413], { stroke: "#24221f", "stroke-width": 3 })); add(kasten(262, 394, 196, 40, { fill: "#fff" })); text(add, 360, 416, "100 Bretter", 34);
-  if (notiz) text(add, 360, 180, notiz, 38, "t-klein");
-  if (frage) { const g = { stroke: "#8a1660", "stroke-width": 5 }; add(linie([B(63) + 3, FO - 34], [B(100) - 3, FO - 34], g)); for (const v of [B(63) + 3, B(100) - 3]) add(linie([v, FO - 46], [v, FO - 22], g)); text(add, B(81.5), FO - 66, frage, 44, "t-z"); }
-  if (prof) { const g = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${B(px)} ${FU - 14 - py}) scale(${-.8 * blick} .8)` })); g.innerHTML = profBild(prof); }
-  if (blase > 0) denkblase(add, blase, B(px), FU - 14 - py - 136, px);
-  name(svg, `Ein Flur aus 100 Brettern. Auf 63 liegt blauer Teppich.${neu ? ` Auf ${neu} liegt oranger Teppich.` : " Der Rest ist frei."}${falten.some(f => f[1] > 1) ? " Der Teppich wirft eine große Falte." : ""}`);
+/* ---------- 1 Das Theater ---------- */
+/* Pinguin: Füße bei y, 38 m hoch. schal: Farbe, hoch: Er schaut nach oben */
+function pinguin(add, x, y, m, schal, hoch = false) {
+  const g = add(el("g", { transform: `translate(${x} ${y}) scale(${m})` })), p = (d, fill) => g.append(el("path", { d, fill }));
+  p("M-11 0Q-14-22-9-31Q0-40 9-31Q14-22 11 0Z", "#23262e"); p("M-7 0Q-9-15-5-20Q0-23 5-20Q9-15 7 0Z", "#fff");
+  for (const q of [-4, 4]) g.append(el("circle", { cx: q, cy: -29, r: 3.6, fill: "#fff" }), el("circle", { cx: q, cy: hoch ? -31 : -28.4, r: 1.6, fill: "#101216" })); p("M-3.4-25.5H3.4L0-21Z", "#f08a24"); p("M-10-20Q0-15.5 10-20V-14Q0-9.5-10-14ZM3-14L9-13L8-4L3-5Z", schal);
 }
-function denkblase(add, u, kx, ky) { // Der Flur im Kleinen: Teppich bis 63, danach ein Pfeil mit Fragezeichen
-  const g = add(el("g", { opacity: u })), K = [[372, 62, 38], [430, 46, 38], [500, 42, 38], [570, 44, 38], [630, 60, 38], [640, 104, 34], [580, 122, 36], [510, 126, 36], [440, 124, 36], [376, 106, 36]];
-  for (const [f, w] of [[RAND, 4], ["#fff", 0]]) { K.forEach(([x, y, r]) => g.append(el("circle", { cx: x, cy: y, r: r + w, fill: f }))); g.append(kasten(372, 40, 262, 88, { fill: f })); }
-  const zx = kleinst(kx, 380, 620); [[zx + (kx - zx) * .4, 168, 8], [zx + (kx - zx) * .8, Math.min(186, ky + 14), 5.5]].forEach(([x, y, r]) => g.append(el("circle", { cx: x, cy: y, r, fill: "#fff", stroke: RAND, "stroke-width": 3.5 })));
-  const x0 = 362, b = 2.8, y = 104, l = v => x0 + v * b; g.append(kasten(x0, y, 100 * b, 24, { fill: "#d9b27c", stroke: RAND, "stroke-width": 2.5 })); reihe(9).forEach(i => g.append(linie([l(10 + i * 10), y], [l(10 + i * 10), y + 24], { stroke: "#6d4a22", "stroke-width": 1.6 }))); g.append(kasten(x0, y, 63 * b, 24, { fill: BLAU, stroke: RAND, "stroke-width": 2.5 }));
-  const s = { stroke: "#8a1660", "stroke-width": 4.5 }, p = y - 14; g.append(linie([l(64), p], [l(99), p], s), linie([l(64), p - 9], [l(64), p + 9], s), linie([l(99), p - 9], [l(99), p + 9], s)); g.append(gr(schrift([l(81.5), 54], "?", "t-z"), 56));
+/* Theater mit 10 Stühlen je Reihe, Reihe 1 unten. da: sitzen schon (blauer Schal), dazu: kommen neu (oranger Schal), oben: sitzen auf den Köpfen der letzten Reihe. gross: 3 Reihen mit Beschriftung */
+function theater(svg, { reihen = 3, da = 13, dazu = 0, oben = 0, oben2 = "", unten = "", prof = null, t = 9e3 } = {}) {
+  const gross = reihen < 5, b = gross ? 54 : 47, h = gross ? 84 : 37, x0 = gross ? 24 : 16, m = gross ? 1.7 : .93, y0 = gross ? 100 : 82, H = y0 + reihen * h + 8, add = neuBild(svg, H + (unten ? 66 : 0)); svg.classList.add("hell");
+  add(kasten(0, 0, 720, H, { fill: "#4a3563" })); if (unten) add(kasten(0, H, 720, 66, { fill: "#fff" }));
+  const X = i => x0 + (i + .5) * b, Y = r => y0 + (reihen - r) * h - (gross ? 10 : 5);
+  for (let r = reihen - 1; r >= 0; r--) { add(kasten(x0 - 6, Y(r), 10 * b + 12, gross ? 10 : 5, { fill: "#2a1d36" }));
+    for (let i = 0; i < 10; i++) { const n = r * 10 + i, sb = b * .84, sh = 38 * m * .86; add(kasten(X(i) - sb / 2, Y(r) - sh, sb, sh, { rx: 5 * m, fill: "#b3263a", stroke: "#6d1220", "stroke-width": 1.6 })); if (n < da) pinguin(add, X(i), Y(r), m, "#3d8fe0"); else if (n < da + dazu) { const w = weich(t, 300 + (n - da) * 45, 260); if (w > 0) sicht(pinguinIn(add, X(i), Y(r) + 14 * (1 - w), m, ORANGE, r === reihen - 1 && oben > 0 && t > 3400), w); } }
+    if (gross) { const e = text(add, x0 + 10 * b + 18, Y(r) - 26, `Reihe ${r + 1}`, 32, "", "start"); e.style.fill = "#fff"; e.style.stroke = "#4a3563"; } }
+  for (let i = 0; i < oben; i++) { const w = weich(t, 2300 + i * 90, 300); if (w > 0) sicht(pinguinIn(add, X(i), Y(reihen - 1) - 36 * m - 24 * (1 - w), m, ORANGE), w); }
+  if (oben2) { const e = text(add, 612, 116, oben2, 32); e.style.fill = "#fff"; e.style.stroke = "#4a3563"; }
+  if (prof) { const g = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(608 ${H - 8}) scale(1.35)` })); g.innerHTML = profBild(prof); }
+  if (unten) text(add, 360, H + 34, unten, 40, "t-z");
+  name(svg, `Ein Theater mit ${reihen * 10} Plätzen in ${reihen} Reihen zu je 10. ${da} Plätze sind besetzt. ${dazu ? `${dazu} Pinguine kommen dazu. Jetzt sind alle Plätze voll.` : "Die anderen sind frei."}${oben ? " Eine ganze Reihe Pinguine sitzt oben auf den Köpfen der letzten Reihe." : ""} ${unten}`);
 }
+const pinguinIn = (add, ...a) => { const g = add(el("g")); pinguin(e => (g.append(e), e), ...a); return g; };
 const zeitlauf = alt => (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = kleinst((t - t0) / ms, 0, 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-const OFFEN = { rolle: [57, 24], px: 46, prof: "verlegen" }, VOLL = { neu: 37, zettel: 1, text47: true }, ROLL = 24;
-async function szeneTeppich(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; }, zeit = zeitlauf(alt);
-  blase.hidden = true; ziel.innerHTML = "<svg role=\"img\"></svg>"; const svg = ziel.firstChild, SPRUCH = "„Der Teppich stimmt. Der Flur ist zu kurz.“";
-  const ganz = () => { name(svg, "Ein Flur aus 100 Brettern. Auf 63 liegt blauer Teppich. Professor Daumen überlegt, wie viele Bretter noch frei sind. Er rechnet 60 + 40 = 100 und 3 + 7 = 10 und nimmt ein Stück für 47 Bretter. Es ist zu lang und wirft eine Falte. Er springt darauf, die Falte kommt woanders hoch. Die Falte hebt ihn hoch. Dann rollt sich das Stück wieder auf und schiebt ihn zurück. Er sieht still auf die Lücke. Dort steht ein Fragezeichen: Wie viele Bretter fehlen von 63 bis 100?"); };
-  const schluss = () => { flur(svg, { ...OFFEN, frage: "? Bretter" }); ganz(); };
-  if (ruhig) { sag(SPRUCH); schluss(); return fertig(); }
-  const start = { rolle: [40, ROLL], px: 52, prof: "steht" };
-  flur(svg, start); await warte(1000); if (alt()) return;
-  await zeit(300, u => flur(svg, { ...start, blase: u })); if (alt()) return; await warte(2500); if (alt()) return;
-  sag("„60 und 40. 3 und 7. Also 47.“"); await zeit(2300, u => flur(svg, { ...start, zettel: u, prof: ["steht", { arm: [120, 150, 1.1], gesicht: "peilt" }], blick: -1 })); if (alt()) return;
-  // Er rollt aus. Ab der Wand ist der Boden voll, der Rest vom Stück wird zur Falte.
-  await zeit(1900, u => { const v = u * 47, l = Math.min(v, 37); flur(svg, { zettel: 1, neu: l, rolle: v < 37 ? [63 + l, ROLL * (1 - v / 47) + 5] : null, falten: v > 37 ? [[93, v - 37]] : [], text47: v > 37, px: 53 + l * .72, prof: ["geht", { schritt: u * 18, arm: [70, 60], arm2: [60, 50] }] }); }); if (alt()) return;
-  blase.hidden = true;
-  const sprung = async (von, nach, falte, dann, blick) => { // springt auf die Falte: Sie verschwindet dort und kommt bei dann wieder hoch
-    await zeit(480, u => { const w = weich(u, 0, 1); flur(svg, { ...VOLL, falten: [[falte, 10]], px: von + (nach - von) * w, py: 78 * Math.sin(Math.PI * u) + (faltenHoehe(10) - 4) * u, blick, prof: "erschrickt" }); }); if (alt()) return;
-    await zeit(260, u => flur(svg, { ...VOLL, falten: [[falte, 10 * (1 - u)], [dann, 10 * u]], px: nach, py: (faltenHoehe(10 * (1 - u))), blick, prof: "steht" })); if (alt()) return;
-    flur(svg, { ...VOLL, falten: [[dann, 10]], px: nach, blick, prof: "stolz" }); await warte(350); };
-  await sprung(79.6, 93, 93, 72, 1); if (alt()) return; flur(svg, { ...VOLL, falten: [[72, 10]], px: 93, blick: -1, prof: "erschrickt" }); await warte(300); if (alt()) return;
-  await sprung(93, 72, 72, 36, -1); if (alt()) return;
-  await zeit(900, u => { const m = 36 + 34 * u * u, d = Math.abs(70 - m), h = d < FB / 2 ? faltenHoehe(10) * Math.cos(Math.PI * d / FB) ** 2 : 0; flur(svg, { ...VOLL, falten: [[m, 10]], px: 72 - 2 * u, py: Math.max(h - 4, 0), blick: 1, prof: h > 6 ? "erschrickt" : "stolz" }); }); if (alt()) return;
-  sag(SPRUCH); flur(svg, { ...VOLL, falten: [[70, 10]], px: 70, py: faltenHoehe(10) - 4, prof: "verlegen" }); await warte(400); if (alt()) return;
-  // Das Stück rollt sich wieder auf und schiebt ihn zurück. Die Lücke ist frei.
-  await zeit(1000, u => { const w = u * u * (3 - 2 * u), v = 100 - 43 * w, f = 10 * kleinst(1 - u * 4, 0, 1); flur(svg, { zettel: 1 - w, neu: kleinst(v - 63, 0, 37), falten: f > .3 ? [[70, f]] : [], rolle: [v, 5 + 19 * w], px: Math.min(70, v - 11), py: Math.max(faltenHoehe(f) - 4, 0), prof: "erschrickt" }); }); if (alt()) return;
-  // Stiller Blick auf die Lücke, dann steht dort die Frage
-  blase.hidden = true; flur(svg, OFFEN); await warte(1100); if (alt()) return;
-  schluss(); await warte(1200); if (!alt()) fertig();
-}
-beimZeigen["teppich-1"] = einmal(filmBuehne($("teppich-1"), szeneTeppich));
-folge($("a-teppich-1"), [{ frage: "Warum geht die Falte nicht weg?", antworten: [["Das orange Stück ist zu kurz.", false, "Dann wären am Ende noch Bretter frei. Schau in den Flur: Er ist ganz bedeckt."], ["Das orange Stück passt genau.", false, "Dann läge es flach. Woher käme dann die Falte?"], ["Das orange Stück ist zu lang.", true, "Was nicht auf den Boden passt, steht als Falte hoch. Es fehlen also weniger als 47 Bretter. Wie viele genau, findest du mit den nächsten Seiten heraus."]] }], { zeig: () => flur($("b-teppich-1"), { neu: 37, falten: [[90, 10]], text47: true }) });
+const FILMTEXT = "Ein Theater mit 3 Reihen zu je 10 Plätzen. 13 Pinguine sitzen schon: Reihe 1 ist voll, in Reihe 2 sind es 3. Professor Daumen überlegt, wie viele Plätze noch frei sind. Er zählt Reihe 2 und Reihe 3 ganz, das sind 20, und dazu die 7 freien Plätze in Reihe 2 noch einmal. Er holt 27 Pinguine herein. Alle Plätze sind besetzt, aber einige Pinguine haben keinen. Sie setzen sich einfach auf die Köpfe der letzten Reihe. Er schaut zufrieden hoch, die Unteren schauen langsam nach oben. Eine Karte zeigt: 27 ist falsch, denn 13 + 27 = 40, und es gibt nur 30 Plätze. Am Ende sitzen wieder 13 Pinguine da, und er überlegt neu: 13 + ? = 30.";
+beimZeigen["theater-1"] = einmal(filmBuehne($("theater-1"), szeneFilm("plus-minus-1", FILMTEXT)));
+folge($("a-theater-1"), [{ frage: "30 Plätze, 13 sind besetzt. Wie viele sind frei?", einheit: "Plätze", wert: 17, ok: "In Reihe 2 sind 7 Plätze frei, in Reihe 3 sind es 10. Zusammen 17. Probe: 13 + 17 = 30.", fehler: [[27, "Das hat der Professor auch gesagt. 13 + 27 sind aber 40. Er hat Reihe 2 ganz gezählt und ihre 7 freien Plätze noch einmal."], [20, "In Reihe 2 sitzen schon 3 Pinguine. Dort sind nicht mehr alle 10 Plätze frei."], [7, "7 sind es in Reihe 2. Reihe 3 ist auch noch frei."], [10, "10 sind es in Reihe 3. In Reihe 2 sind auch noch Plätze frei."], [13, "13 sind besetzt. Gefragt sind die freien Plätze."], [23, "13 + 23 = 36. Von 3 bis 10 fehlen 7, nicht 3."], [18, "Eins zu viel. 13 + 18 = 31."], [16, "Eins zu wenig. 13 + 16 = 29."]], sonst: "Zähl erst die freien Plätze in Reihe 2. Dann kommt Reihe 3 dazu.", hilfen: ["In Reihe 2 sind 3 Plätze besetzt. Von 3 bis 10 fehlen 7.", "Reihe 3 ist ganz frei. Das sind 10 Plätze.", "7 + 10 = 17."] }],
+  { zeig: i => i ? spiel($("b-theater-1"), 1600, t => theater($("b-theater-1"), { dazu: 17, unten: "13 + 17 = 30", t })) : theater($("b-theater-1"), { unten: "13 + ? = 30" }) });
 
 /* ---------- 2 Zehner und Einer ---------- */
 const STREU = reihe(34).map(i => [34 + (i % 9) * 40 + (i * 7 % 13) - 6 + (Math.floor(i / 9) % 2) * 14, 48 + Math.floor(i / 9) * 56 + (i * 5 % 17) - 8]), ZX = k => 470 + k * 38;
@@ -477,35 +441,30 @@ beimZeigen.ueben = einmal(ueben);
 window.pruefLoesung = () => soll; // für tools/pruefen.mjs
 
 /* ---------- 9 Erwisch ihn ---------- */
-function saal(svg, dazu = 0, unten = "", t = 9e3) { // 10 Stühle in jeder Reihe
-  const add = neuBild(svg, 60 + 10 * 33 + 60), stuhl = (i, f, u, dy) => { const x = 170 + (i % 10) * 38, y = 22 + Math.floor(i / 10) * 33 + dy; const g = add(el("g", { opacity: u })); g.append(kasten(x, y, 25, 20, { rx: 4, fill: f, stroke: RAND, "stroke-width": 2 }), kasten(x, y + 18, 25, 7, { rx: 2, fill: RAND })); };
-  reihe(58).forEach(i => stuhl(i, BLAU, 1, 0)); reihe(dazu).forEach(k => { const w = weich(t, 300 + (k < 2 ? k * 300 : 1100 + Math.floor((k - 2) / 10) * 400), 350); if (w > 0) stuhl(58 + k, ORANGE, w, 30 * (1 - w)); });
-  hoch(add, 22, 180, 150, "50", { kl: "t-gross", farbe: GR }); hoch(add, 188, 212, 150, "8", { kl: "t-gross", farbe: GR }); if (dazu) { const e = weich(t, 2900, 300); hoch(add, 220, 344, 150, "40", { kl: "t-klein", farbe: KL, u: e }); sicht(text(add, 610, 200, "+ 2", 36, "t-klein"), weich(t, 900, 200)); }
-  text(add, 360, 410, unten, 40, "t-z"); name(svg, `58 Stühle in Reihen zu je 10. ${dazu ? `${dazu} kommen dazu.` : ""} ${unten}`);
+function flur58(svg, dazu = 0, unten = "", t = 9e3) { // Flur von oben: 58 Bretter bedeckt, dann erst 2, dann 40 dazu
+  const add = neuBild(svg, 296), y = 84, h = 92, a = 2 * weich(t, 400, 500), b = 40 * weich(t, 1500, 1100); add(kasten(HX, y, 100 * HB, h, { fill: "#d9b27c" })); reihe(101).forEach(j => add(linie([hx(j), y], [hx(j), y + h], { stroke: j % 10 ? "#8f6a3c" : "#3b2c21", "stroke-width": j % 10 ? 1 : 4 })));
+  const bahn = (von, bis, f, n) => { if (bis - von < .05) return; add(kasten(hx(von), y + 5, (bis - von) * HB, h - 10, { fill: f, stroke: RAND, "stroke-width": 3 })); if (bis - von > 12) { const e = text(add, hx((von + bis) / 2), y + h / 2, n, 38); e.style.fill = "#fff"; e.style.stroke = "#3b2c21"; } };
+  bahn(0, 58, BLAU, "58"); if (dazu) { bahn(58, 58 + a, LILA); bahn(60, 60 + b, ORANGE, "40"); sicht(text(add, hx(59), y - 30, "+ 2", 36, "t-z"), weich(t, 900, 200)); }
+  [0, 50, 100].forEach(v => text(add, hx(v), y + h + 30, v, 34)); if (unten) text(add, 360, y + h + 86, unten, 40, "t-z");
+  name(svg, `Ein Flur aus 100 Brettern, nach je 10 Brettern kommt ein dicker Strich. Auf 58 liegt blauer Teppich. ${dazu ? "Erst kommen 2 Bretter dazu, dann 40." : ""} ${unten}`);
 }
-saal($("b-erwisch-1"), 0, "58 da, 100 sollen es werden");
-erwisch([["58 Stühle sind 5 volle Reihen mit je 10 und noch 8 einzelne Stühle.", "Diese Zeile stimmt. 50 und 8 sind 58."], ["In der angefangenen Reihe stehen 8 Stühle. Bis 10 fehlen 2.", "Diese Zeile stimmt. 8 + 2 = 10."], ["Mit den 2 dazu habe ich 60 Stühle.", "Diese Zeile stimmt. 58 + 2 = 60."], ["Von 60 bis 100 fehlen noch 50.", null], ["Also hole ich 2 + 50 = 52 Stühle.", "52 ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
+flur58($("b-erwisch-1"));
+erwisch([["58 Bretter sind 5 ganze Zehner und noch 8 einzelne Bretter.", "Diese Zeile stimmt. 50 und 8 sind 58."], ["Im angefangenen Zehner sind 8 Bretter bedeckt. Bis 10 fehlen 2.", "Diese Zeile stimmt. 8 + 2 = 10."], ["Mit den 2 dazu habe ich 60 Bretter.", "Diese Zeile stimmt. 58 + 2 = 60."], ["Von 60 bis 100 fehlen noch 50.", null], ["Also brauche ich Teppich für 2 + 50 = 52 Bretter.", "52 ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
   { richtig: { 4: "Von 60 bis 100 fehlen noch 40.", 5: "" }, tipp: "Rechne bei jeder Zeile mit Plus nach, ob es aufgeht.", ok: "60 + 50 sind 110. Er hat noch von der alten 50 aus gerechnet. Nach dem ersten Sprung steht er aber schon bei 60." });
-folge($("a-erwisch-2"), [{ frage: "Wie viele Stühle muss er holen?", einheit: "Stühle", wert: 42, ok: "58 + 2 = 60 und 60 + 40 = 100. Zusammen 42. Probe: 58 + 42 = 100.", fehler: [[52, "Das sagt der Professor. 58 + 52 sind aber 110."], [40, "Von 60 bis 100 sind es 40. Die 2 vom ersten Sprung fehlen noch."], [32, "58 + 32 = 90. Es fehlt noch ein Zehner."], [43, "Eins zu viel. 58 + 43 = 101."], [48, "58 + 48 = 106. Von 8 bis 10 fehlen nur 2."]], sonst: "Erst von 58 bis 60, dann von 60 bis 100.", hilfen: ["Von 58 bis 60 sind es 2.", "Von 60 bis 100 sind es 40.", "2 + 40 = 42."] }], { zeig: i => i ? spiel($("b-erwisch-2"), 3300, t => saal($("b-erwisch-2"), 42, "58 + 42 = 100", t)) : saal($("b-erwisch-2"), 0, "58 + ? = 100") });
+folge($("a-erwisch-2"), [{ frage: "Wie viele Bretter sind noch frei?", einheit: "Bretter", wert: 42, ok: "58 + 2 = 60 und 60 + 40 = 100. Zusammen 42. Probe: 58 + 42 = 100.", fehler: [[52, "Das sagt der Professor. 58 + 52 sind aber 110."], [40, "Von 60 bis 100 sind es 40. Die 2 vom ersten Sprung fehlen noch."], [32, "58 + 32 = 90. Es fehlt noch ein Zehner."], [43, "Eins zu viel. 58 + 43 = 101."], [48, "58 + 48 = 106. Von 8 bis 10 fehlen nur 2."]], sonst: "Erst von 58 bis 60, dann von 60 bis 100.", hilfen: ["Von 58 bis 60 sind es 2.", "Von 60 bis 100 sind es 40.", "2 + 40 = 42."] }], { zeig: i => i ? spiel($("b-erwisch-2"), 2900, t => flur58($("b-erwisch-2"), 42, "58 + 42 = 100", t)) : flur58($("b-erwisch-2"), 0, "58 + ? = 100") });
 
-/* ---------- 10 Schluss: Das Stück passt, der Rest hängt an der Wand ---------- */
-async function szenePasst() {
-  const svg = $("b-ende"), blase = $("blase-ende"), lauf = (laeufe.get(svg) || 0) + 1; laeufe.set(svg, lauf); const alt = () => laeufe.get(svg) !== lauf || !svg.getBoundingClientRect().height, zeit = zeitlauf(alt), P = p => profAn ? p : null, SPRUCH = "„Zehn Bretter zu viel. Die hängen jetzt an der Wand. Dort passt es.“";
-  const sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = !profAn; blase.style.setProperty("--sp", "46%"); };
-  svg.closest(".rahmen").classList.add("klebt"); const ende = () => { flur(svg, { neu: 37, text47: true, drei: true, haengt: 1, prof: P("stolz"), px: 48 }); name(svg, "63 Bretter blauer Teppich und 37 Bretter oranger Teppich liegen flach. Das abgeschnittene Stück, 10 Bretter lang, hängt an der Wand. Professor Daumen steht stolz daneben."); };
-  if (!ruhig) { await warte(600); if (alt()) return;
-    await zeit(1700, u => flur(svg, { neu: 37 * u, rolle: u < 1 ? [63 + 37 * u, 18 * (1 - u) + 5] : null, text47: u > .7, drei: true, px: 53 + 24 * u, prof: P(["geht", { schritt: u * 16, arm: [70, 60], arm2: [60, 50] }]) })); if (alt()) return; await warte(300);
-    await zeit(1000, u => flur(svg, { neu: 37, text47: true, drei: true, haengt: Math.max(.01, Math.min(u * u * (3 - 2 * u), .999)), px: 77, prof: P(["steht", { arm: [130 + 30 * u, 150 + 20 * u, 1.2] }]) })); if (alt()) return;
-    await zeit(900, u => flur(svg, { neu: 37, text47: true, drei: true, haengt: 1, px: 77 - 29 * u, blick: -1, prof: P(["steht", { schritt: u * 11 }]) })); if (alt()) return; }
-  sag(SPRUCH); ende();
+/* ---------- 10 Schluss: Das große Theater, zehn sitzen obendrauf ---------- */
+function vollesHaus() {
+  const svg = $("b-ende"), blase = $("blase-ende"); blase.textContent = "Professor Daumen: „Zehn zu viel? Von oben sieht man doch am besten.“"; blase.hidden = !profAn; blase.style.setProperty("--sp", "84%");
+  bewegung(svg, 4200, t => theater(svg, { reihen: 10, da: 63, dazu: 37, oben: 10, prof: profAn ? "stolz" : null, t }), 91);
 }
 folge($("a-ende"), [
-  { frage: "Wie viele Bretter fehlen von 63 bis 100?", einheit: "Bretter", wert: 37, ok: "Von 63 bis 70 sind es 7, bis 100 noch 30. Zusammen 37.", fehler: [[47, "Das hat der Professor auch gesagt. 63 + 47 sind aber 110. Nach dem ersten Sprung stehst du schon bei 70. Wie weit ist es von dort bis 100?"], [30, "Von 70 bis 100 sind es 30. Der erste Sprung von 63 bis 70 fehlt noch."], [27, "63 + 27 = 90. Es fehlt noch ein Zehner."], [38, "Eins zu viel. 63 + 38 = 101. Zähl die Sprünge."], [43, "63 + 43 = 106. Von 3 bis 10 fehlen 7, nicht 3."]], sonst: "Spring zuerst zum nächsten Zehner, dann bis 100.", hilfen: ["Von 63 bis 70 sind es 7.", "Von 70 bis 100 sind es 30.", "7 + 30 = 37."] },
-  { frage: "Das orange Stück ist 47 Bretter lang. Gebraucht werden 37. Wie viele Bretter muss er abschneiden?", einheit: "Bretter", wert: 10, ok: "47 − 37 = 10. Genau ein Zehner war zu viel. Er hatte 60 + 40 = 100 gerechnet und danach noch 3 + 7 = 10 dazugenommen. Zusammen waren das 110.", fehler: [[37, "37 Bretter sollen liegen bleiben. Gefragt ist, was übrig ist."], [84, "Du hast zusammengezählt. Gefragt ist der Unterschied."], [11, "Zähl die Sprünge von 37 bis 47."], [9, "Zähl die Sprünge von 37 bis 47."], [1, "1 Zehner, ja. Wie viele Bretter sind das?"]], sonst: "Wie groß ist der Unterschied zwischen 37 und 47?", hilfen: ["Die Einer sind gleich: 7 und 7. Nur die Zehner sind verschieden.", "47 − 37 = 10."] }],
-  { zeig: i => { const s = $("b-ende"); $("ende-titel").textContent = i ? "Wie viel schneidet der Professor ab?" : "Wie viele Bretter sind noch frei?"; if (i < 2) flur(s, { rolle: [67.5, ROLL], frage: i ? "37" : "?", notiz: i ? "oranges Stück: 47 Bretter" : "" }); if (i === 2) { $("text-ende").hidden = true; $("schluss").hidden = false; szenePasst(); } } });
+  { frage: "Wie viele Plätze sind noch frei?", einheit: "Plätze", wert: 37, ok: "Von 63 bis 70 sind es 7, bis 100 noch 30. Zusammen 37.", fehler: [[47, "Das hat der Professor auch gesagt. 63 + 47 sind aber 110. Nach dem ersten Sprung stehst du schon bei 70. Wie weit ist es von dort bis 100?"], [30, "Von 70 bis 100 sind es 30. Der erste Sprung von 63 bis 70 fehlt noch."], [27, "63 + 27 = 90. Es fehlt noch ein Zehner."], [38, "Eins zu viel. 63 + 38 = 101. Zähl die Sprünge."], [43, "63 + 43 = 106. Von 3 bis 10 fehlen 7, nicht 3."]], sonst: "Spring zuerst zum nächsten Zehner, dann bis 100.", hilfen: ["Von 63 bis 70 sind es 7.", "Von 70 bis 100 sind es 30.", "7 + 30 = 37."] },
+  { frage: "Der Professor hat 47 Pinguine geholt. Nur 37 Plätze sind frei. Wie viele Pinguine bekommen keinen Platz?", einheit: "Pinguine", wert: 10, ok: "47 − 37 = 10. Genau eine Reihe zu viel. Er hatte 60 + 40 = 100 gerechnet und danach noch 3 + 7 = 10 dazugenommen. Zusammen waren das 110.", fehler: [[37, "37 bekommen einen Platz. Gefragt sind die anderen."], [84, "Du hast zusammengezählt. Gefragt ist der Unterschied."], [11, "Zähl die Sprünge von 37 bis 47."], [9, "Zähl die Sprünge von 37 bis 47."], [1, "1 Zehner, ja. Wie viele Pinguine sind das?"]], sonst: "Wie groß ist der Unterschied zwischen 37 und 47?", hilfen: ["Die Einer sind gleich: 7 und 7. Nur die Zehner sind verschieden.", "47 − 37 = 10."] }],
+  { zeig: i => { $("ende-titel").textContent = i ? "Wie viele Pinguine bekommen keinen Platz?" : "Wie viele Plätze sind noch frei?"; if (i < 2) theater($("b-ende"), { reihen: 10, da: 63, oben2: i ? "37 frei" : "" , unten: i ? "" : "63 + ? = 100" }); if (i === 2) { $("text-ende").hidden = true; $("schluss").hidden = false; vollesHaus(); } } });
 
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
 nachAntwort("a-zaehlen-1", { gesicht: "verlegen", satz: "„Mein Zaun hat vier Pfosten. Das Ende halte ich selbst.“" });
 nachAntwort("a-ausgleich-2", { gesicht: "erschrocken", satz: "„Man bekommt den Euro zurück? Ich habe immer noch einen dazugelegt.“" });
-nachAntwort("a-erwisch-2", { gesicht: "verlegen", seite: "links", satz: "„Zehn Stühle standen im Flur. Auf der Falte.“" });
+nachAntwort("a-erwisch-2", { gesicht: "verlegen", seite: "links", satz: "„Zehn Bretter zu viel Teppich. Jetzt habe ich einen Hügel im Flur.“" });
 starten();

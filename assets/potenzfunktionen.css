@@ -13,12 +13,9 @@ button.vz{min-width:3.2rem;font-size:1.4rem;line-height:1;font-weight:700}
 .auswahl button{font-size:1.2rem}
 .tippfeld{cursor:pointer}.tippfeld:focus-visible{outline:none}.tippfeld:focus-visible rect{stroke-width:7}
 .merke.satz .klein{font-size:1.125rem;font-weight:400}
-/* Erste Seite: Tafel unter dem Bild, das Endbild bleibt frei. Im Film liegen die Knöpfe unter dem Bild. */
-#schlitten-1 .zwischen{position:static;background:#1c1a17}
-#schlitten-1.film .rahmen{padding-bottom:3.6rem}#schlitten-1.film .rahmen:has(.zwischen:not([hidden])){padding-bottom:0}
-#schlitten-1.film .ecke{top:auto;bottom:.4rem;right:auto;left:.4rem}#schlitten-1:not(.film) .ecke{left:auto;right:.3rem}
-#schlitten-1 .blase,#ende .blase{width:100%}
-#schlitten-1 .blase:before,#ende .blase:before{left:calc(84% - .5rem)}
+#schlitten-1:not(.film) .ecke{position:static;margin:.6rem .3rem .3rem}
+#ende .blase{width:100%}
+#ende .blase:before{left:calc(84% - .5rem)}
 @media (min-width:52rem){.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:34rem;margin:auto}}
 @media (min-width:561px){.rahmen svg text{font-size:28px}}
 .m.zeile{display:block;white-space:nowrap;margin-top:.4rem}

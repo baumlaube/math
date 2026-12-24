@@ -24,16 +24,10 @@
 #b-minus-2.offen{cursor:pointer}
 #b-hundert-1 .griff{touch-action:none;cursor:ew-resize}
 .tafel b{white-space:normal}
-/* Unter dem Film steht die Tafel, das Schlussbild bleibt frei */
-#teppich-1 .zwischen{position:static;background:#1c1a17}
-#teppich-1:not(.film) .ecke{left:auto;right:.3rem}
-#teppich-1.film .rahmen{padding-bottom:3.6rem}
-#teppich-1.film .rahmen:has(.zwischen:not([hidden])){padding-bottom:0}
-#teppich-1.film .ecke{top:auto;bottom:.4rem;left:.4rem;right:auto}
-.ohne-prof #teppich-1 .ecke{position:absolute}
+#theater-1:not(.film) .ecke{left:auto;right:.3rem;top:.2rem}
+.ohne-prof #theater-1 .ecke{position:absolute}
 #ende .rahmen{position:relative;top:0}
 #film-blase,#blase-ende{width:100%;box-sizing:border-box}
 #film-blase:before,#blase-ende:before{left:calc(var(--sp,62%) - .5rem)}
 @media (min-width:52rem){.rahmen:not(.wechsel)>svg:not(.symbol){max-width:34rem;margin:auto}#ende .rahmen>svg:not(.symbol){max-width:none}}
-/* Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
-@media (min-width:52rem){#teppich-1.film .rahmen{max-width:clamp(22rem,calc((100vh - 27rem) * 1.6),40rem);margin-inline:auto}}
+@media (min-width:52rem){#theater-1:not(.film) .rahmen.wechsel{max-width:clamp(22rem,calc((100vh - 27rem) * 1.6),36rem);margin-inline:auto}#ende .rahmen{max-width:38rem;margin-inline:auto}}

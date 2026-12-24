@@ -109,67 +109,12 @@ function rasen(svg, { bahnen = 0, text = {}, kasten = false, rest = 0, ergebnis 
 }
 const spricht = (blase, t) => { blase.innerHTML = `<small>Professor Daumen:</small> ${t}`; blase.hidden = false; };
 const profBei = (g, x, y, sx, w = 0, gr = 1.5, wie = "steht") => { const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${y}) rotate(${w}) scale(${gr * sx} ${gr})` }); p.innerHTML = profBild(wie); g.append(p); return p; };
-/* Über jedem Bild ist Platz für die Denkblase */
-const RASEN_BLASE = { x: 10, y: -208, b: 600, h: 256, kopf: [560, 196] }, RASEN_ENDE = { ...RASEN_BLASE, kopf: [352, 262] };
-const wieVielRasen = g => { const Q = ([a, b]) => [300 + a * 18, -58 - b * 18 * 1.05], add = e => (g.append(e), e); add(el("circle", { cx: 116, cy: -100, r: 42, fill: ERDE, stroke: GRAS, "stroke-width": 11 })); for (const r of [27, 14]) add(el("circle", { cx: 116, cy: -100, r, fill: "none", stroke: GRAS, "stroke-width": 5 })); denkText(g, 120, -28, "? m²", 44, DENKFRAGE); denkPfeil(g, [178, -96], [222, -96]);
-  add(vieleck(BEET.map(Q), { fill: ERDE, stroke: "#6d4c31", "stroke-width": 4 })); add(linie(Q([0, 0]), Q([12, 0]), { stroke: "#1259a8", "stroke-width": 7 })); add(linie(Q([0, 0]), Q([3, 4]), { stroke: "#24221f", "stroke-width": 7 })); denkText(g, 408, -28, "12 m", 40, "#1259a8"); denkText(g, 288, -124, "5 m", 40); };
-const zuVielRasen = g => { const Q = ([a, b]) => [70 + a * 18, -58 - b * 18 * 1.05], add = e => (g.append(e), e); // sein Denkfehler: das Rechteck um die Fläche herum
-  add(vieleck([[0, 0], [12, 0], [12, 5], [0, 5]].map(Q), { fill: GRAS, "fill-opacity": .45, stroke: GRASD, "stroke-width": 4, "stroke-dasharray": "10 7" })); add(vieleck(BEET.map(Q), { fill: ERDE, stroke: "#6d4c31", "stroke-width": 4 })); denkText(g, 430, -92, "60 m²", 62, "#b84a00"); };
-/* Film, Bild 1: Der Professor steht neben der Tafel mit seiner Skizze. mess: so viel von der schrägen Kante ist schon gemessen. kipp: Er stellt die schräge Kante in Gedanken gerade hin (0 bis 1). Daraus wird sein Rechteck, 12 m mal 5 m */
-function skizze(svg, { mess = 1, kipp = 0, rechnung = false }) {
-  svg.setAttribute("viewBox", "0 0 720 470"); svg.replaceChildren(); const add = e => (svg.append(e), e), P = ([x, y]) => [70 + x * 33, 266 - y * 33];
-  add(el("rect", { width: 720, height: 390, fill: "#cdeafc" })); add(el("rect", { y: 390, width: 720, height: 80, fill: KIES }));
-  for (const x of [130, 400]) add(linie([x, 330], [x + (x < 200 ? -30 : 30), 440], { stroke: "#7a4b2a", "stroke-width": 12 }));
-  add(el("rect", { x: 22, y: 70, width: 484, height: 268, rx: 8, fill: "#fff", stroke: "#7a4b2a", "stroke-width": 10 }));
-  if (rechnung) add(vieleck([[0, 0], [12, 0], [12, 5], [0, 5]].map(P), { fill: GRAS, "fill-opacity": .45, stroke: GRASD, "stroke-width": 5, "stroke-dasharray": "14 9" }));
-  flaeche(add, BEET.map(P), ERDE, .8, "#6d4c31", 4); mass(add, P([0, 0]), P([12, 0]), "12 m", [0, 16], "t-gross", BLAU);
-  if (mess) { const w = Math.atan2(4, 3) + (Math.PI / 2 - Math.atan2(4, 3)) * kipp, b = [5 * mess * Math.cos(w), 5 * mess * Math.sin(w)]; kante(add, P([0, 0]), P(b), "#24221f", 9); if (mess === 1) add(schrift([66 + 52 * kipp, (P([0, 0])[1] + P(b)[1]) / 2 - 8], "5 m")); }
-  if (rechnung) add(schrift(P([6.4, 1.9]), "12 · 5 = 60"));
-  profBei(svg, 610, 436, 1, 0, 1.5, ["steht", { arm: [100, 112] }]); svg.querySelectorAll("text").forEach(e => { e.style.fontSize = "34px"; }); denkRaum(svg, 214, "#cdeafc");
-}
-/* Film, Bild 2: von der Seite. Der Rasen kommt von der Rolle. x: wo der Professor steht. Fläche bis 640, dann Kies, Teich von 900 bis 1300. */
-const TEICH = { m: 1100, r: 200, y: 392 }, BODEN = 380;
-function rollen(svg, x, { sinkt = 0, ente = 0, spritz = 0 } = {}) {
-  svg.setAttribute("viewBox", "0 0 720 470"); svg.replaceChildren(); const w = el("g", { transform: `translate(${-Math.min(Math.max(x - 260, 0), 740)} 0)` }), add = e => (w.append(e), e);
-  svg.append(el("rect", { width: 720, height: 470, fill: "#cdeafc" })); svg.append(w);
-  for (const [a, b] of [[60, 90], [330, 60], [760, 80], [1030, 60], [1330, 90]]) add(el("ellipse", { cx: a, cy: BODEN - 30, rx: b, ry: 60, fill: "#a9d3a0" }));
-  add(el("rect", { x: -50, y: BODEN, width: 690, height: 100, fill: ERDE })); add(el("rect", { x: 640, y: BODEN, width: 900, height: 100, fill: KIES }));
-  add(el("rect", { x: 634, y: BODEN - 16, width: 14, height: 34, rx: 4, fill: "#8b8b8b" }));
-  add(el("ellipse", { cx: TEICH.m, cy: TEICH.y, rx: TEICH.r, ry: 26, fill: "#4a9ad0" }));
-  const rand = x + 118, R = 74 - 26 * Math.min(Math.max((x - 120) / 960, 0), 1), tief = s => { const d = (s - x) / 130; return s < TEICH.m - TEICH.r + 10 || s > TEICH.m + TEICH.r - 10 ? 0 : 20 * Math.exp(-d * d) * Math.min(1, Math.max(0, (x - 880) / 100)) + 60 * sinkt * Math.exp(-d * d * 6); };
-  const bahn = [], ende = sinkt ? 1330 : rand; for (let s = -50; s <= ende; s += 8) bahn.push([s, BODEN - 5 + tief(s)]);
-  const male = teil => { if (teil.length < 2) return; add(el("polyline", { points: punkte(teil), fill: "none", stroke: GRAS, "stroke-width": 15 })); for (let i = 0; i < teil.length; i += 2) add(linie([teil[i][0], teil[i][1] - 6], [teil[i][0] + 3, teil[i][1] - 15], { stroke: GRASD, "stroke-width": 3 })); };
-  if (sinkt) { male(bahn.filter(p => p[0] < x - 60)); male(bahn.filter(p => p[0] > x + 60)); } else male(bahn);
-  const id = "teich-kante"; const c = el("clipPath", { id }); c.append(el("path", { d: `M-100-100H1700V${TEICH.y}H${TEICH.m + TEICH.r}A${TEICH.r} 26 0 0 1 ${TEICH.m - TEICH.r} ${TEICH.y}H-100Z` })); add(c);
-  const g = add(el("g", sinkt ? { "clip-path": `url(#${id})` } : {})), er = profBei(g, x, BODEN + 2 + (sinkt ? 112 * sinkt : tief(x)), -1, sinkt ? 0 : Math.sin(x / 18) * 2, 1.5, sinkt ? (sinkt < 1 ? "erschrickt" : ["steht", { gesicht: "verlegen" }]) : ["steht", { arm: [72, 88], arm2: [60, 86, 1.25], ...(x % 100 ? { schritt: x / 16 } : {}) }]); if (ente) er.querySelector(".ente").setAttribute("opacity", 1);
-  const rx = sinkt ? 1330 : rand, ry = BODEN - 10 - R + (sinkt ? 0 : tief(rand)); add(el("circle", { cx: rx, cy: ry, r: R, fill: ERDE, stroke: GRAS, "stroke-width": 12 }));
-  for (let r = R - 16, i = 0; r > 6; r -= 13, i++) add(el("circle", { cx: rx + (i % 2 ? 2 : -2), cy: ry, r, fill: "none", stroke: GRAS, "stroke-width": 5 }));
-  if (spritz) for (const [a, b, r] of [[-110, 60, 9], [-70, 120, 8], [-20, 160, 10], [40, 150, 8], [85, 110, 10], [120, 50, 8]]) add(el("circle", { cx: x + a * spritz, cy: BODEN - b * Math.sin(Math.PI * spritz), r, fill: "#4a9ad0" }));
-  denkRaum(svg, 214, "#cdeafc");
-}
-async function szeneRasen(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, fest(t)); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen denkt an eine Rolle Rasen und an eine Fläche, unten 12 Meter lang, an der schrägen Kante 5 Meter lang. Wie viele Quadratmeter Rasen braucht er? Auf seiner Skizze stellt er die schräge Kante gerade hin. So wird daraus ein Rechteck, 12 mal 5 gleich 60. Es ist größer als die Fläche. Dann rollt er Rasen aus. Die Fläche ist fertig, aber auf der Rolle ist noch viel. Er rollt weiter, über den Weg und über einen Teich. Dort sinkt er ein. Auf seinem Kopf sitzt eine Ente. In der Denkblase steht 60 Quadratmeter mit dem Schild: falsch. Danach steht in der Denkblase wieder die Frage."></svg>';
-  const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  const ende = () => { rollen(svg, TEICH.m, { sinkt: 1, ente: 1 }); return denkBlase(svg, RASEN_ENDE, wieVielRasen); };
-  if (ruhig) { ende(); sag("„Hier ist der Boden etwas weich.“"); return fertig(); }
-  skizze(svg, { mess: 0 }); await warte(400); if (alt()) return;
-  const g = denkBlase(svg, RASEN_BLASE, wieVielRasen); await denkBlende(g, 0, 1); await warte(2700); if (alt()) return; await denkBlende(g, 1, 0);
-  await lauf(700, u => skizze(svg, { mess: u })); if (alt()) return; await warte(400); if (alt()) return;
-  sag("„12 m und 5 m. Also 60 m² Rasen.“"); await lauf(800, u => skizze(svg, { kipp: weich(u, 0, 1) })); if (alt()) return; skizze(svg, { kipp: 1, rechnung: true }); await warte(1700); if (alt()) return;
-  blase.hidden = true; await lauf(1700, u => rollen(svg, 60 + 440 * u)); if (alt()) return;
-  sag("„Fertig. Aber da ist noch Rasen auf der Rolle.“"); await warte(1500); if (alt()) return;
-  await lauf(2700, u => rollen(svg, 500 + (TEICH.m - 500) * u)); if (alt()) return;
-  blase.hidden = true; await warte(500); if (alt()) return;
-  await lauf(650, u => rollen(svg, TEICH.m, { sinkt: Math.max(.01, u * u), spritz: Math.max(.01, u) })); if (alt()) return;
-  rollen(svg, TEICH.m, { sinkt: 1 }); await warte(500); if (alt()) return; rollen(svg, TEICH.m, { sinkt: 1, ente: 1 }); await warte(900); if (alt()) return;
-  sag("„Hier ist der Boden etwas weich.“"); await denkFalsch(svg, alt, RASEN_ENDE, zuVielRasen, { x: 430, y: -28 }); if (alt()) return; await denkBlende(ende(), 0, 1); await warte(1000); if (!alt()) fertig();
-}
-beimZeigen["rasen-1"] = einmal(filmBuehne($("rasen-1"), szeneRasen));
+const FILMTEXT = "Ein leeres Beet mit einer niedrigen Mauer, unten 12 Meter lang, die schräge Kante ist 5 Meter lang. Professor Daumen fragt sich, wie viele Quadratmeter Rasen er braucht. In Gedanken stellt er die schräge Kante gerade hin. So wird aus dem Beet ein Rechteck: 12 mal 5 gleich 60. Er stopft 60 Quadratmeter Rasen in das Beet. Der Rasen bekommt Beulen. Er tritt eine Beule platt, da kommt die nächste. Dann hebt ihn der Rasen auf einem Hügel hoch. 12 mal 5 ist durchgestrichen: Das ist das Rechteck um das Beet. Am Schluss fragt er: Wie viel Rasen passt genau in das Beet?";
+beimZeigen["rasen-1"] = einmal(filmBuehne($("rasen-1"), szeneFilm("dreieck-trapez-1", FILMTEXT)));
 rasen($("t1"), { kasten: true, ergebnis: "? m²", text: { a: "12 m", s: "5 m" } });
-wahl("a-t1", "Wie viel Rasen braucht er für die braune Fläche?", [
-  ["Weniger als 60 m²", true, "Die braune Fläche liegt ganz in dem gestrichelten Rechteck und füllt es nicht aus. Alles Grüne ist zu viel. Wie viel er genau braucht, rechnest du am Ende aus."],
-  ["Genau 60 m²", false, "60 m² hat das gestrichelte Rechteck. Füllt die braune Fläche es ganz aus?"], ["Mehr als 60 m²", false, "60 m² hat das gestrichelte Rechteck. Ragt die braune Fläche irgendwo darüber hinaus?"]],
+wahl("a-t1", "Wie viel Rasen braucht er für das braune Beet?", [
+  ["Weniger als 60 m²", true, "Das Beet liegt ganz in dem gestrichelten Rechteck und füllt es nicht aus. Alles Grüne ist zu viel. Es fehlt noch die Höhe: gerade nach oben gemessen, nicht schräg. Und wie lang das Beet oben ist. Am Ende rechnest du es aus."],
+  ["Genau 60 m²", false, "60 m² hat das gestrichelte Rechteck. Füllt das Beet es ganz aus?"], ["Mehr als 60 m²", false, "60 m² hat das gestrichelte Rechteck. Ragt das Beet irgendwo darüber hinaus?"]],
   () => bewegung($("t1"), 1900, t => rasen($("t1"), { kasten: true, ergebnis: "? m²", text: { a: "12 m", s: "5 m" }, rest: t >= 1900 ? 1 : .999 * Math.sin(Math.min(t / 1900, 1) * 2.5 * Math.PI) ** 2 })));
 
 /* Rechteck mit Kästchen, 6 × 4. reihen: so viele Reihen sind schon gezählt */
@@ -424,7 +369,7 @@ function ueben() {
     if (form === "T") { f.c = ganzzahl(3, gefuehrt ? 6 : 9); f.a = ganzzahl(f.c + 2, gefuehrt ? 11 : 16); if (v + f.c > f.a || (f.a + f.c) % 2 || f.c === h || f.a === h) continue; } else { f.g = ganzzahl(4, 16); if ((!aussen && v >= f.g) || (form === "P" && f.g - v < 2) || f.g === h || f.g === s || (form === "D" && f.g * h % 2)) continue; }
     const br = form === "T" ? f.a : form === "P" || aussen ? f.g + v : f.g; if (br / h > 2.8 || br / h < .7 || (form !== "D" && f.g - v < 2)) continue;
     if (form === "D" && !aussen && (v < 1 || f.g - v < 1)) continue;
-    A = form === "T" ? (f.a + f.c) / 2 * h : form === "P" ? f.g * h : f.g * h / 2; neu = art + br + "-" + h; if (neu === zuletzt) continue;
+    A = form === "T" ? (f.a + f.c) / 2 * h : form === "P" ? f.g * h : f.g * h / 2; if (A === (form === "T" ? f.a * f.c : form === "D" ? f.g + h : 2 * (f.g + s))) continue; neu = art + br + "-" + h; if (neu === zuletzt) continue;
     const gut = art === "H" || art === "G"; if ((!gefuehrt || uebBild(f, { A: gut ? `${A} ${q}` : null, w: null, paar: "?", ganz: true })) && uebBild(f, gut ? { A: `${A} ${q}`, paar: gefuehrt ? `${2 * A} ${q}` : null } : {}) && uebBild(f, { A: `${A} ${q}`, w: `${art === "G" ? f.g : h} ${e}`, paar: gefuehrt && gut ? `${2 * A} ${q}` : null })) break; // haben die Texte keinen Platz, andere Zahlen nehmen
   }
   zuletzt = neu; const { form, g, h, s, a, c } = f, NAME = { D: "Dreieck", P: "Parallelogramm", T: "Trapez" }[form], x = art === "G" ? h : g, was = art === "G" ? "Grundseite" : "Höhe", dop = form === "D" ? 2 * A : A, L2 = art === "G" ? g : h;
@@ -471,13 +416,13 @@ frag($("a-erwisch"), { frage: "Wie groß ist der Giebel?", einheit: "m²", wert:
 /* ---------- 8 Zum Schluss ---------- */
 const XT = { a: "12 m", c: "6 m", h: "4 m", s: "5 m" }; rasen($("x1"), { text: XT });
 function wohnzimmer() {
-  const svg = $("szene-ende").appendChild(el("svg", { viewBox: "0 0 720 430", role: "img", "aria-label": "Das Wohnzimmer von Professor Daumen. Auf dem ganzen Boden liegt Rasen. Er steht neben dem Sofa und gießt ihn. Auf seinem Kopf sitzt eine Ente." })), add = e => (svg.append(e), e);
+  const svg = $("szene-ende").appendChild(el("svg", { viewBox: "0 0 720 430", role: "img", "aria-label": "Das Wohnzimmer von Professor Daumen. Auf dem ganzen Boden liegt Rasen. Er steht neben dem Sofa und gießt ihn." })), add = e => (svg.append(e), e);
   add(el("rect", { width: 720, height: 290, fill: "#f6e6cf" })); add(el("rect", { y: 280, width: 720, height: 12, fill: "#c9a878" })); add(el("rect", { y: 292, width: 720, height: 138, fill: GRAS }));
   for (let i = 0; i < 70; i++) { const x = (i * 97) % 715 + 3, y = 306 + (i * 53) % 118; add(weg(`M${x} ${y}l-4-12M${x} ${y}l1-15M${x} ${y}l6-11`, { stroke: GRASD, "stroke-width": 3 })); }
   add(el("rect", { x: 70, y: 40, width: 150, height: 120, fill: "#cdeafc", stroke: "#8a6a3e", "stroke-width": 9 })); add(el("rect", { x: 138, y: 128, width: 12, height: 22, fill: "#7a4b2a" })); add(el("path", { d: "M104 132L144 66L184 132Z", fill: "#2f7d46" }));
   add(el("rect", { x: 40, y: 205, width: 270, height: 95, rx: 22, fill: "#8a1660" })); add(el("rect", { x: 30, y: 260, width: 290, height: 72, rx: 16, fill: "#a52a78" })); for (const x of [22, 292]) add(el("rect", { x, y: 238, width: 36, height: 94, rx: 14, fill: "#74104f" }));
   for (const x of [48, 292]) add(el("rect", { x, y: 328, width: 12, height: 22, fill: "#5a3a20" }));
-  const p = profBei(svg, 590, 408, 1, 0, 1.75, ["steht", { arm: [107, 107], hand: "faust", gesicht: "stolz" }]); p.querySelector(".ente").setAttribute("opacity", 1);
+  const p = profBei(svg, 590, 408, 1, 0, 1.75, ["steht", { arm: [107, 107], hand: "faust", gesicht: "stolz" }]);
   add(weg("M508 206q-20-30-46 0", { stroke: "#1259a8", "stroke-width": 8 })); add(el("path", { d: "M452 206H512L506 258H458Z", fill: "#3f86c9", stroke: "#1259a8", "stroke-width": 4 })); add(weg("M456 240L416 214", { stroke: "#1259a8", "stroke-width": 11 })); add(weg("M408 226L424 204", { stroke: "#1259a8", "stroke-width": 8 }));
   for (const [x, y] of [[404, 238], [396, 262], [408, 278], [388, 300], [402, 318], [380, 336]]) { const d = add(el("circle", { cx: x, cy: y, r: 5, fill: "#4a9ad0" })); if (!ruhig) d.animate([{ transform: "translateY(-12px)", opacity: 1 }, { transform: "translateY(26px)", opacity: .2 }], { duration: 700, iterations: 14 }); }
   spricht($("blase-ende"), fest("„Der Rest liegt im Wohnzimmer. 6 m mal 4 m, das hat genau gepasst.“"));

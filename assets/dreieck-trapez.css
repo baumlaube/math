@@ -9,14 +9,7 @@
 svg.hell{background:#fff}
 .blase small{display:block;font-size:.9rem;font-weight:400}
 @media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding-inline:.3rem;font-size:.92rem}}
-.filmecke{position:absolute;top:.3rem;right:.3rem;display:flex;gap:.3rem;z-index:1}
 .rahmen.vorher{position:relative!important}
 .formeln p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem}.formeln small{font-size:1rem;font-weight:400}
 /* Was nach der Lösung darunter steht, schiebt sich beim Rollen über das klebende Bild */
 #ende-merke,#segel-heft{position:relative;z-index:3;background:var(--bg)}
-/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
-#rasen-1.film .zwischen{position:static;background:#1c1a17}
-#rasen-1.film .pfeil.nur-film,#rasen-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#rasen-1.film .filmecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
-@media (min-width:52rem){#rasen-1.film .rahmen{max-width:clamp(20rem,calc((100vh - 29rem) * 1.1),36rem);margin-inline:auto}}
-@media (min-width:52rem){#rasen-1.film #film-blase{width:max-content;max-width:100%;box-sizing:border-box;margin-inline:auto}#rasen-1.film #film-blase:before{left:45%}}
