@@ -188,89 +188,10 @@ function hang(svg, { spur = 0, punktiert = false, ball = null, prof = null, blic
 }
 const verlauf = (ms, f, alt = () => false) => new Promise(g => { if (ruhig) { f(1, 0); return g(); } const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, t); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
 const rollt = x => [x, wiese(x)], sanft = u => u * u * (3 - 2 * u);
-/* ---------- Der Film: gezeichnet nach entwurf/drehbuecher/parabeln-schneiden.md, Bild 390 × 260 ----------
-   Jedes Bild ist eine Funktion (b, t): b(teil) zeichnet, t sind Millisekunden seit Bildanfang. */
-const FILM = (() => {
-  const FARBEN = ["#e2453b", "#f7c600", "#3f8fd2", "#4aa85a", "#e8730c", "#b04a9c"], RAND = "#3b2c21", KREIDE = "#fff", GELB = "#ffd84a", LILA = "#8a1660";
-  const gruppe = ({ "data-mass": _, ...attr }, ...teile) => { const g = el("g", attr); g.append(...teile.filter(Boolean)); return g; };
-  const flaeche = (d, fill, mehr = {}) => el("path", { d, fill, ...mehr });
-  const zug = (d, stroke = RAND, w = 2, mehr = {}) => el("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...mehr });
-  const zahlwert = (x, y, t, gr = 40, farbe = "#fff", mehr = {}) => el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central", style: `font:700 ${gr}px system-ui,sans-serif;fill:${farbe};stroke:none`, ...mehr }, t);
-  Object.assign(PROFFIGUR.GESICHT, (() => {
-    const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, br = d => s(d, "#8f8779", 2.6), a = x => `<ellipse cx="${x}" cy="-116.5" rx="4.3" ry="5" fill="#fff" stroke="${R}" stroke-width="1.1"/>`;
-    return {
-      augenhoch: a(-9.8) + a(3.8) + `<circle cx="-9.6" cy="-119.4" r="2"/><circle cx="4" cy="-119.4" r="2"/>` + br("M-13.6-124.6q3-2 6-.8M.6-125.2q4-2.4 7.2.4") + s("M-6-98H1.6", R, 1.7),
-      selig: `<path d="M-13.6-116h7.6a3.8 4.4 0 0 1-7.6 0zM-.2-116h7.8a3.9 4.4 0 0 1-7.8 0z" fill="#fff"/><path d="M-11.8-116h3.6a1.8 2 0 0 1-3.6 0zM1.6-116h3.6a1.8 2 0 0 1-3.6 0z" fill="#1d1a19"/>` + s("M-14-116H-5.6M-.6-116H8", R, 2.2) + br("M-13.6-122.4q3-2.6 6-1.2M.6-123.4q4-2.6 7.2 0") + s("M-8-99.6Q-2.6-94.6 3.6-100.6", R, 1.8),
-      staunt: a(-9.8) + a(3.8) + `<circle cx="-11" cy="-116" r="1.9"/><circle cx="2.6" cy="-116" r="1.9"/>` + br("M-14.6-127.6q3.4-3.4 6.8-1.4M.4-129q4-3 7.8 0") + s("M-6.4-97.6Q-2.8-99.6 1-97.6", R, 1.8),
-      mitleidig: a(-9.8) + `<circle cx="-11" cy="-116" r="1.9"/>` + s("M-.4-117.4Q3.4-113.4 7.4-117", R, 2) + br("M-14.4-121.6L-7.8-125.4M.4-126L7.8-121.6") + `<ellipse cx="-3.4" cy="-97.6" rx="2" ry="1.7" fill="#b5695a" stroke="${R}" stroke-width="1.1"/>` + s("M-7.4-99.4l1.4 1.2M.8-99.8l-1.4 1.4", R, 1)
-    };
-  })());
-  function professor({ x, y, gr = 160, haltung = "steht", gesicht, greift, greift2, spiegel = false, dreh = 0, um = [0, 0], mehr = {} }) {
-    const m = gr / 160, o = { ...(typeof haltung === "string" ? PROFFIGUR.HALTUNG[haltung] : haltung), ...mehr }; if (gesicht) o.gesicht = gesicht;
-    const arm = (ziel, sx) => { const r = dreh * Math.PI / 180, px = (ziel[0] - x) / m * (spiegel ? -1 : 1) - um[0], py = (ziel[1] - y) / m - um[1], qx = px * Math.cos(r) + py * Math.sin(r) + um[0], qy = -px * Math.sin(r) + py * Math.cos(r) + um[1], dx = qx - sx, dy = qy + 86, w = Math.atan2(-dx, dy) * 180 / Math.PI; return [w - 6, w + 6, Math.hypot(dx, dy) / 43.8]; };
-    if (greift) o.arm = arm(greift, -10); if (greift2) o.arm2 = arm(greift2, 12);
-    const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m}) rotate(${dreh} ${um[0]} ${um[1]})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(o); return g;
-  }
-  function denkblase({ x, y, b, h, kopf }, ...inhalt) { const g = el("g"), m = .5; gedankenblase(t => g.append(gruppe({ transform: `scale(${m})` }, t)), { x: x / m, y: y / m, b: b / m, h: h / m, kopf: kopf.map(v => v / m) }); g.append(...inhalt); return g; }
-  const striche = (farbe, w, ...d) => gruppe({}, ...d.map(p => zug(p, farbe, w)));
-  const schrift2 = (x, y, t, gr = 16, farbe = "#24221f", anker = "middle") => zahlwert(x, y, t, gr, farbe, { "text-anchor": anker }), kasten = (x, y, b, h, fill, mehr = {}) => el("rect", { x, y, width: b, height: h, fill, ...mehr });
-  Object.assign(PROFFIGUR.GESICHT, (() => { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, G = "#8f8779";
-    return { zuckt: `<ellipse cx="-10.4" cy="-116" rx="6.6" ry="8" fill="#fff" stroke="${R}" stroke-width="1.2"/><circle cx="-11" cy="-115.6" r="1.8" fill="#1d1a19"/><path d="M-1.4-115.4Q4.6-111 10.8-115.8Q9.6-109.6 4.6-109.6Q-.4-109.6-1.4-115.4Z" fill="#fff" stroke="${R}" stroke-width="1"/><circle cx="4" cy="-112.6" r="1.7" fill="#1d1a19"/><path d="M-2-115.4Q4.6-124 11.2-115.8Q4.6-111-2-115.4Z" fill="#e9b48c" stroke="${R}" stroke-width="1.2"/>` + s("M-17-127.6q4-3.6 9-1.4M0-122.4q5-1 10.6-4.4", G, 2.8) + s("M13.4-119l3.4-2M14-115.8h3.8M13.4-112.8l3.2 1.8", "#c22a22", 1.5) + `<path d="M-11.6-101.4Q-2-96.4 10.4-104Q7-90.4-1.8-90.6Q-9.6-91-11.6-101.4Z" fill="#fff" stroke="${R}" stroke-width="1.4"/>` + s("M-10-97.4Q-1.6-93.4 8.8-98.4", R, .9),
-      kuss: s("M-13.6-115.6q3.4 3 7 0M0-115.6q3.8 3.2 8 0", R, 2) + s("M-14-122.6q3-2.4 6.4-1M.4-123.6q4-2.6 7.6 0", G, 2.6) + `<path d="M-6.4-100.2q3-2.6 4.6.4q3-1.8 2.8 1.2q-.6 1.6-2 1.6q1.6 1.2.2 3q-2.4 1.6-4.4-.8z" fill="#c9675c" stroke="${R}" stroke-width="1"/>`,
-      ratlos: `<ellipse cx="-9.8" cy="-116" rx="4.6" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.1"/><circle cx="-11" cy="-114" r="2" fill="#1d1a19"/><ellipse cx="4" cy="-116" rx="4.6" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.1"/><circle cx="2.6" cy="-114" r="2" fill="#1d1a19"/>` + s("M-15-122.4l7-1.6M.4-128.4q4.4-3 8 .4", G, 2.6) + s("M-8.4-97.4q3-3 5.6-.6t5.6-1.6", R, 1.9) }; })());
-  const wurf = x => -.1 * x * x + 1.2 * x, wiesenhoehe = x => Math.max(0, .4 * x - 2), hangort = (o, x, y) => [o.x + x * o.m, o.y - y * o.m];
-  const hangwiese = o => { const r = (400 - o.x) / o.m, P = (x, y) => hangort(o, x, y).join(" "); return gruppe({}, kasten(0, 0, 390, 260, "#cdeafc"), flaeche(`M-5 ${o.y}H${o.x + 5 * o.m}L${P(r, wiesenhoehe(r))}V270H-5Z`, "#8cc36c"), zug(`M-5 ${o.y}H${o.x + 5 * o.m}L${P(r, wiesenhoehe(r))}`, "#3f7a2c", 3.5)); };
-  const flugbahn = (o, a, b, mehr = {}) => zug("M" + Array.from({ length: 41 }, (_, i) => hangort(o, a + (b - a) * i / 40, wurf(a + (b - a) * i / 40)).map(v => v.toFixed(1)).join(" ")).join("L"), "#1259a8", 3.5, mehr);
-  const ballmaschine = (x, y, m = 1) => gruppe({ transform: `translate(${x} ${y}) scale(${m})` }, zug("M-13-6L1-18", "#3d4a63", 12, { "stroke-linecap": "butt" }), kasten(-24, -14, 18, 14, "#d6402b", { rx: 3, stroke: "#24221f", "stroke-width": 2 }));
-  const fussball = (x, y, r = 7, dreh = 0) => gruppe({ transform: `translate(${x} ${y}) rotate(${dreh}) scale(${r / 11})` }, el("circle", { r: 11, fill: "#fff", stroke: "#24221f", "stroke-width": 3 }), flaeche("M0-6l6 4-2 7h-8l-2-7z", "#24221f"));
-  const fangnetz = (A, C, dreh = 0, m = 1) => gruppe({}, zug(`M${A}L${C}`, "#8a5a2c", 4), gruppe({ transform: `translate(${C}) rotate(${dreh}) scale(${m})` }, flaeche("M-15 0Q-14 28 0 31Q14 28 15 0Z", "#ffffffb0", { stroke: "#4a5260", "stroke-width": 1.8 }), zug("M-8 1Q-7 22 0 30M8 1Q7 22 0 30M-14 9H14M-13 18H13", "#4a5260", 1.2), el("ellipse", { rx: 15.5, ry: 5, fill: "none", stroke: "#b8860b", "stroke-width": 3.6 })));
-  const lauf = (t, ab, ms) => Math.min(Math.max((t - ab) / ms, 0), 1), weich = (t, ab, ms) => { const u = lauf(t, ab, ms); return u * u * (3 - 2 * u); }, von = (a, b, u) => a + (b - a) * u, blass = (op, ...teile) => gruppe({ opacity: op }, ...teile);
-  const male = (svg, f, t = 1e9) => { svg.replaceChildren(); f(e => e && svg.append(e), t); };
-  // Maße wie in der Lektion: Hang ab 5 m, Aufprall bei 10 m, y = 0 bei 12 m. Nie zu sehen: 10 m, die Stelle im Inneren vom Hang bei 12 m.
-  const O = { x: 32, y: 204, m: 26 }, H = x => hangort(O, x, wiesenhoehe(x)), rollt = x => { const [a, b] = H(x); return fussball(a - 2, b - 8, 8, x * 130); }, fliegt = x => { const [a, b] = hangort(O, x, wurf(x)); return fussball(a, b - 3, 8, x * 130); };
-  const strecke = (bis, marke) => gruppe({}, linie([O.x, 226], [390, 226], { stroke: "#24221f", "stroke-width": 2 }), zug("M" + O.x + " 219v14", "#24221f", 2.5), schrift2(O.x, 245, "0", 17), bis > 0 && linie([O.x, 226], [O.x + bis * O.m, 226], { stroke: "#f5b800", "stroke-width": 6 }), marke && zug(`M${O.x + 12 * O.m} 217v18`, "#24221f", 3), marke && schrift2(O.x + 12 * O.m, 246, "12 m", 18));
-  /* Sein Plan: flacher Boden, Bogen, 12 m. Der Hang fehlt */
-  const plan = (u, fertig) => gruppe({}, zug("M128 92H354", "#3f7a2c", 3.5), ballmaschine(142, 92, .8), zug("M142 78Q238 -24 334 92", "#1259a8", 3.2, { "stroke-dasharray": "2 7", opacity: u }), zug("M142 100v8M334 100v8M142 104H334", "#24221f", 2), fertig && fussball(334, 85, 7), schrift2(238, 116, fertig ? "12 m" : "? m", 23, LILA));
-  const steht = (netz = true, ges = "freundlich", dreh = 0) => { const [x, y] = H(12); return gruppe({}, fangnetz([x - 13, y - 42], [x - 26, y - 62], 0, .85), professor({ x: x + 6, y: y + 2, gr: 88, gesicht: ges, greift: [x - 13, y - 42], dreh })); };
-  /* Er sitzt unten am Hang, das Netz auf dem Kopf */
-  const unten = (ges, gr = 88) => { const [x, y] = H(5.1); return gruppe({}, professor({ x, y: y + 22, gr, haltung: "sitzt", gesicht: ges, spiegel: true }), gruppe({ transform: `translate(${x - 2} ${y - 31}) rotate(174)` }, flaeche("M-20 0Q-20 36 0 38Q20 36 20 0Z", "#ffffff80", { stroke: "#4a5260", "stroke-width": 1.8 }), zug("M-10 1Q-9 28 0 37M10 1Q9 28 0 37M-19 11H19M-17 23H17", "#4a5260", 1.2), el("ellipse", { rx: 20, ry: 5, fill: "none", stroke: "#b8860b", "stroke-width": 3.4 }), zug("M19 0L52 8", "#8a5a2c", 4))); };
-  const welt = (b, spur = 0) => { b(hangwiese(O)); if (spur) b(flugbahn(O, 0, spur)); };
-  const BILDER = [
-    [3300, (b, t) => { // 1 Wo landet der Ball? Er denkt sich den Boden flach: 12 m
-      const da = lauf(t, 500, 300), f = t > 2000; welt(b); b(ballmaschine(O.x, O.y, 1.2)); b(professor({ x: 72, y: 254, gr: 118, spiegel: true, gesicht: da && !f ? "augenhoch" : "freundlich" })); if (da) b(blass(da, denkblase({ x: 114, y: 2, b: 256, h: 128, kopf: [100, 142] }, plan(lauf(t, 1100, 500), f))));
-    }],
-    [2500, (b, t) => { // 2 Er misst 12 m und steht damit auf dem Hang
-      const u = weich(t, 200, 1700), x = von(1.5, 12, u), [a, c] = H(x); welt(b); b(ballmaschine(O.x, O.y, 1.2)); b(strecke(x, u === 1)); b(u === 1 ? steht(true, "stolz") : gruppe({}, professor({ x: a + 6, y: c + 2, gr: 88, spiegel: true, dreh: 3 * Math.sin(t / 70), greift: [a + 19, c - 42] }), fangnetz([a + 19, c - 42], [a + 32, c - 62], 0, .85)));
-    }],
-    [2700, (b, t) => { // 3 Der Ball kommt vor ihm auf und rollt zurück
-      const x = 10 * lauf(t, 400, 1300), z = von(10, 6.6, lauf(t, 1750, 950) ** 2); welt(b, x); b(strecke(12, true)); b(steht(true, x < 10 ? "freundlich" : "erschrocken")); b(x < 10 ? fliegt(x) : rollt(z)); b(ballmaschine(O.x, O.y, 1.2)); if (x === 10) b(blass(1 - lauf(t, 1750, 900), striche("#24221f", 2.5, `M${H(10)[0] - 12} ${H(10)[1] - 6}l-10-6M${H(10)[0] - 7} ${H(10)[1] - 14}l-4-10M${H(10)[0] + 5} ${H(10)[1] - 13}l4-9`)));
-    }],
-    [1800, (b, t) => { // 4 Er will ihn noch erwischen und kugelt hinterher
-      const u = lauf(t, 0, 1150), [a, c] = H(von(12, 5.1, u)); welt(b, 10); b(strecke(12, true)); b(rollt(von(6.6, .3, lauf(t, 0, 1400)))); if (u < 1) { b(professor({ x: a, y: c - 34 + 42, gr: 88, haltung: { arm: [130, 160], arm2: [110, 150], bein1: [96, -40, -10], bein2: [74, -54, -20], gesicht: "erschrocken" }, dreh: -720 * u - 20, um: [0, -78] })); } else b(unten("verlegen")); b(ballmaschine(O.x, O.y, 1.2));
-    }],
-    [3600, (b, t) => { // 5 Der Ball ist in der Maschine. Sie schießt noch einmal, über ihn hinweg auf dieselbe Stelle, und er rollt ihm in den Rücken
-      const x = 10 * lauf(t, 900, 1300), z = von(10, 5.9, lauf(t, 2250, 750) ** 2), d = t > 3000; b(hangwiese(O)); b(blass(.4, flugbahn(O, 0, 10, { "stroke-dasharray": "2 8" }))); if (x) b(flugbahn(O, 0, x)); b(strecke(12, true)); b(unten(d ? "ratlos" : x > 1 ? "erschrocken" : "verlegen")); if (!x) b(fussball(O.x + 5, O.y - 27, 8)); else b(x < 10 ? fliegt(x) : rollt(z)); b(ballmaschine(O.x + (t < 900 ? 1.5 * Math.sin(t / 25) : 0), O.y, 1.2)); if (d) { const [a, c] = H(5.9); b(striche("#24221f", 2.5, `M${a + 2} ${c - 22}l4-9M${a + 10} ${c - 18}l9-5`)); }
-    }],
-    [600, b => ende(b)]
-  ];
-  /* 6 Dort kommt er auf. Wie weit ist das von der Maschine? */
-  function ende(b) {
-    const [x, y] = H(10); welt(b, 10); b(zug(`M${x} ${y}V226`, LILA, 3.5, { "stroke-dasharray": "7 6" })); b(strecke(0, true)); b(linie([O.x, 226], [x, 226], { stroke: LILA, "stroke-width": 6 })); b(ballmaschine(O.x, O.y, 1.2)); b(unten("ratlos")); b(el("circle", { cx: x, cy: y, r: 7, fill: LILA, stroke: "#fff", "stroke-width": 2 })); b(schrift2(x - 8, 245, "? m", 26, LILA));
-  }
-  const TEXT = "Links steht eine Ballmaschine, rechts steigt ein Hang an. Professor Daumen denkt sich den Boden flach und rechnet: Der Ball landet nach 12 Metern. Er misst 12 Meter ab und steht damit oben auf dem Hang. Der Ball kommt vor ihm auf dem Hang auf und rollt zurück. Er kugelt hinterher. Unten fliegt der nächste Ball über ihn hinweg auf dieselbe Stelle. Gefragt ist, wie weit diese Stelle von der Maschine entfernt ist.";
-  async function szene(ziel, blase, fertig = () => {}) {
-    const nr = ++filmLauf, alt = () => nr !== filmLauf; blase.hidden = true; ziel.innerHTML = `<svg class="hell" viewBox="0 0 390 260" role="img" aria-label="${TEXT}"></svg>`;
-    const svg = ziel.firstChild; if (ruhig) { male(svg, ende); return fertig(); }
-    for (const [ms, f] of BILDER) { await new Promise(g => { let t = 0, vor = null; male(svg, f, 0); requestAnimationFrame(function s(jetzt) { if (alt()) return g(); if (vor !== null) t += Math.min(jetzt - vor, 100); vor = jetzt; male(svg, f, Math.min(t, ms)); t < ms ? requestAnimationFrame(s) : g(); }); }); if (alt()) return; }
-    male(svg, ende); fertig();
-  }
-  return { szene, male, ende };
-})();
-
 /* ---------- 1 Der Hang ---------- */
 const buchstabe = (add, x, y, n, dx = 0, dy = -34) => { const c = add(el("circle", { cx: HX(x), cy: HY(y), r: 11, fill: "#8a1660" })); add(imBild([HX(x) + dx, HY(y) + dy], n, "#8a1660", 46)); return c; };
 const L1 = (o = {}, t = 1e6) => hang($("l1"), { spur: 10, innen: true, punktiert: true, ...o, nach: add => { o.vor?.(add); buchstabe(add, 10, 2, "A", -4, -40); buchstabe(add, 12, 2.8, "B"); blinkt(buchstabe(add, 12, 0, "C", 34, -28), t, 2300); } }); L1();
-beimZeigen["hang-1"] = einmal(filmBuehne($("hang-1"), FILM.szene));
+beimZeigen["hang-1"] = einmal(filmBuehne($("hang-1"), szeneFilm("parabeln-schneiden-1", "Links steht eine Ballmaschine, rechts steigt ein Hang an. Professor Daumen denkt sich den Boden flach und rechnet: Der Ball landet nach 12 Metern. Er misst 12 Meter ab und steht damit oben auf dem Hang. Der Ball kommt vor ihm auf dem Hang auf und rollt zurück. Der Professor läuft ihm nach, stolpert über ihn und kugelt den Hang hinunter. Er sitzt unten, das Netz fällt ihm auf den Kopf. Ein zweiter, gelber Ball fliegt über ihn hinweg auf dieselbe Stelle. Gefragt ist, wie weit diese Stelle von der Maschine entfernt ist.")));
 auswahl($("a-film"), { frage: "Was hat der Professor mit y = 0 ausgerechnet: Punkt A, B oder C?", antworten: [
   ["A", false, "Bei A landet der Ball wirklich. A liegt aber höher als 0, denn dort steigt der Hang schon an."],
   ["B", false, "Bei B hat er gestanden. 12 m stimmen, aber B liegt auf dem Hang, also höher als 0."],
