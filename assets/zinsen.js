@@ -328,6 +328,7 @@ function ueben() {
     if (BEKANNT.includes(`${K}/${p}`) || !Number.isInteger(J) || (alt && (alt.K === K || alt.p === p)) || !glatt(Z) || !glatt(J / (inTagen ? 360 : 12), inTagen ? 3 : 2) || Z < 1.5) continue;
     if ((gefuehrt || rueck) && (J % 12 || !Number.isInteger(Z))) continue;
     if (n === p || Math.abs(Z - J) < .01) continue;
+    if (art === "zeit" && [J, J / 12, Z / 12].includes(n) || art === "satz" && K / 100 === p) continue; // sonst ergibt ein Denkfehler zufällig die richtige Zahl
     if (datum) { d1 = wuerfel([5, 10, 12, 15, 20, 25]); m1 = wuerfel([0, 2, 3, 4, 5, 6, 7]); const e = m1 * 30 + d1 + n; m2 = Math.floor((e - 1) / 30); d2 = e - m2 * 30; if (m2 > 11 || d2 > 28 || m2 === m1) continue; }
     break;
   }

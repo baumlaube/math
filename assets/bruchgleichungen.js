@@ -484,10 +484,12 @@ function stelle(art) {
 }
 /* Nur Irrwege, die nicht zufällig richtig sind und nicht doppelt vorkommen */
 const irrwege = (liste, x) => liste.filter(([w], i) => w > 0 && Math.abs(w - x) > .02 && !liste.slice(0, i).some(([v]) => Math.abs(v - w) < 1e-6)).map(([wert, text]) => ({ wert, text, tol: .01 }));
+/* Ein Denkfehler ergibt zufällig die richtige Zahl, oder x steht schon im ersten Schritt: neu auslosen */
+const zufall = (f, g) => (f.fehler || []).some(([w]) => Math.abs(w - f.x) < 1e-6) || g && (f.schritt.wert === f.x || (f.schritt.fehler || []).some(([w]) => w === f.x || w === f.schritt.wert));
 let nr = 0, fig = null;
 function ueben(wunsch = "") { // wunsch: Aufgabenart über den Knopf „Aufgabe mit x²“
   const art = wunsch || PLAN[nr] || UEBEN.naechste() || wuerfel([...MOEGLICH, ...(nr > 5 ? ["komma"] : [])]), gefuehrt = !wunsch && nr < 2, vorher = fig?.x; if (!wunsch) nr++;
-  do fig = { ...stelle(art), nun: 0 }; while (fig.x === vorher || gefuehrt && fig.schritt.wert === fig.x);
+  do fig = { ...stelle(art), nun: 0 }; while (fig.x === vorher || zufall(fig, gefuehrt));
   const f = fig, z = f.kette ? "" : zahl(f.x), ziel = $("a-ueben");
   f.malen(); $("s7").setAttribute("aria-label", f.text.replace(/\{.*?\}/g, "") + " " + f.frage); $("ueb-neu").classList.remove("haupt"); $("ueb-gegeben").innerHTML = T(f.text.replace(/ (\{[^{}]+\})$/, '<br><b>$1</b>'));
   const fertigDann = (alle, stufe) => {
