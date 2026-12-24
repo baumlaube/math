@@ -11,19 +11,10 @@
 /* Die Zeichnungen haben dunkle Linien: im Dunkelmodus ein heller Grund dahinter */
 .hell{fill:none}
 @media (prefers-color-scheme:dark){.hell{fill:#e9e4d8}}
-/* Erste Seite: „Überspringen“ steht unten rechts auf dem Boden, die Blase zeigt auf den Professor */
-#sofa-1 .blase,#ende .blase{width:100%}
-#sofa-1 .blase:before{left:calc(72% - .5rem)}#ende .blase:before{left:calc(42% - .5rem)}
-/* Die Tafel steht unter dem Bild, das Endbild bleibt frei */
-#sofa-1 .zwischen strong{margin:.2rem 0}
-/* Nach dem Film stehen die Knöpfe auf der leeren Wand zwischen Tisch und Sofa, nicht auf dem Schild */
-#sofa-1:not(.film) .ecke{left:21%;top:auto;bottom:.5rem}
-.ohne-prof #sofa-1 .ecke{left:.3rem}
+#ende .blase{width:100%}
+#ende .blase:before{left:calc(78% - .5rem)}
 /* Wiederholknopf in der freien Ecke unten rechts */
 .rahmen.unten .ecke{top:auto!important;bottom:.3rem;left:auto!important;right:.3rem}
-/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
-#sofa-1.film .zwischen{position:static;background:#1c1a17}
-#sofa-1.film .pfeil.nur-film,#sofa-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#sofa-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
-@media (min-width:52rem){#sofa-1.film .rahmen{max-width:clamp(20rem,calc((100vh - 29rem) * 1.05),36rem);margin-inline:auto}}
-@media (min-width:52rem){#sofa-1.film #film-blase{width:max-content;max-width:100%;box-sizing:border-box;margin-inline:auto}#sofa-1.film #film-blase:before{left:45%}}
+/* Nach dem Film stehen die Knöpfe unten zwischen Professor und Sofa auf dem Boden */
+#sofa-1:not(.film) .ecke{left:21%;top:auto;bottom:.3rem}
+.ohne-prof #sofa-1 .ecke{left:.3rem}

@@ -561,7 +561,7 @@ const ARTEN = {
     const bild = st => einsetzBild("s7", { I: `y = x + ${b}`, II: `${lin(a, k, d)}`, III: st ? `${n}x + ${r} = ${d}` : `${mal(a, "x")} + ${k} · (?) = ${d}`, ende: [st > 1 ? x : "?", st > 2 ? y : "?"] });
     const s1 = { frage: `Setz in II x + ${b} für y ein und löse die Klammer auf. Wie viele x stehen dann links insgesamt?`, einheit: "x", wert: n, auch: x, ok: `${mal(a, "x")} + ${k} · (x + ${b}) = ${mal(a, "x")} + ${k}x + ${r}. Also ${n}x + ${r} = ${d}.`, nach: () => bild(1), fehler: [{ wert: a + 1, text: `Vor der Klammer steht ${k}. Es sind also ${k} mal x.` }, { wert: a * k, text: "Zwischen den x steht plus, nicht mal." }], sonst: `Schreib auf: ${mal(a, "x")} + ${k} · (x + ${b}).`, hilfen: [`${k} · (x + ${b}) = ${k}x + ${r}.`, `${mal(a, "x")} + ${k}x = ${n}x, also ${n} x.`] };
     const s2 = { frage: "Wie groß ist x?", wert: x, ok: `${g ? "" : `Eingesetzt: ${n}x + ${r} = ${d}. `}Auf beiden Seiten ${r} weg: ${n}x = ${d - r}. Also x = ${x}.`, nach: () => bild(2), fehler: [{ wert: d - r, text: `${n}x = ${d - r}. Es fehlt noch das Teilen.` }, { wert: (d - b) / n, text: `Die ${k} vor der Klammer gilt auch für die ${b}.` }, { wert: (d + r) / n, text: `Nimm ${r} auf beiden Seiten weg, statt dazuzuzählen.` }, { wert: d / n, text: `Du hast ${r} nicht weggenommen.` }, { wert: (d - r) / (a + 1), text: `Die ${k} vor der Klammer gilt auch für das x.` }], sonst: `y und x + ${b} sind dieselbe Zahl. Setz x + ${b} in II ein.`, hilfen: [...(g ? [] : [`Setz ein: ${mal(a, "x")} + ${k} · (x + ${b}) = ${d}.`, `Klammer auflösen und zusammenzählen: ${n}x + ${r} = ${d}.`]), `Auf beiden Seiten ${r} weg: ${n}x = ${d - r}.`, `${d - r} : ${n} = ${x}.`] };
-    return { ok: n !== x && r !== n && d - r !== d, text: BEIDE, start: () => bild(0), liste: [...(g ? [s1] : []), s2, { frage: "Wie groß ist y?", wert: y, ok: `Aus I: y = ${x} + ${b} = ${y}. Probe in I: ${y} = ${x} + ${b} ✓. Probe in II: ${probe(a, k, x, y, d)} ✓.`, nach: () => bild(3), fehler: [{ wert: x - b, text: `In I steht x + ${b}, nicht minus.` }, { wert: x, text: `${x} ist x. Setz es in Gleichung I ein.` }], sonst: `Setz ${x} für x in Gleichung I ein.`, hilfen: [`Gleichung I sagt: y = x + ${b}.`, `${x} + ${b} = ${y}.`] }] };
+    return { ok: n !== x && r !== n && d - r !== d && a + 1 !== x && a * k !== x, text: BEIDE, start: () => bild(0), liste: [...(g ? [s1] : []), s2, { frage: "Wie groß ist y?", wert: y, ok: `Aus I: y = ${x} + ${b} = ${y}. Probe in I: ${y} = ${x} + ${b} ✓. Probe in II: ${probe(a, k, x, y, d)} ✓.`, nach: () => bild(3), fehler: [{ wert: x - b, text: `In I steht x + ${b}, nicht minus.` }, { wert: x, text: `${x} ist x. Setz es in Gleichung I ein.` }], sonst: `Setz ${x} für x in Gleichung I ein.`, hilfen: [`Gleichung I sagt: y = x + ${b}.`, `${x} + ${b} = ${y}.`] }] };
   },
   dopp() { // II verdoppeln, dann y weg
     const b = zf(1, 3), a2 = zf(1, 2), a1 = 2 * a2 + zf(1, 3), x = zf(2, 6), y = zf(1, 5), c1 = a1 * x + 2 * b * y, c2 = a2 * x + b * y, d = a1 - 2 * a2, r = c1 - 2 * c2;
@@ -595,10 +595,11 @@ const ARTEN = {
 };
 /* Erst gemeinsam, wenn es PLAN gibt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
 const PLAN = ["ab", "ein"], UEBEN = sortenZiel({ dopp: "Erst verdoppeln", ab: "Abziehen", gleich: "Schnittpunkt", ein: "Einsetzen" }), MOEGLICH = ["ab", "rueck", "ein", "dopp", "gleich", "plus", "minus"];
+const zufall = s => (s.fehler || []).some(f => Math.abs(f.wert - s.wert) < 1e-6); // ein Denkfehler ergibt zufällig die richtige Zahl: neu auslosen
 let zaehler = 0, fig = null;
 function ueben() {
   const art = PLAN[zaehler] || UEBEN.naechste() || wuerfel(MOEGLICH.filter(a => a !== fig?.art)), gefuehrt = zaehler < 2, g = gefuehrt; zaehler++; $("ueb-neu").classList.remove("haupt");
-  let a; do a = ARTEN[art](g); while (!a.ok); fig = { ...a, art, nr: 0 };
+  let a; do a = ARTEN[art](g); while (!a.ok || a.liste.some(zufall)); fig = { ...a, art, nr: 0 };
   fertigBild($("s7"), a.start); $("s7").closest(".rahmen").classList.remove("klebt"); $("ueb-gegeben").innerHTML = a.text;
   nacheinander($("a-ueben"), a.liste, { offen: true, weiter: i => { fig.nr = i; }, dann: hilfe => {
     UEBEN.erledigt(art, { gefuehrt });

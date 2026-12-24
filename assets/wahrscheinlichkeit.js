@@ -378,7 +378,7 @@ auswahl($("a-a2"), { frage: "Was sagt diese Zahl?", antworten: [
 const ganz = n => Math.abs(n - Math.round(n)) < 1e-9, KENNT = "Der Zufall hat kein Gedächtnis. Was vorher kam, ändert nichts.";
 const NIMM = {
   trommel() {
-    const alle = wuerfel([10, 20, 25, 50]), g = wuerfel([2, 3, 4, 6, 7, 8, 9].filter(x => x < alle / 2)), n = alle - g, p = g / alle;
+    const alle = wuerfel([10, 20, 25, 50]), g = wuerfel([2, 3, 4, 6, 7, 8, 9].filter(x => x < alle / 2 && x / (alle - x) - x / alle > .006)), n = alle - g, p = g / alle;
     return { zahl: [alle, g], bild: s => trommelBild(s, gewNie(g, n)), label: `Lostrommel mit ${g} Gewinnen und ${n} Nieten.`, text: `In der Trommel sind ${g} Gewinne und ${n} Nieten. Du ziehst ein Los, ohne hinzusehen.`,
       vor: { frage: "Schritt 1 von 2: Wie viele Lose sind in der Trommel?", einheit: "Lose", wert: alle, ok: `${g} + ${n} = ${alle} Lose.`, chance: true, fehler: [{ wert: n, text: "Das sind nur die Nieten. Die Gewinne sind auch Lose." }, { wert: g, text: "Das sind nur die Gewinne. Die Nieten sind auch Lose." }, { wert: n - g, text: "Zähl die beiden zusammen, nicht minus." }], sonst: "Zähl Gewinne und Nieten zusammen.", hilfen: ["Gewinne und Nieten sind beides Lose.", `${g} + ${n} = ${alle}.`] },
       chance: true, frage: "Wie groß ist die Wahrscheinlichkeit für einen Gewinn?", wert: p, ok: `${g} von ${alle} Losen sind Gewinne: ${br(g, alle)} = ${zahl(p)} = ${pz(p)}.`,
@@ -427,11 +427,11 @@ const NIMM = {
   },
   feld() {
     if (Math.random() < .5) {
-      const [was, m] = wuerfel([["eine gerade Zahl", [2, 4, 6]], ["eine Zahl kleiner als 3", [1, 2]], ["eine Zahl größer als 2", [3, 4, 5, 6]], ["eine 1 oder eine 6", [1, 6]], ["eine Zahl kleiner als 6", [1, 2, 3, 4, 5]]]), k = m.length, p = k / 6;
+      const [was, m] = wuerfel([["eine gerade Zahl kleiner als 6", [2, 4]], ["eine Zahl kleiner als 3", [1, 2]], ["eine Zahl größer als 2", [3, 4, 5, 6]], ["eine 1 oder eine 6", [1, 6]], ["eine Zahl kleiner als 6", [1, 2, 3, 4, 5]]]), k = m.length, p = k / 6;
       return { zahl: [6, was], bild: s => seitenBild(s), label: "Die sechs Seiten eines Würfels.", text: `Du würfelst einmal. Du willst ${was}.`, chance: true, frage: "Wie groß ist die Wahrscheinlichkeit dafür?", wert: p, ok: `Es passen ${m.join(", ").replace(/, (\d)$/, " und $1")}. Das sind ${k} von 6 Seiten: ${br(k, 6)}${k === 1 ? "" : `, ungefähr ${pz(p, 0)}`.replace(", ungefähr 50 %", " = 50 %")}.`,
         fehler: [{ wert: k, text: `${k} Seiten passen, das stimmt. Aber von wie vielen? Schreib es als Bruch.` }, { wert: k / (6 - k), text: "Du hast durch die anderen Seiten geteilt. Geteilt wird durch alle 6 Seiten." }, { wert: 1 - p, text: "Das ist die Wahrscheinlichkeit dafür, dass es nicht klappt." }, { wert: 1 / 6, text: "Es passt mehr als eine Seite." }].filter(f => Math.abs(f.wert - p) > .006), sonst: "Geh die Seiten einzeln durch: Welche passen?", hilfen: [`Diese Seiten passen: ${m.join(", ")}.`, `Das sind ${k} von 6 Seiten.`, `${br(k, 6)}.`] };
     }
-    const n = wuerfel([4, 5, 8, 10]), k = 1 + Math.floor(Math.random() * (n / 2)), p = k / n;
+    const n = wuerfel([4, 5, 8, 10]), k = 1 + Math.floor(Math.random() * (Math.ceil(n / 2) - 1)), p = k / n;
     return { zahl: [n, k], bild: s => feldRad(s, n, k), label: `Glücksrad mit ${n} gleich großen Feldern. ${k} davon ${k === 1 ? "ist" : "sind"} Gewinn.`, text: "Alle Felder auf diesem Rad sind gleich groß. Du drehst einmal.", chance: true, frage: "Wie groß ist die Wahrscheinlichkeit für einen Gewinn?", wert: p, ok: `${k} von ${n} Feldern ${k === 1 ? "ist" : "sind"} Gewinn: ${br(k, n)} = ${zahl(p, 3)} = ${pz(p)}.`,
       fehler: [{ wert: k / (n - k), text: "Du hast durch die Nieten geteilt. Geteilt wird durch alle Felder." }, { wert: 1 - p, text: "Das ist die Wahrscheinlichkeit für eine Niete." }, { wert: k, text: `Stimmt, ${k} ${k === 1 ? "Feld ist" : "Felder sind"} Gewinn. Aber von wie vielen? Schreib es als Bruch.` }].filter(f => Math.abs(f.wert - p) > .006), sonst: "Zähl die orangen Felder. Dann zähl alle Felder.", hilfen: [`Orange ${k === 1 ? "ist 1 Feld" : `sind ${k} Felder`}.`, `Insgesamt sind es ${n} Felder.`, `${br(k, n)}.`] };
   }

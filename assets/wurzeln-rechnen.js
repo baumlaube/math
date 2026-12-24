@@ -542,12 +542,13 @@ const ARTEN = {
 };
 const PLAN = ["einf", "mal", "rueck", "erst", "geteilt", "plus", "gleich", "quad", "nenner"];
 let richtig = 0, nr = 0, akt = null, soll = 0;
+const zufall = s => s.fehler.some(([w]) => Math.abs(w - s.wert) < 1e-6); // ein Denkfehler ergibt zufällig die richtige Zahl: neu auslosen
 function uebBild(a, i) {
   const fertig = i >= a.schritte.length; if (a.bruch) return bruchZeile(SU, fertig ? [a.bruch, "=", a.lb] : [a.bruch, "=", "?"]);
   if (a.netz && fertig) { const [n, k, b] = a.netz; return netz(SU, { A: `${n}`, n: k, st: 1, unten: a.unten, g: 230, x: 245 }); } zeilen(SU, [[fertig ? a.unten : a.oben]]);
 }
 function ueben() {
-  let a; do a = ARTEN[PLAN[nr] || wuerfel(PLAN)](); while (akt && (a.oben || a.was) === (akt.oben || akt.was)); akt = a; nr++;
+  let a; do a = ARTEN[PLAN[nr] || wuerfel(PLAN)](); while (akt && (a.oben || a.was) === (akt.oben || akt.was) || a.schritte.some(zufall)); akt = a; nr++;
   $("ueb-neu").classList.remove("haupt"); $("ueb-gegeben").textContent = a.was; still(SU); const alt = $("a-ueben"); alt.replaceWith(alt.cloneNode(false));
   folge($("a-ueben"), a.schritte, { offen: true, zeig: i => { uebBild(a, i); if (i < a.schritte.length) soll = a.schritte[i].wert; }, dann: verraten => {
     if (verraten) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }

@@ -6,17 +6,9 @@
 .t-fl{fill:var(--fl)!important}.t-h{fill:var(--hk)!important}.t-hd{fill:var(--hd)!important}
 .heft b,.nowrap{white-space:nowrap}
 .blase small{display:block;font-size:.9rem;font-weight:400}
-/* Erste Seite: Die Dose steht unten, die Knöpfe kommen an den oberen Rand. Eigene Ecke, damit der Wiederholknopf sie nicht ersetzt. */
-.filmecke{position:absolute;top:.3rem;right:.3rem;display:flex;gap:.3rem;z-index:1}
-.ohne-prof #film-noch{display:none}
 @media (max-width:400px){.heft>li>b{font-size:1.2rem}}
 svg.hell{background:#fff}
 @media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding-inline:.3rem;font-size:.92rem}}
 /* Bewegung vor der Frage: Das Bild bleibt an seinem Platz */
 .rahmen.vorher{position:relative!important}
-/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
-#dose-1.film .zwischen{position:static;background:#1c1a17}
-#dose-1.film .pfeil.nur-film,#dose-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#dose-1.film .filmecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
-@media (min-width:52rem){#dose-1.film .rahmen{max-width:clamp(20rem,calc((100vh - 29rem) * 1.1),36rem);margin-inline:auto}}
-@media (min-width:52rem){#dose-1.film #film-blase{width:max-content;max-width:100%;box-sizing:border-box;margin-inline:auto}#dose-1.film #film-blase:before{left:45%}}
+#dose-1:not(.film) .ecke{position:static;margin:.6rem .3rem .3rem}

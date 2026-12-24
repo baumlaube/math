@@ -26,6 +26,7 @@ const PLAN = {
   "ungleichungen": { name: "Ungleichungen", sorten: { minus: "Ungleichung lösen", falle: "Dreht sich das Zeichen?", hoechst: "Aus dem Text" } },
   "binome": { name: "Binomische Formeln", sorten: { plus: "(a + b)²", minus: "(a − b)²", dritte: "Plus mal Minus" } },
   "verhaeltnisgleichungen": { name: "Verhältnisgleichungen", sorten: { oben: "x steht oben", unten: "x steht unten", dreieck: "Dreiecke" } },
+  "bruchgleichungen": { name: "Gleichungen mit Brüchen", sorten: { unten: "x steht unten", nenner: "Zahlen unten", plus: "Bruch und eine Zahl" } },
   "zwei-unbekannte": { name: "Zwei Unbekannte", sorten: { ab: "Abziehen", ein: "Einsetzen", dopp: "Erst verdoppeln" } },
   "x-quadrat": { name: "Gleichungen mit x² allein", sorten: { plus: "x² und eine Zahl", mal: "Zahl mal x²", anzahl: "Wie viele Lösungen?" } },
   "quadratische-gleichungen": { name: "Quadratische Gleichungen lösen", sorten: { einfach: "Mit der Formel", ordnen: "Erst ordnen", anzahl: "Wie viele Lösungen?" } },

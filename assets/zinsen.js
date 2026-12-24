@@ -150,63 +150,31 @@ const F = (wert, text) => ({ wert, text, tol: .004 });
 /* Irrwege ohne Doppelte und ohne solche, die zufällig richtig sind */
 const sieb = (alle, soll) => alle.filter(([w], i) => w > 0 && Math.abs(w - soll) > .012 && !alle.slice(0, i).some(([v]) => Math.abs(v - w) < 1e-6)).map(([wert, text]) => ({ wert, text, tol: .006 }));
 
-/* ---------- Die Stube mit dem Sofa ----------
-   Von der Seite gesehen: links Tisch und Schild, rechts die offene Tür mit dem Lieferwagen. Der Professor sitzt mit ausgestreckten Beinen auf dem Sofa. */
-const SO = { start: 268, ende: 496, boden: 372 };
-const SITZT = { arm: [30, 60], arm2: [-30, 20], bein1: [84, 80, 60, 1.15], bein2: [90, 72, 66, 1.15] }, WEG = ["steht", { ...SITZT, arm: [70, 130], arm2: [-60, -130], gesicht: "erschrocken" }];
-function stube(svg, { sag = "", wagen = true } = {}) {
+/* ---------- Die Stube mit dem Sofa (letzte Seite) ----------
+   Links Kalender und Tisch mit dem Geld, rechts sitzt der Professor auf dem bezahlten Sofa. fall: 0 = Blatt 5 hängt, 1 = es liegt am Boden und der Kalender zeigt Monat 6 */
+const SITZT = { arm: [30, 60], arm2: [-30, 20], bein1: [84, 80, 60, 1.15], bein2: [90, 72, 66, 1.15] };
+function stube(svg, sag) {
   svg.classList.add("stube"); svg.setAttribute("viewBox", "0 0 720 484"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", sag); svg.replaceChildren();
-  const g = html => { const e = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); e.innerHTML = html; svg.append(e); return e; }, T = (x, y, t, g = 27, f = "#24221f", kl = "", a = "middle") => `<text class="${kl}" x="${x}" y="${y}" text-anchor="${a}" dominant-baseline="middle" style="font-size:${g}px;font-weight:700;fill:${f};stroke:none">${t}</text>`;
-  g(`<rect width="720" height="372" fill="#f6ecd6"/><rect y="372" width="720" height="112" fill="#c9a877"/><path d="M0 372H720" stroke="#8a6a3e" stroke-width="4"/><path d="M520 372V108H720V372Z" fill="#cdeafc"/><path d="M522 372V330H720V372Z" fill="#a9a59b"/><path d="M518 374V106H720" fill="none" stroke="#8a5a2b" stroke-width="12"/>`);
-  g(`<rect x="14" y="12" width="350" height="184" rx="8" fill="#fff" stroke="#24221f" stroke-width="3"/>${T(189, 42, "Sofa: 900 €", 33, "#b84a00")}${T(189, 86, "heute 0 €", 37, "#b3261e")}${T(189, 130, "bezahlen in 5 Monaten", 29)}${T(189, 169, "12 % Zinsen im Jahr", 29, "#1259a8")}`);
-  g(`<rect x="382" y="14" width="112" height="106" rx="6" fill="#fff" stroke="#24221f" stroke-width="3"/><path d="M382 20a6 6 0 0 1 6-6h100a6 6 0 0 1 6 6v32H382z" fill="#d6402b"/>${T(438, 34, "Monat", 27, "#fff")}${T(438, 88, "0", 46, "#24221f", "monat")}`);
-  const w = g(wagen ? `<path d="M632 352V214Q632 200 646 200H730V352Z" fill="#e8b13a" stroke="#24221f" stroke-width="4"/><path d="M632 322H720" stroke="#24221f" stroke-width="4"/><circle cx="684" cy="354" r="22" fill="#3a3a3a" stroke="#24221f" stroke-width="4"/><circle cx="684" cy="354" r="8" fill="#d9d2c5"/><rect x="624" y="296" width="12" height="20" fill="#4a463f"/>` : "");
-  const zettel = g(`<rect x="534" y="120" width="180" height="78" rx="6" fill="#fff" stroke="#8a1660" stroke-width="4"/>${T(624, 141, "Es fehlen", 29)}${T(624, 176, "? €", 34, "#8a1660")}`);
-  const seil = g(`<path class="s" stroke="#24221f" stroke-width="5" fill="none"/>`);
-  g(`<path d="M12 300H126M26 302V372M112 302V372" stroke="#7a4b2a" stroke-width="9"/><path d="M82 268h24v18q0 9-9 9h-6q-9 0-9-9zM106 273q12 0 10 9t-11 6" fill="#fff" stroke="#24221f" stroke-width="3"/>`);
-  const geldA = g(`<path d="M22 278h50v16H22zM26 262h46v16H26z" fill="#a8cf9b" stroke="#2c5a33" stroke-width="3"/>${T(8, 238, "900 €", 31, "#b84a00", "bar", "start")}`);
-  const s = g(`<circle cx="-100" cy="-8" r="9" fill="#3a3a3a" stroke="#24221f" stroke-width="3"/><circle cx="100" cy="-8" r="9" fill="#3a3a3a" stroke="#24221f" stroke-width="3"/><rect x="-110" y="-118" width="220" height="82" rx="18" fill="#3f8f7d" stroke="#1d4f44" stroke-width="4"/>`);
-  const p = g(`<g transform="scale(.86)">${profBild(["steht", SITZT])}</g>`);
-  const v = g(`<rect x="-102" y="-56" width="204" height="42" rx="8" fill="#55ab97" stroke="#1d4f44" stroke-width="4"/><rect x="-128" y="-78" width="38" height="66" rx="13" fill="#2f7465" stroke="#1d4f44" stroke-width="4"/><rect x="90" y="-78" width="38" height="66" rx="13" fill="#2f7465" stroke="#1d4f44" stroke-width="4"/>`);
-  const strich = g(`<path d="M-148 -98H-206M-142 -66H-226M-146 -34H-212" stroke="#24221f" stroke-width="6" fill="none"/>`); strich.style.opacity = 0;
-  const q = x => svg.querySelector(x), stell = x => { strich.style.transform = ort(x, 372); for (const e of [s, v]) e.style.transform = ort(x, 372); p.style.transform = ort(x + 44, 372 - 58 + 27); q(".s").setAttribute("d", `M${x + 126} 318L628 306`); };
-  zettel.style.opacity = 0; seil.style.opacity = 0; geldA.style.opacity = 0; stell(SO.start);
-  return { p, stell, strich, zettel, seil, geldA, wagen: w, arm: p.querySelector(".arm"), monat: n => { q(".monat").textContent = n; }, bar: t => { q(".bar").textContent = t; } };
+  const g = html => { const e = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); e.innerHTML = html; svg.append(e); return e; }, T = (x, y, t, g = 27, f = "#24221f") => `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" style="font-size:${g}px;font-weight:700;fill:${f};stroke:none">${t}</text>`;
+  g(`<rect width="720" height="372" fill="#f6ecd6"/><rect y="372" width="720" height="112" fill="#c9a877"/><path d="M0 372H720" stroke="#8a6a3e" stroke-width="4"/>`);
+  g(`<rect x="396" y="16" width="306" height="104" rx="8" fill="#fff" stroke="#24221f" stroke-width="3"/>${T(549, 46, "Sofa: 945 €", 36, "#b84a00")}${T(549, 92, "bezahlt", 36, "#1d6b34")}`);
+  g(`<rect x="52" y="14" width="136" height="150" rx="6" fill="#fff" stroke="#24221f" stroke-width="3"/>${T(120, 110, "6", 62)}`);
+  const blatt = g(`<rect x="-66" y="0" width="132" height="110" rx="4" fill="#fff" stroke="#24221f" stroke-width="3"/>${T(0, 58, "5", 62)}`);
+  g(`<path d="M52 20a6 6 0 0 1 6-6h124a6 6 0 0 1 6 6v36H52z" fill="#d6402b" stroke="#24221f" stroke-width="3"/>${T(120, 36, "Monat", 32, "#fff")}`);
+  g(`<path d="M22 300H262M40 302V372M244 302V372" stroke="#7a4b2a" stroke-width="9"/><path d="M52 268h112v28H52z" fill="#a8cf9b" stroke="#2c5a33" stroke-width="3"/>${T(108, 283, "900 €", 27, "#174d26")}`);
+  g([0, 1, 2, 3, 4].map(k => `<ellipse cx="214" cy="${288 - k * 11}" rx="25" ry="9" fill="#f7c600" stroke="#7a5a00" stroke-width="3"/>`).join("") + T(214, 212, "45 €", 31, "#b84a00"));
+  g(`<g transform="translate(504 372)" stroke="#1d4f44" stroke-width="4"><rect x="-150" y="-126" width="300" height="96" rx="20" fill="#3f8f7d"/></g><g transform="translate(560 341) scale(.98)">${profBild(["steht", { ...SITZT, gesicht: "stolz" }])}</g><g transform="translate(504 372)" stroke="#1d4f44" stroke-width="4"><rect x="-140" y="-60" width="280" height="46" rx="8" fill="#55ab97"/><rect x="-170" y="-84" width="44" height="72" rx="15" fill="#2f7465"/><rect x="126" y="-84" width="44" height="72" rx="15" fill="#2f7465"/><path d="M-148 -10V0M148 -10V0" stroke="#5b3a1e" stroke-width="10"/></g>`);
+  svg.append(blatt); const fall = u => { const v = u * u, s = Math.sin(u * 9) * (1 - u); blatt.style.transform = `translate(${120 + 190 * v + 50 * s}px,${56 + 372 * v}px) rotate(${26 * s}deg) scaleY(${1 - .62 * v})`; }; fall(0); return { fall };
 }
-const TISCH = "„Warum fährt der Tisch weg?“", STANDBILD = z => { profHaltung(z.p, WEG); z.monat(5); z.stell(SO.ende); z.strich.style.opacity = z.zettel.style.opacity = z.seil.style.opacity = z.geldA.style.opacity = 1; };
-const uhr = (ms, alt, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-/* Denkblase: heute 900 €, in 5 Monaten wie viel? Danach sein Denkfehler: gleich viel */
-const SOFA_BLASE = { x: 14, y: -204, b: 650, h: 206, kopf: [372, 196] };
-const heuteDann = (t, f) => g => { denkText(g, 196, -136, "heute", 36); denkText(g, 196, -78, "900 €", 54); denkPfeil(g, [288, -100], [352, -100]); denkText(g, 476, -136, "in 5 Monaten", 36); denkText(g, 476, -78, t, 58, f); };
-const wieVielDann = heuteDann("? €", DENKFRAGE), gleichViel = heuteDann("900 €", "#b84a00");
-/* Über dem Zimmer: Was das Sofa kostet. Mit jedem Monat kommt ein kleiner Stapel Münzen dazu */
-function rechnung(svg, monate, frage) {
-  svg.querySelector(".rechnung")?.remove(); const g = el("g", { class: "rechnung" }); svg.append(g);
-  g.append(el("rect", { x: 14, y: -198, width: 692, height: 188, rx: 14, fill: "#fff", stroke: "#24221f", "stroke-width": 4 }));
-  for (const [i, b] of [[0, 104], [1, 92], [2, 100]]) g.append(el("rect", { x: 92 - b / 2, y: -122 - i * 18, width: b, height: 18, fill: "#a8cf9b", stroke: "#2c5a33", "stroke-width": 3 })); denkText(g, 92, -62, "900 €", 42);
-  for (let m = 0; m < monate; m++) { const x = 226 + m * 100; denkText(g, x - 46, -122, "+", 42); for (let k = 0; k < 3; k++) g.append(el("ellipse", { cx: x, cy: -112 - k * 13, rx: 25, ry: 10, fill: "#f7c600", stroke: "#7a5a00", "stroke-width": 3 })); }
-  if (frage) { g.append(el("path", { d: "M202 -88V-74H650V-88", fill: "none", stroke: DENKFRAGE, "stroke-width": 5 })); denkText(g, 426, -42, "? €", 50, DENKFRAGE); }
-}
-async function szeneSofa(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = "<svg></svg>"; const svg = ziel.firstChild, z = stube(svg, { sag: "Professor Daumen sitzt auf einem neuen Sofa. Er fragt sich: Heute kostet es 900 Euro, wie viel in 5 Monaten? Er denkt: auch 900 Euro. Mit jedem Monat kommt ein kleiner Stapel Münzen zu den 900 Euro dazu. Auf dem Schild steht: Sofa 900 Euro, heute 0 Euro, bezahlen in 5 Monaten, 12 Prozent Zinsen im Jahr. Nach 5 Monaten legt er 900 Euro auf den Tisch. Ein Lieferwagen zieht das Sofa mit ihm zur Tür hinaus. Auf einem Zettel steht: Es fehlen Fragezeichen Euro." });
-  denkRaum(svg, 208, "#f6ecd6"); if (ruhig) { STANDBILD(z); rechnung(svg, 5, true); sag(TISCH); return fertig(); }
-  const kalender = svg.querySelector(".monat").parentNode; z.wagen.style.opacity = 0; // Der Kalender macht Platz für die Punkte der Denkblase
-  await warte(500); if (alt()) return; kalender.style.opacity = 0; await denkAblauf(svg, alt, SOFA_BLASE, wieVielDann, gleichViel); kalender.style.opacity = 1; if (alt()) return;
-  rechnung(svg, 0); await warte(700); if (alt()) return;
-  for (let i = 1; i <= 5; i++) { z.monat(i); rechnung(svg, i); await warte(480); if (alt()) return; }
-  z.geldA.style.opacity = 1; sag("„5 Monate um. Hier sind die 900 €.“"); await warte(1700); if (alt()) return;
-  z.wagen.style.opacity = 1; z.zettel.style.opacity = 1; rechnung(svg, 5, true); await warte(1200); if (alt()) return;
-  z.seil.style.opacity = 1; blase.hidden = true; await warte(400); if (alt()) return;
-  profHaltung(z.p, WEG); z.strich.style.opacity = 1; await uhr(2100, alt, u => { const v = u * u * (3 - 2 * u); z.stell(SO.start + (SO.ende - SO.start) * v); }); if (alt()) return;
-  sag(TISCH); await warte(1900); if (!alt()) fertig();
-}
+const uhr = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 ? requestAnimationFrame(s) : g(); })(t0); });
 
-/* ---------- 1 Das Sofa ---------- */
-beimZeigen["sofa-1"] = einmal(filmBuehne($("sofa-1"), szeneSofa));
-STANDBILD(stube($("b1"), { sag: "Monat 5. Auf dem Tisch liegen 900 Euro. Das Sofa mit Professor Daumen hängt an einem Seil und steht schon halb in der Tür. Auf dem Zettel steht: Es fehlen Fragezeichen Euro." }));
+/* ---------- 1 Film: Er hält den Kalender fest, 3D ----------
+   Drehbuch: entwurf/drehbuecher/zinsen.md, Szene: entwurf/3d. Lässt er sich nicht abspielen, zeigt szeneFilm das Schlussbild. */
+const FILMTEXT = "Professor Daumen kauft ein Sofa. Auf dem Schild der Verkäuferin steht: zu zahlen 900 Euro. An der Wand steht: 12 Prozent Zinsen im Jahr. Er denkt: Heute kostet es 900 Euro, später auch 900 Euro. Dann fällt das erste Blatt vom Kalender, und die Verkäuferin legt eine Münze auf die 900 Euro. Er legt auch eine Münze auf sein Geld. Da fällt das nächste Blatt, und sie legt noch eine Münze dazu. Im Monat 4 hält er den Kalender mit beiden Händen fest. Das Blatt fällt trotzdem und bleibt auf seiner Nase hängen. Jetzt sind es 5 Monate und 5 Münzen. Eine Karte zeigt: „später 900 Euro“ ist falsch und durchgestrichen, denn jeder Monat kostet extra. Am Schluss fragt er sich: 900 Euro plus wie viel Euro?";
+beimZeigen["sofa-1"] = einmal(filmBuehne($("sofa-1"), szeneFilm("zinsen-1", FILMTEXT)));
+{ const s = $("b1"); s.setAttribute("viewBox", "0 0 780 520"); s.setAttribute("aria-label", "Professor Daumen denkt: 900 Euro plus wie viel Euro? Der Kalender zeigt Monat 5. An der Wand steht: 12 Prozent Zinsen im Jahr. Auf dem Tisch liegen 900 Euro und 5 Münzen."); s.append(el("image", { href: "../assets/filme/zinsen-1-ende.jpg", width: 780, height: 520 })); }
 let tipp = "";
-{ const ziel = $("a-tipp"); ziel.innerHTML = `<div class="aufgabe"><p>Was vermutest du: Wie viel Euro fehlen?</p><div class="auswahl"></div><div class="antwort" role="status"></div></div>`;
+{ const ziel = $("a-tipp"); ziel.innerHTML = `<div class="aufgabe"><p>Was vermutest du: Wie viel kosten die 5 Monate extra?</p><div class="auswahl"></div><div class="antwort" role="status"></div></div>`;
   const aus = ziel.querySelector(".antwort");
   ["12 €", "ungefähr 50 €", "mehr als 100 €"].forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t[0].toUpperCase() + t.slice(1);
     b.onclick = () => { const neu = !tipp; tipp = t; ziel.querySelectorAll(".auswahl button").forEach(x => { x.style.borderColor = x === b ? "var(--akzent)" : ""; });
@@ -414,9 +382,9 @@ aufgabe($("a-sofa"), { frage: "Wie viel Euro Zinsen fehlen für die 5 Monate?", 
   dann: () => { if (tipp) $("a-sofa").querySelector(".antwort p").insertAdjacentHTML("beforeend", tipp.includes("50") ? " So ungefähr hast du es am Anfang vermutet." : ` Vermutet hattest du ${tipp}.`); ketteLaeuft("e2", EK({ j: "108 €", t: "durch 12, mal 5", z: "45 €", lauf: ["j", "t", "z"] })); } });
 
 /* Schluss: Das Sofa rollt zurück, der Tisch „kommt wieder“ */
-{ const s = $("szene-ende").appendChild(el("svg")), z = stube(s, { wagen: false, sag: "Professor Daumen sitzt auf dem Sofa, und das Sofa steht wieder in der Stube neben dem Tisch. Auf dem Tisch liegen 945 Euro. Der Lieferwagen ist weg." });
-  const bl = $("blase-ende"); z.monat(5); z.bar("945 €"); z.strich.firstChild.setAttribute("transform", "scale(-1 1)"); z.strich.style.opacity = 1; z.geldA.style.opacity = 1; bl.textContent = "„Ah, der Tisch ist wieder da.“"; bl.hidden = false;
-  beimZeigen.ende = einmal(async () => { if (ruhig) return; bl.hidden = true; z.stell(SO.ende); await warte(500); await uhr(2200, () => false, u => { const v = u * u * (3 - 2 * u); z.stell(SO.ende + (SO.start - SO.ende) * v); }); bl.hidden = false; }); }
+{ const s = $("szene-ende").appendChild(el("svg")), z = stube(s, "Professor Daumen sitzt zufrieden auf dem Sofa. Auf dem Schild steht: Sofa 945 Euro, bezahlt. Auf dem Tisch liegen 900 Euro und daneben 45 Euro in Münzen. Das Blatt mit der 5 ist vom Kalender gefallen, jetzt ist Monat 6.");
+  const bl = $("blase-ende"); bl.textContent = "„Fall ruhig, ich habe bezahlt!“"; bl.hidden = false; z.fall(1);
+  beimZeigen.ende = einmal(async () => { if (ruhig) return; bl.hidden = true; z.fall(0); await warte(900); await uhr(1900, z.fall); await warte(300); bl.hidden = false; }); }
 
 /* Rechnungen, „12 %“ und „60 €“ brechen nicht mitten in der Zeile um */
 const fest = wo => { wo.querySelectorAll?.('input[aria-label="Deine Antwort in "],input[aria-label="Deine Antwort in -mal"]').forEach(e => e.setAttribute("aria-label", "Deine Antwort")); const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { const n = t.data.replace(/(\d|€|%) ([+−·:=]) (?=[\d?])/g, "$1\u00a0$2\u00a0").replace(/([\d?…]) (?=€|%|Jahr|Monat|Tag)/g, "$1\u00a0").replace(/-mal/g, "\u2011mal").replace(/(\d\.) (?=(Jan|Feb|März|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez))/g, "$1\u00a0").replace(/\b([KZpt]) = (?=\d)/g, "$1\u00a0=\u00a0"); if (n !== t.data) t.data = n; } };

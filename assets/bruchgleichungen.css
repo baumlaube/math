@@ -8,14 +8,9 @@
 .merke .bruch{margin:.2rem 0}
 /* Rezept am Ende: vier Schritte */
 .weg{padding-left:1.6rem;font-size:1.25rem;line-height:1.4;font-weight:600}.weg li+li{margin-top:.5rem}
-/* Erste Seite: Links steht die Tafel, „Überspringen“ kommt nach oben rechts */
-#boot-1 .pfeil{top:.4rem;right:.4rem}
-/* Die Tafel steht unter dem Bild, das Endbild bleibt frei */
-#boot-1 .zwischen{position:static;background:#1c1a17}
-#boot-1 .zwischen strong{margin:.2rem 0}
-/* Kleines Boot zum Einstellen: Oben steht der Preis, die Knöpfe kommen in den freien Himmel darunter */
-#boot-1:not(.film) .ecke{top:34%}
-#boot-1:not(.film) .pfeil{top:34%}
+/* Sofa zum Einstellen: Oben steht das Gewicht, die Knöpfe kommen in den freien Himmel darunter */
+#sofa-1:not(.film) .ecke{top:27%}
+#sofa-1:not(.film) .pfeil{top:27%}
 
 /* Definitionsmenge und Lösungsmenge: ℝ fehlt in manchen Schriften */
 .mz{font-family:"DejaVu Sans","Cambria Math","STIX Two Math",sans-serif}
@@ -30,9 +25,4 @@
 #heft-7 .heft{counter-reset:s 4}
 :is(#heft-6,#heft-7) .um{margin-left:.6rem}
 @media (max-width:420px){:is(#heft-6,#heft-7) .heft>li>b{font-size:1.15rem}#a-quadrat4 .auswahl button,#a-quadrat2 .auswahl button{padding-inline:.5rem}}
-/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
-#boot-1.film .zwischen{position:static;background:#1c1a17}
-#boot-1.film .pfeil.nur-film,#boot-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#boot-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
-@media (min-width:52rem){#boot-1.film .rahmen{max-width:clamp(19rem,calc((100vh - 29rem) * 1.1),36rem);margin-inline:auto}}
-@media (min-width:52rem){#boot-1.film #film-blase{width:max-content;max-width:100%;box-sizing:border-box;margin-inline:auto}#boot-1.film #film-blase:before{left:45%}}
+@media (min-width:52rem){#sofa-1:not(.film) .rahmen.wechsel{max-width:clamp(19rem,calc((100vh - 27rem) * 1.36),36rem);margin-inline:auto}#sofa .rahmen,#ende .rahmen.szene{max-width:36rem;margin-inline:auto}}

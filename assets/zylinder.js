@@ -141,49 +141,26 @@ const heft = zeilen => heftSchritte(zeilen.map(z => z.map(fest)));
 const vorfuehren = (id, ms, bild, links) => { $(id).closest(".rahmen").classList.add("vorher"); bewegung($(id), ms, bild, links); };
 const danach = (id, ...rest) => { $(id).closest(".rahmen").classList.remove("vorher"); bewegung($(id), ...rest); };
 
-/* ---------- 1 Das Etikett ---------- */
-const GROSSEDOSE = { x: 300, y: 372, R: 82, h: 1.5 * 164 * CN }; // 1 m breit, 1,5 m hoch
-function buehne2(svg) { const add = leer(svg, 470); add(el("rect", { width: 720, height: 340, fill: "#e6eef2" })); add(el("rect", { y: 340, width: 720, height: 130, fill: "#cdb48f" })); return add; }
-const teller = add => { const { x, y, R } = GROSSEDOSE; add(ellipse(x, y + 14, R + 34, { fill: "#6f5a44" })); add(ellipse(x, y + 5, R + 34, { fill: "#94795c" })); };
+/* ---------- 1 Zwei Rollen voll Popcorn ---------- */
 const profDazu = (svg, x, y, sx = 1, w = 0, wie = "steht") => { const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${y}) rotate(${w}) scale(${1.62 * sx} 1.62)` }); p.innerHTML = profBild(wie); svg.append(p); return p; };
 const spricht = (blase, t) => { blase.innerHTML = `<small>Professor Daumen:</small> ${t}`; blase.hidden = false; };
-/* Denkblase: Dose und flaches Etikett, wie breit? Danach sein Denkfehler: so breit wie die Dose */
-const DOSE_BLASE = { x: 10, y: -208, b: 600, h: 256, kopf: [566, 162] }, DOSE_ENDE = { ...DOSE_BLASE, kopf: [310, 124] };
-const breitenPfeil = (g, a, b, y, f) => g.append(el("path", { d: `M${a} ${y}H${b}M${a + 11} ${y - 10}L${a} ${y}l11 10M${b - 11} ${y - 10}L${b} ${y}l-11 10`, fill: "none", stroke: f, "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }));
-const papier = (g, x, y, b) => { g.append(el("rect", { x, y, width: b, height: 74, fill: TOMATE[1], stroke: "#8f2417", "stroke-width": 4 }), el("rect", { x, y, width: b, height: 13, fill: TOMATE[0] }), el("rect", { x, y: y + 61, width: b, height: 13, fill: TOMATE[0] })); };
-const kleineDose = g => { blech(e => (g.append(e), e), { x: 158, y: -64, R: 45, h: 84 }); breitenPfeil(g, 113, 203, -162, "#1259a8"); denkText(g, 158, -20, "1 m", 40, "#1259a8"); };
-const wieBreitPapier = g => { kleineDose(g); denkPfeil(g, [228, -106], [272, -106]); g.append(el("path", { d: "M306 -143H496M306 -69H496", stroke: "#8f2417", "stroke-width": 4, "stroke-dasharray": "12 9" })); papier(g, 306, -143, 60); denkText(g, 432, -106, "?", 72, DENKFRAGE); breitenPfeil(g, 306, 496, -162, DENKFRAGE); denkText(g, 400, -20, "? m", 46, DENKFRAGE); };
-const soBreitWieDose = g => { kleineDose(g); denkText(g, 266, -106, "=", 70); papier(g, 330, -143, 90); breitenPfeil(g, 330, 420, -162, "#b84a00"); denkText(g, 375, -20, "1 m", 40, "#b84a00"); };
-/* Die Dose steht auf einem Drehteller. dreh: Winkel vom Etikett. klebt: Winkel, an dem er klebt, sonst steht er bei px. */
-function dosenbild(svg, { dreh = 0, px = 590, klebt = null, w = 0 }) {
-  const add = buehne2(svg), { x, y, R } = GROSSEDOSE; teller(add);
-  const er = () => { const c = Math.cos(klebt), s = Math.sin(klebt); profDazu(svg, x + s * (R + 14), y + 16 + c * (R + 14) * SN - 12, .4 + .6 * Math.abs(c), Math.sin(klebt * 3) * 4, ["steht", { arm: [78, 96], arm2: [-78, -96], bein1: [16, -10], bein2: [-12, 12], gesicht: Math.abs(Math.sin(klebt)) < .001 ? "verlegen" : "erschrocken" }]); };
-  if (klebt !== null && Math.cos(klebt) < 0) er();
-  doseMit(add, GROSSEDOSE, { L: 2 * R, dreh });
-  if (klebt === null) profDazu(svg, px, 430, 1, w, px < 590 && px > 300 ? ["steht", { schritt: (590 - px) / 21 }] : "steht"); else if (Math.cos(klebt) >= 0) er(); denkRaum(svg, 214, "#e6eef2");
+/* Durchsichtige Rolle ohne Boden. x = Mitte, y = Mitte vom unteren Rand, voll: wie hoch das Popcorn steht (0 bis 1) */
+function rolle(add, { x, y, R, h, voll = 0 }) {
+  const s = SN * .6, o = y - h, tief = d => R * s * Math.sqrt(Math.max(0, 1 - (d / R) ** 2));
+  add(el("path", { d: `M${x - R} ${o}V${y}A${R} ${R * s} 0 0 0 ${x + R} ${y}V${o}Z`, fill: "#dcecf7", "fill-opacity": .7 }));
+  if (voll > 0) { const w = y - h * voll, n = Math.max(2, Math.round((2 * R - 4) / 13)), k = (2 * R - 4) / n;
+    add(el("path", { d: `M${x - R} ${w}V${y}A${R} ${R * s} 0 0 0 ${x + R} ${y}V${w}Z`, fill: "#f3c95c" }));
+    for (let i = 0; y - i * 11 > w + 4; i++) for (let j = 0; j < n - i % 2; j++) { const d = -R + 2 + k * (j + .5 + (i % 2) / 2); add(el("circle", { cx: x + d, cy: y - i * 11 + tief(d) - 6, r: k * .5, fill: (i + j) % 3 ? "#fff3cf" : "#ffd45e", stroke: "#b5852a", "stroke-width": 1.2 })); }
+    add(ellipse(x, w, R, { fill: "#fff3cf", stroke: "#b5852a", "stroke-width": 1.5 }, s)); }
+  add(el("path", { d: HALB(x, y, R, true, s) + `V${o}M${x - R} ${y}V${o}`, fill: "none", stroke: TEXT, "stroke-width": 4 })); add(ellipse(x, o, R, { fill: "none", stroke: TEXT, "stroke-width": 4 }, s));
 }
-async function szeneDose(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht neben einer riesigen Dose. In seiner Denkblase ist die Dose 1 Meter breit. Daneben liegt ein flaches Etikett mit einem Fragezeichen: Wie breit muss es sein? Dann denkt er: auch 1 Meter. Vorne sieht das Etikett richtig aus. Die Dose dreht sich auf einem Drehteller, und hinten fehlt ein großes Stück. Er lehnt sich an die Lücke, bleibt am Kleber hängen und fährt mit der Dose im Kreis. Sie hält kurz an und dreht sich dann noch einmal. In der Denkblase steht 1 Meter mit dem Schild: falsch. Danach steht dort wieder die Frage."></svg>';
-  const svg = ziel.firstChild, PI = Math.PI, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  const ende = () => { dosenbild(svg, { dreh: PI, klebt: 0 }); return denkBlase(svg, DOSE_ENDE, wieBreitPapier); }, runde = ms => lauf(ms, u => { const a = 2 * PI * weich(u, 0, 1); dosenbild(svg, { dreh: PI + a, klebt: a }); });
-  if (ruhig) { ende(); sag("„Jetzt ist die Lücke zu.“"); return fertig(); }
-  dosenbild(svg, {}); await warte(500); if (alt()) return;
-  await denkAblauf(svg, alt, DOSE_BLASE, wieBreitPapier, soBreitWieDose); if (alt()) return;
-  sag("„Passt!“"); await warte(700); if (alt()) return;
-  await lauf(1500, u => dosenbild(svg, { dreh: PI * weich(u, 0, 1) })); if (alt()) return; blase.hidden = true; await warte(900); if (alt()) return;
-  await lauf(900, u => dosenbild(svg, { dreh: PI, px: 590 - 290 * u, w: Math.sin(u * 18) * 3 })); if (alt()) return; await warte(300); if (alt()) return;
-  await runde(2200); if (alt()) return; sag("„Jetzt ist die Lücke zu.“"); await warte(800); if (alt()) return;
-  blase.hidden = true; await runde(1400); if (alt()) return;
-  ende().remove(); await denkFalsch(svg, alt, DOSE_ENDE, soBreitWieDose, { x: 375, y: 36 }); if (alt()) return; await denkBlende(ende(), 0, 1); await warte(1000); if (!alt()) fertig();
-}
-beimZeigen["dose-1"] = einmal(filmBuehne($("dose-1"), szeneDose));
-const D1 = { x: 360, y: 208, R: 55, h: 165 * CN };
-const kurz = (svg, h = 300, frei = "?") => { const add = leer(svg, h); doseMit(add, D1, { L: 2 * D1.R, dreh: -1 });
-  add(linie([D1.x + 26, D1.y - 70], [D1.x + 92, D1.y - 96], { stroke: TEXT, "stroke-width": 3 })); add(schrift([D1.x + 104, D1.y - 98], frei, "", "start"));
-  add(linie([D1.x - 60, D1.y - 70], [D1.x - 92, D1.y - 84], { stroke: TEXT, "stroke-width": 3 })); add(schrift([D1.x - 100, D1.y - 86], "Etikett", "", "end"));
-  mass(add, [D1.x - D1.R, D1.y + 20], [D1.x + D1.R, D1.y + 20], "1 m", [0, 22], "t-gross", BLAU); return add; };
-kurz($("t1"));
+const theke = (add, y, h) => { add(el("rect", { width: 720, height: y, fill: "#f3e3e6" })); add(el("rect", { y, width: 720, height: h - y, fill: "#d8b184" })); };
+/* Einstieg als 3D-Film. Drehbuch: entwurf/drehbuecher/zylinder.md, Szene: entwurf/3d. Lässt er sich nicht abspielen, zeigt szeneFilm das Schlussbild */
+const FILMTEXT = "Im Kino stehen zwei gleiche durchsichtige Blätter auf der Theke. Das eine wird zu einer hohen, schmalen Rolle, das andere zu einer niedrigen, breiten Rolle. Professor Daumen denkt: In beide passt gleich viel Popcorn. Die hohe Rolle ist voll Popcorn. Er schüttet das ganze Popcorn in die breite Rolle. Sie wird nicht voll. Er nimmt unten den roten Deckel ab. Dann schaut er durch die leere hohe Rolle und sucht das fehlende Popcorn. Am anderen Ende schaut ein Junge herein, man sieht ein riesiges Auge. Es fehlt aber gar nichts. Dann sieht man eine Karte: Über dem Gleichheitszeichen zwischen den Rollen steht ein rotes Kreuz. In die hohe passt weniger, in die breite mehr. Wie viel passt in die breite Rolle?";
+beimZeigen["dose-1"] = einmal(filmBuehne($("dose-1"), szeneFilm("zylinder-1", FILMTEXT)));
+/* 3 Punkte sind 1 cm. Hohe Rolle 16 cm breit und 100 cm hoch, breite 32 cm breit und 50 cm hoch */
+const zweiRollen = (voll, hohe = 0) => { const add = leer($("t1"), 400); theke(add, 320, 400); rolle(add, { x: 230, y: 338, R: 24, h: 300, voll: hohe }); rolle(add, { x: 480, y: 338, R: 48, h: 150, voll }); add(schrift([230, 376], "hohe Rolle")); add(schrift([480, 376], "breite Rolle")); };
+zweiRollen(.5);
 /* Das Etikett wächst einmal herum, dann rollt es sich ab und liegt unter der Dose. unten: Text an der Breite, hoehe: Text an der Höhe */
 function abrollen(svg, t, d, { hoch, unten, r = null, hoehe = null, wachsen = true }) {
   const u = weich(t, wachsen ? 2400 : 300, 2600), add = leer(svg, mix(d.klein, hoch, weich(t, 0, 500))), L = wachsen ? mix(2 * d.R, 2 * Math.PI * d.R, weich(t, 500, 1600)) : 2 * Math.PI * d.R, dy = weich(t, wachsen ? 2400 : 300, 1400) * (d.h + 2 * d.R * SN + 30);
@@ -195,9 +172,10 @@ function abrollen(svg, t, d, { hoch, unten, r = null, hoehe = null, wachsen = tr
     if (hoehe) mass(add, [b, yb], [b, yb - d.h], hoehe, [20, 0], "t-h", HK); }
   return { add, u, dy };
 }
-const HERUM = [["So breit, wie die Dose hoch ist", false, "Die Höhe der Dose sagt nichts darüber, wie weit es einmal herum ist."], ["2 m, einmal für vorne und einmal für hinten", false, "2 m wären hin und zurück, quer durch die Dose. Das Etikett liegt aber außen im Bogen. Der Weg ist länger."],
-  ["So breit, wie der Rand der Dose einmal herum lang ist", true, "Schau ins Bild: Das Etikett rollt sich ab und wird ein Rechteck. Seine Breite ist der Umfang vom Kreis. Wie viele Meter das sind, rechnest du am Ende aus."]];
-auswahl($("a-t1"), { frage: "Wie breit muss das Etikett sein, damit es genau einmal herum reicht?", antworten: HERUM, dann: () => bewegung($("t1"), 6200, t => abrollen($("t1"), t, { ...D1, klein: 300 }, { hoch: 522, unten: "Umfang" })) });
+auswahl($("a-t1"), { frage: "Jetzt kommt noch einmal genauso viel Popcorn dazu. Wie voll ist die breite Rolle dann?", antworten: [
+  ["Es passt nicht alles hinein", false, "Schau ins Bild: Die obere Hälfte ist noch leer. Dort ist genauso viel Platz wie unten."],
+  ["Sie ist genau voll", true, "Eine Hälfte und noch eine Hälfte, das ist genau voll. In die breite Rolle passt also doppelt so viel wie in die hohe. Warum das so ist, siehst du am Ende der Lektion."],
+  ["Sie ist immer noch nicht voll", false, "Das Popcorn steht jetzt bis zur Hälfte. Genauso viel kommt noch einmal dazu."]], dann: () => bewegung($("t1"), 2600, t => zweiRollen(.5 + .5 * weich(t, 500, 1700), 1 - weich(t, 500, 1700))) });
 
 /* ---------- 2 Schieben ---------- */
 /* Block aus Würfeln mit Gitter auf den drei sichtbaren Flächen */
@@ -381,7 +359,7 @@ const M1 = { x: 340, y: 208, R: 74, h: 148 * CN, klein: 262 };
 const flach = (t, unten, F = null) => { const { add, u, dy } = abrollen($("m1"), t, M1, { hoch: 526, unten, hoehe: "10 cm", r: "5 cm", wachsen: false }); if (F && u === 1) { const q = [M1.x, M1.y + dy + M1.R * SN - M1.h / 2]; add(el("rect", { x: q[0] - 80, y: q[1] - 28, width: 160, height: 56, rx: 12, fill: "#fff", stroke: "#24221f", "stroke-width": 2 })); add(schrift(q, F)); } };
 const M1V = [irr(p => p * 250, "Das ist das Volumen der Dose. Gefragt ist das Papier außen herum.")];
 schritte($("a-m1"), [{ frage: "Wie breit ist das flache Etikett?" + NUR_EINS, einheit: "cm", ...mitPi(p => p * 10), nach: () => { $("m1-text").innerHTML = '<strong>Richtig.</strong> Der Durchmesser ist 2 · 5 = 10 cm. Einmal um die Dose ist der Umfang: <span class="nowrap">U ≈ 3,14 · 10 = 31,4 cm</span>. So breit ist das flache Etikett.'; bewegung($("m1"), 3900, t => flach(t, "31,4 cm")); }, sonst: fast(31.4, "Das Etikett geht einmal um die Dose. Wie lang ist der Rand vom Kreis?"),
-    fehler: [{ wert: 10, text: "10 cm ist die Dose breit, quer durch die Mitte. Das Etikett geht aber außen herum. So war es auch beim Professor zu schmal." }, irr(p => p * 5, "Du hast mit dem Radius gerechnet. Der Umfang ist π mal Durchmesser."), irr(p => p * 25, "Das ist die Kreisfläche. Gesucht ist der Rand vom Kreis."), { wert: 20, text: "Hin und zurück durch die Dose sind 20 cm. Außen herum ist es weiter." }, mal3(30), ...M1V],
+    fehler: [{ wert: 10, text: "10 cm ist die Dose breit, quer durch die Mitte. Das Etikett geht aber außen herum." }, irr(p => p * 5, "Du hast mit dem Radius gerechnet. Der Umfang ist π mal Durchmesser."), irr(p => p * 25, "Das ist die Kreisfläche. Gesucht ist der Rand vom Kreis."), { wert: 20, text: "Hin und zurück durch die Dose sind 20 cm. Außen herum ist es weiter." }, mal3(30), ...M1V],
     hilfen: ["Das Etikett geht einmal außen herum. Seine Breite ist der Umfang: U = π · d.", "Der Radius ist 5 cm, der Durchmesser also 10 cm.", "3,14 · 10 = 31,4."] },
   { frage: "Wie groß ist die Fläche vom Etikett?" + " Runde auf ganze Quadratzentimeter.", einheit: "cm²", ...mitPi(p => p * 100), dann: () => bewegung($("m1"), 3900, t => flach(t, "31,4 cm", "314 cm²")), ok: "Rechteck: Breite mal Höhe. 31,4 cm · 10 cm = 314 cm²." + ' Dieses Rechteck um die Dose heißt <strong class="u">Mantel M</strong>. Es gilt: <span class="nowrap">M = U · h</span>.',
     fehler: [...M1V, irr(p => p * 50, "Du hast die Hälfte. Das Rechteck wird nicht halbiert: Breite mal Höhe."), { wert: 100, text: "Du hast 10 · 10 gerechnet. Das Etikett ist aber 31,4 cm breit." }, irr(p => p * 10 + 10, "Du hast zusammengezählt. Für eine Fläche nimmst du mal."), mal3(300)], sonst: fast(314, "Das Etikett ist ein Rechteck. Es ist 31,4 cm breit und 10 cm hoch."), hilfen: ["Das Etikett ist jetzt ein Rechteck: 31,4 cm breit und 10 cm hoch.", "Breite mal Höhe: 31,4 · 10 = 314."] }]);
@@ -476,23 +454,19 @@ frag($("a-erwisch"), { frage: "Wie viele Kubikmeter Luft passen in das Zelt?", e
   fehler: [{ wert: 60, text: "60 m³ hat auch der Professor. Das ist der Quader. Welche Fläche wurde beim Zelt geschoben?" }, { wert: 18, text: "Du hast zweimal mit der Dreieckshöhe 3 m gerechnet. Wie weit wurde das Dreieck geschoben?" }, { wert: 6, text: "Das ist die Grundfläche. Da fehlt noch die Körperhöhe." }, { wert: 24, text: "Du hast mal 4 gerechnet. 4 m ist das Dreieck breit. Wie weit wurde es geschoben?" }], sonst: "Zuerst das Dreieck vorne ausrechnen. Dann mal die Körperhöhe.",
   hilfen: ["Die Grundfläche ist das Dreieck vorne, nicht der Boden.", "Das Dreieck: 4 · 3 = 12, davon die Hälfte. G = 6 m².", "Das Dreieck wurde 5 m weit geschoben: 6 · 5 = 30."] });
 
-/* ---------- 9 Die Dose ---------- */
-/* Der Maßpfeil geht einmal ganz um die Dose. Hinten ist er verdeckt. */
-{ const add = leer($("x1"), 330), d = { ...D1, y: 232 }, y = d.y + 14, Q = d.R + 30, w = (a, b) => Array.from({ length: 61 }, (_, i) => { const u = a + (b - a) * i / 60; return [d.x + Q * Math.sin(u), y + Q * SN * Math.cos(u)]; });
-  add(zug(w(Math.PI / 2, Math.PI * 1.5), { stroke: LILA, "stroke-width": 4, "stroke-dasharray": "9 8" })); doseMit(add, d, { L: 2 * d.R, dreh: -1 }); add(zug(w(-Math.PI / 2, -.12), { stroke: LILA, "stroke-width": 6 })); add(zug(w(.12, Math.PI / 2), { stroke: LILA, "stroke-width": 6 }));
-  const v = y + Q * SN; for (const s of [-1, 1]) add(zug([[d.x + s * 26, v - 12], [d.x + s * 8, v], [d.x + s * 26, v + 9]], { stroke: LILA, "stroke-width": 6 })); add(linie([d.x, v - 14], [d.x, v + 14], { stroke: LILA, "stroke-width": 4 }));
-  add(schrift([d.x, v + 36], "einmal herum: ?", "t-z")); const o = d.y - d.h; add(linie([d.x - d.R, o], [d.x + d.R, o], { stroke: BLAU, "stroke-width": 7 })); add(schrift([d.x, o - d.R * SN - 22], "1 m", "t-gross")); }
-/* Zum Schluss: Das richtige Etikett legt sich einmal herum. Der Professor trägt das alte um den Bauch. */
-function schluss(t) {
-  const svg = $("x1"), add = buehne2(svg), d = GROSSEDOSE, u = 1 - weich(t, 500, 2600), dreh = Math.PI * 2 * weich(t, 3300, 2600), e = huelle(add, { ...d, wickel: 1 - u, dreh: u ? 0 : dreh });
-  teller(add); e.hinten(); blech(add, d);
-  if (profAn) { profDazu(svg, 632, 440); const b = huelle(add, { x: 632, y: 372, R: 36, h: 62, L: 2 * 36 * 1.35 }); b.vorne(); }
-  e.vorne(); if (t < 500 || t >= 6000) add(schrift([d.x, 50], "U ≈ 3,14 m", "t-z"));
+/* ---------- 9 Die breite Rolle ---------- */
+/* 6 Punkte sind 1 cm. Nach der Antwort füllt sich die Rolle, der Professor kommt dazu */
+function breiteRolle(voll = 0, liter = "? Liter") {
+  const add = leer($("x1"), 440), R = 96, h = 300, x = 300, y = 378; theke(add, 350, 440); rolle(add, { x, y, R, h, voll });
+  add(linie([x - R, y - h], [x + R, y - h], { stroke: BLAU, "stroke-width": 7 })); add(schrift([x, y - h - 42], "32 cm", "t-gross")); mass(add, [x + R, y], [x + R, y - h], "50 cm", [24, 0], "t-h", HK);
+  const m = y - h / 2 + 10; add(el("rect", { x: x - 84, y: m - 28, width: 168, height: 56, rx: 12, fill: "#fff", stroke: "#24221f", "stroke-width": 2 })); add(schrift([x, m], liter));
 }
-frag($("a-ende"), { frage: "Wie viele Meter breit muss das richtige Etikett sein? Runde auf zwei Stellen nach dem Komma.", einheit: "m", ...mitPi(p => p), tol: .011, ok: "U = π · d ≈ 3,14 · 1 = 3,14. Das Etikett muss gut 3-mal so breit sein wie die Dose.",
-  fehler: [{ wert: 1, text: "1 m hatte der Professor. Das ist nur der Weg quer durch die Dose." }, { wert: 2, text: "Hin und zurück durch die Dose sind 2 m. Außen herum ist es weiter." }, irr(p => 2 * p, "Du hast verdoppelt. 1 m ist aber schon der Durchmesser."), irr(p => p / 2, "Du hast mit dem Radius gerechnet. Der Umfang ist π mal Durchmesser."), irr(p => p / 4, "Das ist die Kreisfläche. Gesucht ist der Rand."), { wert: 3, tol: .06, text: "Fast. Nimm π mit zwei Stellen nach dem Komma." }, { wert: 3.1, tol: .03, text: "Fast. Schreib zwei Stellen nach dem Komma auf." }],
-  sonst: "Das Etikett geht einmal außen herum. Gesucht ist der Umfang vom Kreis.", hilfen: ["Das Etikett geht einmal außen herum. Gesucht ist der Umfang: U = π · d.", "Der Durchmesser ist 1 m: 3,14 · 1 = 3,14."],
-  dann: () => { $("ende-merke").hidden = false; bewegung($("x1"), 6000, schluss); if (profAn) spricht($("blase-ende"), "„Die Dose hat ein neues Etikett. Das alte trage ich.“"); } });
+breiteRolle();
+const schluss = t => { breiteRolle(Math.max(.02, weich(t, 400, 2400)), t > 2800 ? "40 Liter" : "? Liter"); if (profAn) profDazu($("x1"), 618, 420, 1, 0, "stolz"); };
+frag($("a-ende"), { frage: "Die breite Rolle ist 50 cm hoch und 32 cm breit. Wie viele Liter passen hinein? Runde auf ganze Liter.", einheit: "Liter", ...mitPi(p => p * 12.8), ok: "Der Radius ist 32 : 2 = 16 cm. V ≈ 3,14 · 16 · 16 · 50 = 40192 cm³. Das sind rund 40 Liter.",
+  fehler: [irr(p => p * 51.2, "Du hast mit 32 cm gerechnet. Das ist der Durchmesser. Halbiere ihn zuerst: Der Radius ist 16 cm."), irr(p => p * 51200, "Du hast mit 32 cm gerechnet. Das ist der Durchmesser, der Radius ist 16 cm. Und das Ergebnis sind cm³, noch keine Liter."), irr(p => p * 12800, "Das sind Kubikzentimeter, richtig gerechnet. Gefragt sind Liter: 1000 cm³ sind 1 Liter."), irr(p => p * .8, "Der Radius zählt zweimal: 16 · 16, nicht nur 16."), irr(p => p * 800, "Der Radius zählt zweimal: 16 · 16. Danach rechnest du noch in Liter um."), irr(p => p * 1600, "Das ist der Mantel, also das Blatt außen herum. Gefragt ist, wie viel hineinpasst: V = π · r² · h."), irr(p => p * 128, "Beim Umrechnen verrutscht: 1000 cm³ sind 1 Liter."), irr(p => p * 1.28, "Beim Umrechnen verrutscht: 1000 cm³ sind 1 Liter."), mal3(38.4)],
+  sonst: "Rechne zuerst V = π · r² · h in cm³. Danach rechnest du in Liter um.", hilfen: ["Der Durchmesser ist 32 cm, der Radius also 16 cm.", "V ≈ 3,14 · 16 · 16 · 50 = 40192 cm³.", "1000 cm³ sind 1 Liter: 40192 : 1000 ≈ 40."],
+  dann: () => { $("ende-merke").hidden = false; bewegung($("x1"), 3300, schluss); if (profAn) spricht($("blase-ende"), "„In die hohe Rolle passen nur rund 20 Liter. Es hat also gar nichts gefehlt.“"); } });
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
 nachHilfe("a-v1", { seite: "links" });
 nachAntwort("a-d1", { satz: "„4-mal eingießen. Beim fünften Mal wurde mein Schuh nass.“" });

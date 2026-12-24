@@ -1,6 +1,6 @@
 "use strict";
 /* Lektion Gleichungen mit Brüchen: Zeichnungen und Inhalt. Gerüst in kurs.js, Grundformen in figuren.js, Bewegung in bewegung.js, Professor in professor.js.
-   Farben durchgehend: x lila, Handgriffe orange. Leute im Boot tragen orange Westen. */
+   Farben durchgehend: x lila, Handgriffe orange. Rucksäcke sind orange. */
 const X = "x", xb = '<span class="x">x</span>';
 const neu = (svg, h, oben = 0) => { svg.setAttribute("viewBox", `0 ${-oben} 720 ${h + oben}`); svg.replaceChildren(); return e => (svg.append(e), e); };
 const gross = (e, px = 44) => { e.style.fontSize = px + "px"; return e; };
@@ -33,109 +33,75 @@ const TEMPO = (a, x, b) => [{ o: String(a), u: String(x), n: ["Weg : Tempo"] }, 
 const PAUSE = (a, x, c, b) => [{ o: String(a), u: String(x), n: ["unterwegs"] }, "+", { z: String(c), n: ["Pause"] }, "=", { z: String(b), n: ["zusammen"] }];
 const PIZZA = (a, x, c, b) => [{ o: String(a), u: String(x), n: ["Pizza"] }, "+", { z: String(c), n: ["Getränk"] }, "=", { z: String(b), n: ["jeder zahlt"] }];
 
-/* ---------- Boot, Leute, Fluss ---------- */
+/* ---------- Sofa und Leute ---------- */
 const HEMD = ["#2f7d46", "#1259a8", "#8a1660", "#5d6470", "#a8322b", "#3b7f8c"], HAUT = ["#f2c6a0", "#a8683a", "#e0aa7c", "#7a4b2a"], HAAR = ["#3a2a1f", "#b8730a", "#24221f", "#8a4b2a"];
-/* Eine Person, Hüfte bei y. Orange Weste. */
-function mensch(add, x, y, i, m = 1, weste = true) {
-  const g = add(el("g", { transform: `translate(${x} ${y}) scale(${m})` })), a = e => g.append(e);
-  a(el("path", { d: "M-19 0v-34q0-16 19-16t19 16v34z", fill: HEMD[i % 6] }));
-  if (weste) { a(el("path", { d: "M-15 0v-44l9-5l6 12l6-12l9 5v44z", fill: "#f08a1d", stroke: "#a8560a", "stroke-width": 2 })); a(linie([0, -36], [0, -2], { stroke: "#a8560a", "stroke-width": 2 })); }
-  a(el("circle", { cy: -65, r: 16, fill: HAUT[i % 4] })); a(el("path", { d: "M-17-66q-2-20 17-20t17 20q-8-10-17-10t-17 10z", fill: HAAR[(i + 1) % 4] }));
+/* So lang sind die Beine: Je mehr jeder trägt, desto tiefer geht er in die Knie */
+const beinLaenge = kg => Math.max(14, 66 - 2.6 * kg);
+/* Eine Person, Füße bei y. Sie hält das Sofa über dem Kopf. ruck: oranger Rucksack */
+function mensch(add, x, y, i, bein, { ruck = false, arme = true } = {}) {
+  const g = add(el("g", { transform: `translate(${x} ${y - bein - 6})` })), a = e => g.append(e), hemd = HEMD[i % 6], haut = HAUT[i % 4], knie = Math.max(0, 40 - bein) * .5;
+  for (const q of [-8, 8]) { a(el("path", { d: `M${q} -4L${q + Math.sign(q) * knie} ${bein / 2}L${q} ${bein}`, fill: "none", stroke: "#3a5682", "stroke-width": 11, "stroke-linejoin": "round", "stroke-linecap": "round" })); a(linie([q - 5, bein + 3], [q + 6, bein + 3], { stroke: "#3a2a1f", "stroke-width": 8 })); }
+  if (ruck) a(el("rect", { x: -24, y: -46, width: 48, height: 38, rx: 9, fill: "#f08a1d", stroke: "#a8560a", "stroke-width": 2.5 }));
+  if (arme) for (const q of [-1, 1]) { a(linie([q * 16, -40], [q * 21, -92], { stroke: hemd, "stroke-width": 9 })); a(el("circle", { cx: q * 21, cy: -92, r: 6, fill: haut })); }
+  a(el("path", { d: "M-19 0v-34q0-16 19-16t19 16v34z", fill: hemd }));
+  if (ruck) for (const q of [-11, 11]) a(linie([q, -48], [q, -14], { stroke: "#f08a1d", "stroke-width": 5 }));
+  a(el("circle", { cy: -65, r: 16, fill: haut })); a(el("path", { d: "M-17-66q-2-20 17-20t17 20q-8-10-17-10t-17 10z", fill: HAAR[(i + 1) % 4] }));
   for (const q of [-6, 6]) a(el("circle", { cx: q, cy: -64, r: 2.2, fill: "#222" })); a(el("path", { d: "M-5-57q5 4 10 0", fill: "none", stroke: "#222", "stroke-width": 2 }));
 }
-const rumpf = (add, x, l, y) => { add(el("path", { d: `M${x} ${y}H${x + l}Q${x + l - 8} ${y + 52} ${x + l - 46} ${y + 54}H${x + 40}Q${x + 6} ${y + 50} ${x} ${y}Z`, fill: "#a8683a", stroke: "#5a3415", "stroke-width": 4, "stroke-linejoin": "round" })); add(linie([x + 14, y + 18], [x + l - 14, y + 18], { stroke: "#7a4b2a", "stroke-width": 4 })); };
-/* Kleines Boot: Oben der Preis als Balken, für jeden ein gleich großes Stück. */
-function kleinesBoot(svg, n, preis = 60) {
-  const add = neu(svg, 440), b = 620 / Math.max(n, 1);
-  add(schrift([360, 26], `Boot: ${preis} € für alle zusammen`));
-  for (let i = 0; i < Math.max(n, 1); i++) { const r = add(el("rect", { x: 50 + i * b, y: 50, width: b, height: 62, fill: "var(--klein)", "fill-opacity": .2, stroke: "var(--klein)", "stroke-width": 4 })); add(gross(schrift([50 + (i + .5) * b, 83], n ? `${zahl(preis / n)} €` : `${preis} €`, "t-klein"), 40)); if (!n) r.setAttribute("stroke-dasharray", "10 8"); }
-  const g = add(el("g", { class: "hell" })), a = e => (g.append(e), e);
-  a(el("rect", { y: 138, width: 720, height: 302, fill: "#cdeafc" })); a(el("path", { d: "M0 262Q180 238 380 256T720 246V300H0Z", fill: "#8cc36c" })); a(el("rect", { y: 288, width: 720, height: 152, fill: "#5aa6d8" }));
-  for (let i = 0; i < n; i++) mensch(a, 50 + (i + .5) * b, 338, i, 1.15, false);
-  rumpf(a, 40, 640, 334); a(el("rect", { y: 374, width: 720, height: 66, fill: "#4a9ad0", opacity: .85 }));
-  const e = a(gross(schrift([360, 412], n === 1 ? "1 Person" : `${n} Leute`), 36)); e.style.fill = "#24221f"; e.style.stroke = "#fff";
-  if (!n) a(gross(schrift([360, 212], "jeder zahlt ?", "t-z"), 44));
+/* Sofa: linke untere Ecke x, y. kipp: Grad, linkes Ende hoch, das rechte bleibt am Boden */
+function sofaBild(add, x, y, b = 560, kipp = 0) {
+  const g = add(el("g", { transform: `rotate(${kipp} ${x + b - 30} ${y})` })), r = (x0, y0, w, h, f, rx = 12) => g.append(el("rect", { x: x + x0, y: y + y0, width: w, height: h, rx, fill: f, stroke: "#1f5552", "stroke-width": 3 }));
+  for (const q of [24, b - 36]) g.append(el("rect", { x: x + q, y: y - 12, width: 12, height: 12, fill: "#6b4720" }));
+  r(16, -86, b - 32, 74, "#3f8f8a", 16); r(34, -44, b / 2 - 34, 32, "#58aaa4"); r(b / 2, -44, b / 2 - 34, 32, "#58aaa4"); r(0, -62, 40, 52, "#3f8f8a", 14); r(b - 40, -62, 40, 52, "#3f8f8a", 14);
+  const t = gross(schrift([x + b / 2, y - 48], "40 kg"), 38); t.style.fill = "#fff"; t.style.stroke = "#1f5552"; g.append(t);
 }
-
-/* Das große Boot vom Professor: Steg links, Boot bx, Leute an festen Plätzen (oder unterwegs), Tafel oben links */
-const OHNE_BEINE = profBild({ arm: [112, 160], gesicht: "erschrocken" }).replace(/<g class="bein1">[\s\S]*?<\/g>/, "").replace(/<g class="bein2">[\s\S]*?<\/g>/, "");
-const WESTE = '<path d="M-16-90L-7-94L0-72L7-94L16-90L20-42H-20Z" fill="#f08a1d" stroke="#a8560a" stroke-width="2"/><path d="M0-72V-44" stroke="#a8560a" stroke-width="2"/>';
-const mitWeste = p => p.replace('<path d="M12-86Q26-70', WESTE + '<path d="M12-86Q26-70');
-function fluss(svg, { bx = 200, lang = 490, leute = [], prof = null, spagat = null, tafel = [], paddel = false, u = 0 }) {
-  const add = neu(svg, 420);
-  add(el("rect", { width: 720, height: 420, fill: "#cdeafc" })); add(el("path", { d: "M0 262Q180 232 380 252T720 240V310H0Z", fill: "#8cc36c" })); add(el("rect", { y: 294, width: 720, height: 126, fill: "#5aa6d8" }));
-  for (const x of [26, 160]) add(el("rect", { x, y: 338, width: 16, height: 72, fill: "#6b4423" }));
-  add(el("rect", { x: -10, y: 328, width: 200, height: 16, fill: "#b98a5a", stroke: "#6b4423", "stroke-width": 3 }));
-  if (tafel.length) { add(el("rect", { x: 12, y: 10, width: 408, height: 22 + tafel.length * 42, rx: 12, fill: "#fff", stroke: "#24221f", "stroke-width": 3 })); tafel.forEach((s, i) => { const e = add(schrift([30, 42 + i * 42], s, "", "start")); e.style.fill = i === 2 ? "#8a1660" : "#24221f"; e.style.stroke = "#fff"; }); }
-  if (paddel) for (const [x, y] of [[26, 318], [44, 306]]) { add(linie([x, y], [x + 100, y], { stroke: "#7a4b2a", "stroke-width": 7 })); add(el("ellipse", { cx: x + 112, cy: y, rx: 24, ry: 8, fill: "#e0a04a", stroke: "#7a4b2a", "stroke-width": 3 })); }
-  leute.forEach(p => mensch(add, p.x, p.y ?? 336, p.i, p.m ?? 1.05));
-  const figur = (x, y, innen) => { const g = add(el("g", { transform: `translate(${x} ${y}) scale(1.25)`, "stroke-linecap": "round", "stroke-linejoin": "round" })); g.innerHTML = mitWeste(innen); };
-  if (prof) figur(prof.x, prof.y ?? 372, profBild({ arm: prof.arm || [14, 2], gesicht: prof.g || "freundlich" })); // ohne arm2, sonst findet mitWeste die Stelle nicht
-  rumpf(add, bx, lang, 334);
-  if (spagat) { const [l, r] = spagat, m = (l + r) / 2, hy = 278 + 34 * Math.min((r - l) / 200, 1);
-    for (const [f, fy, c, s, d] of [[l, 324, "#3a5682", "#d6402b", -1], [r, 330, "#2f4870", "#2f9c57", 1]]) { add(linie([m + d * 9, hy], [f, fy - 12], { stroke: c, "stroke-width": 13 })); add(linie([f - d * 14, fy - 12 - 4], [f, fy - 12], { stroke: s, "stroke-width": 12 })); add(linie([f - 10, fy - 6], [f + 8, fy - 6], { stroke: "#3a2a1f", "stroke-width": 11 })); }
-    figur(m, hy + 47, OHNE_BEINE); }
-  add(el("rect", { y: 372, width: 720, height: 48, fill: "#4a9ad0", opacity: .85 }));
-  for (let x = -40; x < 720; x += 90) add(el("path", { d: `M${x + 20 * Math.sin(u)} 392q12-9 24 0t24 0`, fill: "none", stroke: "#d6eefb", "stroke-width": 4 }));
+/* Wiese mit Sofa. n Leute tragen es, jeder hat kg vom Sofa. prof: Professor Daumen ist der Erste von links */
+function wiese(add, n, { oben = 0, h = 440, prof = false, ruck = false } = {}) {
+  const boden = h - 44, kg = n ? 40 / n : 0, bein = beinLaenge(kg), b = 560, x0 = 80;
+  add(el("rect", { y: oben, width: 720, height: h - oben, fill: "#cdeafc" })); add(el("path", { d: `M0 ${boden - 74}Q180 ${boden - 98} 380 ${boden - 78}T720 ${boden - 88}V${h}H0Z`, fill: "#8cc36c" }));
+  const p = (x, arm, arm2, g) => { const f = add(el("g", { transform: `translate(${x} ${boden + 4}) scale(-1 1)`, "stroke-linecap": "round", "stroke-linejoin": "round" })); f.innerHTML = (ruck ? '<rect x="-27" y="-92" width="54" height="44" rx="9" fill="#f08a1d" stroke="#a8560a" stroke-width="2.5"/>' : "") + profBild({ arm, arm2, gesicht: g }); };
+  if (n === 0) return sofaBild(add, x0, boden);
+  if (n === 1) { sofaBild(add, x0 + 26, boden, b, 7); if (prof) return p(70, [75, 80], [60, 70], "verlegen"); mensch(add, 74, boden, 0, 44, { ruck, arme: false });
+    for (const [y, q] of [[-90, 0], [-84, 14]]) { add(linie([84 + q / 2, boden + y], [124 + q, boden - 68], { stroke: HEMD[0], "stroke-width": 9 })); add(el("circle", { cx: 126 + q, cy: boden - 67, r: 6, fill: HAUT[0] })); } return; }
+  for (let i = 0; i < n; i++) { const x = x0 + (i + .5) * b / n; prof && !i ? p(x - 8, [200, 178, 1.65], [160, 182, 1.65], "stolz") : mensch(add, x, boden, i, bein, { ruck }); }
+  sofaBild(add, x0, boden - bein - 6 - 90);
 }
-const PREISE = n => ["Boot: 120 € zusammen", "Weste: 3 € für jeden", n === null ? "" : n === "?" ? "? Leute: jeder 15 €" : n === 0 ? "0 Leute: jeder ? €" : n === 1 ? "1 Person: 123 €" : `${n} Leute: jeder ${120 / n + 3} €`].filter(Boolean);
-/* ---------- Film: Je weniger Leute, desto teurer für jeden ---------- */
-const kopfMitWeste = (g, x, y, s = 1) => g.append(el("path", { d: `M${x - 17 * s} ${y + 27 * s}q0-22 ${17 * s}-22t${17 * s} 22z`, fill: "#f08a1d", stroke: "#a8560a", "stroke-width": 2.5 }), el("circle", { cx: x, cy: y - 5 * s, r: 12 * s, fill: "#f2c6a0", stroke: "#3b2c21", "stroke-width": 2.5 }));
-const BOOT_BLASE = { x: 14, y: -212, b: 640, h: 262, kopf: [262, 158] };
-/* Denkblase: ein Boot für alle, eine Weste für jeden. Wie viel zahlt jeder? Danach sein Denkfehler: weniger Leute, weniger Geld */
-const wasZahltJeder = g => { g.append(el("path", { d: "M130 -142H290L268 -108H152Z", fill: "#b5713a", stroke: "#6b4423", "stroke-width": 4, "stroke-linejoin": "round" })); denkText(g, 212, -70, "120 €", 46); denkText(g, 336, -112, "+", 60);
-  g.append(el("path", { d: "M384 -156l16-5l14 22l14-22l16 5l5 56h-70z", fill: "#f08a1d", stroke: "#a8560a", "stroke-width": 4, "stroke-linejoin": "round" })); denkText(g, 416, -70, "je 3 €", 46); denkText(g, 334, -16, "jeder ? €", 50, DENKFRAGE); };
-const wenigerIstBilliger = g => { for (const [y, k, m] of [[-136, 6, 3], [-56, 3, 1]]) { for (let i = 0; i < k; i++) kopfMitWeste(g, 118 + i * 42, y, 1.1); denkPfeil(g, [380, y], [436, y]); for (let i = 0; i < m; i++) { g.append(el("circle", { cx: 482 + i * 42, cy: y, r: 23, fill: "#f7c948", stroke: "#8a6200", "stroke-width": 4 })); denkText(g, 482 + i * 42, y + 1, "€", 28, "#5c4100"); } } };
-/* Köpfe und Preis nebeneinander. frage: Am Schluss kommt die offene Zeile dazu */
-function preisliste(svg, reihen, frage) {
-  const g = el("g"), h = frage ? 50 : 62; svg.append(g); g.append(el("rect", { x: 30, y: -214, width: 660, height: 208, rx: 14, fill: "#fff", stroke: "#24221f", "stroke-width": 4 }));
-  reihen.forEach((n, i) => { const y = -214 + 8 + h * (i + .5); for (let k = 0; k < n; k++) kopfMitWeste(g, 74 + k * 46, y - 4, frage ? .95 : 1.15); denkText(g, 540, y, `jeder ${120 / n + 3} €`, frage ? 38 : 46, "#b84a00"); });
-  if (frage) { g.append(el("rect", { x: 34, y: -58, width: 652, height: 48, rx: 10, fill: "#f3dcea" })); denkText(g, 186, -33, "? Leute", 44, DENKFRAGE); denkText(g, 540, -33, "jeder 15 €", 44, DENKFRAGE); }
+/* Oben das Gewicht als Balken, für jeden ein gleich großes Stück. Darunter tragen die Leute */
+function sofaTeilen(svg, n) {
+  const add = neu(svg, 530), b = 620 / Math.max(n, 1);
+  add(schrift([360, 26], n ? `Sofa: 40 kg, für jeden ${40 / n} kg` : "Sofa: 40 kg für alle zusammen"));
+  for (let i = 0; i < Math.max(n, 1); i++) { const r = add(el("rect", { x: 50 + i * b, y: 50, width: b, height: 62, fill: "var(--klein)", "fill-opacity": .2, stroke: "var(--klein)", "stroke-width": 4 })); add(gross(schrift([50 + (i + .5) * b, 83], `${n ? 40 / n : 40}${n > 5 ? "" : " kg"}`, "t-klein"), 40)); if (!n) r.setAttribute("stroke-dasharray", "10 8"); }
+  const g = add(el("g", { class: "hell" })), a = e => (g.append(e), e); wiese(a, n, { oben: 138, h: 530 });
+  const e = a(gross(schrift([360, 510], n === 1 ? "1 Person" : `${n} Leute`), 34)); e.style.fill = "#24221f"; e.style.stroke = "#fff";
+  if (!n) a(gross(schrift([360, 240], "jeder trägt ?", "t-z"), 44));
+  svg.setAttribute("aria-label", n ? `Oben ein Balken: 40 kg, aufgeteilt auf ${n === 1 ? "1 Person" : n + " Leute"}, für jeden ${40 / n} kg. Darunter ${n === 1 ? "hebt eine Person nur ein Ende vom Sofa" : `tragen ${n} Leute das Sofa`}.` : "Das Sofa steht auf der Wiese, niemand trägt es. Oben das Gewicht: 40 kg. 0 Leute, jeder trägt Fragezeichen.");
 }
-async function szeneBoot(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = !t; };
-  sag("");
-  ziel.innerHTML = '<svg class="hell" role="img" aria-label="Sechs Leute sitzen im Boot, auch Professor Daumen. In seiner Denkblase kostet das Boot 120 Euro für alle und jede Weste 3 Euro. Wie viel zahlt jeder? Er denkt: weniger Leute, weniger Geld. Bei sechs Leuten zahlt jeder 23 Euro. Er schickt Leute weg, bei drei Leuten zahlt jeder 43 Euro, allein zahlt er 123 Euro. Er steigt selbst aus, das Boot treibt weg, und er hängt mit einem Fuß am Steg und mit einem im Boot. Unter den drei Preisen steht jetzt die Frage: Bei wie vielen Leuten zahlt jeder 15 Euro?"></svg>';
-  const svg = ziel.firstChild, PL = i => ({ x: 350 + i * 68, i }), P = { x: 262 }, ende = "„0 Leute. Und wer zahlt jetzt?“";
-  const bild = (o, reihen = [], frage = false) => { fluss(svg, o); denkRaum(svg, 222, "#cdeafc"); if (reihen.length) preisliste(svg, reihen, frage); };
-  const schluss = (g, frage = false) => bild({ bx: 200 + 150 * g, spagat: [165, 235 + 150 * g], u: g * 6 }, [6, 3, 1], frage);
-  if (ruhig) { schluss(1, true); sag(ende); return fertig(); }
-  const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, t - t0); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  /* Die Letzten in der Reihe steigen nacheinander aus und gehen über den Steg davon */
-  const gehen = (von, bis, reihen) => zeit(1000 + (von - bis) * 180, (_, t) => { const da = []; for (let i = 0; i < von; i++) { if (i < bis) { da.push(PL(i)); continue; }
-    const v = Math.max(0, t - (von - 1 - i) * 180) / 1000, x = PL(i).x - v * (PL(i).x + 60); if (x > -50) da.push({ x, i, y: 336 - (v ? 10 * Math.abs(Math.sin(v * 22)) + (x < 215 ? 8 : 0) : 0) }); } bild({ leute: da, prof: P }, reihen); });
-  const alle = [0, 1, 2, 3, 4].map(PL); bild({ leute: alle, prof: P }); await warte(400); if (alt()) return;
-  await denkAblauf(svg, alt, BOOT_BLASE, wasZahltJeder, wenigerIstBilliger); if (alt()) return;
-  bild({ leute: alle, prof: P }, [6]); sag("„23 €? Weniger Leute, weniger Geld!“"); await warte(1200); if (alt()) return;
-  await gehen(5, 2, [6]); if (alt()) return;
-  bild({ leute: [0, 1].map(PL), prof: { ...P, g: "erschrocken" } }, [6, 3]); sag("„43 €? Noch zu viele Leute.“"); await warte(1200); if (alt()) return;
-  await gehen(2, 0, [6, 3]); if (alt()) return;
-  bild({ prof: { ...P, g: "erschrocken" } }, [6, 3, 1]); sag("„123 €? Dann gehe ich auch.“"); await warte(1300); if (alt()) return;
-  sag(""); await zeit(500, u => bild({ prof: { x: 262 - 42 * u, y: 372 - 12 * Math.sin(u * 3.14) } }, [6, 3, 1])); if (alt()) return;
-  schluss(0); await warte(300); if (alt()) return;
-  await zeit(1500, u => schluss(u * u * (3 - 2 * u))); if (alt()) return; await zeit(900, u => schluss(1 + .05 * Math.sin(u * 14) * (1 - u))); if (alt()) return;
-  schluss(1, true); sag(ende); await warte(1200); if (!alt()) fertig();
+/* Sofa und Rucksäcke, dazu eine Tafel */
+function mitRucksack(svg, n) {
+  const add = neu(svg, 470), zeilen = ["Sofa: 40 kg zusammen", "Rucksack: 1 kg für jeden", n === 1 ? "x Leute: jeder 5 kg" : `${n} Leute: jeder 5 kg`]; svg.classList.add("hell"); wiese(add, n, { h: 470, prof: true, ruck: true });
+  add(el("rect", { x: 12, y: 10, width: 440, height: 22 + 3 * 42, rx: 12, fill: "#fff", stroke: "#24221f", "stroke-width": 3 })); zeilen.forEach((s, i) => { const e = add(schrift([30, 42 + i * 42], s, "", "start")); e.style.fill = i === 2 ? "#8a1660" : "#24221f"; e.style.stroke = "#fff"; });
 }
+const FILMTEXT = "Professor Daumen und drei Helfer tragen ein Sofa. Es wiegt 40 kg, jeder trägt 10 kg. Er will nur 5 kg tragen und denkt: halb so viele Leute, also halb so viel Gewicht. Zu zweit hängt das Sofa tief, jeder hat 20 kg. Er denkt dasselbe noch einmal und schickt auch den letzten Helfer weg. Allein hebt er nur ein Ende und läuft im Kreis. Die drei Helfer winken zum Abschied, und als er wieder vorbeikommt, winken sie noch einmal. Eine Karte zeigt: „2 Leute, jeder 5 kg“ ist falsch, denn das sind nur 10 kg. Am Ende steht er vor dem Sofa und überlegt, wie viele Leute tragen müssen, wenn jeder 5 kg hat.";
 function szeneFertig() {
-  const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Zehn Leute sitzen im großen Boot, auch Professor Daumen. Jeder zahlt 15 Euro. Das Boot hat abgelegt. Die Paddel liegen noch auf dem Steg." }));
-  fluss(svg, { bx: 226, lang: 488, leute: Array.from({ length: 9 }, (_, i) => ({ x: 340 + i * 41, i, m: .92 })), prof: { x: 276, g: "stolz" }, tafel: PREISE(10), paddel: true });
-  $("blase-ende").textContent = "„Genau 15 €. Jetzt fehlen nur noch die Paddel.“"; $("blase-ende").hidden = false;
+  const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Zehn Leute tragen das Sofa über dem Kopf, auch Professor Daumen. Jeder hat einen Rucksack. Jeder trägt zusammen 5 Kilogramm." }));
+  mitRucksack(svg, 10); $("blase-ende").textContent = "„Genau 5 kg für jeden. Wohin wollten wir eigentlich?“"; $("blase-ende").hidden = false;
 }
 
-/* ---------- 1 Das Boot ---------- */
+/* ---------- 1 Das Sofa ---------- */
+const TRAEGER = [1, 2, 4, 5, 8, 10]; // nur Zahlen, bei denen glatte Kilogramm herauskommen
 $("leute").oninput = () => {
-  const n = +$("leute").value, t = $("leute-text"), passt = n === 5, j = 60 / n;
-  kleinesBoot($("b1"), n); $("leute").setAttribute("aria-valuetext", n === 1 ? "1 Person" : n + " Leute");
+  const n = TRAEGER[+$("leute").value], t = $("leute-text"), passt = n === 8, j = 40 / n;
+  sofaTeilen($("b1"), n); $("leute").setAttribute("aria-valuetext", n === 1 ? "1 Person" : n + " Leute");
   t.classList.toggle("gut", passt);
-  t.textContent = nb(passt ? "60 : 5 = 12. Bei 5 Leuten zahlt jeder genau 12 €. Je mehr Leute teilen, desto weniger zahlt jeder." : `60 : ${n} = ${j}. ${n === 1 ? "Eine Person allein zahlt" : "Jeder zahlt"} ${j} €. Das ist ${j > 12 ? "zu viel" : "weniger als 12 €"}.`);
-  if (passt) fertigMit($("boot-1"));
+  t.innerHTML = nb(passt ? `40 : 8 = 5. Bei 8 Leuten trägt jeder genau 5 kg. Je mehr Leute tragen, desto weniger hat jeder. Mit ${xb} für die Zahl der Leute heißt das: 40 : ${xb} = 5.` : n === 1 ? "40 : 1 = 40. Eine Person allein hat 40 kg. Sie hebt nur ein Ende." : `40 : ${n} = ${j}. Jeder trägt ${j} kg. Das ist ${j > 5 ? "zu viel" : "weniger als 5 kg"}.`);
+  if (passt) fertigMit($("sofa-1"));
 };
 $("leute").oninput();
-beimZeigen["boot-1"] = einmal(filmBuehne($("boot-1"), szeneBoot));
-kleinesBoot(Z("null"), 0);
+beimZeigen["sofa-1"] = einmal(filmBuehne($("sofa-1"), szeneFilm("bruchgleichungen-1", FILMTEXT)));
+sofaTeilen(Z("null"), 0);
 wahl($("a-null"), { frage: "Was stimmt?", antworten: [
-  ["60 : 0 = 0", false, "Probier es: 0 · 0 = 0. Es müssten aber 60 herauskommen."], ["60 : 0 = 60", false, "Probier es: 60 · 0 = 0. Es müssten aber 60 herauskommen."],
-  ["60 : 0 geht nicht.", true, "Mal 0 ergibt immer 0, nie 60. Darum kann man durch 0 nicht teilen. In {60/x} darf x also nicht 0 sein. Man schreibt {x ≠ 0}. Das Zeichen ≠ heißt „ist nicht gleich“."]] });
+  ["40 : 0 = 0", false, "Probier es: 0 · 0 = 0. Es müssten aber 40 herauskommen."], ["40 : 0 = 40", false, "Probier es: 40 · 0 = 0. Es müssten aber 40 herauskommen."],
+  ["40 : 0 geht nicht.", true, "Mal 0 ergibt immer 0, nie 40. Darum kann man durch 0 nicht teilen. In {40/x} darf x also nicht 0 sein. Man schreibt {x ≠ 0}. Das Zeichen ≠ heißt „ist nicht gleich“."]] });
 
 /* ---------- 2 x unten ---------- */
 /* Nach der Antwort: Das x wandert von unten links nach rechts neben die Zahl */
@@ -561,12 +527,11 @@ zahlFrage($("a-zaun"), { frage: "So lang ist der ganze Zaun:", einheit: "m", wer
   fehler: [{ wert: 2, text: "Das ist sein Ergebnis. Nimm auch die 16 mal 15." }, { wert: 240, text: "16 · 15 = 240 stimmt. Links stehen aber 8x. Teile noch durch 8." }, { wert: 64, text: "Du hast die Nenner zusammengezählt. Nimm lieber jedes Glied mal 15." }, { wert: 48, text: "48 m wären es, wenn 16 m nur das Drittel vom Montag wären. In den 16 m steckt aber auch der Dienstag." }],
   sonst: "3 und 5 passen beide in 15. Nimm jedes Glied mal 15.", hilfen: ["3 und 5 passen beide in 15. Nimm jedes Glied mal 15, auch die 16.", "16 · 15 = 240. Also {5x + 3x = 240}, das sind 8x = 240.", "Teile durch 8: 240 : 8 = 30."] });
 
-const boot = x => fluss(Z("boot"), x ? { bx: 226, lang: 488, leute: Array.from({ length: 9 }, (_, i) => ({ x: 340 + i * 41, i, m: .92 })), prof: { x: 276, g: "stolz" }, tafel: PREISE(10) } : { bx: 350, spagat: [165, 385], tafel: [...PREISE(null), "x Leute: jeder 15 €"] });
-boot();
-zahlFrage($("a-boot"), { frage: "Wie viele Leute müssen im Boot sein, damit jeder genau 15 € zahlt?", einheit: "Leute", wert: 10, dann: () => boot(true),
-  ok: "{120/x + 3 = 15}. Ohne Weste: {120/x = 12}. Mal x: {120 = 12 · x}, also x = 10. Probe: 120 : 10 = 12 und 12 + 3 = 15. Die anderen ziehen das Boot heran, der Professor sitzt wieder drin.",
-  fehler: [{ wert: 8, text: "Du hast 120 : 15 gerechnet. In den 15 € steckt aber auch die Weste." }, { wert: 12, text: "12 € zahlt jeder für das Boot. Wie viele Leute sind es dann?" }, { wert: 9, text: "Hast du den Professor weggelassen? Er sitzt auch im Boot und zahlt mit." }, { wert: 6.67, text: "Du hast die 3 € dazugezählt. In den 15 € ist die Weste schon drin, sie muss weg." }],
-  sonst: "Wie viel darf jeder nur für das Boot zahlen, ohne Weste?", hilfen: ["Boot geteilt durch Leute, dazu die Weste: {120/x + 3 = 15}.", "Nimm auf beiden Seiten der Gleichung 3 weg: {120/x = 12}. Dann mal x: {120 = 12 · x}.", "Teile durch 12: 120 : 12 = 10."] });
+mitRucksack(Z("sofa"), 1);
+zahlFrage($("a-sofa"), { frage: "Wie viele Leute müssen tragen, damit jeder zusammen genau 5 kg hat?", einheit: "Leute", wert: 10, dann: () => mitRucksack(Z("sofa"), 10),
+  ok: "{40/x + 1 = 5}. Ohne Rucksack: {40/x = 4}. Mal x: {40 = 4 · x}, also x = 10. Probe: 40 : 10 = 4 und 4 + 1 = 5.",
+  fehler: [{ wert: 8, text: "Du hast 40 : 5 gerechnet. In den 5 kg steckt aber auch der Rucksack." }, { wert: 4, text: "4 kg hat jeder vom Sofa. Wie viele Leute sind es dann?" }, { wert: 9, text: "Hast du den Professor weggelassen? Er trägt auch mit." }, { wert: 6.67, text: "Du hast das 1 kg dazugezählt. In den 5 kg ist der Rucksack schon drin, er muss weg." }],
+  sonst: "Wie viel darf jeder nur vom Sofa tragen, ohne Rucksack?", hilfen: ["Sofa geteilt durch Leute, dazu der Rucksack: {40/x + 1 = 5}.", "Nimm auf beiden Seiten der Gleichung 1 weg: {40/x = 4}. Dann mal x: {40 = 4 · x}.", "Teile durch 4: 40 : 4 = 10."] });
 szeneFertig();
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
 nachHilfe("a-fluss", { seite: "links" });

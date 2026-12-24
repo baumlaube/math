@@ -324,7 +324,7 @@ aufgabe($("a-leiste2"), { frage: "Wie lang ist die ganze Fußleiste? Runde erst 
 const PLAN = ["seite", "rund", "flaeche"], ARTEN = ["seite", "rund", "rund", "flaeche", "klein", "umfang", "summe"];
 let richtig = 0, nr = 0, fig = {};
 /* fehler-Liste aufräumen: nichts, was richtig wäre, und nichts doppelt */
-const sauber = (alle, l) => alle.filter((f, i) => Math.abs(f.wert - l) > .02 && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < .012)).map(f => ({ ...f, tol: .005 }));
+const sauber = (alle, l) => alle.filter((f, i) => Math.abs(f.wert - l) > .02 && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < 1e-6)).map(f => ({ ...f, tol: .005 }));
 const zwischen = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const HALB = "Du hast halbiert. Gesucht ist die Zahl, die mal sich selbst die Fläche ergibt.", VIER = "Du hast durch 4 geteilt. Das passt, wenn du den Weg außen herum kennst. Hier kennst du die Fläche innen.";
 function neueAufgabe(art) {
