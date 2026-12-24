@@ -8,7 +8,9 @@ const TAG = 864e5, RUHT_NACH = 6, PAUSE = [20, 40];
 /* Fassungen: von oben nach unten, die erste passende gilt. Tage als „Monat-Tag“ (auch über Neujahr) oder als Abstand zum Ostersonntag.
    regungen: Name → Dauer in Sekunden. antippen: was nur beim Antippen kommt, dauer dazu. */
 const FASSUNGEN = [
+  { bild: "fasching", ostern: [-52, -47], regungen: { winken: 4.1, troeten: 4.6, zwinkern: 2.3 }, antippen: "knall", dauer: 4.5 }, // Unsinniger Donnerstag bis Faschingsdienstag
   { bild: "winter", von: "12-01", bis: "02-28", schnee: 5, regungen: { winken: 4.1, schneeball: 4.8, schneuzen: 4.5, zwinkern: 2.3 }, antippen: "muetze", dauer: 4.9 },
+  { bild: "sommer", von: "06-01", bis: "08-31", offen: true, regungen: { winken: 4.1, lugen: 3.6, schwitzen: 4.6 }, antippen: "sonnenbrille", dauer: 3.6 }, // offen: hinter der Sonnenbrille sieht man kein Blinzeln
   { bild: "grund", regungen: { winken: 4.1, peilen: 4.6, schneuzen: 4.5, zwinkern: 2.3 }, antippen: "brille", dauer: 4.7 }, // ohne Tage: gilt immer, wenn nichts anderes passt
 ];
 
@@ -61,7 +63,7 @@ async function los() {
   new IntersectionObserver(e => { sichtbar = e[e.length - 1].isIntersecting; fenster.classList.toggle("weg", !sichtbar); }, { threshold: .6 }).observe(knopf);
   knopf.addEventListener("click", () => { if (!dran) spiele(f.antippen).then(ja => { if (ja) plane(PAUSE[0] + 5); }); });
   /* Blinzeln: nur ein kleiner Ausschnitt um die Augen */
-  if (!sparen && !ruhig.matches) {
+  if (!sparen && !ruhig.matches && !f.offen) {
     const zu = neu("zu", quelle(f.bild + "-zu")); zu.decode().then(async () => { knopf.append(zu); while (zahl < RUHT_NACH) { await warte(4500 + Math.random() * 4500); if (geht()) { zu.style.opacity = 1; await warte(130); zu.style.opacity = ""; } } }, () => {});
   }
   plane(1.8); knopf.dataset.bereit = "";
