@@ -217,7 +217,7 @@ const KEKSE4 = [[-22, 0], [8, 6], [-6, -20], [24, -16]], KEKSE5 = [[-30, 2], [0,
 male(-1); aufgabe($("a-fest-1"), { frage: "Wie viele Kekse braucht er für 3 Gäste und sich selbst?", einheit: "Kekse", wert: 17, tol: 0, dann: () => spiel(svg, 3600, male), ok: "3 Gäste mit je 4 Keksen sind 4 · 3 = 12. Dazu 5 für den Professor: 12 + 5 = 17.",
   fehler: [{ wert: 12, text: "12 Kekse sind für die Gäste. Der Professor will auch noch 5." }, { wert: 9, text: "So viele reichen für 1 Gast und den Professor. Es sind aber 3 Gäste." }, { wert: 27, text: "Nur die Gäste bekommen 4 Kekse. Rechne erst 4 · 3, dann die 5 dazu." }, { wert: 32, text: "Rechne zuerst mal: 4 · 3. Erst danach kommen die 5 dazu." }],
   sonst: "Jeder der 3 Gäste bekommt 4 Kekse. Dazu kommen 5 für den Professor.", hilfen: ["Die Gäste bekommen zusammen 4 · 3 = 12 Kekse.", "Dazu 5 Kekse für den Professor: 12 + 5 = 17."] }); }
-beimZeigen["fest-1"] = einmal(filmBuehne($("fest-1"), szeneFest));
+beimZeigen["fest-1"] = einmal(filmBuehne($("fest-1"), szeneFilm("zettelberg-1", "Ein Kind kommt zum Fest von Professor Daumen und möchte Kekse. Er denkt an 4 Kekse für das Kind und 5 für sich und schreibt 4 mal 1 plus 5 auf einen Zettel. Immer mehr Kinder kommen, für jede Anzahl schreibt er einen neuen Zettel: 4 mal 2 plus 5, 4 mal 3 plus 5, 4 mal 7 plus 5. Wütend wirft er den Berg Zettel in die Luft. Dann hat er eine Idee und hält vor vielen Kindern einen einzigen Zettel hoch: 4 mal x plus 5.", szeneFest)));
 
 /* Knopf im Bild: Fläche und Inhalt, mit Tastatur bedienbar */
 function knopf(add, [x, y, b, h], name, tun, attr = {}) {

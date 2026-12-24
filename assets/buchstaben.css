@@ -27,8 +27,7 @@ svg [role=button]:focus-visible .feld{stroke:#8a1660;stroke-width:7}
 /* Erste Seite: Das Endbild bleibt frei, Tafel und „Überspringen“ stehen darunter */
 #fest-1 .zwischen{position:static;background:#1c1a17}
 #fest-1 .pfeil{top:auto;bottom:.4rem}
-#fest-1 .pfeil.nur-film,#fest-1 .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#fest-1 .ecke{left:auto;right:.3rem;top:.3rem}
+#fest-1:not(.film) .ecke{left:auto;right:.3rem;top:.3rem}
 @media (min-width:52rem){.schritte ol{flex-wrap:wrap}.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:34rem;margin:auto}}
 .ziffern{flex-basis:100%;color:var(--leise)}
 #blase-ende:before{left:min(13vw,6.2rem)}
