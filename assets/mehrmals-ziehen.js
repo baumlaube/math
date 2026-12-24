@@ -106,21 +106,32 @@ function tabelle(svg, t = null) {
     kugel(add, X(s) + 58, Y(z) + 48, 24, a); kugel(add, X(s) + 122, Y(z) + 48, 24, b);
   }));
 }
-/* Die Tabelle wird zum Baum: Die drei Zeilen werden die ersten Kugeln, die neun Felder die Enden. Dann wachsen die Äste, gleiche Farben rutschen zusammen, die Brüche kommen dazu */
-const WACHSEN = 8200;
-function wachsen(svg, t) {
-  if (t >= WACHSEN) return baumBild(svg, { eins: [[2, 3], [1, 3]], zwei: [null, "?"] });
-  if (t < 1500) return tabelle(svg);
-  const add = malen(svg, 420), z = weich(t, 1500, 1500), a = weich(t, 3000, 700), b = weich(t, 3600, 700), v = weich(t, 5000, 1500), duenn = { stroke: "var(--leise)", "stroke-width": 4 };
-  const X = i => 150 + i * 180, Y = i => 122 + i * 96, zu = (von, nach) => misch(von, nach, z);
-  const K = [120, 360, 600].map((x, i) => x + ([180, 180, 540][i] - x) * v);
-  const E = K.map((_, i) => [0, 1, 2].map(j => { const x = [120, 360, 600][i] + (j - 1) * 76, w = ENDE[(i === 2 ? 2 : 0) + (j === 2 ? 1 : 0)]; return x + (w - x) * v; }));
+/* Dieselbe Tabelle mit 10 Kugeln: 100 Felder. Mit Absicht zu viel. Sie füllt sich Feld für Feld, erst langsam, dann immer schneller */
+const ZEHN = [..."RRRRRRBBBB"], RIESIG = 5200;
+function riesentabelle(svg, t) {
+  const add = malen(svg, 420), B = 66, H = 37, X = i => 54 + i * B, Y = i => 46 + i * H, da = Math.ceil(100 * Math.min(Math.max((t - 300) / (RIESIG - 700), 0), 1) ** 1.8);
+  ZEHN.forEach((f, i) => { kugel(add, X(i) + B / 2, 22, 17, f); kugel(add, 26, Y(i) + H / 2, 16, f); });
+  ZEHN.forEach((a, z) => ZEHN.forEach((b, s) => { if (z * 10 + s >= da) return; add(el("rect", { x: X(s), y: Y(z), width: B, height: H, fill: "var(--papier)", stroke: "var(--text)", "stroke-width": 2 })); kugel(add, X(s) + 18, Y(z) + H / 2, 13.5, a); kugel(add, X(s) + 48, Y(z) + H / 2, 13.5, b); }));
+}
+/* Die Tabelle wird zum Baum, in drei Schritten. Jeder Schritt bleibt stehen, bis getippt wird.
+   0: Die drei Zeilen werden die ersten Kugeln, die neun Felder die Enden. Jede Kugel hat ihren eigenen Ast mit 1/3.
+   1: Die zwei roten Äste vom 1. Zug schieben sich zusammen, aus 1/3 und 1/3 wird 2/3.   2: Dasselbe beim 2. Zug, danach steht der fertige Baum da. */
+const WACHSEN = [7600, 3800, 3400];
+function wachsen(svg, schritt, t) {
+  if (schritt === 2 && t >= WACHSEN[2]) return baumBild(svg, { eins: [[2, 3], [1, 3]], zwei: [null, "?"] });
+  if (!schritt && t < 2500) return tabelle(svg);
+  const alt = schritt > 0, add = malen(svg, 420), z = alt ? 1 : weich(t, 2500, 2000), a = alt ? 1 : weich(t, 4600, 900), b = alt ? 1 : weich(t, 5600, 900), drittel = alt ? 1 : weich(t, 6700, 700);
+  const v = schritt === 1 ? weich(t, 300, 3000) : schritt / 2, w2 = schritt === 2 ? weich(t, 300, 2600) : 0, duenn = { stroke: "var(--leise)", "stroke-width": 4 };
+  const X = i => 150 + i * 180, Y = i => 122 + i * 96, zu = (von, nach) => misch(von, nach, z), vv = schritt === 2 ? 1 : v;
+  const K = [120, 360, 600].map((x, i) => x + ([180, 180, 540][i] - x) * vv);
+  const E = K.map((k, i) => [0, 1, 2].map(j => { const x = k + (j - 1) * 76; return x + (ENDE[(i === 2 ? 2 : 0) + (j === 2 ? 1 : 0)] - x) * w2; }));
   if (z < 1) for (let i = 0; i < 3; i++) { for (let j = 0; j < 3; j++) add(el("rect", { x: X(j), y: Y(i), width: 180, height: 96, fill: "none", stroke: "var(--text)", "stroke-width": 3, opacity: 1 - z })); const k = add(el("g", { opacity: 1 - z })); kugel(e => (k.append(e), e), X(i) + 90, 82, 26, DREI[i]); for (let j = 0; j < 3; j++) kugel(e => (k.append(e), e), ...misch([X(j) + 58, Y(i) + 48], [K[i], 190], z), 24, DREI[i]); }
   K.forEach((x, i) => { if (a) add(linie([360, 30], misch([360, 30], [x, 190], a), duenn)); if (b) E[i].forEach(e => add(linie([x, 190], misch([x, 190], [e, BAUMTIEFE], b), duenn))); });
   if (a) add(el("circle", { cx: 360, cy: 30, r: 10, fill: "var(--text)" }));
-  E.forEach((w, i) => w.forEach((e, j) => kugel(add, ...zu([X(j) + 122, Y(i) + 48], [e, BAUMTIEFE]), 24 - 2 * z + 9 * v, DREI[j]))); K.forEach((x, i) => kugel(add, ...zu([105, Y(i) + 48], [x, 190]), 26 + 5 * v, DREI[i]));
-  add(schrift(zu([12, 82], [12, 70]), "1. Zug", "", "start")); if (v === 1 || z < 1) add(schrift(zu([370, 26], [250, 26]), "2. Zug", "", "start")).setAttribute("opacity", 1 - z); if (v === 1) add(schrift([12, 222], "2. Zug", "", "start"));
-  if (t > 6900) { const o1 = weich(t, 6900, 700); bruchBild(add, [262, 112], 2, 3, { o1 }); bruchBild(add, [458, 112], 1, 3, { o1 }); }
+  E.forEach((w, i) => w.forEach((e, j) => kugel(add, ...zu([X(j) + 122, Y(i) + 48], [e, BAUMTIEFE]), 24 + 4 * z + 3 * w2, DREI[j]))); K.forEach((x, i) => kugel(add, ...zu([105, Y(i) + 48], [x, 190]), 26 + 5 * z, DREI[i]));
+  add(schrift(zu([12, 82], [12, 70]), "1. Zug", "", "start")); if (z < 1) add(schrift([420, 26], "2. Zug")).setAttribute("opacity", 1 - z); if (b) add(schrift(vv < .5 ? [190, 240] : [12, 222], "2. Zug", "", "start")).setAttribute("opacity", b * Math.min(1, Math.abs(vv - .5) * 2.6 - .3 > 0 ? Math.abs(vv - .5) * 2.6 - .3 : 0));
+  if (drittel) { const alt3 = drittel * Math.min(1, (1 - vv) * 6), P = [[240, 112], [360, 112], [480, 112]], Q = [[262, 112], [262, 112], [458, 112]];
+    [0, 1].forEach(i => alt3 && bruchBild(add, misch(P[i], Q[i], vv), 1, 3, { o1: alt3 })); bruchBild(add, misch(P[2], Q[2], vv), 1, 3, { o1: drittel }); if (alt3 < 1 && vv) bruchBild(add, Q[0], 2, 3, { o1: 1 - alt3 }); }
 }
 /* 90 Runden als Balken. zahlen: was unter dem ganzen Balken schon bekannt ist. t: Die Stücke fallen herunter */
 function runden(svg, zahlen, t = null) {
@@ -210,13 +221,17 @@ function socke(add, x, y, f, { s = 1, dreh = 0 } = {}) {
     el("path", { d: "M-15 6Q-4 8-3 28Q-17 22-15 6ZM21 11Q17 20 20 33Q29 33 31 26Q34 17 21 11Z", fill: "#fff", "fill-opacity": .4 }), ...(f === "R" ? [el("path", { d: "M-13-27H10M-13-20H10M4 12L-2 30M12 14L6 32", stroke: "#fff", "stroke-width": 3 })] : f === "G" ? [[-8, -27], [0, -23], [7, -28], [6, 11], [1, 20], [10, 22], [-6, 11]].map(([cx, cy]) => el("circle", { cx, cy, r: 2.2, fill: "#fff" })) : []), inWeiss([-1, -6], f, 23)); return g;
 }
 const SOCKEN = ["R", "G", "R", "R", "G"];
-function schublade(svg, paare = null, ziehen = 0) {
-  const add = malen(svg, paare || ziehen ? 400 : 230); SOCKEN.forEach((f, i) => socke(add, 236 + i * 76, 82, f, { s: 1.45, dreh: [-8, 5, -4, 9, -6][i] }));
+/* raus: Nummern der Socken, die gerade nicht in der Schublade liegen. weg: So weit sind sie schon im Kasten, 0 bis 1 */
+function schublade(svg, paare = null, ziehen = 0, raus = [], weg = 1) {
+  const add = malen(svg, paare || ziehen ? 400 : 230), platz = i => [236 + i * 76, 82], DREH = [-8, 5, -4, 9, -6], hoch = weich(weg, 0, .3), quer = weich(weg, .3, .7), nr = paare ? paare.length - 1 : 0;
+  const fliegt = (i, n) => { const [x, y] = platz(i), o = [x, y - 32 * hoch]; socke(add, ...misch(o, [14 + nr * 140 + [36, 94][n], 284], quer), SOCKEN[i], { s: 1.45 - .45 * quer, dreh: DREH[i] * (1 - quer) }); };
+  SOCKEN.forEach((f, i) => { if (!raus.includes(i)) socke(add, ...platz(i), f, { s: 1.45, dreh: DREH[i] }); }); if (quer === 0) raus.forEach(fliegt); // beim Heraussteigen noch hinter dem Brett
   add(el("rect", { x: 110, y: 112, width: 500, height: 92, rx: 6, fill: "#b77b45", stroke: "#5b3517", "stroke-width": 5 })); const e = schrift([360, 158], "3 rote, 2 grüne"); e.style.cssText = "fill:#fff;stroke:#5b3517"; add(e);
   if (paare) for (let i = 0; i < 5; i++) {
-    const x = 14 + i * 140, p = paare[i], gl = p && p[0] === p[1]; add(el("rect", { x, y: 230, width: 132, height: 156, rx: 8, fill: "none", stroke: gl ? "var(--klein)" : "var(--leise)", "stroke-width": gl ? 7 : 3, ...(p ? {} : { "stroke-dasharray": "9 8" }) }));
-    if (p) { socke(add, x + 36, 284, p[0]); socke(add, x + 94, 284, p[1]); add(schrift([x + 66, 354], gl ? "gleich" : "anders", gl ? "t-klein" : "")); }
+    const x = 14 + i * 140, p = paare[i], gl = p && p[0] === p[1] && !(i === nr && raus.length && p.neu && weg < 1); add(el("rect", { x, y: 230, width: 132, height: 156, rx: 8, fill: "none", stroke: gl ? "var(--klein)" : "var(--leise)", "stroke-width": gl ? 7 : 3, ...(p ? {} : { "stroke-dasharray": "9 8" }) }));
+    if (p) { const da = i === nr && raus.length; if (!da || !p.neu) { const g = add(el("g", { opacity: .4 })); p.forEach((f, n) => socke(e => (g.append(e), e), x + 36 + n * 58, 284, f)); } if (!da || !p.neu || weg === 1) add(schrift([x + 66, 354], gl ? "gleich" : "anders", gl ? "t-klein" : "")); }
   }
+  if (quer > 0) raus.forEach(fliegt);
   /* ziehen 1: beide rot = ?   ziehen 2: beide rot oder beide grün = ? */
   const paar = (x, f) => { add(el("rect", { x: x - 66, y: 248, width: 132, height: 108, rx: 10, fill: "none", stroke: "var(--klein)", "stroke-width": 4 })); socke(add, x - 36, 302, f, { s: 1.15 }); socke(add, x + 26, 302, f, { s: 1.15 }); };
   if (ziehen === 1) { paar(200, "R"); add(schrift([300, 302], "beide rot:", "", "start")); add(gross([490, 302], "?", "t-z")); }
@@ -316,13 +331,26 @@ const zuf = n => Math.floor(Math.random() * n), blind = (kugeln, zurueck) => { c
 const oft = (n, f) => { let s = 0; for (let i = 0; i < n; i++) if (f()) s++; return s; };
 
 /* ---------- 1 Die Socken ---------- */
-let paare = []; const paarBild = () => schublade($("s1"), paare); paarBild();
+/* Erst wandern die zwei Socken vom letzten Mal sichtbar zurück in die Schublade, dann steigen zwei neue heraus. Zum Merken bleibt ein blasses Bild im Kasten.
+   Tippen während der Bewegung zählt nicht, sonst würde das Zurücklegen übersprungen. */
+let paare = [], draussen = [], sockenLaufen = false; schublade($("s1"), paare);
+const sockenWeg = (ms, bild, dann) => { if (ruhig) { bild(1); return dann(); } const ab = performance.now(); requestAnimationFrame(function s(t) { const u = $("s1").getClientRects().length ? Math.min(Math.max((t - ab) / ms, 0), 1) : 1; bild(u); u < 1 ? requestAnimationFrame(s) : dann(); }); };
 $("ziehen").onclick = () => {
-  if (paare.length === 5) paare = [];
-  paare.push(blind(SOCKEN, false)); paarBild(); const n = paare.length, p = paare[n - 1], gl = paare.filter(([a, b]) => a === b).length;
-  $("ziehen-text").textContent = n < 5 ? `Paar ${n} von 5: ${p[0] === p[1] ? `zwei ${p[0] === "R" ? "rote" : "grüne"}, also gleich.` : "eine rote, eine grüne."} Beide Socken kommen für das nächste Paar zurück in die Schublade.`
-    : `Bei ${gl} von 5 Paaren waren die Socken gleich. Andere bekommen andere Paare. 5 Versuche verraten also noch nicht, wie wahrscheinlich es ist. Das rechnest du am Ende aus.`;
-  $("ziehen").textContent = n === 5 ? "Noch einmal 5 Paare" : "Zwei Socken ziehen"; if (n === 5) { fertigMit($("socken-1")); inSicht($("ziehen-text")); }
+  if (sockenLaufen) return; sockenLaufen = true; $("ziehen").setAttribute("aria-disabled", "true");
+  const zieh = () => {
+    if (paare.length === 5) paare = [];
+    const i = zuf(5), j = (i + 1 + zuf(4)) % 5, p = [SOCKEN[i], SOCKEN[j]]; p.neu = true; paare.push(p); draussen = [i, j]; $("ziehen-text").textContent = "Zwei neue Socken kommen heraus.";
+    sockenWeg(1900, u => schublade($("s1"), paare, 0, draussen, u), fertig);
+  };
+  const fertig = () => {
+    const n = paare.length, p = paare[n - 1], gl = paare.filter(([a, b]) => a === b).length; sockenLaufen = false; $("ziehen").removeAttribute("aria-disabled");
+    $("ziehen-text").textContent = n < 5 ? `Paar ${n} von 5: ${p[0] === p[1] ? `zwei ${p[0] === "R" ? "rote" : "grüne"}, also gleich.` : "eine rote, eine grüne."} Vor dem nächsten Paar legst du beide Socken zurück in die Schublade.`
+      : `Bei ${gl} von 5 Paaren waren die Socken gleich. Andere bekommen andere Paare. 5 Versuche verraten also noch nicht, wie wahrscheinlich es ist. Das rechnest du am Ende aus.`;
+    $("ziehen").textContent = n === 5 ? "Noch einmal 5 Paare" : "Zwei Socken ziehen"; if (n === 5) { fertigMit($("socken-1")); inSicht($("ziehen-text")); }
+  };
+  if (!draussen.length) return zieh();
+  $("ziehen-text").textContent = "Die zwei Socken kommen zurück in die Schublade."; paare[paare.length - 1].neu = false;
+  sockenWeg(1500, u => schublade($("s1"), paare, 0, draussen, 1 - u), () => { draussen = []; schublade($("s1"), paare); ruhig ? zieh() : setTimeout(zieh, 400); });
 };
 beimZeigen["socken-1"] = einmal(filmBuehne($("socken-1"), szeneFilm("mehrmals-ziehen-1", FILMTEXT)));
 
@@ -336,19 +364,38 @@ chance($("a-f2"), { frage: "Wie wahrscheinlich ist es, dass beide Kugeln rot sin
   ok: `Nur 1 von 4 Zetteln hat zweimal Rot: ${br(1, 4)} = 25 %. Der Computer hat es 1000-mal gespielt. ${oft(1000, () => blind(["R", "B"], true).every(f => f === "R"))}-mal kam zweimal Rot.`, dann: () => zeigen("f2", 900, (s, t) => vierZettel(s, t > 300 ? 0 : -1)),
   fehler: [{ wert: 1, text: "Hast du ½ + ½ gerechnet? 1 heißt sicher. Aber schau auf die Zettel: Kommt immer zweimal Rot?" }, { wert: .5, text: "½ gilt für einen einzigen Zug. Hier muss es zweimal klappen. Auf wie vielen Zetteln ist das so?" }, { wert: 1 / 3, text: "Geteilt wird durch alle Zettel, auch durch den mit zweimal Rot." }, { wert: .75, text: "Auf 3 Zetteln ist mindestens eine rote Kugel. Gefragt ist: beide rot." }],
   sonst: "Zähl alle Zettel. Auf wie vielen davon sind beide Kugeln rot?", hilfen: ["Es sind 4 Zettel. Alle sind gleich wahrscheinlich.", "Nur auf einem Zettel sind beide Kugeln rot.", `1 von 4, also ${br(1, 4)} oder 25 %.`] });
+/* Nach der Antwort: erst die 4 Felder in Ruhe, dann die Riesentabelle. Mit dem Knopf geht es hin und zurück */
+const F3WENIG = "2 rote, 1 blaue: 3 · 3 = 9 Felder."; $("f3-text").textContent = F3WENIG;
+let riesenUhr = 0, f3Gross = false; const F3KLEIN = $("f3").getAttribute("aria-label");
+function f3Zeigt(gr) {
+  clearTimeout(riesenUhr); f3Gross = gr; $("f3-knopf").textContent = gr ? "Zurück zu 3 Kugeln" : "Tabelle mit 10 Kugeln"; $("f3-text").textContent = gr ? "6 rote, 4 blaue: 10 · 10 = 100 Felder." : F3WENIG;
+  $("f3").setAttribute("aria-label", gr ? "Riesige Tabelle mit 10 Zeilen und 10 Spalten für 6 rote und 4 blaue Kugeln. In allen 100 Feldern liegt ein kleines Kugelpaar." : F3KLEIN);
+  gr ? zeigen("f3", RIESIG, riesentabelle) : zeigen("f3", 2400, tabelle); if (gr) $("f3").closest(".rahmen").querySelector(".ecke")?.remove(); // der Knopf darf keine Felder verdecken
+}
+$("f3-knopf").onclick = () => f3Zeigt(!f3Gross);
 anzahl($("a-f3"), { frage: "In wie vielen der 9 Felder sind beide Kugeln rot?", einheit: "Felder", wert: 4, auch: 4 / 9,
-  ok: `4 von 9 Feldern: Die Wahrscheinlichkeit für zweimal Rot ist ${br(4, 9)}. Bei 10 Kugeln hätte die Tabelle schon 100 Felder. Darum suchen wir jetzt einen kürzeren Weg.`, dann: () => zeigen("f3", 2400, tabelle),
+  ok: `4 von 9 Feldern: Die Wahrscheinlichkeit für zweimal Rot ist ${br(4, 9)}. Bei 10 Kugeln hätte die Tabelle schon 100 Felder. Darum suchen wir jetzt einen kürzeren Weg.`, dann: () => { zeigen("f3", 2400, tabelle); $("f3-wahl").hidden = false; if (!ruhig) riesenUhr = setTimeout(() => { if ($("f3").getClientRects().length) f3Zeigt(true); }, 7000); },
   fehler: [{ wert: 1, text: "Beide roten Kugeln haben eine eigene Zeile und Spalte. Es gibt mehr als ein Feld." }, { wert: 2, text: "2 rote Kugeln sind im Beutel. Gefragt sind die Felder in der Tabelle, in denen zweimal R steht." }, { wert: 8, text: "In 8 Feldern ist mindestens eine rote Kugel. Gefragt ist: beide rot." }, { wert: 3, text: "Da fehlt noch eins. Geh Zeile für Zeile durch." }, { wert: 5, text: "Das sind die anderen Felder. Gefragt ist: beide rot." }],
   sonst: "Geh Zeile für Zeile durch und zähl die Felder mit R und R.", hilfen: ["1. Zeile: Die ersten zwei Felder haben R und R.", "2. Zeile: wieder zwei Felder. 3. Zeile: keins, da war die erste Kugel blau.", "2 + 2 = 4."] }, true);
 
 /* ---------- 3 Der Baum ---------- */
 const B21 = baumZahlen(2, 1, true);
-wachsen($("b1"), WACHSEN);
-beimZeigen["baum-1"] = einmal(() => { if (!$("baum-1").querySelector(".geloest")) { bewegung($("b1"), WACHSEN, t => wachsen($("b1"), t), 93); $("b1").closest(".rahmen").classList.remove("klebt"); } });
+/* Die Frage kommt erst, wenn der fertige Baum mit dem „?“ dasteht */
+let baumSchritt = 0, baumLaeuft = false;
+const BAUMTEXT = [`Jede Kugel hat ihren eigenen Ast: rot, rot, blau. An jedem steht ${br(1, 3)}, denn jede ist 1 von 3 Kugeln.`,
+  `Die zwei roten Äste werden ein Ast. 2 von 3 Kugeln sind rot, darum steht dort ${br(2, 3)}.`, "Beim 2. Zug genauso: für jede Farbe ein Ast. So ein Bild heißt <strong>Baumdiagramm</strong>."];
+const baumText = () => { $("b1-text").innerHTML = BAUMTEXT[baumSchritt]; };
+function baumStand() { $("b1-weiter").hidden = baumSchritt === 2; $("b1-weiter").textContent = baumSchritt ? "Beim 2. Zug genauso" : "Rote Äste zusammenlegen"; if (baumSchritt === 2) $("a-b1").hidden = false; }
+function baumLauf() { const n = baumSchritt; baumLaeuft = !ruhig; bewegung($("b1"), WACHSEN[n], t => { if (n !== baumSchritt) return; wachsen($("b1"), n, t); if (t >= WACHSEN[n]) { baumLaeuft = false; baumStand(); } }, 93); $("b1").closest(".rahmen").classList.remove("klebt"); }
+/* Wer schon während der Bewegung tippt, sieht zuerst den Stand, der gerade entsteht */
+$("b1-weiter").onclick = () => { if (baumLaeuft) { laeufe.set($("b1"), (laeufe.get($("b1")) || 0) + 1); wachsen($("b1"), baumSchritt, WACHSEN[baumSchritt]); baumLaeuft = false; return baumStand(); } baumSchritt++; baumText(); baumLauf(); };
+wachsen($("b1"), 0, WACHSEN[0]); baumText(); baumStand();
+beimZeigen["baum-1"] = einmal(() => { if (baumSchritt === 0) baumLauf(); });
 chance($("a-b1"), { frage: "Die erste Kugel war rot und liegt wieder im Beutel. Welche Zahl gehört an den Ast mit dem „?“, also zu Blau beim 2. Zug?", wert: 1 / 3, schreib: "Schreib einen Bruch mit Schrägstrich, so wie 3/4.",
   ok: `Die rote Kugel liegt wieder im Beutel. Also ist wieder 1 von 3 Kugeln blau: ${br(1, 3)}. Mit Zurücklegen stehen beim 2. Zug dieselben Zahlen wie beim 1. Zug.`, dann: () => { laeufe.set($("b1"), (laeufe.get($("b1")) || 0) + 1); $("b1").closest(".rahmen").querySelector(".ecke")?.remove(); baumBild($("b1"), B21); },
   fehler: [{ wert: 2 / 3, text: "2/3 gehört zu Rot. Der Ast mit dem Fragezeichen führt zu Blau." }, { wert: .5, text: "Wie viele Kugeln sind im Beutel, wenn die rote wieder drin liegt?" }, { wert: 2 / 9, text: "Das wäre der ganze Weg. An den Ast kommt nur der 2. Zug." }, { wert: 1, text: "1 Kugel ist blau, das stimmt. Aber von wie vielen? Schreib es als Bruch." }],
   sonst: "Wie viele Kugeln liegen im Beutel? Wie viele davon sind blau?", hilfen: ["Die erste Kugel liegt wieder im Beutel. Es sind also wieder 3 Kugeln.", "1 davon ist blau.", `1 von 3, also ${br(1, 3)}.`] });
+$("a-b1").hidden = true;
 runden($("b2"), ["?", ""]);
 zweiSchritte($("a-b2"), { zaehl: true, frage: "In ungefähr wie vielen der 90 Runden ist die erste Kugel rot?", einheit: "Runden", wert: 60, ok: "In ungefähr 60 von 90 Runden ist die erste Kugel rot. Nur diese Runden können noch klappen.",
   fehler: [{ wert: 30, text: "30 ist ein Drittel von 90. Rot sind aber zwei Drittel." }, { wert: 45, text: "45 wäre die Hälfte. Im Beutel sind aber mehr rote als blaue Kugeln." }, { wert: 180, text: "Mehr als 90 Runden gibt es nicht. Gesucht ist ein Teil von 90." }, { wert: 135, text: "Mehr als 90 Runden gibt es nicht. Teile durch 3, dann mal 2." }], sonst: "Ein Drittel von 90 ist 90 : 3. Du brauchst zwei Drittel.", hilfen: ["Ein Drittel von 90 Runden: 90 : 3 = 30.", "Zwei Drittel sind doppelt so viel: 2 · 30 = 60."] },

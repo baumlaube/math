@@ -68,6 +68,7 @@
 <h2>Jetzt sind 2 rote und 1 blaue im Beutel.</h2>
 <div class="rahmen"><svg id="f3" role="img" aria-label="Tabelle mit 3 Zeilen für den ersten Zug und 3 Spalten für den zweiten Zug: jeweils rot, rot, blau. In jedem der 9 Felder stehen die beiden gezogenen Farben."></svg></div>
 <p>Du ziehst blind und legst zurück, dann ziehst du noch einmal. Die Kugeln sind gleich groß. Jede Kugel hat ihre eigene Zeile und Spalte, auch die zweite rote. So sind alle Felder gleich wahrscheinlich.</p>
+<div id="f3-wahl" hidden><p id="f3-text" role="status"></p><div class="knoepfe"><button type="button" id="f3-knopf">Tabelle mit 10 Kugeln</button></div></div>
 <div id="a-f3"></div>
 </article>
 </section>
@@ -77,13 +78,14 @@
 <h2>Aus der Tabelle wird ein Baum.</h2>
 <div class="rahmen"><svg id="b1" role="img" aria-label="Die Tabelle mit 9 Feldern wird zu einem Baumdiagramm. Zuerst hat jede Kugel einen eigenen Ast. Dann werden die Äste mit gleicher Farbe zu einem Ast. Erster Zug: rot zwei Drittel, blau ein Drittel. Zweiter Zug: Am Ast von rot nach blau steht ein Fragezeichen."></svg></div>
 <p>Im Beutel sind 2 rote und 1 blaue Kugel, alle gleich groß. Du ziehst blind zweimal und legst die erste Kugel zurück.</p>
-<p>Beide roten Kugeln bekommen zusammen einen Ast. 2 von 3 Kugeln sind rot, also steht <span class="bruch"><i>2</i><i>3</i></span> am Ast. Das Bild heißt <strong>Baumdiagramm</strong>.</p>
+<p id="b1-text" role="status"></p>
+<div class="knoepfe"><button type="button" id="b1-weiter">Rote Äste zusammenlegen</button></div>
 <div id="a-b1"></div>
 </article>
 <article class="seite" id="baum-2" data-aufgabe>
 <h2>Wie oft kommt zweimal Rot?</h2>
 <div class="rahmen"><svg id="b2" role="img" aria-label="Balken: 90 Runden. Darunter ein kürzerer Balken: erste Kugel rot, Fragezeichen."></svg></div>
-<p>Im Beutel sind 2 rote und 1 blaue Kugel, alle gleich groß. Eine Runde heißt: blind ziehen, zurücklegen, noch einmal blind ziehen. Bei jedem Zug ist die Kugel mit der Wahrscheinlichkeit <span class="bruch"><i>2</i><i>3</i></span> rot. Du spielst 90 Runden.</p>
+<p>Wieder 2 rote und 1 blaue Kugel. Eine Runde heißt: ziehen, zurücklegen, noch einmal ziehen. Du spielst 90 Runden.</p>
 <div id="a-b2"></div>
 </article>
 <article class="seite" id="baum-3" data-aufgabe>
@@ -253,7 +255,7 @@
 <script src="../assets/figuren.js?v=b357c52ff3"></script>
 <script src="../assets/professor.js?v=06cb55bd52"></script>
 <script src="../assets/bewegung.js?v=88708ae0c8"></script>
-<script src="../assets/mehrmals-ziehen.js?v=bfab5eb522"></script>
+<script src="../assets/mehrmals-ziehen.js?v=359b7ceab6"></script>
 <!-- blatt:skript --><script src="../assets/arbeitsblatt.js?v=ef3184b9b8"></script><!-- /blatt:skript -->
 </body>
 </html>

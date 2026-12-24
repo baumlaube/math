@@ -314,7 +314,7 @@ const Z1 = [["x²", OR], " + ", ["6x", BLAU], " = 16"], Z2 = [["x²", OR], " + "
 quadrat($("q1"), { u: 0, schnitt: 0, zeile: Z1 });
 /* Bewegung beim Öffnen: Das Bild klebt nicht, sonst verdeckt es den Text darunter */
 const loesen = svg => svg.closest(".rahmen").classList.remove("klebt");
-beimZeigen["ecke-1"] = einmal(() => { bewegung($("q1"), 4300, t => quadrat($("q1"), { schnitt: weich(t, 1300, 900), u: weich(t, 2700, 1500), spur: t > 2200, zeile: Z1 }), 6); loesen($("q1")); });
+beimZeigen["ecke-1"] = einmal(() => { bewegung($("q1"), 9000, t => quadrat($("q1"), { schnitt: weich(t, 2500, 1200), u: weich(t, 6500, 2200), spur: t > 3700, zeile: Z1 }), 6); loesen($("q1")); });
 schritte($("a-ecke"), [
   { frage: "Welche Fläche hat die Ecke, die zum großen Quadrat fehlt?", soll: [9], ok: "Die Ecke ist 3 breit und 3 hoch, also 3 · 3 = 9.", fehler: [{ wert: 3, text: "3 ist die Breite der Ecke. Gefragt ist ihre Fläche." }, { wert: 6, text: "Du hast 3 + 3 oder 3 · 2 gerechnet. Die Ecke ist 3 breit und 3 hoch. Wie groß ist die Fläche?" }, { wert: 36, text: "Du hast 6 · 6 gerechnet. Die 6 wurde aber in zwei Streifen geteilt, jeder ist 3 breit." }, { wert: 12, text: "12 ist der Weg um die Ecke herum. Gefragt ist die Fläche." }, { wert: 16, text: "16 sind x² und die beiden Streifen zusammen. Gefragt ist nur die fehlende Ecke." }, { wert: 25, text: "25 hat das ganze Quadrat mit Ecke. Gefragt ist zuerst nur die Ecke." }],
     sonst: "Die Ecke ist so breit wie der rechte Streifen und so hoch wie der obere.", hilfen: ["Lies am Rand ab: Die Ecke ist 3 breit und 3 hoch.", "Fläche ist Breite mal Höhe: 3 · 3 = 9."],

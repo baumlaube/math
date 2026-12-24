@@ -288,8 +288,8 @@ zweiSchritte("a-hoehe", { frage: "Wie hoch ist h im linken Dreieck?", einheit: "
 
 /* ---------- Sinussatz ---------- */
 const DS = loes({ c: 10 }, { a: 50, b: 64 });
-const satz1 = () => bewegung($("s1"), 4600, t => { const u = weich(t, 2400, 800) * (1 - weich(t, 3700, 700)), l = t < 1200 ? weich(t, 200, 400) : 1 - weich(t, 1200, 300), r = t < 2300 ? weich(t, 1300, 400) : 1 - weich(t, 3900, 400);
-  mitHoehe("s1", DS, { seiten: { a: "a", b: "b", c: "c" }, winkel: { a: "α", b: "β" }, h: "h", zug: 44 * u, hell: [Math.max(l, t > 2300 ? r : 0), r], hoehe: 430 }); for (const e of $("s1").querySelectorAll("[data-h]")) blinkt(e, t, 2900); });
+const satz1 = () => bewegung($("s1"), 11800, t => { const u = weich(t, 6300, 1000) * (1 - weich(t, 10400, 1000)), l = t < 3200 ? weich(t, 200, 400) : 1 - weich(t, 3200, 300), r = t < 6200 ? weich(t, 3300, 400) : 1 - weich(t, 10800, 400); // jedes Dreieck knapp 3 s, beide Höhen nebeneinander 3 s
+  mitHoehe("s1", DS, { seiten: { a: "a", b: "b", c: "c" }, winkel: { a: "α", b: "β" }, h: "h", zug: 44 * u, hell: [Math.max(l, t > 6200 ? r : 0), r], hoehe: 430 }); for (const e of $("s1").querySelectorAll("[data-h]")) blinkt(e, t, 7500); });
 beimZeigen["satz-1"] = () => { satz1(); $("satz-1").querySelector(".rahmen").classList.remove("klebt"); $("satz-1").querySelector(".ecke")?.remove(); }; $("s1-nochmal").onclick = beimZeigen["satz-1"];
 const A = '<span class="t1">α</span>', BE = '<span class="t2">β</span>', sa = '<span class="t1">a</span>', sb = '<span class="t2">b</span>';
 $("heft-s1").innerHTML = heftSchritte([
