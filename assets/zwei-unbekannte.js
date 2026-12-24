@@ -226,7 +226,7 @@ const automatBild = (() => {
   }
   return { szene, schluss, KNOPF, SCHLITZ };
 })();
-const AUTOMATTEXT = "Ein Automat mit zwei Tasten: 2 Eis und 1 Limo, oder 1 Eis und 1 Limo. Ein Kind möchte nur ein Eis. Professor Daumen fragt sich, was ein Eis und was eine Limo kostet. Er drückt dreimal dieselbe Taste und bekommt dreimal denselben Zettel: 7 Euro. Das Eis tropft. Das Kind drückt die andere Taste: 5 Euro. Es schleckt sein Eis, der Professor rätselt über den beiden Zetteln.";
+const AUTOMATTEXT = "Ein Automat mit zwei Tasten: 2 Eis und 1 Limo, oder 1 Eis und 1 Limo. Ein Kind möchte nur ein Eis und keine Limo. Es schüttelt den Kopf. Professor Daumen fragt sich: Wie viel Euro kostet ein Eis, wie viel eine Limo? Er drückt dreimal dieselbe Taste und bekommt dreimal denselben Zettel: 2 Eis und 1 Limo, zusammen 7 Euro. Was ein Eis kostet, weiß er immer noch nicht. Das Eis in seinen Händen tropft. Das Kind drückt die andere Taste: 1 Eis und 1 Limo, zusammen 5 Euro. Am Schluss hängen beide Zettel nebeneinander. Auf dem ersten ist ein Eis mehr. Der Professor fragt sich weiter, was ein Eis und was eine Limo kostet.";
 async function szeneAutomat(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf; blase.hidden = true; ziel.innerHTML = `<svg role="img" aria-label="${AUTOMATTEXT}"></svg>`;
   const svg = ziel.firstChild, { szene, schluss, KNOPF, SCHLITZ } = automatBild; if (ruhig) { schluss(svg); return fertig(); }
