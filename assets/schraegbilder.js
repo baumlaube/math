@@ -148,52 +148,24 @@ function laengen(svg, liste, m) { const B = bild(svg, 40 + liste.length * 96); B
 
 /* ---------- Der Hocker: Plan, Ding, Professor ---------- */
 const HOCK = { x: 455, y: 372, m: 74 };
-/* ding: "brett" oder "wuerfel". k: wie viel Tiefe man sieht (0 = genau von vorn, 0,5 = Schrägbild). kipp: 0 steht, 1 liegt hinten am Boden. plan: 0 bis 1 gezeichnet, schraegplan: Plan als Schrägbild */
-function hockerszene(svg, { ding = null, k = 0, kipp = 0, plan = 1, schraegplan = false, prof = null, frage = "" }) {
+/* Nur für den Schluss, am Anfang läuft der 3D-Film. k: wie viel Tiefe man sieht (0 = genau von vorn, 0,5 = Schrägbild), prof: Haltung und Ort */
+function hockerszene(svg, { k = 0, prof = null }) {
   const B = bild(svg, 430), { x, y, m } = HOCK, fest = (a, s) => ({ fill: a, ...s });
   B.add(el("rect", fest("#e9dfcf", { width: 720, height: 320 }))); B.add(el("rect", fest("#c79a68", { y: 320, width: 720, height: 110 }))); B.add(el("rect", fest("#8f6a43", { y: 316, width: 720, height: 7 })));
   // Plan an der Wand
   B.add(el("rect", { x: 26, y: 34, width: 250, height: 246, fill: "#fff", stroke: "#8f6a43", "stroke-width": 7 })); let d = ""; for (let i = 1; i < 10; i++) d += `M${26 + i * 25} 38V276M30 ${34 + i * 24.6}H272`; B.add(el("path", { d, stroke: "#dfe8f1", "stroke-width": 1.5 }));
-  const s = 118, a = schraegplan ? [62, 232] : [84, 216], Pl = schraeg(a[0], a[1], s, .5, 45), stift = { stroke: "#24221f", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" };
-  if (schraegplan) { const K = quader(1, 1, 1), { kanten } = sicht(Pl, K); for (const [n, v] of kanten) B.add(linie(Pl(K.e[n[0]]), Pl(K.e[n[1]]), { ...stift, ...(v ? {} : { "stroke-width": 3, "stroke-dasharray": "8 7" }) })); }
-  else if (plan > 0) B.add(el("rect", { x: a[0], y: a[1] - s, width: s, height: s, ...stift, pathLength: 100, "stroke-dasharray": `${100 * plan} 200` }));
-  const wort = (p, t) => { const e = B.text(p, t); e.style.fill = "#24221f"; e.style.stroke = "#fff"; }; if (plan === 1) wort([a[0] + s / 2, a[1] + 32], "40" + NB + "cm"); if (frage) { const e = [a[0] + s, a[1] - s]; B.add(linie(e, [e[0] + 34, e[1] - 34], { ...stift, "stroke-width": 4, "stroke-dasharray": "8 7", "stroke-linecap": "butt" })); wort([e[0] + 52, e[1] - 40], frage); } // die Kante nach hinten fehlt
-  if (ding) { const t = ding === "brett" ? .09 : 1, w = kipp * Math.PI / 2, P = schraeg(x, y, m, k, 45), K = quader(1, t, 1); // kippt um die untere hintere Kante
-    for (const n in K.e) { const [X, Y, Z] = K.e[n], dz = Z - t; K.e[n] = [X, Y * Math.cos(w) - dz * Math.sin(w), t + Y * Math.sin(w) + dz * Math.cos(w)]; } if (ding === "wuerfel") for (const n in K.e) K.e[n] = quader(1, 1, 1).e[n];
-    const { vis } = sicht(P, K), T = { ABFE: "#d9a765", EFGH: "#edc78e", BCGF: "#b98445", ABCD: "#b98445", CDHG: "#b98445", DAEH: "#b98445" }; const p = {}; for (const n in K.e) p[n] = P(K.e[n]);
-    for (const f of K.f) if (vis[f]) B.add(el("polygon", { points: punkte([...f].map(n => p[n])), fill: T[f], stroke: "#5b3d1d", "stroke-width": 3.5, "stroke-linejoin": "round" })); }
+  const s = 118, a = [62, 232], Pl = schraeg(a[0], a[1], s, .5, 45), stift = { stroke: "#24221f", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" }, K = quader(1, 1, 1);
+  for (const [n, v] of sicht(Pl, K).kanten) B.add(linie(Pl(K.e[n[0]]), Pl(K.e[n[1]]), { ...stift, ...(v ? {} : { "stroke-width": 3, "stroke-dasharray": "8 7" }) }));
+  const e = B.text([a[0] + s / 2, a[1] + 32], "40" + NB + "cm"); e.style.fill = "#24221f"; e.style.stroke = "#fff";
+  // Der Würfel aus gelbem Schaumstoff, wie im Film
+  const P = schraeg(x, y, m, k, 45), { vis } = sicht(P, K), T = { ABFE: "#f7cf3a", EFGH: "#fbe27e" };
+  for (const f of K.f) if (vis[f]) B.add(el("polygon", { points: punkte([...f].map(n => P(K.e[n]))), fill: T[f] || "#d49a12", stroke: "#7a5608", "stroke-width": 3.5, "stroke-linejoin": "round" }));
   if (prof) { const g = B.add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${prof[1]} ${prof[2]}) scale(1.36)` })); g.innerHTML = profBild(prof[0]); }
 }
-const AUFHOCKER = ["sitzt", { bein1: [80, 4, 0], bein2: [74, -4, 0], koerper: "translate(0 37)", gesicht: "stolz", arm: [20, 10], arm2: [-20, 0] }], AMBODEN = ["sitzt", { gesicht: "erschrocken" }], OBEN = HOCK.y - HOCK.m + 6;
-/* Denkblase: Würfel aus Holz, Pfeil, leeres Blatt mit „?“. Am Schluss: Wo geht die Kante nach hinten hin? */
-const holzWuerfel = (g, x, y, m) => { const K = quader(1, 1, 1), P = blick(x, y, m, 32, 24), T = { ABFE: "#d9a765", EFGH: "#edc78e", BCGF: "#b98445", DAEH: "#b98445" }; for (const n in K.e) K.e[n] = K.e[n].map(w => w - .5); const { vis } = sicht(P, K);
-  for (const f of K.f) if (vis[f]) g.append(el("polygon", { points: punkte([...f].map(n => P(K.e[n]))), fill: T[f], stroke: "#5b3d1d", "stroke-width": 4, "stroke-linejoin": "round" })); };
-const planBlatt = (g, x, y, b, h) => { let d = ""; for (let i = 25; i < b; i += 25) d += `M${x + i} ${y}V${y + h}`; for (let i = 25; i < h; i += 25) d += `M${x} ${y + i}H${x + b}`; g.append(el("path", { d, stroke: "#cbd8e4", "stroke-width": 1.5 }), el("rect", { x, y, width: b, height: h, fill: "none", stroke: "#8f6a43", "stroke-width": 6 })); };
-const VORN = { fill: "none", "stroke-width": 6, "stroke-linejoin": "round" };
-const wieZeichnen = g => { holzWuerfel(g, 208, -98, 92); denkPfeil(g, [312, -98], [398, -98]); planBlatt(g, 436, -174, 150, 150); denkText(g, 511, -96, "?", 110, DENKFRAGE); };
-const genauVorn = g => { holzWuerfel(g, 208, -98, 92); denkPfeil(g, [312, -98], [398, -98]); planBlatt(g, 436, -174, 150, 150); g.append(el("rect", { x: 466, y: -144, width: 90, height: 90, ...VORN, stroke: "#b84a00" })); }; // sein Denkfehler: nur die vordere Fläche
-const kanteFehlt = g => { planBlatt(g, 412, -168, 200, 200); g.append(el("rect", { x: 440, y: -88, width: 92, height: 92, ...VORN, stroke: "#24221f" })); for (const [x, y] of [[440, -88], [532, -88], [532, 4]]) g.append(el("path", { d: `M${x} ${y}l36 -36`, stroke: DENKFRAGE, "stroke-width": 5, "stroke-dasharray": "9 7" })); denkText(g, 586, -124, "?", 76, DENKFRAGE); };
-async function szeneBrett(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
-  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht vor einem leeren Plan. In seiner Denkblase ist ein Würfel aus Holz, daneben ein leeres Blatt mit Fragezeichen: Wie zeichnet man das? Dann denkt er nur an ein Quadrat. Er zeichnet das Quadrat auf den Plan und baut danach einen Hocker. Von vorn sieht er richtig aus. Er setzt sich darauf. Der Hocker ist nur ein dünnes Brett, es kippt um, und er sitzt am Boden. In der Denkblase ist jetzt das Quadrat, von drei Ecken geht eine gestrichelte Linie weg, daneben ein Fragezeichen."></svg>';
-  const svg = ziel.firstChild, X = HOCK.x + HOCK.m / 2, letzt = "„Auf dem Plan war es ein Würfel.“", ende = { ding: "brett", k: .5, kipp: 1, prof: [AMBODEN, X + 135, 404], frage: "?" };
-  const bild = o => { hockerszene(svg, o); denkRaum(svg, 220, "#e9dfcf"); }, frage = () => denkBlase(svg, { x: 330, y: -206, b: 366, h: 276, kopf: [622, 236] }, kanteFehlt);
-  if (ruhig) { bild(ende); frage(); sag(letzt); return fertig(); }
-  const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  bild({ plan: 0, prof: [["steht", { arm: [40, 150] }], 340, 384] }); await warte(700); if (alt()) return;
-  await denkAblauf(svg, alt, { x: 60, y: -210, b: 630, h: 226, kopf: [352, 162] }, wieZeichnen, genauVorn); if (alt()) return;
-  sag("„Ich zeichne ihn genau von vorn.“"); await zeit(1000, u => bild({ plan: u * .999, prof: [["steht", { arm: [96 + 14 * Math.sin(u * 14), 92 + 20 * Math.cos(u * 14)] }], 340, 384] })); if (alt()) return;
-  sag("„Gebaut. Genau wie auf dem Plan.“"); bild({ ding: "brett", prof: ["stolz", 340, 384] }); await warte(800); if (alt()) return;
-  await zeit(450, (u, t) => bild({ ding: "brett", prof: [["steht", { schritt: t / 90 }], 340 + u * 60, 384] })); if (alt()) return;
-  await zeit(400, u => bild({ ding: "brett", prof: [AUFHOCKER, 400 + u * (X - 400), 384 + (OBEN - 384) * u - 50 * Math.sin(u * Math.PI)] })); if (alt()) return;
-  await warte(250); if (alt()) return;
-  await zeit(900, u => bild({ ding: "brett", k: .5 * weich(u, 0, 1), prof: [["sitzt", { ...AUFHOCKER[1], gesicht: u > .6 ? "erschrocken" : "stolz" }], X, OBEN] })); if (alt()) return; await warte(250); if (alt()) return;
-  await zeit(550, u => bild({ ding: "brett", k: .5, kipp: u * u, prof: [AMBODEN, X + 135 * u, OBEN + (404 - OBEN) * u * u] })); if (alt()) return;
-  bild(ende); sag(letzt); await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
-}
+const AUFHOCKER = ["sitzt", { bein1: [80, 4, 0], bein2: [74, -4, 0], koerper: "translate(0 37)", gesicht: "stolz", arm: [20, 10], arm2: [-20, 0] }], OBEN = HOCK.y - HOCK.m + 6;
 function szeneHocker() {
-  const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Der Plan an der Wand ist jetzt ein Schrägbild. Der Professor sitzt auf einem richtigen Würfel aus Holz." }));
-  hockerszene(svg, { ding: "wuerfel", k: .5, schraegplan: true, prof: [AUFHOCKER, HOCK.x + HOCK.m * .62, OBEN - 6] });
+  const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Der Plan an der Wand ist jetzt ein Schrägbild. Der Professor sitzt auf einem richtigen gelben Würfel aus Schaumstoff." }));
+  hockerszene(svg, { k: .5, prof: [AUFHOCKER, HOCK.x + HOCK.m * .62, OBEN - 6] });
   $("blase-ende").textContent = "„Auf dem Plan ist er schief. In echt steht er gerade.“"; $("blase-ende").hidden = false;
 }
 
@@ -205,7 +177,7 @@ $("dreher").oninput = () => {
   t.textContent = n === 1 ? "Du siehst 1 Fläche. Das könnte auch ein Brett sein." : n === 2 ? "Du siehst 2 Flächen gut: vorn und rechts. Dreh weiter." : "Jetzt siehst du 3 Flächen: vorn, rechts und oben. So erkennt man einen Würfel."; if (n === 3) fertigMit($("hocker-1"));
 };
 $("dreher").oninput();
-beimZeigen["hocker-1"] = einmal(filmBuehne($("hocker-1"), szeneBrett));
+beimZeigen["hocker-1"] = einmal(filmBuehne($("hocker-1"), szeneFilm("schraegbilder-1", "Professor Daumen möchte auf einem gelben Würfel sitzen. Er zeichnet ihn genau von vorn, auf dem Plan ist nur ein Quadrat, 40 Zentimeter breit und hoch. Ein Kind baut den Hocker danach. Von vorn sieht er aus wie der Plan. Der Professor setzt sich. Von der Seite ist der Hocker ganz dünn, er kippt um. Plan und Hocker stehen nebeneinander, hinter dem Quadrat ist ein Fragezeichen. Die Frage ist noch offen.")));
 
 /* ---------- 2 Der Trick ---------- */
 /* Die obere und die rechte Fläche lösen sich und werden zu dem Quadrat, das sie in echt sind. */
