@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="../assets/lektion.css?v=2b3b30d8ac">
 <link rel="stylesheet" href="../assets/geteilt.css?v=fbd60aa2c9">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Zahlen im Griff","item":"https://mathe.herrseibert.de/zahlen/"},{"@type":"ListItem","position":3,"name":"Teilen","item":"https://mathe.herrseibert.de/geteilt/"}]}</script>
+<!-- blatt:stil --><link rel="stylesheet" href="../assets/arbeitsblatt.css?v=8e12bf6565"><!-- /blatt:stil -->
 <!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Teilen","alternateName":"Wie verteilst du 56 Bonbons gerecht auf 8 Leute?","description":"Teilen verstehen: verteilen und aufteilen, Umkehrung vom Malnehmen, Ergebnis finden, Probe, Rest, Teilen durch 0. Mit Bildern, Übungen ohne Zeitdruck, Hilfen und Lösungen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/geteilt/","image":"https://mathe.herrseibert.de/assets/teilen/geteilt.jpg?v=ecf49199","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT45M","about":{"@type":"Thing","name":"Teilen"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"}}</script><!-- /suche -->
 </head>
 <body class="anfang">
@@ -179,6 +180,20 @@
 <div class="rahmen"><svg id="b-gross-1" role="img"></svg></div>
 <div id="a-gross-1"></div>
 </article>
+<!-- blatt:abzweigung --><article class="seite abzweigung" id="papier">
+<h2>Wie willst du üben?</h2>
+<p class="kern">Alles Neue kennst du jetzt. Ab hier übst du.</p>
+<div class="rahmen"><div class="wege-wahl">
+<button type="button" id="weg-schirm"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><rect class="papier" x="8" y="12" width="104" height="70" rx="8"/><path class="strich" d="M22 52V26L56 52Z"/><rect class="feld" x="66" y="28" width="34" height="14" rx="3"/><path class="haken" d="M70 60l8 8 16-17"/><path class="strich" d="M44 92H76"/></svg><b>Am Bildschirm</b><span>Hier geht es weiter</span></button>
+<button type="button" id="weg-papier" aria-expanded="false" aria-controls="papier-da"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path class="papier" d="M26 6H94V94H26Z"/><path class="kaestchen" d="M36 58H84M36 68H84M36 78H84M36 48V88M46 48V88M56 48V88M66 48V88M76 48V88M36 48H84V88H36Z"/><path class="strich" d="M36 38V16L66 38Z"/><path class="stift" d="M64 74L98 40L106 48L72 82L61 85Z"/></svg><b>Auf Papier</b><span>Arbeitsblatt, 2&nbsp;Seiten</span></button>
+</div></div>
+<div id="papier-da" role="status" hidden>
+<p><a class="knopf" href="geteilt-arbeitsblatt.pdf?v=199a7ab2be" target="_blank" rel="noopener">Arbeitsblatt öffnen (PDF)</a></p>
+<p>Kein Drucker? Lass das Blatt offen und rechne im Heft.</p>
+<p>Zurück in den Kurs kommst du mit dem QR-Code unten auf Seite 2 oder <a href="#ueben" id="papier-weiter">hier zum Üben</a>.</p>
+</div>
+<p class="neben">Beide Wege üben dasselbe. Du kannst jederzeit wechseln.</p>
+</article><!-- /blatt:abzweigung -->
 </section>
 <section data-titel="Üben" hidden>
 <article class="seite" id="ueben" data-aufgabe>
@@ -238,6 +253,15 @@
 <p>Wenn auch der Rest einen Platz braucht. 30 Leute in Booten mit 4 Plätzen brauchen 8 Boote, nicht 7. <a href="#lage-2">Schritt für Schritt</a></p>
 </details><!-- /fragen -->
 <p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<!-- blatt:lehrkraft --><details class="lehrkraft" id="lehrkraefte"><summary>Für Lehrkräfte</summary>
+<p><strong>Ziel:</strong> Verteilen und in Gruppen aufteilen, mit und ohne Rest. Das Ergebnis mit einer Malaufgabe prüfen. Mittelschule (M&#8209;Zug) Klasse vorher und Realschule Klasse vorher, ungefähr 45 Minuten.</p>
+<div class="lk-code"><img src="geteilt-qr.svg" width="180" height="180" loading="lazy" alt="QR-Code zu dieser Lektion">
+<div><p><strong>QR-Code für den eigenen Unterricht</strong><br><a href="geteilt-qr.png" download>als PNG</a> <a href="geteilt-qr.svg" download>als SVG</a></p>
+<p><span class="lk-adresse">https://mathe.herrseibert.de/geteilt/</span><br><button type="button" id="lk-kopieren" data-adresse="https://mathe.herrseibert.de/geteilt/">Adresse kopieren</button></p></div></div>
+<p><strong>Zum Ausdrucken (PDF)</strong><br><a href="geteilt-arbeitsblatt.pdf?v=199a7ab2be" target="_blank" rel="noopener">Arbeitsblatt</a> <a href="geteilt-loesung.pdf?v=19aac2a739" target="_blank" rel="noopener">Lösung mit Rechenwegen</a></p>
+<p>Nach dem Abschnitt „Große Zahlen“ wählen alle selbst: am Bildschirm weiter üben oder auf dem Blatt.</p>
+<p class="neben">Die Lösung ist nur hier verlinkt. Sie ist aber öffentlich, auch Schülerinnen und Schüler können sie finden.</p>
+</details><!-- /blatt:lehrkraft -->
 <noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
 </main>
 <footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
@@ -246,5 +270,6 @@
 <script src="../assets/professor.js?v=b1e2f35184"></script>
 <script src="../assets/bewegung.js?v=88708ae0c8"></script>
 <script src="../assets/geteilt.js?v=d3bbebdc7f"></script>
+<!-- blatt:skript --><script src="../assets/arbeitsblatt.js?v=ef3184b9b8"></script><!-- /blatt:skript -->
 </body>
 </html>
