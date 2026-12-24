@@ -350,6 +350,85 @@ $("heft-2").innerHTML = heftSchritte([
   ["x steht unter dem Bruchstrich. Nimm beide Seiten der Gleichung mal x.", `0,90 · x ≈ ${bruch("27", "x")} · x`],
   ["Durch x und dann mal x: Das hebt sich auf. Rechts bleibt 27.", "0,90 · x ≈ 27"], ["x wird mal 0,90 genommen. Teile darum beide Seiten der Gleichung durch 0,90.", "x ≈ 27 : 0,90"], ["Rechne aus. Probe: Die Hypotenuse muss die längste Seite sein. 30 cm ist länger als 27 cm, das passt.", "x ≈ 30 cm"]]);
 
+/* ---------- 5b Besondere Winkel: gefaltetes Papier ---------- */
+/* Fragen nacheinander im selben Kasten, damit das Bild in Sicht bleibt. Erst die letzte Antwort gibt den Pfeil frei. */
+function folge(ziel, fragen, i = 0) {
+  const { vor, nach, ...a } = fragen[i], fest = t => t.replace(/ (?=[:=−] ?\d)|(?<=[:=−]) (?=\d)|(?<=sin|cos|tan) (?=\d)|(?<=\d) (?=cm)/g, "\u00a0"); vor && vor(); // Rechnungen bleiben in einer Zeile
+  a.ok = fest(a.ok); a.hilfen = a.hilfen.map(fest);
+  aufgabe(ziel, { tol: .001, ...a, offen: true, dann: () => { nach && nach(); const aus = ziel.querySelector(".antwort");
+    if (i === fragen.length - 1) return geloest(ziel, aus);
+    const b = document.createElement("button"); b.type = "button"; b.className = "haupt naechste"; b.dataset.symbol = "arrow-right"; b.textContent = "Nächste Frage"; aus.append(b); symboleSetzen(aus); inSicht(b);
+    b.onclick = () => { folge(ziel, fragen, i + 1); ziel.querySelector("input").focus({ preventScroll: true }); inSicht(ziel.closest(".seite").querySelector(".rahmen")); }; } });
+}
+const blatt = (add, ps, a = .16) => add(el("polygon", { points: punkte(ps), fill: "var(--gross)", "fill-opacity": a, stroke: "var(--text)", "stroke-width": 5, "stroke-linejoin": "round" }));
+/* Umklappen um die Linie A–B: grad 0 = liegt noch rechts, 180 = liegt auf der anderen Hälfte. Beim Hochklappen kommt die Ecke etwas näher. */
+const klapp = (p, A, B, grad) => { const l = Math.hypot(B[0] - A[0], B[1] - A[1]), u = [(B[0] - A[0]) / l, (B[1] - A[1]) / l], s = (p[0] - A[0]) * u[0] + (p[1] - A[1]) * u[1], f = [A[0] + u[0] * s, A[1] + u[1] * s], c = Math.cos(grad * RAD), h = Math.sin(grad * RAD) * 34; return [f[0] + (p[0] - f[0]) * c, f[1] + (p[1] - f[1]) * c - h]; };
+/* Papierdreieck mit drei gleich langen Seiten. t: Beschriftung vom gefalteten Dreieck { unten, oben, links } */
+function halb1(grad, t = null) {
+  const s = $("hb1"), A = [170, 400], B = [570, 400], C = [370, 400 - 200 * Math.sqrt(3)], M = [370, 400]; s.setAttribute("viewBox", "0 0 720 460"); s.replaceChildren(); const add = e => (s.append(e), e);
+  if (grad < 180) {
+    blatt(add, [A, M, C]); blatt(add, [M, klapp(B, M, C, grad), C], grad > 90 ? .4 : .16); add(linie(M, C, { stroke: "var(--papier)", "stroke-width": 9 })); add(linie(M, C, { stroke: FARBE.an, "stroke-width": 5, "stroke-dasharray": "14 12" }));
+    if (!grad) { bogen(add, A, M, C, { r: 50, text: "60°", weit: 92 }); bogen(add, B, M, C, { r: 50, text: "60°", weit: 92 }); add(schrift([370, 434], "10 cm")); add(schrift([252, 210], "10 cm", "", "end")); add(schrift([488, 210], "10 cm", "", "start")); }
+    return;
+  }
+  const f = !!t.farbig; add(el("polygon", { points: punkte([M, B, C]), fill: "none", stroke: "var(--linie)", "stroke-width": 3, "stroke-dasharray": "10 10" })); blatt(add, [A, M, C], .28);
+  if (t.oben) bogen(add, C, A, M, { r: 86, text: t.oben, weit: 140 }); if (t.links) bogen(add, A, M, C, { r: 50, text: t.links, weit: 92 }); rechtsZeichen(add, M, A, C);
+  const kurz = f === false ? "var(--text)" : t.links ? FARBE.an : FARBE.gegen; add(linie(A, M, { stroke: kurz, "stroke-width": 7 })); add(linie(A, C, { stroke: f ? FARBE.hyp : "var(--text)", "stroke-width": 7 }));
+  add(schrift([270, 434], t.unten, f ? (t.links ? TON.an : TON.gegen) : "")); add(schrift([252, 210], "10 cm", f ? TON.hyp : "", "end"));
+}
+/* Quadrat, schräg gefaltet: Die Ecke links oben klappt auf die Ecke rechts unten */
+function halb2(grad, t = null) {
+  const s = $("hb2"), P = [200, 390], R = [520, 390], Q = [520, 70], S = [200, 70]; s.setAttribute("viewBox", "0 0 720 460"); s.replaceChildren(); const add = e => (s.append(e), e);
+  if (grad < 180) {
+    blatt(add, [P, R, Q]); blatt(add, [P, klapp(S, P, Q, grad), Q], grad > 90 ? .4 : .16); add(linie(P, Q, { stroke: "var(--papier)", "stroke-width": 9 })); add(linie(P, Q, { stroke: FARBE.an, "stroke-width": 5, "stroke-dasharray": "14 12" }));
+    if (!grad) { rechtsZeichen(add, P, R, S); rechtsZeichen(add, R, P, Q); rechtsZeichen(add, Q, R, S); rechtsZeichen(add, S, P, Q); add(schrift([360, 426], "8 cm")); add(schrift([540, 230], "8 cm", "", "start")); }
+    return;
+  }
+  add(el("polygon", { points: punkte([P, S, Q]), fill: "none", stroke: "var(--linie)", "stroke-width": 3, "stroke-dasharray": "10 10" })); blatt(add, [P, R, Q], .28); bogen(add, P, R, Q, { r: 62, text: t.winkel, weit: 112 }); rechtsZeichen(add, R, P, Q);
+  add(linie(P, R, { stroke: FARBE.an, "stroke-width": 7 })); add(linie(R, Q, { stroke: FARBE.gegen, "stroke-width": 7 })); add(schrift([360, 426], "8 cm", TON.an)); add(schrift([540, 230], "8 cm", TON.gegen, "start"));
+}
+function falten(nr, zeichne, danach) {
+  const r = $("falte-" + nr); zeichne(0);
+  r.oninput = () => { const g = +r.value; r.setAttribute("aria-valuetext", g >= 172 ? "ganz umgeklappt" : Math.round(g / 1.8) + " Prozent umgeklappt"); if (g < 172) return zeichne(g); $(`hb${nr}-falten`).hidden = true; danach(); };
+}
+falten(1, halb1, () => {
+  $("hb1-text").textContent = "Die beiden Hälften liegen genau aufeinander. Darum ist an der Faltlinie ein rechter Winkel. Die gestrichelte Hälfte war vorher rechts.";
+  const bild = (o, sag) => { halb1(180, o); $("hb1").setAttribute("aria-label", "Das halbe Papierdreieck mit einem rechten Winkel. Die schräge Seite ist 10 Zentimeter lang. " + sag); };
+  folge($("a-hb1"), [
+    { vor: () => bild({ unten: "?" }, "Die untere Seite ist gesucht."), frage: "Wie lang ist die untere Seite jetzt?", einheit: "cm", wert: 5, nach: () => bild({ unten: "5 cm" }, "Die untere Seite ist 5 Zentimeter lang."), ok: "Vorher waren es 10 cm, die Faltlinie geht durch die Mitte.",
+      fehler: [{ wert: 10, text: "10 cm war die Seite vor dem Falten. Jetzt siehst du nur noch einen Teil davon." }], sonst: "Vor dem Falten war die untere Seite 10 cm lang. Welcher Teil davon ist noch übrig?", hilfen: ["Vor dem Falten war die untere Seite 10 cm lang.", "Die Faltlinie teilt sie in zwei gleiche Teile.", "10 : 2 = 5."] },
+    { vor: () => bild({ unten: "5 cm", oben: "?" }, "Der Winkel oben ist gesucht."), frage: "Wie groß ist der Winkel oben jetzt?", einheit: "°", wert: 30, nach: () => bild({ unten: "5 cm", oben: "30°", farbig: true }, "Der Winkel oben ist 30 Grad groß, gegenüber liegt die Seite mit 5 Zentimetern."), ok: "Von 60° bleibt die Hälfte. Gegenüber von 30° liegt die Seite mit 5 cm, die Hypotenuse hat 10 cm. Also: sin 30° = 5 : 10 = 0,5.",
+      fehler: [{ wert: 60, text: "60° waren es vor dem Falten. Die Faltlinie teilt auch diesen Winkel." }, { wert: 45, text: "45° wäre die Hälfte von 90°. Vor dem Falten waren hier aber 60°." }, { wert: 90, text: "Den rechten Winkel siehst du unten an der Faltlinie. Gesucht ist der Winkel oben." }], sonst: "Vor dem Falten war der Winkel oben 60° groß. Was macht die Faltlinie mit ihm?", hilfen: ["Vor dem Falten war der Winkel oben 60° groß.", "Die Faltlinie teilt ihn in zwei gleiche Teile.", "60° : 2 = 30°."] },
+    { vor: () => bild({ unten: "5 cm", links: "60°", farbig: true }, "Der Winkel links unten ist 60 Grad groß, daneben liegt die Seite mit 5 Zentimetern."), frage: "Links unten sind es immer noch 60°. Wie groß ist cos 60°?", einheit: "", wert: .5, ok: "Neben den 60° liegt die Seite mit 5 cm: cos 60° = 5 : 10 = 0,5. Es sind dieselben zwei Seiten wie bei sin 30°, nur von der anderen Ecke aus.",
+      fehler: [{ wert: 2, text: "Du hast 10 : 5 gerechnet. Beim Kosinus steht die Hypotenuse unten." }, { wert: 5, text: "5 cm ist die Ankathete. Teile sie noch durch die Hypotenuse." }], sonst: "Kosinus heißt Ankathete : Hypotenuse. Welche Seite liegt neben den 60°?", hilfen: ["cos 60° = Ankathete : Hypotenuse.", "Neben den 60° liegt die Seite mit 5 cm. Die Hypotenuse ist 10 cm lang.", "5 : 10 = 0,5."] }]); });
+falten(2, halb2, () => {
+  $("hb2-text").textContent = "Vom Quadrat bleibt die Hälfte. Der rechte Winkel rechts unten ist noch ganz.";
+  const bild = w => { halb2(180, { winkel: w }); $("hb2").setAttribute("aria-label", `Das halbe Quadrat: ein Dreieck mit einem rechten Winkel. Beide Katheten sind 8 Zentimeter lang. Der Winkel links unten ${w === "?" ? "ist gesucht." : "ist 45 Grad groß."}`); };
+  folge($("a-hb2"), [
+    { vor: () => bild("?"), frage: "Wie groß ist der Winkel links unten jetzt?", einheit: "°", wert: 45, nach: () => bild("45°"), ok: "Vorher waren es 90°. Die Faltlinie hat den Winkel halbiert.",
+      fehler: [{ wert: 90, text: "90° waren es vor dem Falten. Die Faltlinie teilt diesen Winkel." }, { wert: 30, text: "30° war es beim halben Dreieck, dort wurden 60° geteilt. Eine Ecke vom Quadrat hat 90°." }], sonst: "Eine Ecke vom Quadrat hat 90°. Was macht die Faltlinie mit ihr?", hilfen: ["Eine Ecke vom Quadrat hat 90°.", "Die Faltlinie teilt sie in zwei gleiche Teile.", "90° : 2 = 45°."] },
+    { frage: "Wie groß ist tan 45°?", einheit: "", wert: 1, ok: "8 : 8 = 1. Bei jedem Quadrat sind beide Seiten gleich lang. Darum ist tan 45° immer genau 1.",
+      fehler: [{ wert: 8, text: "8 cm ist die Gegenkathete. Teile sie noch durch die Ankathete." }, { wert: 0, text: "8 − 8 wäre 0. Beim Tangens wird aber geteilt." }], sonst: "Tangens heißt Gegenkathete : Ankathete. Beide stehen im Bild.", hilfen: ["tan 45° = Gegenkathete : Ankathete.", "Beide sind 8 cm lang.", "8 : 8 = 1."] }]); });
+{
+  const bild = (w, text, wt, sag, mehr = {}) => { dreieck($("hb3"), { w, text, winkelText: wt, hoehe: 400, ...mehr }); $("hb3").setAttribute("aria-label", "Rechtwinkliges Dreieck. " + sag); };
+  const d = [[30, { gegen: "4 cm", hyp: "8 cm" }, { spiegel: true }], [45, { gegen: "7 cm", an: "7 cm" }, { dreh: 90 }], [60, { an: "3 cm", hyp: "6 cm" }, {}]];
+  const winkel = ([w, text, mehr], sag, rest) => ({ vor: () => bild(w, text, "?", sag + " Der markierte Winkel ist gesucht.", mehr), nach: () => bild(w, text, w + "°", sag + ` Der markierte Winkel ist ${w} Grad groß.`, mehr), frage: "Wie groß ist der markierte Winkel?", einheit: "°", wert: w, ...rest });
+  folge($("a-hb3"), [
+    winkel(d[0], "Gegenüber vom markierten Winkel liegen 4 Zentimeter, die Hypotenuse ist 8 Zentimeter lang.", { ok: "4 cm ist halb so lang wie die Hypotenuse, und diese Seite liegt gegenüber: sin 30° = 0,5.",
+      fehler: [{ wert: 60, text: "Eine Kathete ist halb so lang wie die Hypotenuse, das stimmt. Sie liegt aber gegenüber vom markierten Winkel, nicht daneben." }, { wert: 45, text: "45° gibt es, wenn beide Katheten gleich lang sind. Hier ist eine Kathete halb so lang wie die Hypotenuse." }, { wert: .5, text: "4 : 8 = 0,5 stimmt. Das ist der Sinus. Zu welchem Winkel gehört er?" }],
+      sonst: "Vergleiche 4 cm und 8 cm. In welchem gefalteten Papier gab es das auch?", hilfen: ["4 cm ist halb so lang wie 8 cm. Das passt zum halben Dreieck mit den drei gleich langen Seiten.", "Die kurze Seite lag dort gegenüber vom Winkel an der Spitze.", "An der Spitze waren es 60° : 2 = 30°."] }),
+    winkel(d[1], "Beide Katheten sind 7 Zentimeter lang.", { ok: "Beide Katheten sind gleich lang. Das ist ein halbes Quadrat: tan 45° = 1.",
+      fehler: [{ wert: 1, text: "7 : 7 = 1 stimmt. Das ist der Tangens. Zu welchem Winkel gehört er?" }, { wert: 30, text: "30° gibt es, wenn eine Kathete halb so lang ist wie die Hypotenuse. Hier kennst du beide Katheten." }, { wert: 60, text: "60° gibt es, wenn eine Kathete halb so lang ist wie die Hypotenuse. Hier kennst du beide Katheten." }, { wert: 90, text: "Der rechte Winkel ist der mit dem Punkt. Gesucht ist der rot markierte." }],
+      sonst: "Vergleiche die beiden Katheten. In welchem gefalteten Papier gab es das auch?", hilfen: ["Beide Katheten sind 7 cm lang. Das passt zum halben Quadrat.", "Beim Falten wurde die Ecke mit 90° geteilt.", "90° : 2 = 45°."] }),
+    winkel(d[2], "Zwischen dem markierten und dem rechten Winkel liegen 3 Zentimeter, die Hypotenuse ist 6 Zentimeter lang.", { ok: "3 cm ist halb so lang wie die Hypotenuse, und diese Seite liegt neben dem Winkel: cos 60° = 0,5.",
+      fehler: [{ wert: 30, text: "Eine Kathete ist halb so lang wie die Hypotenuse, das stimmt. Diesmal liegt sie aber neben dem markierten Winkel, nicht gegenüber." }, { wert: 45, text: "45° gibt es, wenn beide Katheten gleich lang sind. Hier ist eine Kathete halb so lang wie die Hypotenuse." }, { wert: .5, text: "3 : 6 = 0,5 stimmt. Das ist der Kosinus. Zu welchem Winkel gehört er?" }],
+      sonst: "Vergleiche 3 cm und 6 cm. Liegt die kurze Seite gegenüber vom Winkel oder daneben?", hilfen: ["3 cm ist halb so lang wie 6 cm. Das passt wieder zum halben Dreieck mit den drei gleich langen Seiten.", "Die kurze Seite liegt diesmal neben dem markierten Winkel.", "Diese Ecke blieb beim Falten ganz: 60°."] }),
+    { vor: () => bild(30, { gegen: "?", hyp: "14 cm" }, "30°", "Ein Winkel ist 30 Grad groß. Die Hypotenuse ist 14 Zentimeter lang. Die Seite gegenüber vom Winkel ist gesucht.", { dreh: 180 }), nach: () => { $("hb-merke").hidden = $("hb-wurzel").hidden = false; bild(30, { gegen: "7 cm", hyp: "14 cm" }, "30°", "Ein Winkel ist 30 Grad groß. Die Hypotenuse ist 14 Zentimeter lang, die Seite gegenüber 7 Zentimeter.", { dreh: 180 }); },
+      frage: "Jetzt andersherum: Wie lang ist die Seite mit dem Fragezeichen?", einheit: "cm", wert: 7, ok: "Gegenüber von 30° liegt die Seite, die halb so lang ist wie die Hypotenuse: 14 : 2 = 7.",
+      fehler: [{ wert: 28, text: "Du hast verdoppelt. Die Hypotenuse ist aber schon die längste Seite." }, { wert: 14, text: "So lang ist die Hypotenuse. Die gesuchte Seite ist kürzer." }], sonst: "Die Seite liegt gegenüber von 30°. Wie lang ist sie im Vergleich zur Hypotenuse?", hilfen: ["Die gesuchte Seite liegt gegenüber von 30°, und sin 30° = 0,5.", "Sie ist also halb so lang wie die Hypotenuse.", "14 : 2 = 7."],
+    }]);
+}
+
 /* ---------- 6 Im Alltag ---------- */
 const boot = t => gelaende($("w1"), { w: 33, px: 470, x0: 80, ding: "leuchtturm", boden: "wasser", text: { an: t, gegen: "39 m" } });
 DINGE.leuchtturm = (alt => (add, o) => { alt(add, o); add(el("path", { d: `M${o.M[0] - 62} ${o.boden - 14}h70l-14 26h-44z`, fill: "#7a4b2a" })); })(DINGE.leuchtturm);

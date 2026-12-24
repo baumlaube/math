@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/lektion.css?v=5670748256">
-<link rel="stylesheet" href="../assets/sinus.css?v=3a1938fbde">
+<link rel="stylesheet" href="../assets/sinus.css?v=f0941a377e">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Formen und Räume","item":"https://mathe.herrseibert.de/formen/"},{"@type":"ListItem","position":3,"name":"Sinus, Kosinus, Tangens","item":"https://mathe.herrseibert.de/sinus/"}]}</script>
 <!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Sinus, Kosinus, Tangens: Seiten","alternateName":"Wie hoch ist der Turm?","description":"Sinus, Kosinus und Tangens verstehen: selbst entdecken, warum das Verhältnis immer gleich bleibt, und Seiten ausrechnen. Mit Übungen und Hilfen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/sinus/","image":"https://mathe.herrseibert.de/assets/teilen/sinus.jpg?v=fe6f0f4c","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT35M","about":{"@type":"Thing","name":"Sinus, Kosinus, Tangens: Seiten"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 9 bis 10","typicalAgeRange":"14-16"}</script><!-- /suche -->
 </head>
@@ -165,6 +165,33 @@
 </article>
 </section>
 
+<section data-titel="30°, 45°, 60°" hidden>
+<article class="seite" id="halb-1" data-aufgabe>
+<h2>Warum ist sin 30° genau 0,5?</h2>
+<div class="rahmen"><svg id="hb1" role="img" aria-label="Ein Dreieck mit drei gleich langen Seiten, jede 10 Zentimeter. Alle Winkel sind 60 Grad. Eine senkrechte Faltlinie teilt es in zwei gleiche Hälften."></svg></div>
+<p id="hb1-text">Alle drei Seiten von diesem Papierdreieck sind 10 cm lang. Darum sind auch alle drei Winkel gleich groß: 180° : 3 = 60°.</p>
+<div id="hb1-falten"><p class="kern">Falte das Dreieck in der Mitte. Schieb den Regler ganz nach rechts.</p>
+<label class="regler"><span class="neben">Rechte Hälfte umklappen</span><input type="range" id="falte-1" min="0" max="180" step="1" value="0"></label></div>
+<div id="a-hb1"></div>
+</article>
+<article class="seite" id="halb-2" data-aufgabe>
+<h2>Warum ist tan 45° genau 1?</h2>
+<div class="rahmen"><svg id="hb2" role="img" aria-label="Ein Quadrat mit 8 Zentimeter langen Seiten. Eine schräge Faltlinie geht von der Ecke links unten zur Ecke rechts oben."></svg></div>
+<p id="hb2-text">Beim Turm hast du 45° gefunden, als Höhe und Abstand gleich lang waren. Hier siehst du, warum. Mit einem quadratischen Notizzettel kannst du es nachmachen.</p>
+<div id="hb2-falten"><p class="kern">Falte das Quadrat schräg von Ecke zu Ecke. Schieb den Regler ganz nach rechts.</p>
+<label class="regler"><span class="neben">Obere Ecke umklappen</span><input type="range" id="falte-2" min="0" max="180" step="1" value="0"></label></div>
+<div id="a-hb2"></div>
+</article>
+<article class="seite" id="halb-3" data-aufgabe>
+<h2>30°, 45° oder 60°? Ohne Taschenrechner!</h2>
+<div class="rahmen"><svg id="hb3" role="img"></svg></div>
+<p>Vier Dreiecke nacheinander, jedes hat einen rechten Winkel. Denk an das gefaltete Papier.</p>
+<div id="a-hb3"></div>
+<div class="merke" id="hb-merke" hidden><p>Kathete halb so lang wie die Hypotenuse:</p><p>gegenüber 30°, daneben 60°</p><p class="hb-formel">sin 30° = cos 60° = <span class="bruch"><i>1</i><i>2</i></span></p><p>Katheten gleich lang: 45°</p><p class="hb-formel">tan 45° = 1</p></div>
+<p class="neben" id="hb-wurzel" hidden>In der Formelsammlung stehen auch Werte mit Wurzeln. Sie kommen aus denselben zwei Dreiecken, mit dem Satz des Pythagoras. Ein Beispiel: Beim halben Dreieck ist die lange Kathete √(10² − 5²) = √75 ≈ 8,66 cm lang. Also ist sin 60° ≈ 8,66 : 10 ≈ 0,87.</p>
+</article>
+</section>
+
 <section data-titel="Im Alltag" hidden>
 <article class="seite" id="alltag-1" data-aufgabe>
 <h2>Wie weit ist das Boot vom Leuchtturm weg?</h2>
@@ -236,11 +263,11 @@
 <noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
 </main>
 <footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
-<script src="../assets/kurs.js?v=737c4bae85"></script>
+<script src="../assets/kurs.js?v=67f85e0eab"></script>
 <script src="../assets/figuren.js?v=b357c52ff3"></script>
-<script src="../assets/professor.js?v=ca979e7045"></script>
+<script src="../assets/professor.js?v=c61a9c1730"></script>
 <script src="../assets/bewegung.js?v=88708ae0c8"></script>
 <script src="../assets/blase.js?v=bdd54f67ce"></script>
-<script src="../assets/sinus.js?v=78a7b3c957"></script>
+<script src="../assets/sinus.js?v=0810141fe7"></script>
 </body>
 </html>
