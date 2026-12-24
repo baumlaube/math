@@ -221,9 +221,9 @@ auswahl($("a-w2"), { frage: "Der untere Kreis ist doppelt so breit. Er rollt auc
   ["Gut 3-mal", true, "Umfang und Durchmesser sind beide doppelt so lang. Darum passt der Durchmesser wieder gut 3-mal hinein. Das ist bei jedem Kreis so."],
   ["Gut 1-mal", false, "Der große Durchmesser ist länger, das stimmt. Aber auch der große Kreis rollt eine längere Strecke."]], dann: () => zeigBewegt("w2", 6500, w2, 400) });
 const W3 = { art: "teller", durch: "25 cm", rand: "78,5 cm" }; kreis($("w3"), W3);
-frag($("a-w3"), { frage: "Wie oft passt der Durchmesser in den Umfang? Rechne es genauer aus als „gut 3-mal“. Runde auf zwei Stellen nach dem Komma.", einheit: "-mal", wert: 3.14, tol: .011,
+frag($("a-w3"), { frage: "Wie oft passt der Durchmesser in den Umfang? Rechne es genauer aus als „gut 3-mal“. Runde auf zwei Stellen nach dem Komma.", einheit: "-mal", wert: 3.14, tol: .004,
   ok: "78,5 : 25 = 3,14. Ungefähr 3,14 kommt bei jedem Kreis heraus, egal wie groß er ist.",
-  fehler: [{ wert: 3, tol: .04, text: "Ja, 3-mal ganz. Hier wollen wir es genauer wissen, mit zwei Stellen nach dem Komma." }, { wert: 3.15, tol: .051, text: "Fast. Schreib zwei Stellen nach dem Komma auf." }, { wert: 1962.5, tol: 1, text: "Du hast malgenommen. „Wie oft passt es hinein?“ rechnest du mit geteilt." }, { wert: .318, tol: .01, text: "Du hast andersherum geteilt. Rechne Umfang geteilt durch Durchmesser." }],
+  fehler: [{ wert: 3, tol: .04, text: "Ja, 3-mal ganz. Hier wollen wir es genauer wissen, mit zwei Stellen nach dem Komma." }, { wert: 3.15, tol: .001, text: "Fast. 78,5 : 25 ist genau 3,14. Rechne noch einmal nach." }, { wert: 3.15, tol: .051, text: "Fast. Schreib zwei Stellen nach dem Komma auf." }, { wert: 1962.5, tol: 1, text: "Du hast malgenommen. „Wie oft passt es hinein?“ rechnest du mit geteilt." }, { wert: .318, tol: .01, text: "Du hast andersherum geteilt. Rechne Umfang geteilt durch Durchmesser." }],
   sonst: "Es muss etwas mehr als 3 sein. Mit welcher Rechenart findest du heraus, wie oft etwas hineinpasst?", hilfen: ["3-mal 25 cm sind 75 cm. Es bleiben noch 3,5 cm übrig. Es ist also etwas mehr als 3-mal.", "„Wie oft passt es hinein?“ rechnest du mit geteilt: Umfang geteilt durch Durchmesser.", "78,5 : 25 = 3,14."] });
 
 /* ---------- 3 Umfang ---------- */
@@ -256,8 +256,8 @@ frag($("a-u5"), { frage: "Der Umfang der Säule ist 314 cm. Wie lang ist ihr Dur
 const f1 = u => stuecke($("f1"), { n: 12, u, hoehe: "?", radius: "Radius" }), f2 = u => stuecke($("f2"), { n: 24, u, unten: "?" });
 f1(1); f2(1); beimZeigen["flaeche-1"] = einmal(() => zeigBewegt("f1", 5600, f1, 900)); beimZeigen["flaeche-2"] = einmal(() => zeigBewegt("f2", 5600, f2, 900));
 auswahl($("a-f1"), { frage: "Wie hoch ist das Rechteck unten im Bild?", antworten: [
-  ["So lang wie der Durchmesser", false, "Der Durchmesser geht durch den ganzen Kreis. Ein Stück reicht aber nur von der Mitte bis zum Rand."],
   ["So lang wie der Radius", true, "Die Spitze von jedem Stück war die Mitte vom Kreis. Von dort bis zum Rand ist es ein Radius. Schau ins Bild: Er passt genau."],
+  ["So lang wie der Durchmesser", false, "Der Durchmesser geht durch den ganzen Kreis. Ein Stück reicht aber nur von der Mitte bis zum Rand."],
   ["So lang wie der Umfang", false, "Der Umfang ist der Rand, einmal herum. Gefragt ist die Strecke von der Spitze bis zum Rand."]],
   dann: () => zeigBewegt("f1", 2600, u => radiusWandert($("f1"), u)) });
 auswahl($("a-f2"), { frage: "Wie lang ist die untere Seite vom Rechteck?", antworten: [

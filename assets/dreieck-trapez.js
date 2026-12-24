@@ -199,8 +199,8 @@ $("schieb").oninput();
 const P2 = { g: 10, h: 4, v: 3 }, P2T = { g: "10 cm", h: "4 cm", s: "5 cm" };
 para($("p2"), P2, { text: P2T });
 wahl("a-p2", "Wie lang und wie hoch ist dieses Rechteck?", [
-  ["10 cm lang und 5 cm hoch", false, "Die 5 cm gehören zur schrägen Seite. Wo liegt sie, wenn das Dreieck rechts angekommen ist? Außen am Rechteck oder innen?"],
   ["10 cm lang und 4 cm hoch", true, "Die 10 cm heißen Grundseite g, die 4 cm heißen Höhe h. Die Fläche ist 10 · 4 = 40 cm². Die schräge Seite liegt am Ende innen im Rechteck. Ihre 5 cm brauchst du nicht."],
+  ["10 cm lang und 5 cm hoch", false, "Die 5 cm gehören zur schrägen Seite. Wo liegt sie, wenn das Dreieck rechts angekommen ist? Außen am Rechteck oder innen?"],
   ["5 cm lang und 4 cm hoch", false, "Die 5 cm gehören zur schrägen Seite. Wie lang ist es unten, wenn du links ein Stück wegnimmst und rechts dasselbe Stück anlegst?"]],
   () => bewegung($("p2"), 4600, t => { const u = weich(t, 500, 1700), r = para($("p2"), P2, { u, schnitt: true, text: { ...P2T, g: t > 2500 ? "g = 10 cm" : "10 cm", h: t > 3400 ? "h = 4 cm" : "4 cm" } });
     if (t > 2500) nameFliegt(r.gg, t, 2500, [470, 110], []); if (t > 3400) { nameFliegt(r.hh.text, t, 3400, [r.hh.text.getAttribute("x") * 1 + 120, 60], [r.hh.e]); } }, 93));
@@ -350,7 +350,7 @@ function haus(svg, { auf = 0, R = null, D = null, ganz = null, teile = false } =
 }
 haus($("w1")); let hausStand = {}; const zerlegt = o => haus($("w1"), { teile: true, auf: .9, ...o });
 vorfrage($("a-w1"), { frage: "Mit welcher Rechnung bekommst du die ganze Wandfläche?", antworten: [
-  ["10 · 6 + 10 · 4", false, "10 · 6 ist das Rechteck, das stimmt. Aber 10 · 4 wäre noch ein ganzes Rechteck. Oben ist ein Dreieck."], ["10 · 6 + 10 · 4 : 2", true, ""], ["10 · 6 · 4", false, "Die Wand besteht aus zwei Teilen. Rechne jeden Teil aus und zähl beide zusammen."]],
+  ["10 · 6 + 10 · 4 : 2", true, ""], ["10 · 6 + 10 · 4", false, "10 · 6 ist das Rechteck, das stimmt. Aber 10 · 4 wäre noch ein ganzes Rechteck. Oben ist ein Dreieck."], ["10 · 6 · 4", false, "Die Wand besteht aus zwei Teilen. Rechne jeden Teil aus und zähl beide zusammen."]],
   dann: () => { bewegung($("w1"), 1500, t => haus($("w1"), { teile: true, auf: .9 * weich(t, 200, 1000), ...(t >= 1500 ? hausStand : {}) }));
     schritte($("a-w1"), [{ frage: "Richtig, ein Rechteck und ein Dreieck. Wie groß ist das Rechteck unten?", einheit: "m²", wert: 60, nach: () => zerlegt(hausStand = { R: "60 m²" }), sonst: "Das Rechteck ist 10 m breit und 6 m hoch.", hilfen: ["Rechteck: Länge mal Höhe.", "10 · 6 = 60."], fehler: [{ wert: 16, text: "Du hast 10 + 6 gerechnet. Für die Fläche musst du malnehmen." }, { wert: 100, text: "Du hast mit 10 m Höhe gerechnet. So hoch ist die Wand nur an der Spitze." }] },
       { frage: "Wie groß ist das Dreieck oben?", einheit: "m²", wert: 20, nach: () => zerlegt(hausStand = { R: "60 m²", D: "20 m²" }), sonst: "Beim Dreieck gilt A = g · h : 2.", hilfen: ["Die Grundseite ist 10 m, die Höhe 4 m.", "10 · 4 = 40, davon die Hälfte ist 20."], fehler: [{ wert: 40, text: "10 · 4 wäre ein ganzes Rechteck. Das Dreieck ist die Hälfte." }] },

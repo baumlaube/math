@@ -170,7 +170,7 @@ const zahlT = o => (d, k) => {
   o.bild?.(); const f = t => typeof t === "function" ? n => N(t(n)) : N(t);
   aufgabe(d, { ...o, frage: k.kopf + N(o.frage), ok: N(o.ok), sonst: f(o.sonst), fehler: (o.fehler || []).map(([wert, text, tol]) => ({ wert, text: N(text), ...(tol ? { tol } : {}) })), hilfen: o.hilfen.map(N), offen: !k.letzter, dann: () => { o.dann?.(); k.weiter(); } });
   if (o.ende) d.addEventListener("submit", e => {
-    const n = lies(d.querySelector("input").value), z = o.ende; if (ALLES || d.querySelector(".geloest") || !nahe(n, z.wert, z.tol ?? .05) || nahe(n, o.wert, o.tol ?? .05)) return;
+    const n = lies(d.querySelector("input").value), z = o.ende; if (einheitSatz(d.querySelector("input").value, z.einheit) || ALLES || d.querySelector(".geloest") || !nahe(n, z.wert, z.tol ?? .05) || nahe(n, o.wert, o.tol ?? .05)) return;
     e.preventDefault(); e.stopPropagation(); d.innerHTML = `<p class="antwort ok">Du bist schon weiter. ${zahl(n)}\u00a0${z.einheit} gehört zum letzten Teil.</p>`; k.weiter();
     const g = d.nextElementSibling.querySelector("form"); g.querySelector("input").value = zahl(n); g.requestSubmit();
   }, true);
@@ -460,7 +460,7 @@ function ueben() {
   soll = A.vor.wert; zahlT({ ...A.vor, frage: `<span class="schritt">Teil 1 von 2</span>Zwischenschritt: ${A.vor.frage}`, tol: .011, fehler: A.vor.fehler.filter(([w]) => Math.abs(w - A.vor.wert) > .1) })(ziel, { kopf: "", letzter: false, weiter() {
     $("ueb-gegeben").innerHTML = N(A.text) + ` <strong>${A.x === "h" ? "g · h" : "2a"} = ${zz(A.vor.wert)}</strong>`; lang('<span class="schritt">Teil 2 von 2</span>'); inSicht(ziel); ziel.querySelector("input").focus({ preventScroll: true }); } });
   ziel.firstChild.addEventListener("submit", e => { // gleich das Endergebnis getippt
-    const i = ziel.querySelector("input"), n = lies(i.value); if (!nahe(n, A.wert, .011) || nahe(n, A.vor.wert, .011)) return; e.preventDefault(); e.stopPropagation(); i.value = zahl(A.vor.wert); i.form.requestSubmit(); const j = ziel.querySelector("input"); j.value = zahl(n); j.form.requestSubmit();
+    const i = ziel.querySelector("input"), n = lies(i.value); if (einheitSatz(i.value, A.einheit) || !nahe(n, A.wert, .011) || nahe(n, A.vor.wert, .011)) return; e.preventDefault(); e.stopPropagation(); i.value = zahl(A.vor.wert); i.form.requestSubmit(); const j = ziel.querySelector("input"); j.value = zahl(n); j.form.requestSubmit();
   }, true);
 }
 $("ueb-neu").onclick = () => { ueben(); $("s1").scrollIntoView({ block: "center" }); };

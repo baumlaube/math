@@ -130,109 +130,36 @@ const DUMMY = el("svg"); // nur zum Ausmessen, wie lange die Bewegung dauert
 const streifenSpiel = (svg, o) => { const ms = streifen(DUMMY, o); bewegung(svg, ms, t => streifen(svg, o, t), 93); };
 const still = (svg, o) => fertigBild(svg, () => streifen(svg, o));
 
-/* ---------- Die Bank am Hang ----------
-   1 cm = 1,5 Einheiten. Links beginnt der Hang höher, rechts liegt der Boden 40 cm tiefer. Die Latte liegt oben, im selben Maßstab. */
-const HANG = x => 372 + .2 * (x - 260), BL = 260, BR = 560, CM = 1.5, PG = 1.5;
-const mischP = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
-function hang(svg, { latte = 0, schnitt = 0, beine = [30, 110], flug = 0, brett = 1, prof, masse = false, tiefer = false, apfel, blaetter = 0, frage, haufen = true }) {
-  const add = leer(svg, 490, true), holz = "#c08a4a", rand = "#6b4014";
-  add(el("rect", { width: 720, height: 490, fill: "#cdeafc" })); add(el("circle", { cx: 672, cy: 48, r: 28, fill: "#ffd23f" }));
-  add(el("path", { d: `M0 ${HANG(0)}L720 ${HANG(720)}V490H0Z`, fill: "#8cc36c" }));
-  if (tiefer) { const a = { stroke: "#24221f", "stroke-width": 3 }; add(linie([BL - 20, HANG(BL)], [626, HANG(BL)], { ...a, "stroke-dasharray": "9 8" })); add(linie([612, HANG(BL)], [612, HANG(BR)], { stroke: "#b84a00", "stroke-width": 5 })); add(linie([BR, HANG(BR)], [626, HANG(BR)], a)); add(gross([628, (HANG(BL) + HANG(BR)) / 2], "40", "t-klein", "start", 32)); add(gross([628, (HANG(BL) + HANG(BR)) / 2 + 34], "cm", "t-klein", "start", 28)); }
-  const [l, r] = beine, oben = [HANG(BL) - l * CM, HANG(BR) - r * CM], hinten = prof && !prof.sitzt;
-  const figur = () => { // sitzt: Hüfte bei x|y, Füße nach links. sonst steht er und schaut nach rechts
-    const { x, y, w = 0, bein = 78, gang = null, spiegel = 1, sitzt, g: miene = sitzt && w ? (w > 0 ? "verlegen" : "erschrocken") : apfel && apfel[2] === undefined ? "erschrocken" : "freundlich" } = prof, g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${y}) rotate(${w}) scale(${PG * spiegel} ${PG})${sitzt ? " translate(0 36)" : ""}` }); g.innerHTML = profBild(["steht", { gesicht: miene, ...(sitzt ? { bein1: [bein, bein - 26, bein - 26, 1.15], bein2: [bein + 7, bein - 12, bein - 12, 1.15], ...(w < 0 ? { arm: [80, 130], arm2: [-60, -120] } : w > 0 ? { arm: [60, 40], arm2: [-70, -40] } : apfel?.[2] === 180 ? { arm: [107, 107], hand: "faust" } : { arm: [50, 86] }) } : gang === null ? {} : { schritt: gang }) }]); add(g);
-  };
-  if (hinten) figur();
-  if (latte) {
-    const A = 50, y = 56, ganz = 140 * CM, l0 = A + l * CM, spalt = 44 * schnitt, stueck = (a, b, u, zu) => { const p = mischP(a, zu[0], u), q = mischP(b, zu[1], u); add(linie(p, q, { stroke: rand, "stroke-width": 21, "stroke-linecap": "butt" })); add(linie(p, q, { stroke: holz, "stroke-width": 16, "stroke-linecap": "butt" })); };
-    if (!schnitt) stueck([A, y], [A + ganz, y], 0, [[0, 0], [0, 0]]);
-    else { stueck([A, y], [l0, y], flug, [[BL, oben[0]], [BL, HANG(BL)]]); stueck([l0 + spalt, y], [A + ganz + spalt, y], flug, [[BR, oben[1]], [BR, HANG(BR)]]); }
-    if (!flug) { if (!schnitt) add(gross([A + ganz / 2, y + 40], "Latte: 140 cm", "", "middle", 34)); else { add(gross([(A + l0) / 2, y + 40], `${l} cm`, "", "middle", 32)); add(gross([(l0 + A + ganz) / 2 + spalt, y + 40], `${r} cm`, "", "middle", 34)); } }
-  } else for (const [x, o] of [[BL, oben[0]], [BR, oben[1]]]) add(el("rect", { x: x - 9, y: o, width: 18, height: HANG(x) - o + 4, fill: holz, stroke: rand, "stroke-width": 3 }));
-  if (brett !== null && !(latte && flug < 1)) { const d = [(BR - BL), oben[1] - oben[0]], hoch = -60 * (1 - brett), p = [BL - d[0] * .1, oben[0] - d[1] * .1 - 7 + hoch], q = [BR + d[0] * .1, oben[1] + d[1] * .1 - 7 + hoch]; const s = brett ? 1 : 0; if (s) { add(linie(p, q, { stroke: rand, "stroke-width": 19 })); add(linie(p, q, { stroke: "#dba968", "stroke-width": 13 })); } }
-  if (masse) [[BL, oben[0], masse[0], 16, "start"], [BR, oben[1], masse[1], 18, "start"]].forEach(([x, o, t, dx, a]) => add(gross([x + dx, (o + HANG(x)) / 2 + 6], t, /\?/.test(t) ? "t-z" : "", a, 36)));
-  if (prof && !hinten) figur();
-  if (haufen) { add(el("path", { d: `M44 ${HANG(44) + 6}Q60 306 108 300Q160 304 184 ${HANG(184) + 6}Q110 ${HANG(110) + 14} 44 ${HANG(44) + 6}Z`, fill: "#d98324", stroke: "#8a4a0c", "stroke-width": 2 })); for (const [x, y, f] of [[80, 330, "#c2532d"], [112, 316, "#f2b705"], [140, 338, "#c2532d"], [100, 346, "#f2b705"], [158, 350, "#d6402b"], [66, 350, "#d6402b"]]) add(el("path", { d: `M${x - 9} ${y}q9 -10 18 0q-9 10 -18 0z`, fill: f })); }
-  if (blaetter > 0 && blaetter < 1) for (const [dx, v, f] of [[-70, 150, "#c2532d"], [-30, 210, "#f2b705"], [20, 230, "#d6402b"], [70, 170, "#d98324"], [100, 120, "#f2b705"]]) { const x = 110 + dx * blaetter * 1.4, y = 310 - v * 4 * blaetter * (1 - blaetter) * .9; add(el("path", { d: `M${x - 10} ${y}q10 -11 20 0q-10 11 -20 0z`, fill: f })); }
-  if (apfel) { const [x, w] = apfel, g = add(el("g", { transform: `translate(${x} ${(apfel[2] ?? HANG(x)) - 13}) rotate(${w})` })); g.innerHTML = '<circle r="13" fill="#d6402b" stroke="#7a1a10" stroke-width="2.5"/><path d="M0 -12q2 -8 7 -10" fill="none" stroke="#3a2a1f" stroke-width="3"/><path d="M3 -15q9 -6 12 1q-8 5 -12 -1z" fill="#2f9c57"/>'; }
-  if (frage) { // Beide Beine liegen links bündig nebeneinander: Der Überstand ist der Unterschied
-    const A = 24, z = 3.1; [[l, 30, "links"], [r, 78, "rechts"]].forEach(([n, y, t]) => { add(el("rect", { x: A, y: y - 19, width: n * z, height: 38, fill: holz, stroke: rand, "stroke-width": 3 })); add(gross([A + n * z / 2, y + 2], `${n} cm`, "", "middle", 30)); add(gross([A + (n === r ? n * z + 14 : 0) + (n === l ? n * z + 14 : 0), n === r ? y + 2 : -100], t, "", "start", 30)); });
-    const a = A + l * z + 4, b = A + r * z, s = { stroke: LILA, "stroke-width": 5 }; add(linie([a, 30], [b, 30], s)); for (const q of [a, b]) add(linie([q, 18], [q, 42], s)); const m = add(el("rect", { x: (a + b) / 2 - 46, y: 10, width: 92, height: 40, fill: "#cdeafc" })); add(gross([(a + b) / 2, 32], frage, "t-z", "middle", 36));
-  }
-}
-const LIEGT = { prof: { sitzt: true, x: 112, y: 322, w: 18, bein: 96 } };
-/* ---------- Die Bank am Hang (Film) ----------
-   Gezeichnet in Bögen von 390 Punkten Breite. Am Hang ist 1 cm = 0,85 Punkte, die Latte nah 2,4 Punkte, der Vergleich 1,5 Punkte.
-   Er rechnet die Hälfte plus 40 und merkt nicht, dass dem linken Bein diese 40 fehlen. Der Unterschied ist nie zu lesen, er ist die erste Aufgabe. */
-const bankfilm = (() => {
-  const RAND = "#3b2c21", LILA = "#8a1660", D = "#24221f", BLAU = "#1259a8", ROT = "#c22a22";
-  const gruppe = (attr, ...t) => { const g = el("g", attr); g.append(...t); return g; }, flaeche = (d, fill, a = {}) => el("path", { d, fill, ...a }), zug = (d, st = RAND, w = 2, a = {}) => el("path", { d, fill: "none", stroke: st, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...a });
-  const kasten = (x, y, b, h, fill, a = {}) => el("rect", { x, y, width: b, height: h, fill, ...a }), schrift2 = (x, y, t, gr = 16, f = D) => { const e = el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central" }, t); e.style.cssText = `font-size:${gr}px;font-weight:700;fill:${f};stroke:none`; return e; };
-  const striche = (farbe, w, ...d) => gruppe({}, ...d.map(p => zug(p, farbe, w)));
-  { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, G = "#8f8779", br = d => s(d, "#8f8779", 2.6), a = x => `<ellipse cx="${x}" cy="-116.5" rx="4.3" ry="5" fill="#fff" stroke="${R}" stroke-width="1.1"/>`; Object.assign(PROFFIGUR.GESICHT, { augenhoch: a(-9.8) + a(3.8) + `<circle cx="-9.6" cy="-119.4" r="2"/><circle cx="4" cy="-119.4" r="2"/>` + br("M-13.6-124.6q3-2 6-.8M.6-125.2q4-2.4 7.2.4") + s("M-6-98H1.6", R, 1.7), ratlos: `<ellipse cx="-9.8" cy="-116" rx="4.6" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.1"/><circle cx="-11" cy="-114" r="2" fill="#1d1a19"/><ellipse cx="4" cy="-116" rx="4.6" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.1"/><circle cx="2.6" cy="-114" r="2" fill="#1d1a19"/>` + s("M-15-122.4l7-1.6M.4-128.4q4.4-3 8 .4", G, 2.6) + s("M-8.4-97.4q3-3 5.6-.6t5.6-1.6", R, 1.9), gruebelt: a(-10.2, -3.8, .4) + a(4.6, -3.8, .4) + s("M-17-122.6l9.4-1.4M.2-128.6q5.4-4.4 10.6-.4", G, 3) + s("M-8-97.4q3.4-2.6 6-.6t6-2.4", R, 2) }); }
-function professor({ x, y, gr = 160, haltung = "steht", gesicht, greift, greift2, spiegel = false, dreh = 0, um = [0, 0], mehr = {} }) {
-  const m = gr / 160, o = { ...(typeof haltung === "string" ? PROFFIGUR.HALTUNG[haltung] : haltung), ...mehr }; if (gesicht) o.gesicht = gesicht;
-  const arm = (ziel, sx) => { const r = dreh * Math.PI / 180, px = (ziel[0] - x) / m * (spiegel ? -1 : 1) - um[0], py = (ziel[1] - y) / m - um[1], qx = px * Math.cos(r) + py * Math.sin(r) + um[0], qy = -px * Math.sin(r) + py * Math.cos(r) + um[1], dx = qx - sx, dy = qy + 86, w = Math.atan2(-dx, dy) * 180 / Math.PI; return [w - 6, w + 6, Math.hypot(dx, dy) / 43.8]; };
-  if (greift) o.arm = arm(greift, -10); if (greift2) o.arm2 = arm(greift2, 12);
-  const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m}) rotate(${dreh} ${um[0]} ${um[1]})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(o); return g;
-}
-const saege = (x, y, w = 0, m = 1) => gruppe({ transform: `translate(${x} ${y}) rotate(${w}) scale(${m})` }, flaeche("M0-8L-56-2V3L-50 7L-44 3L-38 7L-32 4L-26 8L-20 5L-14 9L-8 6L0 10Z", "#c9d2da", { stroke: "#24221f", "stroke-width": 1.6, "stroke-linejoin": "round" }), flaeche("M-2-11H12Q20-10 20 2Q18 13 8 13H-2Z", "#a86b32", { stroke: "#24221f", "stroke-width": 1.8 }), el("ellipse", { cx: 9, cy: 1, rx: 4.5, ry: 5.5, fill: "#fff" }));
-  function denkblase({ x, y, b, h, kopf, op = 1 }, ...t) { const g = gruppe({ opacity: op }); gedankenblase(e => g.append(gruppe({ transform: "scale(.5)" }, e)), { x: 2 * x, y: 2 * y, b: 2 * b, h: 2 * h, kopf: kopf.map(v => 2 * v) }); g.append(...t); return g; }
-  const mix = (a, b, u) => a + (b - a) * u, blass = (op, ...t) => gruppe({ opacity: op }, ...t);
-  function buehne(svg) { svg.setAttribute("viewBox", "0 0 720 552"); const g = gruppe({ transform: `scale(${720 / 390})` }); svg.replaceChildren(g); return e => (g.append(e), e); }
-  const HOLZ = "#c08a4a", HR = "#6b4014", OR = "#e8730c", BL = 160, BR = 316, CM = .85, H = x => 194 + .218 * (x - BL), LAUB = ["#c2532d", "#f2b705", "#d6402b", "#d98324"];
-  const berg = () => gruppe({}, kasten(0, 0, 390, 300, "#cdeafc"), el("circle", { cx: 366, cy: 22, r: 13, fill: "#ffd23f" }), flaeche(`M0 ${H(0)}L390 ${H(390)}V300H0Z`, "#8cc36c"));
-  const blatt = (x, y, f, w = 0, m = 1) => flaeche("M-8 0q8-9 16 0q-8 9-16 0z", LAUB[f % 4], { stroke: "#7a3a0c", "stroke-width": .8, transform: `translate(${x} ${y}) rotate(${w}) scale(${m})` });
-  const haufen = () => gruppe({}, flaeche(`M10 ${H(10) + 4}Q18 136 52 130Q88 134 102 ${H(102) + 3}Q56 ${H(56) + 8} 10 ${H(10) + 4}Z`, "#d98324", { stroke: "#8a4a0c", "stroke-width": 1.6 }), ...[[34, 154, 0], [54, 142, 1], [72, 156, 0], [44, 166, 1], [84, 170, 2], [26, 170, 2], [62, 172, 1]].map(([x, y, f], i) => blatt(x, y, f, i * 40)));
-  const bein = (x, o, u) => kasten(x - 6, o, 12, u - o, HOLZ, { stroke: HR, "stroke-width": 2 }), brett = (l, r, dy = 0) => { const y0 = H(BL) - l * CM - 4 - dy, y1 = H(BR) - r * CM - 4 - dy, k = .12 * (y1 - y0), a = [BL - 19, y0 - k], b = [BR + 19, y1 + k]; return gruppe({}, linie(a, b, { stroke: HR, "stroke-width": 12 }), linie(a, b, { stroke: "#dba968", "stroke-width": 8 })); };
-  const tiefer = () => gruppe({}, linie([BL, H(BL)], [346, H(BL)], { stroke: D, "stroke-width": 2, "stroke-dasharray": "6 5" }), zug(`M340 ${H(BL)}V${H(BL) + 34}M334 ${H(BL)}h12M334 ${H(BL) + 34}h12`, "#b84a00", 4), schrift2(366, H(BL) + 9, "40", 19, "#b84a00"), schrift2(366, H(BL) + 27, "cm", 16, "#b84a00"));
-  const steht = (x, o = {}) => professor({ x, y: H(x) + 3, gr: 128, spiegel: true, ...o });
-  /* Er sitzt, Hüfte bei x, y, Füße nach links. w: Neigung */
-  const sitzt = (x, y, w, gesicht, arme = {}, b = 78) => { const m = 128 / 160; return professor({ x, y: y + 36 * m, gr: 128, dreh: w, um: [0, -36], gesicht, mehr: { bein1: [b, b - 26, b - 26, 1.15], bein2: [b + 7, b - 12, b - 12, 1.15], ...arme } }); };
-  const W = Math.atan2(H(BR) - 110 * CM - H(BL) + 30 * CM, BR - BL) * 180 / Math.PI, auf = x => H(BL) - 30 * CM - 11 + Math.tan(W * Math.PI / 180) * (x - BL);
-  return {
-    frage(svg, t) { // Die Bank soll am Hang gerade stehen. Wie lang müssen die Beine sein?
-      const add = buehne(svg), op = weich(t, 500, 250); add(berg()); add(haufen()); add(tiefer()); add(steht(128, { gesicht: "augenhoch", greift: [150, 122], greift2: [106, 122] })); add(kasten(76, 116, 119, 13, HOLZ, { stroke: HR, "stroke-width": 2 })); add(schrift2(258, 137, "Latte für beide Beine:", 16)); add(schrift2(258, 157, "140 cm", 19)); 
-      if (op) add(denkblase({ x: 160, y: 2, b: 206, h: 112, kopf: [142, 62], op }, flaeche("M196 66L332 92V96H196Z", "#8cc36c"), kasten(218, 42, 8, 30, HOLZ, { stroke: HR, "stroke-width": 1.4 }), kasten(302, 42, 8, 46, HOLZ, { stroke: HR, "stroke-width": 1.4 }), kasten(208, 34, 112, 8, "#dba968", { rx: 2, stroke: HR, "stroke-width": 1.4 }), schrift2(240, 59, "?", 25, LILA), schrift2(288, 63, "?", 25, LILA)));
-    },
-    saegen(svg, t) { // Er nimmt die Hälfte und rückt den Strich um 40 cm
-      const add = buehne(svg), u = weich(t, 1350, 750), X = 27, k = 2.4, S = mix(70, 30, u), cut = t > 3000 ? weich(t, 3000, 200) : 0, z = t > 2300 && t < 3000 ? 8 * Math.sin(t / 50) : 0, y = 132, sx = X + S * k; add(kasten(0, 0, 390, 300, "#cdeafc")); add(kasten(0, 226, 390, 80, "#8cc36c")); add(professor({ x: 322, y: 250, gr: 212, gesicht: t > 1350 ? "stolz" : "freundlich" }));
-      for (const q of [70, 330]) add(zug(`M${q} ${y + 16}L${q - 16} 236M${q} ${y + 16}L${q + 16} 236`, "#7a5a3a", 7)); add(kasten(X - 5 * cut, y, S * k, 28, HOLZ, { stroke: HR, "stroke-width": 2.5 })); add(kasten(sx + 5 * cut, y, (140 - S) * k, 28, HOLZ, { stroke: HR, "stroke-width": 2.5 })); if (u > 0) add(kasten(sx + 5 * cut, y + 2, 40 * k * u, 24, OR, { opacity: .85 })); if (u === 1) add(schrift2(X + 50 * k + 5 * cut, y + 15, "+ 40", 21, "#fff"));
-      add(zug(`M${sx} ${y - 12}V${y + 40}`, LILA, cut ? 0 : 4)); const l = u < 1 ? 70 : 30; if (!u || u === 1) for (const [x, n] of [[X + S * k / 2, l], [232, 140 - l]]) { add(kasten(x - 40, y + 38, 80, 30, "#fff", { rx: 8 })); add(schrift2(x, y + 54, n + " cm", 22)); } if (t > 2150 && !cut) add(saege(sx, y - 34 + z, -90, 1.3));
-    },
-    bauen(svg, t) { // Die Beine kommen an den Hang, das Brett darauf wird schief
-      const add = buehne(svg), a = weich(t, 100, 450), b = weich(t, 500, 450), c = weich(t, 1000, 350); add(berg()); add(haufen()); add(steht(116, { gesicht: t > 1350 ? "ratlos" : "stolz", greift: [138, 128] })); if (a) add(gruppe({ transform: `translate(${-22 * (1 - a)} ${-60 * (1 - a)})`, opacity: Math.min(1, a * 5) }, bein(BL, H(BL) - 30 * CM, H(BL) + 3))); if (b) add(gruppe({ transform: `translate(${-170 * (1 - b)} ${-20 * (1 - b) - 60 * Math.sin(b * Math.PI)})`, opacity: Math.min(1, b * 5) }, bein(BR, H(BR) - 110 * CM, H(BR) + 3))); if (c) add(blass(Math.min(1, c * 3), brett(30, 110, 60 * (1 - c)))); if (c === 1) { add(schrift2(BL + 38, H(BL) - 8, "30 cm", 18)); add(schrift2(BR + 40, H(BR) - 34, "110 cm", 18)); }
-    },
-    rutschen(svg, t) { // Er setzt sich und rutscht bergauf in den Laubhaufen
-      const add = buehne(svg), s = Math.max(0, Math.min(1, (t - 800) / 800)) ** 2, f = Math.max(0, Math.min(1, (t - 1600) / 380)), p = Math.max(0, Math.min(1, (t - 1980) / 800)); add(berg()); add(bein(BL, H(BL) - 30 * CM, H(BL) + 3)); add(bein(BR, H(BR) - 110 * CM, H(BR) + 3)); add(brett(30, 110)); if (f === 1) add(haufen());
-      const x = mix(286, 146, s); if (!f) add(sitzt(x, auf(x), W, t < 800 ? "stolz" : "erschrocken", t < 800 ? { arm: [50, 86] } : { arm: [80, 130], arm2: [-60, -120] })); else if (f < 1) add(sitzt(mix(146, 56, f), mix(auf(146), 152, f * f) - 16 * Math.sin(f * Math.PI), mix(W, 16, f), "erschrocken", { arm: [80, 130], arm2: [-60, -120] })); else { add(sitzt(56, 152, 16, "verlegen", { arm: [60, 40], arm2: [-70, -40] }, 96)); add(gruppe({}, flaeche(`M10 ${H(10) + 4}Q30 150 56 160Q90 156 102 ${H(102) + 3}Q56 ${H(56) + 8} 10 ${H(10) + 4}Z`, "#d98324", { stroke: "#8a4a0c", "stroke-width": 1.6 }))); add(blatt(58, 60, 2, -20, 1.3)); }
-      if (f < 1) add(haufen()); if (p > 0 && p < 1) [[-60, 120], [-30, 170], [6, 190], [44, 160], [78, 130], [100, 90], [-10, 120]].forEach(([dx, v], i) => add(blatt(56 + dx * p * 1.3, 140 - v * 4 * p * (1 - p) * .7 + 30 * p, i, p * 400 + i * 50, 1.2)));
-    },
-    schluss(svg, t = 9e3) { // Beide Beine nebeneinander: 40 cm wollte er, wie viel ist es wirklich?
-      const add = buehne(svg), k = 1.4, B = 234, a = weich(t, 150, 350), b = weich(t, 550, 350), c = weich(t, 1050, 250), y30 = B - 30 * k, y110 = B - 110 * k; add(kasten(0, 0, 390, 300, "#cdeafc")); add(kasten(0, B - 6, 390, 80, "#8cc36c")); add(professor({ x: 62, y: 250, gr: 164, spiegel: true, gesicht: "gruebelt" })); add(blatt(58, 88, 2, -20, 1.5)); add(blatt(84, 104, 1, 30, 1.2)); 
-      add(kasten(150, y30, 40, 30 * k, HOLZ, { stroke: HR, "stroke-width": 2.5 })); add(schrift2(170, B - 18, "30", 21)); add(kasten(232, y110, 40, 110 * k, HOLZ, { stroke: HR, "stroke-width": 2.5 })); add(schrift2(252, B - 18, "110", 21)); if (a) { add(blass(a, kasten(150, y30 - 40 * k, 40, 40 * k, OR, { stroke: "#8a3f00", "stroke-width": 2.5 }), schrift2(170, y30 - 20 * k, "40", 21, "#fff"), schrift2(170, y30 - 40 * k - 14, "gewollt", 17, "#8a3f00"))); }
-      if (b) add(blass(b, zug(`M194 ${y30}H296`, LILA, 2.5, { "stroke-dasharray": "5 5" }), zug(`M290 ${y30}V${y110}M282 ${y30}h16M282 ${y110}h16`, LILA, 4.5))); if (c) add(blass(c, schrift2(342, (y30 + y110) / 2 - 24, "wirklich", 17, LILA), schrift2(342, (y30 + y110) / 2 + 4, "? cm", 31, LILA)));
-    }
-  };
-})();
-async function szeneBank(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf; blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen will am Hang eine gerade Bank bauen. Rechts liegt der Boden 40 cm tiefer. Er teilt eine Latte von 140 cm in der Mitte und rückt den Strich dann um 40 cm. So werden die Beine 30 cm und 110 cm lang. Die Bank ist schief. Er setzt sich, rutscht den Hang hinauf und landet in einem Laubhaufen. Am Ende stehen beide Beine nebeneinander: 40 cm mehr sollten es sein, der wirkliche Unterschied hat ein Fragezeichen."></svg>'; const svg = ziel.firstChild;
-  if (ruhig) { bankfilm.schluss(svg); return fertig(); }
-  const lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const v = Math.min(Math.max(t - t0, 0), ms); f(v); v < ms && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  for (const [ms, bild] of [[3500, "frage"], [3500, "saegen"], [2300, "bauen"], [3100, "rutschen"], [2700, "schluss"]]) { await lauf(ms, t => bankfilm[bild](svg, t)); if (alt()) return; }
-  fertig();
-}
+/* ---------- Dackel mit Stiefeln ----------
+   Ein Dackel ist 82 breit und 42 hoch, Füße bei y = 0, er schaut nach links. stiefel: wie viele Pfoten einen tragen, von vorn gezählt. */
+const FELL = "#a35f2c", FELL2 = "#75421d", GELB = "#ffc814", BAENDER = ["#2f7fd0", "#2f9c57", "#7a4fc0", "#e2557d", "#e8730c", "#17a2a2", "#c2322a"], PFOTEN = [17, 30, 58, 71];
+const stiefelBild = x => `<path d="M${x - 3.6} -11.5H${x + 3.6}V0H${x - 6.5}Q${x - 8.5} -5.5 ${x - 3.6} -5.8Z" fill="${GELB}" stroke="#6b4a00" stroke-width="1.5" stroke-linejoin="round"/>`;
+const dackel = (add, x, y, k, band, stiefel = 0) => { const g = add(el("g", { transform: `translate(${x} ${y}) scale(${k})`, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+  g.innerHTML = `<path d="M74-22Q80-28 79-40" fill="none" stroke="${FELL}" stroke-width="4.5"/>` + PFOTEN.map((q, i) => `<path d="M${q}-14V-2.6" stroke="${i % 2 ? FELL2 : FELL}" stroke-width="5.4"/>`).join("")
+    + `<path d="M18-28Q46-31 70-28Q78-26 78-19Q77-11 69-11H23Q14-12 14-20Z" fill="${FELL}"/><path d="M-3-31Q-1-36 8-37Q12-46 22-44Q30-41 28-30Q26-20 17-21Q11-25 2-25Q-3-26-3-31Z" fill="${FELL}"/><path d="M19-43Q30-41 30-28Q28-18 22-21Q17-30 19-43Z" fill="${FELL2}"/><circle cx="-.6" cy="-32.6" r="3" fill="#1d1a19"/><circle cx="12" cy="-37" r="3.3" fill="#fff" stroke="#5b3414" stroke-width=".8"/><circle cx="11.3" cy="-36.6" r="1.7" fill="#1d1a19"/><path d="M4-26.6Q8-26 11-28" fill="none" stroke="#5b3414" stroke-width="1.3"/><path d="M19-20.5Q25-16 26-11.5" fill="none" stroke="${band}" stroke-width="4.5"/>`
+    + PFOTEN.slice(0, stiefel).map(stiefelBild).join(""); return g; };
+const wetter = (add, h, boden) => { add(el("rect", { width: 720, height: h, fill: "#d5e3ea" })); add(el("path", { d: `M0 ${boden - 40}Q60 ${boden - 66} 120 ${boden - 44}T240 ${boden - 44}T360 ${boden - 44}T480 ${boden - 44}T600 ${boden - 44}T720 ${boden - 44}V${boden}H0Z`, fill: "#6ea46a" })); add(el("rect", { y: boden - 6, width: 720, height: h - boden + 6, fill: "#9fcb86" }));
+  for (let i = 0; i < 34; i++) { const x = (i * 97 + 20) % 720, y = (i * 61) % (boden - 60); add(linie([x, y], [x - 6, y + 20], { stroke: "#7fa6bd", "stroke-width": 2.5 })); } };
+const steher = (add, x, y, k, haltung) => { if (!profAn) return; const g = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${y}) scale(${-k} ${k})` })); g.innerHTML = profBild(haltung); };
+const tafelText = (add, x, y, b, zeilen, px = 34) => { const h = zeilen.length * (px + 10) + 18; add(el("rect", { x: x - 8, y: y + h, width: 16, height: 60, fill: "#8a5a2a", stroke: "#5b3a10", "stroke-width": 2 })); add(el("rect", { x: x - b / 2, y, width: b, height: h, rx: 8, fill: "#fff8e6", stroke: "#5b3a10", "stroke-width": 4 })); zeilen.forEach((t, i) => add(gross([x, y + 14 + px / 2 + i * (px + 10)], t, "", "middle", px))); };
 
-/* ---------- 1 Die Bank ---------- */
-const bank = f => { hang($("b1"), { ...LIEGT, frage: f }); $("b1").setAttribute("aria-label", `Die Bank am Hang ist schief, der Professor sitzt in einem Haufen Blätter. Oben liegen beide Beine nebeneinander: links 30 cm, rechts 110 cm. Der Unterschied ist ${f === "?" ? "gesucht" : f}.`); };
-bank("?");
-aufgabe($("a-bank"), { frage: "Um wie viel cm ist sein rechtes Bein länger als sein linkes?", einheit: "cm", wert: 80, tol: .4, dann: () => bank("80 cm"),
-  ok: "110 − 30 = 80. Er hat die Latte halbiert: 70 und 70. Dann hat er den Strich um 40 cm verschoben. Links fehlen dadurch 40, rechts kommen 40 dazu. Das macht 80 cm Unterschied, also doppelt so viel wie gewollt. Wie lang die Beine wirklich sein müssen, rechnest du am Ende aus.",
-  fehler: [{ wert: 40, text: "40 cm Unterschied wollte er haben. Miss an den Beinen, die er wirklich gesägt hat: 30 cm und 110 cm." }, { wert: 140, text: "140 cm sind beide Beine zusammen. Gesucht ist der Unterschied." }, { wert: 110, text: "110 cm ist das ganze rechte Bein. Wie viel davon steht über das linke hinaus?" }],
-  sonst: "Vergleich die beiden Beine im Bild. Wie weit steht das rechte über?", hilfen: ["Das linke Bein ist 30 cm lang, das rechte 110 cm.", "Den Unterschied bekommst du mit minus: 110 − 30.", "110 − 30 = 80."] });
-beimZeigen["bank-1"] = einmal(filmBuehne($("bank-1"), szeneBank));
+/* ---------- 1 Vier Hunde ---------- */
+const FILMTEXT = "Es regnet. Vier Dackel stehen auf einer Mauer, und Professor Daumen will ihnen Stiefel anziehen. Auf einem Schild steht: 4-mal so viele Stiefel wie Hunde. Er denkt es andersherum, 4-mal so viele Hunde wie Stiefel, und holt nur einen Stiefel. Den zieht er dem ersten Dackel an. Die anderen drei warten. Er steckt den Stiefel auf die nächste Pfote um und dann weiter zum zweiten Dackel. Der erste schaut auf seine nasse Pfote. Eine Karte zeigt: „1 Stiefel“ ist falsch, denn jeder Hund braucht 4 Stiefel. Am Ende trägt der zweite Dackel den einen Stiefel, und der Professor überlegt neu.";
+let alleHaben = false;
+const hunde = () => { const add = leer($("b1"), 430, true); wetter(add, 430, 300); tafelText(add, 440, 22, 470, ["4-mal so viele Stiefel", "wie Hunde"], 38); steher(add, 82, 372, 1.55, ["steht", { gesicht: alleHaben ? "stolz" : "verlegen" }]);
+  for (let i = 0; i < 4; i++) dackel(add, 176 + i * 137, 372, 1.5, BAENDER[i], alleHaben ? 4 : i === 1 ? 1 : 0);
+  if (alleHaben) for (let i = 0; i < 4; i++) add(gross([242 + i * 137, 404], "4", "t-gross", "middle", 38));
+  $("b1").setAttribute("aria-label", "Ein Schild: 4-mal so viele Stiefel wie Hunde. Daneben stehen vier Dackel im Regen. " + (alleHaben ? "Jeder trägt jetzt 4 Stiefel." : "Nur der zweite Dackel trägt einen Stiefel, an einer Pfote.")); };
+hunde();
+const PROBE = "Prüf an einem Hund: 1 Hund hat 4 Pfoten. Er braucht 4 Stiefel.";
+nacheinander($("a-hunde"), [
+  { frage: "Es sind 4-mal so viele Stiefel wie Hunde. Wie viele Stiefel sind es für 4 Hunde?", wert: 16, nach: () => { alleHaben = true; hunde(); }, ok: "4 · 4 = 16. Jeder Hund hat 4 Pfoten, also gehören zu jedem Hund 4 Stiefel. Es gibt mehr Stiefel als Hunde.",
+    fehler: [{ wert: 1, text: `Das hat der Professor auch gedacht. Dann gäbe es 4-mal so viele Hunde wie Stiefel. ${PROBE}` }, { wert: 8, text: `Du hast 4 + 4 gerechnet. „4-mal so viele“ heißt aber mal 4, nicht plus 4. ${PROBE}` }, { wert: 4, text: `So viele Stiefel braucht schon ein einziger Hund. Es sind 4 Hunde.` }, { wert: 15, text: "Einen Stiefel hat der zweite Hund schon. Gefragt sind aber alle Stiefel für die 4 Hunde." }],
+    sonst: PROBE + " Und 4 Hunde?", hilfen: ["1 Hund braucht 4 Stiefel.", "Rechne für jeden Hund 4 Stiefel: 4 + 4 + 4 + 4.", "4 · 4 = 16."] },
+  { frage: "Und wie viele Stiefel sind es für 10 Hunde?", wert: 40, ok: "4 · 10 = 40. Zähl die Hunde, dann nimm mal 4. Das geht mit jeder Zahl von Hunden. Wie du so etwas mit x aufschreibst, lernst du gleich.",
+    fehler: [{ wert: 2.5, text: `Du hast 10 : 4 gerechnet. Dann gäbe es weniger Stiefel als Hunde. ${PROBE}` }, { wert: 14, text: `Du hast 10 + 4 gerechnet. „4-mal so viele“ heißt aber mal 4, nicht plus 4. ${PROBE}` }, { wert: 20, text: "Dann hätte jeder Hund nur 2 Stiefel. Er hat aber 4 Pfoten." }, { wert: 16, text: "16 Stiefel waren es für 4 Hunde. Jetzt sind es 10 Hunde." }, { wert: 26, text: "Du hast 16 + 10 gerechnet. Fang neu an: Jeder von den 10 Hunden braucht 4 Stiefel." }],
+    sonst: "Jeder Hund braucht 4 Stiefel. Jetzt sind es 10 Hunde.", hilfen: ["1 Hund braucht 4 Stiefel.", "10 Hunde brauchen 10-mal so viele: 4 · 10.", "4 · 10 = 40."] }]);
+beimZeigen["hunde-1"] = einmal(filmBuehne($("hunde-1"), szeneFilm("textaufgaben-1", FILMTEXT)));
 
 /* ---------- 2 Wörter ---------- */
 const helm = w => angaben($("n1"), [{ bild: "helm", t: "Fahrradhelm", w }, { bild: "schloss", t: "Schloss", w: "15 €" }], ["zusammen", "52 €"]);
@@ -525,39 +452,34 @@ aufgabe($("a-erwisch"), { frage: "Was kostet die Dose Lack?", einheit: "€", we
   fehler: [{ wert: 20, text: "20 € kostet die Säge. Gefragt ist der Lack." }, { wert: 17.5, text: "Du hast 35 halbiert. Dann würden beide gleich viel kosten." }, { wert: 12.5, text: "Du hast erst halbiert und dann 5 abgezogen. Prüf: Die Säge würde 17,50 € kosten, zusammen wären das nur 30 €." }, { wert: 30, text: "Du hast 35 − 5 gerechnet. In den 35 € steckt aber auch die Säge." }, { wert: 40, text: "2x = 40 stimmt. Jetzt fehlt noch das Teilen, und dann der Lack." }],
   sonst: "Nimm den Preis der Säge als x. Der Lack kostet dann x − 5.", hilfen: ["x ist der Preis der Säge in Euro. Der Lack kostet x − 5.", "Zusammen: x + x − 5 = 35. Also 2x − 5 = 35.", "Auf beiden Seiten 5 dazu: 2x = 40. Also x = 20, das ist die Säge.", "Der Lack kostet 20 − 5 = 15."] });
 
-const neuBank = m => { hang($("sz"), { beine: [50, 90], brett: 1, prof: { x: 118, y: HANG(118), spiegel: -1 }, masse: m, haufen: false }); $("sz").setAttribute("aria-label", `Die Bank am Hang steht gerade. Linkes Bein: ${m[0]}. Rechtes Bein: ${m[1]}.`.replaceAll("?", "gesucht")); };
-/* Vor der Lösung ist die Länge offen: Das Bein verblasst nach oben. Bekannte Beine sind im Maßstab der Latte. */
-const planBank = links => { hang($("sz"), { latte: 1, beine: [50, 90], brett: null, prof: { x: 118, y: HANG(118), spiegel: -1 }, tiefer: true, haufen: false }); const add = e => $("sz").append(e);
-  for (const [x, cm] of [[BL, links], [BR, 0]]) { const u = HANG(x);
-    if (cm) { add(el("rect", { x: x - 9, y: u - cm * CM, width: 18, height: cm * CM, fill: "#c08a4a", stroke: "#6b4014", "stroke-width": 3 })); add(gross([x + 4, u - cm * CM - 26], `${cm} cm`, "", "start", 36)); continue; }
-    for (let k = 0; k < 6; k++) add(el("rect", { x: x - 9, y: u - 12 - k * 12, width: 18, height: 8, fill: "#6b4014", opacity: .85 - k * .14 })); add(gross([x, u - 98], "?", "t-z", "middle", 44)); }
-  $("sz").setAttribute("aria-label", `Der Professor steht am Hang. Rechts liegt der Boden 40 cm tiefer. Die Latte ist 140 cm lang. Linkes Bein: ${links ? links + " cm" : "gesucht"}. Rechtes Bein: gesucht.`); };
-planBank(0);
-async function sitzt() {
-  const svg = $("sz"), M = ["50 cm", "90 cm"], B = o => hang(svg, { beine: [50, 90], masse: M, haufen: false, ...o }), sag = t => { $("blase-ende").textContent = t; $("blase-ende").hidden = false; }, sitz = { sitzt: true, x: 440, y: 263, w: 0 };
-  $("ende-titel").textContent = "Geschafft. Das x steckt in dem, was du nicht weißt."; $("ende-rest").hidden = false; svg.setAttribute("aria-label", "Die Bank steht gerade, linkes Bein 50 cm, rechtes Bein 90 cm. Der Professor sitzt darauf. Sein Apfel rollt den Hang hinunter.");
-  const ende = "„Die Bank ist gerade. Der Boden nicht.“"; svg.closest(".rahmen").classList.add("klebt");
-  if (ruhig) { B({ prof: sitz, apfel: [660, 40] }); return sag(ende); }
-  const saegt = { latte: 1, brett: null, masse: false, prof: { x: 118, y: HANG(118), spiegel: -1 } }; // dieselbe Latte wird zu den zwei Beinen
-  await verlauf(400, u => B({ ...saegt, schnitt: Math.max(u, .01) })); await warte(1000); await verlauf(900, u => B({ ...saegt, schnitt: 1, flug: weich(u, 0, 1) })); neuBank(M); await warte(900);
-  await verlauf(1400, u => { const x = 118 + 322 * u; B({ prof: { x, y: HANG(x), spiegel: -1, gang: u * 19 } }); });
-  const hand = [362, 180], lege = 214; B({ prof: sitz, apfel: [hand[0], 0, hand[1]] }); sag("„Ich rutsche nicht!“"); await warte(1500);
-  sag("„Den Apfel lege ich kurz auf den Boden.“"); await verlauf(700, u => B({ prof: sitz, apfel: [hand[0] + (lege - hand[0]) * u, -90 * u, hand[1] + (HANG(lege) - hand[1]) * u * u] })); await warte(500);
-  await verlauf(2000, u => { const x = lege + 540 * u * u; B({ prof: sitz, apfel: [x, (x - lege) * 4.4 - 90] }); }); await warte(300); sag(ende);
-}
+/* ---------- Neue Hunde ----------
+   Hunde und Stiefel sind zusammen 15. Beide Zahlen bleiben zu, bis sie gerechnet sind. */
+let neue = 0; // 0: beides gesucht, 1: die Hunde sind da, 2: alle haben Stiefel
+const tor = () => { const svg = $("sz"), add = leer(svg, 470, true);
+  if (neue === 2) { wetter(add, 470, 190); for (let i = 0; i < 4; i++) dackel(add, 172 + i * 137, 256, 1.45, BAENDER[i], 4); for (let i = 0; i < 3; i++) dackel(add, 226 + i * 158, 408, 1.75, BAENDER[4 + i], 4); add(el("ellipse", { cx: 84, cy: 414, rx: 78, ry: 17, fill: "#7fb4d6" })); steher(add, 84, 416, 1.6, ["steht", { gesicht: "verlegen" }]);
+    return svg.setAttribute("aria-label", "Alle sieben Dackel tragen an jeder Pfote einen Stiefel: hinten die vier vom Anfang, vorn die drei neuen. Der Professor steht mit seinen Schuhen in einer Pfütze."); }
+  wetter(add, 470, 250); tafelText(add, 440, 14, 526, ["4-mal so viele Stiefel wie Hunde", "Hunde + Stiefel = 15"], 30); steher(add, 82, 384, 1.55, ["steht", { gesicht: neue ? "stolz" : "verlegen" }]);
+  if (neue) for (let i = 0; i < 3; i++) dackel(add, 172 + i * 112, 384, 1.25, BAENDER[4 + i]);
+  else { add(el("rect", { x: 178, y: 210, width: 300, height: 176, fill: "#b9824a", stroke: "#5b3a10", "stroke-width": 4 })); for (const q of [238, 298, 358, 418]) add(linie([q, 213], [q, 383], { stroke: "#5b3a10", "stroke-width": 3 })); add(el("circle", { cx: 328, cy: 300, r: 42, fill: "#fff8e6" })); add(gross([328, 302], "?", "t-z", "middle", 56)); }
+  add(el("path", { d: "M530 262H694L682 386H542Z", fill: "#d9b27a", stroke: "#5b3a10", "stroke-width": 4, "stroke-linejoin": "round" })); add(el("circle", { cx: 612, cy: 326, r: 38, fill: "#fff8e6" })); add(gross([612, 328], "?", "t-z", "middle", 52)); for (const [q, w] of [[556, -20], [586, 6], [616, -12], [646, 10], [672, -4], [570, 14], [602, -8], [632, 12], [660, -16]]) add(el("g", { transform: `translate(${q} 264) rotate(${w}) scale(2.4)` })).innerHTML = stiefelBild(0);
+  add(gross([328, 424], neue ? "3 neue Hunde" : "neue Hunde", "", "middle", 34)); add(gross([612, 424], "Stiefel", "", "middle", 34));
+  svg.setAttribute("aria-label", "Ein Schild: 4-mal so viele Stiefel wie Hunde. Hunde plus Stiefel gleich 15. " + (neue ? "Drei neue Dackel stehen im Regen, noch ohne Stiefel." : "Die neuen Hunde sind hinter einem Tor, ihre Zahl ist gesucht.") + " Daneben steht eine Kiste mit Stiefeln, ihre Zahl ist gesucht."); };
+tor();
+function fertigeHunde() { neue = 2; $("ende-titel").textContent = "Geschafft. Alle Hunde haben trockene Pfoten."; $("ende-rest").hidden = false; $("sz").closest(".rahmen").classList.add("klebt"); tor(); $("blase-ende").textContent = "„Alle haben Stiefel. Nur an meine Füße hat keiner gedacht.“"; $("blase-ende").hidden = !profAn; }
 nacheinander($("a-ende"), [
-  { frage: "Wie lang muss das linke Bein sein?", einheit: "cm", wert: 50, tol: .4, ok: "x ist die Länge vom linken Bein in cm, das rechte ist x + 40. Aus x + x + 40 = 140 wird 2x = 100, also x = 50.", nach: () => planBank(50),
-    fehler: [{ wert: 90, text: "90 cm ist das rechte Bein. Gefragt ist zuerst das linke." }, { wert: 30, text: "30 cm hatte der Professor gesägt. Damit war der Unterschied 80 cm statt 40 cm." }, { wert: 70, text: "70 cm ist die Hälfte. Dann wären beide Beine gleich lang." }, { wert: 100, text: "2x = 100 stimmt. Jetzt fehlt noch das Teilen." }],
-    sonst: "Fang mit dem Satz an: x ist die Länge vom linken Bein in cm. Wie lang ist dann das rechte?", hilfen: ["x ist die Länge vom linken Bein in cm. Das rechte ist 40 cm länger: x + 40.", "Beide zusammen sind die ganze Latte: x + x + 40 = 140.", "2x + 40 = 140. Auf beiden Seiten 40 weg: 2x = 100.", "Beide Seiten durch 2: x = 50."] },
-  { frage: "Wie lang muss das rechte Bein sein?", einheit: "cm", wert: 90, tol: .4, ok: "50 + 40 = 90. Probe am Text: Das rechte Bein ist 40 cm länger, und 50 + 90 = 140. Die ganze Latte ist verbraucht.", nach: sitzt,
-    fehler: [{ wert: 110, text: "110 cm hatte der Professor gesägt. Rechne mit dem linken Bein von 50 cm." }, { wert: 40, text: "40 cm ist es länger. Wie lang ist es dann?" }, { wert: 100, text: "50 + 40 ist weniger als 100." }], sonst: "Das rechte Bein ist 40 cm länger als das linke.", hilfen: ["Das linke Bein ist 50 cm lang.", "50 + 40 = 90."] }]);
+  { frage: "Wie viele neue Hunde sind es?", wert: 3, ok: "x ist die Anzahl der neuen Hunde. Dann sind es 4x Stiefel. Zusammen: x + 4x = 15. Also 5x = 15 und x = 3.", nach: () => { neue = 1; tor(); },
+    fehler: [{ wert: 12, text: "12 ist die Anzahl der Stiefel. Gefragt sind zuerst die Hunde." }, { wert: 3.75, text: "Du hast 15 : 4 gerechnet. In der 15 stecken aber auch die Hunde: x + 4x." }, { wert: 60, text: "Du hast 15 · 4 gerechnet. 15 sind aber Hunde und Stiefel zusammen." }, { wert: 11, text: "Du hast 15 − 4 gerechnet. „4-mal so viele“ heißt mal 4: Zu x Hunden gehören 4x Stiefel." }, { wert: 5, text: "x + 4x sind 5x, das stimmt. Jetzt fehlt noch das Teilen: 5x = 15." }, { wert: 7.5, text: "Du hast 15 halbiert. Dann gäbe es gleich viele Hunde und Stiefel." }],
+    sonst: "Fang mit dem Satz an: x ist die Anzahl der neuen Hunde. Wie viele Stiefel sind es dann?", hilfen: ["x ist die Anzahl der neuen Hunde. Zu jedem Hund gehören 4 Stiefel, also sind es 4x Stiefel.", "Hunde und Stiefel zusammen: x + 4x = 15.", "x + 4x sind 5x. Also 5x = 15.", "Beide Seiten durch 5: x = 3."] },
+  { frage: "Wie viele Stiefel sind in der Kiste?", wert: 12, ok: "4 · 3 = 12. Probe am Text: 12 Stiefel sind 4-mal so viele wie 3 Hunde, und 3 + 12 = 15.", nach: fertigeHunde,
+    fehler: [{ wert: 3, text: "3 ist die Anzahl der Hunde. Gefragt sind jetzt die Stiefel." }, { wert: 15, text: "15 sind Hunde und Stiefel zusammen. Zieh die Hunde ab." }, { wert: 7, text: "Du hast 3 + 4 gerechnet. „4-mal so viele“ heißt mal 4." }], sonst: "Es sind 4-mal so viele Stiefel wie Hunde. Es sind 3 Hunde.", hilfen: ["Es sind 3 neue Hunde.", "4-mal so viele Stiefel: 4 · 3 = 12."] }]);
+$("prof-aus").addEventListener("click", () => setTimeout(() => { hunde(); tor(); if (neue === 2) $("blase-ende").hidden = !profAn; }));
 
 /* Gleichungen brechen nicht mitten in der Zeile um */
-const fest = wo => { const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { const n = t.data.replace(/ ([+−·:=]) (?=[\dxy?(])/g, "\u00a0$1\u00a0").replace(/(\d|x) (?=€|✓|cm|km|m\b)/g, "$1\u00a0"); if (n !== t.data) t.data = n; } };
+const fest = wo => { const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { const n = t.data.replace(/ ([+−·:=]) (?=[\dxy?(])/g, "\u00a0$1\u00a0").replace(/(\d|x) (?=€|✓|cm|km|m\b)/g, "$1\u00a0").replace(/(\d)-(?=mal\b)/g, "$1\u2011"); if (n !== t.data) t.data = n; } };
 new MutationObserver(l => l.forEach(m => m.target.closest?.("svg") || fest(m.target))).observe(document.querySelector("main"), { childList: true, subtree: true });
 fest(document.querySelector("main"));
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
-nachAntwort("a-bank", { satz: "„80 cm Unterschied. Zum Rutschen ist die Bank sehr gut.“" });
+nachAntwort("a-hunde", { gesicht: "verlegen", satz: "„40 Stiefel? Ich hatte an einen gedacht.“" });
 nachHilfe("a-alter", { seite: "links" });
 nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„Bei mir war 5 gleich 35. Die Kasse wollte das nicht glauben.“" });
 starten();

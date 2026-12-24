@@ -79,13 +79,45 @@ function starten() {
 /* ---------- Aufgaben ---------- */
 /* Tausender: „12 000“, „12.000“ und „1.250.000“ sind ganze Zahlen, „0.125“ und „1.5“ Kommazahlen. „1.234“ kann beides heißen: Dann ist lies() NaN, und zweideutig() fragt nach. */
 const zweideutig = t => { const m = t.trim().match(/^([^\d.,/]*)([1-9]\d{0,2})\.(\d{3})(?![\d.,/])/); if (!m || m[3] === "000") return ""; const v = /[−–-]\s*$/.test(m[1]) ? "−" : ""; return `Meinst du ${v}${m[2]}${m[3]} oder ${v}${m[2]},${m[3]}? Schreib die Zahl ohne Punkt.`; };
+const euroHinten = t => t.replace(/^\s*€\s*(\d[\d.,\s]*)$/, "$1 €");
 const lies = t => {
-  let s = t.trim().replace(/^[a-z]\s*=\s*/i, "").replace(/\s*[a-zäöüß°²³%€]+\.?$/i, "").replace(/^[−–-]\s*/, "-").replace(/^\+\s*/, "");
+  let s = euroHinten(t).trim().replace(/^[a-z]\s*=\s*/i, "").replace(/(m|meter)\s*\^?[23]$/i, "$1").replace(/\s+\d+stel$/i, "").replace(/\s*[.-]?\s*[a-zäöüß°%‰€][a-zäöüß°²³%‰€/.\s-]*$/i, "").replace(/^[−–-]\s*/, "-").replace(/^\+\s*/, ""); // die Einheit fällt weg, ob sie stimmt, prüft einheitSatz(). „10²“ ist keine fertige Zahl
   if (/^-?[1-9]\d{0,2}(\s\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\s/g, "");
   else if (/^-?[1-9]\d{0,2}(\.000|(\.\d{3}){2,}|(\.\d{3})+(?=,))(,\d+)?$/.test(s)) s = s.replace(/\./g, "");
   else if (/^-?[1-9]\d{0,2}\.\d{3}$/.test(s)) return NaN;
   s = s.replace(",", "."); const b = s.match(/^(-?\d+)\s*\/\s*([1-9]\d*)$/); return b ? b[1] / b[2] : /^-?\d+(\.\d+)?$/.test(s) ? +s : NaN;
 };
+/* Einheiten: jede Zeile eine Größe mit allen Schreibweisen, klein geschrieben. 1 dm³ ist 1 Liter, 1 cm³ ist 1 ml. */
+const EINHEITEN = ["mm millimeter", "cm zentimeter", "dm dezimeter", "m meter metern", "km kilometer kilometern", "mm² millimeter²", "cm² zentimeter²", "dm² dezimeter²", "m² meter² qm", "km² kilometer² qkm", "ha hektar", "mm³ millimeter³", "cm³ zentimeter³ ml milliliter", "dm³ dezimeter³ l liter litern ltr", "m³ meter³ cbm", "cl zentiliter", "hl hektoliter",
+  "mg milligramm", "g gramm gr", "kg kilo kilos kilogramm", "t tonne tonnen", "s sek sekunde sekunden", "min minute minuten", "h std stunde stunden", "tag tage tagen d", "woche wochen", "monat monate monaten", "jahr jahre jahren", "€ euro euros eur", "ct cent cents", "% prozent", "‰ promille", "prozentpunkt prozentpunkte prozentpunkten", "° grad °c c celsius", "km/h kmh km/std km/stunde", "m/s m/sek m/sekunde", "mb megabyte", "gb gigabyte", "w watt", "kw kilowatt", "kwh kilowattstunde kilowattstunden"].map(z => z.split(" "));
+const einheitArt = u => {
+  u = u.toLowerCase().replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim().replace(/^-/, "").replace(/\s*\/\s*/g, "/").replace(/m\s*\^?2\b/, "m²").replace(/m\s*\^?3\b/, "m³").replace(/ (pro|in der|je) (?=(h|s|std|stunde|sek|sekunde)\b)/, "/");
+  if (/quadrat/.test(u)) u = u.replace(/[\s-]*quadrat[\s-]*/, "") + "²"; if (/kubik/.test(u)) u = u.replace(/[\s-]*kubik[\s-]*/, "") + "³";
+  const such = w => EINHEITEN.findIndex(z => z.includes(w.replace(/\.$/, ""))); return such(u) >= 0 || /\/| (pro|je) /.test(u) ? such(u) : such(u.split(" ")[0]);
+};
+const NENNEN = { "€": "Euro", "%": "Prozent", "‰": "Promille", "°": "Grad", "°C": "Grad" };
+/* Passt das, was hinter der Zahl steht, nicht zur Frage, kommt ein Satz statt der Wertung, sonst "". Unbekannte Wörter („5 Kinder“) und Zahlen ohne Einheit gelten immer. zahl: Hier ist nur eine Zahl gefragt, kein Term. */
+function einheitSatz(t, einheit = "", { frage = "", nurZahl = false } = {}) {
+  t = euroHinten(t).trim(); if (/^[^a-zäöü]*\d\s*(\^\s*\d*|[²³])/i.test(t)) return `Schreib das Ergebnis nur als Zahl, ohne ${/\^/.test(t) ? "^" : "das kleine " + t.match(/[²³]/)[0]}.`;
+  const m = t.replace(/m\s*\^?2\.?$/i, "m²").replace(/m\s*\^?3\.?$/i, "m³").match(/^(?:[a-z]\s*=\s*)?[≈~+−–-]?\s*\d[\d.,/\s]*?\s*-?\s*([a-zäöüß°%‰€][a-zäöüß°²³%‰€/.\s-]*)$/i); if (!m) return "";
+  const u = m[1].trim().replace(/\.$/, ""), soll = einheit.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim(), mal = /^-?mal\b/i.test(soll);
+  if (/^[xyz][²³]?$/i.test(u)) return !nurZahl || mal || /^[xyz]\b/i.test(soll) || /viele?\s+[xyz]\b/i.test(frage.replace(/<[^>]*>/g, "")) ? "" : `Gefragt ist nur die Zahl. Schreib sie ohne ${u}.`;
+  if (/^(tausend|tsd|mio|million|millionen|mrd|milliarde|milliarden)\b/i.test(u)) return !soll || /tausend|milli[oa]/i.test(soll) ? "" : "Schreib die Zahl bitte ganz mit Ziffern, also mit allen Nullen.";
+  const wort = soll.split(" ").at(-1), da = einheitArt(u); let g = einheitArt(soll), name = soll; if (g < 0 && einheitArt(wort) >= 0) { g = einheitArt(wort); name = wort; }
+  if (da < 0 || !soll || g === da || /^(LE|FE|VE|Kästchen|Einheiten)$/.test(wort) || soll === "Uhr" && da === einheitArt("h") || soll === "Tage" && u === "T") return "";
+  const du = `Du hast ${NENNEN[u] || u} geschrieben.`; if (mal) return `Gefragt ist nur die Zahl vor „mal“. ${du}`;
+  if (g < 0 && !/^[a-zäöüß][a-zäöüß\s-]{2,}$/i.test(soll)) return ""; name = NENNEN[name] || name;
+  return `Gefragt sind ${name}. ${du} Schreib die Antwort in ${name}.`.replace(/ Schreib die Antwort in [^.]*\.$/, g < 0 ? "" : "$&");
+}
+/* Eigene Felder der Lektionen (ohne aufgabe()): Die Einheit steht hinter dem Feld oder in seinem Namen. */
+document.addEventListener("submit", e => {
+  const f = e.target; if (f._aufgabe || f.matches(".term, .ungl") || f.closest(".geloest")) return; const aus = f.querySelector(".antwort") || f.parentNode.querySelector(".antwort"); if (!aus) return;
+  for (const i of f.querySelectorAll("input[type=text]")) {
+    if (i.readOnly || i.matches(".term") || /term|ungleichung/i.test(i.getAttribute("aria-label") || "")) continue; const n = i.nextSibling, name = (i.getAttribute("aria-label") || "").match(/ in (\S+)$/)?.[1];
+    const s = einheitSatz(i.value, name || (n && (n.nodeType === 3 || n.nodeName === "SPAN") && einheitArt(n.textContent) >= 0 ? n.textContent : "")); if (!s) continue;
+    e.preventDefault(); e.stopImmediatePropagation(); aus.hidden = false; aus.className = "antwort hinweis runden"; aus.innerHTML = `<p>${s}</p>`; inSicht(aus); i.focus({ preventScroll: true }); return i.select();
+  }
+}, true);
 const nahe = (a, b, tol) => Math.abs(a - b) <= tol + 1e-9;
 
 /* Gilt eine Antwort nur dank der Toleranz, sagt ein kurzer Satz, wie es genauer heißt. Im Zweifel kommt kein Satz.
@@ -148,17 +180,21 @@ function aufgabe(ziel, { frage, einheit = "m", wert, auch = wert, tol = .05, ok,
   const zeig = (html, art) => { aus.className = "antwort " + art; aus.innerHTML = html; inSicht(aus); };
   const hilfeText = () => hilfen.slice(0, stufe).map(t => `<p>${t}</p>`).join("");
   h.onclick = () => { stufe = Math.min(stufe + 1, hilfen.length); zeig(hilfeText(), "hinweis"); if (stufe === hilfen.length) h.hidden = true; else h.lastChild.textContent = "Noch ein Schritt"; };
+  box.querySelector("form")._aufgabe = true;
   box.querySelector("form").onsubmit = e => {
     e.preventDefault(); if (zu) return;
-    const n = lies(feld.value);
+    const n = lies(feld.value), falsche = einheitSatz(feld.value, einheit, { frage, nurZahl: true });
+    if (falsche && !(nahe(n, auch, tolAuch) && !nahe(n, wert, Math.max(tol, .006)))) { zeig(`<p>${falsche}</p>`, "hinweis runden"); return feld.select(); } // kein Fehlversuch. Passt die Zahl schon zum nächsten Schritt, gilt dessen Einheit
     if (isNaN(n) && zweideutig(feld.value)) { zeig(`<p>${zweideutig(feld.value)}</p>`, "hinweis runden"); return feld.select(); } // kein Fehlversuch
     if (isNaN(n)) return zeig(`<p>Tipp bitte eine Zahl ein, zum Beispiel ${nahe(7.5, wert, tol) || nahe(7.5, auch, tolAuch) ? "12,5" : "7,5"}.</p>`, "hinweis");
-    const eng = enger?.(n);
+    const eng = enger?.(n), kommazahl = einheit === "%" && nahe(100 * auch, wert, .011) && nahe(n, auch, tolAuch) && !nahe(n, wert, tol); // 0,25 statt 25 % gilt, 0,25 % nicht
+    if (kommazahl && /%|prozent/i.test(feld.value)) { zeig(`<p>${feld.value.replace(/[^\d,.]/g, "").replace(".", ",")} ist die Kommazahl. Für Prozent nimmst du sie noch mal 100.</p>`, "hinweis runden"); return feld.select(); }
     if (nahe(n, wert, eng ?? tol) || nahe(n, auch, eng ?? tolAuch)) {
       zu = true; feld.readOnly = true; box.classList.add("geloest");
       box.querySelector(".haupt").hidden = true; h.hidden = true;
       zeig(`<p><strong>Richtig.</strong> ${ok}</p>`, "ok"); if (!offen) geloest(ziel, aus);
       let satz = ""; try { satz = genauerSatz(feld.value, n, { frage, ok, wert, auch, tol, tolAuch, stellen, alsText, umfeld: umfeld() }) || nochRunden(feld.value, n, { frage, ok, hilfen, wert, auch, stellen, alsText }, true); } catch { } // der Zusatz darf eine richtige Antwort nie aufhalten
+      if (kommazahl) satz = `${String(n).replace(".", ",")} ist die Kommazahl. In Prozent sind das ${String(+(+wert).toFixed(2)).replace(".", ",")} %.`;
       const html = satz && `<div class="genauer">${satz}</div>`;
       if (html) { aus.insertAdjacentHTML("beforeend", html); ziel._notiz = html.replace(">", ">Zum Schritt davor: "); } dann && dann(versuche, stufe); delete ziel._notiz; // zeigt die Lektion sofort den nächsten Schritt, steht der Satz dort
       if (html && aus.isConnected && !aus.querySelector(".genauer") && /\bok\b/.test(aus.className)) aus.insertAdjacentHTML("beforeend", html); // die Lektion hat den Text ausgetauscht

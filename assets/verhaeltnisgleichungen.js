@@ -209,7 +209,7 @@ function rosaBild(t = null) { // links Grün mit seinem Verhältnis, rechts Rosa
 }
 rosaBild();
 auswahl($("a-verh"), { frage: "Wie heißt das Verhältnis Rot zu Weiß als Bruch?", dann: () => bewegung($("f4"), 2300, rosaBild, 50), antworten: [
-  ["4/3", false, "Das ist Weiß zu Rot. Zuerst genannt ist Rot, also steht Rot oben."], ["3/4", true, "3 Becher Rot zu 4 Becher Weiß: 3 : 4 oder als Bruch drei Viertel. Was zuerst genannt wird, steht oben."],
+  ["3/4", true, "3 Becher Rot zu 4 Becher Weiß: 3 : 4 oder als Bruch drei Viertel. Was zuerst genannt wird, steht oben."], ["4/3", false, "Das ist Weiß zu Rot. Zuerst genannt ist Rot, also steht Rot oben."],
   ["3/7", false, "7 sind alle Becher zusammen. Verglichen wird hier Rot mit Weiß, nicht Rot mit allem."]] });
 brueche($("a-verh"));
 gleichung($("f5"), ["2", "5"], ["6", "15"], { pfeil: ["· 3", "· 3"], namen: ["Blau", "Gelb"] });
@@ -238,8 +238,8 @@ zahlFrage($("a-oben"), { frage: "Wie viele Löffel Mehl brauchst du für 8 Pfann
 gleichung($("g4"), ["15", X], ["3", "4"], { namen: ["Rot", "Weiß"] });
 auswahl($("a-dreh"), { frage: "Welche Gleichung beschreibt dieselbe Farbe, mit Weiß oben und Rot unten?", dann: () => gleichung($("g4"), [X, "15"], ["4", "3"], { namen: ["Weiß", "Rot"] }), antworten: [
   ["x/15 = 3/4", false, "Links steht jetzt Weiß oben, rechts noch Rot. Dreh beide Brüche um, nicht nur einen."],
-  ["x/15 = 4/3", true, nb("Beide Brüche sind umgedreht. Jetzt steht x oben. Beide Seiten der Gleichung mal 15: x = 4 · 15 : 3 = 20. Es sind 20 Becher Weiß.")],
-  ["15/x = 4/3", false, "Links steht noch Rot oben, rechts schon Weiß. Dreh beide Brüche um, nicht nur einen."]] });
+  ["15/x = 4/3", false, "Links steht noch Rot oben, rechts schon Weiß. Dreh beide Brüche um, nicht nur einen."],
+  ["x/15 = 4/3", true, nb("Beide Brüche sind umgedreht. Jetzt steht x oben. Beide Seiten der Gleichung mal 15: x = 4 · 15 : 3 = 20. Es sind 20 Becher Weiß.")]] });
 brueche($("a-dreh"));
 
 /* ---------- 3 Über Kreuz ---------- */

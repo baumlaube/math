@@ -38,7 +38,7 @@ function felder(ziel, { frage, felder: fs, nach = "", zeilen = false, ok, hilfen
   m.onclick = () => { if (zu) return; const f = feld(zuletzt) || box.querySelector("input"); f.value = /^\s*[−–-]/.test(f.value) ? f.value.replace(/^\s*[−–-]\s*/, "") : "−" + f.value; f.focus({ preventScroll: true }); f.setSelectionRange(f.value.length, f.value.length); };
   box.querySelector("form").onsubmit = e => {
     e.preventDefault(); if (zu) return;
-    if (fs.length === 2 && !da[0] && !da[1] && !feld(1).value.trim()) { const t = feld(0).value.replace(/[sS()\s]/g, "").split(/[|;/]/); if (t.length === 2 && t[1]) { feld(0).value = t[0]; feld(1).value = t[1]; } }
+    if (fs.length === 2 && !da[0] && !da[1] && !feld(1).value.trim()) { const t = feld(0).value.replace(/[sS()\s]/g, "").split(/[|;]/); if (t.length === 2 && t[1]) { feld(0).value = t[0]; feld(1).value = t[1]; } }
     const voll = fs.map((f, i) => i).filter(i => !da[i] && feld(i).value.trim());
     if (!voll.length || voll.some(i => isNaN(lies(feld(i).value)))) return zeig(`<p>Tipp bitte ${fs.length > 1 && !da.some(Boolean) ? "in jedes Feld eine Zahl" : "eine Zahl"} ein, zum Beispiel 7 oder −7.</p>`, "hinweis");
     let falsch = null, gut = [];
@@ -250,8 +250,8 @@ felder($("a-ecke"), einFeld({ frage: "Wie viele kleine Quadrate passen in die li
 sechs($("e2"), T1);
 kette($("a-weg"), [
   { frage: "Wir legen die 9 dazu. Was müssen wir noch tun, damit y gleich bleibt?", dann: () => stueck($("e2"), T1, T2), hilfen: ["Setz zur Probe x = 0 ein. Vorher ist y = 0 + 0 + 5 = 5.", "Mit der 9 wäre y = 0 + 0 + 9 + 5 = 14, also um 9 zu groß."], antworten: [
-    ["Nichts, das Quadrat ist jetzt voll.", false, "Setz zur Probe x = 0 ein. Vorher ist y = 5. Mit der 9 wäre y = 9 + 5 = 14. Das ist nicht mehr dieselbe Parabel."],
     ["Die 9 gleich wieder abziehen.", true, "+ 9 und − 9 sind zusammen 0. So ändert sich nichts, und trotzdem ist das Quadrat voll. Die neun gestrichelten Quadrate werden abgezogen."],
+    ["Nichts, das Quadrat ist jetzt voll.", false, "Setz zur Probe x = 0 ein. Vorher ist y = 5. Mit der 9 wäre y = 9 + 5 = 14. Das ist nicht mehr dieselbe Parabel."],
     ["Die 5 weglassen.", false, "Setz zur Probe x = 0 ein. Vorher ist y = 5. Ohne die 5 und mit der 9 wäre y = 9."]] },
   einFeld({ frage: "Hinter dem Quadrat steht noch − 9 + 5. Wie viel ist das zusammen?", wert: -4, dann: () => stueck($("e2"), T2, T3), ok: `9 abziehen und 5 dazu: Es bleiben 4, die fehlen. Also ${nw("y = (x + 3)² − 4.")}`,
     fehler: [{ wert: 4, text: "Es wird mehr abgezogen als dazukommt. Das Ergebnis ist kleiner als 0." }, { wert: -14, text: "Du hast 9 und 5 abgezogen. Die 5 wird aber dazugezählt." }, { wert: 14, text: "Vor der 9 steht ein Minus." }, { wert: -5, text: "Zähl auf der Zahlengeraden: Start bei −9, dann 5 nach rechts." }],
@@ -383,9 +383,9 @@ const N1 = { x: [-1, 5], y: [-1, 6], ux: 66, kurven: [{ a: -1, d: 2, e: 5 }], pu
 koord($("n1"), N1);
 kette($("a-minus"), [
   { frage: `Klammere −1 aus: Was wird aus ${nw("−x² + 4x?")}`, hilfen: ["Mach die Probe: Rechne die Klammer wieder aus. Das Minus davor dreht jedes Vorzeichen in der Klammer um.", "Aus +4x muss in der Klammer −4x werden, denn minus mal minus ergibt plus."], antworten: [
-    ["−(x² + 4x)", false, "Probe: Minus mal + 4x ergibt − 4x. In der Gleichung steht aber + 4x."], ["−(x² − 4x)", true, "Probe: Minus mal x² ergibt −x², und minus mal − 4x ergibt + 4x. Passt."], ["(x² − 4x)", false, "Das Minus vor der Klammer fehlt. So käme x² − 4x heraus."]] },
+    ["−(x² + 4x)", false, "Probe: Minus mal + 4x ergibt − 4x. In der Gleichung steht aber + 4x."], ["(x² − 4x)", false, "Das Minus vor der Klammer fehlt. So käme x² − 4x heraus."], ["−(x² − 4x)", true, "Probe: Minus mal x² ergibt −x², und minus mal − 4x ergibt + 4x. Passt."]] },
   { frage: `Die Ecke in der Klammer ist 4: ${nw("−(x² − 4x + 4 − 4) + 1.")} Die − 4 kommt aus der Klammer heraus. Was wird aus ihr?`, hilfen: ["Vor der Klammer steht ein Minus. Es gilt auch für die − 4.", "−(−4) = + 4."], antworten: [
-    ["− 4", false, "Vor der Klammer steht ein Minus. Es gilt für alles, was in der Klammer steht, auch für die − 4."], ["+ 4", true, `Minus mal minus ergibt plus: ${nw("y = −(x − 2)² + 4 + 1.")}`], ["Sie fällt weg.", false, "Dann hätten wir die Ecke dazugelegt und nicht wieder weggenommen. y würde sich ändern."]] },
+    ["+ 4", true, `Minus mal minus ergibt plus: ${nw("y = −(x − 2)² + 4 + 1.")}`], ["− 4", false, "Vor der Klammer steht ein Minus. Es gilt für alles, was in der Klammer steht, auch für die − 4."], ["Sie fällt weg.", false, "Dann hätten wir die Ecke dazugelegt und nicht wieder weggenommen. y würde sich ändern."]] },
   punktFeld({ frage: "Rechne den Rest zusammen. Wo liegt der höchste Punkt?", d: 2, e: 5, dann: () => aufdecken($("n1"), N1, { a: -1, d: 2, e: 5, w: 2, h: 1, wt: "2" }), ok: `${nw("y = −(x − 2)² + 5,")} also ${nw("S(2|5).")} Probe mit der Mitte: Bei x = 0 und bei x = 4 ist y = 1. In der Mitte liegt 2.`,
     fd: [{ wert: -2, text: "Setz x = −2 ein: −2 − 2 = −4. Die Klammer soll aber 0 sein." }, { wert: 4, text: "Bei x = 4 ist y wieder 1, siehst du es im Bild? Für welches x ist x − 2 = 0?" }, { wert: 5, text: "5 ist die Höhe. Sie steht hinten." }], sd: "Für welches x ist x − 2 = 0?", fe: [{ wert: -3, text: "Aus der Klammer kommt + 4, nicht − 4." }, { wert: 1, text: "1 ist y bei x = 0. Es fehlen noch die + 4 aus der Klammer." }, { wert: 4, text: "4 + 1 ist noch nicht zusammengerechnet." }, { wert: -5, text: "Hinten steht + 4 + 1." }], se: "Rechne 4 + 1.", hilfen: ["Vorne: x − 2 = 0 für x = 2.", "Hinten: 4 + 1 = 5. Also S(2|5)."] })],
   i => { $("z-minus").innerHTML = ["y = −x² + 4x + 1", "y = −(x² − 4x + 4 − 4) + 1", "y = −(x − 2)² + 4 + 1", "y = −(x − 2)² + 5"][i]; });

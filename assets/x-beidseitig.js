@@ -219,8 +219,8 @@ folge($("a-weg"), [
     fehler: [{ wert: 5, text: "Du hast nur rechts Pakete weggenommen. Dann kippt die Waage. Links müssen gleich viele weg." }, { wert: 2, text: "2 Pakete gehen auf jeder Seite weg. Gefragt ist, wie viele links übrig bleiben." }, { wert: 7, text: "Du hast die 2 Pakete von rechts links dazugestellt. Dann wird links schwerer und rechts leichter." }, { wert: 0, text: "Rechts stehen nur 2 Pakete. Nimmst du links alle 5 weg, kippt die Waage." }],
     sonst: "Rechts nimmst du 2 Pakete weg. Was tust du links, damit die Waage gerade bleibt?", hilfen: ["Rechts stehen 2 Pakete. Die sollen weg.", "Links nimmst du auch 2 Pakete weg.", "5 − 2 = 3."] },
   { frage: "Hinter den Strich | schreibst du, was du auf beiden Seiten tust. Was gehört hier hin: 5x + 1 = 2x + 13&nbsp;&nbsp;|&nbsp;?", antworten: [
-    ["− 2", false, "− 2 heißt: 2 kg weg. Du hast aber 2 Pakete weggenommen, und jedes wiegt x kg."],
     ["− 2x", true, "2 Pakete sind 2x. Links bleibt 5x − 2x = 3x, rechts bleibt nur die 13. Ab 3x + 1 = 13 rechnest du weiter wie immer: 3x = 12, also x = 4."],
+    ["− 2", false, "− 2 heißt: 2 kg weg. Du hast aber 2 Pakete weggenommen, und jedes wiegt x kg."],
     ["+ 2x", false, "Das heißt: auf beiden Seiten 2 Pakete dazu. Dann stehen links 7 und rechts 4. Du willst sie aber loswerden."]] }],
   { zeig: i => i === 0 ? zeichneWaage($("b-weg"), { ...V, text: "x" }) : i === 1 ? paketeWeg($("b-weg"), V, V2) : paketeWeg($("b-weg"), V, V2, " − 2x") });
 
@@ -239,8 +239,8 @@ function streifen(svg, u) {
 }
 folge($("a-gleich"), [{ frage: "Wie schreibst du 3x + 4 + 2x kürzer?", antworten: [
   ["9x", false, "Dafür müsste jedes blaue Kästchen so lang sein wie x. Probier es mit x = 10: 30 + 4 + 20 = 54, aber 9 · 10 = 90."],
-  ["5x + 4", true, "x-Streifen gehören zu x-Streifen: 3x + 2x = 5x. Die 4 Kästchen sind etwas anderes und bleiben extra. Kürzer geht es nicht."],
-  ["6x + 4", false, "Du hast 3 mal 2 gerechnet. Die Streifen liegen aber hintereinander, also zählst du sie zusammen: 3 + 2."]] }],
+  ["6x + 4", false, "Du hast 3 mal 2 gerechnet. Die Streifen liegen aber hintereinander, also zählst du sie zusammen: 3 + 2."],
+  ["5x + 4", true, "x-Streifen gehören zu x-Streifen: 3x + 2x = 5x. Die 4 Kästchen sind etwas anderes und bleiben extra. Kürzer geht es nicht."]] }],
   { zeig: i => i ? bewegung($("b-gleich"), 1900, t => streifen($("b-gleich"), weich(t, 400, 1300)), 90) : streifen($("b-gleich"), 0) });
 
 /* Drei Tüten: Der Inhalt wandert sortiert in eine Reihe */
@@ -296,8 +296,8 @@ folge($("a-geld"), [{ frage: "Wie viel Geld bleibt dir?", einheit: "€", wert: 
   fehler: [{ wert: 5, text: "Du hast 20 − 12 − 3 gerechnet. Dann hättest du für den Gutschein noch 3 € bezahlt. Er macht das Shirt aber billiger." }, { wert: 8, text: "So viel bleibt ohne Gutschein. Mit Gutschein zahlst du 3 € weniger." }, { wert: 9, text: "9 € kostet das Shirt mit Gutschein. Wie viel bleibt dir von den 20 €?" }],
   sonst: "Rechne zuerst aus, was du bezahlst. Zieh das von 20 € ab.", hilfen: ["Mit Gutschein kostet das Shirt 12 − 3 = 9 €.", "20 − 9 = 11."] }], { zeig: i => i ? bewegung($("b-geld"), 5800, t => geld($("b-geld"), G12, t), 90) : geld($("b-geld"), G12) });
 folge($("a-geld-x"), [{ frage: "Welche Zeile sagt dasselbe wie 20 − (x − 3)?", antworten: [
-  ["20 − x − 3", false, "Hier ziehst du den Preis ab und dann noch einmal 3 €. Du würdest für den Gutschein bezahlen."],
   ["20 − x + 3", true, "Zahlst du den vollen Preis x, bleibt das große grüne Stück: 20 − x. Dazu kommt das kleine grüne Stück: + 3, denn 3 € bekommst du zurück. Aus − 3 in der Klammer wird + 3."],
+  ["20 − x − 3", false, "Hier ziehst du den Preis ab und dann noch einmal 3 €. Du würdest für den Gutschein bezahlen."],
   ["20 + x − 3", false, "Hier hättest du nach dem Kauf mehr Geld, je teurer das Shirt ist. Den Preis musst du abziehen."]] }],
   { zeig: i => i ? bewegung($("b-geld-x"), 5800, t => geld($("b-geld-x"), GX, t), 90) : geld($("b-geld-x"), GX) });
 
@@ -328,8 +328,8 @@ folge($("a-malminus"), [
   { frage: "Nimm nur mit der 2 mal: 2 · (x − 3) = 2x − ?", wert: 6, ok: "2 · 3 = 6. Die Klammer bleibt noch stehen, denn das Minus davor gilt für alles darin.", fehler: [{ wert: 3, text: "Die 3 steht auch in der Klammer. Sie wird auch mit 2 malgenommen." }, { wert: 5, text: "Du hast 2 + 3 gerechnet. Vor der Klammer steht mal." }], sonst: "Die 2 wird mit jedem Glied in der Klammer malgenommen.", hilfen: ["Das zweite Glied in der Klammer ist 3.", "2 · 3 = 6."] },
   { frage: "Welche Zeile sagt dasselbe wie 40 − (2x − 6)?", antworten: [
     ["40 − 2x − 6", false, "Nur das erste Vorzeichen ist umgedreht. Der Gutschein würde dich hier 6 € kosten."],
-    ["40 − 2x + 6", true, "Beide Vorzeichen in der Klammer drehen sich um. Der Rabatt von 2 · 3 = 6 € kommt bei dir wieder dazu. Zusammengefasst: 46 − 2x."],
-    ["40 + 2x − 6", false, "Hier hättest du mehr Geld, je teurer die Shirts sind. Auch vor 2x dreht sich das Vorzeichen um."]] }],
+    ["40 + 2x − 6", false, "Hier hättest du mehr Geld, je teurer die Shirts sind. Auch vor 2x dreht sich das Vorzeichen um."],
+    ["40 − 2x + 6", true, "Beide Vorzeichen in der Klammer drehen sich um. Der Rabatt von 2 · 3 = 6 € kommt bei dir wieder dazu. Zusammengefasst: 46 − 2x."]] }],
   { zeig: i => { const svg = $("b-malminus"), Z = ["40 − 2 · (x − 3)", "40 − (2x − 6)", "40 − 2x + 6"]; if (i < 2) terme(svg, i ? [Z[0], Z[1], "?"] : [Z[0], "40 − (2x − ?)"]); else bewegung(svg, 1100, t => terme(svg, Z, 2, t)); } });
 
 /* ---------- 3 Der Ablauf ---------- */
@@ -363,8 +363,8 @@ function zweiWege(svg, t) {
   svg.setAttribute("aria-label", "2x + 11 = 5x + 2. Erster Weg, minus 2x: 11 = 3x + 2, 9 = 3x, 3 = x. Zweiter Weg, minus 5x: −3x + 11 = 2, −3x = −9, x = 3.");
 }
 folge($("a-seite"), [{ frage: "Nach welchem Schritt steht x nur noch auf einer Seite der Gleichung und hat dort kein Minus davor?", antworten: [
-  ["| − 5x", false, "Das ist erlaubt, und x verschwindet rechts. Links steht dann aber 2x − 5x = −3x, also ein Minus vor dem x."],
   ["| − 2x", true, "Rechts bleibt 5x − 2x = 3x, ohne Minus. Der andere Weg führt auch zu x = 3, nur mit Minuszeichen. Tipp: Nimm auf beiden Seiten die kleinere Anzahl x weg. Und 3 = x heißt dasselbe wie x = 3."],
+  ["| − 5x", false, "Das ist erlaubt, und x verschwindet rechts. Links steht dann aber 2x − 5x = −3x, also ein Minus vor dem x."],
   ["| + 2x", false, "Dann stehen links 4x und rechts 7x. x steht immer noch auf beiden Seiten."]] }],
   { zeig: i => i ? bewegung($("b-seite"), 5900, t => zweiWege($("b-seite"), t)) : blatt($("b-seite"), [["2x + 11", "5x + 2", "?"]]) });
 
@@ -406,8 +406,8 @@ function shirts(svg, a, b, summe) {
 }
 folge($("a-shirts"), [
   { frage: "Welche Gleichung passt?", antworten: [
-    ["3x = 5x − 4", false, "Hier wird nur ein einziges Mal 4 € abgezogen. In Laden B ist aber jedes der 5 Shirts 4 € billiger."],
     ["3x = 5 · (x − 4)", true, "Ein Shirt kostet in Laden B x − 4 Euro. Davon nimmst du 5, darum die Klammer."],
+    ["3x = 5x − 4", false, "Hier wird nur ein einziges Mal 4 € abgezogen. In Laden B ist aber jedes der 5 Shirts 4 € billiger."],
     ["3 · (x − 4) = 5x", false, "Hier wären die Shirts in Laden A billiger. Im Text ist es Laden B."]] },
   { frage: `<span class="nowrap">3x = 5 · (x − 4)</span><br>Wie viel kostet ein Shirt in Laden A?`, einheit: "€", wert: 10, ok: "Klammer weg: 3x = 5x − 20. Auf beiden Seiten 3x weg: 0 = 2x − 20. Auf beiden Seiten 20 dazu: 20 = 2x, also x = 10. Probe: 3 · 10 = 30 € und 5 · 6 = 30 €.",
     fehler: [{ wert: 6, text: "6 € kostet ein Shirt in Laden B. Gefragt ist Laden A." }, { wert: 2, text: "Du hast nur x mal 5 genommen. Die 4 in der Klammer wird auch mit 5 malgenommen." }, { wert: 20, text: "20 ist 2x. Es fehlt noch das Teilen." }, { wert: -10, text: "Prüf das Vorzeichen. Ein Preis kann nicht kleiner als 0 sein." }, { wert: 2.5, text: "Du hast 3x und 5x zusammengezählt. Nimm auf beiden Seiten 3x weg." }, { wert: 30, text: "30 € kosten alle 3 Shirts zusammen. Gefragt ist eins." }],

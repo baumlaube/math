@@ -214,8 +214,8 @@ aufgabe($("a-billiger"), { frage: "Jetzt macht der Professor den Globus 20 % bil
 
 kette($("b4"), K3({ luecke: "2 €", faellt: false }));
 auswahl($("a-warum"), { frage: "Warum ist der Globus nach der ersten Runde billiger als am Anfang?", dann: () => ketteBewegt($("b4"), K3({ luecke: "2 €" })), antworten: [
-  ["Der Professor hat sich verrechnet.", false, "Beide Zahlen stimmen: 20 % von 50 € sind 10 €, und 20 % von 60 € sind 12 €."],
   ["Die zweiten 20 % sind 20 % von einem höheren Preis.", true, "Erst sind es 20 % von 50 €, dann 20 % von 60 €. Schau ins Bild: Das Stück mit 10 € deckt die weggefallenen 12 € nicht ganz zu. Es fehlen 2 €."],
+  ["Der Professor hat sich verrechnet.", false, "Beide Zahlen stimmen: 20 % von 50 € sind 10 €, und 20 % von 60 € sind 12 €."],
   ["Beim Billigerwerden sind 20 % immer 12 €.", false, "Von 100 € wären 20 % zum Beispiel 20 €. Prozent sagt nie allein, wie viel Euro es sind. Frag: Prozent wovon?"]] });
 
 /* ---------- 2 In einem Schritt ---------- */

@@ -323,7 +323,7 @@ function kurzBild(t) {
 }
 offen("b-kurz", "Minus 4 minus, Klammer auf, minus 6, Klammer zu. Wie schreibt man das ohne Klammer?", kurzBild);
 waehle($("a-kurz"), { frage: "Wie schreibt man −4 − (−6) ohne Klammer?", dann: laeuft("b-kurz", 3000, kurzBild, "Minus 4 plus 6. Von −4 geht es 6 nach rechts bis 2.", 6), antworten: [
-  ["−4 − 6", false, "Das wäre −4 + (−6), also 6 Schulden dazu. Hier werden Schulden weggenommen."], ["−4 + 6", true, "Minus 6 wegnehmen ist dasselbe wie 6 dazu. Die −4 am Anfang bleibt, wie sie ist. Jetzt ist es leicht: −4 + 6 = 2."], ["4 + 6", false, "Der hintere Teil stimmt. Aber die −4 am Anfang darf ihr Minus nicht verlieren. Davor steht nichts, was es ändert."]] });
+  ["−4 + 6", true, "Minus 6 wegnehmen ist dasselbe wie 6 dazu. Die −4 am Anfang bleibt, wie sie ist. Jetzt ist es leicht: −4 + 6 = 2."], ["−4 − 6", false, "Das wäre −4 + (−6), also 6 Schulden dazu. Hier werden Schulden weggenommen."], ["4 + 6", false, "Der hintere Teil stimmt. Aber die −4 am Anfang darf ihr Minus nicht verlieren. Davor steht nichts, was es ändert."]] });
 
 /* ---------- 5 Mal und geteilt ---------- */
 { const f = weg("mal", { von: -9, bis: 3, a: 0, d: -8, s: 2, kopf: "4 · (−2)", wert: -8 });
@@ -402,7 +402,7 @@ function kontoBild(t) {
 }
 offen("b-konto", "Kontoauszug: am Anfang −35 Euro, Einzahlung 50 Euro, Abbuchung 40 Euro, jetzt Fragezeichen.", kontoBild);
 waehle($("a-konto1"), { frage: "Schritt 1 von 2: Welche Rechnung passt?", weiter: true, dann: () => naechster($("a-konto2")), antworten: [
-  ["35 + 50 − 40", false, "Am Anfang ist das Konto überzogen. Dort steht −35 und nicht 35."], ["−35 + 50 − 40", true, "Überzogen heißt minus, einzahlen heißt plus, abbuchen heißt minus."], ["−35 − 50 + 40", false, "Eine Einzahlung macht das Konto voller. Bei einer Abbuchung geht Geld weg."]] });
+  ["35 + 50 − 40", false, "Am Anfang ist das Konto überzogen. Dort steht −35 und nicht 35."], ["−35 − 50 + 40", false, "Eine Einzahlung macht das Konto voller. Bei einer Abbuchung geht Geld weg."], ["−35 + 50 − 40", true, "Überzogen heißt minus, einzahlen heißt plus, abbuchen heißt minus."]] });
 rechne($("a-konto2"), { frage: "Schritt 2 von 2: Wie viel Euro stehen jetzt auf dem Konto? Schreib das Vorzeichen mit, wenn es minus ist.", einheit: "€", wert: -25, dann: laeuft("b-konto", 2800, kontoBild, "Von −35 geht es 50 nach rechts bis 15, dann 40 nach links bis −25.", 6), ok: "−35 + 50 = 15. Danach 15 − 40 = −25. Das Konto ist also immer noch überzogen.",
   fehler: [F(25, "Die 25 stimmt. Von 15 € werden aber 40 € abgebucht. Ist das Konto danach im Plus oder im Minus?"), F(15, "So viel ist es nach der Einzahlung. Die Abbuchung kommt noch."), F(55, "Du hast 40 dazugezählt. Bei einer Abbuchung geht Geld weg."), F(45, "Du hast bei 35 angefangen. Das Konto steht aber am Anfang bei −35."), F(-45, "Du hast plus und minus vertauscht. Die 50 € werden eingezahlt."), F(-125, "Du hast die 50 € abgezogen. Sie werden aber eingezahlt."), F(-55, "Rechne zuerst −35 + 50. Du gehst über die 0 hinweg.")], sonst: "Rechne Schritt für Schritt: zuerst −35 + 50.", hilfen: ["−35 + 50: Bis zur 0 sind es 35, dann noch 15. Das ergibt 15.", "15 − 40: Bis zur 0 sind es 15, dann noch 25 nach links.", "Das ergibt −25."] });
 $("a-konto2").hidden = true;

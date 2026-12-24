@@ -179,8 +179,8 @@ function bahnRechteck(svg, t = -1) {
 }
 bahnRechteck($("g1"));
 auswahl($("a-gleichung"), { frage: "Mit welcher Gleichung findest du die Breite x?", dann: () => bewegung($("g1"), 3000, t => bahnRechteck($("g1"), t), 6), antworten: [
-  ["x² + 6 = 16", false, "x² ist das linke Stück. Das rechte Stück ist aber 6 m lang und x breit. Welche Fläche hat es?"],
   ["x² + 6x = 16", true, "Die Fläche ist Länge mal Breite: (x + 6) · x. Das linke Stück ist x · x = x² groß, das rechte 6 · x = 6x. Zusammen sind es 16 m²."],
+  ["x² + 6 = 16", false, "x² ist das linke Stück. Das rechte Stück ist aber 6 m lang und x breit. Welche Fläche hat es?"],
   ["x + (x + 6) = 16", false, "Das ist Breite plus Länge. Für eine Fläche rechnest du Länge mal Breite."]] });
 hilfeDazu($("a-gleichung"), ["Das linke Stück ist x lang und x breit.", "Das rechte Stück ist 6 m lang und x breit.", "Links x · x = x², rechts 6 · x = 6x. Zusammen 16."]);
 

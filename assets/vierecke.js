@@ -385,7 +385,7 @@ function ueben() {
   const e = A.eins; soll = e.wert; aufgabe($("a-ueben"), { offen: true, einheit: ein, tol: .01, ok: "", ...e, frage: k(1) + e.frage, fehler: fehlerAus(e.fehler, e.wert), dann: () => { $("ueb-gegeben").innerHTML = `<strong>Richtig.</strong> ${e.danach(e.wert)}`; schnell = null; lang(); } });
 }
 /* Geführte Aufgabe: Wer in Schritt 1 gleich das Endergebnis eintippt, liegt nicht falsch. */
-$("a-ueben").addEventListener("submit", e => { if (!schnell) return; const [erst, dann] = schnell(), f = $("a-ueben").querySelector("input"); if (erst === dann || !nahe(lies(f.value), dann, .01)) return;
+$("a-ueben").addEventListener("submit", e => { if (!schnell) return; const [erst, dann] = schnell(), f = $("a-ueben").querySelector("input"); if (erst === dann || einheitSatz(f.value, f.nextSibling?.textContent) || !nahe(lies(f.value), dann, .01)) return;
   e.preventDefault(); e.stopPropagation(); f.value = erst; const form = f.closest("form"); setTimeout(() => { form.requestSubmit(); const g = $("a-ueben").querySelector("input"); g.value = dann; g.closest("form").requestSubmit(); }); }, true);
 $("ueb-neu").onclick = () => { ueben(); $("s1").scrollIntoView({ block: "center" }); };
 beimZeigen.ueben = einmal(ueben);

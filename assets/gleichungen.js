@@ -197,8 +197,8 @@ beimZeigen["waage-1"] = einmal(filmBuehne($("waage-1"), szeneFilm("gleichungen-1
 const W2 = { wert: 7, l: { x: 1, k: 2 }, r: { k: 9 } };
 waage($("w2"), { ...W2, gleichung: false });
 auswahl($("a-schreiben"), { frage: "Welche Zeile sagt dasselbe wie das Bild?", antworten: [
-  ["2x = 9", false, "2x heißt: 2 mal x, also zwei Kisten. Links stehen aber nur eine Kiste und 2 Blöcke."],
   ["x + 2 = 9", true, "Links die Kiste und 2 kg, rechts 9 kg. Dazwischen steht =, denn beide Seiten sind gleich schwer. So eine Zeile heißt Gleichung."],
+  ["2x = 9", false, "2x heißt: 2 mal x, also zwei Kisten. Links stehen aber nur eine Kiste und 2 Blöcke."],
   ["x = 9 + 2", false, "Das heißt: Die Kiste allein ist so schwer wie 11 kg. Schau, auf welcher Seite die 2 Blöcke liegen."]],
   dann: () => bewegung($("w2"), 4300, t => { // Jede Schale wird zu einer Seite der Gleichung, die gerade Waage zum =
     const svg = $("w2"); zeichneWaage(svg, { ...W2, rand: ["", ""] }, 0); const [l, r, ist] = [...svg.querySelectorAll(".gl")].filter(e => e.textContent);
@@ -316,8 +316,8 @@ const hallen = (id, n) => karte($(id), [["Halle A: Grundpreis", "15 €", "", "t
 hallen("t3", "x"); hallen("t4", "x");
 auswahl($("a-preise"), { frage: "Beide Hallen sollen gleich viel kosten: Preis A = Preis B. Welche Gleichung passt?", antworten: [
   ["15x + 5 = 8x", false, "Hier würdest du den Grundpreis bei jedem Besuch bezahlen und die 5 € nur einmal. Es ist andersherum."],
-  ["5x + 15 = 8x", true, "Halle A kostet 5 € mal x Besuche und einmal 15 €. Halle B kostet 8 € mal x Besuche. Bei gleichem Preis steht = dazwischen."],
-  ["5x + 15 = 8", false, "Rechts steht nur ein einziger Besuch in Halle B. Du gehst aber auch dort x-mal hin."]] });
+  ["5x + 15 = 8", false, "Rechts steht nur ein einziger Besuch in Halle B. Du gehst aber auch dort x-mal hin."],
+  ["5x + 15 = 8x", true, "Halle A kostet 5 € mal x Besuche und einmal 15 €. Halle B kostet 8 € mal x Besuche. Bei gleichem Preis steht = dazwischen."]] });
 aufgabe($("a-hallen"), { frage: "Bei wie vielen Besuchen im Monat kosten beide Hallen gleich viel?", einheit: "Besuche", wert: 5, tol: .04, dann: () => hallen("t4", "5"),
   ok: "Auf beiden Seiten 5x weg: 15 = 3x. Beide Seiten durch 3: x = 5. Probe: Halle A kostet 5 · 5 + 15 = 40 €, Halle B kostet 8 · 5 = 40 €.",
   fehler: [{ wert: 3, text: "3 € kostet ein Besuch in Halle B mehr als in Halle A. Nach wie vielen Besuchen sind das 15 €?" }, { wert: 1.15, text: "Du hast 5x und 8x zusammengezählt. Sie stehen aber auf verschiedenen Seiten. Nimm auf beiden Seiten 5x weg." }, { wert: 1.88, text: "Du hast 15 : 8 gerechnet. In Halle A kostet aber auch jeder Besuch etwas, nämlich 5 €." }, { wert: 15, text: "15 € ist der Grundpreis. Gefragt ist die Anzahl der Besuche." }, { wert: 40, text: "40 € kosten dann beide Hallen. Gefragt ist die Anzahl der Besuche." }],

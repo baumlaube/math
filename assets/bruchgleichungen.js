@@ -146,8 +146,8 @@ function xWandert(t = null) {
 }
 xWandert();
 wahl($("a-weg"), { frage: "Was tust du auf beiden Seiten der Gleichung, damit x nicht mehr unter dem Bruchstrich steht?", dann: () => bewegung(Z("unten-1"), 1700, xWandert, 92), antworten: [
-  ["mal 10", false, "Links steht dann {90 · 10}, geteilt durch x. Das x ist immer noch unten. Wodurch wird links geteilt?"],
   ["mal x", true, "„Geteilt durch x“ und „mal x“ heben sich auf. Links bleibt 90, rechts steht 10 · x. Also ist x = 90 : 10 = 9. Es fahren 9 Leute mit."],
+  ["mal 10", false, "Links steht dann {90 · 10}, geteilt durch x. Das x ist immer noch unten. Wodurch wird links geteilt?"],
   ["minus x", false, "Links wird durch x geteilt. Minus hebt „geteilt“ nicht auf."]] });
 glBild(Z("unten-2"), PREIS(84, X, 12));
 heft("heft-1", [
@@ -386,8 +386,8 @@ function terrasse(t = null) {
 }
 terrasse();
 kette($("a-quadrat1"), [{ frage: "Nimm beide Seiten der Gleichung mal x. Was steht dann da?", dann: () => bewegung(Z("quadrat-1"), 2300, terrasse), ok: "Rechts wird jedes Glied mal x genommen, und x · x ist x². Jetzt kommt x² vor. Alles auf eine Seite: {x² − 2x − 15 = 0}. Die Lösungsformel gibt 5 und −3. Eine Länge ist nie negativ: Die Terrasse ist 5 m lang und 3 m breit.", antworten: [
-  ["{15 = x² − 2}", false, "Das x wurde mal x genommen, die 2 aber nicht. Setz um x − 2 eine Klammer: {x · (x − 2)}."],
   ["{15 = x² − 2x}", true],
+  ["{15 = x² − 2}", false, "Das x wurde mal x genommen, die 2 aber nicht. Setz um x − 2 eine Klammer: {x · (x − 2)}."],
   ["{15 = 2x − 2x}", false, "2x ist x + x. Hier steht aber x mal x, und das ist x²."]] }]);
 
 /* Hauptnenner x · (x − 3): Unter jedem Glied steht, was daraus wird. zeilen: Texte unter den drei Gliedern, "" bleibt leer */
@@ -471,8 +471,8 @@ function laden(svg, x = X) {
 }
 laden(Z("alltag"));
 wahl($("a-laden"), { frage: "Welche Gleichung passt?", dann: () => laden(Z("alltag"), "8"), antworten: [
-  ["{x/240 + 5 = 35}", false, "Hier wird das Tempo durch die Menge geteilt. Die Ladezeit ist Menge geteilt durch Tempo: Bei 10 MB pro Sekunde wären es 240 : 10 = 24 Sekunden."],
   ["{240/x + 5 = 35}", true, "Ladezeit plus 5 Sekunden sind 35 Sekunden. Ohne die 5 bleibt {240/x = 30}, also {240 = 30 · x} und x = 8. Das Handy lädt 8 MB pro Sekunde. Probe: 240 : 8 = 30 und 30 + 5 = 35."],
+  ["{x/240 + 5 = 35}", false, "Hier wird das Tempo durch die Menge geteilt. Die Ladezeit ist Menge geteilt durch Tempo: Bei 10 MB pro Sekunde wären es 240 : 10 = 24 Sekunden."],
   ["{240/(x + 5) = 35}", false, "Hier kommt die 5 zum Tempo x dazu. Die 5 sind aber Sekunden, sie gehören zur Zeit."]] });
 
 /* ---------- 7 Üben ---------- */
@@ -490,7 +490,7 @@ function stelle(art) {
     [einheit, frage] = rad ? ["km/h", "Wie groß ist das Tempo x?"] : ["Leute", "Wie viele Leute sind es?"]; const a = x * b, form = rad ? TEMPO : PREIS;
     return { x, einheit, frage, text, malen: v => glBild($("s7"), form(a, v ?? X, b)), hilfen: [`Beide Seiten der Gleichung mal x: {${a} = ${b} · x}.`, `Teile durch ${b}: ${a} : ${b} = ${zahl(x)}.`], probe: `${a} : ${zahl(x)} = ${b}`,
       fehler: [[a * b, `Du hast ${a} · ${b} gerechnet. Nach „mal x“ steht da {${a} = ${b} · x}. Welche Zahl mal ${b} ist ${a}?`], [a - b, "Du hast abgezogen. Links steht aber „geteilt durch x“."], [b / a, `Hier ist etwas vertauscht. Teile ${a} durch ${b}.`]],
-      schritt: { frage: "Nimm beide Seiten der Gleichung mal x. Was steht dann da?", steht: `${a} = ${b} · x`, antworten: [[`{${a} · x = ${b}}`, false, `Links wird durch x geteilt. Mal x hebt das auf, links bleibt nur ${a}. Und was passiert rechts?`], [`{${a} = ${b} · x}`, true], [`{${a} = ${b}}`, false, "Links stimmt es. Rechts musst du aber auch mal x nehmen."]] } };
+      schritt: { frage: "Nimm beide Seiten der Gleichung mal x. Was steht dann da?", steht: `${a} = ${b} · x`, antworten: [[`{${a} = ${b} · x}`, true], [`{${a} · x = ${b}}`, false, `Links wird durch x geteilt. Mal x hebt das auf, links bleibt nur ${a}. Und was passiert rechts?`], [`{${a} = ${b}}`, false, "Links stimmt es. Rechts musst du aber auch mal x nehmen."]] } };
   }
   if (art === "nenner") {
     const [p, q, h] = wuerfel([[2, 3, 6], [2, 5, 10], [3, 4, 12], [2, 4, 4], [3, 6, 6], [3, 5, 15], [4, 6, 12]]), k = zf(h < 7 ? 2 : 1, h < 7 ? 6 : 3), s = h / p + h / q, x = h * k, c = s * k, N = c * h, wo = wuerfel(["Ein Radweg", "Ein Wanderweg", "Ein Uferweg"]), teil = n => n === 2 ? "die Hälfte" : `ein ${{ 3: "Drittel", 4: "Viertel", 5: "Fünftel", 6: "Sechstel" }[n]}`;

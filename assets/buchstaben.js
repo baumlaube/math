@@ -217,8 +217,8 @@ const melde = (ziel, html, art) => { ziel.setAttribute("role", "status"); ziel.c
       da(add(el("path", { d: `M${a} 208V224H${b}V208`, fill: "none", stroke: ORANGE, "stroke-width": 5 })), v); nameFliegt(add(text([360, 258], "Term", 40, ORANGE)), t, 1700, [360, 80]); for (const q of [a, b]) da(add(linie([q, 134], [q, 200], { stroke: ORANGE, "stroke-width": 2, "stroke-dasharray": "3 8" })), v); } };
   folge($("a-platz"), [{ frage: "Wofür steht x?", antworten: [
     ["für einen Gast", false, "4 · x ist eine Malaufgabe. Mit einem Menschen kann man nicht malnehmen, nur mit einer Zahl."],
-    ["für die Anzahl der Gäste", true, "x steht für eine Zahl: so viele Gäste, wie kommen. So ein Buchstabe heißt <strong>Variable</strong>. Die ganze Rechnung 4 · x + 5 heißt <strong>Term</strong>. Auch 3 + 5 ist ein Term."],
-    ["für die Anzahl der Kekse", false, "Wie viele Kekse er braucht, rechnet der ganze Zettel aus. Das x steht dort, wo vorher 1, 2 und 3 stand. Was war das?"]] }], { zeig: i => { if (i) { $("regel-platz").hidden = false; spiel(svg, 3000, male); } else male(-1); } }); }
+    ["für die Anzahl der Kekse", false, "Wie viele Kekse er braucht, rechnet der ganze Zettel aus. Das x steht dort, wo vorher 1, 2 und 3 stand. Was war das?"],
+    ["für die Anzahl der Gäste", true, "x steht für eine Zahl: so viele Gäste, wie kommen. So ein Buchstabe heißt <strong>Variable</strong>. Die ganze Rechnung 4 · x + 5 heißt <strong>Term</strong>. Auch 3 + 5 ist ein Term."]] }], { zeig: i => { if (i) { $("regel-platz").hidden = false; spiel(svg, 3000, male); } else male(-1); } }); }
 
 { const svg = $("b-maschine"), male = (n, t) => { const add = neuBild(svg, 440), rein = t < 0 ? 0 : weich(t, 200, 700), tausch = t < 0 ? 0 : weich(t, 1000, 600), raus = t < 0 ? 0 : weich(t, 2200, 700), st = { stroke: "#3f4b5a", "stroke-width": 4, "stroke-linejoin": "round" };
     const kugel = (x, y, w, f, kl) => { const g = add(el("g")); g.append(kreis(x, y, 38, { fill: "#fff", stroke: f, "stroke-width": 5 }), gr(schrift([x, y + 2], w, kl), 44)); return g; };
@@ -292,7 +292,7 @@ const rTerm = (id, t = id) => ({ id, name: "Term " + t.replace("·", "mal").repl
   weiter.hidden = true; $("a-saetze").after(weiter);
   verbinde($("b-saetze"), $("a-saetze"), { links: [satz("doppelt", "das Doppelte von x"), satz("weniger", "4 weniger als x"), satz("mehr", "4 mehr als x"), satz("halb", "die Hälfte von x")], rechts: R, falsch: (l, r) => `${WAS[r]}. Such den Satz, der das sagt.`,
     gut: { doppelt: "Das Doppelte ist zweimal die Zahl: 2 · x, kurz 2x.", weniger: "Du fängst mit x an und nimmst 4 weg: x − 4.", mehr: "Zu x kommen 4 dazu: x + 4.", halb: "Die Hälfte heißt: durch 2 teilen, x : 2." }, ende: "", dann: () => { folge(weiter, [{ frage: "Jetzt andersherum: Welcher Satz passt zum Term 2x + 3?", antworten: [
-      ["das Dreifache von x und dazu 2", false, "Das wäre 3x + 2. Schau, welche Zahl vor dem x steht."], ["das Doppelte von x und dazu 3", true, "2x ist das Doppelte von x, + 3 heißt: 3 dazu."], ["das Fünffache von x", false, "Das wäre 5x. Probier x = 10: 2 · 10 + 3 = 23, aber 5 · 10 = 50."]] }]); inSicht(weiter); } }); }
+      ["das Doppelte von x und dazu 3", true, "2x ist das Doppelte von x, + 3 heißt: 3 dazu."], ["das Dreifache von x und dazu 2", false, "Das wäre 3x + 2. Schau, welche Zahl vor dem x steht."], ["das Fünffache von x", false, "Das wäre 5x. Probier x = 10: 2 · 10 + 3 = 23, aber 5 · 10 = 50."]] }]); inSicht(weiter); } }); }
 
 { const svg = $("b-raetsel"), Z = ["Denk dir eine Zahl", "mal 2", "plus 6", "geteilt durch 2", "minus deine Zahl"], W = n => [n, 2 * n, 2 * n + 6, n + 3, 3], TB = [[1, 0], [2, 0], [2, 6], [1, 3], [0, 3]];
   /* n = 0: mit Tüten statt Zahlen */

@@ -197,8 +197,8 @@ $("g1-los").onclick = () => {
   if (ruhig) gedBild(z); else requestAnimationFrame(function s(t) { if (l !== gedLauf) return; const u = Math.min(Math.max((t - t0) / 1000, 0), 1); gedBild(z, u); if (u < 1) requestAnimationFrame(s); });
   if ($("a-g1").hidden) wahl($("a-g1"), { frage: "Was zeigen die Säulen? Kommt die Sechs nach fünf Würfen ohne Sechs viel öfter als die anderen Zahlen?", antworten: [
     ["Ja, sie war ja lange nicht da", false, "Vergleich die orange Säule der Sechs mit den anderen fünf. Ist sie viel höher?"],
-    ["Nein, alle sechs Zahlen kommen ungefähr gleich oft", true, "Der Würfel hat kein Gedächtnis. Er weiß nicht, was vorher kam. Jede Zahl kommt so leicht wie immer. Kleine Unterschiede zwischen den Säulen sind Zufall. Probier es noch einmal aus: Dann ist eine andere Säule vorn."],
-    ["Nein, sie kommt viel seltener", false, "Vergleich die orange Säule der Sechs mit den anderen fünf. Ist sie viel niedriger?"]] });
+    ["Nein, sie kommt viel seltener", false, "Vergleich die orange Säule der Sechs mit den anderen fünf. Ist sie viel niedriger?"],
+    ["Nein, alle sechs Zahlen kommen ungefähr gleich oft", true, "Der Würfel hat kein Gedächtnis. Er weiß nicht, was vorher kam. Jede Zahl kommt so leicht wie immer. Kleine Unterschiede zwischen den Säulen sind Zufall. Probier es noch einmal aus: Dann ist eine andere Säule vorn."]] });
 };
 
 /* 30 Würfe in drei Reihen. paare: gleiche Nachbarn orange */
@@ -272,8 +272,8 @@ teile($("a-v2"), [
   { frage: "Bei 1000 Würfen: Wie viele Kopf mehr als die Hälfte sind es?", einheit: "Kopf", wert: 10, kurz: "Die Hälfte von 1000 ist 500. 510 − 500 = 10. Das sind 10 Kopf mehr.", ok: "", fehler: [{ wert: 20, text: "20 ist der Unterschied zwischen Kopf und Zahl. Gefragt ist der Unterschied zur Hälfte, also zu 500." }, { wert: 1, text: "Das war bei 10 Würfen. Jetzt geht es um 1000 Würfe." }, { wert: 510, text: "So oft kam Kopf. Wie viel mehr als die Hälfte ist das?" }], sonst: "Wie viel ist die Hälfte von 1000? Vergleich mit 510.", hilfen: ["Die Hälfte von 1000 ist 500.", "Kopf kam 510-mal.", "510 − 500 = 10."] },
   { frage: "Wie viel Prozent der 1000 Würfe sind Kopf?", einheit: "%", wert: 51, auch: .51, dann: () => muenzBild("60 %", "51 %"), ok: "510 : 1000 = 0,51 = 51 %. Bei 10 Würfen waren es 6 : 10 = 60 %.", fehler: [{ wert: 510, text: "Das ist die Anzahl. Teile sie durch alle 1000 Würfe." }, { wert: 5.1, text: "0,51 ist nicht 5,1 %. Rechne 0,51 mal 100." }, { wert: 50, text: "Genau die Hälfte wäre 500. Es sind aber 510." }, { wert: 49, text: "Das ist der Anteil von Zahl. Gefragt ist Kopf." }], sonst: "Teile 510 durch 1000. Dann rechne in Prozent um.", hilfen: ["510 : 1000 = 0,51.", "0,51 = 51 %."] },
   { frage: "Was ist bei 1000 Würfen kleiner als bei 10 Würfen?", antworten: [
-    ["Der Abstand zur Hälfte in Stück", false, "In Stück: erst 1 Kopf zu viel, dann 10 Kopf zu viel. Ist das kleiner geworden?"],
     ["Der Abstand zur Hälfte in Prozent", true, "Erst 60 % statt 50 %, dann 51 % statt 50 %. In Stück ist der Abstand aber gewachsen, von 1 auf 10. Der Zufall holt nichts nach. Bei 1000 Würfen fallen 10 Kopf mehr nur kaum auf."],
+    ["Der Abstand zur Hälfte in Stück", false, "In Stück: erst 1 Kopf zu viel, dann 10 Kopf zu viel. Ist das kleiner geworden?"],
     ["Beides", false, "Vergleich in Stück: erst 1 Kopf zu viel, dann 10 Kopf zu viel."]] }]);
 
 /* ---------- 5 Ausprobieren ---------- */
@@ -440,8 +440,8 @@ teile($("a-r3"), [
     fehler: [{ wert: 20, text: "5 · 4 = 20. Dann zählst du aber jedes Schütteln doppelt: einmal bei A und einmal bei B. Es ist nur ein Mal." }, { wert: 25, text: "Niemand gibt sich selbst die Hand." }, { wert: 5, text: "Dann hätte nicht jeder jedem die Hand gegeben. A allein gibt schon 4 Leuten die Hand." }, { wert: 4, text: "So oft gibt A die Hand. Die anderen geben sich auch untereinander die Hand." }, { wert: 15, text: "Du hast 5 + 4 + 3 + 2 + 1 gerechnet. A gibt aber nur 4 Leuten die Hand, nicht sich selbst." }, { wert: 120, text: "Hier stellt sich niemand in eine Reihe. Gezählt werden Paare." }],
     sonst: "Geh der Reihe nach: A gibt 4 Leuten die Hand. Wem gibt B noch die Hand?", hilfen: ["A gibt B, C, D und E die Hand: 4-mal.", "B hatte A schon. Neu sind C, D, E: 3-mal. Bei C sind es noch 2, bei D noch 1.", "4 + 3 + 2 + 1 = 10."] },
   { frage: "Es geht auch so: Jeder der 5 gibt 4 Leuten die Hand, 5 · 4 = 20. Warum muss man danach durch 2 teilen?", antworten: [
-    ["Weil jeder zwei Hände hat", false, "Jeder nimmt nur eine Hand. Schau auf die Linie zwischen A und B: Bei wem hast du sie mitgezählt?"],
     ["Weil jedes Händeschütteln doppelt gezählt ist", true, "Die Linie zwischen A und B zählt einmal bei A und einmal bei B. Es ist aber nur ein Händeschütteln. Darum 5 · 4 : 2 = 10."],
+    ["Weil jeder zwei Hände hat", false, "Jeder nimmt nur eine Hand. Schau auf die Linie zwischen A und B: Bei wem hast du sie mitgezählt?"],
     ["Weil die Hälfte der Leute nicht mitmacht", false, "Alle 5 machen mit. Schau auf die Linie zwischen A und B: Bei wem hast du sie mitgezählt?"]] }]);
 
 /* ---------- 8 Heft, Siegertreppe ---------- */
@@ -562,8 +562,8 @@ function schluss(t) {
   if (!da) return; const u = weich(t, 2200, 600), y = 78 + u * 54; if (t > 2100) { add(el("path", { d: u < 1 ? `M170 ${y - 26}L202 ${y - 26}L186 ${y - 62}Z` : "M194 106L214 122L238 84Z", fill: "#d99a4e", stroke: "#8a5a22", "stroke-width": 3 })); add(el("path", { d: u < 1 ? `M164 ${y - 14}a22 20 0 1 0 44 0a22 20 0 1 0-44 0` : `M150 ${y + 8}Q160 ${y - 30} 186 ${y - 28}Q214 ${y - 30} 222 ${y + 10}Q212 ${y + 24} 204 ${y + 4}Q196 ${y + 30} 184 ${y + 2}Q172 ${y + 22} 166 ${y + 2}Q156 ${y + 18} 150 ${y + 8}Z`, fill: "#ffb3c8", stroke: "#d46a8c", "stroke-width": 3 })); }
 }
 wahl($("a-z1"), { frage: "Der Professor will trocken bleiben. Was rätst du ihm vor dem nächsten Wurf?", antworten: [
-  ["Schirm zu. Nach fünf Würfen ohne Sechs ist die Sechs dran.", false, "Das dachte er am Anfang auch. Weiß der Würfel, was vorher kam?"],
   ["Schirm auf. Fünf Zahlen bringen Wasser, nur eine bringt Eis.", true, "So ist es bei jedem Wurf, egal was vorher kam. Diesmal kam die Sechs doch. Dein Rat war trotzdem gut: Vorher konnte das niemand wissen."],
+  ["Schirm zu. Nach fünf Würfen ohne Sechs ist die Sechs dran.", false, "Das dachte er am Anfang auch. Weiß der Würfel, was vorher kam?"],
   ["Schirm auf. Bei diesem Würfel kommt nie eine Sechs.", false, "Den Schirm auf, das ist gut. Aber der Grund stimmt nicht: Der Würfel ist fair. Eine Sechs ist immer möglich."]],
   dann: () => { bewegung($("z1"), 3400, schluss, 93); $("blase-ende").textContent = "Professor Daumen: „Der Schirm war richtig. Nur das Eis wusste das nicht.“"; $("blase-ende").hidden = false; $("ende-merke").hidden = false; } });
 

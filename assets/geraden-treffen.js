@@ -85,7 +85,7 @@ function felder(ziel, { frage, felder: fs, nach = "", ok, hilfen, dann, offen = 
   const passt = (n, f) => nahe(n, f.wert, f.tol ?? .006) || (f.auch !== undefined && nahe(n, f.auch, .006));
   box.querySelector("form").onsubmit = e => {
     e.preventDefault(); if (zu) return;
-    if (fs.length === 2 && !da[0] && !da[1] && !feld(1).value.trim()) { const t = feld(0).value.replace(/[a-zA-Z()\s]*\(|\)/g, "").split(/\s*(?:[|;/]|und)\s*/); if (t.length === 2 && t[1]) { feld(0).value = t[0]; feld(1).value = t[1]; } }
+    if (fs.length === 2 && !da[0] && !da[1] && !feld(1).value.trim()) { const t = feld(0).value.replace(/[a-zA-Z()\s]*\(|\)/g, "").split(/\s*(?:[|;]|und)\s*/); if (t.length === 2 && t[1]) { feld(0).value = t[0]; feld(1).value = t[1]; } }
     const voll = fs.map((f, i) => i).filter(i => !da[i] && feld(i).value.trim());
     if (!voll.length || voll.some(i => isNaN(lies(feld(i).value)))) return zeig("<p>Tipp bitte eine Zahl ein, zum Beispiel 7 oder 7,5.</p>", "hinweis");
     let falsch = null; const gut = [];

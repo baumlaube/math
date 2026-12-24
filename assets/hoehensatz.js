@@ -117,7 +117,7 @@ function schritte(basis, liste, { ab = 1, von = liste.length + ab - 1, vor = "",
     aufgabe(ziel, { ...s, frage: `<span class="schritt">${vor}Schritt ${i + ab} von ${von}</span>${s.frage}`, offen: offen || i < letzter, dann: () => {
       s.dann?.(); if (i < letzter) { los(i + 1); inSicht(feld(i + 1)); feld(i + 1).querySelector("input").focus({ preventScroll: true }); } else dann?.(); } });
     if (i < letzter) ziel.addEventListener("submit", e => {
-      const z = liste[letzter], n = lies(ziel.querySelector("input").value); if (ziel.querySelector(".geloest") || !nahe(n, z.wert, z.tol ?? .05) || nahe(n, s.wert, s.tol ?? .05)) return;
+      const z = liste[letzter], n = lies(ziel.querySelector("input").value); if (einheitSatz(ziel.querySelector("input").value, z.einheit) || ziel.querySelector(".geloest") || !nahe(n, z.wert, z.tol ?? .05) || nahe(n, s.wert, s.tol ?? .05)) return;
       e.preventDefault(); e.stopPropagation(); ziel.innerHTML = `<p class="antwort ok">Du bist schon weiter. ${zahl(z.wert)} ${z.einheit} gehört zum letzten Schritt.</p>`;
       los(letzter); const f = feld(letzter).querySelector("form"); f.querySelector("input").value = zahl(z.wert); f.requestSubmit();
     }, true);
@@ -422,7 +422,7 @@ function ueben() {
 }
 /* Geführte Aufgabe: Wer in Schritt 1 gleich x eintippt, liegt nicht falsch. */
 $("a-ueben").addEventListener("submit", e => {
-  if (!/x²/.test($("a-ueben").querySelector(".aufgabe>p").textContent)) return; const f = $("a-ueben").querySelector("input"), n = lies(f.value), x = Math.sqrt(soll); if (!nahe(n, x, .011)) return;
+  if (!/x²/.test($("a-ueben").querySelector(".aufgabe>p").textContent)) return; const f = $("a-ueben").querySelector("input"), n = lies(f.value), x = Math.sqrt(soll); if (einheitSatz(f.value, f.nextSibling?.textContent) || !nahe(n, x, .011)) return;
   e.preventDefault(); e.stopPropagation(); f.value = zahl(soll); const form = f.closest("form"); setTimeout(() => { form.requestSubmit(); const g = $("a-ueben").querySelector("input"); g.value = zahl(x); g.closest("form").requestSubmit(); });
 }, true);
 $("ueb-neu").onclick = () => { ueben(); $("s1").scrollIntoView({ block: "center" }); };

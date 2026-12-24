@@ -201,12 +201,12 @@ drei($("r3"), "6 €", [12, "72 €", "?"], "600 €");
 aufgabe($("a-prozent"), { frage: "Ein Fahrrad kostet 600 €. 1 % vom Preis sind 6 €. Ben spart darauf und hat schon 72 €. Wie viel Prozent vom Preis sind das?", einheit: "%", wert: 12, dann: () => drei($("r3"), "6 €", [12, "72 €", "12 %"], "600 €"),
   ok: "Jedes Stück mit 6 € ist 1 %. In 72 € passen 72 : 6 = 12 Stücke. Also sind es 12 %.", fehler: [{ wert: 432, text: "Du hast 72 · 6 gerechnet. Frag: Wie oft passen 6 € in 72 €?" }, { wert: 66, text: "Du hast 72 − 6 gerechnet. Frag: Wie oft passen 6 € in 72 €?" }, ...irrwege("prozent", { G: 600, W: 72, p: 12 })],
   sonst: "Wie oft passen 6 € in 72 €?", hilfen: ["6 € sind 1 %.", "Wie oft passen 6 € in 72 €? So viele Prozent sind es.", "72 : 6 = 12."] });
-drei($("r4"), null, [15, "135 €", "?"], "900 €");
+drei($("r4"), null, [15, "30 €", "?"], "200 €");
 $("heft-2").innerHTML = heftSchritte([
-  ["Prozent wovon? Vom Preis. Der ganze Preis ist also 100 %.", "100 % sind 900 €"],
-  ["Du suchst zuerst 1 %. Rechne 900 € : 100.", "1 % sind 900 € : 100 = 9 €"],
-  ["Wie oft passen 9 € in 135 €? Rechne 135 € : 9 €.", "135 € : 9 € = 15"],
-  ["9 € passen 15-mal hinein. Jedes Mal ist es 1 %.", "Ich habe schon 15 % vom Preis."]]);
+  ["Prozent wovon? Vom Preis. Der ganze Preis ist also 100 %.", "100 % sind 200 €"],
+  ["Du suchst zuerst 1 %. Rechne 200 € : 100.", "1 % sind 200 € : 100 = 2 €"],
+  ["Wie oft passen 2 € in 30 €? Rechne 30 € : 2 €.", "30 € : 2 € = 15"],
+  ["2 € passen 15-mal hinein. Jedes Mal ist es 1 %.", "Ich habe schon 15 % vom Preis."]]);
 const ES = (a, b) => drei($("r5"), a, [8, "40 €", "8 %"], "Preis: " + b);
 reihe($("a-ganz"), [
   { text: "Emma spart auf einen E-Scooter. Sie hat schon 40 €. Das sind 8 % vom Preis. Wie viel kostet der E-Scooter?", frage: "Schritt 1 von 2: Wie viel Euro sind 1 %?", einheit: "€", wert: 5, auch: 500, weiter: "Schritt 2", vor: () => ES("?", "?"), nach: () => ES("5 €", "?"),

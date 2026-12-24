@@ -83,8 +83,8 @@ aufgabe($("a-oft"), {
 });
 mitFrage("s3-1b", { bis: 20, lang: "20 m", baum: "?", kurz: true });
 auswahl($("a-hoch"), { frage: "Was gilt dann für die Höhe vom Baum?", dann: () => bewegung($("s3-1b"), 3700, staebeStapeln), antworten: [
-  ["Er ist 4 m höher als der Stab.", false, "Dann wäre er 6 m hoch. Der Schatten ist aber nicht 4 m länger, sondern 4-mal so lang."],
   ["Er ist 4-mal so hoch wie der Stab.", true, "Schatten 4-mal so lang, Höhe 4-mal so hoch. Du nimmst die Höhe vom Stab einfach mal 4: 4 · 2 m = 8 m."],
+  ["Er ist 4 m höher als der Stab.", false, "Dann wäre er 6 m hoch. Der Schatten ist aber nicht 4 m länger, sondern 4-mal so lang."],
   ["Er ist 4-mal so hoch wie sein Schatten.", false, "Dann wäre er 80 m hoch. Vergleiche den Baum mit dem Stab, nicht mit seinem Schatten."]] });
 mitFrage("s3-2", { bis: 20, lang: "20 m", baum: "?", kurz: true });
 meterbild($("s3-m"), "?");
@@ -155,8 +155,8 @@ document.querySelectorAll("[name=was]").forEach(r => r.onchange = () => { if (r.
 auswahl($("a-schief"), {
   frage: "Was muss stimmen, damit du so rechnen darfst?",
   antworten: [["Stab und Baum müssen einen rechten Winkel zum Boden haben.", false, "Kipp beide zusammen. Der rechte Winkel ist weg, und die Rechnung stimmt trotzdem."],
-    ["Stab und Baum müssen parallel sein, also gleich schief.", true, "Gleich schief heißt: parallel. Dann stimmt die Rechnung."],
-    ["Stab und Baum müssen gleich lang sein.", false, "Dann bräuchtest du nicht mehr zu rechnen. Schau dir an, was passiert, wenn nur der Baum kippt."]]
+    ["Stab und Baum müssen gleich lang sein.", false, "Dann bräuchtest du nicht mehr zu rechnen. Schau dir an, was passiert, wenn nur der Baum kippt."],
+    ["Stab und Baum müssen parallel sein, also gleich schief.", true, "Gleich schief heißt: parallel. Dann stimmt die Rechnung."]]
 });
 
 /* ---------- 5 Buchstaben ---------- */
@@ -172,7 +172,7 @@ auswahl($("a-buch1"), { frage: "Welcher Buchstabe steht an der Schattenspitze?",
 auswahl($("a-buch2"), { frage: "Welche Strecke ist der Baum?",
   antworten: [["AB", false, "AB ist kurz und steht näher bei Z. Das ist der Stab."], ["ZD", false, "ZD ist die lange schräge Linie, der Sonnenstrahl."], ["CD", true, "C ist unten am Boden, D ist die Spitze."]] });
 auswahl($("a-buch3"), { frage: "CD ist der Baum. Welche Strecke ist sein ganzer Schatten?",
-  antworten: [["AC", false, "AC geht nur vom Stab bis zum Baum. Der Schatten reicht bis zur Schattenspitze."], ["ZC", true, "Von der Schattenspitze Z bis zum Fuß vom Baum. Also 5 + 15 = 20."], ["ZA", false, "ZA ist der Schatten vom Stab."]] });
+  antworten: [["ZC", true, "Von der Schattenspitze Z bis zum Fuß vom Baum. Also 5 + 15 = 20."], ["AC", false, "AC geht nur vom Stab bis zum Baum. Der Schatten reicht bis zur Schattenspitze."], ["ZA", false, "ZA ist der Schatten vom Stab."]] });
 
 const eine = id => figur($(id), { za: 4, zc: 12, zb: 5, ab: 2, text: { ZA: "4", AC: "8", ZB: "5", BD: "y", AB: "2", CD: "x" } });
 const bild = (id, text, gross = false) => figur($(id), { za: 4, zc: 12, zb: 5, ab: 2, text, gross, hoehe: text.ZC ? 480 : 380 });

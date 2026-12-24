@@ -280,8 +280,8 @@ $("w2-los").onclick = () => {
   const t0 = performance.now(); (function b(t) { if (lauf !== kurvenLauf) return; const u = Math.min(Math.max((t - t0) / 1600, 0), 1); kurvenBild(Math.round(1000 * u * u), linieFertig); u < 1 ? requestAnimationFrame(b) : ende(); })(t0);
 };
 const linienFrage = () => auswahl($("a-linie"), { frage: "Wo landen die drei Linien am Ende?", antworten: [
-  ["Jede ganz woanders", false, "Schau an den rechten Rand. Wie weit liegen die Linien dort auseinander?"],
   ["Nah beieinander, weit unter der Hälfte", true, "Am Anfang springen die Linien stark, dann werden sie ruhig. Am Ende liegen sie in der Nähe von 17 %. Aber nur ungefähr, nicht genau. Warum gerade 17 %? Das findest du gleich heraus."],
+  ["Jede ganz woanders", false, "Schau an den rechten Rand. Wie weit liegen die Linien dort auseinander?"],
   ["Bei der Hälfte, also bei 50 %", false, "Such 50 % links am Rand. Liegen die Linien am Ende so hoch?"]],
   dann: () => { linieFertig = true; kurvenBild(1000, true); } });
 /* 1000 Fälle suchen, in denen 5 Würfe ohne Sechs vorkamen, und den nächsten Wurf ansehen */
@@ -371,8 +371,8 @@ function wetter(svg, tage) {
 wetter($("a2"));
 auswahl($("a-a2"), { frage: "Was sagt diese Zahl?", antworten: [
   ["Es regnet morgen 30 % vom Tag", false, "Die Zahl sagt nichts darüber, wie lange es regnet. Sie sagt, wie leicht es überhaupt regnet."],
-  ["An ungefähr 3 von 10 Tagen mit dieser Vorhersage regnet es", true, "Ob morgen einer von diesen 3 Tagen ist, weiß niemand sicher."],
-  ["Es bleibt morgen sicher trocken", false, "30 % ist weniger als die Hälfte. Aber unmöglich ist Regen damit nicht."]], dann: () => wetter($("a2"), true) });
+  ["Es bleibt morgen sicher trocken", false, "30 % ist weniger als die Hälfte. Aber unmöglich ist Regen damit nicht."],
+  ["An ungefähr 3 von 10 Tagen mit dieser Vorhersage regnet es", true, "Ob morgen einer von diesen 3 Tagen ist, weiß niemand sicher."]], dann: () => wetter($("a2"), true) });
 
 /* ---------- 7 Üben ---------- */
 const ganz = n => Math.abs(n - Math.round(n)) < 1e-9, KENNT = "Der Zufall hat kein Gedächtnis. Was vorher kam, ändert nichts.";
@@ -501,10 +501,9 @@ const verlust = () => {
     fehler: [{ wert: 200, text: "200 € bezahlt er. Dafür bekommt er aber Gewinne für 120 €." }, { wert: 120, text: "120 € sind die Gewinne wert. Wie viel hat er dafür bezahlt?" }, { wert: 118, text: "2 € kostet ein Los. Er kauft aber 100 Lose." }, { wert: 20, text: "Du hast mit 100 € gerechnet. Ein Los kostet aber 2 €." }, { wert: 160, text: "Für 80 Lose bekommt er nichts. Aber die 20 Gewinne sind auch nicht alle 2 € wert. Rechne: bezahlt minus zurückbekommen." }, { wert: 320, text: "Du hast zusammengezählt. Die Gewinne bekommt er aber zurück." }],
     sonst: "Wie viel bezahlt er für 100 Lose? Wie viel sind seine Gewinne wert?", hilfen: ["Er bezahlt 100 · 2 € = 200 €.", "Er bekommt Gewinne für 120 €.", "200 − 120 = 80."] });
 };
-anzahl($("a-lohnt"), { offen: true, frage: "Schritt 1 von 2: Wie viel Euro sind alle Gewinne zusammen wert?", einheit: "€", wert: 120, auch: 80, ok: "50 + 40 + 30 = 120.", dann: () => { const z = $("a-lohnt");
-  if (z._letzt < 100) { const a = z.querySelector(".antwort"); kasse($("p1"), "80 €"); z.querySelector(".aufgabe>p").textContent = "Wie viel Euro Verlust macht jemand, der alle 100 Lose kauft?"; a.innerHTML = `<p><strong>Richtig.</strong> Das ist schon das Endergebnis: der Verlust, wenn jemand alle Lose kauft. Die Gewinne sind 120 € wert. ${verlustOk}</p>`; return geloest(z, a); }
+anzahl($("a-lohnt"), { offen: true, frage: "Schritt 1 von 2: Wie viel Euro sind alle Gewinne zusammen wert?", einheit: "€", wert: 120, ok: "50 + 40 + 30 = 120.", dann: () => {
   verlust(); $("a-lohnt").querySelector("input").focus({ preventScroll: true }); },
-  fehler: [{ wert: 62, text: "Du hast jeden Preis nur einmal gezählt. Es gibt aber 4 Bälle und 15 Stifte." }, { wert: 20, text: "20 ist die Zahl der Gewinne. Gefragt ist, wie viel Euro sie wert sind." }, { wert: 200, text: "200 € kosten alle Lose. Gefragt ist hier erst, was die Gewinne wert sind." }, { wert: 90, text: "Da fehlen noch die 15 Stifte." }, { wert: 70, text: "Da fehlen noch die 4 Bälle: 4 · 10 €." }],
+  fehler: [{ wert: 62, text: "Du hast jeden Preis nur einmal gezählt. Es gibt aber 4 Bälle und 15 Stifte." }, { wert: 20, text: "20 ist die Zahl der Gewinne. Gefragt ist, wie viel Euro sie wert sind." }, { wert: 200, text: "200 € kosten alle Lose. Gefragt ist hier erst, was die Gewinne wert sind." }, { wert: 90, text: "Da fehlen noch die 15 Stifte." }, { wert: 70, text: "Da fehlt noch der Flamingo für 50 €." }, { wert: 80, text: "Hier sind erst die Gewinne gefragt, noch nicht der Verlust. Zähl auch die 4 Bälle mit: 4 · 10 €." }],
   sonst: "Rechne jede Zeile aus: Wie viele, und wie viel ist jeder Gewinn wert?", hilfen: ["1 Flamingo: 50 €. 4 Bälle: 4 · 10 € = 40 €.", "15 Stifte: 15 · 2 € = 30 €. Die Nieten sind 0 € wert.", "50 + 40 + 30 = 120."] });
 szeneEnde();
 

@@ -61,7 +61,7 @@ function allgemein(k, soll) {
   if (nur === 0 && gleich(k, [0, soll[0], 0])) return "Die Zahl stimmt. Ein x gehört hier aber nicht dazu.";
   if (gleich(b, s)) { const f = da.filter(p => k[p] !== soll[p]); return f.length === 1 ? `Fast. Prüf noch einmal das Vorzeichen von ${glied(soll[f[0]], f[0])}.` : "Fast. Prüf noch einmal die Vorzeichen."; }
   if (soll[0] && soll[1] && !k[0] && !k[2] && !soll[2] && (b[1] === Math.abs(soll[0] + soll[1]) || b[1] === s[0] + s[1])) return "Du hast Glieder mit x und Zahlen ohne x zusammengezählt. Die bleiben getrennt.";
-  const f = da.filter(p => !k[p]); if (da.length > 1 && f.length === 1 && da.every(p => p === f[0] || k[p] === soll[p])) return "Was du hast, stimmt. Es fehlt aber noch ein Glied.";
+  const f = da.filter(p => !k[p]); if (da.length > 1 && f.length === 1 && [0, 1, 2].every(p => p === f[0] || k[p] === soll[p])) return "Was du hast, stimmt. Es fehlt aber noch ein Glied.";
   return null;
 }
 /* Einen Term eintippen. s: { frage, term, ok, fehler: [[Term, Text], …], sonst: Text oder Funktion, hilfen }. ende: Wer gleich das Endergebnis eintippt, ist auch fertig. */

@@ -62,7 +62,7 @@ function schritte(basis, liste, { ab = 1, von = liste.length + ab - 1, offen = f
     aufgabe(ziel, { tol: .0041, ...s, frage: `<span class="schritt">Schritt ${i + ab} von ${von}</span>${s.frage}`, offen: offen || i < letzter, dann: () => {
       s.dann?.(); if (i < letzter) { los(i + 1); inSicht(feld(i + 1)); feld(i + 1).querySelector("input").focus({ preventScroll: true }); } else dann?.(); } });
     if (sprung && i < letzter) ziel.addEventListener("submit", e => {
-      const z = liste[letzter], n = lies(ziel.querySelector("input").value); if (ziel.querySelector(".geloest") || !nahe(n, z.wert, .0041) || nahe(n, s.wert, .0041)) return;
+      const z = liste[letzter], n = lies(ziel.querySelector("input").value); if (einheitSatz(ziel.querySelector("input").value, z.einheit) || ziel.querySelector(".geloest") || !nahe(n, z.wert, .0041) || nahe(n, s.wert, .0041)) return;
       e.preventDefault(); e.stopPropagation(); ziel.innerHTML = `<p class="antwort ok">Du bist schon weiter. ${zz(z.wert)} ${z.einheit} gehört zum letzten Schritt.</p>`;
       los(letzter); const f = feld(letzter).querySelector("form"); f.querySelector("input").value = zahl(z.wert); f.requestSubmit();
     }, true);
@@ -415,7 +415,7 @@ function ueben() {
 }
 /* Geführte Aufgabe: Wer in Schritt 1 gleich das Endergebnis eintippt, liegt nicht falsch. */
 $("a-ueben").addEventListener("submit", e => {
-  if (!/Schritt 1 von 2/.test($("a-ueben").querySelector(".aufgabe>p").textContent)) return; const f = $("a-ueben").querySelector("input"), n = lies(f.value); if (!nahe(n, ueb.wert, .0041) || nahe(ueb.wert, ueb.wegQ, .0041)) return;
+  if (!/Schritt 1 von 2/.test($("a-ueben").querySelector(".aufgabe>p").textContent)) return; const f = $("a-ueben").querySelector("input"), n = lies(f.value); if (einheitSatz(f.value, f.nextSibling?.textContent) || !nahe(n, ueb.wert, .0041) || nahe(ueb.wert, ueb.wegQ, .0041)) return;
   e.preventDefault(); e.stopPropagation(); f.value = zahl(ueb.wegQ, 4); const form = f.closest("form"); setTimeout(() => { form.requestSubmit(); const g = $("a-ueben").querySelector("input"); g.value = zahl(ueb.wert, 4); g.closest("form").requestSubmit(); });
 }, true);
 $("ueb-neu").onclick = () => { ueben(); $("s1").scrollIntoView({ block: "center" }); };
