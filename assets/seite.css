@@ -58,7 +58,7 @@ h2{font-size:clamp(1.45rem,5.2vw,1.9rem);line-height:1.2;margin:1.8em 0 .5em;tex
 .strahl{stroke:var(--strahl);stroke-width:4;stroke-dasharray:12 9}
 .stab{stroke:var(--stab);stroke-width:9}
 .mass{fill:none;stroke:var(--zeichen);stroke-width:4}
-.motiv text{font:800 56px system-ui,sans-serif;fill:var(--zeichen)}
+.frage{fill:none;stroke:var(--zeichen);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
 
 /* Zeichnungen: Skizze oder bemalt. Licht von links oben.
    a = kräftig, b = blass, o/m/n = Fläche im Licht/halb/im Schatten, d = tiefer Schatten,
@@ -97,7 +97,8 @@ h2{font-size:clamp(1.45rem,5.2vw,1.9rem);line-height:1.2;margin:1.8em 0 .5em;tex
 .kachel strong,.kachel .stand{padding:0 .7rem}
 .kachel strong{font-size:clamp(1.02rem,4.7vw,1.2rem);line-height:1.25;hyphens:auto}
 .kachel:hover strong{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.15em}
-.kachel .stand{font-size:clamp(.8rem,4.1vw,1rem)}
+.kachel .fach{padding:.15rem .7rem .3rem;color:var(--leise);font-size:1rem;line-height:1.3}
+.kachel .stand{margin-top:auto;font-size:clamp(.8rem,4.1vw,1rem)}
 .stand{font-size:1rem;color:var(--leise);white-space:nowrap}
 .stand.da{color:var(--land);font-weight:700}
 
@@ -119,6 +120,8 @@ summary:hover .weg{text-decoration:underline;text-underline-offset:.15em}
 .wege li:not(.da):before{content:"";justify-self:center;width:.7rem;height:.7rem;border:2px solid var(--leise);border-radius:50%}
 .wege li.da>.symbol{width:1.4rem;height:1.4rem;padding:.2rem;border-radius:50%;background:var(--land);fill:var(--bg)}
 .wege li a{display:flex;align-items:center;min-height:2.75rem;font-weight:700}
+.wege a:has(+small){align-items:flex-end}
+.wege li.da small{margin-bottom:.35rem;line-height:1.3}
 .wege small{display:block;font-size:1rem;color:var(--leise)}
 .zurueck a,.links a{display:inline-flex;align-items:center;min-height:2.75rem;gap:.35rem;padding-block:0}
 .zurueck{margin-top:1.5rem}
@@ -126,6 +129,7 @@ summary:hover .weg{text-decoration:underline;text-underline-offset:.15em}
 /* Für Lehrkräfte: ganz unten auf der Startseite, zugeklappt */
 .lehrkraft{max-width:46rem;margin-top:3rem;border-block:2px solid var(--linie)}
 .lehrkraft summary{color:var(--leise)}
+.lehrkraft h3{margin:1.4rem 0 .2rem;font-size:1.2rem}
 .lehrkraft ul{list-style:none;margin:0 0 1rem;padding:0}
 .lehrkraft li{display:flex;flex-wrap:wrap;align-items:center;gap:0 .8rem}
 .lehrkraft li a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:700}
@@ -145,7 +149,10 @@ footer p{margin:.4rem 0}
 @media (prefers-contrast:more){:root{--linie:var(--leise)}}
 /* Logo */
 .logo img{display:block;width:auto;height:2.75rem}
-h1.logo img{width:min(100%,34rem);height:auto}
+.start p.logo{max-width:none;margin:1rem 0 .8rem;padding:0}
+.start .logo img{width:min(100%,34rem);height:auto}
+.start h1{font-size:clamp(1.45rem,5.2vw,1.9rem);margin:.4em 0 .2em}
+.start h1+p{margin:.2em 0}
 p.logo{max-width:46rem;margin:auto;padding:.7rem 1rem 0}
 p.logo a{display:inline-block}
 p.logo+.pfad{padding-top:0}
@@ -186,6 +193,7 @@ body .quellen a{padding-block:.3rem}
 /* Kästchen mit der Jahrgangsstufe */
 .klassen{display:inline-flex;gap:.25rem;flex:none}
 .klassen b{display:grid;place-items:center;min-width:1.65rem;height:1.65rem;padding:0 .3rem;border:2px solid var(--land);border-radius:.35rem;color:var(--land);font-size:1rem;line-height:1}
+.klassen [data-text]:before{content:attr(data-text)}
 .klassen i{font-style:normal;margin-right:.2rem}
 .klassen-satz{margin-bottom:.9rem}
 .klassen .wort{padding:0 .5rem}
