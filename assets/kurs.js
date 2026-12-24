@@ -188,6 +188,7 @@ addEventListener("click", e => {
   const b = e.target.closest?.(".auswahl > button"), aus = b?.closest(".aufgabe")?.querySelector(".antwort");
   if (b?.isConnected && aus?.classList.contains("ok") && b.closest(".auswahl").querySelector(".daneben") && !b.closest(".auswahl").querySelector(".urteil.gut-so")) return b.insertAdjacentHTML("beforeend", ' <b class="urteil gut-so">✓ richtig</b>');
   if (!b?.isConnected || !aus?.classList.contains("hinweis") || b.hasAttribute("aria-pressed") || b.querySelector(".urteil")) return;
+  if (/^Du (vermutest|schätzt):/.test(aus.textContent.trim())) return; // Eine Vermutung wird erst am Ende geprüft, sie ist hier weder richtig noch falsch
   const umweg = /^(Das geht|Das stimmt( auch)?,|Das ist erlaubt|Diese Gleichung stimmt zwar|Die Höhe geht auch)|Das geht auch/.test(aus.textContent.trim());
   b.classList.add("daneben"); b.insertAdjacentHTML("beforeend", ` <b class="urteil">✗ ${umweg ? "passt nicht" : "falsch"}</b>`);
 });

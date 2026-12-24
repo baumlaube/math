@@ -315,10 +315,10 @@ zahlFrage($("a-zurueck"), { frage: "Wie viele Becher Rot gehören in den kleinen
 
 /* ---------- 5 Üben ---------- */
 const DINGE = [
-  { art: LIMO, o: "Zitronen", satz: (a, b) => `Aus ${a} Zitronen werden ${b} Gläser Limo. Sie soll immer gleich schmecken.`, will: d => `Du willst ${d} Gläser machen.`, hast: c => `Du hast ${c} Zitronen. x sind die Gläser Limo, die daraus werden.`, r: [[1, 2], [2, 3], [2, 5], [1, 3]] },
-  { art: WAFFEL, o: "Eier", satz: (a, b) => `Aus ${a} Eiern werden ${b} Waffeln. Das Rezept bleibt gleich.`, will: d => `Du willst ${d} Waffeln backen.`, hast: c => `Du hast ${c} Eier. x sind die Waffeln, die daraus werden.`, r: [[2, 3], [3, 4], [1, 2], [2, 5]] },
-  { art: ZUCKER, o: "Löffel Zucker", satz: (a, b) => `Für ${b} Muffins braucht man ${a} Löffel Zucker. Alle Muffins sollen gleich süß sein.`, will: d => `Du willst ${d} Muffins backen.`, hast: c => `Du hast ${c} Löffel Zucker. x sind die Muffins, für die das reicht.`, r: [[2, 3], [3, 4], [3, 5], [4, 5]] },
-  { art: KAKAO, o: "Löffel Kakao", satz: (a, b) => `Für ${b} Tassen braucht man ${a} Löffel Kakao. Er soll immer gleich schmecken.`, will: d => `Du willst ${d} Tassen machen.`, hast: c => `Du hast ${c} Löffel Kakao. x sind die Tassen, für die das reicht.`, r: [[3, 1], [3, 2], [5, 2], [2, 1]] }];
+  { art: LIMO, o: "Zitronen", satz: (a, b) => `Aus ${a} Zitronen werden ${b} Gläser Limo. Sie soll immer gleich schmecken.`, will: d => `Du willst ${d} Gläser machen.`, hast: c => `Du hast ${c} Zitronen. x ist die Anzahl der Gläser Limo, die daraus werden.`, r: [[1, 2], [2, 3], [2, 5], [1, 3]] },
+  { art: WAFFEL, o: "Eier", satz: (a, b) => `Aus ${a} Eiern werden ${b} Waffeln. Das Rezept bleibt gleich.`, will: d => `Du willst ${d} Waffeln backen.`, hast: c => `Du hast ${c} Eier. x ist die Anzahl der Waffeln, die daraus werden.`, r: [[2, 3], [3, 4], [1, 2], [2, 5]] },
+  { art: ZUCKER, o: "Löffel Zucker", satz: (a, b) => `Für ${b} Muffins braucht man ${a} Löffel Zucker. Alle Muffins sollen gleich süß sein.`, will: d => `Du willst ${d} Muffins backen.`, hast: c => `Du hast ${c} Löffel Zucker. x ist die Anzahl der Muffins, für die das reicht.`, r: [[2, 3], [3, 4], [3, 5], [4, 5]] },
+  { art: KAKAO, o: "Löffel Kakao", satz: (a, b) => `Für ${b} Tassen braucht man ${a} Löffel Kakao. Er soll immer gleich schmecken.`, will: d => `Du willst ${d} Tassen machen.`, hast: c => `Du hast ${c} Löffel Kakao. x ist die Anzahl der Tassen, für die das reicht.`, r: [[3, 1], [3, 2], [5, 2], [2, 1]] }];
 const zf = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const PLAN = ["oben", "unten", "rueck", "dreieck", "zurueck"];
 /* x gehört zu P (gleiche Sache, bekannt). Dazu S (andere Sache bei x) und R (andere Sache bei P): x = P · S : R */
@@ -335,12 +335,12 @@ function stelle(art) {
   let a = p * m, b = q * m, c = p * n, d = q * n; const [o, u] = [D.art[0][0], D.art[1][0]];
   if (art === "komma") { // halbe Löffel: Rezept 2 : ungerade Zahl von Halben
     const k = wuerfel([[6, 4, 5], [6, 4, 7], [5, 10, 7], [9, 6, 5], [10, 4, 3], [7, 2, 5]]); [a, b, d] = k; c = a * d / b; const Z = DINGE[3];
-    return { P: a, S: d, R: b, x: c, einheit: "Löffel", frage: `Wie viele Löffel Kakao braucht man für ${d} Tassen? Halbe Löffel sind erlaubt.`, text: `${Z.satz(a, b)} ${Z.will(d)} x sind die Löffel Kakao dafür.`, auf: "Oben Löffel, unten Tassen: ", gl: [[X, d], [a, b]], malen: x => mengen($("s7"), [x ? zahl(x) : X, d], [a, b], KAKAO) };
+    return { P: a, S: d, R: b, x: c, einheit: "Löffel", frage: `Wie viele Löffel Kakao braucht man für ${d} Tassen? Halbe Löffel sind erlaubt.`, text: `${Z.satz(a, b)} ${Z.will(d)} x ist die Anzahl der Löffel Kakao dafür.`, auf: "Oben Löffel, unten Tassen: ", gl: [[X, d], [a, b]], malen: x => mengen($("s7"), [x ? zahl(x) : X, d], [a, b], KAKAO) };
   }
   if (art === "rueck") return { P: c, S: b, R: d, x: a, rueck: true, einheit: o, frage: "Welche Zahl gehört an die Stelle vom Fragezeichen?", text: `Diesmal kennst du x schon: x = ${c} ${D.o} für ${d} ${u}. Dafür fehlt im Rezept eine Zahl: Wie viele ${D.o} braucht man dort für ${b} ${u}? Beide Verhältnisse sind gleich.`, auf: "Setz x ein: ", gl: [[c, d], ["?", b]],
     malen: x => mengen($("s7"), [`x = ${c}`, d], [x ? String(x) : "?", b], [["", D.art[0][1]], D.art[1]]) };
   const oben = art === "oben" || (art !== "unten" && Math.random() < .5);
-  return { P: oben ? a : b, S: oben ? d : c, R: oben ? b : a, x: oben ? c : d, einheit: oben ? o : u, frage: `Wie viele ${oben ? D.o : u} sind x?`, text: `${D.satz(a, b)} ${oben ? `${D.will(d)} x sind die ${D.o} dafür.` : D.hast(c)}`, auf: `Oben ${o}, unten ${u}: `, gl: oben ? [[X, d], [a, b]] : [[c, X], [a, b]],
+  return { P: oben ? a : b, S: oben ? d : c, R: oben ? b : a, x: oben ? c : d, einheit: oben ? o : u, frage: `Wie viele ${oben ? D.o : u} sind x?`, text: `${D.satz(a, b)} ${oben ? `${D.will(d)} x ist die Anzahl der ${D.o} dafür.` : D.hast(c)}`, auf: `Oben ${o}, unten ${u}: `, gl: oben ? [[X, d], [a, b]] : [[c, X], [a, b]],
     malen: x => mengen($("s7"), oben ? [x ? String(x) : X, d] : [c, x ? String(x) : X], [a, b], D.art) };
 }
 function irrwege({ P, S, R, x }) {

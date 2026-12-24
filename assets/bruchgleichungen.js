@@ -373,7 +373,7 @@ const GD = [{ o: "6", u: X }, "=", { o: "4", u: "x − 5" }];
 const defBild = (t = null) => { const { add } = glBild(Z("def-1"), GD, { h: 330 }); strahl(add, 252, -2, 8, t === null ? {} : { loch: [0, 5], da: weich(t, 300, 900) }); };
 defBild();
 kette($("a-def"), [verbotSchritt(5, true),
-  { frage: `Wie schreibst du die Definitionsmenge auf? Ein Beispiel: Sind 2 und 7 verboten, schreibst du ${DM([2, 7])}.`, ok: `${DM([0, 5])} heißt: alle Zahlen ohne 0 und ohne 5. Im Zahlenstrahl sind an diesen zwei Stellen Löcher.`, dann: () => bewegung(Z("def-1"), 1300, defBild), antworten: [
+  { frage: `Wie schreibst du die Definitionsmenge auf? Ein Beispiel: Sind 2 und 7 verboten, schreibst du ${DM([2, 7])}.`, ok: `${DM([0, 5])} heißt: alle Zahlen ohne 0 und ohne 5. Auf der Zahlengeraden sind an diesen zwei Stellen Löcher.`, dann: () => bewegung(Z("def-1"), 1300, defBild), antworten: [
     ["<span class=\"nowrap\">D = &#123;0; 5&#125;</span>", false, "Das hieße: Nur 0 und 5 sind erlaubt. Genau diese zwei sind aber verboten."],
     [DM([5]), false, "Die 5 stimmt. Unter dem ersten Bruchstrich steht aber x allein. Welche Zahl ist darum auch verboten?"],
     [DM([0, 5]), true]] }]);

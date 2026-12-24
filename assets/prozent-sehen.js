@@ -340,18 +340,17 @@ const ARTEN = {
       fehler: [{ wert: kl, text: `Das ist die kleinere von beiden. Rechne auch ${kl === p ? "Can" : "Lina"} um.` }, { wert: Math.max(a, b), text: "Das ist die Zahl der Treffer. Rechne beide in Prozent um." }, { wert: 100 - kl, text: "Das ist der Teil, der daneben ging." }, { wert: 100 - l, text: "Das ist der Teil, der daneben ging." }], sonst: `Bring beide auf 100: ${n} und ${m}.`, hilfen: [`Lina: ${n} · ${100 / n} = 100, also ${a} · ${100 / n} = ${p}. Das sind ${p} %.`, `Can: ${m} · ${100 / m} = 100, also ${b} · ${100 / m} = ${q}. Das sind ${q} %.`, `Die größere Zahl ist ${l}.`] };
   }
 };
-const PLAN = ["bruch", "geld", "rueck"]; let richtig = 0, nr = 0, fig = null, beutel = [];
+/* Die ersten Aufgaben gehen Schritt für Schritt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = ["bruch", "geld"], UEBEN = sortenZiel({ komma: "Kommazahl und Prozent", bruch: "Anteil in Prozent", geld: "Prozent von Geld", besser: "Wer ist besser?" }); let nr = 0, fig = null, beutel = [];
 function ueben() {
-  const gefuehrt = nr < 2; let art = PLAN[nr]; nr++;
+  const gefuehrt = nr < 2; let art = PLAN[nr] || UEBEN.naechste(); nr++;
   if (!art) { if (!beutel.length) { beutel = Object.keys(ARTEN).filter(a => a !== fig?.art); for (let i = beutel.length - 1; i > 0; i--) { const j = zf(0, i); [beutel[i], beutel[j]] = [beutel[j], beutel[i]]; } } art = beutel.pop(); }
   const letztes = fig?.frage; let A; do A = ARTEN[art](gefuehrt); while (A.frage === letztes && A.l === fig.l);
   const z = $("a-ueben"); fig = { art, l: A.l, frage: A.frage, soll: A.l }; $("ueb-neu").classList.remove("haupt"); $("ueb-gegeben").textContent = A.text; us.classList.remove("schmal"); still(us); A.vor();
   const haupt = (vorab = false) => { fig.soll = A.l;
     rechne(z, { frage: (A.erst ? "Schritt 2 von 2: " : "") + A.frage, einheit: A.einheit ?? "%", wert: A.l, offen: true, ok: A.ok, fehler: A.fehler, sonst: A.sonst, hilfen: A.hilfen, dann: (versuche, stufe) => {
       A.nach();
-      if (stufe >= A.hilfen.length) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
-      richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Es gibt aber noch mehr Arten von Aufgaben, wenn du weitermachen magst.` : `${richtig} von 3 Aufgaben richtig.`;
-      if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt");
+      UEBEN.erledigt(art, { gefuehrt, stufe });
     } });
     if (vorab) { z.querySelector("input").value = k(A.l); z.querySelector("form").requestSubmit(); } };
   if (!A.erst) return haupt();

@@ -170,7 +170,7 @@ function rechnungB(add, x, y, a, b, e, px = 34, gleich = "=") {
   const T = [[`${zahl(a[0])} · ${kl(b[0])}`, OR], [" + ", TX], [`${kl(a[1])} · ${kl(b[1])}`, BL], [` ${gleich} `, TX], [zahl(e), LI]], t = el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "middle" }); t.style.fontSize = px + "px"; t.style.fontWeight = 700;
   for (const [s, f] of T) { const q = el("tspan", {}, s.replace(/ /g, "\u00a0")); q.style.fill = f; t.append(q); } return add(t);
 }
-/* Zahlenstrahl, auf dem das Skalarprodukt mitläuft */
+/* Zahlengerade, auf dem das Skalarprodukt mitläuft */
 function strahl(add, y, wert, max, x0 = 60, x1 = 660) {
   const X = v => (x0 + x1) / 2 + v / max * (x1 - x0) / 2; add(linie([x0 - 14, y], [x1 + 14, y], { stroke: TX, "stroke-width": 3 }));
   for (const v of [-max, 0, max]) { add(linie([X(v), y - 11], [X(v), y + 11], { stroke: TX, "stroke-width": v ? 3 : 6 })); txt(add, [X(v), y + 31], zahl(v), TX, 26); }
@@ -214,7 +214,16 @@ function wiese(svg, { p = [470, 478], h = "steht", s = 1.05, d = [200, 130], dre
   const vorn = d[1] > p[1] - 60, drachen = () => { const g = add(el("g", { transform: `translate(${d}) rotate(${dreh}) scale(.95)` })); g.innerHTML = '<path d="M-4-52L32-6L6 58L-32 6Z" fill="#e88f98" stroke="#7a4b2a" stroke-width="3"/><path d="M-32 6L32-6M-4-52L6 58" stroke="#7a4b2a" stroke-width="4"/><path d="M6 58q14 14 2 26t4 26" fill="none" stroke="#c22a22" stroke-width="4"/>'; };
   if (!vorn) drachen(); figurP(add, h, p[0], p[1], s); if (vorn) drachen();
 }
-schritte("a-drachen", [{ art: "wahl", quer: true, springt: false, frage: "Siehst du im Bild, ob die zwei Stäbe senkrecht stehen?", antworten: [["Ja", false, "Der Professor war sich auch sicher. Könntest du 90° von 92° unterscheiden?"], ["Nein", false, "Kann sein. Aber könntest du 90° von 92° unterscheiden?"], ["Sieht man nicht sicher", true, "Es ist nah an 90°. Ob es genau 90° sind, kann das Auge nicht entscheiden."]], dann: () => { $("drachen-zahlen").hidden = false; } }, { art: "spalte", klebt: false, vor: VB, frage: "Stab b geht von K bis zur Spitze vom Drachen. Welcher Vektor ist das?", soll: [-2, 5], ok: "2 nach links, 5 nach oben. Mit diesen Zahlen findest du gleich heraus, ob die Stäbe senkrecht stehen.",
+/* Vermutung: Mit dem Auge ist beides vertretbar, gerechnet wird es auf der Seite mit dem Skalarprodukt */
+let drachenTipp = "";
+{ const ziel = $("a-tipp"); ziel.innerHTML = `<div class="aufgabe"><p>Was vermutest du: Wie groß ist der Winkel zwischen den zwei Stäben?</p><div class="auswahl"></div><div class="antwort" role="status"></div></div>`;
+  const aus = ziel.querySelector(".antwort");
+  ["genau 90°", "nicht genau 90°"].forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t[0].toUpperCase() + t.slice(1);
+    b.onclick = () => { const neu = !drachenTipp; drachenTipp = t; ziel.querySelectorAll(".auswahl button").forEach(x => { x.style.borderColor = x === b ? "var(--akzent)" : ""; });
+      aus.className = "antwort hinweis"; aus.innerHTML = `<p>Du vermutest: <strong>${t}</strong>. Mit dem Auge irrt man sich leicht um ein paar Grad. Ob es stimmt, rechnest du bald selbst nach.</p>`;
+      if (neu) { $("drachen-zahlen").hidden = $("a-drachen").hidden = false; } inSicht(aus); };
+    ziel.querySelector(".auswahl").append(b); }); }
+schritte("a-drachen", [{ art: "spalte", kopf: "", klebt: false, vor: VB, frage: "Stab b geht von K bis zur Spitze vom Drachen. Welcher Vektor ist das?", soll: [-2, 5], ok: "2 nach links, 5 nach oben. Mit diesen Zahlen findest du gleich heraus, ob die Stäbe senkrecht stehen.",
   fehler: [[2, 5, "Die untere Zahl stimmt. Der Pfeil geht nach links, also gehört oben ein Minus hin."], [3, 1, "Das ist Stab a, der grüne Pfeil. Gefragt ist der lila Pfeil."], [2, -5, "Das ist der Weg von der Spitze zu K. Starte bei K."]], sonst: "Starte bei K. Zähl zuerst die Kästchen nach links, dann die nach oben.", hilfen: ["Starte bei K und geh zur Spitze vom lila Pfeil.", "Es sind 2 Kästchen nach links. Links heißt Minus: oben steht −2.", "Dann sind es 5 Kästchen nach oben: " + sp(-2, 5)], bild: null, dann: () => bauplan($("b-drachen"), { mass: true }) }]);
 bauplan($("b-drachen"));
 beimZeigen["drachen-1"] = einmal(filmBuehne($("drachen-1"), szeneFilm("vektoren-rechnen-1", "Ein Kind möchte einen Drachen, der ruhig fliegt. Professor Daumen fragt sich, ob die Stäbe im rechten Winkel stehen, und peilt sie nur mit dem Daumen an. Sein erster Drachen ist schief: Ein roter Keil zeigt, wie weit der Stab vom rechten Winkel entfernt ist. Der Drachen fliegt im Kreis und wickelt ihm die Schnur um die Beine. Der zweite Drachen ist auch schief. Beide kreisen immer schneller, bis nur noch sein Gesicht aus der Schnur herausschaut. Den dritten Drachen lässt das Kind nicht los. Auf Kästchenpapier steht am Winkel zwischen den Stäben: 90 Grad, Fragezeichen.")));
@@ -289,7 +298,7 @@ testBild();
 
 const stabBild = (t = null) => { const w = t !== null && t > 500; bauplan($("b-stab"), { prof: t !== null && t > 900 ? "erschrickt" : "verlegen", frage: t === null, winkel: w ? "93°" : null }); };
 schritte("a-stab", [{ art: "zahl", minus: true, springt: false, bild: () => stabBild(), frage: `Rechne das Skalarprodukt ${nw(`${VA} ${OD} ${VB}`)} aus.`, soll: -1, ok: "3 · (−2) + 1 · 5 = −6 + 5 = −1.", fehler: [[11, "3 · (−2) ist −6, nicht 6."], [17, "Du hast über Kreuz gerechnet. Das wäre die Fläche. Nimm oben mal oben plus unten mal unten."], [1, "−6 + 5 liegt noch unter 0."], [-11, "Zwischen den beiden Teilen steht Plus: −6 + 5."], [13, "Du hast über Kreuz gerechnet. Nimm oben mal oben plus unten mal unten."]], sonst: "Oben mal oben: 3 · (−2). Unten mal unten: 1 · 5. Zähl beides zusammen.", hilfen: ["Oben mal oben: 3 · (−2) = −6.", "Unten mal unten: 1 · 5 = 5.", "−6 + 5 = −1"] },
-  { art: "wahl", quer: true, bild: () => stabBild(), frage: "Das Skalarprodukt ist −1. Stehen die Stäbe senkrecht?", antworten: [["Ja", false, "−1 ist zwar nah an 0. Senkrecht ist es aber nur bei genau 0."], ["Nein", true, "Senkrecht wäre es nur bei genau 0. Der Winkel ist etwa 93°. Auch dieser Drachen würde im Kreis fliegen. Am Ende reparierst du ihn."]], dann: () => spiel("b-stab", 1500, stabBild, 80) }]);
+  { art: "wahl", quer: true, bild: () => stabBild(), frage: "Das Skalarprodukt ist −1. Stehen die Stäbe senkrecht?", antworten: [["Ja", false, "−1 ist zwar nah an 0. Senkrecht ist es aber nur bei genau 0."], ["Nein", true, "Senkrecht wäre es nur bei genau 0. Der Winkel ist etwa 93°. Auch dieser Drachen würde im Kreis fliegen. Am Ende reparierst du ihn."]], dann: () => { if (drachenTipp) $("a-stab").querySelector(".antwort p")?.insertAdjacentHTML("beforeend", drachenTipp === "genau 90°" ? " Vermutet hattest du genau 90°. Es sind aber ungefähr 3° mehr." : " Das hast du am Anfang richtig vermutet."); spiel("b-stab", 1500, stabBild, 80); } }]);
 
 /* ---------- Spitz oder stumpf ---------- */
 const VG = [3, 4], vorzOpt = { grad: true };

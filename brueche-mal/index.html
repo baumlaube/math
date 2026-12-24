@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/lektion.css?v=a6be6632ea">
 <link rel="stylesheet" href="../assets/brueche-mal.css?v=23a86e9226">
+<link rel="stylesheet" href="../assets/wiederholen.css?v=c33622b57d">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Teile vom Ganzen","item":"https://mathe.herrseibert.de/teile/"},{"@type":"ListItem","position":3,"name":"Brüche mal und geteilt","item":"https://mathe.herrseibert.de/brueche-mal/"}]}</script>
 <!-- blatt:stil --><link rel="stylesheet" href="../assets/arbeitsblatt.css?v=8e12bf6565"><!-- /blatt:stil -->
 <!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Brüche mal und geteilt","alternateName":"Wie viele Flaschen braucht er?","description":"Brüche malnehmen und teilen: Teil vom Teil am Bild, vorher kürzen, Kehrwert verstehen, gemischte Zahlen. Mit Übungen und Lösungen, kostenlos.","url":"https://mathe.herrseibert.de/brueche-mal/","image":"https://mathe.herrseibert.de/assets/teilen/brueche-mal.jpg?v=c8bb1d8e","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT45M","about":{"@type":"Thing","name":"Brüche mal und geteilt"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 6","typicalAgeRange":"11-12"}</script><!-- /suche -->
@@ -49,6 +50,13 @@
 <p class="meldung nur-stab" id="flaschen-text" role="status"></p>
 <p class="nur-stab">Im Fass sind 6 Liter Apfelsaft, in jede Flasche passt 1/2 Liter. Professor Daumen hat 6 : 1/2 gerechnet und gedacht: „Geteilt, also wird es weniger.“ Er hat nur 3 Flaschen geholt. Das war falsch. Dann ist der Griff vom Hahn abgebrochen, und der Saft lief weiter.</p>
 </article>
+<!-- noch --><article class="seite noch" id="noch-1">
+<h2>Das brauchst du gleich.</h2>
+<p>Gleich nimmst du Brüche mal. Dabei werden die Zahlen schnell groß. Dann hilft dir das Kürzen.</p>
+<p class="neben">Aus der Lektion „Erweitern, Kürzen, Vergleichen“</p>
+<div data-ordner="brueche-vergleichen" data-sorte="K" data-name="Erweitern, Kürzen, Vergleichen"></div>
+<div class="rahmen noch-weiter"><p>Du kannst auch ohne Antwort weitergehen.</p></div>
+</article><!-- /noch -->
 </section>
 <section data-titel="Mehrmals" hidden>
 <article class="seite" id="mal-1" data-aufgabe>
@@ -197,12 +205,28 @@
 <section data-titel="Üben" hidden>
 <article class="seite" id="ueben" data-aufgabe>
 <h2>Jetzt übst du.</h2>
+<p id="ueb-ziel">Ziel: jede Sorte einmal allein <span id="ueb-kreise" aria-hidden="true"></span></p>
 <div class="rahmen"><svg id="s7" role="img"></svg></div>
 <p id="ueb-gegeben"></p>
 <div id="a-ueben"></div>
-<p class="neben" id="ueb-stand" role="status">Dein Ziel: 3 richtige Aufgaben.</p>
+<p class="neben" id="ueb-stand" role="status">Eine Sorte ist geschafft, wenn du sie ohne „Hilf mir“ löst.</p>
+<ul id="ueb-sorten" aria-label="Sorten von Aufgaben"></ul>
 <div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
 </article>
+<!-- noch --><article class="seite noch" id="noch-2">
+<h2>Weißt du noch?</h2>
+<p>Jetzt kommt kurz ein anderes Thema. Die Aufgabe kennst du von früher. Du machst sie noch einmal, damit du sie nicht vergisst.</p>
+<p class="neben">Aus der Lektion „Teilen“</p>
+<div data-ordner="geteilt" data-sorte="rueck" data-name="Teilen"></div>
+<div class="rahmen noch-weiter"><p>Du kannst auch ohne Antwort weitergehen.</p></div>
+</article>
+<article class="seite noch" id="noch-3">
+<h2>Weißt du das auch noch?</h2>
+<p>Noch eine Aufgabe von früher, wieder ein anderes Thema. Danach geht es mit dem Professor weiter.</p>
+<p class="neben">Aus der Lektion „Brüche plus und minus“</p>
+<div data-ordner="brueche-plus" data-sorte="P" data-name="Brüche plus und minus"></div>
+<div class="rahmen noch-weiter"><p>Du kannst auch ohne Antwort weitergehen.</p></div>
+</article><!-- /noch -->
 </section>
 <section data-titel="Erwisch ihn!" hidden>
 <article class="seite" id="erwisch-1" data-aufgabe>
@@ -229,6 +253,7 @@
 <div id="a-k2"></div>
 <div id="ende-merke" hidden><p class="kern">Mal: <span class="bruch"><i>a</i><i>b</i></span> · <span class="bruch"><i>c</i><i>d</i></span> = <span class="bruch"><i>a · c</i><i>b · d</i></span><br>Geteilt: <span class="bruch"><i>a</i><i>b</i></span> : <span class="bruch"><i>c</i><i>d</i></span> = <span class="bruch"><i>a</i><i>b</i></span> · <span class="bruch"><i>d</i><i>c</i></span></p>
 <p>Gemischte Zahlen machst du vorher zu einem einzigen Bruch. Geteilt durch eine Zahl zwischen 0 und 1 wird es mehr: Das kleine Stück passt öfter hinein.</p></div>
+<p><strong>In zwei Tagen:</strong> <a href="../querbeet/#brueche-mal">Drei Aufgaben aus dieser Lektion</a>. Dann merkst du, was du behalten hast.</p>
 <!-- weiter --><p><strong>Darauf baut auf:</strong> <a href="../mehrmals-ziehen/">Mehrmals ziehen</a></p><!-- /weiter -->
 <p class="neben"><a href="../teile/">Zurück zu Teile vom Ganzen</a></p>
 </article>
@@ -259,12 +284,13 @@
 <noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
 </main>
 <footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
-<script src="../assets/kurs.js?v=69535e8986"></script>
+<script src="../assets/kurs.js?v=8fbeb8db8c"></script>
 <script src="../assets/figuren.js?v=b357c52ff3"></script>
-<script src="../assets/professor.js?v=1bd7984e9f"></script>
+<script src="../assets/professor.js?v=06cb55bd52"></script>
 <script src="../assets/bewegung.js?v=88708ae0c8"></script>
 <script src="../assets/blase.js?v=bdd54f67ce"></script>
-<script src="../assets/brueche-mal.js?v=17962b6cf7"></script>
+<script src="../assets/wiederholen.js?v=fe59b40de2"></script>
+<script src="../assets/brueche-mal.js?v=bf81899745"></script>
 <!-- blatt:skript --><script src="../assets/arbeitsblatt.js?v=ef3184b9b8"></script><!-- /blatt:skript -->
 </body>
 </html>

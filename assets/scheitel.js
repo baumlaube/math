@@ -254,7 +254,7 @@ kette($("a-weg"), [
     ["Die 9 gleich wieder abziehen.", true, "+ 9 und − 9 sind zusammen 0. So ändert sich nichts, und trotzdem ist das Quadrat voll. Die neun gestrichelten Quadrate werden abgezogen."],
     ["Die 5 weglassen.", false, "Setz zur Probe x = 0 ein. Vorher ist y = 5. Ohne die 5 und mit der 9 wäre y = 9."]] },
   einFeld({ frage: "Hinter dem Quadrat steht noch − 9 + 5. Wie viel ist das zusammen?", wert: -4, dann: () => stueck($("e2"), T2, T3), ok: `9 abziehen und 5 dazu: Es bleiben 4, die fehlen. Also ${nw("y = (x + 3)² − 4.")}`,
-    fehler: [{ wert: 4, text: "Es wird mehr abgezogen als dazukommt. Das Ergebnis ist kleiner als 0." }, { wert: -14, text: "Du hast 9 und 5 abgezogen. Die 5 wird aber dazugezählt." }, { wert: 14, text: "Vor der 9 steht ein Minus." }, { wert: -5, text: "Zähl auf dem Zahlenstrahl: Start bei −9, dann 5 nach rechts." }],
+    fehler: [{ wert: 4, text: "Es wird mehr abgezogen als dazukommt. Das Ergebnis ist kleiner als 0." }, { wert: -14, text: "Du hast 9 und 5 abgezogen. Die 5 wird aber dazugezählt." }, { wert: 14, text: "Vor der 9 steht ein Minus." }, { wert: -5, text: "Zähl auf der Zahlengeraden: Start bei −9, dann 5 nach rechts." }],
     sonst: "Start bei −9, dann 5 dazu.", hilfen: ["Von den neun Quadraten, die abgezogen werden, gleichen die fünf losen Quadrate fünf aus.", "9 − 5 = 4. Vier fehlen noch, also −4."] })],
   i => { $("z-ecke").innerHTML = ["y = x² + 6x + 5", `y = <span class="t1">x²</span> + <span class="t3">6x</span> <span class="t2">+ 9 − 9</span> + 5`, "y = (x + 3)² − 4"][i]; });
 

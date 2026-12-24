@@ -349,9 +349,10 @@ const LEIHT = [["Ein Imbiss", "ofen"], ["Eine Werkstatt", "werkstatt"], ["Ein Sp
 const MN = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"], glatt = (n, st = 2) => Math.abs(n - rund(n, st)) < 1e-7;
 /* Diese Paare aus Kapital und Zinssatz stehen auf Heft- und Aufgabenseiten schon ausgerechnet da */
 const BEKANNT = ["1000/6", "2400/5", "1800/4", "2000/9", "3000/4", "4500/4", "600/12", "1600/6", "1200/5", "700/4", "400/7", "200/6", "900/12"];
-const PLAN = ["monate", "zeit", "tage"]; let richtig = 0, nr = 0, fig = null;
+/* Die ersten Aufgaben gehen Schritt für Schritt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = ["monate", "zeit"], UEBEN = sortenZiel({ tage: "Zinsen für Tage", monate: "Zinsen für Monate", zeit: "Monate gesucht", kapital: "Kapital gesucht" }); let nr = 0, fig = null;
 function ueben() {
-  const alt = fig, art = PLAN[nr] || wuerfel(["monate", "tage", "tage", "kapital", "satz", "zeit"]), gefuehrt = nr < 2 || (["kapital", "satz"].includes(art) && !ueben[art]), schuld = Math.random() < .6; nr++; ueben[art] = true;
+  const alt = fig, art = PLAN[nr] || UEBEN.naechste() || wuerfel(["monate", "tage", "tage", "kapital", "satz", "zeit"]), gefuehrt = nr < 2 || (["kapital", "satz"].includes(art) && !ueben[art]), schuld = Math.random() < .6; nr++; ueben[art] = true;
   let K, p, n, J, Z, d1, m1, d2, m2; const rueck = !["monate", "tage"].includes(art), inTagen = art === "tage", datum = inTagen && nr > 3 && Math.random() < .6;
   for (;;) {
     K = wuerfel([300, 450, 500, 600, 720, 750, 800, 900, 1200, 1500, 1800, 2400, 3600]); p = schuld ? wuerfel([5, 6, 7, 8, 9, 10, 12]) : wuerfel([2, 3, 4]); J = K * p / 100;
@@ -389,9 +390,7 @@ function ueben() {
     sonst: z => !rueck ? (z > J ? `Für ein ganzes Jahr wären es ${geld(J)}. Es ist kürzer, also muss es weniger sein.` : `Rechne erst die Zinsen für ein Jahr aus, dann für einen ${einh}, dann für ${zeitT}.`) : art === "zeit" ? "Wie viel Zinsen sind es in einem Monat? Wie oft passt das in die ganzen Zinsen?" : art === "kapital" ? `Wie viel Zinsen sind es in einem ganzen Jahr? Das sind ${P} % vom Kapital.` : "Wie viel Zinsen sind es in einem ganzen Jahr? Wie viel Prozent vom Kapital sind das?",
     dann: (versuch, stufe) => {
       bild("alles");
-      if (stufe >= hilfen.length) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
-      richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`;
-      if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt");
+      UEBEN.erledigt(art, { gefuehrt, stufe });
     } });
   if (!gefuehrt) { bild("ziel"); return lang(); }
   bild("erst");

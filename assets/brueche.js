@@ -322,11 +322,12 @@ nachAntwort("a-g4", { gesicht: "verlegen", seite: "links", satz: "„Ich habe 12
 
 /* ---------- 7 Üben ---------- */
 /* L = ablesen, M = Teil von einer Menge, R = Ganzes gesucht, E = ergänzen, T = teilen, G = gemischte Zahl, S = Zahlenstrahl, V = welcher ist größer */
-const PLAN = [["L", false], ["M", true], ["R", true], ["E", false], ["V", false], ["T", false], ["S", false], ["G", false]], DINGE = ["Karten", "Perlen", "Nüsse", "Schrauben", "Bonbons"], VERGEBEN = ["L 4/9", "M 5/6 8", "M 3/4 5", "M 3/5 20", "R 2/3 9", "E 5/8", "T 3/4", "T 2/5", "S 4/7", "G 3/4 1"];
-let richtig = 0, nr = 0, zuletzt = "";
+/* Die ersten Aufgaben gehen Schritt für Schritt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = [["L", false], ["M", true], ["R", true]], UEBEN = sortenZiel({ L: "Bruch ablesen", S: "Zahlenstrahl", M: "Teil von einer Menge", R: "Das Ganze gesucht" }, { warm: 3 }), DINGE = ["Karten", "Perlen", "Nüsse", "Schrauben", "Bonbons"], VERGEBEN = ["L 4/9", "M 5/6 8", "M 3/4 5", "M 3/5 20", "R 2/3 9", "E 5/8", "T 3/4", "T 2/5", "S 4/7", "G 3/4 1"];
+let nr = 0, zuletzt = "";
 const echt = (lo, hi, zlo = 1) => { let n, z; do { n = lo + Math.floor(Math.random() * (hi - lo + 1)); z = zlo + Math.floor(Math.random() * (n - zlo)); } while (z >= n || ggt(z, n) > 1); return [z, n]; };
 function ueben() {
-  const [art, gefuehrt] = PLAN[nr] || [wuerfel([..."LMRETGSV"]), false], svg = $("s7"), ziel = $("a-ueben"); let z, n, k, g, neu; nr++;
+  const [art, gefuehrt] = PLAN[nr] || [UEBEN.naechste() || wuerfel([..."LMRETGSV"]), false], svg = $("s7"), ziel = $("a-ueben"); let z, n, k, g, neu; nr++;
   do { [z, n] = art === "T" ? echt(3, 6) : art === "G" ? echt(3, 6) : art === "L" ? echt(4, 10, 2) : echt(3, 9, 2); k = 3 + Math.floor(Math.random() * 6); g = 1 + Math.floor(Math.random() * 3); neu = `${art} ${z}/${n}${"MR".includes(art) ? " " + k : art === "G" ? " " + g : ""}`; } while (neu === zuletzt || VERGEBEN.includes(neu) || ("LE".includes(art) && z * 2 === n)); zuletzt = neu;
   const N = n * k, Z = z * k, ding = wuerfel(DINGE), T = tel(n); let bild, geg, liste, auftrag, falsch = 0;
   if (art === "L") { const wie = wuerfel(["kreis", "streifen", "blech"]), sp = n % 2 === 0 ? n / 2 : n === 9 ? 3 : 0, ze = sp ? n / sp : 1; auftrag = "Bruch ablesen"; geg = "Alle Teile sind gleich groß."; bild = ok => { const kr = wie === "kreis", gi = wie === "blech" && sp, add = leer(svg, kr ? 340 : 330); if (kr) kreis(add, { n, z }); else if (gi) { const w = 680 / sp, h = 200 / ze; bis(n).forEach(i => add(rechteck(20 + i % sp * w, 16 + Math.floor(i / sp) * h, w, h, i < z ? { ...FL, stroke: TEXT, "stroke-width": 4 } : { ...RAND, fill: PAP }))); } else streifen(add, { y: 60, h: 110, n, z }); zBruch(add, kr ? [500, 170] : [360, 275], ok ? z : "?", ok ? n : "?", { g: 44 }); };
@@ -351,9 +352,8 @@ function ueben() {
       : { frage: `Wie viele ${ding} sind ${z}/${n} von ${N}?`, einheit: ding, wert: Z, sonst: gefuehrt ? `Ein Teil sind ${k} ${ding}. Du brauchst ${z} Teile.` : `Teile die ${N} ${ding} zuerst in ${n} gleich große Teile.`, fehler: [{ wert: k, text: `Das ist erst 1/${n}. Gefragt sind ${z}/${n}.` }, { wert: N - Z, text: "Das ist der Rest, der übrig bleibt. Gefragt sind die, die du nimmst." }, { wert: N * z, text: `Du hast ${N} · ${z} gerechnet. Teile zuerst durch ${n}.` }, { wert: N / z, tol: .02, text: `Du hast durch ${z} geteilt. Teile durch den Nenner, also durch ${n}.` }], hilfen: [...(gefuehrt ? [] : [`1/${n} von ${N}: ${N} : ${n} = ${k}.`]), `${z}/${n} sind ${z} Teile: ${z} · ${k} = ${Z}.`], ok: `${N} : ${n} = ${k}, dann ${z} · ${k} = ${Z}.` };
     liste = gefuehrt ? [einsR, zwei] : [zwei]; }
   bild(false); $("ueb-gegeben").innerHTML = `<strong class="auftrag">${auftrag}</strong> ${br(geg)}`; svg.setAttribute("aria-label", geg.replace("_", " ")); $("ueb-neu").classList.remove("haupt");
-  const ende = liste[liste.length - 1], fertigJetzt = zaehlt => { bild(true); if (!zaehlt) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese zählt noch nicht mit. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
-    richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`; if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt"); };
-  ende.offen = true; ende.dann = (versuche, stufe) => fertigJetzt(!ende.hilfen.length ? !falsch : stufe < ende.hilfen.length);
+  const ende = liste[liste.length - 1], fertigJetzt = stufe => { bild(true); UEBEN.erledigt(art, { gefuehrt, stufe, falsch: !ende.hilfen.length && falsch > 0 }); };
+  ende.offen = true; ende.dann = (versuche, stufe) => fertigJetzt(stufe || 0);
   if (liste.length > 1) schritte(ziel, liste); else if (ende.antworten) { delete ziel.dataset.soll; uebWahl(ziel, ende, () => falsch++); } else (ende.z ? bruchfeld : frag)(ziel, ende);
 }
 /* Auswahl beim Üben: ohne Pfeil bei jeder einzelnen Aufgabe, falsche Klicks zählen mit */

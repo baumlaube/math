@@ -321,9 +321,9 @@ auswahl($("a-name"), { frage: "Welcher Satz sagt genau, was x ist?", antworten: 
   ["x ist der Preis von einem Eis in Euro.", true, "Jetzt ist x eine Zahl. 2x ist der Preis von zwei Eis. y ist der Preis von einer Limo in Euro. So wird aus Zettel I: 2x + y = 7. Und aus Zettel II: x + y = 5."]], dann: () => bewegung($("n1"), 5100, namenBild, 50) });
 
 function preisTabelle(letzt, t = null) {
-  const zus = t !== null, svg = $("n2"), add = leer(svg, 264 + 80), L = 250, w = 148, zeilen = [["x (Eis)", [1, 2, 3], "t-z"], ["y (Limo)", [5, 3, letzt], "t-klein"], ["x + y", [6, 5, 4], "t-gross"]];
+  const zus = t !== null, svg = $("n2"), add = leer(svg, 264 + 80), L = 250, w = 148, zeilen = [["x (Preis Eis)", [1, 2, 3], "t-z"], ["y (Preis Limo)", [5, 3, letzt], "t-klein"], ["x + y", [6, 5, 4], "t-gross"]];
   if (zus && t > 2100) { const r = el("rect", { x: L + w + 6, y: 12, width: w - 12, height: 250, rx: 12, fill: "var(--gutbg)", stroke: GRUEN, "stroke-width": 5 }); add(r); blinkt(r, t, 2200); }
-  zeilen.forEach(([n, werte, f], i) => { if (i === 2 && !zus) return; const y = 10 + i * 82; add(el("rect", { x: 10, y: y + 6, width: 700, height: 76, fill: "none", stroke: "var(--leise)", "stroke-width": 3 })); add(gross([28, y + 46], n, f, "start", 38));
+  zeilen.forEach(([n, werte, f], i) => { if (i === 2 && !zus) return; const y = 10 + i * 82; add(el("rect", { x: 10, y: y + 6, width: 700, height: 76, fill: "none", stroke: "var(--leise)", "stroke-width": 3 })); add(gross([28, y + 46], n, f, "start", i < 2 ? 29 : 38));
     werte.forEach((v, j) => { const e = gross([L + (j + .5) * w, y + 46], v + " €", f, "middle", 40); add(e); if (i === 2) nameFliegt(e, t, 200 + j * 450, [L + (j + .5) * w, y - 40]); }); });
   if (zus) { const e = gross([L + 1.5 * w, 296], "passt auch zu II", "", "middle", 34); e.style.fill = GRUEN; e.style.stroke = "none"; if (t > 2300) add(e); } else add(gross([360, 252], "Es gilt: 2x + y = 7", "", "middle", 38));
   svg.setAttribute("aria-label", `Tabelle. x: 1, 2, 3 Euro. y: 5, 3, ${letzt} Euro.` + (zus ? " x + y: 6, 5, 4 Euro. Nur die mittlere Spalte passt auch zu Zettel II." : ""));

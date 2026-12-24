@@ -9,17 +9,8 @@ sub,sup{font-size:.7em;line-height:0}
 button.vz{min-width:3.2rem;font-size:1.4rem;line-height:1;font-weight:700}
 .merke .bruch{font-size:.85em}
 .auswahl button{font-size:1.2rem}
-/* Erste Seite: Tafel unter dem Bild, das Endbild bleibt frei. Knöpfe sitzen im Himmel. */
-#loch-1 .zwischen{position:static;background:#1c1a17}
-#loch-1 .zwischen strong{margin:.2rem 0}
-#loch-1 .blase,#ende .blase{width:100%}
-#loch-1 .blase:before{left:calc(68% - .5rem)}#ende .blase:before{left:calc(80% - .5rem)}
+#ende .blase{width:100%}
+#ende .blase:before{left:calc(80% - .5rem)}
 @media (min-width:52rem){.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:32rem;margin:auto}}
 @media (min-width:561px){.rahmen svg text{font-size:28px}}
 .heft b span,.heft b .bruch{font-size:inherit}
-/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
-#loch-1.film .zwischen{position:static;background:#1c1a17}
-#loch-1.film .pfeil.nur-film,#loch-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#loch-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
-@media (min-width:52rem){#loch-1.film .rahmen{max-width:clamp(20rem,calc((100vh - 29rem) * 1.5),36rem);margin-inline:auto}}
-@media (min-width:52rem){#loch-1.film #film-blase{width:max-content;max-width:100%;box-sizing:border-box;margin-inline:auto}#loch-1.film #film-blase:before{left:45%}}

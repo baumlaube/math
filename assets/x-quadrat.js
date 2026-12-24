@@ -65,7 +65,7 @@ function hilfeDazu(ziel, saetze) {
 }
 const HALB = "Du hast halbiert. Gesucht ist aber eine Zahl, die mal sich selbst";
 
-/* ---------- Die Wiese: Zahlenstrahl in Metern, 0 am Baum, Boden bei y = 300 ----------
+/* ---------- Die Wiese: Zahlengerade in Metern, 0 am Baum, Boden bei y = 300 ----------
    Gibt { p, mal } zurück. p ist der Professor, er bleibt stehen, während mal(o) alles andere neu zeichnet.
    o: zettel, loecher [[Stelle, Tiefe, Erde darin]], haufen [[Stelle, Höhe]], dose [x, y], marke, brocken [[x, y]] */
 const WX = v => 360 + v * 52, BODEN = 300;
@@ -103,7 +103,7 @@ const nurFuenf = g => denkText(g, 372, -98, "x = 5", 100, "#b84a00"); // sein De
 const welchesNoch = g => { denkText(g, 440, -134, "x · x = 25", 70); denkText(g, 332, -52, "x = 5", 66); denkText(g, 550, -52, "x = ?", 76, DENKFRAGE); };
 async function szeneDose(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; };
-  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht auf einer Wiese mit Zahlenstrahl, auf einem Zettel steht x² = 25. In seiner Denkblase steht x mal x gleich 25, daneben eine Brotdose mit Fragezeichen. Dann denkt er: x gleich 5. Er geht auf dem Zahlenstrahl zur 5 und gräbt ein tiefes Loch. Die Brotdose ist nicht da. Dann rutscht der Erdhaufen zurück ins Loch, und er steckt bis zur Brust in der Erde. In der Denkblase steht jetzt: x mal x gleich 25, x gleich 5, x gleich Fragezeichen."></svg>';
+  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht auf einer Wiese mit Zahlengerade, auf einem Zettel steht x² = 25. In seiner Denkblase steht x mal x gleich 25, daneben eine Brotdose mit Fragezeichen. Dann denkt er: x gleich 5. Er geht auf der Zahlengeraden zur 5 und gräbt ein tiefes Loch. Die Brotdose ist nicht da. Dann rutscht der Erdhaufen zurück ins Loch, und er steckt bis zur Brust in der Erde. In der Denkblase steht jetzt: x mal x gleich 25, x gleich 5, x gleich Fragezeichen."></svg>';
   const svg = ziel.firstChild, { p, mal } = wiese(svg), q = s => p.querySelector(s), X = WX(5), H = 3.75, letzt = "„Die Erde ist wieder da. Die Dose nicht.“"; denkRaum(svg, 216, "#cdeafc");
   const ende = () => { mal({ loecher: [[5, 85, 52]], haufen: [[H, 8]], spaten: [WX(6.35), BODEN, 0] }); profHaltung(p, "verlegen"); stelle(p, X, BODEN + 85); }, frage = () => denkBlase(svg, { x: 190, y: -208, b: 506, h: 226, kopf: [622, 268] }, welchesNoch);
   if (ruhig) { ende(); frage(); sag(letzt); return fertig(); }
@@ -174,7 +174,7 @@ auswahl($("a-kern"), { frage: "Welche Aussage stimmt?", dann: () => bewegung($("
   ["√25 ist 5 und −5. Für x passen 5 und −5.", false, "Für x stimmt das. Das Zeichen √ meint aber immer nur eine Zahl, nämlich die ab 0."],
   ["√25 ist 5. Für x passen 5 und −5.", true, "√25 ist ein Zeichen für genau eine Zahl: die Zahl ab 0, also 5. Die Gleichung x² = 25 fragt nach allen Zahlen, die passen. Das sind zwei."]] });
 
-/* ---------- Zahlenstrahl mit Weg zur Zahl oben ----------
+/* ---------- Zahlengerade mit Weg zur Zahl oben ----------
    a: Lösung ohne Vorzeichen, oben: Text oben, frage: Text darunter, u: so weit sind die Wege von a und −a nach oben */
 function strahl(svg, { m = 6, a = 0, oben, frage = "", u = 0, fuss = false }) {
   const add = leeren(svg, 330), y = 256, X = v => 360 + v * 312 / m;

@@ -280,8 +280,23 @@ function gemPlus(svg, { G1, a, G2, b }, t = null) {
 const E2 = { G1: 1, a: [1, 2], G2: 2, b: [1, 3] }; gemPlus($("e2"), E2);
 bruchfeld($("a-e2"), { frage: "Wie viel ist 1_1/2 + 2_1/3? Links kommt die Zahl der Ganzen hin, rechts der Bruch.", g: 3, z: 5, n: 6, gemischt: true, sonst: "Zähl zuerst die Ganzen: 1 + 2. Dann rechne 1/2 + 1/3.", fehler: [["3_2/5", "Die Ganzen stimmen. 1/2 + 1/3 ist aber nicht 2/5. Mach zuerst die Nenner gleich."], ...irrGemischt(1, [1, 2], 2, [1, 3], 1)], hilfen: ["Die Ganzen: 1 + 2 = 3.", "Die Brüche: 1/2 + 1/3 = 3/6 + 2/6 = 5/6.", "Zusammen: 3_5/6."], ok: "Ganze: 1 + 2 = 3. Brüche: 3/6 + 2/6 = 5/6. Zusammen 3_5/6.", dann: () => danach("e2", 3800, t => gemPlus($("e2"), E2, t)) });
 
+/* Nach dem Wegnehmen: drei Zeilen übereinander. Jedes Stück aus „vorher“ steht genau darunter entweder bei „weg“ oder bei „Rest“. */
+function vorherWegRest(svg, { G, z, n, g2, z2, alt, alt2 }) {
+  const add = leer(svg, 344), N = G + 1, gap = 10, x = 150, w = (550 - gap * (N - 1)) / N, rest = G - 1 - g2, uebrig = z + n - z2, eins = (q, g) => g ? [...q, g] : q;
+  [["vorher", 58, FARBE], ["weg", 122, ZF], ["Rest", 186, GRUEN]].forEach(([name, y, farbe], i) => {
+    const R = reihe(add, { x, y, h: 50, w, gap, N, papier: false }), da = g => i === 0 || (g < rest) === (i === 2);
+    add(schrift([10, y + 25], name, i === 1 ? "t-z" : "", "start"));
+    bis(G - 1).filter(da).forEach(g => R.fuell(g, g + 1, farbe, { deck: i === 1 ? .35 : .85 }));
+    const [p, q] = i === 0 ? [0, n + z] : i === 1 ? [uebrig, n + z] : [0, uebrig]; R.fuell(G - 1 + p / n, G - 1 + q / n, farbe, { n, deck: i === 1 ? .35 : .85 });
+  });
+  // das gewechselte Ganze benennen, sonst zählt man oben ein Ganzes zu wenig
+  const links = x + (G - 1) * (w + gap); add(linie([links, 49], [links + w, 49], { stroke: NEN, "stroke-width": 5 }));
+  add(schrift([Math.max(290, Math.min(430, links + w / 2)), 26], `zerschnitten: 1 Ganzes = ${n} ${tel(n)}`));
+  rechnung(add, [340, 292], [eins(alt, G), "−", eins(alt2, g2), "=", eins([uebrig, n], rest)], 38);
+}
 /* Vorrat G z/n, davon wird g2 b weggenommen. wechseln: 0 bis 1, das letzte Ganze wird in n Teile geschnitten. nimm: 0 bis 1, die weggenommenen Stücke rutschen nach unten hinaus. n ist schon der gemeinsame Nenner */
 function vorrat(svg, { G, z, n, g2, z2, alt = [z, n], alt2 = [z2, n], einheit = "" }, { wechseln = 0, nimm = 0, fertig = false, zeigNenner = false, frage = false, zaehl = 0 } = {}) {
+  if (nimm >= 1 && fertig) return vorherWegRest(svg, { G, z, n, g2, z2, alt, alt2 });
   const add = leer(svg, 330), N = G + 1, gap = 12, w = (680 - gap * (N - 1)) / N, R = reihe(add, { x: 20, y: 24, h: 86, w, gap, N }), rest = G - 1 - g2, uebrig = z + n - z2, o = 1 - nimm;
   const stueck = (p, q, weg, opt = {}) => { if (weg && nimm) { add(rechteck(R.X(p), 24, R.X(q, true) - R.X(p), 86, { fill: "none", stroke: ZF, "stroke-width": 4, "stroke-dasharray": "9 8", opacity: nimm })); if (o > 0) { const e = R.fuell(p, q, FARBE, opt); e.setAttribute("transform", `translate(0 ${90 * nimm})`); e.setAttribute("opacity", o); } } else R.fuell(p, q, FARBE, opt); };
   bis(G - 1).forEach(i => stueck(i, i + 1, i >= rest)); const feinN = zeigNenner || wechseln ? n : alt[1];
@@ -337,9 +352,10 @@ mehl(); bruchfeld($("a-f3"), { frage: "Wie viel Kilogramm Mehl fehlen dir noch?"
 
 /* ---------- 7 Üben ---------- */
 /* P = plus, F = fehlender Bruch, W = gemischt minus mit Wechseln, M = minus, G = gemischt plus, T = Textaufgabe, R = Rest zum Ganzen, A = gleicher Nenner */
-const PLAN = [["P", true], ["F", true], ["W", true], ["M", false], ["G", false], ["T", false], ["R", false], ["A", false]];
+/* Die ersten zwei Aufgaben gehen Schritt für Schritt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = [["P", true], ["W", true]], UEBEN = sortenZiel({ F: "Ein Bruch fehlt", M: "Minus", P: "Plus", W: "Gemischte Zahlen minus" });
 const VERGEBEN = ["1/2+1/3", "1/2+1/4", "1/4+2/3", "1/6+3/4", "2/5+3/10", "1/2+3/10", "2/3+3/4", "1/4+1/3", "3/4-1/3", "7/8-1/2", "2/7+3/7", "1-2/5"];
-let richtig = 0, nr = 0, zuletzt = "";
+let nr = 0, zuletzt = "";
 const zuf = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1)), echt = (lo, hi) => { let n, z; do { n = zuf(lo, hi); z = zuf(1, n - 1); } while (ggt(z, n) > 1); return [z, n]; };
 const V = q => q[0] / q[1], schluessel = (a, b, op) => op > 0 ? [S(a), S(b)].sort().join("+") : S(a) + "-" + S(b);
 /* Zwei Brüche mit verschiedenen Nennern, kleiner gemeinsamer Nenner, Summe unter 1 oder Unterschied über 0 */
@@ -377,10 +393,9 @@ function baue(art, gefuehrt) {
     liste: [{ frage: T.frage, einheit: T.e, ...w, sonst: T.tipp + " Mach dafür die Nenner gleich.", fehler: w.fehler.map(([q, t]) => [q, t.replace("Hier steht ein Plus.", T.tipp).replace("Hier steht ein Minus.", T.tipp)]), hilfen: [`${T.tipp} Rechne ${S(a)} ${T.op > 0 ? "+" : "−"} ${S(b)}.`, ...w.hilfen] }] };
 }
 function ueben() {
-  const [art, gefuehrt] = PLAN[nr] || [wuerfel([..."PFWMGTRA"]), false], svg = $("s7"), ziel = $("a-ueben"); let A; nr++; do A = baue(art, gefuehrt); while (A.id === zuletzt); zuletzt = A.id;
+  const [art, gefuehrt] = PLAN[nr] || [UEBEN.naechste() || wuerfel([..."PFWMGTRA"]), false], svg = $("s7"), ziel = $("a-ueben"); let A; nr++; do A = baue(art, gefuehrt); while (A.id === zuletzt); zuletzt = A.id;
   A.bild(false); $("ueb-gegeben").innerHTML = `<strong class="auftrag">${A.auftrag}</strong> ${br(A.geg)}`; svg.setAttribute("aria-label", A.geg.replace(/_/g, " ")); $("ueb-neu").classList.remove("haupt");
-  const ende = A.liste[A.liste.length - 1]; ende.offen = true; ende.dann = (versuche, stufe) => { A.bild(true); if (stufe >= ende.hilfen.length) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese zählt noch nicht mit. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
-    richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`; if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt"); };
+  const ende = A.liste[A.liste.length - 1]; ende.offen = true; ende.dann = (versuche, stufe) => { A.bild(true); UEBEN.erledigt(art, { gefuehrt, stufe }); };
   if (A.liste.length > 1) schritte(ziel, A.liste); else (ende.z !== undefined ? bruchfeld : frag)(ziel, ende);
 }
 $("ueb-neu").onclick = () => { ueben(); $("s7").scrollIntoView({ block: "center" }); };

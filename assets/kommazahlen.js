@@ -517,9 +517,10 @@ const ARTEN = {
       sonst: `Vor dem Komma stehen die ganzen ${G}, dahinter zwei Stellen für die ${K}.`, hilfen: [`Vor dem Komma steht ${m}.`, `100 ${K} sind 1 ${G}. ${c} ${K} sind ${c} Hundertstel.`, `${c} Hundertstel sind ${st2(c / 100)}. Zusammen ${st2(l)}.`] };
   }
 };
-const PLAN = ["groesser", "mal", "rueck"]; let richtig = 0, nr = 0, fig = null, beutel = [];
+/* Die ersten Aufgaben gehen Schritt für Schritt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = ["groesser", "mal"], UEBEN = sortenZiel({ plus: "Plus", groesser: "Vergleichen", geteilt: "Geteilt", mal: "Mal" }); let nr = 0, fig = null, beutel = [];
 function ueben() {
-  const gefuehrt = nr < 2; let art = PLAN[nr]; nr++;
+  const gefuehrt = nr < 2; let art = PLAN[nr] || UEBEN.naechste(); nr++;
   if (!art) { if (!beutel.length) { beutel = Object.keys(ARTEN).filter(a => a !== fig?.art); for (let i = beutel.length - 1; i > 0; i--) { const j = zf(0, i); [beutel[i], beutel[j]] = [beutel[j], beutel[i]]; } } art = beutel.pop(); }
   const letztes = fig?.text; let A; do A = ARTEN[art](gefuehrt); while (A.text === letztes && A.l === fig.l);
   const z = $("a-ueben"); fig = { art, l: A.l, text: A.text, soll: A.l }; $("ueb-neu").classList.remove("haupt"); $("ueb-gegeben").textContent = A.text; $("b-ueben").setAttribute("role", "img");
@@ -528,9 +529,7 @@ function ueben() {
   const haupt = (vorab = false) => { fig.soll = A.l;
     rechne(z, { frage: (A.erst ? "Schritt 2 von 2: " : "") + A.frage, einheit: A.einheit || "", wert: A.l, offen: true, ok: A.ok, fehler: A.fehler, sonst: A.sonst, hilfen: A.hilfen, dann: (versuche, stufe) => {
       A.nach();
-      if (stufe >= A.hilfen.length) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
-      richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Es gibt aber noch mehr Arten von Aufgaben, wenn du weitermachen magst.` : `${richtig} von 3 Aufgaben richtig.`;
-      if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt");
+      UEBEN.erledigt(art, { gefuehrt, stufe });
     } });
     if (vorab) { z.querySelector("input").value = k(A.l); z.querySelector("form").requestSubmit(); } };
   if (!A.erst) return haupt();

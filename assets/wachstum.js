@@ -246,7 +246,7 @@ reihe($("a-anfang"), [
 const ZW = (kopf, ys, m) => ({ kopf, xs: bis(2), ys, mal: voll(2, "· q"), ...m });
 tabSteht("r2", ZW(["Stunde", "Zahl"], [40, "", 90]));
 $("heft-2").innerHTML = heftSchritte([
-  ["Schreib auf, was du weißt.", "a = 40, x = 2, y = 90"], ["Setz in die Formel ein. Gesucht ist q.", "y = a · q<sup>x</sup><br>90 = 40 · q² <span class='um'>| : 40</span>"], ["q² soll allein stehen. Teile beide Seiten der Gleichung durch 40.", "q² = 90 : 40 = 2,25"], ["Welche Zahl gibt mal sich selbst 2,25? Das ist die Wurzel. Eine negative Zahl passt hier nicht.", "q = √2,25 = 1,5"], ["Mach die Probe.", "40 · 1,5 = 60<br>60 · 1,5 = 90"], ["Schreib eine Antwort. 1,5 sind 150 %, also 50 % mehr.", "q = 1,5, das sind<br>jede Stunde 50 % mehr."]]);
+  ["Schreib auf, was du weißt.", "a = 40, x = 2, y = 90"], ["Setz in die Formel ein. Gesucht ist q.", "y = a · q<sup>x</sup><br>90 = 40 · q² <span class='um'>| : 40</span>"], ["q² soll allein stehen. Teile beide Seiten der Gleichung durch 40.", "q² = 90 : 40 = 2,25"], ["Welche Zahl gibt mal sich selbst 2,25? Das ist die Wurzel. Eine Minuszahl (negative Zahl) passt hier nicht.", "q = √2,25 = 1,5"], ["Mach die Probe.", "40 · 1,5 = 60<br>60 · 1,5 = 90"], ["Schreib eine Antwort. 1,5 sind 150 %, also 50 % mehr.", "q = 1,5, das sind<br>jede Stunde 50 % mehr."]]);
 
 const K1 = ["Monat", "Abos"], K2 = ["Jahr", "Hefte"];
 reihe($("a-faktor"), [

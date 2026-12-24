@@ -115,12 +115,12 @@ const irrSeiteCos = (y, z, X, nx = "a") => { const p = y * y + z * z, k = 2 * y 
   { wert: Math.abs((p - k) * cos(X)), text: `Du hast zuerst ${zahl(p)} − ${zahl(k)} gerechnet. Der Kosinus gehört aber nur zu ${zahl(k)}. Rechne zuerst ${zahl(k)} · cos ${zahl(X)}°.` },
   { wert: Math.sqrt(Math.abs((p - k) * cos(X))), text: `Du hast zuerst ${zahl(p)} − ${zahl(k)} gerechnet. Der Kosinus gehört aber nur zu ${zahl(k)}. Rechne zuerst ${zahl(k)} · cos ${zahl(X)}°.` },
   { wert: Math.sqrt(p - k * cos(X) / 2), text: `Hast du die 2 vergessen? Die Korrektur ist 2 · ${zahl(y)} · ${zahl(z)} · cos ${zahl(X)}°.` },
-  { wert: Math.sqrt(p + k * cos(X)), text: X > 90 ? `cos ${zahl(X)}° ist negativ. Minus eine negative Zahl wird plus: Die Seite muss länger werden als bei 90°.` : "Du hast die Korrektur dazugezählt. Im Satz steht ein Minus davor." },
+  { wert: Math.sqrt(p + k * cos(X)), text: X > 90 ? `cos ${zahl(X)}° ist negativ. Minus eine Minuszahl (negative Zahl) wird plus: Die Seite muss länger werden als bei 90°.` : "Du hast die Korrektur dazugezählt. Im Satz steht ein Minus davor." },
   { wert: Math.sqrt(Math.max(p - k * sin(X), 0)), text: "Du hast den Sinus genommen. Im Kosinussatz steht cos." },
   { wert: Math.sqrt(p - k * Math.cos(X)), text: DEG }], x, .06); };
 const irrWinkelCos = (x, y, z, nx) => { const v = (y * y + z * z - x * x) / (2 * y * z), g = acos(v), q = "Das ist ein anderer Winkel im Dreieck. Links im Kosinussatz muss die Seite gegenüber vom gesuchten Winkel stehen: "; return sauber([
   { wert: v, tol: .006, text: `Das ist erst cos ${nx}. Den Winkel bekommst du daraus mit cos⁻¹.` },
-  { wert: -v, tol: .006, text: "Da ist das Vorzeichen falsch. Zieh erst auf beiden Seiten der Gleichung ab, dann teile durch die negative Zahl." },
+  { wert: -v, tol: .006, text: "Da ist das Vorzeichen falsch. Zieh erst auf beiden Seiten der Gleichung ab, dann teile durch die Minuszahl." },
   { wert: 180 - g, text: "Da ist ein Minus verloren gegangen. Achte auf das Vorzeichen, bevor du cos⁻¹ drückst." },
   { wert: acos((x * x + z * z - y * y) / (2 * x * z)), text: q + zahl(x) + "." }, { wert: acos((x * x + y * y - z * z) / (2 * x * y)), text: q + zahl(x) + "." },
   { wert: 90 - g > 0 ? 90 - g : g - 90, text: "Hast du sin⁻¹ gedrückt? Hier brauchst du cos⁻¹." },
@@ -447,7 +447,7 @@ waehle($("a-namen"), { frage: "Schritt 1 von 2: Welche Gleichung passt?", hilfe:
   [`${s("DF")}² = ${s("DE")}² + ${s("EF")}²`, false, "Das ist Pythagoras. Er gilt nur bei 90°. Hier sind es 110°, die Korrektur fehlt."]],
   dann: () => { bewegung($("n1"), 1500, t => { namen("?", true); $("n1").querySelectorAll("[data-t]").forEach((e, i) => nameFliegt(e, t, i * 200, [360, 200], [...$("n1").querySelectorAll(`[data-s="${e.dataset.t}"]`)])); });
     aufgabe($("a-namen-b"), { frage: "Schritt 2 von 2: Wie lang ist die Strecke von D nach F? Runde auf eine Stelle nach dem Komma.", einheit: "cm", ...genau(DN.s.a, 1), ok: "49 + 16 − 56 · cos 110° ≈ 65 + 19,2 = 84,2 und √84,2 ≈ 9,2 cm. cos 110° ist negativ, darum wird es mehr als 65.", dann: () => fliegt("n1", () => namen("9,2 cm", true), "a: 9,2 cm", '[data-s="a"]', { von: [360, 200] }),
-      fehler: irrSeiteCos(7, 4, 110, "|DF|"), sonst: "Setz 7 und 4 in die Gleichung ein. Rechne zuerst 2 · 7 · 4 · cos 110°.", hilfen: ["Setz ein: 7² + 4² − 2 · 7 · 4 · cos 110° = 65 − 56 · cos 110°.", "56 · cos 110° ≈ −19,2. Minus eine negative Zahl wird plus: 65 + 19,2 = 84,2.", "√84,2 = 9,17…, gerundet 9,2."] }); inSicht($("a-namen-b")); } }); }
+      fehler: irrSeiteCos(7, 4, 110, "|DF|"), sonst: "Setz 7 und 4 in die Gleichung ein. Rechne zuerst 2 · 7 · 4 · cos 110°.", hilfen: ["Setz ein: 7² + 4² − 2 · 7 · 4 · cos 110° = 65 − 56 · cos 110°.", "56 · cos 110° ≈ −19,2. Minus eine Minuszahl wird plus: 65 + 19,2 = 84,2.", "√84,2 = 9,17…, gerundet 9,2."] }); inSicht($("a-namen-b")); } }); }
 
 figur("g4", loes({ a: 7, b: 5, c: 6 }, {}), { farbig: ["a"], bogenAn: ["a"], seiten: { a: "a = 7 cm", b: "b = 5 cm", c: "c = 6 cm" }, winkel: { a: "α" } });
 $("heft-g4").innerHTML = heftSchritte([
@@ -590,7 +590,7 @@ async function szeneHeil() {
   const rahmen = svg.closest(".rahmen"); if (ruhig || rahmen.querySelector(".ecke")) return; const e = document.createElement("div"); e.className = "ecke"; e.innerHTML = `<button type="button" class="rund" aria-label="Noch mal ansehen" title="Noch mal ansehen">${symbol("arrow-clockwise")}</button>`; e.firstChild.onclick = () => { bl.hidden = true; maulFrage("a = 7 dm"); szeneHeil(); }; rahmen.append(e);
 }
 zweiSchritte("a-ende", { frage: "Die gesuchte Länge heißt a. Rechne zuerst a² aus.", einheit: "dm²", wert: 49, ok: "a² = 3² + 5² − 2 · 3 · 5 · cos 120° = 34 − 30 · (−0,5) = 34 + 15 = 49.",
-  fehler: [{ wert: 34, text: "So hat der Professor gerechnet: 3² + 5² ohne Korrektur. Im Maul sind aber 120°." }, { wert: 19, text: "cos 120° ist negativ: −0,5. Minus eine negative Zahl wird plus. Die Korrektur kommt also dazu." }, { wert: -2, text: "Du hast zuerst 34 − 30 gerechnet. Der Kosinus gehört nur zur 30." }, { wert: 41.5, text: "Hast du die 2 vergessen? Die Korrektur ist 2 · 3 · 5 · cos 120°." }, { wert: 64, text: "Das ist (3 + 5)². Der Kosinussatz beginnt mit 3² + 5²." }],
+  fehler: [{ wert: 34, text: "So hat der Professor gerechnet: 3² + 5² ohne Korrektur. Im Maul sind aber 120°." }, { wert: 19, text: "cos 120° ist negativ: −0,5. Minus eine Minuszahl wird plus. Die Korrektur kommt also dazu." }, { wert: -2, text: "Du hast zuerst 34 − 30 gerechnet. Der Kosinus gehört nur zur 30." }, { wert: 41.5, text: "Hast du die 2 vergessen? Die Korrektur ist 2 · 3 · 5 · cos 120°." }, { wert: 64, text: "Das ist (3 + 5)². Der Kosinussatz beginnt mit 3² + 5²." }],
   sonst: "Setz in den Kosinussatz ein: b = 3, c = 5, α = 120°. Rechne zuerst 2 · 3 · 5 · cos 120°.", hilfen: ["Zwei Seiten und der Winkel dazwischen: Kosinussatz. a² = 3² + 5² − 2 · 3 · 5 · cos 120°.", "3² + 5² = 34. Und 30 · cos 120° = 30 · (−0,5) = −15.", "34 − (−15) = 34 + 15 = 49."] },
 { frage: "Wie lang muss der Stab sein?", einheit: "dm", wert: 7, ok: "√49 = 7. Von Spitze zu Spitze sind es 7 dm. Der Stab vom Professor war 5,8 dm lang, also mehr als 1 dm zu kurz.", dann: () => { maulFrage("a = 7 dm"); szeneHeil(); },
   fehler: [{ wert: 49, text: "49 ist a². Für die Länge a fehlt noch die Wurzel." }, { wert: 24.5, text: "Du hast halbiert. Gesucht ist die Zahl, die mal sich selbst 49 ergibt." }], sonst: "Welche Zahl ergibt mal sich selbst 49?", hilfen: ["a² = 49. Du suchst die Zahl, die mal sich selbst 49 ergibt.", "Zieh die Wurzel: a = √49.", "7 · 7 = 49. Also 7."] });

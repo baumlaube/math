@@ -352,10 +352,11 @@ function linear(a, b, c, d, x) { // a·x + b = c·x + d
   return { x, gl: v => `${mx(a, v)}${plusminus(b)} = ${c ? mx(c, v) + " + " : ""}${d}`, li: v => a * v + b, re: v => c * v + d, ok: o.join(" ") + ` Also x = ${x}.`, hilfen: h, fehler: f.filter(e => e[1]).map(([wert, text]) => ({ wert, text })),
     ...(b < 0 ? { kette: g => ({ start: g ? String(x) : "x", schritte: [...(n > 1 ? [`· ${n}`] : []), `− ${B}`], ende: String(d), zurueck: [...(n > 1 ? [g ? `: ${n}` : "?"] : []), g ? `+ ${B}` : "?"] }) } : { waage: g => g ? { wert: x, l: { x: 1 }, r: { k: x } } : { wert: x, l: { x: a, k: b }, r: { x: c, k: d } } }) };
 }
-const PLAN = ["zwei", "beide", "rueck", "zweiminus", "geteilt"];
-let richtig = 0, nr = 0, fig = null;
+/* Die ersten zwei Aufgaben gehen Schritt für Schritt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = ["zwei", "beide"], UEBEN = sortenZiel({ rueck: "Andere Zahl gesucht", zwei: "x auf einer Seite", beide: "x auf beiden Seiten", geteilt: "x geteilt" });
+let nr = 0, fig = null;
 function ueben() {
-  const vorher = fig?.gl(), art = PLAN[nr] || wuerfel(Object.keys(ARTEN)), gefuehrt = nr < 2; nr++;
+  const vorher = fig?.gl(), art = PLAN[nr] || UEBEN.naechste() || wuerfel(Object.keys(ARTEN)), gefuehrt = nr < 2; nr++;
   do fig = ARTEN[art](); while (fig.gl() === vorher || (gefuehrt && fig.vor.wert === fig.x) || fig.doppelt);
   const a = fig, s = $("s7"), malen = g => a.waage ? waage(s, a.waage(g)) : (s._lauf = (s._lauf || 0) + 1, kette(s, a.kette(g))); s._w = null; malen(false);
   if (a.kette) s.setAttribute("aria-label", `Pfeile von x nach rechts: ${a.kette().schritte.join(", dann ")}, das ergibt ${a.kette().ende}. Darunter gehen Pfeile mit Fragezeichen zurück zu x.`);
@@ -368,9 +369,7 @@ function ueben() {
     aufgabe(ziel, { frage: a.rueck ? "Welche Zahl gehört an die Stelle vom Fragezeichen?" : "Wie groß ist x?", einheit: "", offen: true, wert: a.x, tol: .004, ok: a.ok, hilfen, fehler: irr, sonst: a.rueck ? "Setz zuerst die bekannte Zahl für x ein." : "Was stört noch neben dem x? Mach es mit dem Gegenteil weg, auf beiden Seiten.",
       dann: (versuche, stufe) => {
         malen(true);
-        if (stufe >= hilfen.length) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
-        richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`;
-        if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt");
+        UEBEN.erledigt(art, { gefuehrt, stufe });
       } });
     const f = ziel.querySelector("form"), i = f.querySelector("input"); i.setAttribute("aria-label", a.rueck ? "Fehlende Zahl" : "x"); let anders = false;
     f.addEventListener("submit", () => { // Probe mit der eingetippten Zahl, an der Waage auch sichtbar

@@ -363,7 +363,8 @@ fotos(); frag($("a-foto-1"), { frage: "Wie viele kleine Fotos bedecken das groß
 
 /* ---------- 7 Üben ---------- */
 /* K = Karte zu echt, T = aufteilen, R = echt zu Karte (rückwärts), V = gleiche Mischung, M = Maßstab bestimmen, A = Anteil, X = kürzen, L = Vergrößerung */
-const PLAN = [["K", true], ["T", true], ["R", true], ["V"], ["M"], ["A"], ["X"], ["L"]]; let richtig = 0, nr = 0, zuletzt = "";
+/* Die ersten Aufgaben gehen Schritt für Schritt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = [["K", true], ["T", true]], UEBEN = sortenZiel({ V: "Gleiche Mischung", K: "Von der Karte in echt", T: "Im Verhältnis aufteilen", R: "Von echt auf die Karte" }); let nr = 0, zuletzt = "";
 const zuf = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1)), teilerfremd = (lo, hi) => { let a, b; do { a = zuf(lo, hi); b = zuf(lo, hi); } while (a === b || ggt(a, b) > 1); return [a, b]; };
 const ORTE = [["Dorf", "Turm"], ["Schule", "Bad"], ["Hafen", "Kirche"], ["Mühle", "Burg"]];
 const alsWeg = m => m >= 1000 ? Z(m / 1000) + km : Z(m) + me;
@@ -393,10 +394,9 @@ function baue(art, gefuehrt) {
   let k, r, n; do { k = wuerfel([5, 10, 20, 50]); r = zuf(2, 15); n = k * r / 10; } while (n % 1 || n < 3 || n > 12 || n === r || (k === 20 && r === 4)); return { id: `L${k}|${r}`, auftrag: "Vergrößerung", geg: `Der Käfer ist im Maßstab ${VH(k, 1)} gezeichnet. Die Zeichnung ist ${n}${cm} lang.`, bild: da => tierbild(svg, n, k, da ? 9999 : null, r + NB + "mm"), liste: [{ frage: "Wie viele Millimeter ist der Käfer in echt lang?", einheit: "mm", wert: r, fehler: [F(r / 10, "Das stimmt in Zentimetern. Gefragt sind Millimeter."), F(n * 10, "So lang ist die Zeichnung in mm. In echt ist der Käfer kleiner."), F(n, `${n}${cm} ist die Zeichnung lang. In echt ist der Käfer kleiner.`), F(n * 10 * k, "Du hast mal genommen. Der Käfer ist in echt kleiner, also geteilt."), F(n * k, "Du hast mal genommen. Der Käfer ist in echt kleiner, also geteilt.")], sonst: `Rechne die Zeichnung in mm um. Teile dann durch ${k}.`, hilfen: [`${n}${cm} = ${n * 10}${NB}mm.`, `${n * 10} : ${k} = ${r}.`], ok: `${n}${cm} = ${n * 10}${NB}mm. ${n * 10} : ${k} = ${r}${NB}mm.` }] };
 }
 function ueben() {
-  const [art, gefuehrt] = PLAN[nr] || [wuerfel([..."KTRVMAXL"]), false], ziel = $("a-ueben"); let A; nr++; do A = baue(art, gefuehrt); while (A.id === zuletzt); zuletzt = A.id;
+  const [art, gefuehrt] = PLAN[nr] || [UEBEN.naechste() || wuerfel([..."KTRVMAXL"]), false], ziel = $("a-ueben"); let A; nr++; do A = baue(art, gefuehrt); while (A.id === zuletzt); zuletzt = A.id;
   A.bild(false); $("ueb-gegeben").innerHTML = `<strong class="auftrag">${A.auftrag}</strong> ${A.geg}`; $("s7").setAttribute("aria-label", A.geg); $("ueb-neu").classList.remove("haupt");
-  const ende = A.liste[A.liste.length - 1]; ende.offen = true; ende.dann = (versuche, stufe) => { A.bild(true); if (stufe >= ende.hilfen.length) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese zählt noch nicht mit. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
-    richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`; if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt"); };
+  const ende = A.liste[A.liste.length - 1]; ende.offen = true; ende.dann = (versuche, stufe) => { A.bild(true); UEBEN.erledigt(art, { gefuehrt, stufe }); };
   if (A.liste.length > 1) schritte(ziel, A.liste); else (ende.a ? verh : frag)(ziel, ende);
 }
 $("ueb-neu").onclick = () => { ueben(); $("s7").scrollIntoView({ block: "center" }); };

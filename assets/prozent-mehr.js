@@ -180,122 +180,19 @@ function laden(svg, { sag = "", schild = true } = {}) {
   const q = x => svg.querySelector(x), an = k => q(k).setAttribute("opacity", 1);
   return { p, s, kunde, globus, hoch, q, an };
 }
-/* ---------- Film: Das geduldige Kind ----------
-   Drehbuch: entwurf/drehbuecher/prozent-mehr.md. Gezeichnet in 390 × 314 Punkten, unten bleiben rund 58 für die Knöpfe frei.
-   Der Balken ist immer genau: hoch heißt mal 1,2, runter heißt mal 0,8. 60 €, 48 €, 10 € und 12 € kommen nie vor, auch keine Zahl von Runden. */
-const globusFilm = (() => {
-  const R = "#3b2c21", D = "#24221f", LI = "#8a1660", ROT = "#c22a22", m0 = 720 / 390, Y = 222, E = 253, H = 126, BX = 192, mix = (a, b, u) => a + (b - a) * u;
-  const G = (attr, ...t) => { const g = el("g", attr); g.append(...t); return g; }, F = (d, fill, a = {}) => el("path", { d, fill, ...a }), Z = (d, st = R, w = 2, a = {}) => el("path", { d, fill: "none", stroke: st, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...a });
-  const K = (x, y, b, h, fill, a = {}) => el("rect", { x, y, width: b, height: h, fill, ...a }), C = (cx, cy, r, fill, a = {}) => el("circle", { cx, cy, r, fill, ...a }), T = (x, y, t, gr, f = D) => { const e = el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central" }, t); e.style.cssText = `font-size:${gr}px;font-weight:700;fill:${f};stroke:none`; return e; };
-  const pfeil = (x, a, b, w = 5) => { const s = Math.sign(b - a); return Z(`M${x} ${a}V${b}M${x - 7} ${b - 8 * s}L${x} ${b}L${x + 7} ${b - 8 * s}`, D, w); };
-  /* Augen, die wandern: dx, dy = Pupille. froh: 1 = breites Lächeln, 0 = der Mund hängt */
-  const gesicht = (dx, dy, froh = 1) => { const r = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, a = x => `<ellipse cx="${x}" cy="-116" rx="6.6" ry="8" fill="#fff" stroke="${r}" stroke-width="1.2"/><circle cx="${x + dx}" cy="${-116 + dy}" r="2.3" fill="#1d1a19"/>`, q = (u, v) => mix(v, u, froh).toFixed(1);
-    return a(-10.4) + a(4.8) + s(`M-17.6 ${q(-125.4, -122)}q4.6 ${q(-4, -3)} 9.6 ${q(-1.6, -5)}M.4 ${q(-129, -127.4)}q5.6 ${q(-4, 1)} 10.8 ${q(.6, 5)}`, "#8f8779", 2.8) + `<path d="M${q(-12.4, -8)} ${q(-102, -95.4)}Q-2 ${q(-97, -100.4)} ${q(11.4, 5.6)} ${q(-104.6, -96)}Q${q(8.6, 3)} ${q(-90.4, -97.4)} -1.6 ${q(-90.4, -98)}Q${q(-10, -5)} ${q(-91, -97.4)} ${q(-12.4, -8)} ${q(-102, -95.4)}Z" fill="#fff" stroke="${r}" stroke-width="1.5"/>`; };
-  function prof({ x = 78, y = E, gr = 150, spiegel = true, ge, hand, hand2 }) {
-    const m = gr / 160, o = { ...PROFFIGUR.HALTUNG.steht }; if (ge) { PROFFIGUR.GESICHT.film = PROFFIGUR.GESICHT[ge] || ge; o.gesicht = "film"; }
-    const arm = (z, sx) => { const dx = (z[0] - x) / m * (spiegel ? -1 : 1) - sx, dy = (z[1] - y) / m + 86, w = Math.atan2(-dx, dy) * 180 / Math.PI, l = Math.hypot(dx, dy) / 44, k = Math.acos(Math.min(1, l)) * 180 / Math.PI, s = sx < 0 ? 1 : -1; return [w - k * s, w + k * s, Math.max(1, l)]; };
-    if (hand) o.arm = arm(hand, -10); if (hand2) o.arm2 = arm(hand2, 12); const g = G({ class: "prof-figur", transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(o); return g;
-  }
-  /* sitzt: 0 bis 1. dreh: Kopf schütteln, −1 bis 1. hand, hand2: Punkte für die Hände. schritt: Beine beim Gehen */
-  function kind({ x = 350, y = E, gr = 104, blick = [0, 0], mund = "ernst", sitzt = 0, dreh = 0, hand, hand2, schritt = 0 }) {
-    const m = gr / 102, p = (z, w) => z ? [(z[0] - x) / m, (z[1] - y) / m] : w, g = G({ transform: `translate(${x} ${y}) scale(${m})`, "stroke-linecap": "round", "stroke-linejoin": "round", stroke: R, "stroke-width": 1.6 });
-    g.append(...(sitzt ? [Z("M4-36H-20V-12", "#2f4870", 9), Z("M-20-8H-27", "#37312e", 7)] : [Z(`M-6-34L${-7 - schritt} 0M6-34L${7 + schritt} 0`, "#2f4870", 9), Z(`M${-7 - schritt}-2h${blick[0] > .5 ? 6 : -6}M${7 + schritt}-2h${blick[0] > .5 ? 6 : -6}`, "#37312e", 7)]), F("M-14-36Q-14-68 0-70Q14-68 14-36Z", "#e8730c"), C(0, -84, 15, "#f2c6a0"), F("M-15-86Q-14-103 0-102Q14-103 15-86Q0-95-15-86Z", "#6d431a"));
-    for (const q of [-5.6, 5.6]) g.append(C(q + dreh * 4, -83, 4.3, "#fff", { "stroke-width": 1 }), C(q + dreh * 4 + blick[0] * 2.2, -83 + blick[1] * 2.2, 2, "#1d1a19", { stroke: "none" }));
-    g.append(Z({ froh: "M-5-75.5Q0-71 5-75.5", ernst: "M-4-75H5", offen: "M-2-75.5a2.2 2.4 0 1 0 4 0z", traurig: "M-5-73.5Q0-77.5 5-73.5" }[mund], R, 1.6, { transform: `translate(${dreh * 4} 0)` }), Z(`M-11-60L${p(hand, [-24, -42])}M11-60L${p(hand2, [24, -42])}`, "#f2c6a0", 7)); return g;
-  }
-  const zettel = (x, y, auf, m = 1, dreh = 0) => G({ transform: `translate(${x} ${y}) rotate(${dreh}) scale(${m})` }, K(-36, -15, 72, 30, auf ? "#ffd23f" : "#f7a8c4", { rx: 5, stroke: D, "stroke-width": 2.2 }), T(0, .5, auf ? "+ 20 %" : "− 20 %", 19));
-  const muenze = (x, y, r) => G({}, C(x, y, r, "#f0c04a", { stroke: "#8a6414", "stroke-width": 1.8 }), T(x, y + .5, "€", r * 1.25, "#6b4a08"));
-  /* Globus mit Preisschild, x, y = Fuß. preis: Text auf dem Schild, „“ = ohne. dreht: 0 bis 1, das Schild wendet sich */
-  function globus(x, y, m, preis, dreht = 1) {
-    const g = el("g", { transform: `translate(${x} ${y}) scale(${m}) translate(-147 -254)`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = '<path d="M122 250H172M147 250V234M147 234A60 60 0 0 0 196 140" fill="none" stroke="#5f3f20" stroke-width="7"/><circle cx="147" cy="177" r="46" fill="#4a9ad0" stroke="#2b5f86" stroke-width="3"/><path d="M118 152Q132 138 146 146Q150 162 138 172Q134 190 126 182Q112 170 118 152ZM158 160Q176 152 184 168Q186 190 170 202Q158 190 160 178Z" fill="#6fae52"/>';
-    if (!preis) return g; const b = preis.length > 5 ? 54 : 44; return G({}, g, G({ transform: `translate(${x} ${y - 38}) scale(${Math.max(.05, dreht)} 1)` }, K(-b / 2, -11, b, 22, "#fff", { rx: 3, stroke: D, "stroke-width": 1.8 }), T(0, .5, preis, 16, preis[0] === "?" ? LI : "#b84a00")));
-  }
-  const tisch = (x = 256, b = 64) => G({}, K(x + 6, 190, b - 12, 54, "#a56c39", { stroke: "#5f3f20", "stroke-width": 2.5 }), K(x, 182, b, 10, "#c98f56", { rx: 2, stroke: "#5f3f20", "stroke-width": 2.5 }));
-  const stuhl = (x, y = E) => G({ transform: `translate(${x} ${y})` }, Z("M-14-28V0M14-62V0", "#7a4b2a", 6), K(-19, -34, 38, 8, "#c98f56", { rx: 2, stroke: "#5f3f20", "stroke-width": 2 }), Z("M14-60h-3M14-48h-3", "#7a4b2a", 5));
-  const wolke = ({ x, y, b, h, kopf }, op, ...inhalt) => { const g = G({ opacity: op }); gedankenblase(e => g.append(G({ transform: "scale(.5)" }, e)), { x: 2 * x, y: 2 * y, b: 2 * b, h: 2 * h, kopf: kopf.map(v => 2 * v) }); g.append(...inhalt); return g; };
-  /* Fenster: lauf 0 bis 1 ist ein Tag und eine Nacht. So sieht man, dass viel Zeit vergeht */
-  function fenster(lauf) { const nacht = lauf > .5, u = (lauf % .5) * 2, x = 318 + 58 * u, y = 62 - 34 * Math.sin(Math.PI * u); return G({}, K(312, 12, 70, 62, nacht ? "#27315f" : "#cdeafc", { stroke: "#8a6a3e", "stroke-width": 5 }), C(Math.min(373, Math.max(321, x)), y, 7, nacht ? "#f7ecb4" : "#ffc928"), Z("M347 12V74M312 43H382", "#8a6a3e", 2.5)); }
-  const raum = () => G({}, K(0, 0, 390, 316, "#f6ecd6"), K(0, Y, 390, 316 - Y, "#c9a877"), Z(`M0 ${Y}H390`, "#8a6a3e", 3));
-  /* p: Anteil vom Anfangspreis. alt: voriger Stand als leerer Rahmen. luecke: 0 bis 1, so deutlich ist das fehlende Stück. spur: Strich, wo er zuletzt stehen blieb */
-  function balken(p, { alt, luecke = 0, marke = 1, spur } = {}) {
-    const g = G({}), b = 46; if (alt) g.append(K(BX - b / 2, Y - H * alt, b, H * alt, "none", { rx: 2, stroke: "#8a5a2c", "stroke-width": 2, "stroke-dasharray": "5 4" }));
-    g.append(K(BX - b / 2, Y - H * p, b, H * p, "#f2a33c", { rx: 1.5, stroke: "#8a4512", "stroke-width": 2 })); if (luecke) g.append(K(BX - b / 2, Y - H, b, H * (1 - p), LI, { opacity: luecke }));
-    if (spur) g.append(Z(`M${BX - b / 2 - 15} ${Y - H * spur}h${b + 30}`, "#8a4512", 2, { "stroke-dasharray": "5 4" })); g.append(Z(`M${BX - 33} ${Y}H${BX + 33}`, R, 3)); if (marke) g.append(Z(`M${BX - 35} ${Y - H}h${70 * marke}`, ROT, 3.5)); if (marke === 1) g.append(T(BX + 54, Y - H, "50 €", 17, ROT)); return g;
-  }
-  const RAUF = [110, 36], RUNTER = [112, 71];
-  /* Stände am Ende einer Runde im Zeitraffer, dazwischen fehlen Runden: nach 1, 5, 9, 14, 20, 28, 40, 60 und 96 */
-  const STAND = [1, 5, 9, 14, 20, 28, 40, 60, 96].map(n => .96 ** n), TAKT = [520, 450, 390, 340, 300, 270, 250, 240];
-  const TEIL = {
-    /* Das Kind möchte den Globus, hat aber nur zwei Münzen */
-    kind(add, t, ms) {
-      add(raum()); add(fenster(.2)); add(balken(weich(t, 100, 400), { marke: weich(t, 350, 300) })); add(tisch()); add(globus(288, 182, .56, "50 €")); add(prof({ ge: "freundlich" }));
-      const op = weich(t, 450, 250) * (1 - weich(t, ms - 200, 200)); add(kind({ blick: t > 1100 ? [-.6, 1] : [-1, -.4], mund: t > 1200 ? "traurig" : "froh", hand: [328, 206] })); add(muenze(322, 200, 7.5)); add(muenze(334, 207, 7.5));
-      if (op) add(wolke({ x: 296, y: 6, b: 90, h: 92, kopf: [350, 140] }, op, globus(340, 84, .56, "")));
-    },
-    /* Er glaubt: rauf und runter, dann ist alles wie vorher */
-    glaubt(add, t, ms) {
-      add(raum()); add(fenster(.25)); add(balken(1)); add(tisch()); add(globus(288, 182, .56, "50 €")); add(kind({ blick: [-1, -.2], hand: [328, 206] })); add(muenze(322, 200, 7.5)); add(muenze(334, 207, 7.5)); add(prof({ gr: 142, ge: gesicht(-1, -4, .55) }));
-      const inhalt = [], a = weich(t, 350, 300), b = weich(t, 850, 300); if (a) inhalt.push(zettel(54, 32, true, .82 * a), pfeil(54, 76, mix(74, 55, a))); if (b) inhalt.push(zettel(122, 32, false, .82 * b), pfeil(122, 52, mix(54, 74, b)));
-      if (t > 1350) inhalt.push(T(167, 48, "=", 28), T(203, 40, "50 €", 20, ROT)); if (t > 1700) inhalt.push(T(203, 66, "?", 26, LI)); add(wolke({ x: 4, y: 4, b: 236, h: 90, kopf: [88, 116] }, weich(t, 0, 250) * (1 - weich(t, ms - 200, 200)), ...inhalt));
-    },
-    /* + 20 %: Der Balken steigt. Das Kind schüttelt den Kopf */
-    rauf(add, t) {
-      const h = weich(t, 0, 380), p = 1 + .2 * weich(t, 420, 600), s = t > 900 ? Math.sin((t - 900) / 95) : 0; add(raum()); add(fenster(.3)); add(balken(p, { alt: p > 1 ? 1 : 0 })); if (p > 1 && p < 1.2) add(pfeil(BX, 150, 118)); add(tisch()); add(globus(288, 182, .56, t < 420 ? "50 €" : "? €", Math.abs(Math.cos(Math.PI * weich(t, 300, 240)))));
-      add(kind({ blick: [-1, -.8], mund: t > 700 ? "traurig" : "ernst", dreh: s })); const z = [mix(84, RAUF[0], h), mix(190, RAUF[1], h)]; add(prof({ ge: "stolz", hand: [z[0] - 6, z[1] + 16] })); add(zettel(z[0], z[1], true, 1, -5));
-    },
-    /* − 20 %: Der Balken endet unter der Marke. Nur das Kind sieht es */
-    runter(add, t) {
-      const h = weich(t, 0, 380), p = 1.2 - .24 * weich(t, 420, 650), da = t > 1070, blink = da ? .55 + .35 * Math.sin((t - 1070) / 110) : 0; add(raum()); add(fenster(.35)); add(balken(p, { alt: p < 1.2 ? 1.2 : 0, luecke: blink })); if (p < 1.2 && !da) add(pfeil(BX, 118, 150)); add(tisch()); add(globus(288, 182, .56, "? €"));
-      add(kind({ blick: [-1, -.3], mund: da ? "offen" : "ernst" })); if (t > 1200) add(T(350, 122, "!", 36, LI)); const z = [mix(84, RUNTER[0], h), mix(190, RUNTER[1], h)], w = t > 1500 ? [RAUF[0] - 4, RAUF[1] + 14] : [z[0] - 8, z[1] + 15];
-      add(prof({ ge: gesicht(-1, -4), hand: w })); add(zettel(...RAUF, true, t > 1500 ? 1 + .08 * Math.sin((t - 1500) / 60) : 1, -5)); add(zettel(z[0], z[1], false, 1, 4));
-    },
-    /* Ein einziger Balken, auf und ab, er endet immer tiefer. Das Kind wartet auf einem Stuhl */
-    runden(add, t) {
-      let i = 0, r = t; while (i < TAKT.length - 1 && r > TAKT[i]) r -= TAKT[i++]; const u = Math.min(1, r / TAKT[i]), auf = u < .45, p = auf ? STAND[i] * (1 + .2 * weich(u, 0, .4)) : mix(STAND[i] * 1.2, STAND[i + 1], weich(u, .45, .5)), sitz = t > 480, sx = mix(420, 352, weich(t, 60, 400));
-      add(raum()); add(fenster(auf ? u / .9 : .5 + (u - .45) / 1.1)); add(balken(p, { spur: STAND[i] })); add(tisch()); add(globus(288, 182, .56, "? €")); add(stuhl(sx)); add(kind({ x: sitz ? 352 : 346, y: sitz ? E + 1 : E, blick: [-1, mix(-.4, .8, i / 7)], mund: i > 4 ? "froh" : "ernst", sitzt: sitz ? 1 : 0 }));
-      const z = auf ? RAUF : RUNTER; add(prof({ ge: gesicht(-1, -4), hand: [z[0] - 34, z[1] + 8] })); add(zettel(...RAUF, true, auf ? 1.12 : .86, -5)); add(zettel(...RUNTER, false, auf ? .86 : 1.12, 4));
-    },
-    /* Stille. Das Schild zeigt den Preis von jetzt. Das Kind bezahlt und trägt den Globus hinaus */
-    kauft(add, t) {
-      const wende = weich(t, 150, 350), zahlt = weich(t, 700, 350), nimmt = weich(t, 1080, 260), geht = weich(t, 1650, 720), kx = mix(344, 334, nimmt) + 150 * geht, gx = mix(288, kx + 21, nimmt), gy = mix(182, 226, nimmt) - 14 * Math.sin(Math.PI * nimmt), w = 5 * Math.sin(t / 90);
-      add(raum()); add(fenster(.2)); add(balken(STAND[8])); add(stuhl(372, E - 4)); add(tisch()); add(prof({ ge: "freundlich", hand: t > 900 ? [122 + w, 96] : null })); if (t > 900) add(Z(`M${134 + w} 84q7 7 4 16M${112 + w} 80q-7 1-11 7`, D, 2.6));
-      const nah = zahlt * (1 - nimmt), k = kind({ x: kx, blick: geht ? [1, 0] : t > 700 ? [-1, .5] : [-1, .1], mund: "froh", hand: nimmt ? [gx - 14, gy - 8] : zahlt ? [mix(326, 312, nah), mix(208, 178, nah)] : [328, 206], hand2: nimmt > .5 ? [gx + 8, gy - 8] : null, schritt: geht && geht < 1 ? 7 * Math.sin(t / 75) : 0 });
-      const kugel = globus(gx, gy, .56, wende < .5 ? "? €" : "0,99 €", Math.abs(Math.cos(Math.PI * wende))); add(kugel); add(k); if (nimmt > .4) add(kugel); const mz = zahlt < 1 ? [mix(322, 306, zahlt), mix(202, 174, zahlt)] : [mix(306, 280, weich(t, 1050, 200)), 174]; add(muenze(...mz, 8.5));
-    },
-    /* Nah: Er winkt noch, die Augen gehen zur Münze, erst dann fällt das Lächeln */
-    merkt(add, t) {
-      const a = weich(t, 550, 260), f = weich(t, 1150, 380), w = t < 1000 ? 9 * Math.sin(t / 95) : 0; add(K(0, 0, 390, 316, "#f6ecd6")); add(prof({ x: 252, y: 424, gr: 400, spiegel: false, ge: gesicht(mix(.6, -3.6, a), mix(-.6, 4.2, a), 1 - f), hand2: [mix(350 + w, 342, f), mix(92, 172, f)] }));
-      if (t < 1000) add(Z("M376 62q9 8 7 20M330 56q-8 2-13 9", D, 4)); add(K(-20, 214, 206, 110, "#a56c39", { stroke: "#5f3f20", "stroke-width": 3 })); add(K(-24, 206, 218, 14, "#c98f56", { rx: 3, stroke: "#5f3f20", "stroke-width": 3 })); add(muenze(84, 181, 24));
-    },
-    /* Die Frage: Der rechte Balken hat oben kein Ende, er verrät nichts */
-    schluss(add) {
-      add(raum()); add(K(64, Y - H, 56, H, "#f2a33c", { rx: 2, stroke: "#8a4512", "stroke-width": 2.4 })); add(Z(`M50 ${Y}H134M258 ${Y}H358`, R, 3)); add(F(`M272 ${Y}V34H344V${Y}Z`, "#ecd9ee", { opacity: .8 })); add(Z(`M272 ${Y}V34M344 ${Y}V34`, LI, 3, { "stroke-dasharray": "7 6" }));
-      add(Z(`M52 ${Y - H}H132`, ROT, 3.5)); add(Z(`M138 ${Y - H}H364`, ROT, 2.5, { "stroke-dasharray": "3 7" })); add(T(28, Y - H, "50 €", 18, ROT)); add(zettel(196, 130, true, 1.12)); add(zettel(196, 169, false, 1.12)); add(Z("M150 202H240M230 193L240 202L230 211", D, 6)); add(T(308, 156, "? €", 38, LI));
-    }
-  };
-  return (svg, teil, t = 0, ms = 0) => { svg.setAttribute("viewBox", "0 0 720 580"); svg.replaceChildren(G({ transform: `scale(${m0})` })); const g = svg.firstChild; TEIL[teil](e => (g.append(e), e), t, ms); };
-})();
-const FILMTEXT = "Professor Daumen verkauft einen Globus für 50 Euro. Er macht ihn 20 Prozent teurer, dann 20 Prozent billiger. Der Preisbalken endet unter der Marke. Er merkt es nicht und macht weiter, der Balken wird immer kleiner. Ein Kind wartet auf einem Stuhl, legt am Ende eine einzige Münze hin und trägt den Globus hinaus. Der Professor winkt, sieht die Münze und hört auf zu lächeln. Am Ende steht da die Frage: Was kostet der Globus nach plus 20 Prozent und minus 20 Prozent?";
-const FILMABLAUF = [["kind", 1850], ["glaubt", 2850], ["rauf", 1650], ["runter", 2150], ["runden", 2760], ["kauft", 2400], ["merkt", 2100], ["schluss", 900]];
-async function szeneGlobus(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf; blase.hidden = true; ziel.innerHTML = `<svg role="img" aria-label="${FILMTEXT}"></svg>`; const svg = ziel.firstChild;
-  if (ruhig) { globusFilm(svg, "schluss"); return fertig(); }
-  for (const [teil, ms] of FILMABLAUF) {
-    await new Promise(f => { const t0 = performance.now(); let vor = -99; (function s(jetzt) { const t = Math.min(Math.max(jetzt - t0, 0), ms); if (t - vor > 24 || t === ms) { globusFilm(svg, teil, t, ms); vor = t; } t < ms && !alt() ? requestAnimationFrame(s) : f(); })(t0); });
-    if (alt()) return;
-  }
-  fertig();
-}
+/* ---------- Film ----------
+   Drehbuch: entwurf/drehbuecher/prozent-mehr.md, Szene: entwurf/3d. Lässt er sich nicht abspielen, zeigt szeneFilm das Schlussbild. */
+const FILMTEXT = "Professor Daumen verkauft einen Globus für 50 Euro. Ein Kind hat nur zwei Münzen. Der Professor macht den Globus erst 20 Prozent teurer, dann 20 Prozent billiger. Er denkt: Am Ende sind es wieder 50 Euro. Aber er zieht 20 Prozent vom höheren Preis ab. Das ist mehr, als dazukam. Der Preis ist jetzt kleiner als 50 Euro, seine Vermutung war falsch. Er macht immer weiter, Runde für Runde wird es weniger. Das Kind wartet, legt am Ende eine einzige Münze hin und trägt den Globus hinaus. Der Professor winkt und erschrickt. Die Frage: Was kostet der Globus nach der ersten Runde?";
 
 /* ---------- 1 Der Globus ---------- */
-beimZeigen["schild-1"] = einmal(filmBuehne($("schild-1"), szeneGlobus));
+beimZeigen["schild-1"] = einmal(filmBuehne($("schild-1"), szeneFilm("prozent-mehr-1", FILMTEXT)));
 { const z = laden($("b1"), { sag: "Professor Daumen steht neben dem Preisschild vom Globus. Auf dem Schild steht 50 €. Darunter kleben zwei Zettel: + 20 % und − 20 %." }); z.an(".rauf"); z.an(".runter"); z.hoch(120); z.p.style.transform = ort(600, 374) + " scale(1.4)"; }
 /* Vermuten: Jede Antwort zählt, bewertet wird erst auf der übernächsten Seite */
 let tipp = "";
-{ const ziel = $("a-tipp"); ziel.innerHTML = `<div class="aufgabe"><p>Was vermutest du: Wie viel kostet der Globus nach der ersten Runde?</p><div class="auswahl"></div><div class="antwort" role="status"></div></div>`;
+{ const ziel = $("a-tipp"); ziel.innerHTML = `<div class="aufgabe"><p>Was vermutest du: Um wie viel Euro ändert sich der Preis in der ersten Runde?</p><div class="auswahl"></div><div class="antwort" role="status"></div></div>`;
   const aus = ziel.querySelector(".antwort");
-  ["weniger als 50 €", "genau 50 €", "mehr als 50 €"].forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t[0].toUpperCase() + t.slice(1);
-    b.onclick = () => { const neu = !tipp; tipp = t; ziel.querySelectorAll(".auswahl button").forEach(x => { x.style.borderColor = x === b ? "var(--akzent)" : ""; });
+  ["gar nicht", "ungefähr 2 €", "ungefähr 5 €", "ungefähr 10 €"].forEach(t => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", false); b.textContent = t[0].toUpperCase() + t.slice(1);
+    b.onclick = () => { const neu = !tipp; tipp = t; ziel.querySelectorAll(".auswahl button").forEach(x => { x.setAttribute("aria-pressed", x === b); x.style.borderColor = x === b ? "var(--akzent)" : ""; /* aria-pressed: eine Vermutung bekommt kein „✗ falsch“ aus kurs.js */ });
       aus.className = "antwort hinweis" + (neu ? "" : " mit-pfeil"); const p = aus.querySelector("p") || aus.appendChild(document.createElement("p")); p.innerHTML = `Du vermutest: <strong>${t}</strong>. Ob das stimmt, rechnest du jetzt selbst nach.`; if (neu) geloest(ziel, aus); inSicht(aus); };
     ziel.querySelector(".auswahl").append(b); }); }
 
@@ -313,7 +210,7 @@ aufgabe($("a-billiger"), { frage: "Jetzt macht der Professor den Globus 20 % bil
   ok: "20 % von 60 € sind 12 €. Und 60 € − 12 € = 48 €.",
   fehler: [{ wert: 50, text: "Du hast wieder 10 € weggenommen. Vor dieser Änderung stand aber 60 € auf dem Schild. Rechne nach: Wie viel sind 20 % davon?" }, { wert: 40, text: "20 % sind nicht 20 €. Und die 20 % gelten für den Preis, der gerade auf dem Schild steht." }, { wert: 12, text: "12 € fallen weg. Wie viel kostet der Globus dann?" }, { wert: 72, text: "Du hast 12 € dazugezählt. Der Globus wird aber billiger." }, { wert: 54, text: "Du hast 10 % weggenommen. Es sind aber 20 %." }, { wert: 58, text: "2 € sind nicht 20 % von 60 €. Wie viel sind 10 % von 60 €?" }],
   sonst: "Wie viel Euro sind 20 % von 60 €? So viel fällt weg.", hilfen: ["Auf dem Schild stehen 60 €. Das ist jetzt das Ganze.", "10 % von 60 € sind 6 €. 20 % sind also 12 €.", "60 − 12 = 48."],
-  dann: () => { ketteBewegt($("b3"), K3({ ab: 2 })); if (tipp) $("a-billiger").querySelector(".antwort p").insertAdjacentHTML("beforeend", ` Du hattest vermutet: ${tipp}. ${tipp === "weniger als 50 €" ? "Das stimmt." : "Es sind aber 2 € weniger als am Anfang."}`); else $("a-billiger").querySelector(".antwort p").insertAdjacentHTML("beforeend", " Das sind 2 € weniger als am Anfang."); } });
+  dann: () => { ketteBewegt($("b3"), K3({ ab: 2 })); if (tipp) $("a-billiger").querySelector(".antwort p").insertAdjacentHTML("beforeend", ` Du hattest vermutet: ${tipp}. ${tipp === "ungefähr 2 €" ? "Das stimmt: Es sind 2 € weniger als am Anfang." : tipp === "gar nicht" ? "Es sind aber 2 € weniger als am Anfang." : "Es sind aber nur 2 € weniger als am Anfang."}`); else $("a-billiger").querySelector(".antwort p").insertAdjacentHTML("beforeend", " Das sind 2 € weniger als am Anfang."); } });
 
 kette($("b4"), K3({ luecke: "2 €", faellt: false }));
 auswahl($("a-warum"), { frage: "Warum ist der Globus nach der ersten Runde billiger als am Anfang?", dann: () => ketteBewegt($("b4"), K3({ luecke: "2 €" })), antworten: [

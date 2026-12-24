@@ -13,3 +13,23 @@
     Header set X-Robots-Tag "noindex, noarchive"
   </FilesMatch>
 </IfModule>
+
+# Eigene Fehlerseite (gebaut von tools/rahmen.py).
+ErrorDocument 404 /404.html
+
+# Wie lange sich ein Browser etwas merken darf. Fehlt eines der Module, gilt einfach keine Frist.
+#   assets/ mit Prüfsumme (?v=…): 30 Tage, denn ändert sich die Datei, ändert sich die Adresse.
+#   Seiten, PDF und Filme behalten ihre Adresse: Der Browser fragt jedes Mal nach, ob es etwas Neues gibt.
+<IfModule mod_rewrite.c>
+  RewriteCond %{QUERY_STRING} ^v=[0-9a-f]{8,}$
+  RewriteRule ^assets/ - [E=MIT_NUMMER:1]
+  RewriteCond %{QUERY_STRING} !^v=
+  RewriteRule ^assets/filme/ - [E=FILM:1]
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|pdf)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  Header set Cache-Control "no-cache" env=FILM
+  Header set Cache-Control "public, max-age=2592000" env=MIT_NUMMER
+</IfModule>

@@ -275,7 +275,7 @@ auswahl($("a-lesen"), { frage: "Welche Gleichung gehört zu dieser Geraden?", an
 /* ---------- 3 Rechnen ---------- */
 const BOOT = z => [["Startbetrag", "5 €", "t-klein"], ["jede Stunde", "3 €", "t-z"], z];
 schild($("s1"), "Tretboot", BOOT(["x Stunden", "y €", "t-gross"]));
-auswahl($("a-text"), { frage: "x ist die Zahl der Stunden, y ist der Preis in €. Welche Gleichung passt zum Tretboot?", antworten: [
+auswahl($("a-text"), { frage: "x ist die Anzahl der Stunden, y ist der Preis in €. Welche Gleichung passt zum Tretboot?", antworten: [
   ["y = 5x + 3", false, "Dann würde jede Stunde 5 € kosten. Schau, welcher Preis jede Stunde dazukommt."],
   ["y = 3x", false, "Hier fehlt der Startbetrag von 5 €."],
   ["y = 3x + 5", true, "3 € kommen in jeder Stunde dazu, also 3 mal x. Dazu einmal 5 € Startbetrag."],
@@ -286,7 +286,7 @@ S2("? €"); aufgabe($("a-y"), { frage: "Was kosten 4 Stunden?", einheit: "€"
   fehler: [{ wert: 12, text: "12 € kosten die 4 Stunden. Der Startbetrag fehlt noch." }, { wert: 23, text: "Du hast 5 · 4 + 3 gerechnet. Jede Stunde kostet aber 3 €, der Startbetrag ist 5 €." }, { wert: 32, text: "Du hast den Startbetrag in jeder Stunde bezahlt. Du zahlst ihn nur einmal." }, { wert: 27, text: "Mal kommt vor plus. Rechne zuerst 3 · 4, dann plus 5." }],
   sonst: "Mach es wie im Beispiel, aber mit 4 statt 2.", hilfen: ["x steht für die Stunden. Setz 4 ein: y = 3 · 4 + 5.", "Zuerst mal: 3 · 4 = 12.", "12 + 5 = 17."] });
 schild($("s4"), "Hebebühne, Tarif A", [["Startbetrag", "10 €", "t-klein"], ["jede Minute", "2 €", "t-z"], ["x Minuten", "24 €", "t-gross"]]);
-$("heft-x").innerHTML = heftSchritte([["Schreib die Gleichung auf. y ist der Preis in €, x sind die Minuten.", "y = 2x + 10"], ["Der Preis ist bekannt: 24 €. Setz 24 für y ein.", "24 = 2x + 10"],
+$("heft-x").innerHTML = heftSchritte([["Schreib die Gleichung auf. y ist der Preis in €, x ist die Anzahl der Minuten.", "y = 2x + 10"], ["Der Preis ist bekannt: 24 €. Setz 24 für y ein.", "24 = 2x + 10"],
   ["Der Startbetrag ist kein Geld für Minuten. Zieh auf beiden Seiten 10 ab.", "14 = 2x"], ["Jede Minute kostet 2 €. Teile beide Seiten durch 2.", "7 = x"], ["Mach die Probe: 7 Minuten einsetzen.", "2 · 7 + 10 = 24 ✓"]]);
 S3("? Stunden"); aufgabe($("a-x"), { frage: "Du hast 23 € bezahlt. Wie viele Stunden hast du bezahlt?", einheit: "Stunden", wert: 6, dann: () => S3("6 Stunden"), ok: "23 = 3x + 5. Minus 5: 18 = 3x. Geteilt durch 3: x = 6.",
   fehler: [{ wert: 23 / 3, tol: .07, text: "Du hast alles durch 3 geteilt. 5 € davon waren aber der Startbetrag. Zieh sie zuerst ab." }, { wert: 18, text: "18 € bleiben für die Stunden. Wie viele Stunden sind das, wenn jede 3 € kostet?" }, { wert: 74, text: "Du hast 3 · 23 + 5 gerechnet. 23 € ist aber schon der Preis. Gesucht sind die Stunden." }, { wert: 4, text: "Du hast 5 und 3 vertauscht. Der Startbetrag ist 5 €, jede Stunde kostet 3 €." }, { wert: 28 / 3, tol: .07, text: "Du hast 5 dazugezählt. Zieh den Startbetrag ab." }],

@@ -309,11 +309,12 @@ const GESCHICHTEN = [
   { e: "€", name: "Euro", g: G => `Ein Fahrrad kostet ${G} €.`, tp: p => `Lena spart darauf. Sie hat schon ${p} % davon.`, tw: W => `Lena spart darauf. Sie hat schon ${W} €.`, ft: "Wie viel Euro hat sie schon?", fp: "Wie viel Prozent vom Preis sind das?", r: (W, p) => `Lena spart auf ein Fahrrad. Sie hat schon ${W} €. Das sind ${p} % vom Preis.`, fg: "Wie viel Euro kostet das Fahrrad?" },
   { e: "Kinder", name: "Kinder", g: G => `Eine Schule hat ${G} Kinder.`, tp: p => `${p} % davon kommen mit dem Bus.`, tw: W => `${W} Kinder kommen mit dem Bus.`, ft: "Wie viele Kinder kommen mit dem Bus?", fp: "Wie viel Prozent der ganzen Schule sind das?", r: (W, p) => `${W} Kinder einer Schule kommen mit dem Bus. Das sind ${p} % der ganzen Schule.`, fg: "Wie viele Kinder hat die Schule?" },
   { e: "Plätze", name: "Plätze", g: G => `Ein Kino hat ${G} Plätze.`, tp: p => `${p} % davon sind besetzt.`, tw: W => `${W} Plätze sind besetzt.`, ft: "Wie viele Plätze sind besetzt?", fp: "Wie viel Prozent aller Plätze sind das?", r: (W, p) => `In einem Kino sind ${W} Plätze besetzt. Das sind ${p} % aller Plätze.`, fg: "Wie viele Plätze hat das Kino?" }];
-const PLAN = ["teil", "ganz", "prozent", "rabatt"];
-let richtig = 0, nr = 0, fig = null;
+/* Die ersten zwei Aufgaben gehen Schritt für Schritt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = ["teil", "ganz"], UEBEN = sortenZiel({ prozent: "Prozent gesucht", teil: "Teil gesucht", ganz: "Ganzes gesucht", rabatt: "Preis mit Rabatt" });
+let nr = 0, fig = null;
 const ganzzahl = n => Math.abs(n - Math.round(n)) < 1e-9;
 function ueben() {
-  const alt = fig, art = PLAN[nr] || wuerfel(PLAN), gefuehrt = nr < 2, glatt = nr < 4 || Math.random() < .6; nr++;
+  const alt = fig, art = PLAN[nr] || UEBEN.naechste() || wuerfel(["teil", "ganz", "prozent", "rabatt"]), gefuehrt = nr < 2, glatt = nr < 4 || Math.random() < .6; nr++;
   let G, p, W, s;
   do {
     s = glatt && art !== "rabatt" ? wuerfel(GESCHICHTEN) : GESCHICHTEN[0];
@@ -339,9 +340,7 @@ function ueben() {
     sonst: n => art === "teil" && n >= G ? "Der Teil muss hier kleiner sein als das Ganze." : art === "ganz" && n <= W ? "Das Ganze muss hier größer sein als der Teil." : art === "prozent" && n >= 100 ? "Der Teil ist kleiner als das Ganze. Also sind es weniger als 100 %." : art === "rabatt" && n >= G ? "Mit Rabatt muss es billiger sein als vorher." : "Rechne zuerst aus, wie viel 1 % ist.",
     dann: (versuche, stufe) => {
       bild("alles"); $("ueb-wahl").hidden = true;
-      if (stufe >= hilfen.length) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
-      richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`;
-      if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt");
+      UEBEN.erledigt(art, { gefuehrt, stufe });
     } });
     if (!gefuehrt) $("a-ueben").querySelector(".hilfe").addEventListener("click", () => zeigGesucht()); };
   // Ab der dritten Aufgabe sagt das Bild nicht mehr, was gesucht ist. Das tippst du selbst an.

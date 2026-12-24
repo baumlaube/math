@@ -283,16 +283,17 @@ schritte($("a-g2"), [{ frage: "Wie viele Halbe sind 4_1/2?", einheit: "Halbe", v
 
 /* ---------- 7 Üben ---------- */
 /* M = Bruch mal Bruch, D = Wie oft passt es hinein, R = rückwärts, K = vorher kürzen, N = Bruch durch ganze Zahl, T = Bruch durch Bruch, X = gemischte Zahl, S = mehr oder weniger, G = ganze Zahl mal Bruch */
-const PLAN = [["M", true], ["D", true], ["R", false], ["K", false], ["N", false], ["T", false], ["X", false], ["S", false], ["G", false]];
+/* Die ersten Aufgaben gehen Schritt für Schritt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = [["M", true], ["D", true]], UEBEN = sortenZiel({ M: "Bruch mal Bruch", N: "Bruch geteilt durch ganze Zahl", D: "Wie oft passt es hinein?", T: "Bruch geteilt durch Bruch" });
 const VERGEBEN = ["M 2/3 4/5", "M 3/5 2/7", "M 1/5 3/5", "M 1/2 3/4", "M 5/6 3/7", "D 4 2/3", "K 4/9 3/8", "K 5/6 9/10", "K 2/3 3/4", "N 4/5 3", "N 6/7 3", "T 3/4 2/5", "T 5/6 3/7", "G 3 2/7", "G 5 2/3"];
-let richtig = 0, nr = 0, zuletzt = "";
+let nr = 0, zuletzt = "";
 const zw = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), echt = (lo, hi) => { let n, z; do { n = zw(lo, hi); z = zw(1, n - 1); } while (ggt(z, n) > 1); return [z, n]; }, s = q => q.join("/");
 const gekuerztAus = (z, n) => { const g = ggt(z, n); return g > 1 ? ` Gekürzt: ${z / g}${n / g > 1 ? "/" + n / g : ""}.` : ""; };
 const DINGE = [["Schnur", "Meter", "Stücke", "Ein Stück"], ["Saft", "Liter", "Gläser", "Ein Glas"], ["Mehl", "Kilogramm", "Tüten", "Eine Tüte"]];
 /* Wendet die Irrwege nur an, wenn sie nicht zufällig richtig sind */
 const falschNur = (l, z, n) => l.filter(f => f[0] * n !== f[1] * z);
 function ueben() {
-  const [art, gefuehrt] = PLAN[nr] || [wuerfel([..."MDRKNTXSG"]), false], svg = $("s7"), ziel = $("a-ueben"); let a, b, c, d, w, t, g, neu, mal = Math.random() < .5; nr++;
+  const [art, gefuehrt] = PLAN[nr] || [UEBEN.naechste() || wuerfel([..."MDRKNTXSG"]), false], svg = $("s7"), ziel = $("a-ueben"); let a, b, c, d, w, t, g, neu, mal = Math.random() < .5; nr++;
   do {
     [a, b] = echt(2, 7); [c, d] = echt(3, 7); w = zw(2, 6); neu = `${art} ${a}/${b} ${c}/${d}`;
     if (art === "K") do { [a, b] = echt(3, 12); [c, d] = echt(3, 12); neu = `K ${a}/${b} ${c}/${d}`; } while (ggt(a, d) < 2 || ggt(c, b) < 2 || b * d > 110);
@@ -323,9 +324,8 @@ function ueben() {
     const grund = `${sch} ist ${gross ? "mehr" : "weniger"} als 1. ${mal ? (gross ? `Du nimmst die ${w} mehr als einmal.` : `Du nimmst nur einen Teil von der ${w}.`) : gross ? `Darum passt es weniger als ${w}-mal in die ${w}.` : `Darum passt es öfter als ${w}-mal in die ${w}.`}`, rat = mal ? `${w} · ${sch}: Nimmst du die ${w} mehr als einmal oder nur einen Teil davon?` : `Wie oft passt ${sch} in die ${w}? Die 1 passt ${w}-mal hinein. Ist ${sch} größer oder kleiner als 1?`;
     liste = [{ frage: `Kommt bei ${w} ${op} ${sch} mehr oder weniger als ${w} heraus?`, antworten: [[`weniger als ${w}`, !mehr, mehr ? rat : grund], [`genau ${w}`, false, `Genau ${w} kommt nur heraus, wenn die zweite Zahl 1 ist.`], [`mehr als ${w}`, mehr, mehr ? grund : rat]], hilfen: [] }]; }
   bild(false); $("ueb-gegeben").innerHTML = `<strong class="auftrag">${auftrag}</strong> ${br(geg)}`; svg.setAttribute("aria-label", geg.replace(/_/g, " ")); $("ueb-neu").classList.remove("haupt");
-  const ende = liste[liste.length - 1], fertigJetzt = zaehlt => { bild(true); if (!zaehlt) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese zählt noch nicht mit. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
-    richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`; if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt"); };
-  ende.offen = true; ende.dann = (versuche, stufe) => fertigJetzt(!ende.hilfen.length ? !falsch : stufe < ende.hilfen.length);
+  const ende = liste[liste.length - 1], fertigJetzt = stufe => { bild(true); UEBEN.erledigt(art, { gefuehrt, stufe, falsch: !ende.hilfen.length && falsch > 0 }); };
+  ende.offen = true; ende.dann = (versuche, stufe) => fertigJetzt(stufe || 0);
   if (liste.length > 1) schritte(ziel, liste); else if (ende.antworten) vergleichsWahl(ziel, ende, () => falsch++); else (ende.z ? bruchfeld : frag)(ziel, ende);
 }
 /* Auswahl beim Üben: ohne Pfeil bei jeder einzelnen Aufgabe, falsche Klicks zählen mit */

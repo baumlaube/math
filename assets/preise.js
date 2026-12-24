@@ -30,13 +30,13 @@ festIn(document.querySelector("main"));
    Arten: wert (Zahl), antworten (Auswahl), bau (eigener Baustein, ruft schritt.fertig(aus, stufe)).
    zeig(i): Bild vor Schritt i, zeig(n): nach dem letzten. ende: Wer gleich das Endergebnis eintippt, ist fertig. */
 function folge(ziel, schritte, { zeig = () => {}, ende = null, offen = false, nummer = true, dann = () => {} } = {}) {
-  const n = schritte.length; let verraten = false, daneben = 0;
+  const n = schritte.length; let verraten = false, daneben = 0, geholfen = 0;
   const los = (i, vorher = "") => {
     const s = schritte[i], letzt = i === n - 1, frage = (vorher ? `<span class="schon"><strong>Richtig.</strong> ${vorher}</span>` : "") + (n > 1 && nummer ? `<span class="nr">Schritt ${i + 1} von ${n}</span>` : "") + s.frage;
     const ok = () => s.antworten ? s.antworten.find(a => a[1])[2] : s.ok;
     const fertig = (aus, stufe = 0, frueh = false) => {
-      if (stufe >= (s.hilfen?.length || 99)) verraten = true;
-      if (letzt || frueh) { if (!offen) geloest(ziel, aus); zeig(n); return dann(verraten, daneben); }
+      geholfen += stufe; if (stufe >= (s.hilfen?.length || 99)) verraten = true;
+      if (letzt || frueh) { if (!offen) geloest(ziel, aus); zeig(n); return dann(verraten, daneben, geholfen); }
       los(i + 1, ok()); ziel.querySelector("input")?.focus({ preventScroll: true }); inSicht(ziel);
     };
     zeig(i);
@@ -389,7 +389,7 @@ const ARTEN = {
       schritte: gef ? [{ frage: "Wie hoch sind die Selbstkosten?", einheit: "€", wert: P.S, ok: `${geld(P.E)} + ${geld(P.K)} = ${geld(P.S)}.`, fehler: weg([[P.K, "Das sind nur die Geschäftskosten. Zähl den Einkaufspreis dazu."], [P.E + P.k, `${P.k} % sind nicht ${P.k} €.`], [P.E - P.K, "Die Kosten kommen dazu, sie werden nicht abgezogen."]], P.S), sonst: `Rechne ${P.k} % von ${geld(P.E)} aus und zähl sie dazu.`, hilfen: [`${P.k} % von ${geld(P.E)} sind ${geld(P.K)}.`, `${geld(P.E)} + ${geld(P.K)} = ${geld(P.S)}.`] },
         { frage: `Die Selbstkosten sind ${geld(P.S)}. Wie hoch ist der Nettoverkaufspreis?`, einheit: "€", wert: P.N, ok: `${geld(P.S)} + ${geld(P.G)} = ${geld(P.N)}.`, fehler: weg([[P.G, "Das ist nur der Gewinn. Zähl die Selbstkosten dazu."], [P.S + P.E * P.g / 100, "Du hast den Gewinn vom Einkaufspreis genommen. Er gilt für die Selbstkosten."], [P.S + P.g, `${P.g} % sind nicht ${P.g} €.`]], P.N), sonst: `Rechne ${P.g} % von ${geld(P.S)} aus und zähl sie dazu.`, hilfen: [`${P.g} % von ${geld(P.S)} sind ${geld(P.G)}.`, `${geld(P.S)} + ${geld(P.G)} = ${geld(P.N)}.`] }, s3] : [s3],
       zeig: i => { const o = gef ? [T("? €", "", ""), T(geld(P.S), "? €", ""), T(geld(P.S), geld(P.N), "? €")] : [T("", "", "? €")]; zeichneTreppe(SU, o[i] || { ...T(geld(P.S), geld(P.N), geld(P.B)), neu: gef ? ["z3"] : ["z1", "z2", "z3"] }); } }; },
-  rueck() { const P = neueWare(), gef = nr < 3, T = (e, s, n, ...plus) => ware(P, { hoch: true, plus, texte: [e, s, n, geld(P.B)] });
+  rueck() { const P = neueWare(), gef = nr < 2, T = (e, s, n, ...plus) => ware(P, { hoch: true, plus, texte: [e, s, n, geld(P.B)] });
     const s3 = { frage: `${gef ? `Die Selbstkosten sind ${geld(P.S)}. ` : ""}Wie hoch ist der Einkaufspreis?`, einheit: "€", wert: P.E, fehler: weg([[P.B * (1 - P.m / 100) * (1 - P.g / 100) * (1 - P.k / 100), "Du hast die Prozente abgezogen. Rückwärts teilst du."], [P.B / (1 + (P.k + P.g + P.m) / 100), "Du hast alle Prozente zusammengezählt. Geh Zeile für Zeile zurück."], [P.S * (1 - P.k / 100), `Du hast ${P.k} % von den Selbstkosten abgezogen. Teile durch ${fk(P.k)}.`], [P.S, "Das sind die Selbstkosten. Die Geschäftskosten müssen noch weg."], [P.N, "Das ist der Nettoverkaufspreis. Geh noch weiter zurück."]], P.E), sonst: `Teile durch ${fk(P.m)}, dann durch ${fk(P.g)}, dann durch ${fk(P.k)}.`, ok: gef ? `${geld(P.S)} : ${fk(P.k)} = ${geld(P.E)}.` : `${geld(P.B)} : ${fk(P.m)} : ${fk(P.g)} : ${fk(P.k)} = ${geld(P.E)}.`, hilfen: gef ? [`Die Selbstkosten sind ${100 + P.k} % vom Einkaufspreis.`, `${geld(P.S)} : ${fk(P.k)} = ${geld(P.E)}.`] : [`Nettoverkaufspreis: ${geld(P.B)} : ${fk(P.m)} = ${geld(P.N)}.`, `Selbstkosten: ${geld(P.N)} : ${fk(P.g)} = ${geld(P.S)}.`, `Einkaufspreis: ${geld(P.S)} : ${fk(P.k)} = ${geld(P.E)}.`] };
     return { kurz: "rueck" + P.E + P.k, was: `${P.was} kostet im Laden ${geld(P.B)}. ${satz(P).replace("rechnet mit", "hat mit").replace(/\.$/, " gerechnet.")}`, soll: gef ? [P.N, P.S, P.E] : [P.E], ende: gef ? P.E : null,
       schritte: gef ? [{ frage: "Geh von unten nach oben. Wie hoch ist der Nettoverkaufspreis?", einheit: "€", wert: P.N, ok: `${geld(P.B)} : ${fk(P.m)} = ${geld(P.N)}.`, fehler: weg([[P.B * (1 - P.m / 100), `Du hast ${P.m} % vom Endpreis abgezogen. Teile stattdessen durch ${fk(P.m)}.`], [P.B * (1 + P.m / 100), "Rückwärts wird es weniger. Teile."]], P.N), sonst: `Der Endpreis ist ${100 + P.m} % vom Nettoverkaufspreis. Teile durch ${fk(P.m)}.`, hilfen: ["Die Steuer kam zuletzt dazu, also geht sie zuerst weg.", `${geld(P.B)} : ${fk(P.m)} = ${geld(P.N)}.`] },
@@ -411,13 +411,12 @@ const ARTEN = {
       { frage: `Der Nettoverkaufspreis ist ${geld(N)}, die Selbstkosten sind ${geld(P.S)}. Wie viel Euro ${wort} macht der Laden?`, einheit: "€", wert: D, ok: `Der Unterschied ist ${geld(D)}. Der Nettoverkaufspreis liegt ${verlust ? "unter" : "über"} den Selbstkosten, also ist es ${wort}.`, fehler: weg([[Math.abs(B - P.S), "Du hast mit dem Endpreis gerechnet. Die Steuer gehört nicht dem Laden."], [B - N, "Das ist die Steuer."]], D), sonst: "Vergleich den Nettoverkaufspreis mit den Selbstkosten. Wie groß ist der Unterschied?", hilfen: ["Zieh den kleineren Preis vom größeren ab.", `${geld(Math.max(N, P.S))} − ${geld(Math.min(N, P.S))} = ${geld(D)}.`] }],
       zeig: i => zeichneTreppe(SU, i === 0 ? T("? €") : i === 1 ? T(geld(N), `${wort}: ? €`, ["z1"]) : T(geld(N), `${wort}: ${geld(D)}`, ["z2"])) }; }
 };
-const PLAN = ["vor", "promille", "rueck", "rabatt", "satz", "gewinn", "vor", "rueck", "promille"]; let nr = 0, akt = null, soll = 0, richtig = 0;
+/* Die ersten Aufgaben gehen Schritt für Schritt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = ["vor", "rueck"], UEBEN = sortenZiel({ promille: "Promille", vor: "Endpreis gesucht", rabatt: "Rabatt und Skonto", rueck: "Einkaufspreis gesucht" }); let nr = 0, akt = null, soll = 0;
 function ueben() {
-  let a; do a = ARTEN[PLAN[nr] || wuerfel(PLAN)](); while (akt && a.kurz === akt.kurz); akt = a; nr++;
+  const art = PLAN[nr] || UEBEN.naechste() || wuerfel(Object.keys(ARTEN)), gefuehrt = nr < 2; let a; do a = ARTEN[art](); while (akt && a.kurz === akt.kurz); akt = a; nr++;
   $("ueb-neu").classList.remove("haupt"); $("ueb-gegeben").textContent = a.was; festIn($("ueb-gegeben")); const alt = $("a-ueben"); alt.replaceWith(alt.cloneNode(false));
-  folge($("a-ueben"), a.schritte, { offen: true, ende: a.ende ?? null, zeig: i => { a.zeig(i); if (i < a.soll.length) soll = a.soll[i]; }, dann: verraten => {
-    if (verraten) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
-    richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`; if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt"); } });
+  folge($("a-ueben"), a.schritte, { offen: true, ende: a.ende ?? null, zeig: i => { a.zeig(i); if (i < a.soll.length) soll = a.soll[i]; }, dann: (verraten, daneben, stufe) => UEBEN.erledigt(art, { gefuehrt, stufe }) });
 }
 $("ueb-neu").onclick = () => { ueben(); $("ueb-gegeben").scrollIntoView({ block: "center" }); };
 beimZeigen.ueben = einmal(ueben);

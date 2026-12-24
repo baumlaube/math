@@ -1,0 +1,25 @@
+/* Wiederholen: „Weißt du noch?“, „jede Sorte einmal allein“, Gemischt üben */
+#ueb-ziel{margin:.2rem 0 .6rem}
+#ueb-kreise{display:inline-flex;gap:.3rem;vertical-align:-.2em;margin-left:.2rem;color:var(--gut)}
+#ueb-kreise i,#ueb-kreise .symbol{width:1.15rem;height:1.15rem}
+#ueb-kreise i{border:2px solid var(--leise);border-radius:50%}
+.noch-fenster{display:block;width:100%;height:30rem;border:0;visibility:hidden}
+.noch-fenster.da{visibility:visible}
+.noch-laedt{margin:0}
+.noch-knopf{margin:.8rem 0}
+.rahmen.noch-weiter{border:0;border-top:2px solid var(--linie);border-radius:0;background:none;margin:1.2rem 0 0;padding:.6rem 0 .2rem;overflow:visible}
+.rahmen.noch-weiter p{margin:0}
+#ueb-sorten{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;list-style:none;margin:.4rem 0 .8rem;padding:0;font-size:1rem}
+#ueb-sorten li{display:flex;align-items:center;gap:.4rem;margin:0}
+#ueb-sorten i{width:1.15rem;height:1.15rem;border:2px solid var(--leise);border-radius:50%}
+#ueb-sorten .da{color:var(--gut);font-weight:700}
+#ueb-sorten .symbol{width:1.15rem;height:1.15rem}
+.nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Gemischt üben */
+.q-zuerst .auswahl button.richtig{border-color:var(--gut)}
+.q-zuerst p{margin:.3rem 0}
+.q-zuerst.zu{border:0;padding:0;margin:.8rem 0}
+.q-zuerst s{color:var(--leise)}
+#balken i{display:inline-block}
+.q-liste{list-style:none;padding:0}.q-liste li{display:flex;gap:.6rem;margin:.6rem 0}.q-liste .symbol{width:1.3rem;height:1.3rem;margin-top:.25rem;flex:none}
+#q-zuerst{margin-bottom:.9rem}
