@@ -413,18 +413,17 @@ function duennMinus(svg, { a, b, rest = "19² = ?", fertig = false }) {
   if (fertig) { add(linie([x + S + 30, 26], [x + S - B / 2, y + B / 2], { stroke: FB, "stroke-width": 3 })); feld(add, [x + K, y, B, B], "E", .8); add(schrift([x + S + 38, 22], "+ 1", "t-z", "start")); }
   return add;
 }
-const PLAN = ["plus", "rueck", "kopf", "minus", "ecke", "dritte", "vielfach"];
-let richtig = 0, nr = 0, akt = null, soll = 0;
+/* Erst gemeinsam, wenn es PLAN gibt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = [], UEBEN = sortenZiel({ plus: "(a + b)²", minus: "(a − b)²", dritte: "Plus mal Minus", rueck: "Rückwärts" }, { warm: 0 }), MOEGLICH = ["plus", "rueck", "kopf", "minus", "ecke", "dritte", "vielfach"];
+let nr = 0, akt = null, soll = 0;
 function ueben() {
-  let a; do a = ARTEN[PLAN[nr] || wuerfel(PLAN)](); while (akt && a.zeile(0) === akt.zeile(0)); akt = a; nr++;
+  const art = PLAN[nr] || UEBEN.naechste() || wuerfel(MOEGLICH); let a; do a = ARTEN[art](); while (akt && a.zeile(0) === akt.zeile(0)); akt = a; nr++;
   $("ueb-neu").classList.remove("haupt"); $("ueb-gegeben").textContent = a.was; svg7.setAttribute("aria-label", "Zeichnung zur Aufgabe: " + a.was); a.bild();
   let verraten = false;
   const schritte = a.schritte.map((s, i) => ({ ...s, offen: true, fehler: s.fehler.filter((f, k, alle) => f.wert !== s.wert && !alle.slice(0, k).some(g => g.wert === f.wert)),
     dann: (v, stufe) => {
       if (stufe >= s.hilfen.length) verraten = true; s.dann && s.dann(); if (i < a.schritte.length - 1) { soll = a.schritte[i + 1].wert; return; }
-      if (verraten) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
-      richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`;
-      if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt");
+      UEBEN.erledigt(art);
     } }));
   soll = a.schritte[0].wert; kette($("a-ueben"), a.zeile, $("ueb-zeile"), schritte);
 }

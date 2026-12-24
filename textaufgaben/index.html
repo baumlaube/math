@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/lektion.css?v=a6be6632ea">
 <link rel="stylesheet" href="../assets/textaufgaben.css?v=dcaaefc118">
+<link rel="stylesheet" href="../assets/wiederholen.css?v=13d32d4379">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Das Unbekannte","item":"https://mathe.herrseibert.de/unbekannte/"},{"@type":"ListItem","position":3,"name":"Vom Text zur Gleichung","item":"https://mathe.herrseibert.de/textaufgaben/"}]}</script>
 <!-- blatt:stil --><link rel="stylesheet" href="../assets/arbeitsblatt.css?v=8e12bf6565"><!-- /blatt:stil -->
 <!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Vom Text zur Gleichung","alternateName":"Wo ist im Text das x versteckt?","description":"Vom Text zur Gleichung: x festlegen, Wörter in Rechnungen übersetzen, Gleichung aufstellen. Mit Bildern, Übungen und Lösungen, kostenlos.","url":"https://mathe.herrseibert.de/textaufgaben/","image":"https://mathe.herrseibert.de/assets/teilen/textaufgaben.jpg?v=f75b9ad4","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT35M","about":{"@type":"Thing","name":"Vom Text zur Gleichung"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 6 bis 9","typicalAgeRange":"11-15"}</script><!-- /suche -->
@@ -47,6 +48,13 @@
 <p class="nur-stab" id="film-auftrag" tabindex="-1">Professor Daumen hat am Hang eine Bank gebaut. Rechts liegt der Boden 40 cm tiefer. Darum muss das rechte Bein 40 cm länger sein als das linke. Er hat aus einer Latte von 140 cm zwei Beine gesägt: links 30 cm, rechts 110 cm. Die Bank ist schief geworden.</p>
 <div class="nur-stab" id="a-bank"></div>
 </article>
+<!-- noch --><article class="seite noch" id="noch-1">
+<h2>Das brauchst du gleich.</h2>
+<p>Gleich machst du aus einem Text eine Gleichung. Die musst du am Ende auch lösen. Das übst du hier.</p>
+<p class="neben">Aus der Lektion „Gleichungen: die Waage“</p>
+<div data-ordner="gleichungen" data-sorte="zwei" data-name="Gleichungen: die Waage"></div>
+<div class="rahmen noch-weiter"><p>Du kannst auch ohne Antwort weitergehen.</p></div>
+</article><!-- /noch -->
 </section>
 
 <section data-titel="Wörter" hidden>
@@ -201,12 +209,28 @@
 <section data-titel="Üben" hidden>
 <article class="seite" id="ueben" data-aufgabe>
 <h2>Jetzt übst du.</h2>
+<p id="ueb-ziel">Ziel: jede Sorte einmal ohne Hilfe <span id="ueb-kreise" aria-hidden="true"></span></p>
 <div class="rahmen"><svg id="s7" role="img"></svg></div>
 <p class="geschichte" id="ueb-gegeben"></p>
 <div id="a-ueben"></div>
-<p class="neben" id="ueb-stand" role="status">Dein Ziel: 3 richtige Aufgaben.</p>
+<p class="neben" id="ueb-stand" role="status">Eine Sorte ist geschafft, wenn du sie ohne „Hilf mir“ löst.</p>
+<ul id="ueb-sorten" aria-label="Sorten von Aufgaben"></ul>
 <div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
 </article>
+<!-- noch --><article class="seite noch" id="noch-2">
+<h2>Eine Aufgabe von früher</h2>
+<p>Jetzt kommt kurz ein anderes Thema. So bleibt es im Kopf. Das kommt in jeder Lektion, egal wie gut du bist.</p>
+<p class="neben">Aus der Lektion „Die drei Prozentaufgaben“</p>
+<div data-ordner="prozent" data-sorte="teil" data-name="Die drei Prozentaufgaben"></div>
+<div class="rahmen noch-weiter"><p>Du kannst auch ohne Antwort weitergehen.</p></div>
+</article>
+<article class="seite noch" id="noch-3">
+<h2>Noch eine von früher</h2>
+<p>Das ist wieder ein anderes Thema. Danach geht es mit dem Professor weiter.</p>
+<p class="neben">Aus der Lektion „Buchstaben statt Zahlen“</p>
+<div data-ordner="buchstaben" data-sorte="satz" data-name="Buchstaben statt Zahlen"></div>
+<div class="rahmen noch-weiter"><p>Du kannst auch ohne Antwort weitergehen.</p></div>
+</article><!-- /noch -->
 </section>
 
 <section data-titel="Erwisch ihn!" hidden>
@@ -235,6 +259,7 @@
 <div id="a-ende"></div>
 <div id="ende-rest" hidden><div class="merke"><p>Merke: Schreib zuerst einen Satz: „x ist …“. Prüf am Ende am Text, nicht nur an der Gleichung.</p></div>
 <p>Und lies die Frage noch einmal. x ist nicht immer schon die Antwort.</p>
+<p><strong>In zwei Tagen:</strong> <a href="../querbeet/#textaufgaben">Drei Aufgaben aus dieser Lektion</a>. Dann merkst du, was du behalten hast.</p>
 <p class="neben"><a href="../unbekannte/">Zurück zu Das Unbekannte</a></p></div>
 </article>
 </section>
@@ -266,9 +291,10 @@
 <footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
 <script src="../assets/kurs.js?v=995c81b335"></script>
 <script src="../assets/figuren.js?v=b357c52ff3"></script>
-<script src="../assets/professor.js?v=a072e48de1"></script>
+<script src="../assets/professor.js?v=10aeb8ac6f"></script>
 <script src="../assets/bewegung.js?v=88708ae0c8"></script>
-<script src="../assets/textaufgaben.js?v=2b61c0885c"></script>
+<script src="../assets/wiederholen.js?v=12c121d845"></script>
+<script src="../assets/textaufgaben.js?v=22b4cf8f6c"></script>
 <!-- blatt:skript --><script src="../assets/arbeitsblatt.js?v=ef3184b9b8"></script><!-- /blatt:skript -->
 </body>
 </html>

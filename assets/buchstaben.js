@@ -425,15 +425,15 @@ const ARTEN = {
     return { was: A.w, zeig: i => i ? spiel(SU, 900, B) : B(-1), schritte: [{ frage: `Was gibt der Term ${k}${A.b} an?`, antworten: ant }] };
   }
 };
-let richtig = 0, nr = 0, akt = null, soll = null;
-const PLAN = ["einsetz", "satz", "tabelle", "abzug", "umfang", "bedeut"];
+let nr = 0, akt = null, soll = null;
+/* Erst gemeinsam, wenn es PLAN gibt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = [], UEBEN = sortenZiel({ einsetz: "Zahl einsetzen", satz: "Satz als Term", bedeut: "Was x bedeutet", tabelle: "Term finden" }, { warm: 0 }), MOEGLICH = ["einsetz", "satz", "tabelle", "abzug", "umfang", "bedeut"];
 function ueben() {
-  let a; do a = ARTEN[PLAN[nr] || wuerfel(PLAN)](); while (akt && a.schritte[0].frage + a.was === akt.schritte[0].frage + akt.was); akt = a; nr++;
+  const art = PLAN[nr] || UEBEN.naechste() || wuerfel(MOEGLICH); let a; do a = ARTEN[art](); while (akt && a.schritte[0].frage + a.was === akt.schritte[0].frage + akt.was); akt = a; nr++;
   $("ueb-neu").classList.remove("haupt"); $("ueb-gegeben").textContent = a.was; ruheBild(SU); soll = null;
   const wahr = (f, s) => s.soll ? gleich(f[0], s.soll) : f.wert === s.wert, schritte = a.schritte.map(s => s.fehler ? { ...s, fehler: s.fehler.filter(f => !wahr(f, s)) } : s);
   folge($("a-ueben"), schritte, { offen: true, zeig: i => { if (i < schritte.length) soll = schritte[i].soll ?? schritte[i].wert; a.zeig(i); SU.setAttribute("aria-label", "Zeichnung zur Aufgabe: " + a.was); }, dann: verraten => {
-    if (verraten) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
-    richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`; if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt");
+    UEBEN.erledigt(art);
   } });
 }
 $("ueb-neu").onclick = () => { ueben(); $("ueb-gegeben").scrollIntoView({ block: "center" }); };

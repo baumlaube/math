@@ -383,15 +383,15 @@ const ARTEN = {
     return { was: "Unter der Wurzel darf nichts Negatives stehen.", oben: `√(${T})`, unten: [`${T} ≥ 0`, `x ${hoch ? "≤" : "≥"} ${g}`], schritte: [{ frage: `Welche ist die ${hoch ? "größte" : "kleinste"} Zahl, die du für x einsetzen darfst?`, wert: g, ok: `Bei x = ${g} steht 0 unter der Wurzel. Also x ${hoch ? "≤" : "≥"} ${g}.`, fehler: [[c, `Vor dem x steht noch eine ${m}. Teile durch ${m}.`], [0, hoch ? "0 geht, es gibt aber größere." : `Bei x = 0 steht −${c} unter der Wurzel.`]], sonst: `Bei welchem x steht unter der Wurzel genau 0?`, hilfen: [`Unter der Wurzel steht genau 0, wenn ${m}x = ${c} ist.`, `${c} : ${m} = ${g}.`] }] }; },
   brems() { const w = wuerfel([2, 3, 4, 6, 7, 8, 9]), v = 14 * w; return { was: `Ein Auto macht aus ${v} km/h eine Vollbremsung. Es gilt ungefähr v = 14 · √s. Wie lang ist die Bremsspur s?`, oben: `14 · √s = ${v}`, unten: [`√s = ${w}`, `s = ${w * w}`], schritte: [{ frage: `Löse 14 · √s = ${v}.`, einheit: "m", wert: w * w, ok: `√s = ${w}, also s = ${w * w}.`, fehler: [[w, `${w} ist √s. Quadriere noch.`], [2 * w, "Hoch 2 heißt mal sich selbst, nicht mal 2."], [v * v, "Teile zuerst beide Seiten durch 14."], [v * v / 14, "Beim Quadrieren wird auch die 14 quadriert. Teile lieber zuerst durch 14."]], sonst: "Teile zuerst beide Seiten durch 14.", hilfen: [`Teile durch 14: √s = ${w}.`, `Quadriere: s = ${w * w}.`] }] }; }
 };
-const PLAN = ["einfach", "rueck", "schein", "koeff", "anzahl", "schein", "def", "brems"];
-let richtig = 0, nr = 0, akt = null, soll = 0;
+/* Erst gemeinsam, wenn es PLAN gibt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = [], UEBEN = sortenZiel({ einfach: "Gleichung lösen", def: "Was darf x sein?", schein: "Lösen mit Probe", anzahl: "Wie viele Lösungen?" }, { warm: 0 }), MOEGLICH = ["einfach", "rueck", "schein", "koeff", "anzahl", "schein", "def", "brems"];
+let nr = 0, akt = null, soll = 0;
 function uebBild(a, i) { if (i < a.schritte.length) return zeilen(SU, a.ord && i ? [[a.oben, "", 50], [a.ord, "", 40]] : [[a.oben, "", 54]]); zeilen(SU, [[a.voll || a.oben, "", 50], ...a.unten.map((t, j) => [t, j === a.unten.length - 1 && !a.klein ? "t-gross" : "", a.klein || /Probe/.test(t) ? 38 : 44])]); }
 function ueben() {
-  let a; do a = ARTEN[PLAN[nr] || wuerfel(PLAN)](); while (akt && a.oben === akt.oben); akt = a; nr++;
+  const art = PLAN[nr] || UEBEN.naechste() || wuerfel(MOEGLICH); let a; do a = ARTEN[art](); while (akt && a.oben === akt.oben); akt = a; nr++;
   $("ueb-neu").classList.remove("haupt"); $("ueb-gegeben").textContent = a.was; still(SU); const alt = $("a-ueben"); alt.replaceWith(alt.cloneNode(false));
   folge($("a-ueben"), a.schritte, { offen: true, ende: a.ende ?? null, zeig: i => { uebBild(a, i); if (i < a.schritte.length) soll = a.schritte[i].wert; }, dann: verraten => {
-    if (verraten) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig ? `${richtig} von 3 Aufgaben richtig.` : "Dein Ziel: 3 richtige Aufgaben."}`; return; }
-    richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`; if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt"); } });
+    UEBEN.erledigt(art); } });
 }
 $("ueb-neu").onclick = () => { ueben(); $("ueb-gegeben").scrollIntoView({ block: "center" }); };
 beimZeigen.ueben = einmal(ueben);

@@ -500,16 +500,15 @@ const ARTEN = {
       sonst: "Wie viel bezahlt jeder insgesamt? Davon ist ein Teil für das Eis.", hilfen: [`Jeder bezahlt x + ${p}, und das ${n}-mal: ${n} · (x + ${p}) = ${s}.`, `Beide Seiten durch ${n}: x + ${p} = ${x + p}.`, `${x + p} − ${p} = ${x}.`] }] };
   }
 };
-const PLAN = ["mal", "mehr", "rueck", "umfang", "weniger", "kaufen", "klammer"];
-let richtig = 0, zaehler = 0, fig = null;
+/* Erst gemeinsam, wenn es PLAN gibt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = ["mal", "mehr"], UEBEN = sortenZiel({ weniger: "Weniger als", umfang: "Rechteck", mal: "Mal so viel", kaufen: "Einkaufen" }), MOEGLICH = ["mal", "mehr", "rueck", "umfang", "weniger", "kaufen", "klammer"];
+let zaehler = 0, fig = null;
 function ueben() {
-  const art = PLAN[zaehler] || wuerfel(PLAN.filter(a => a !== fig?.art)), g = zaehler < 2; zaehler++; $("ueb-neu").classList.remove("haupt");
+  const art = PLAN[zaehler] || UEBEN.naechste() || wuerfel(MOEGLICH.filter(a => a !== fig?.art)), gefuehrt = zaehler < 2, g = gefuehrt; zaehler++; $("ueb-neu").classList.remove("haupt");
   let a; do a = ARTEN[art](g); while (!a.ok); fig = { ...a, art, nr: 0 };
   a.start(); $("s7").closest(".rahmen").classList.remove("klebt"); $("ueb-gegeben").textContent = `${a.text} ${a.liste.at(-1).frage}`;
   nacheinander($("a-ueben"), a.liste, { offen: true, weiter: i => { fig.nr = i; }, dann: hilfe => {
-    if (hilfe) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
-    richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`;
-    if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt");
+    UEBEN.erledigt(art, { gefuehrt });
   } });
 }
 $("ueb-neu").onclick = () => { ueben(); $("s7").scrollIntoView({ block: "center" }); };

@@ -21,6 +21,7 @@
 <meta property="og:image:height" content="630">
 <link rel="stylesheet" href="../assets/lektion.css?v=a6be6632ea">
 <link rel="stylesheet" href="../assets/terme.css?v=a7189ec719">
+<link rel="stylesheet" href="../assets/wiederholen.css?v=13d32d4379">
 <!-- blatt:stil --><link rel="stylesheet" href="../assets/arbeitsblatt.css?v=8e12bf6565"><!-- /blatt:stil -->
 <!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Terme aufräumen","alternateName":"Warum ist der Turm zu niedrig?","description":"Terme zusammenfassen: was x bedeutet, warum 3x + 2 nicht 5x ist und warum x · x = x² ist. Mit Bildern, Übungen und Lösungen, kostenlos.","url":"https://mathe.herrseibert.de/terme/","image":"https://mathe.herrseibert.de/assets/teilen/terme.jpg?v=b9ba08e4","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT45M","about":{"@type":"Thing","name":"Terme aufräumen"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 7 bis 8","typicalAgeRange":"12-14"}</script><!-- /suche -->
 </head>
@@ -47,6 +48,13 @@
 <p class="nur-stab">Zuerst suchst du nur den Grund. Wie hoch der Turm wirklich ist, rechnest du am Ende der Lektion selbst aus.</p>
 <div class="nur-stab" id="a-turm-1"></div>
 </article>
+<!-- noch --><article class="seite noch" id="noch-1">
+<h2>Das brauchst du gleich.</h2>
+<p>Gleich machst du lange Rechnungen mit x kürzer. Dafür musst du wissen, was 3x + 2 bedeutet: 3 mal x und dann noch 2 dazu.</p>
+<p class="neben">Aus der Lektion „Buchstaben statt Zahlen“</p>
+<div data-ordner="buchstaben" data-sorte="einsetz" data-name="Buchstaben statt Zahlen"></div>
+<div class="rahmen noch-weiter"><p>Du kannst auch ohne Antwort weitergehen.</p></div>
+</article><!-- /noch -->
 </section>
 <section data-titel="Wozu x?" hidden>
 <article class="seite" id="preis" data-aufgabe>
@@ -183,13 +191,29 @@
 <section data-titel="Üben" hidden>
 <article class="seite" id="ueben" data-aufgabe>
 <h2>Jetzt übst du.</h2>
+<p id="ueb-ziel">Ziel: jede Sorte einmal ohne Hilfe <span id="ueb-kreise" aria-hidden="true"></span></p>
 <div class="rahmen"><svg id="s7" role="img"></svg></div>
 <p class="kern" id="ueb-gleichung"></p>
 <p id="ueb-gegeben"></p>
 <div id="a-ueben"></div>
-<p class="neben" id="ueb-stand" role="status">Dein Ziel: 3 richtige Aufgaben.</p>
+<p class="neben" id="ueb-stand" role="status">Eine Sorte ist geschafft, wenn du sie ohne „Hilf mir“ löst.</p>
+<ul id="ueb-sorten" aria-label="Sorten von Aufgaben"></ul>
 <div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">Neue Aufgabe</button></div>
 </article>
+<!-- noch --><article class="seite noch" id="noch-2">
+<h2>Eine Aufgabe von früher</h2>
+<p>Jetzt kommt kurz ein anderes Thema. So bleibt es im Kopf. Das kommt in jeder Lektion, egal wie gut du bist.</p>
+<p class="neben">Aus der Lektion „Punkt vor Strich, Klammern zuerst“</p>
+<div data-ordner="punkt-vor-strich" data-sorte="klammer" data-name="Punkt vor Strich, Klammern zuerst"></div>
+<div class="rahmen noch-weiter"><p>Du kannst auch ohne Antwort weitergehen.</p></div>
+</article>
+<article class="seite noch" id="noch-3">
+<h2>Noch eine von früher</h2>
+<p>Das ist wieder ein anderes Thema. Danach geht es mit dem Professor weiter.</p>
+<p class="neben">Aus der Lektion „Mit Minus rechnen“</p>
+<div data-ordner="minuszahlen" data-sorte="wegnehmen" data-name="Mit Minus rechnen"></div>
+<div class="rahmen noch-weiter"><p>Du kannst auch ohne Antwort weitergehen.</p></div>
+</article><!-- /noch -->
 </section>
 <section data-titel="Erwisch ihn!" hidden>
 <article class="seite" id="erwisch-1" data-aufgabe>
@@ -219,6 +243,7 @@
 <p class="blase links" id="blase-ende" role="status" hidden></p>
 <div class="merke"><p>3x + 2x = 5x</p><p>3x + 2 kann man nicht weiter zusammenfassen</p><p>x + x = 2x, aber x · x = x²</p></div>
 <p>Bei Plus und Minus darfst du nur gleiche Sorten zusammenfassen. Das Zeichen davor geht immer mit.</p>
+<p><strong>In zwei Tagen:</strong> <a href="../querbeet/#terme">Drei Aufgaben aus dieser Lektion</a>. Dann merkst du, was du behalten hast.</p>
 <!-- weiter --><p><strong>Darauf baut auf:</strong> <a href="../klammern/">Klammern auflösen</a></p><!-- /weiter -->
 <p class="neben"><a href="../unbekannte/">Zurück zu Das Unbekannte</a></p>
 </article>
@@ -251,10 +276,11 @@
 <footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
 <script src="../assets/kurs.js?v=995c81b335"></script>
 <script src="../assets/figuren.js?v=b357c52ff3"></script>
-<script src="../assets/professor.js?v=a072e48de1"></script>
+<script src="../assets/professor.js?v=10aeb8ac6f"></script>
 <script src="../assets/bewegung.js?v=88708ae0c8"></script>
 <script src="../assets/blase.js?v=bdd54f67ce"></script>
-<script src="../assets/terme.js?v=3842b81cf9"></script>
+<script src="../assets/wiederholen.js?v=12c121d845"></script>
+<script src="../assets/terme.js?v=b7bf94df1f"></script>
 <!-- blatt:skript --><script src="../assets/arbeitsblatt.js?v=ef3184b9b8"></script><!-- /blatt:skript -->
 </body>
 </html>

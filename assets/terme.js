@@ -445,19 +445,18 @@ const ARTEN = {
   zeichen() { let a, b, c, d; do { a = zf(3, 12); b = zf(2, 5); d = zf(b + 1, 9); c = zf(1, 9); } while (a === c || d - b === Math.abs(a - c) || (a === 9 && b === 4)); const x = d - b, n = a - c, k = `${a} − ${b}x − ${c} + ${d}x`;
     return { kopf: "", key: k, bild: bildKarten([String(a), `− ${b}x`, `− ${c}`, `+ ${d}x`], [[3, `${d}x`], [1, `− ${b}x`], [0, `+ ${a}`], [2, `− ${c}`]], T(x, n)), teile: [{ art: "term", frage: `Fass zusammen: ${nw(k)}`, soll: T(x, n), von: k, ok: `${d}x − ${b}x = ${T(x, 0)} und ${a} − ${c} = ${zahl(n)}. Zusammen: ${T(x, n)}.`, fehler: [...topf(x, n), [T(d + b, n), `Vor ${b}x steht ein Minus. Es zieht beim Sortieren mit um.`], [T(x, a + c), `Vor der ${c} steht ein Minus.`], [T(-x, n), `${d}x sind mehr als ${b}x. Es bleibt plus.`], [T(x, -n), `Prüf das Zeichen: ${a} − ${c}.`], [T(d + b, a + c), "Beide Minuszeichen sind verloren gegangen."]], sonst: "Jede Karte nimmt ihr Zeichen mit. Rechne die x und die Zahlen getrennt.", hilfen: [`Sortiert: ${d}x − ${b}x + ${a} − ${c}.`, `${d}x − ${b}x = ${T(x, 0)} und ${a} − ${c} = ${zahl(n)}.`, `Zusammen: ${T(x, n)}.`] }] }; }
 };
-const PLAN = ["zusammen", "einsetzen", "luecke", "zeichen", "mal", "worte", "eins", "umfang", "minus", "quadrat"], VERBRAUCHT = ["5x + 4 + 2x − 1", "9 − 4x − 2 + 6x", "u50"];
-let richtig = 0, ubNr = 0, fig = null;
+/* Erst gemeinsam, wenn es PLAN gibt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = ["zusammen", "einsetzen"], UEBEN = sortenZiel({ zeichen: "Minus beachten", zusammen: "Zusammenfassen", mal: "Malnehmen", einsetzen: "Zahl einsetzen" }), MOEGLICH = ["zusammen", "einsetzen", "luecke", "zeichen", "mal", "worte", "eins", "umfang", "minus", "quadrat"], VERBRAUCHT = ["5x + 4 + 2x − 1", "9 − 4x − 2 + 6x", "u50"];
+let ubNr = 0, fig = null;
 function ueben() {
-  const vorher = fig?.key, art = PLAN[ubNr] || wuerfel(PLAN), gefuehrt = ubNr < 2; ubNr++;
+  const vorher = fig?.key, art = PLAN[ubNr] || UEBEN.naechste() || wuerfel(MOEGLICH), gefuehrt = ubNr < 2; ubNr++;
   do fig = ARTEN[art](gefuehrt); while (fig.key === vorher || VERBRAUCHT.includes(fig.key));
   const a = fig, z = $("a-ueben"); laeufe.set(S7, -1); S7.closest(".rahmen").classList.remove("klebt"); S7.closest(".rahmen").querySelector(".ecke")?.remove(); offen("s7", a.bild.sag, a.bild.f); if (!gefuehrt && a.teile.length > 1) a.teile = a.teile.slice(-1);
   $("ueb-neu").classList.remove("haupt"); $("ueb-gleichung").textContent = a.kopf; $("ueb-gegeben").textContent = a.text || (art === "einsetzen" ? "In jeder Kiste liegen x Blöcke." : "");
   if (a.teile.length === 1 && art === "zusammen") { a.teile[0].frage = `Fass zusammen: ${nw(a.key)}`; a.teile[0].sonst = "Rechne die x für sich und die Zahlen für sich."; a.teile[0].hilfen = [`Rechne zuerst alle Karten mit x zusammen: ${schoen({ x: liesTerm(a.teile[0].soll).x })}.`, ...a.teile[0].hilfen]; }
   folge(z, a.teile, { offen: true, ende: (v, geholfen) => {
     bewegung(S7, a.bild.ms, a.bild.f, 94);
-    if (geholfen) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
-    richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`;
-    if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt"); } });
+    UEBEN.erledigt(art, { gefuehrt }); } });
 }
 $("ueb-neu").onclick = () => { ueben(); S7.scrollIntoView({ block: "center" }); };
 beimZeigen.ueben = einmal(ueben);

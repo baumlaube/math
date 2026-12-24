@@ -335,10 +335,11 @@ reihe($("a-steuer"), [
 
 /* ---------- 5 Üben ---------- */
 const DINGE = ["Eine Jacke", "Ein Fahrrad", "Ein Tisch", "Eine Lampe", "Ein Handy", "Ein Rucksack", "Eine Uhr", "Ein Zelt"];
-const PLAN = ["mehr", "zurueck", "weniger", "kette"]; let richtig = 0, nr = 0, fig = null;
+/* Erst gemeinsam, wenn es PLAN gibt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = ["mehr", "zurueck"], UEBEN = sortenZiel({ weniger: "Billiger", mehr: "Teurer", kette: "Zweimal nacheinander", zurueck: "Preis vorher gesucht" }); let nr = 0, fig = null;
 const cent = n => Math.abs(n * 100 - Math.round(n * 100)) < 1e-6, ganz = n => Math.abs(n - Math.round(n)) < 1e-9;
 function ueben() {
-  const alt = fig, art = PLAN[nr] || wuerfel(PLAN), gefuehrt = nr < 2, glatt = nr < 4 || Math.random() < .6; nr++;
+  const alt = fig, art = PLAN[nr] || UEBEN.naechste() || wuerfel(["mehr", "zurueck", "weniger", "kette"]), gefuehrt = nr < 2, glatt = nr < 4 || Math.random() < .6; nr++;
   const ding = wuerfel(DINGE), er = ding.startsWith("Eine") ? "sie" : ding.endsWith("Rucksack") || ding.endsWith("Tisch") ? "er" : "es", Er = er[0].toUpperCase() + er.slice(1);
   let G, p, r, N, M;
   do {
@@ -367,9 +368,7 @@ function ueben() {
     sonst: n => pct ? "Nimm die beiden Prozentfaktoren mal." : art === "kette" ? "Rechne eine Änderung nach der anderen." : rueck ? `Mach die Probe: Rechne von ${geld(rund(n))} aus vorwärts. Kommen ${geld(N)} heraus?` : p > 0 && n < G ? "Der Preis steigt. Er muss höher sein als vorher." : p < 0 && n > G ? "Der Preis sinkt. Er muss niedriger sein als vorher." : "Wie viel Prozent vom alten Preis sind es jetzt? Damit bekommst du den Prozentfaktor.",
     dann: (versuche, stufe) => {
       bild("alles");
-      if (stufe >= hilfen.length) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
-      richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`;
-      if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt");
+      UEBEN.erledigt(art, { gefuehrt });
     } });
   if (!gefuehrt) { bild("ziel"); return lang(); }
   bild("eins");

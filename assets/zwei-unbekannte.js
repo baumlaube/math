@@ -593,16 +593,15 @@ const ARTEN = {
       { frage: "Und wie groß ist y?", wert: y, ok: `In I: y = ${m1 === 1 ? "" : m1 + " · "}${x} + ${t1} = ${y}. Probe in I: ${m1 === 1 ? "" : m1 + " · "}${x} + ${t1} = ${y} ✓. Probe in II: ${m2} · ${x} + ${t2} = ${y} ✓. Schnittpunkt: (${x}|${y}).`, nach: () => bild(2), fehler: [{ wert: x, text: `${x} ist x. Setz es in I oder II ein.` }, { wert: m1 * x, text: `Du hast + ${t1} vergessen.` }, { wert: m2 * x, text: `Du hast + ${t2} vergessen.` }], sonst: `Setz ${x} für x in I ein.`, hilfen: [`Setz ${x} für x in I ein: y = ${m1 === 1 ? "" : m1 + " · "}${x} + ${t1}.`, `Das ergibt ${y}.`] }] };
   }
 };
-const PLAN = ["ab", "rueck", "ein", "dopp", "gleich", "plus", "minus"];
-let richtig = 0, zaehler = 0, fig = null;
+/* Erst gemeinsam, wenn es PLAN gibt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = ["ab", "ein"], UEBEN = sortenZiel({ dopp: "Erst verdoppeln", ab: "Abziehen", gleich: "Schnittpunkt", ein: "Einsetzen" }), MOEGLICH = ["ab", "rueck", "ein", "dopp", "gleich", "plus", "minus"];
+let zaehler = 0, fig = null;
 function ueben() {
-  const art = PLAN[zaehler] || wuerfel(PLAN.filter(a => a !== fig?.art)), g = zaehler < 3; zaehler++; $("ueb-neu").classList.remove("haupt");
+  const art = PLAN[zaehler] || UEBEN.naechste() || wuerfel(MOEGLICH.filter(a => a !== fig?.art)), gefuehrt = zaehler < 2, g = gefuehrt; zaehler++; $("ueb-neu").classList.remove("haupt");
   let a; do a = ARTEN[art](g); while (!a.ok); fig = { ...a, art, nr: 0 };
   fertigBild($("s7"), a.start); $("s7").closest(".rahmen").classList.remove("klebt"); $("ueb-gegeben").innerHTML = a.text;
   nacheinander($("a-ueben"), a.liste, { offen: true, weiter: i => { fig.nr = i; }, dann: hilfe => {
-    if (hilfe) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
-    richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`;
-    if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt");
+    UEBEN.erledigt(art, { gefuehrt });
   } });
 }
 $("ueb-neu").onclick = () => { ueben(); $("s7").scrollIntoView({ block: "center" }); };

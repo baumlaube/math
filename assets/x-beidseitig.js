@@ -459,6 +459,7 @@ const ARTEN = {
       hilfe: [`Nimm mit ${k} mal, die Klammer bleibt stehen: ${zweite[0]}.`, `Klammer weg, beide Vorzeichen drehen sich um: ${a}x − ${k}x${pm(B)}.`, `Zusammenfassen: ${lin(a - k, B)} = ${lin(c, d)}.`] });
     if (gefuehrt) A.vor = { frage: `Nimm nur mit der ${k} mal: ${k} · (x − ${b}) = ${k}x − ?`, wert: k * b, ok: `${k} · ${b} = ${k * b}. Die Klammer bleibt noch stehen: ${zweite[0]}.`, bild: [erste, [`${a}x − (${k}x − ?)`, lin(c, d)]], weiter: 2, fehler: [{ wert: b, text: F_ERSTES }, { wert: k + b, text: `Du hast ${k} + ${b} gerechnet. Vor der Klammer steht mal.` }], sonst: "Die Zahl vor der Klammer wird mit jedem Glied in der Klammer malgenommen.", hilfen: [`Das zweite Glied in der Klammer ist ${b}.`, `${k} · ${b} = ${k * b}.`] };
     return A; },
+  anzahl: () => ARTEN[wuerfel(["keine", "jede", "eine"])](),
   keine() { const a = zf(2, 5), b = zf(1, 6), d = a * b + wuerfel([-1, 1]) * zf(1, 5); return d > 0 ? anzahl(a, b, a, d) : null; },
   jede() { const a = zf(2, 5), b = zf(1, 6); return anzahl(a, b, a, a * b); },
   eine() { const a = zf(3, 5), b = zf(1, 6), c = zf(1, a - 1), x = zf(2, 6); return anzahl(a, b, c, (a - c) * x + a * b); },
@@ -480,10 +481,11 @@ function anzahl(a, b, c, d) {
   return { zeilen, start: [erste], anzahl: fall, letzter: { frage: "Wie viele Lösungen hat diese Gleichung?", hilfen: [], antworten: [
     ["Keine", fall === 0, fall === 0 ? ok : fall === 2 ? `${probe} Das ist gleich, also gibt es mindestens eine Lösung.` : weg], ["Genau eine", fall === 1, fall === 1 ? ok : weg], ["Unendlich viele", fall === 2, fall === 2 ? ok : `${probe} Das ist nicht gleich, also passt nicht jede Zahl.`]] } };
 }
-const PLAN = ["klammer", "rueck", "keine", "minus", "malminus", "jede", "eine", "rechts", "negativ", "zwei"], WEG = ["3 · (x + 2)|x + 14", "5x + 1|2x + 13", "4x + 9|2x + 3", "2x + 11|5x + 2", "2 · (x + 3)|2x + 6", "3 · (x + 2)|3x + 6"];
-let richtig = 0, nr = 0, akt = null, soll = 0;
+/* Erst gemeinsam, wenn es PLAN gibt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = ["klammer", "malminus"], UEBEN = sortenZiel({ rechts: "Rechts mehr x", klammer: "Mit Klammer", anzahl: "Wie viele Lösungen?", malminus: "Minus vor der Klammer" }), WEG = ["3 · (x + 2)|x + 14", "5x + 1|2x + 13", "4x + 9|2x + 3", "2x + 11|5x + 2", "2 · (x + 3)|2x + 6", "3 · (x + 2)|3x + 6"];
+let nr = 0, akt = null, soll = 0;
 function ueben() {
-  const art = PLAN[nr] || wuerfel(Object.keys(ARTEN)), gefuehrt = nr < 5; let a;
+  const art = PLAN[nr] || UEBEN.naechste() || wuerfel(Object.keys(ARTEN)), gefuehrt = nr < 2; let a;
   do a = ARTEN[art](gefuehrt); while (!a || (akt && a.zeilen[0].join() === akt.zeilen[0].join()) || WEG.includes(a.zeilen[0].slice(0, 2).join("|")) || (a.vor && (a.vor.wert === a.x || a.vor.fehler.some(f => f.wert === a.x || f.wert === a.vor.wert)))); akt = a; nr++;
   const o = { platz: a.zeilen.length, ist: 400, gr: 38 }, schritte = a.vor ? [a.vor, a.letzter] : [a.letzter]; let verraten = false;
   $("ueb-neu").classList.remove("haupt"); $("ueb-gegeben").textContent = a.rueck ? "Diesmal kennst du x schon. Dafür fehlt eine Zahl in der Gleichung." : a.anzahl !== undefined ? "Eine Lösung ist eine Zahl für x, mit der die Gleichung stimmt." : a.vor ? "Beim ersten Schritt helfen wir dir. Danach rechnest du allein weiter." : "Rechne auf Papier, Zeile für Zeile. Tipp dann x ein.";
@@ -492,9 +494,7 @@ function ueben() {
     zeig: i => { if (i < schritte.length) soll = schritte[i].wert; if (i === schritte.length) blattWeiter(SVG7, a.zeilen, 1, o); else blatt(SVG7, a.vor && i === 0 ? a.vor.bild : a.start || [...(a.vor ? a.zeilen.slice(0, a.zeilen.length - loesung(a.a, a.b, a.c, a.d).length + 1 - (a.vor.weiter ? 2 : 0)).map(z => z.slice(0, 2)) : [a.zeilen[0].slice(0, 2)]), ["x", "?"]], o); },
     dann: (v, stufe, s) => {
       if (s.hilfen.length && stufe >= s.hilfen.length) verraten = true;
-      if (verraten) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
-      richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`;
-      if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt");
+      UEBEN.erledigt(art, { gefuehrt });
     } });
 }
 /* Falsche Zahl für x: gleich die Probe zeigen */

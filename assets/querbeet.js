@@ -16,7 +16,21 @@ const PLAN = {
   "preise": { name: "Promille und Preise kalkulieren", sorten: { vor: "Endpreis gesucht", rabatt: "Rabatt und Skonto", promille: "Promille" } },
   "zinsen": { name: "Zinsen", sorten: { monate: "Zinsen für Monate", tage: "Zinsen für Tage", kapital: "Kapital gesucht" } },
   "zinseszins": { name: "Zinseszins", sorten: { vor: "Endkapital gesucht", rueck: "Anfangskapital gesucht", satz: "Zinssatz gesucht" } },
+  "prozent-mehr": { name: "Mehr und weniger Prozent", sorten: { mehr: "Teurer", weniger: "Billiger", zurueck: "Preis vorher gesucht" } },
+  "buchstaben": { name: "Buchstaben statt Zahlen", sorten: { einsetz: "Zahl einsetzen", satz: "Satz als Term", tabelle: "Term finden" } },
+  "terme": { name: "Terme aufräumen", sorten: { zusammen: "Zusammenfassen", zeichen: "Minus beachten", mal: "Malnehmen" } },
   "gleichungen": { name: "Gleichungen: die Waage", sorten: { zwei: "x auf einer Seite", beide: "x auf beiden Seiten", rueck: "Andere Zahl gesucht" } },
+  "klammern": { name: "Klammern auflösen", sorten: { minus: "Minus vor der Klammer", malminus: "Zahl mal Klammer", kk: "Klammer mal Klammer" } },
+  "x-beidseitig": { name: "Gleichungen mit Klammern und x auf beiden Seiten", sorten: { klammer: "Mit Klammer", malminus: "Minus vor der Klammer", rechts: "Rechts mehr x" } },
+  "textaufgaben": { name: "Vom Text zur Gleichung", sorten: { weniger: "Weniger als", mal: "Mal so viel", umfang: "Rechteck" } },
+  "ungleichungen": { name: "Ungleichungen", sorten: { minus: "Ungleichung lösen", falle: "Dreht sich das Zeichen?", hoechst: "Aus dem Text" } },
+  "binome": { name: "Binomische Formeln", sorten: { plus: "(a + b)²", minus: "(a − b)²", dritte: "Plus mal Minus" } },
+  "verhaeltnisgleichungen": { name: "Verhältnisgleichungen", sorten: { oben: "x steht oben", unten: "x steht unten", dreieck: "Dreiecke" } },
+  "bruchgleichungen": { name: "Gleichungen mit Brüchen", sorten: { unten: "x steht unten", nenner: "Zahlen unten", plus: "Bruch und eine Zahl" } },
+  "zwei-unbekannte": { name: "Zwei Unbekannte", sorten: { ab: "Abziehen", ein: "Einsetzen", dopp: "Erst verdoppeln" } },
+  "x-quadrat": { name: "Gleichungen mit x² allein", sorten: { plus: "x² und eine Zahl", mal: "Zahl mal x²", anzahl: "Wie viele Lösungen?" } },
+  "quadratische-gleichungen": { name: "Quadratische Gleichungen lösen", sorten: { einfach: "Mit der Formel", ordnen: "Erst ordnen", anzahl: "Wie viele Lösungen?" } },
+  "wurzelgleichungen": { name: "Wurzelgleichungen", sorten: { einfach: "Gleichung lösen", schein: "Lösen mit Probe", def: "Was darf x sein?" } },
 /* /plan */
 };
 const LEKTION = Object.fromEntries(Object.entries(PLAN).map(([o, l]) => [o, l.name]));

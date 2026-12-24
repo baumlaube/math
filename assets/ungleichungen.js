@@ -445,16 +445,16 @@ function textUeb({ t, f, e, fest, a, c, d, n, z }) { // höchstens: abrunden, zu
   return { was: t, kurz: T, soll: [n], zeig: i => nurText(i ? [[T], [`x ${z} ${ist === "≈" ? "≈ " : ""}${zahl(g)}`], [`${n} ${e}`, "t-z"]] : [[`${a}x + ${c} ? ${d}`, "t-z"], ["x: Zahl der " + e]]), schritte: [{ frage: f, einheit: e, wert: n, ok: `${T}, also ${a}x ${z} ${d - c}. ${d - c} : ${a} ${ist} ${zahl(g)}. ${hoch ? `Bei ${anders} wären es ${a * anders + c} ${fest}, das ist zu viel. Also abrunden auf ${n}.` : `Nach ${anders} Monaten sind es ${a * anders + c} €, das reicht nicht. Also aufrunden auf ${n}.`}`,
     fehler: [[anders, hoch ? `Setz ${anders} ein: ${a} · ${anders} + ${c} = ${a * anders + c}. Das ist mehr als ${d}.` : `Setz ${anders} ein: ${a} · ${anders} + ${c} = ${a * anders + c}. Das ist weniger als ${d}.`], [g, `Das ist die Grenze. Gefragt sind aber ganze ${e}.`], ...(hoch ? [[Math.floor(d / a), `Du hast die ${c} ${fest} vergessen, die einmal dazukommen.`], [n - 1, `${n - 1} geht. Es geht aber noch eins mehr.`]] : [[Math.ceil(d / a), `Du hast die ${c} € vergessen, die du schon hast.`], [n + 1, `Nach ${n + 1} Monaten reicht es. Aber reicht es nicht schon früher?`]])].filter(([v], i) => i < 2 || (v !== anders && v !== n)), sonst: `Stell die Ungleichung auf: ${a}x + ${c} ${z} ${d}.`, hilfen: [`${hoch ? "Höchstens" : "Mindestens"} ${d}: ${T}.`, `${d} − ${c} = ${d - c} und ${d - c} : ${a} ${ist} ${zahl(g)}.`, `${hoch ? `${anders} wäre zu viel` : `${anders} reicht noch nicht`}, also ${n}.`] }] };
 }
-const PLAN = ["plus", "lesen", "rueck", "minus", "falle", "hoechst", "worte", "mindest"];
+/* Erst gemeinsam, wenn es PLAN gibt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = [], UEBEN = sortenZiel({ lesen: "Ablesen", minus: "Ungleichung lösen", falle: "Dreht sich das Zeichen?", hoechst: "Aus dem Text" }, { warm: 0 }), MOEGLICH = ["plus", "lesen", "rueck", "minus", "falle", "hoechst", "worte", "mindest"];
 /* Zwei Denkfehler können dieselbe Zahl ergeben: Es bleibt ein Hinweis je Zahl und keiner bei der richtigen */
 const ohneDoppelte = a => { for (const s of a.schritte) { const da = [s.loes ? s.loes.w : s.wert]; s.fehler = s.fehler.filter(([w]) => !da.some(v => nahe(v, w, 1e-6)) && da.push(w)); } return a; };
-let richtig = 0, nr = 0, akt = null, soll = 0;
+let nr = 0, akt = null, soll = 0;
 function ueben() {
-  let a; do a = ohneDoppelte(ARTEN[PLAN[nr] || wuerfel(PLAN)]()); while (akt && a.kurz === akt.kurz); akt = a; nr++;
+  const art = PLAN[nr] || UEBEN.naechste() || wuerfel(MOEGLICH); let a; do a = ohneDoppelte(ARTEN[art]()); while (akt && a.kurz === akt.kurz); akt = a; nr++;
   $("ueb-neu").classList.remove("haupt"); $("ueb-gegeben").textContent = a.was; still(SU); const alt = $("a-ueben"); alt.replaceWith(alt.cloneNode(false));
   folge($("a-ueben"), a.schritte, { offen: true, zeig: i => { a.zeig(i); if (i < a.soll.length) soll = a.soll[i]; }, dann: verraten => {
-    if (verraten) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
-    richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`; if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt"); } });
+    UEBEN.erledigt(art); } });
 }
 $("ueb-neu").onclick = () => { ueben(); $("ueb-gegeben").scrollIntoView({ block: "center" }); };
 beimZeigen.ueben = einmal(ueben);

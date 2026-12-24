@@ -320,7 +320,8 @@ const DINGE = [
   { art: ZUCKER, o: "Löffel Zucker", satz: (a, b) => `Für ${b} Muffins braucht man ${a} Löffel Zucker. Alle Muffins sollen gleich süß sein.`, will: d => `Du willst ${d} Muffins backen.`, hast: c => `Du hast ${c} Löffel Zucker. x ist die Anzahl der Muffins, für die das reicht.`, r: [[2, 3], [3, 4], [3, 5], [4, 5]] },
   { art: KAKAO, o: "Löffel Kakao", satz: (a, b) => `Für ${b} Tassen braucht man ${a} Löffel Kakao. Er soll immer gleich schmecken.`, will: d => `Du willst ${d} Tassen machen.`, hast: c => `Du hast ${c} Löffel Kakao. x ist die Anzahl der Tassen, für die das reicht.`, r: [[3, 1], [3, 2], [5, 2], [2, 1]] }];
 const zf = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-const PLAN = ["oben", "unten", "rueck", "dreieck", "zurueck"];
+/* Erst gemeinsam, wenn es PLAN gibt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = ["oben", "unten"], UEBEN = sortenZiel({ dreieck: "Dreiecke", oben: "x steht oben", rueck: "Zahl im Rezept fehlt", unten: "x steht unten" });
 /* x gehört zu P (gleiche Sache, bekannt). Dazu S (andere Sache bei x) und R (andere Sache bei P): x = P · S : R */
 function stelle(art) {
   if (art === "dreieck") {
@@ -347,18 +348,16 @@ function irrwege({ P, S, R, x }) {
   const alle = [[P + S - R, "Du hast dazugezählt oder abgezogen. Beim Verhältnis kommt es aber auf das Malnehmen an."], [P * S, `${P} · ${S} = ${P * S} stimmt. Teile jetzt noch durch ${R}.`], [P * R / S, "Du hast nicht über Kreuz malgenommen. Welche zwei bekannten Zahlen liegen schräg gegenüber?"], [R * S / P, "Hier ist etwas vertauscht. Gleiche Dinge gehören an gleiche Stellen."], [S / R, "Das ist erst „mal wie viel“. Nimm damit noch die passende Zahl mal."]];
   return alle.filter(([w], i) => w > 0 && Math.abs(w - x) > .1 && !alle.slice(0, i).some(([v]) => Math.abs(v - w) < .1)).map(([wert, text]) => ({ wert, text, tol: .05 }));
 }
-let richtig = 0, nr = 0, fig = null;
+let nr = 0, fig = null;
 function ueben() {
-  const art = PLAN[nr] || wuerfel(["oben", "unten", "rueck", "dreieck", "zurueck", ...(nr > 5 ? ["komma"] : [])]), gefuehrt = nr < 2, vorher = fig?.x; nr++;
+  const art = PLAN[nr] || UEBEN.naechste() || wuerfel(["oben", "unten", "rueck", "dreieck", "zurueck", ...(nr > 5 ? ["komma"] : [])]), gefuehrt = nr < 2, vorher = fig?.x; nr++;
   do fig = { ...stelle(art), schritt: 0 }; while (fig.x === vorher || [fig.P, fig.S, fig.R].includes(fig.x) || fig.P === fig.S || fig.R === fig.S || fig.P === fig.R || fig.P * fig.S === fig.x);
   const f = fig, N = f.P * f.S, glHtml = f.gl.map(b => bruch(...b.map(z => z === X ? xb : z))).join(" = "), name = f.rueck ? "?" : X, z = zahl(f.x);
   f.malen(); $("s7").setAttribute("aria-label", f.text + " " + f.frage); $("ueb-neu").classList.remove("haupt"); $("ueb-gegeben").textContent = f.text;
   const S1 = [`${f.auf}${glHtml}.`, `Über Kreuz: ${name} · ${f.R} = ${f.P} · ${f.S} = ${N}.`], ende = `Teile durch ${f.R}: ${N} : ${f.R} = ${z}.`;
   const fertigDann = (hilfen, stufe) => {
     f.malen(f.x);
-    if (stufe >= hilfen.length) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
-    richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`;
-    if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt");
+    UEBEN.erledigt(art, { gefuehrt });
   };
   const lang = () => { const hilfen = f.schritt ? [`${name} wird mal ${f.R} genommen. Was ist das Gegenteil?`, ende] : [...S1, ende];
     zahlFrage($("a-ueben"), { offen: true, frage: (f.schritt ? "Schritt 2 von 2: " : "") + f.frage, einheit: f.einheit, wert: f.x, tol: .004, ok: `${S1[1]} ${ende}`, hilfen, fehler: irrwege(f), sonst: f.schritt ? `${N} ist so viel wie ${f.R} mal ${name}.` : "Stell die Gleichung auf und nimm über Kreuz mal.", dann: (_, stufe) => fertigDann(hilfen, stufe) }); };

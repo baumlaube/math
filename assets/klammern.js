@@ -561,15 +561,15 @@ const ARTEN = {
     return { was: "Schreib ohne Klammer und fass zusammen.", zeig: aufBlatt([T, `${a}x + ${b}x − ${c}`, e]), schritte: [{ frage: `Was ist ${T}?`, term: e, ok: `Nach dem Plus fällt die Klammer einfach weg: ${a}x + ${b}x − ${c}.`, fehler: [[`${a + b}x+${c}`, "Vor der Klammer steht plus. Da dreht sich kein Vorzeichen um."], [`${a * b}x-${c}`, "Zwischen den beiden steht plus, nicht mal."]], sonst: "Lass die Klammer weg und zähl die Glieder mit x zusammen.", hilfen: [`Vor der Klammer steht plus. Sie fällt weg: ${a}x + ${b}x − ${c}.`, `${a}x + ${b}x = ${a + b}x. Es kommt ${e} heraus.`] }] };
   }
 };
-let kkZahl = 0, richtig = 0, nr = 0, akt = null, soll = "";
-const PLAN = ["mal", "minus", "rueck", "malminus", "kk", "xmal", "minusmal", "plus"];
+let kkZahl = 0, nr = 0, akt = null, soll = "";
+/* Erst gemeinsam, wenn es PLAN gibt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = ["mal"], UEBEN = sortenZiel({ minus: "Minus vor der Klammer", malminus: "Zahl mal Klammer", kk: "Klammer mal Klammer", rueck: "Rückwärts" }, { warm: 1 }), MOEGLICH = ["mal", "minus", "rueck", "malminus", "kk", "xmal", "minusmal", "plus"];
 function ueben() {
-  let a; do a = ARTEN[PLAN[nr] || wuerfel(PLAN)](); while (akt && a.schritte[0].frage + a.was === akt.schritte[0].frage + akt.was); akt = a; nr++;
+  const art = PLAN[nr] || UEBEN.naechste() || wuerfel(MOEGLICH), gefuehrt = !nr; let a; do a = ARTEN[art](); while (akt && a.schritte[0].frage + a.was === akt.schritte[0].frage + akt.was); akt = a; nr++;
   $("ueb-neu").classList.remove("haupt"); $("ueb-gegeben").textContent = a.was; laeufe.set(SU, (laeufe.get(SU) || 0) + 1); SU.closest(".rahmen").classList.remove("klebt"); SU.closest(".rahmen").querySelector(".ecke")?.remove();
   const schritte = a.schritte.map(s => ({ ...s, fehler: (s.fehler || []).filter(f => !gleich(wertVon(f[0]), wertVon(s.term))) }));
   folge($("a-ueben"), schritte, { offen: true, ende: a.ende, faktor: a.faktor, zeig: i => { if (i < schritte.length) soll = schritte[i].term; a.zeig(i); SU.setAttribute("aria-label", "Zeichnung zur Aufgabe: " + a.was); }, dann: verraten => {
-    if (verraten) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
-    richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`; if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt");
+    UEBEN.erledigt(art, { gefuehrt });
   } });
 }
 $("ueb-neu").onclick = () => { ueben(); $("ueb-gegeben").scrollIntoView({ block: "center" }); };

@@ -328,11 +328,12 @@ zahlen($("a-zeit"), { frage: "Wie viele Sekunden fällt der Stein, bis er im Was
   sonst: "Form um, bis t² allein steht. Dann zieh die Wurzel.", hilfen: ["Teile beide Seiten der Gleichung durch 5: t² = 9.", "Zwei Zahlen lösen t² = 9: 3 und −3.", "Eine Fallzeit ist nie kleiner als 0. Es sind 3 Sekunden."] });
 
 /* ---------- 6 Üben ---------- */
-const PLAN = ["mal", "rueck", "plus"], ARTEN = ["rein", "mal", "plus", "plus", "rueck", "anzahl", "flaeche", "fall"];
+/* Erst gemeinsam, wenn es PLAN gibt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = ["mal", "plus"], UEBEN = sortenZiel({ anzahl: "Wie viele Lösungen?", mal: "Zahl mal x²", flaeche: "Fläche", plus: "x² und eine Zahl" }), ARTEN = ["rein", "mal", "plus", "plus", "rueck", "anzahl", "flaeche", "fall"];
 const zwischen = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), vor = a => a === 1 ? "" : a, mit = c => c > 0 ? ` + ${c}` : c < 0 ? ` − ${-c}` : "";
 /* Irrwege ordnen: nichts, was richtig ist, und nichts doppelt */
 const sauber = (alle, soll) => alle.filter((f, i) => Number.isFinite(f.wert) && !soll.some(s => Math.abs((f.genau ? f.wert : Math.abs(f.wert)) - (f.genau ? s : Math.abs(s))) < .03) && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < .03));
-let richtig = 0, nr = 0, letzte = ["3x² = 48", "2x² − 6 = 44", "2x² − 8 = 90", "2x² − 3 = 29"]; // Beispiele aus der Lektion kommen beim Üben nicht vor
+let nr = 0, letzte = ["3x² = 48", "2x² − 6 = 44", "2x² − 8 = 90", "2x² − 3 = 29"]; // Beispiele aus der Lektion kommen beim Üben nicht vor
 function neueAufgabe(art) {
   const svg = $("s7"), probe = (Q, x = "x") => ({ sonst: `Am Ende muss deine Zahl mal sich selbst ${Q} ergeben:`, probe: v => malSelbst(v) + "." });
   if (art === "anzahl") {
@@ -364,12 +365,11 @@ function neueAufgabe(art) {
     erst: a > 1 || c ? { l: Q, hilfen: [...(c ? [wegC] : []), ...(a > 1 ? [wegA] : [])], ok: `x² = ${Q}.`, fehler: [{ wert: n, text: `${n} ist schon eine Zahl für x. Hier ist erst x² gefragt.` }, ...(a > 1 ? [{ wert: a * Q, text: `${a * Q} ist ${a}x². Teile noch durch ${a}.` }, { wert: a * Q - a, text: `Du hast ${a} abgezogen. ${a}x² heißt aber ${a} mal x². Teile durch ${a}.` }] : []), { wert: (b + c) / a, text: `Achte auf das Zeichen: Das Gegenteil von ${c > 0 ? "plus" : "minus"} ${Math.abs(c)} ist ${c > 0 ? "minus" : "plus"} ${Math.abs(c)}.` }], sonst: "Form um, bis x² allein auf einer Seite steht." } : null };
 }
 function ueben() {
-  const art = PLAN[nr] || wuerfel(ARTEN), gefuehrt = nr < 3; let a; nr++;
+  const art = PLAN[nr] || UEBEN.naechste() || wuerfel(ARTEN), gefuehrt = nr < 2; let a; nr++;
   do a = neueAufgabe(art); while (letzte.includes(a.titel)); letzte[4] = a.titel;
   a.mal(false); $("s7").closest(".rahmen").classList.remove("klebt"); $("s7").setAttribute("aria-label", `${a.geg} ${a.frage.replace(/<[^>]+>/g, "")}`.trim()); $("ueb-gegeben").textContent = a.geg; $("ueb-gegeben").hidden = !a.geg; $("ueb-neu").classList.remove("haupt");
   const zaehlen = verraten => { a.mal(true);
-    if (verraten) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
-    richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`; if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt"); };
+    UEBEN.erledigt(art, { gefuehrt }); };
   const ziel = $("a-ueben"), fertigText = (v, stufe, n) => zaehlen(stufe >= n);
   if (a.eine) { offenJetzt = () => a.l; return zahlen(ziel, { frage: a.frage, soll: [a.l], mehrere: false, offen: true, ok: a.ok, hilfen: a.hilfen, fehler: sauber(a.fehler, [a.l]).map(f => ({ ...f, genau: true })), sonst: a.sonst, dann: (v, s) => fertigText(v, s, a.hilfen.length) }); }
   const lang = (schritt = "") => { const hilfen = schritt ? a.hilfen.slice(a.erst.hilfen.length) : a.hilfen;

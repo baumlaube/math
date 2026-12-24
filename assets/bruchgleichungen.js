@@ -477,7 +477,8 @@ wahl($("a-laden"), { frage: "Welche Gleichung passt?", dann: () => laden(Z("allt
 
 /* ---------- 7 Üben ---------- */
 const zf = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-const PLAN = ["unten", "nenner", "rueck", "x2", "plus", "klammer", "schein"];
+/* Erst gemeinsam, wenn es PLAN gibt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
+const PLAN = ["unten", "nenner"], UEBEN = sortenZiel({ plus: "Bruch und eine Zahl", unten: "x steht unten", klammer: "Klammer unten", nenner: "Zahlen unten" }), MOEGLICH = ["unten", "nenner", "rueck", "x2", "plus", "klammer", "schein"];
 /* Jede Aufgabe: text, frage, x (Lösung), malen(x), hilfen (letzte = Lösung), fehler [[Wert, Text]], dazu schritt: { frage, wert, hilfen, fehler, dann } für die geführten */
 function stelle(art) {
   if (art === "x2" || art === "schein") return stelleX2(art);
@@ -517,17 +518,15 @@ function stelle(art) {
 }
 /* Nur Irrwege, die nicht zufällig richtig sind und nicht doppelt vorkommen */
 const irrwege = (liste, x) => liste.filter(([w], i) => w > 0 && Math.abs(w - x) > .02 && !liste.slice(0, i).some(([v]) => Math.abs(v - w) < .02)).map(([wert, text]) => ({ wert, text, tol: .01 }));
-let richtig = 0, nr = 0, fig = null;
+let nr = 0, fig = null;
 function ueben(wunsch = "") { // wunsch: Aufgabenart über den Knopf „Aufgabe mit x²“
-  const art = wunsch || PLAN[nr] || wuerfel([...PLAN, ...(nr > 5 ? ["komma"] : [])]), gefuehrt = !wunsch && nr < 2, vorher = fig?.x; if (!wunsch) nr++;
+  const art = wunsch || PLAN[nr] || UEBEN.naechste() || wuerfel([...MOEGLICH, ...(nr > 5 ? ["komma"] : [])]), gefuehrt = !wunsch && nr < 2, vorher = fig?.x; if (!wunsch) nr++;
   do fig = { ...stelle(art), nun: 0 }; while (fig.x === vorher || gefuehrt && fig.schritt.wert === fig.x);
   const f = fig, z = f.kette ? "" : zahl(f.x), ziel = $("a-ueben");
   f.malen(); $("s7").setAttribute("aria-label", f.text.replace(/\{.*?\}/g, "") + " " + f.frage); $("ueb-neu").classList.remove("haupt"); $("ueb-gegeben").innerHTML = T(f.text.replace(/ (\{[^{}]+\})$/, '<br><b>$1</b>'));
   const fertigDann = (alle, stufe) => {
     f.malen(z);
-    if (stufe >= alle) { $("ueb-neu").classList.add("haupt"); $("ueb-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${richtig} von 3 Aufgaben richtig.`; return; }
-    richtig++; $("ueb-stand").textContent = richtig >= 3 ? `${richtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${richtig} von 3 Aufgaben richtig.`;
-    if (richtig >= 3) fertigMit($("ueben")); else $("ueb-neu").classList.add("haupt");
+    UEBEN.erledigt(art, { gefuehrt });
   };
   if (f.kette) { let hilfe = false; // mehrere Schritte: erst die verbotenen Zahlen, dann alle Lösungen
     return kette(ziel, f.kette.map((s, i) => ({ ...s, offen: true, dann: (_, stufe) => { hilfe ||= stufe >= s.hilfen.length; if (i === f.kette.length - 1) fertigDann(1, hilfe ? 1 : 0); } }))); }
