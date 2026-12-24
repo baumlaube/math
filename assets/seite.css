@@ -197,3 +197,27 @@ body .quellen a{padding-block:.3rem}
 .klassen i{font-style:normal;margin-right:.2rem}
 .klassen-satz{margin-bottom:.9rem}
 .klassen .wort{padding:0 .5rem}
+
+/* Professor am Fensterbrett (assets/avatar.js): steht über der rechten Kachel, braucht selbst keinen Platz und verschiebt nichts */
+.avatar{position:relative;height:0;z-index:1;--b:min(80px,100vw - 300px)}
+.avatar .fenster{position:absolute;right:0;bottom:4px;width:var(--b);aspect-ratio:240/266}
+.avatar .brett{position:absolute;inset:auto -2% 0;height:11.3%;border-radius:.2em;background:linear-gradient(color-mix(in srgb,var(--text) 9%,var(--bg)) 0 32%,color-mix(in srgb,var(--text) 22%,var(--bg)) 32% 100%);box-shadow:0 .12em .3em color-mix(in srgb,#000 22%,transparent)}
+.avatar .knopf{position:absolute;inset:0;margin:0;padding:0;border:0;border-radius:.6rem;background:none;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.avatar img{position:absolute;inset:0;width:100%;height:100%}
+.avatar button{cursor:pointer}
+.avatar .zu{opacity:0}
+.avatar .kommt{position:absolute;inset:0 0 11.3%;overflow:hidden}
+.avatar .kommt img{height:112.7%;animation:avatar-kommt .7s cubic-bezier(.2,.9,.3,1.12) both}
+@keyframes avatar-kommt{from{transform:translateY(90%)}}
+/* wenige Flocken hinter ihm, nur in seinem Fenster, nach knapp einer Minute ist Ruhe */
+.avatar .schnee{position:absolute;inset:0 0 11.3%;overflow:hidden}
+.avatar .schnee i{position:absolute;top:0;left:12%;width:max(3px,2.6%);aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--akzent) 35%,#fff);opacity:0;animation:avatar-flocke 11s linear 5}
+.avatar .schnee i:nth-child(2){left:88%;animation-duration:13s;animation-delay:2.5s}
+.avatar .schnee i:nth-child(3){left:27%;animation-duration:12s;animation-delay:6s;scale:.7}
+.avatar .schnee i:nth-child(4){left:74%;animation-duration:14s;animation-delay:8s;scale:.8}
+.avatar .schnee i:nth-child(5){left:3%;animation-duration:12.5s;animation-delay:4.5s;scale:.8}
+.avatar .weg .schnee i{animation-play-state:paused}
+@keyframes avatar-flocke{0%{opacity:0;transform:translate(0,0)}8%{opacity:.9}35%{transform:translate(180%,1000%)}70%{transform:translate(-60%,2300%)}92%{opacity:.9}100%{opacity:0;transform:translate(120%,3700%)}}
+@media (max-width:21.9rem){.avatar{display:none}}
+@media (min-width:48rem){.avatar{--b:150px}}
+@media (min-width:64rem){.avatar{--b:240px}}
