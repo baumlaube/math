@@ -4,9 +4,7 @@
 /* In der Geschichte bleiben die Farben auch im Dunkelmodus hell */
 .hell{--farbe:#f3a45c;--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--gut:#1d6b34;--linie:#d9d2c5;--leise:#625d55}
 /* Nach dem Film bleibt das Schlussbild sichtbar, die Tafel und „Überspringen“ stehen darunter */
-#lampe-1 .zwischen{position:static;background:#1c1a17}
 #lampe-1 .zwischen strong{margin:.2rem 0}
-#lampe-1 .pfeil.nur-film,#lampe-1 .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
 #film-blase,#blase-ende{width:100%}
 .bruch{line-height:1.2;margin:.08em .1em;white-space:nowrap}
 .bruch i{padding:0 .2em}
@@ -38,3 +36,9 @@ h2 .bruch{font-size:.85em}
 /* Rechts oben steht die Anzeige der Lampe, darum kommen die Knöpfe nach links */
 #lampe-1 .ecke{left:.3rem;right:auto}
 #erwisch-2.seite:not(.film):not(#lampe-1) .ecke{right:auto!important;left:calc(59% - 1.4rem)!important}
+/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
+#lampe-1.film .zwischen{position:static;background:#1c1a17}
+#lampe-1.film .pfeil.nur-film,#lampe-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#lampe-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
+@media (min-width:52rem){#lampe-1.film .rahmen{max-width:clamp(20rem,calc((100vh - 29rem) * 1.39),36rem);margin-inline:auto}}
+@media (min-width:52rem){#lampe-1.film #film-blase{width:max-content;max-width:100%;box-sizing:border-box;margin-inline:auto}#lampe-1.film #film-blase:before{left:45%}}

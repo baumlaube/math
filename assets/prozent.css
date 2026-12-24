@@ -18,3 +18,4 @@ svg .fr{font-size:46px;font-weight:800;fill:var(--z)}
 #eimer-1.film .pfeil.nur-film,#eimer-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
 #eimer-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
 @media (min-width:52rem){#eimer-1.film .rahmen{max-width:32rem}}
+@media (min-width:52rem){#eimer-1.film .rahmen svg .t-gross{font-size:38px}}

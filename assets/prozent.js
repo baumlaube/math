@@ -139,14 +139,20 @@ const wieWeit = x => g => { // Mathefrage: Wie viel Prozent vom Boden sind gestr
 const wieEimer = x => g => { // sein Denkfehler: Der Eimer zeigt, wie weit der Boden ist
   g.append(el("rect", { x: x + 78, y: -160, width: 70, height: 96, fill: "#e8ebf0" }), el("rect", { x: x + 78, y: -122, width: 70, height: 58, fill: FARBTON }), el("path", { d: `M${x + 78} -160V-64H${x + 148}V-160`, fill: "none", stroke: "#4c525c", "stroke-width": 5 }), el("path", { d: `M${x + 80} -158Q${x + 113} -196 ${x + 146} -158`, fill: "none", stroke: "#7a8290", "stroke-width": 4 }));
   denkText(g, x + 190, -112, "=", 64); denkBoden(g, x + 226, -128, 130, .4); };
-const Z_LINKS = { x: 20, y: -206, b: 420, h: 190, kopf: [214, 158] }, Z_RECHTS = { ...Z_LINKS, x: 285, kopf: [640, 140] };
+const Z_LINKS = { x: 20, y: -206, b: 420, h: 190, kopf: [214, 158] };
 /* Im Film ist die Wand höher: Platz für die Denkblase */
 const hoch = svg => { svg.setAttribute("viewBox", "0 -212 720 562"); svg.append(el("rect", { y: -212, width: 720, height: 130, fill: "#f6ecd6" }), el("rect", { y: -212, width: X0, height: 130, fill: "#cdb98f" }), el("rect", { x: 680, y: -212, width: 40, height: 130, fill: "#cdb98f" })); };
+/* Schluss: zwei gleich lange Balken. Oben das Ganze vom Eimer, unten der ganze Boden. u: So weit ist der untere schon gewachsen */
+function zweiBalken(svg, u = 1) {
+  svg.querySelector(".zwei")?.remove(); const g = el("g", { class: "zwei" }), T = (x, y, t, px, f) => denkText(g, x, y, t, px, f); svg.append(g);
+  g.append(el("rect", { x: 14, y: -200, width: 692, height: 186, rx: 14, fill: "#fff", stroke: "#24221f", "stroke-width": 4 }));
+  [["Farbe", "verbraucht", .4, "40 %", "#1259a8"], ["Boden", "gestrichen", .9 * u, u < 1 ? "" : "? %", "#8a1660"]].forEach(([a, b, v, t, f], i) => { const y = -152 + i * 88; T(118, y - 17, a, 32); T(118, y + 17, b, 32); g.append(el("rect", { x: 222, y: y - 24, width: 350, height: 48, fill: "#e6cfa0" }), el("rect", { x: 224, y: y - 22, width: 346 * v, height: 44, fill: FARBTON }), el("rect", { x: 222, y: y - 24, width: 350, height: 48, fill: "none", stroke: "#5f3f20", "stroke-width": 4 })); T(638, y, t, i ? 52 : 44, f); });
+}
 const SAGT = "„Erst 40 Prozent! Hinter mir ist noch viel Platz.“";
 async function szeneBoden(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = "<svg></svg>"; const svg = ziel.firstChild, NAME = "Professor Daumen fragt sich: Wie viel Prozent vom Boden sind gestrichen? Er denkt: So viel, wie im Eimer verbraucht ist. Er streicht und geht dabei rückwärts, von der Tür weg. Der Eimer zeigt 40 Prozent. Da stößt er hinten an die Wand. Vor ihm ist der ganze Boden nass. Er denkt wieder an seine Frage.", HUCH = "„Huch. Die Wand ist schon da.“";
-  if (ruhig) { zimmer(svg, { eimer: 40, sag: NAME }); hoch(svg); denkBlase(svg, Z_RECHTS, wieWeit(285)); sag(HUCH); return fertig(); }
+  ziel.innerHTML = "<svg></svg>"; const svg = ziel.firstChild, NAME = "Professor Daumen fragt sich: Wie viel Prozent vom Boden sind gestrichen? Er denkt: So viel, wie im Eimer verbraucht ist. Er streicht und geht dabei rückwärts, von der Tür weg. Der Eimer zeigt 40 Prozent. Da stößt er hinten an die Wand. Vor ihm ist der ganze Boden nass. Zwei Balken zeigen: 40 Prozent der Farbe sind verbraucht. Der Balken für den Boden ist viel länger, daneben steht: Wie viel Prozent?", HUCH = "„Huch. Die Wand ist schon da.“";
+  if (ruhig) { zimmer(svg, { eimer: 40, sag: NAME }); hoch(svg); zweiBalken(svg); sag(HUCH); return fertig(); }
   const z = zimmer(svg, { x: 180, bis: 16, eimer: 5, sag: NAME, gesicht: "freundlich" }), q = s => svg.querySelector(s);
   const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
   hoch(svg); await warte(700); if (alt()) return;
@@ -158,7 +164,7 @@ async function szeneBoden(ziel, blase, fertig = () => {}) {
   await zeit(560, u => { const x = 584 + 68 * u; z.stell(x); z.streich(Math.min(90, (x - 36 - X0) / 6.4)); }); if (alt()) return;
   blase.hidden = true; profGesicht(z.p, "erschrocken");
   await zeit(900, u => z.stell(652 - 4 * u, -13 * Math.sin(u * 15) * (1 - u))); if (alt()) return; // Rumms an die Wand
-  profGesicht(z.p, "verlegen"); sag(HUCH); await denkBlende(denkBlase(svg, Z_RECHTS, wieWeit(285)), 0, 1); await warte(1500); if (!alt()) fertig();
+  profGesicht(z.p, "verlegen"); sag(HUCH); await warte(500); if (alt()) return; await zeit(1100, u => zweiBalken(svg, Math.min(u, .999))); if (alt()) return; zweiBalken(svg); await warte(1900); if (!alt()) fertig();
 }
 
 /* ---------- 1 Der Eimer ---------- */

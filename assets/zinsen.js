@@ -175,18 +175,31 @@ function stube(svg, { sag = "", wagen = true } = {}) {
 }
 const TISCH = "„Warum fährt der Tisch weg?“", STANDBILD = z => { profHaltung(z.p, WEG); z.monat(5); z.stell(SO.ende); z.strich.style.opacity = z.zettel.style.opacity = z.seil.style.opacity = z.geldA.style.opacity = 1; };
 const uhr = (ms, alt, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
+/* Denkblase: heute 900 €, in 5 Monaten wie viel? Danach sein Denkfehler: gleich viel */
+const SOFA_BLASE = { x: 14, y: -204, b: 650, h: 206, kopf: [372, 196] };
+const heuteDann = (t, f) => g => { denkText(g, 196, -136, "heute", 36); denkText(g, 196, -78, "900 €", 54); denkPfeil(g, [288, -100], [352, -100]); denkText(g, 476, -136, "in 5 Monaten", 36); denkText(g, 476, -78, t, 58, f); };
+const wieVielDann = heuteDann("? €", DENKFRAGE), gleichViel = heuteDann("900 €", "#b84a00");
+/* Über dem Zimmer: Was das Sofa kostet. Mit jedem Monat kommt ein kleiner Stapel Münzen dazu */
+function rechnung(svg, monate, frage) {
+  svg.querySelector(".rechnung")?.remove(); const g = el("g", { class: "rechnung" }); svg.append(g);
+  g.append(el("rect", { x: 14, y: -198, width: 692, height: 188, rx: 14, fill: "#fff", stroke: "#24221f", "stroke-width": 4 }));
+  for (const [i, b] of [[0, 104], [1, 92], [2, 100]]) g.append(el("rect", { x: 92 - b / 2, y: -122 - i * 18, width: b, height: 18, fill: "#a8cf9b", stroke: "#2c5a33", "stroke-width": 3 })); denkText(g, 92, -62, "900 €", 42);
+  for (let m = 0; m < monate; m++) { const x = 226 + m * 100; denkText(g, x - 46, -122, "+", 42); for (let k = 0; k < 3; k++) g.append(el("ellipse", { cx: x, cy: -112 - k * 13, rx: 25, ry: 10, fill: "#f7c600", stroke: "#7a5a00", "stroke-width": 3 })); }
+  if (frage) { g.append(el("path", { d: "M202 -88V-74H650V-88", fill: "none", stroke: DENKFRAGE, "stroke-width": 5 })); denkText(g, 426, -42, "? €", 50, DENKFRAGE); }
+}
 async function szeneSofa(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = "<svg></svg>"; const z = stube(ziel.firstChild, { sag: "Professor Daumen sitzt auf einem neuen Sofa. Auf dem Schild steht: Sofa 900 Euro, heute 0 Euro, bezahlen in 5 Monaten, 12 Prozent Zinsen im Jahr. Nach 5 Monaten legt er 900 Euro auf den Tisch. Ein Lieferwagen zieht das Sofa mit ihm zur Tür hinaus. Auf einem Zettel steht: Es fehlen Fragezeichen Euro." });
-  if (ruhig) { STANDBILD(z); sag(TISCH); return fertig(); }
-  z.wagen.style.opacity = 0;
-  sag("„Heute 0 €. Das kann ich mir leisten.“"); await warte(2600); if (alt()) return;
-  blase.hidden = true; for (let i = 1; i <= 5; i++) { z.monat(i); await warte(480); if (alt()) return; }
-  z.geldA.style.opacity = 1; sag("„5 Monate um. Hier sind die 900 €.“"); await warte(2600); if (alt()) return;
-  z.wagen.style.opacity = 1; z.zettel.style.opacity = 1; await warte(1500); if (alt()) return;
-  z.seil.style.opacity = 1; blase.hidden = true; await warte(700); if (alt()) return;
-  profHaltung(z.p, WEG); z.strich.style.opacity = 1; await uhr(2600, alt, u => { const v = u * u * (3 - 2 * u); z.stell(SO.start + (SO.ende - SO.start) * v); }); if (alt()) return;
-  sag(TISCH); await warte(2400); if (!alt()) fertig();
+  ziel.innerHTML = "<svg></svg>"; const svg = ziel.firstChild, z = stube(svg, { sag: "Professor Daumen sitzt auf einem neuen Sofa. Er fragt sich: Heute kostet es 900 Euro, wie viel in 5 Monaten? Er denkt: auch 900 Euro. Mit jedem Monat kommt ein kleiner Stapel Münzen zu den 900 Euro dazu. Auf dem Schild steht: Sofa 900 Euro, heute 0 Euro, bezahlen in 5 Monaten, 12 Prozent Zinsen im Jahr. Nach 5 Monaten legt er 900 Euro auf den Tisch. Ein Lieferwagen zieht das Sofa mit ihm zur Tür hinaus. Auf einem Zettel steht: Es fehlen Fragezeichen Euro." });
+  denkRaum(svg, 208, "#f6ecd6"); if (ruhig) { STANDBILD(z); rechnung(svg, 5, true); sag(TISCH); return fertig(); }
+  const kalender = svg.querySelector(".monat").parentNode; z.wagen.style.opacity = 0; // Der Kalender macht Platz für die Punkte der Denkblase
+  await warte(500); if (alt()) return; kalender.style.opacity = 0; await denkAblauf(svg, alt, SOFA_BLASE, wieVielDann, gleichViel); kalender.style.opacity = 1; if (alt()) return;
+  rechnung(svg, 0); await warte(700); if (alt()) return;
+  for (let i = 1; i <= 5; i++) { z.monat(i); rechnung(svg, i); await warte(480); if (alt()) return; }
+  z.geldA.style.opacity = 1; sag("„5 Monate um. Hier sind die 900 €.“"); await warte(1700); if (alt()) return;
+  z.wagen.style.opacity = 1; z.zettel.style.opacity = 1; rechnung(svg, 5, true); await warte(1200); if (alt()) return;
+  z.seil.style.opacity = 1; blase.hidden = true; await warte(400); if (alt()) return;
+  profHaltung(z.p, WEG); z.strich.style.opacity = 1; await uhr(2100, alt, u => { const v = u * u * (3 - 2 * u); z.stell(SO.start + (SO.ende - SO.start) * v); }); if (alt()) return;
+  sag(TISCH); await warte(1900); if (!alt()) fertig();
 }
 
 /* ---------- 1 Das Sofa ---------- */

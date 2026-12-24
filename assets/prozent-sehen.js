@@ -95,21 +95,30 @@ function keller(svg, { x = 545, licht = 1, tafel = "", klein = "Akku", eimer = n
   if (wort) { const e = add(txt(400, 180, wort, 50, "#fff")); e.style.stroke = "#24221f"; }
 }
 const NACHHER = { x: 268, licht: 0, dunkel: .42, eimer: "kopf", tafel: "5 %", klein: "Beim Start:", nah: 1 };
+/* Denkblase: 5 %, wie voll ist der Akku? Danach sein Denkfehler: 0,5, also halb voll. Am Schluss steht ein Fragezeichen an seinem Denkfehler */
+const AKKU_BLASE = { x: 14, y: -168, b: 440, h: 216, kopf: [505, 128] }, AKKU_ENDE = { x: 318, y: -76, b: 264, h: 236, kopf: [312, 214] };
+const akku = (g, x, y, b, h, halb) => { g.append(el("rect", { x: x + b, y: y + h * .28, width: 13, height: h * .44, fill: "#24221f" }), el("rect", { x, y, width: b, height: h, rx: 8, fill: "#fff" })); if (halb) g.append(el("rect", { x, y, width: b / 2, height: h, fill: ORANGE })); g.append(el("rect", { x, y, width: b, height: h, rx: 8, fill: "none", stroke: "#24221f", "stroke-width": 6 })); };
+const wieVoll = g => { denkText(g, 128, -60, "5 %", 56); denkPfeil(g, [196, -60], [238, -60]); akku(g, 262, -100, 126, 80); denkText(g, 325, -58, "?", 72, DENKFRAGE); };
+const halbVoll = g => { denkText(g, 180, -92, "5 % = 0,5", 48); denkText(g, 180, -34, "halb voll", 46, "#b84a00"); akku(g, 304, -96, 88, 70, true); };
+const wirklichHalb = g => { denkText(g, 450, 0, "5 %", 60); akku(g, 366, 40, 100, 62, true); denkText(g, 522, 72, "?", 84, DENKFRAGE); };
+/* Über dem Keller ist im Film mehr Wand, so dunkel wie der Rand. Beim Näherkommen bleibt das Bild gleich hoch */
+const kellerFilm = (svg, o) => { keller(svg, o); const u = o.licht === 0 ? o.dunkel : .78, m = [207, 195, 173].map((v, i) => Math.round(v + ([20, 26, 48][i] - v) * u)); denkRaum(svg, 178 - 93 * (o.nah || 0), `rgb(${m})`); };
 async function szeneKeller(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = "<svg></svg>"; const svg = ziel.firstChild, NAME = "Professor Daumen geht mit einer Lampe durch einen dunklen Keller zum Saftregal. Auf der Lampe steht 5 Prozent. Die Lampe geht aus. Er stößt an das Regal, und ein leerer Eimer rutscht ihm über den Kopf.";
-  const LETZT = "„Der Akku war doch halb voll!“", K = o => keller(svg, { sag: NAME, ...o }); if (ruhig) { K(NACHHER); sag(LETZT); return fertig(); }
+  ziel.innerHTML = "<svg></svg>"; const svg = ziel.firstChild, NAME = "Professor Daumen steht mit einer Lampe im dunklen Keller. Er fragt sich: 5 Prozent, wie voll ist der Akku? Er denkt: 5 Prozent sind 0,5, also halb voll. Er geht zum Saftregal, und die Lampe geht aus. Er stößt an das Regal, und ein leerer Eimer rutscht ihm über den Kopf. In der Denkblase stehen 5 Prozent, ein halb voller Akku und ein Fragezeichen.";
+  const LETZT = "„Der Akku war doch halb voll!“", K = o => kellerFilm(svg, { sag: NAME, ...o }), schluss = () => { K({ ...NACHHER, tafel: "" }); return denkBlase(svg, AKKU_ENDE, wirklichHalb); }; if (ruhig) { schluss(); sag(LETZT); return fertig(); }
   const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const v = Math.min(Math.max(t - t0, 0), ms); f(v / ms, v); v < ms && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), sanft = u => u * u * (3 - 2 * u);
-  K({ tafel: "5 %" }); sag("„5 %. Das ist 0,5.“"); await warte(2300); if (alt()) return;
-  sag("„Also halb voll. Das reicht.“"); await warte(1900); if (alt()) return;
+  K({ tafel: "5 %" }); await warte(500); if (alt()) return;
+  await denkAblauf(svg, alt, AKKU_BLASE, wieVoll, halbVoll); if (alt()) return;
+  sag("„Halb voll. Das reicht.“");
   await zeit(2700, (u, v) => K({ x: 545 - 205 * u, schritt: u < 1 ? v / 83 : undefined, tafel: "5 %" })); if (alt()) return;
   blase.hidden = true; for (const [an, ms] of [[.35, 130], [1, 260], [.3, 110], [.9, 200]]) { K({ x: 340, licht: an, tafel: "5 %" }); await warte(ms); if (alt()) return; }
   K({ x: 340, licht: 0, dunkel: .86, gesicht: "erschrocken" }); sag("„Oh.“"); await warte(1300); if (alt()) return;
   blase.hidden = true; await zeit(800, (u, v) => K({ x: 340 - 72 * u, licht: 0, dunkel: .86, gesicht: "erschrocken", schritt: u < 1 ? v / 110 : undefined })); if (alt()) return;
   K({ x: 268, licht: 0, dunkel: .8, gesicht: "erschrocken", wort: "Klonk" }); await warte(350); if (alt()) return;
   const Z = [269, 320 - 161 * 1.4]; await zeit(620, u => { const s = sanft(u); K({ x: 268, licht: 0, dunkel: .8 - .38 * u, gesicht: "erschrocken", wort: u < .5 ? "Klonk" : "", nah: s, eimer: [160 + (Z[0] - 160) * s, 112 + (Z[1] - 112) * s - 40 * Math.sin(Math.PI * u), 184 * s] }); }); if (alt()) return;
-  K(NACHHER); await warte(700); if (alt()) return;
-  sag(LETZT); await warte(1900); if (!alt()) fertig();
+  K({ ...NACHHER, tafel: "" }); await warte(900); if (alt()) return;
+  sag(LETZT); await denkBlende(schluss(), 0, 1); await warte(1700); if (!alt()) fertig();
 }
 beimZeigen["lampe-1"] = einmal(filmBuehne($("lampe-1"), szeneKeller));
 keller($("b-lampe"), { ...NACHHER, sag: "Professor Daumen steht im dunklen Keller vor dem Saftregal, die Lampe ist aus, ein Eimer steckt über seinem Kopf. Beim Start stand auf der Lampe 5 Prozent." });
