@@ -128,7 +128,7 @@ function torteOben(svg, { laenge = TAU, text = "2 m", bandText = null }) {
 
 /* Torte von vorn, leicht von oben. luecke = halber Winkel ohne Band, 0 = zu. */
 const TORTE = { x: 330, y: 270, rx: 175, ry: 42, h: 120 };
-function torteVorn(svg, { luecke = 1.14, loch = false, schleife = false }) {
+function torteVorn(svg, { luecke = 1.14, schleife = false }) {
   const add = leer(svg, 470), { x, y, rx, ry, h } = TORTE;
   add(el("rect", { width: 720, height: 370, fill: "#fbe9d2" })); add(el("rect", { y: 370, width: 720, height: 100, fill: "#c99b6a" }));
   add(el("ellipse", { cx: x, cy: y + h + 6, rx: rx + 34, ry: ry + 12, fill: "#fff", stroke: "#cfc6b6", "stroke-width": 3 }));
@@ -137,7 +137,6 @@ function torteVorn(svg, { luecke = 1.14, loch = false, schleife = false }) {
   if (luecke < 1.56) { band(luecke, 1.5708); band(-1.5708, -luecke); }
   add(el("ellipse", { cx: x, cy: y, rx, ry, fill: "#fff8ea", stroke: "#e7c98f", "stroke-width": 3 }));
   for (let i = 0; i < 12; i++) { const a = i * TAU / 12 + .26; add(el("circle", { cx: x + rx * .85 * Math.cos(a), cy: y + ry * .82 * Math.sin(a) - 5, r: 9, fill: "#c81e3a" })); }
-  if (loch) add(el("ellipse", { cx: x, cy: y, rx: 52, ry: 14, fill: "#b9834a" }));
   if (schleife) { const b = y + 48 + ry + 15; add(el("path", { d: `M${x} ${b}l-44-24v48zM${x} ${b}l44-24v48z`, fill: BAND, stroke: "#9c2417", "stroke-width": 3, "stroke-linejoin": "round" })); add(el("circle", { cx: x, cy: b, r: 10, fill: "#9c2417" })); }
   return add;
 }
@@ -147,66 +146,13 @@ const PROF_GR = 1.35;
 const profDazu = (svg, wie = "steht") => { const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); p.innerHTML = `<g transform="scale(${PROF_GR})">${profBild(wie)}</g>`; svg.append(p); return p; };
 /* Sprechblase: Es steht immer dabei, wer spricht */
 const spricht = (blase, t) => { blase.innerHTML = `<small>Professor Daumen:</small> ${t}`; blase.hidden = false; };
-const sahne = (add, s = 1) => [[-74, -14, 15], [-46, -26, 19], [48, -24, 18], [76, -10, 14], [-22, 4, 20], [24, 5, 20]].forEach(([a, b, r]) => add(el("circle", { cx: TORTE.x + a * s, cy: TORTE.y + b * s, r, fill: "#fff", stroke: "#eadfc8", "stroke-width": 2 })));
-/* ---------- Denkblase im Film: erst die Mathefrage, dann sein Denkfehler ---------- */
-/* Die Blase ist auch im Dunkelmodus weiß, darum stehen hier feste Farben. bild(g) zeichnet den Inhalt in die Gruppe g */
-const denkText = (g, x, y, t, px = 60, f = "#24221f") => { const e = schrift([x, y], t); e.style.cssText = `font-size:${px}px;font-weight:700;fill:${f};stroke:none`; g.append(e); };
-const denkBlase = (svg, kasten, bild) => { const g = gedankenblase(e => svg.append(e), kasten); bild(g); return g; };
-const denkBlende = (g, von, nach) => g.animate([{ opacity: von }, { opacity: nach }], { duration: von < nach ? 300 : 200, fill: "both" }).finished;
-async function denkAblauf(svg, alt, kasten, frage, irrtum) {
-  for (const [bild, ms] of [[frage, 2800], [irrtum, 1700]]) { const g = denkBlase(svg, kasten, bild); await denkBlende(g, 0, 1); await warte(ms); if (alt()) return; await denkBlende(g, 1, 0); g.remove(); }
-}
-const denkPfeil = (g, x1, x2, y, beide = true) => { const f = { stroke: "#1259a8", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" }, r = Math.sign(x2 - x1) * 12; g.append(el("path", { d: `M${x1} ${y}H${x2}m${-r} -10l${r} 10l${-r} 10${beide ? `M${x1 + r} ${y - 10}l${-r} 10l${r} 10` : ""}`, ...f })); };
-const denkTorte = (g, y = 0) => g.append(el("circle", { cx: 158, cy: 95, r: 55, fill: "#fff8ea", stroke: BAND, "stroke-width": 11 }));
-const bandLang = g => { // Mathefrage: Wie lang ist das rote Band, das außen herum passt?
-  denkTorte(g); denkPfeil(g, 111, 205, 112); denkText(g, 158, 83, "2 m", 38, "#1259a8");
-  g.append(el("rect", { x: 270, y: 120, width: 210, height: 18, fill: BAND })); denkText(g, 375, 78, "?", 76, "#8a1660"); };
-const hinHer = g => { denkTorte(g); denkPfeil(g, 114, 202, 80, false); denkPfeil(g, 202, 114, 110, false); denkText(g, 376, 97, "2 m + 2 m", 48, "#1259a8"); }; // sein Denkfehler: einmal hin, einmal zurück
-/* Schlussbild: die Torte von oben. 4 m Band sind drauf, wie viel fehlt? */
-const luecke = g => { const [X, Y, R] = [262, 92, 60], w = Math.PI - 2, p = a => `${X + R * Math.cos(a)} ${Y + R * Math.sin(a)}`, bogen = (a, b, gr, f) => g.append(el("path", { d: `M${p(a)}A${R} ${R} 0 ${gr} 1 ${p(b)}`, fill: "none", stroke: f, "stroke-width": 15 }));
-  g.append(el("circle", { cx: X, cy: Y, r: R - 9, fill: "#fff8ea", stroke: "#e7c98f", "stroke-width": 3 })); bogen(w, TAU - w, 1, BAND); denkPfeil(g, X - 47, X + 47, Y + 18); denkText(g, X, Y - 12, "2 m", 38, "#1259a8"); denkText(g, 138, Y, "4 m", 48, BAND); denkText(g, 384, Y, "?", 100, "#8a1660"); denkPfeil(g, 352, 326, Y, false); g.lastChild.style.stroke = "#8a1660"; };
-const T_KASTEN = { x: 40, y: 5, b: 500, h: 170 };
-/* Er zieht das zu kurze Band zusammen. Es reißt ihm aus der Hand, er landet kopfüber in der Torte. */
-async function szeneTorte(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t);
-  blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht neben einer großen runden Torte. Sie ist 2 Meter breit. Er fragt sich: Wie lang muss das rote Band außen herum sein? Er denkt: 2 Meter hin und 2 Meter zurück. Vorne bleibt eine breite Lücke. Er zieht die Enden zusammen, das Band schnellt zurück, und er landet kopfüber in der Torte. Nur seine Beine schauen heraus. In der Denkblase steht 2 Meter plus 2 Meter mit dem Schild: falsch. Jetzt sieht man die Torte von oben: 4 Meter Band liegen darum, ein großes Stück fehlt. Dort steht ein Fragezeichen."></svg>';
-  const svg = ziel.firstChild, { x, y, rx, ry } = TORTE, WEIT = Math.PI - 2; // 4 m von 6,28 m, die Lücke liegt vorne
-  const schritt = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  const steckt = (wackel = 0) => {
-    const add = torteVorn(svg, { luecke: WEIT });
-    const c = el("clipPath", { id: "torten-rand" }); c.append(el("path", { d: `M0-200H720V${y}H${x + 60}Q${x} ${y + 26} ${x - 60} ${y}H0Z` })); svg.append(c);
-    const g = el("g", { "clip-path": "url(#torten-rand)" }); svg.append(g); const z = Math.min(Math.abs(wackel), 8) * 3, p = profDazu(g, ["steht", { bein1: [30 - z, -4 - z, 10], bein2: [-14 + z, -52 + z, -20], gesicht: "erschrocken" }]); p.style.transform = ort(x, y - 88, 180 + wackel); sahne(add);
-  };
-  /* zieht: Lücke g, Enden hängen an seinen Händen */
-  const zieht = (g, px, w = 0) => {
-    const add = torteVorn(svg, { luecke: g }), hand = [[px - 68, 300], [px + 24, 356]];
-    [-1, 1].forEach((s, i) => { const e = [x + s * rx * Math.sin(g), y + 63 + ry * Math.cos(g)]; add(linie(e, hand[i], { stroke: BAND, "stroke-width": 15 })); });
-    const p = profDazu(svg, ["peilt", { arm: [107, 107], hand: "faust", bein1: [26, 6], bein2: [-20, -30, -10] }]); p.style.transform = ort(px, 440, w); return p;
-  };
-  const frage = () => denkBlase(svg, { ...T_KASTEN, kopf: [246, 238] }, luecke);
-  if (ruhig) { steckt(); frage(); sag("„Mmpf. Zu kurz.“"); return fertig(); }
-  torteVorn(svg, { luecke: WEIT }); let p = profDazu(svg, ["steht", { arm: [40, 150] }]); p.style.transform = ort(610, 440); await warte(700); if (alt()) return;
-  await denkAblauf(svg, alt, { ...T_KASTEN, kopf: [596, 218] }, bandLang, hinHer); if (alt()) return;
-  sag("„Vorne fehlt noch etwas.“");
-  laufen(s => p.querySelector(s), 1200);
-  await schritt(1200, u => { p.style.transform = ort(610 - 250 * sanft(u), 440 - Math.abs(Math.sin(u * 16)) * 5); }); if (alt()) return;
-  await warte(600); if (alt()) return;
-  sag("„Dann ziehe ich eben.“");
-  await schritt(1700, u => zieht(WEIT - .72 * sanft(u), 360, Math.sin(u * 50) * 2.5 * u)); if (alt()) return;
-  blase.hidden = true;
-  await schritt(620, u => { // Bogen: hoch über die Torte, dabei einmal auf den Kopf
-    torteVorn(svg, { luecke: WEIT }); p = profDazu(svg, "erschrickt");
-    p.style.transform = ort(360 + (x - 360) * u, 440 + (y - 88 - 440) * u - 190 * Math.sin(Math.PI * u), 180 * u);
-  }); if (alt()) return;
-  await schritt(1200, u => steckt(Math.sin(u * 22) * 13 * (1 - u))); if (alt()) return; await warte(600); if (alt()) return; await schritt(500, u => steckt(5 * Math.sin(u * 2 * Math.PI))); if (alt()) return; await warte(500); if (alt()) return;
-  sag("„Mmpf. Zu kurz.“"); await denkFalsch(svg, alt, { ...T_KASTEN, kopf: [246, 238] }, hinHer); if (alt()) return; await denkBlende(frage(), 0, 1); await warte(1500); if (!alt()) fertig();
-}
+/* ---------- Der Film „Die Lücke kommt wieder“ ----------
+   Drehbuch: entwurf/drehbuecher/kreis.md, Szene: entwurf/3d. Lässt er sich nicht abspielen, zeigt szeneFilm das Schlussbild. */
+const FILMTEXT = "Eine riesige Torte steht auf einer Drehplatte. Sie ist 2 Meter breit. Professor Daumen fragt sich: Wie lang muss das Band außen herum sein? Er legt ein rotes Band quer über die Torte, 2 Meter hin und 2 Meter zurück. Er denkt, 4 Meter reichen. Dann legt er das Band um die Torte. Es ist zu kurz, vorne ist eine Lücke. Er dreht die Lücke nach hinten. Die Torte dreht sich aber weiter, und die Lücke kommt wieder nach vorne. Er stellt sich mit offenen Armen davor und geht mit. Dann sieht man zwei Karten. Links: Hin und zurück sind es 4 Meter. Rechts: Außen herum sind es nicht 4 Meter, sondern mehr. Die 4 Meter sind dort durchgestrichen, daneben steht ein Fragezeichen. Die Frage: Die Torte ist 2 Meter breit, wie lang muss das Band sein?";
 function szeneFest(u) {
   const z = $("szene-ende"); let svg = z.firstChild;
-  if (!svg) { svg = el("svg", { role: "img", "aria-label": "Das rote Band legt sich einmal ganz um die Torte und bekommt eine Schleife. Oben in der Torte ist ein Loch. Professor Daumen steht daneben und hat Sahne auf dem Kopf." }); z.append(svg); }
-  const add = torteVorn(svg, { luecke: 1.5708 * (1 - teil(u, .1, .8)), loch: true, schleife: u >= .85 }), p = profDazu(svg, "stolz"); p.style.transform = ort(605, 440);
-  for (const [a, b, r] of [[-22, -178, 15], [2, -188, 20], [25, -176, 14], [-30, -140, 7]]) add(el("circle", { cx: 605 + a, cy: 440 + b, r, fill: "#fff", stroke: "#d8cdb6", "stroke-width": 2 }));
+  if (!svg) { svg = el("svg", { role: "img", "aria-label": "Das rote Band legt sich einmal ganz um die Torte und bekommt eine Schleife. Professor Daumen steht stolz daneben." }); z.append(svg); }
+  const add = torteVorn(svg, { luecke: 1.5708 * (1 - teil(u, .1, .8)), schleife: u >= .85 }), p = profDazu(svg, "stolz"); p.style.transform = ort(605, 440);
 }
 
 /* ---------- Rechnen mit π: 3,14 und π-Taste gelten beide ---------- */
@@ -247,7 +193,7 @@ $("band").oninput = () => {
   if (genau) fertigMit($("torte-1"));
 };
 $("band").oninput();
-beimZeigen["torte-1"] = einmal(filmBuehne($("torte-1"), szeneTorte));
+beimZeigen["torte-1"] = einmal(filmBuehne($("torte-1"), szeneFilm("kreis-1", FILMTEXT)));
 const T2 = { R: 165, hoehe: 370, durch: ["Durchmesser", "18 cm"] };
 kreis($("t2"), { ...T2, radius: ["Radius", "?"] });
 /* Der Radius klappt nach links und nach rechts auf den Durchmesser: Er passt 2-mal hinein. */
@@ -451,7 +397,7 @@ frag($("a-ende"), { frage: "Wie lang ist der Rand der Torte, einmal außen herum
   fehler: [{ wert: 4, text: "4 m hatte der Professor: einmal quer hin und zurück. Der Rand ist länger." }, irr(p => p * 4, "Du hast verdoppelt. 2 m ist aber schon der Durchmesser."), irr(p => p, "Du hast mit dem Radius gerechnet. Der Umfang ist π mal Durchmesser."), mal3(6)],
   sonst: fast(6.28, "Das Band liegt am Rand. Gesucht ist also der Umfang."), hilfen: ["Das Band liegt am Rand. Gesucht ist der Umfang: U = π · d.", "Der Durchmesser ist 2 m. Also 3,14 · 2.", "3,14 · 2 = 6,28."],
   dann: () => { $("ende-merke").hidden = false;
-    if (profAn) { $("z1").style.display = "none"; $("szene-ende").hidden = false; zeigBewegt("z1", 3000, szeneFest, 400); spricht($("blase-ende"), "„Das Band passt. Nur die Torte hat jetzt ein Loch.“"); }
+    if (profAn) { $("z1").style.display = "none"; $("szene-ende").hidden = false; zeigBewegt("z1", 3000, szeneFest, 400); spricht($("blase-ende"), "„Das Band passt. Jetzt darf sich die Torte drehen.“"); }
     else zeigBewegt("z1", 3000, u => torteOben($("z1"), { laenge: TAU * Math.max(.01, teil(u, .05, .9)), bandText: u < 1 ? null : "6,28 m" }), 400); } });
 
 woerterAntippen({ pi: ["π geht nach dem Komma endlos weiter: 3,14159… Zum Rechnen reicht 3,14. Der Taschenrechner nimmt mit der π-Taste mehr Stellen. Darum können sich die Ergebnisse ein kleines bisschen unterscheiden.", ""] });

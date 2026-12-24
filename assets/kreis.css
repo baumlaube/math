@@ -4,7 +4,6 @@
 .hell{--fl:#7d5a00;--fl-bild:#f0b400;--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--gut:#1d6b34;--linie:#d9d2c5;--leise:#625d55}
 .r{color:var(--klein)}.d{color:var(--gross)}.u{color:var(--z)}.a{color:var(--fl)}.t-fl{fill:var(--fl)!important}
 .heft b,.nowrap{white-space:nowrap}
-#torte-1 .pfeil{top:.4rem;right:.4rem}
 /* Rand oder Inneres: je Zeile zwei Knöpfe */
 .sorten{list-style:none;margin:0;padding:0}
 .sorten li{padding:.6rem 0}.sorten li+li{border-top:1px solid var(--linie)}
@@ -18,9 +17,3 @@
 #rollen-2 .ecke{left:auto;right:.3rem}
 .blase small{display:block;font-size:.9rem;font-weight:400}
 .rahmen.klebt{position:sticky;top:.3rem;z-index:2}
-/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
-#torte-1.film .zwischen{position:static;background:#1c1a17}
-#torte-1.film .pfeil.nur-film,#torte-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#torte-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
-@media (min-width:52rem){#torte-1.film .rahmen{max-width:32rem}}
-@media (min-width:52rem){#torte-1.film .rahmen{margin-inline:auto}#torte-1.film #film-blase{width:max-content;max-width:100%;box-sizing:border-box;margin-inline:auto}#torte-1.film #film-blase:before{left:45%}}
