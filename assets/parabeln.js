@@ -307,7 +307,7 @@ aufgabe($("a-zaun"), { offen: true, frage: "Schritt 1 von 2: Wie hoch ist der Ba
 const PLAN = ["scheitel", "gleichung", "wert", "spiegel", "minus", "faktor", "gleichung"];
 const zwischen = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), ohne0 = (a, b) => { let n; do n = zwischen(a, b); while (!n); return n; };
 let richtig = 0, nr = 0, fig = null;
-const sauber = (alle, l) => alle.filter((f, i) => Math.abs(f.wert - l) > .06 && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < .06));
+const sauber = (alle, l) => alle.filter((f, i) => Math.abs(f.wert - l) > .06 && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < 1e-6));
 const lage = n => `${Math.abs(n)} ${n > 0 ? "rechts" : "links"} von der y-Achse`, ueber = n => `${Math.abs(n)} ${n > 0 ? "über" : "unter"} der x-Achse`;
 const seite = (n, a, b) => `${Math.abs(n)} nach ${n > 0 ? a : b}`;
 function ueben() {

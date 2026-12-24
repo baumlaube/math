@@ -346,7 +346,7 @@ function stelle(art) {
 }
 function irrwege({ P, S, R, x }) {
   const alle = [[P + S - R, "Du hast dazugezählt oder abgezogen. Beim Verhältnis kommt es aber auf das Malnehmen an."], [P * S, `${P} · ${S} = ${P * S} stimmt. Teile jetzt noch durch ${R}.`], [P * R / S, "Du hast nicht über Kreuz malgenommen. Welche zwei bekannten Zahlen liegen schräg gegenüber?"], [R * S / P, "Hier ist etwas vertauscht. Gleiche Dinge gehören an gleiche Stellen."], [S / R, "Das ist erst „mal wie viel“. Nimm damit noch die passende Zahl mal."]];
-  return alle.filter(([w], i) => w > 0 && Math.abs(w - x) > .1 && !alle.slice(0, i).some(([v]) => Math.abs(v - w) < .1)).map(([wert, text]) => ({ wert, text, tol: .05 }));
+  return alle.filter(([w], i) => w > 0 && Math.abs(w - x) > .1 && !alle.slice(0, i).some(([v]) => Math.abs(v - w) < 1e-6)).map(([wert, text]) => ({ wert, text, tol: .05 }));
 }
 let nr = 0, fig = null;
 function ueben() {

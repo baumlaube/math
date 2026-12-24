@@ -379,7 +379,7 @@ aufgabe($("a-m1"), { frage: "Im Plan ist die untere Wand 7 cm lang. Wie viele Z
 const PLAN = [["vor", true], ["rueck", true], ["klein"], ["ab"], ["flaeche"]], GROSS = [1.5, 2, 2.5, 3, 4];
 let richtig = 0, nr = 0, fig = {};
 /* fehler-Liste aufräumen: nichts, was richtig wäre, und nichts doppelt */
-const sauber = (alle, l) => alle.filter((f, i) => Math.abs(f.wert - l) > .02 && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < .02)).map(f => ({ ...f, tol: .006 }));
+const sauber = (alle, l) => alle.filter((f, i) => Math.abs(f.wert - l) > .02 && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < 1e-6)).map(f => ({ ...f, tol: .006 }));
 function neueAufgabe(art) {
   const z = n => zahl(n, 3), w = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
   if (art === "ab") {

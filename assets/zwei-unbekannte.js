@@ -66,7 +66,7 @@ function fertigBild(svg, f) { laeufe.set(svg, (laeufe.get(svg) || 0) + 1); const
 
 /* ---------- Mehrere Fragen nacheinander ----------
    Jede Frage bekommt ein eigenes Feld (id-1, id-2, …). Fertige schrumpfen auf eine Zeile. auch: Endergebnis, das man schon früher eintippen darf, es springt zur Frage danach. */
-const sauber = (alle, l) => alle.filter((f, i) => Math.abs(f.wert - l) > .06 && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < .06));
+const sauber = (alle, l) => alle.filter((f, i) => Math.abs(f.wert - l) > .06 && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < 1e-6));
 function nacheinander(ziel, liste, { offen = false, dann, weiter } = {}) {
   ziel.replaceChildren(); const n = liste.length; let hilfe = false;
   const fertigBis = (d, i, bis) => { // Fragen i bis bis schrumpfen auf eine Zeile, dann kommt die nächste

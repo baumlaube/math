@@ -531,7 +531,7 @@ function gezaehlt(zaehlt, warum) {
 function ueben() {
   const art = PLAN[nr] || wuerfel(PLAN), alt = fig && String(fig.zahl); let a; nr++; do a = NIMM[art](); while (String(a.zahl) === alt);
   fig = a; $("ueb-neu").classList.remove("haupt"); a.bild($("s7")); $("s7").setAttribute("aria-label", a.label); $("ueb-gegeben").textContent = a.text;
-  const l = a.teile.map(t => { if (t.antworten) return t; const f = (t.fehler || []).filter((x, i, alle) => Math.abs(x.wert - t.wert) > .02 && !alle.slice(0, i).some(y => Math.abs(y.wert - x.wert) < .02)); return { ...t, fehler: f }; });
+  const l = a.teile.map(t => { if (t.antworten) return t; const f = (t.fehler || []).filter((x, i, alle) => Math.abs(x.wert - t.wert) > .02 && !alle.slice(0, i).some(y => Math.abs(y.wert - x.wert) < 1e-6)); return { ...t, fehler: f }; });
   let daneben = 0; if (l[0].antworten) l[0].dann = n => { daneben = n; };
   teile($("a-ueben"), l, { offen: true, ende: z => { a.danach?.($("s7")); gezaehlt(z && !daneben, daneben ? "Diese zählt nicht, weil du geraten haben könntest." : "Diese stand schon in der Hilfe."); } });
 }

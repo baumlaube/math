@@ -96,7 +96,7 @@ function felder(ziel, { frage, felder: fs, nach = "", ok, hilfen, dann, offen = 
     }
     const lob = gut.length ? `<strong>${zahl(fs[gut[0]].wert)} stimmt.</strong> ` : "";
     if (!falsch) { zeig(`<p>${lob}Jetzt fehlt noch das andere Feld.</p>`, "hinweis"); feld(da.indexOf(false)).focus({ preventScroll: true }); return; }
-    versuche++; const [i, n] = falsch, f = (fs[i].fehler || []).find(x => nahe(n, x.wert, x.tol ?? .02));
+    versuche++; const [i, n] = falsch, f = naechsterFehler(fs[i].fehler || [], n, .02);
     let t = `<p>${lob}${f ? f.text : typeof fs[i].sonst === "function" ? fs[i].sonst(n) : fs[i].sonst}</p>`;
     if (versuche >= 2) { mehr(); t += "<p><strong>Wir gehen es zusammen durch:</strong></p>" + hilfeText(); }
     zeig(t, "hinweis"); feld(i).focus({ preventScroll: true }); feld(i).select();
@@ -129,7 +129,7 @@ function kette(ziel, schritte) {
   los(0);
 }
 const ein = ({ wert, auch, tol, fehler, sonst, einheit, vor, ...o }) => ({ ...o, felder: [{ wert, auch, tol, fehler, sonst, einheit, vor }] });
-const sauber = (alle, ...l) => alle.filter((f, i) => Number.isFinite(f.wert) && !l.some(s => Math.abs(f.wert - s) < .03) && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < .03));
+const sauber = (alle, ...l) => alle.filter((f, i) => Number.isFinite(f.wert) && !l.some(s => Math.abs(f.wert - s) < .03) && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < 1e-6));
 
 /* ---------- Der Copyshop ----------
    n: so viele Kopien liegen da (jedes Blatt eine Kopie), karte: Tarif mit Karte ist gewählt, zeilen: Anzeige am Kopierer [[Text, Farbe]], flug: [0 bis 1, …] Blätter in der Luft, gesicht: ein Blatt klebt am Kopf, kipp: Neigung */

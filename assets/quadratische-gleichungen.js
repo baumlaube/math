@@ -20,7 +20,7 @@ const glBunt = (a, b, c) => [[vorX(a, "x²"), OR], [dazu(b, "x"), BLAU], [dazu(c
 /* ---------- Eingabe: eine oder mehrere Zahlen, wie bei x² = 25 ----------
    Liest „5 und −5“, „-5; 5“, „±5“, „x₁ = 5, x₂ = −5“. Komma vor einer Stelle ist ein Dezimalkomma, sonst trennt es. */
 function liesZahlen(t) {
-  const s = t.replace(/[−–—‐‑]/g, "-").replace(/\+\s*\/?\s*-/g, "±").replace(/[a-z]\s*_?[12₁₂]?\s*=/gi, " ").replace(/(\d)\.(\d)/g, "$1,$2"), aus = [];
+  const s = gemischtAlsKomma(t).replace(/[−–—‐‑]/g, "-").replace(/\+\s*\/?\s*-/g, "±").replace(/[a-z]\s*_?[12₁₂]?\s*=/gi, " ").replace(/(\d)\.(\d)/g, "$1,$2"), aus = [];
   for (const m of s.matchAll(/(±)?\s*([-+])?\s*(\d+(?:,\d+)?)/g)) { const v = +m[3].replace(",", ".") * (m[2] === "-" ? -1 : 1) + 0; aus.push(v); if (m[1]) aus.push(-v + 0); }
   return [...new Set(aus)];
 }
@@ -59,7 +59,7 @@ function zahlen(ziel, { frage, soll, einheit = "", mehrere = soll.length > 1, to
       return zeig(neu.length ? `<p>${zahl(da[0])} passt. Gefragt sind aber alle Zahlen, und eine fehlt noch. ${fehlt(da[0])}</p>` : `<p>${zahl(da[0])} hast du schon gefunden. Es fehlt noch eine andere Zahl. ${fehlt(da[0])}</p>`, "hinweis");
     }
     versuche++;
-    const v = falsch[0], f = fehler.find(x => nahe(v, x.wert, x.tol ?? .02));
+    const v = falsch[0], f = naechsterFehler(fehler, v, .02);
     let t = `<p>${gut.length ? `${zahl(gut[0])} passt. ${zahl(v)} passt nicht. ` : ""}${f ? f.text : sonst}${!f && probe ? " " + probe(v) : ""}</p>`;
     if (versuche >= 2) { mehr(); t += "<p><strong>Wir gehen es zusammen durch:</strong></p>" + hilfeText(); }
     zeig(t, "hinweis"); feld.select();
@@ -83,7 +83,7 @@ const D = (a, b, c) => b * b - 4 * a * c;
 const dText = (a, b, c) => nw(`${inKlammer(b)}² − 4 · ${a} · ${inKlammer(c)}`), dWert = (a, b, c) => nw(`${b * b} ${plus(-4 * a * c)} = ${zahl(D(a, b, c))}`);
 const probeMit = (a, b, c) => v => `Probe mit ${zahl(v)}: Links kommt ${zahl(a * v * v + b * v + c)} heraus, es muss aber 0 sein.`;
 /* Irrwege ordnen: nichts, was richtig ist, und nichts doppelt */
-const sauber = (alle, soll) => alle.filter((f, i) => Number.isFinite(f.wert) && !soll.some(s => Math.abs(f.wert - s) < .03) && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < .03));
+const sauber = (alle, soll) => alle.filter((f, i) => Number.isFinite(f.wert) && !soll.some(s => Math.abs(f.wert - s) < .03) && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < 1e-6));
 function dFehler(a, b, c) {
   const p = 4 * a * c, d = D(a, b, c), w = Math.sqrt(d), minus = c < 0 ? `Achte auf die Vorzeichen bei − 4 · ${a} · ${inKlammer(c)}: Minus mal minus ergibt plus.` : `Achte auf die Vorzeichen: ${c} ist positiv, also ziehst du 4 · ${a} · ${c} ab.`, quadrat = b < 0 ? `b² ist ${inKlammer(b)} · ${inKlammer(b)} = ${b * b}, also positiv. Am Taschenrechner brauchst du die Klammer.` : `b² ist ${b} · ${b} = ${b * b}, also positiv.`;
   return sauber([{ wert: b * b + p, text: minus }, { wert: -b * b - p, text: quadrat }, { wert: -b * b + p, text: quadrat + " " + minus }, { wert: b * b - a * c, text: "Du hast die 4 vergessen. In der Formel steht 4ac." }, { wert: b * b - 4 * c, text: `Du hast a vergessen. Hier ist a = ${a}.` }, { wert: 2 * b - p, text: `b² heißt ${inKlammer(b)} · ${inKlammer(b)}, nicht mal 2.` },

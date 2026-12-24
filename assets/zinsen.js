@@ -148,7 +148,7 @@ function reihe(ziel, schritte, wie = "Schritt") {
 }
 const F = (wert, text) => ({ wert, text, tol: .004 });
 /* Irrwege ohne Doppelte und ohne solche, die zufällig richtig sind */
-const sieb = (alle, soll) => alle.filter(([w], i) => w > 0 && Math.abs(w - soll) > .012 && !alle.slice(0, i).some(([v]) => Math.abs(v - w) <= .009)).map(([wert, text]) => ({ wert, text, tol: .006 }));
+const sieb = (alle, soll) => alle.filter(([w], i) => w > 0 && Math.abs(w - soll) > .012 && !alle.slice(0, i).some(([v]) => Math.abs(v - w) < 1e-6)).map(([wert, text]) => ({ wert, text, tol: .006 }));
 
 /* ---------- Die Stube mit dem Sofa ----------
    Von der Seite gesehen: links Tisch und Schild, rechts die offene Tür mit dem Lieferwagen. Der Professor sitzt mit ausgestreckten Beinen auf dem Sofa. */

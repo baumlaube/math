@@ -295,7 +295,7 @@ const quad = (a, b, c) => `${a === 1 ? "" : a}x²${glied(b, "x")}${glied(c)}`, u
 
 /* Eine oder mehrere Zahlen eintippen, wie bei den quadratischen Gleichungen: „6 und −2“, „-2; 6“, „x₁ = 6, x₂ = −2“, „L = {−2; 6}“ */
 function liesZahlen(t) {
-  const s = t.replace(/[−–—‐‑]/g, "-").replace(/[a-z]\s*_?[12₁₂]?\s*=/gi, " ").replace(/(\d)\.(\d)/g, "$1,$2");
+  const s = gemischtAlsKomma(t).replace(/[−–—‐‑]/g, "-").replace(/[a-z]\s*_?[12₁₂]?\s*=/gi, " ").replace(/(\d)\.(\d)/g, "$1,$2");
   return [...new Set([...s.matchAll(/([-+])?\s*(\d+(?:,\d+)?)/g)].map(m => +m[2].replace(",", ".") * (m[1] === "-" ? -1 : 1) + 0))];
 }
 let offenJetzt = null; // die noch gesuchte Zahl beim Üben, für tools/pruefen.mjs
@@ -326,7 +326,7 @@ function zahlen(ziel, { frage, soll, mehrere = soll.length > 1, ok, fehler = [],
       const leer = feld.cloneNode(); leer.value = ""; feld.replaceWith(leer); feld = leer; schon.hidden = false; schon.textContent = `Gefunden: ${da.map(v => zahl(v)).join(" und ")}`; feld.focus({ preventScroll: true });
       return zeig(`<p>${z(da[0])} ${neu.length ? "stimmt. Es fehlt aber noch eine Zahl." : "hast du schon gefunden. Es fehlt noch eine andere Zahl."} ${T(fehlt(da[0]))}</p>`, "hinweis");
     }
-    versuche++; const v = falsch[0], f = fehler.find(x => nahe(v, x.wert, .02));
+    versuche++; const v = falsch[0], f = naechsterFehler(fehler, v, .02);
     let t = `<p>${gut.length ? `${z(gut[0])} stimmt. ${z(v)} stimmt nicht. ` : ""}${T(f ? f.text : probe(v))}</p>`;
     if (versuche >= 2) { mehr(); t += "<p><strong>Wir gehen es zusammen durch:</strong></p>" + hilfeText(); }
     zeig(t, "hinweis"); feld.select();
@@ -517,7 +517,7 @@ function stelle(art) {
     fehler: [[x + w, `${x + w} Becher Wasser sind es am Ende. ${w} davon ${w === 1 ? "ist" : "sind"} schon im Krug.`], [(N - w) / p, `Die ${p} vor der Klammer gilt für x und auch für die ${w}.`], [N - p * w, `${N - p * w} = ${p}x stimmt. Teile noch durch ${p}.`], [q * n + w, `${p * w} muss weg, nicht dazu.`]] };
 }
 /* Nur Irrwege, die nicht zufällig richtig sind und nicht doppelt vorkommen */
-const irrwege = (liste, x) => liste.filter(([w], i) => w > 0 && Math.abs(w - x) > .02 && !liste.slice(0, i).some(([v]) => Math.abs(v - w) < .02)).map(([wert, text]) => ({ wert, text, tol: .01 }));
+const irrwege = (liste, x) => liste.filter(([w], i) => w > 0 && Math.abs(w - x) > .02 && !liste.slice(0, i).some(([v]) => Math.abs(v - w) < 1e-6)).map(([wert, text]) => ({ wert, text, tol: .01 }));
 let nr = 0, fig = null;
 function ueben(wunsch = "") { // wunsch: Aufgabenart über den Knopf „Aufgabe mit x²“
   const art = wunsch || PLAN[nr] || UEBEN.naechste() || wuerfel([...MOEGLICH, ...(nr > 5 ? ["komma"] : [])]), gefuehrt = !wunsch && nr < 2, vorher = fig?.x; if (!wunsch) nr++;

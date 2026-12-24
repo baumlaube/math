@@ -1,18 +1,9 @@
 /* Höhensatz und Kathetensatz. a und p orange, b und q lila, c blau, die Höhe h grün. */
 .t-h{fill:var(--gut)!important}.th{color:var(--gut)}
 .schritt{display:block;font-size:1rem;font-weight:600;color:var(--leise)}
-#stuetze-1 .pfeil{right:auto;left:.4rem;top:.4rem;bottom:auto}
-#stuetze-1 .ecke{left:auto;right:.3rem}
-.ohne-prof #stuetze-1 .ecke{position:absolute;padding:0}
-#film-blase,#blase-ende{margin-left:auto;margin-right:auto;min-width:14rem}
-#film-blase:before,#blase-ende:before{left:55%;right:auto}
-.zwischen p{max-width:24rem}
+.hell{--text:#24221f;--papier:#fff}
+/* Nach dem Film: Knöpfe unter dem Bild */
+#stuetze-1:not(.film) .ecke{position:static;margin:.6rem .3rem .3rem}
+#blase-ende{margin-left:auto;margin-right:auto;min-width:14rem}
+#blase-ende:before{left:55%;right:auto}
 .weiter-frage{margin-top:.4rem}
-/* Nach dem Film bleibt das Endbild frei, die dunkle Tafel steht darunter */
-#stuetze-1 .zwischen{position:static;background:#1c1a17}
-#stuetze-1 .zwischen strong{margin:.2rem 0}
-/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
-#stuetze-1.film .zwischen{position:static;background:#1c1a17}
-#stuetze-1.film .pfeil.nur-film,#stuetze-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#stuetze-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
-@media (min-width:52rem){#stuetze-1.film .rahmen{max-width:clamp(20rem,calc((100vh - 29rem) * 1.36),36rem);margin-inline:auto}}

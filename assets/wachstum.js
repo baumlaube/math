@@ -94,7 +94,7 @@ function reihe(ziel, schritte, wie = "Schritt") {
   los();
 }
 /* Irrwege ohne doppelte Werte und ohne die richtige Lösung */
-const sieb = (alle, soll, tol = .004) => alle.filter(([w], i) => Number.isFinite(w) && Math.abs(w - soll) > tol + .003 && !alle.slice(0, i).some(([v]) => Math.abs(v - w) <= tol)).map(([wert, text]) => ({ wert, text, tol }));
+const sieb = (alle, soll, tol = .004) => alle.filter(([w], i) => Number.isFinite(w) && Math.abs(w - soll) > tol + .003 && !alle.slice(0, i).some(([v]) => Math.abs(v - w) < 1e-6)).map(([wert, text]) => ({ wert, text, tol }));
 
 /* ---------- Die Küche: Regal mit 18 Plätzen, im Bett noch 30: drei Reihen mit je 10 ---------- */
 const GLAS = '<rect x="-12" y="-24" width="24" height="24" rx="4" fill="#ecdcb4" stroke="#7a6a48" stroke-width="2"/><path d="M-12-17q6-4 12 0t12 0v-7h-24z" fill="#fff" opacity=".7"/><rect x="-11" y="-29" width="22" height="6" rx="2" fill="#b5562f" stroke="#7a3518" stroke-width="1.5"/>';

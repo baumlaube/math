@@ -83,7 +83,7 @@ function bruchfeld(ziel, { frage, z, n, einheit = "", fehler = [], sonst, hilfen
   const weiter = () => { stufe = Math.min(stufe + 1, hilfen.length); if (stufe === hilfen.length) h.hidden = true; else h.lastChild.textContent = "Noch ein Schritt"; };
   h.onclick = () => { weiter(); zeig(hilfeText(), "hinweis"); };
   box.querySelector("form").onsubmit = e => {
-    e.preventDefault(); if (zu) return; const g = oben.value.match(/^\s*(\d+)\s*\/\s*(\d+)\s*$/); if (g) { oben.value = g[1]; unten.value = g[2]; }
+    e.preventDefault(); if (zu) return; const g = glattZahl(oben.value).match(/^\s*(\d+)\s*\/\s*(\d+)\s*$/); if (g) { oben.value = g[1]; unten.value = g[2]; }
     const a = lies(oben.value), b = lies(unten.value), kommazahl = !unten.value.trim() && !Number.isInteger(a) && !isNaN(a);
     if (kommazahl && !nahe(a, z / n, 1e-5)) return zeig("<p>Schreib bitte einen Bruch: oben eine Zahl, unten eine Zahl.</p>", "hinweis");
     if (!kommazahl) { if (!Number.isInteger(a)) { oben.focus(); return zeig("<p>Oben fehlt noch der Zähler, eine ganze Zahl.</p>", "hinweis"); }

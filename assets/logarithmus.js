@@ -110,7 +110,7 @@ function reihe(ziel, schritte, wie = "Schritt") {
   los();
 }
 /* Irrwege, die zu nah am richtigen Wert oder doppelt sind, fallen weg */
-const sieb = (alle, soll, tol) => alle.filter(([w], i) => isFinite(w) && Math.abs(w - soll) > 2 * tol && !alle.slice(0, i).some(([v]) => Math.abs(v - w) <= tol)).map(([wert, text]) => ({ wert, text, tol }));
+const sieb = (alle, soll, tol) => alle.filter(([w], i) => isFinite(w) && Math.abs(w - soll) > 2 * tol && !alle.slice(0, i).some(([v]) => Math.abs(v - w) < 1e-6)).map(([wert, text]) => ({ wert, text, tol }));
 /* Typische falsche Wege bei a hoch x = b mit krummem x */
 const LOGTOL = .015;
 function irrwege(a, b) {
@@ -338,7 +338,8 @@ function ueben() {
   }
   /* mehr und weniger: Zahl der vollen Jahre */
   const mehr = art === "mehr"; let K, p, f, q, x, n;
-  do { K = mehr ? wuerfel([500, 800, 1200, 1600, 3000, 4000]) : wuerfel([400, 900, 1500, 8000, 20000]); p = mehr ? wuerfel([1.5, 2.5, 3, 4, 5, 6]) : wuerfel([6, 8, 10, 12, 20, 25]); f = mehr ? wuerfel([1.2, 1.25, 1.5, 1.75, 2]) : wuerfel([.5, .4, .3, .25]); q = rund(1 + (mehr ? p : -p) / 100, 4); x = lg(f) / lg(q); n = Math.ceil(x); } while (K === alt.K || p === alt.p || n > 18 || n < 3 || x - Math.floor(x) < .06 || x - Math.floor(x) > (erste ? .45 : .94) || (K === 1000 && p === 5) || (p === 4 && f === 1.5));
+  const zufall = () => { const l = rund(Math.abs(f - 1) * 100 / p, 6); return Math.ceil(l) === n || Math.floor(l) + 1 === n; }; // Wer jedes Jahr gleich viel rechnet, darf nicht auf dieselbe Jahreszahl kommen
+  do { K = mehr ? wuerfel([500, 800, 1200, 1600, 3000, 4000]) : wuerfel([400, 900, 1500, 8000, 20000]); p = mehr ? wuerfel([1.5, 2.5, 3, 4, 5, 6]) : wuerfel([6, 8, 10, 12, 20, 25]); f = mehr ? wuerfel([1.2, 1.25, 1.5, 1.75, 2]) : wuerfel([.5, .4, .3, .25]); q = rund(1 + (mehr ? p : -p) / 100, 4); x = lg(f) / lg(q); n = Math.ceil(x); } while (K === alt.K || p === alt.p || n > 18 || n < 3 || x - Math.floor(x) < .06 || x - Math.floor(x) > (erste ? .45 : .94) || zufall() || (K === 1000 && p === 5) || (p === 4 && f === 1.5));
   fig = { art, K, p }; const Zi = rund(K * f), Q = zahl(q, 4), G = zahl(f), P = zahl(p), x2 = zahl(rund(x)), w = i => geld(rund(K * q ** i));
   const wer = mehr ? wuerfel(["Lina", "Ada", "Mia"]) : wuerfel(K < 1000 ? ["Ein Handy", "Ein Fahrrad"] : K < 8000 ? ["Ein E-Bike", "Ein Laptop"] : ["Ein Auto"]);
   text(mehr ? `${wer} legt ${geld(K)} an. Der Zinssatz ist ${P} % im Jahr. Die Zinsen bleiben auf dem Konto und werden mitverzinst.` : `${wer} kostet neu ${geld(K)}. Jedes Jahr ist es ${P} % weniger wert als im Jahr davor.`);

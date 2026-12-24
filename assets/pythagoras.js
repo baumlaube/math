@@ -238,7 +238,7 @@ dreieck($("r1"), { ...R1, ...QX, quadText: "?", text: ["8 cm", "6 cm", "x"] }); 
 dreieck($("r3"), { ...R2, ...QY, quadText: "?", text: ["5 cm", "x", "13 cm"] }); dreieck($("r4"), { ...R2, ...QY, quadText: "144 cm²", text: ["", "x", ""] });
 aufgabe($("a-r1"), { frage: "Wie viele cm² hat das Quadrat an x?", einheit: "cm²", wert: 100,
   ok: "8² + 6² = 64 + 36 = 100. Das Quadrat an x ist 100 cm² groß.",
-  fehler: [{ wert: 14, text: "Du hast 8 + 6 gerechnet. Zähl nicht die Seiten zusammen, sondern ihre Quadrate: 8 · 8 und 6 · 6." }, { wert: 28, text: "Du hast mal 2 gerechnet. 8² heißt aber 8 · 8." }, { wert: 196, text: "Du hast erst zusammengezählt und dann quadriert. Rechne zuerst jedes Quadrat einzeln aus." }, { wert: 48, text: "Du hast 8 · 6 gerechnet. Gesucht sind 8 · 8 und 6 · 6, dann zusammen." }, { wert: 10, text: "10 cm ist schon die Länge von x. Gefragt ist hier noch das Quadrat daran." }, { wert: 28, text: "Du hast minus gerechnet." }],
+  fehler: [{ wert: 14, text: "Du hast 8 + 6 gerechnet. Zähl nicht die Seiten zusammen, sondern ihre Quadrate: 8 · 8 und 6 · 6." }, { wert: 28, text: "Gesucht sind 8 · 8 und 6 · 6, beide zusammengezählt. 8² heißt nicht 8 · 2, und abgezogen wird hier nichts." }, { wert: 196, text: "Du hast erst zusammengezählt und dann quadriert. Rechne zuerst jedes Quadrat einzeln aus." }, { wert: 48, text: "Du hast 8 · 6 gerechnet. Gesucht sind 8 · 8 und 6 · 6, dann zusammen." }, { wert: 10, text: "10 cm ist schon die Länge von x. Gefragt ist hier noch das Quadrat daran." }],
   sonst: "Rechne zuerst 8 · 8 und 6 · 6 aus.", hilfen: ["Das Quadrat an der Seite mit 8 cm: 8 · 8 = 64.", "Das Quadrat an der Seite mit 6 cm: 6 · 6 = 36.", "64 + 36 = 100."] });
 aufgabe($("a-r2"), { frage: "Wie lang ist x?", einheit: "cm", wert: 10,
   ok: "10 · 10 = 100. Man schreibt: √100 = 10. Das liest man „Wurzel aus 100“.", dann: () => dreieck($("r2"), { ...R1, ...QX, quadText: "100 cm²", text: ["", "", "10 cm"] }),
@@ -287,7 +287,7 @@ function irrwege(art, { a, b, c }) {
     : [{ wert: c - a, text: "Du hast die Seiten voneinander abgezogen. Rechne mit den Quadraten." }, { wert: c * c - a * a, text: "Das ist das Quadrat an x. Jetzt fehlt noch die Wurzel." }, { wert: (c * c - a * a) / 2, text: "Du hast am Ende halbiert. Gesucht ist die Wurzel: Welche Zahl mal sich selbst ergibt das?" },
       { wert: Math.sqrt(c * c + a * a), text: "Du hast die Quadrate zusammengezählt. x ist aber eine Kathete und muss kürzer sein als die Hypotenuse." }, { wert: c + a, text: "Du hast die Seiten zusammengezählt. x ist aber eine Kathete und muss kürzer sein als die Hypotenuse." }];
   const l = LOESUNG[art]({ a, b, c });
-  return alle.filter((f, i) => Math.abs(f.wert - l) > .15 && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < .11));
+  return alle.filter((f, i) => Math.abs(f.wert - l) > .15 && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < 1e-6));
 }
 const PLAN = [["hyp", true], ["kat", true], ["hyp", false], ["kat", false]];
 let richtig = 0, nr = 0, fig = null;

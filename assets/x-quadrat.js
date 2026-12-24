@@ -13,7 +13,7 @@ const imBild = (p, t, farbe = "#24221f", anker = "middle") => { const e = schrif
 /* ---------- Eingabe: eine oder mehrere Zahlen, auch negative ----------
    Liest „5 und −5“, „-5; 5“, „±5“, „x₁ = 5, x₂ = −5“. Komma vor einer Stelle ist ein Dezimalkomma, sonst trennt es. */
 function liesZahlen(t) {
-  const s = t.replace(/[−–—‐‑]/g, "-").replace(/\+\s*\/?\s*-/g, "±").replace(/[a-z]\s*_?[12₁₂]?\s*=/gi, " ").replace(/(\d)\.(\d)/g, "$1,$2"), aus = [];
+  const s = gemischtAlsKomma(t).replace(/[−–—‐‑]/g, "-").replace(/\+\s*\/?\s*-/g, "±").replace(/[a-z]\s*_?[12₁₂]?\s*=/gi, " ").replace(/(\d)\.(\d)/g, "$1,$2"), aus = [];
   for (const m of s.matchAll(/(±)?\s*([-+])?\s*(\d+(?:,\d+)?)/g)) { const v = +m[3].replace(",", ".") * (m[2] === "-" ? -1 : 1) + 0; aus.push(v); if (m[1]) aus.push(-v + 0); }
   return [...new Set(aus)];
 }
@@ -332,7 +332,7 @@ zahlen($("a-zeit"), { frage: "Wie viele Sekunden fällt der Stein, bis er im Was
 const PLAN = ["mal", "plus"], UEBEN = sortenZiel({ anzahl: "Wie viele Lösungen?", mal: "Zahl mal x²", flaeche: "Fläche", plus: "x² und eine Zahl" }), ARTEN = ["rein", "mal", "plus", "plus", "rueck", "anzahl", "flaeche", "fall"];
 const zwischen = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), vor = a => a === 1 ? "" : a, mit = c => c > 0 ? ` + ${c}` : c < 0 ? ` − ${-c}` : "";
 /* Irrwege ordnen: nichts, was richtig ist, und nichts doppelt */
-const sauber = (alle, soll) => alle.filter((f, i) => Number.isFinite(f.wert) && !soll.some(s => Math.abs((f.genau ? f.wert : Math.abs(f.wert)) - (f.genau ? s : Math.abs(s))) < .03) && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < .03));
+const sauber = (alle, soll) => alle.filter((f, i) => Number.isFinite(f.wert) && !soll.some(s => Math.abs((f.genau ? f.wert : Math.abs(f.wert)) - (f.genau ? s : Math.abs(s))) < .03) && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < 1e-6));
 let nr = 0, letzte = ["3x² = 48", "2x² − 6 = 44", "2x² − 8 = 90", "2x² − 3 = 29"]; // Beispiele aus der Lektion kommen beim Üben nicht vor
 function neueAufgabe(art) {
   const svg = $("s7"), probe = (Q, x = "x") => ({ sonst: `Am Ende muss deine Zahl mal sich selbst ${Q} ergeben:`, probe: v => malSelbst(v) + "." });

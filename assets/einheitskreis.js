@@ -93,7 +93,7 @@ function reihe(ziel, schritte) {
   los();
 }
 /* Irrwege, die zu nah am richtigen Wert oder doppelt sind, fallen weg */
-const sieb = (alle, soll, tol) => alle.filter(([w], i) => isFinite(w) && Math.abs(w - soll) > 2 * tol && !alle.slice(0, i).some(([v]) => Math.abs(v - w) <= tol)).map(([wert, text, t]) => ({ wert, text, tol: t ?? tol }));
+const sieb = (alle, soll, tol) => alle.filter(([w], i) => isFinite(w) && Math.abs(w - soll) > 2 * tol && !alle.slice(0, i).some(([v]) => Math.abs(v - w) < 1e-6)).map(([wert, text, t]) => ({ wert, text, tol: t ?? tol }));
 const RADHINT = "Dein Taschenrechner rechnet gerade nicht in Grad. Oben in der Anzeige muss D oder DEG stehen.";
 
 /* ---------- 1 Film: Er fährt Riesenrad (4 m vom Einstieg bis ganz oben) und will Zuckerwatte im Vorbeifahren schnappen. Nach 30° hängt sie 2 m hoch und passt.

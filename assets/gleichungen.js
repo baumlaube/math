@@ -363,7 +363,7 @@ function ueben() {
   $("ueb-neu").classList.remove("haupt");
   $("ueb-gegeben").innerHTML = a.rueck ? `Diesmal kennst du x schon: <span class="nowrap">x = ${a.n}.</span> Dafür fehlt eine andere Zahl. Jeder Block wiegt 1 kg.` : a.waage ? "Jeder Block wiegt 1 kg. Alle Kisten sind gleich schwer." : "Oben siehst du, was mit x gerechnet wurde. Unten gehst du zurück.";
   $("ueb-gleichung").textContent = a.gl();
-  const irr = a.fehler.filter((f, i) => f.wert >= 0 && Math.abs(f.wert - a.x) > .1 && !a.fehler.slice(0, i).some(g => Math.abs(g.wert - f.wert) < .09)).map(f => ({ ...f, tol: .05 }));
+  const irr = a.fehler.filter((f, i) => f.wert >= 0 && Math.abs(f.wert - a.x) > .1 && !a.fehler.slice(0, i).some(g => Math.abs(g.wert - f.wert) < 1e-6)).map(f => ({ ...f, tol: .05 }));
   const lang = () => {
     const ziel = $("a-ueben"), hilfen = a.hilfen.slice(a.weiter || 0);
     aufgabe(ziel, { frage: a.rueck ? "Welche Zahl gehört an die Stelle vom Fragezeichen?" : "Wie groß ist x?", einheit: "", offen: true, wert: a.x, tol: .004, ok: a.ok, hilfen, fehler: irr, sonst: a.rueck ? "Setz zuerst die bekannte Zahl für x ein." : "Was stört noch neben dem x? Mach es mit dem Gegenteil weg, auf beiden Seiten.",

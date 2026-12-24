@@ -55,7 +55,7 @@ function trifft(x, dach) {
   return y;
 }
 /* laenge: Stütze in m. Bis 3 m liegt das Dach am Boden, danach hebt sie es hoch. regen: Uhr in ms. prof: [Haltung, x]. text: an der Stütze */
-function dachszene(svg, { laenge = 6.5, regen = null, prof = null, text = "", masse = true, nass = 0, sonne = false, oben: ueber = "", film = false }) {
+function dachszene(svg, { laenge = 6.5, regen = null, prof = null, text = "", masse = true, nass = 0, sonne = false, oben: ueber = "" }) {
   const { m, A, B, C, boden } = DACH, add = blatt(svg, 530), hoch = Math.max(laenge - DACH.h, 0) * m, a = [A, boden - hoch], b = [B, boden - hoch], c = [C, boden - DACH.h * m - hoch], oben = boden - laenge * m;
   add(el("rect", { width: 720, height: boden, fill: regen === null ? "#cdeafc" : "#b4c6d3" })); add(el("rect", { y: boden, width: 720, height: 90, fill: "#8cc36c" }));
   if (sonne) add(el("circle", { cx: 90, cy: 70, r: 34, fill: "#ffd23f" }));
@@ -68,39 +68,12 @@ function dachszene(svg, { laenge = 6.5, regen = null, prof = null, text = "", ma
   const u = einsV(c, a), v = einsV(c, b), c2 = plusV(c, [0, 1], 13), r = 24; add(el("path", { d: `M${plusV(c2, u, r)}L${plusV(plusV(c2, u, r), v, r)}L${plusV(c2, v, r)}`, fill: "none", stroke: "#24221f", "stroke-width": 3 }));
   if (regen !== null) { let d = ""; for (let i = 0, x = -640; x < 720; x += 31, i++) { const y1 = trifft(x, [[a, c], [c, b]]); for (let y = (regen * .55 + i * 53) % 96 - 96; y < y1; y += 96) { const s = Math.max(y, 0), e = Math.min(y + 26, y1); if (e > s) d += `M${(x + s * DACH.wind).toFixed(0)} ${s.toFixed(0)}L${(x + e * DACH.wind).toFixed(0)} ${e.toFixed(0)}`; } } add(el("path", { d, stroke: "#2f6f9f", "stroke-width": 3, "stroke-linecap": "round", opacity: .75 })); }
   const t = (x, y, s, f, an) => { const e = add(schrift([x, y], s, "", an)); e.style.fill = f; e.style.stroke = "#fff"; };
-  if (masse) { const s = { stroke: "#24221f", "stroke-width": 3 }; add(linie([A, boden + 24], [B, boden + 24], s)); for (const x of [A, C, B]) add(linie([x, boden + 14], [x, boden + 34], s)); t((A + C) / 2, boden + 58, "2\u00a0m", film ? LINKS : "#8a1660"); t((C + B) / 2, boden + 58, "4,5\u00a0m", "#b84a00"); }
+  if (masse) { const s = { stroke: "#24221f", "stroke-width": 3 }; add(linie([A, boden + 24], [B, boden + 24], s)); for (const x of [A, C, B]) add(linie([x, boden + 14], [x, boden + 34], s)); t((A + C) / 2, boden + 58, "2\u00a0m", "#8a1660"); t((C + B) / 2, boden + 58, "4,5\u00a0m", "#b84a00"); }
   if (ueber) t(C, c[1] - 34, ueber, "#1d6b34");
-  [].concat(text || []).forEach((z, i) => t(C + 22, boden - Math.max(laenge * m * .55, 98) + i * (film ? 46 : 38), z, film ? "#b3261e" : "#1d6b34", "start"));
-  if (film) svg.querySelectorAll("text").forEach(e => { e.style.fontSize = "42px"; });
+  [].concat(text || []).forEach((z, i) => t(C + 22, boden - Math.max(laenge * m * .55, 98) + i * 38, z, "#1d6b34", "start"));
 }
 const FALSCH = ["6,5\u00a0m", "zu lang"];
-/* Denkblase: das Dach am Boden, wie lang ist die Stütze? Danach sein Denkfehler: beide Strecken übereinander. Am Schluss nur noch Dach und Stütze */
-const DACH_BLASE = { x: 40, y: 2, b: 560, h: 244, kopf: [474, 344] }, DACH_ENDE = { x: 4, y: 14, b: 276, h: 216, kopf: [462, 346] };
-const dachLinie = (g, x, y, m) => g.append(el("path", { d: `M${x} ${y}L${x + 2 * m} ${y - 3 * m}L${x + 6.5 * m} ${y}`, fill: "none", stroke: "#c9623a", "stroke-width": 11, "stroke-linejoin": "miter" }), linie([x + 2 * m, y], [x + 2 * m, y - 3 * m + 12], { stroke: DENKFRAGE, "stroke-width": 9 }));
-const strecke = (g, p, q, f) => g.append(linie(p, q, { stroke: f, "stroke-width": 11 }));
-const LINKS = "#1259a8", RECHTS = "#b84a00";
-const wieLang = g => { dachLinie(g, 178, 170, 40); strecke(g, [178, 178], [257, 178], LINKS); strecke(g, [259, 178], [438, 178], RECHTS); denkText(g, 218, 208, "2 m", 38, LINKS); denkText(g, 348, 208, "4,5 m", 38, RECHTS); denkText(g, 316, 134, "? m", 44, DENKFRAGE); };
-const aufeinander = g => { strecke(g, [220, 212], [220, 166], LINKS); strecke(g, [220, 164], [220, 40], RECHTS); denkText(g, 282, 190, "2 m", 42, LINKS); denkText(g, 296, 102, "4,5 m", 42, RECHTS); denkText(g, 446, 126, "6,5 m", 60); };
-const nurDieStuetze = g => { dachLinie(g, 62, 168, 24); denkText(g, 178, 72, "? m", 58, DENKFRAGE); };
 const KURBELT = w => ["steht", { arm: [80 + 14 * Math.sin(w), 96 + 22 * Math.cos(w)], arm2: [52 + 12 * Math.sin(w), 100 + 20 * Math.cos(w)] }];
-async function szeneDach(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
-  blase.hidden = true;
-  ziel.innerHTML = '<svg class="hell" role="img" aria-label="Professor Daumen steht unter einem Dach, das am Boden steht. In seiner Denkblase ist das Dach mit einer Stütze unter der Spitze. Links von der Stütze sind es 2 Meter, rechts 4,5 Meter. Wie lang ist die Stütze? Dann stellt er in Gedanken beide Strecken aufeinander: 6,5 Meter. Er kurbelt die Stütze aus. Sie wird immer länger und hebt das ganze Dach in die Luft. Es fängt an zu regnen, der Regen weht unter das Dach, und er wird nass. An der Stütze steht: 6,5 Meter, zu lang. In der Denkblase steht das Dach am Boden, und an der Stütze ist ein Fragezeichen."></svg>';
-  const svg = ziel.firstChild, bild = o => dachszene(svg, { film: true, ...o }), X = DACH.C + 58, NASS = ["verlegen", { gesicht: "erschrocken" }];
-  const ende = t => { bild({ regen: t, prof: [NASS, X], nass: 1, text: FALSCH }); return denkBlase(svg, DACH_ENDE, nurDieStuetze); };
-  if (ruhig) { ende(300); sag("„Eben war es hier noch trocken.“"); return fertig(); }
-  const lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  bild({ laenge: 1, prof: ["steht", X] }); await warte(500); if (alt()) return;
-  await denkAblauf(svg, alt, DACH_BLASE, wieLang, aufeinander); if (alt()) return;
-  await lauf(3300, (u, t) => bild({ laenge: 1 + 5.5 * u, prof: [KURBELT(t / 110), X] })); if (alt()) return;
-  bild({ prof: ["stolz", X], text: "6,5\u00a0m" }); sag("„6,5\u00a0m. Fertig.“"); await warte(1100); if (alt()) return;
-  blase.hidden = true;
-  await lauf(1300, (u, t) => bild({ regen: t, prof: [["steht", { gesicht: "freundlich" }], X], nass: u * .5, text: "6,5\u00a0m" })); if (alt()) return;
-  sag("„Eben war es hier noch trocken.“");
-  await lauf(2000, (u, t) => bild({ regen: 1300 + t, prof: [NASS, X], nass: .5 + u * .5, text: "6,5\u00a0m" })); if (alt()) return;
-  await denkBlende(ende(3300), 0, 1); await warte(1300); if (!alt()) fertig();
-}
 function szeneTrocken() {
   const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Das Dach steht am Boden, die Stütze ist 3 Meter lang und passt genau darunter. Der Professor steht trocken darunter. Draußen scheint die Sonne." }));
   dachszene(svg, { laenge: 3, prof: ["stolz", DACH.C + 68], sonne: true, oben: "Stütze: h = 3\u00a0m" });
@@ -144,15 +117,28 @@ function fragen(id, liste, { offen = false, dann } = {}) {
   los(0);
 }
 
-/* ---------- 1 Die Stütze ---------- */
-$("kurbel").oninput = () => {
-  const l = +$("kurbel").value, t = $("kurbel-text"), genau = Math.abs(l - 3) < .01;
-  dachszene($("d1"), { laenge: l, regen: 300, text: genau ? "" : "?", nass: l > 3.01 ? Math.min((l - 3) / 2, 1) : 0 }); t.classList.toggle("gut", genau);
-  t.textContent = genau ? "Passt. Wie viele Meter sind das? Das kannst du mit 2\u00a0m und 4,5\u00a0m ausrechnen. Gleich findest du heraus, wie." : l > 3 ? "Zu lang. Das Dach hängt in der Luft, und der Regen weht darunter." : "Zu kurz. Die Stütze kommt nicht bis unter die Dachspitze.";
-  $("kurbel").setAttribute("aria-valuetext", genau ? "passt genau" : l > 3 ? "zu lang" : "zu kurz"); if (genau) fertigMit($("stuetze-1"));
+/* ---------- 1 Das Straußenhaus (Film), danach die Dachspitze selbst schieben ---------- */
+const FILMTEXT = "Ein Strohdach, dessen Spitze einen rechten Winkel hat. Am Boden sind es links von der Spitze 1 Meter, rechts 4 Meter. Es regnet. Ein Strauß ist 2,5 Meter groß und will unter das Dach. Professor Daumen denkt: Das Dach ist 2,5 Meter hoch, die Mitte von 1 und 4. Der Strauß geht hinein, und sein Kopf kommt oben aus dem Dach. Der Kopf ist jetzt der Schornstein, und der Professor trinkt darunter Tee. Der Strauß frisst ein Loch in das Dach, und es regnet auf den Professor. 2,5 Meter hoch ist falsch, das ist zu viel. Wie hoch ist das Dach?";
+/* Spitze h Meter über der Stelle 1 m | 4 m. Die Höhe steht als Fragezeichen da, der Winkel oben als Zahl */
+function hausbild(svg, h) {
+  const m = 122, A = 55, C = A + m, B = C + 4 * m, boden = 432, add = blatt(svg, 520), S = [C, boden - h * m], u = einsV(S, [A, boden]), v = einsV(S, [B, boden]), grad = Math.round(Math.acos(u[0] * v[0] + u[1] * v[1]) * 180 / Math.PI), passt = Math.abs(h - 2) < .01;
+  add(el("rect", { width: 720, height: boden, fill: "#d9ecf8" })); add(el("rect", { y: boden, width: 720, height: 88, fill: "#a5d492" }));
+  add(el("path", { d: `M${A} ${boden}L${S}L${B} ${boden}Z`, fill: "#efe0c2" }));
+  add(linie([C, boden], S, { stroke: "#1d6b34", "stroke-width": 7, "stroke-dasharray": "14 9" }));
+  for (const [f, d] of [["#24221f", 22], ["#e0b04a", 15]]) add(el("path", { d: `M${A} ${boden}L${S}L${B} ${boden}`, fill: "none", stroke: f, "stroke-width": d, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+  const r = 54, a = plusV(S, u, r), b = plusV(S, v, r); add(el("path", { d: passt ? `M${a}L${plusV(a, v, r)}L${b}` : `M${a}A${r} ${r} 0 0 0 ${b}`, fill: "none", stroke: passt ? "#1d6b34" : "#8a1660", "stroke-width": 7 }));
+  const t = (x, y, s, f, an) => { const e = gross44(add(schrift([x, y], s, "", an))); e.style.fill = f; e.style.stroke = "#fff"; };
+  t(S[0] + 40, Math.max(S[1] - 14, 40), `${grad}°`, passt ? "#1d6b34" : "#8a1660", "start"); t(C + 18, boden - 34, "? m", "#1d6b34", "start");
+  for (const [x, y, f, s] of [[A, C, "#1259a8", "1\u00a0m"], [C, B, "#b84a00", "4\u00a0m"]]) { add(linie([x + 4, boden + 24], [y - 4, boden + 24], { stroke: f, "stroke-width": 7 })); t((x + y) / 2, boden + 66, s, f); }
+  svg.setAttribute("aria-label", `Ein Dach als Dreieck. Am Boden sind es links von der Spitze 1 Meter, rechts 4 Meter. Der Winkel oben ist ${grad} Grad groß. Die Höhe vom Boden bis zur Spitze ist gesucht.`); return grad;
+}
+$("spitze").oninput = () => {
+  const h = +$("spitze").value, t = $("spitze-text"), grad = hausbild($("d1"), h), genau = grad === 90; t.classList.toggle("gut", genau);
+  t.textContent = genau ? "Passt. Oben sind es genau 90°. Wie viele Meter hoch ist das? Das kannst du mit 1\u00a0m und 4\u00a0m ausrechnen. Gleich findest du heraus, wie." : grad < 90 ? `${grad}° sind zu wenig. Oben ist es zu spitz.` : `${grad}° sind zu viel. Oben ist es zu flach.`;
+  $("spitze").setAttribute("aria-valuetext", genau ? "90 Grad, passt genau" : `${grad} Grad, ${grad < 90 ? "zu spitz" : "zu flach"}`); if (genau) fertigMit($("stuetze-1"));
 };
-$("kurbel").oninput();
-beimZeigen["stuetze-1"] = einmal(filmBuehne($("stuetze-1"), szeneDach));
+$("spitze").oninput();
+beimZeigen["stuetze-1"] = einmal(filmBuehne($("stuetze-1"), szeneFilm("hoehensatz-1", FILMTEXT)));
 
 /* ---------- 2 Drei Dreiecke ---------- */
 const T1 = { p: 9, q: 5 };
@@ -248,7 +234,7 @@ const wurzelIrr = (n, w) => [{ wert: n, text: `${zahl(n)} ist das Quadrat. Welch
 const wurzelHilfe = (n, w) => [`Welche Zahl mal sich selbst ergibt ${zahl(n)}?`, `Den Taschenrechner darfst du nehmen. Die Taste heißt √.`, `√${zahl(n)} = ${zahl(w)}.`];
 const H3 = { p: 20, q: 5 }, bildH3 = h => () => satzbild($("h3"), { ...H3, text: { p: "p = 20\u00a0cm", q: "q = 5\u00a0cm", h } });
 schritte("a-h3", [{ bild: bildH3("h = ?"), frage: "Wie groß ist h²?", einheit: "cm²", wert: 100, ok: "20\u00a0·\u00a05 = 100. Das Quadrat an h ist 100\u00a0cm² groß.",
-  fehler: [{ wert: 25, text: "Du hast 20 + 5 gerechnet. So hat es auch der Professor gemacht. Im Höhensatz steht aber mal." }, { wert: 425, text: "Du hast 20² + 5² gerechnet. Das wäre Pythagoras. Im Höhensatz steht p\u00a0·\u00a0q." }, { wert: 15, text: "Du hast 20 − 5 gerechnet. Im Höhensatz steht p\u00a0·\u00a0q." }], sonst: "Im Höhensatz steht p\u00a0·\u00a0q. Wie lang sind p und q im Bild?", hilfen: ["p ist 20\u00a0cm lang, q ist 5\u00a0cm lang.", "h² = 20\u00a0·\u00a05.", "20\u00a0·\u00a05 = 100."] },
+  fehler: [{ wert: 25, text: "Du hast 20 + 5 gerechnet. Im Höhensatz steht aber mal." }, { wert: 425, text: "Du hast 20² + 5² gerechnet. Das wäre Pythagoras. Im Höhensatz steht p\u00a0·\u00a0q." }, { wert: 15, text: "Du hast 20 − 5 gerechnet. Im Höhensatz steht p\u00a0·\u00a0q." }], sonst: "Im Höhensatz steht p\u00a0·\u00a0q. Wie lang sind p und q im Bild?", hilfen: ["p ist 20\u00a0cm lang, q ist 5\u00a0cm lang.", "h² = 20\u00a0·\u00a05.", "20\u00a0·\u00a05 = 100."] },
   { bild: bildH3("h = ?"), frage: "Wie lang ist h?", einheit: "cm", wert: 10, ok: "√100 = 10, denn 10\u00a0·\u00a010 = 100.", dann: bildH3("h = 10\u00a0cm"), fehler: [...wurzelIrr(100, 10), { wert: 25, text: "25\u00a0cm sind p und q zusammen. Gesucht ist h: Welche Zahl mal sich selbst ergibt 100?" }], sonst: "Probier aus: Deine Zahl mal sich selbst muss 100 ergeben.", hilfen: wurzelHilfe(100, 10) }],
   { vor: "Aufgabe 1: h gesucht. ", offen: true, dann: () => weiterKnopf("a-h3-2", "Aufgabe 2", () => { $("a-h3-1").hidden = $("a-h3-2").hidden = true; $("h3-text").textContent = "Jetzt rückwärts: Die Höhe h und der Abschnitt q sind bekannt, p ist gesucht."; rueck1(); $("hoehe-3").scrollIntoView({ block: "start" }); }) });
 const bildR1 = p => () => satzbild($("h3"), { p: 18, q: 8, text: { h: "h = 12\u00a0cm", q: "q = 8\u00a0cm", p } });

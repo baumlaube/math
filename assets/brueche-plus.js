@@ -84,7 +84,7 @@ const summeIn = (id, o) => { summe($(id), o); return (von = 0, ende = GEHT) => d
 const wert = t => { const m = String(t).trim().match(/^(\d+)[ _]+(\d+)\s*\/\s*([1-9]\d*)$/); return m ? +m[1] + m[2] / m[3] : lies(String(t)); };
 const frag = (ziel, o) => { aufgabe(ziel, { ...o, frage: br(o.frage), ok: br(o.ok || ""), hilfen: o.hilfen.map(br), sonst: br(o.sonst), tol: o.tol ?? .005, fehler: (o.fehler || []).filter(f => Math.abs(f.wert - o.wert) > .06).map(f => ({ ...f, text: br(f.text) })) }); ziel.dataset.soll = o.wert;
   // Wer statt „17“ gleich „17/12“ oder „1 5/12“ eintippt, meint dasselbe
-  if (o.von) ziel.querySelector("form").addEventListener("submit", () => { const f = ziel.querySelector("input"), m = f.value.match(/^\s*(?:(\d+)[ _]+)?(\d+)\s*\/\s*(\d+)\s*$/); if (m && +m[3] === o.von && !f.readOnly) f.value = (m[1] || 0) * o.von + +m[2]; }, true); };
+  if (o.von) ziel.querySelector("form").addEventListener("submit", () => { const f = ziel.querySelector("input"), m = glattZahl(f.value).match(/^\s*(?:(\d+)[ _]+)?(\d+)\s*\/\s*(\d+)\s*$/); if (m && +m[3] === o.von && !f.readOnly) f.value = (m[1] || 0) * o.von + +m[2]; }, true); };
 /* Auswahl. offen: ohne Pfeil, für Zwischenschritte */
 function wahl(ziel, { frage, antworten, dann, offen = false }) {
   ziel.hidden = false; delete ziel.dataset.soll; ziel.innerHTML = `<div class="aufgabe"><p>${br(frage)}</p><div class="auswahl"></div><div class="antwort" role="status"></div></div>`; const box = ziel.firstChild, aus = box.querySelector(".antwort");
@@ -103,7 +103,7 @@ function bruchfeld(ziel, { frage, g = 0, z, n, gemischt = false, gekuerzt = fals
   h.onclick = () => { weiter(); zeig(hilfeText(), "hinweis"); };
   box.querySelector("form").onsubmit = e => {
     e.preventDefault(); if (zu) return;
-    for (const f of felder.slice(0, -1)) { const m = f.value.match(/^\s*(?:(\d+)[ _]+)?(\d+)\s*\/\s*(\d+)\s*$/); if (m) { if (m[1] && vorn) vorn.value = m[1]; else if (f === vorn) f.value = ""; oben.value = m[1] && !vorn ? +m[1] * m[3] + +m[2] : m[2]; unten.value = m[3]; } }
+    for (const f of felder.slice(0, -1)) { const m = glattZahl(f.value).match(/^\s*(?:(\d+)[ _]+)?(\d+)\s*\/\s*(\d+)\s*$/); if (m) { if (m[1] && vorn) vorn.value = m[1]; else if (f === vorn) f.value = ""; oben.value = m[1] && !vorn ? +m[1] * m[3] + +m[2] : m[2]; unten.value = m[3]; } }
     const lv = vorn ? vorn.value.trim() : "", lo = oben.value.trim(), lu = unten.value.trim(), allein = !lu && (vorn ? !lo && lv : lo); let v, text;
     if (allein) { v = lies(allein); if (isNaN(v)) return tipp("Tipp bitte nur Zahlen ein."); if (einzeln[v]) return tipp(einzeln[v]); if (!nahe(v, W, 1e-5) && !Number.isInteger(v)) return tipp("Schreib bitte einen Bruch: oben eine Zahl, unten eine Zahl."); if (!nahe(v, W, 1e-5) && !vorn) { unten.focus(); return tipp("Unten fehlt noch der Nenner."); }
       if (gekuerzt && !Number.isInteger(v)) return tipp("Als Kommazahl stimmt das. Gesucht ist hier der gekürzte Bruch."); text = zahl(v, 4); }

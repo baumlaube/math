@@ -79,13 +79,22 @@ function starten() {
 /* ---------- Aufgaben ---------- */
 /* Tausender: „12 000“, „12.000“ und „1.250.000“ sind ganze Zahlen, „0.125“ und „1.5“ Kommazahlen. „1.234“ kann beides heißen: Dann ist lies() NaN, und zweideutig() fragt nach. */
 const zweideutig = t => { const m = t.trim().match(/^([^\d.,/]*)([1-9]\d{0,2})\.(\d{3})(?![\d.,/])/); if (!m || m[3] === "000") return ""; const v = /[−–-]\s*$/.test(m[1]) ? "−" : ""; return `Meinst du ${v}${m[2]}${m[3]} oder ${v}${m[2]},${m[3]}? Schreib die Zahl ohne Punkt.`; };
-const euroHinten = t => t.replace(/^\s*€\s*(\d[\d.,\s]*)$/, "$1 €");
+/* Andere Schreibweisen derselben Zahl: „½“ und „1½“, „—3“, „,5“, „(−3)“. Daraus wird, was lies() kennt. */
+const bruchZeichen = t => String(t).replace(/(\d?)\s*([¼-¾⅐-⅞])/g, (g, d, b) => (d && d + " ") + b.normalize("NFKD")).replace(/⁄/g, "/");
+const glattZahl = t => bruchZeichen(t).replace(/[‐‑]/g, "-").replace(/—/g, "–")
+  .replace(/^(\s*(?:[a-z]\s*=\s*)?)\(\s*([+−–-]?\s*[\d.,][^()|;]*)\)/i, "$1$2").replace(/^(\s*(?:[a-z]\s*=\s*)?[+−–-]?\s*)[.,](?=\d)/i, "$10,");
+/* „2 1/2“ ist zweieinhalb, nie 21/2. Für Felder, die Leerzeichen streichen oder mehrere Zahlen lesen, auch Terme. */
+const gemischtAlsKomma = t => { const komma = x => String(x).replace(".", ","), teil = b => { const [o, u] = b.normalize("NFKD").split("⁄"); return o / u; };
+  return String(t).replace(/(^|[^\d.,^])(\d+)\s*([¼-¾⅐-⅞])/g, (g, v, a, b) => v + komma(+a + teil(b))).replace(/[¼-¾⅐-⅞]/g, b => komma(teil(b))).replace(/⁄/g, "/")
+    .replace(/(^|[^\d.,^])(\d+)\s+(\d+)\s*\/\s*([1-9]\d*)(?![\d.,])/g, (g, v, a, b, c) => +b < +c ? v + komma(+a + b / c) : g); };
+const euroHinten = t => glattZahl(t).replace(/^\s*€\s*(\d[\d.,\s]*)$/, "$1 €");
 const lies = t => {
   let s = euroHinten(t).trim().replace(/^[a-z]\s*=\s*/i, "").replace(/(m|meter)\s*\^?[23]$/i, "$1").replace(/\s+\d+stel$/i, "").replace(/\s*[.-]?\s*[a-zäöüß°%‰€][a-zäöüß°²³%‰€/.\s-]*$/i, "").replace(/^[−–-]\s*/, "-").replace(/^\+\s*/, ""); // die Einheit fällt weg, ob sie stimmt, prüft einheitSatz(). „10²“ ist keine fertige Zahl
   if (/^-?[1-9]\d{0,2}(\s\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\s/g, "");
   else if (/^-?[1-9]\d{0,2}(\.000|(\.\d{3}){2,}|(\.\d{3})+(?=,))(,\d+)?$/.test(s)) s = s.replace(/\./g, "");
   else if (/^-?[1-9]\d{0,2}\.\d{3}$/.test(s)) return NaN;
-  s = s.replace(",", "."); const b = s.match(/^(-?\d+)\s*\/\s*([1-9]\d*)$/); return b ? b[1] / b[2] : /^-?\d+(\.\d+)?$/.test(s) ? +s : NaN;
+  s = s.replace(",", "."); const b = s.match(/^(-?\d+)\s*\/\s*([1-9]\d*)$/); const g = s.match(/^(-?)(\d+)\s+(\d+)\s*\/\s*([1-9]\d*)$/); if (g && +g[3] < +g[4]) return (g[1] ? -1 : 1) * (+g[2] + g[3] / g[4]); // 2 1/2
+  return b ? b[1] / b[2] : /^-?\d+(\.\d+)?$/.test(s) ? +s : NaN;
 };
 /* Einheiten: jede Zeile eine Größe mit allen Schreibweisen, klein geschrieben. 1 dm³ ist 1 Liter, 1 cm³ ist 1 ml. */
 const EINHEITEN = ["mm millimeter", "cm zentimeter", "dm dezimeter", "m meter metern", "km kilometer kilometern", "mm² millimeter²", "cm² zentimeter²", "dm² dezimeter²", "m² meter² qm", "km² kilometer² qkm", "ha hektar", "mm³ millimeter³", "cm³ zentimeter³ ml milliliter", "dm³ dezimeter³ l liter litern ltr", "m³ meter³ cbm", "cl zentiliter", "hl hektoliter",
@@ -100,7 +109,7 @@ const NENNEN = { "€": "Euro", "%": "Prozent", "‰": "Promille", "°": "Grad",
 function einheitSatz(t, einheit = "", { frage = "", nurZahl = false } = {}) {
   t = euroHinten(t).trim(); if (/^[^a-zäöü]*\d\s*(\^\s*\d*|[²³])/i.test(t)) return `Schreib das Ergebnis nur als Zahl, ohne ${/\^/.test(t) ? "^" : "das kleine " + t.match(/[²³]/)[0]}.`;
   const m = t.replace(/m\s*\^?2\.?$/i, "m²").replace(/m\s*\^?3\.?$/i, "m³").match(/^(?:[a-z]\s*=\s*)?[≈~+−–-]?\s*\d[\d.,/\s]*?\s*-?\s*([a-zäöüß°%‰€][a-zäöüß°²³%‰€/.\s-]*)$/i); if (!m) return "";
-  const u = m[1].trim().replace(/\.$/, ""), soll = einheit.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim(), mal = /^-?mal\b/i.test(soll);
+  const u = m[1].trim().replace(/\.$/, ""), soll = einheit.replace(/<[^>]*>/g, "").replace(/\u2011/g, "-").replace(/\s+/g, " ").trim(), mal = /^-?mal\b/i.test(soll);
   if (/^[xyz][²³]?$/i.test(u)) return !nurZahl || mal || /^[xyz]\b/i.test(soll) || /viele?\s+[xyz]\b/i.test(frage.replace(/<[^>]*>/g, "")) ? "" : `Gefragt ist nur die Zahl. Schreib sie ohne ${u}.`;
   if (/^(tausend|tsd|mio|million|millionen|mrd|milliarde|milliarden)\b/i.test(u)) return !soll || /tausend|milli[oa]/i.test(soll) ? "" : "Schreib die Zahl bitte ganz mit Ziffern, also mit allen Nullen.";
   const wort = soll.split(" ").at(-1), da = einheitArt(u); let g = einheitArt(soll), name = soll; if (g < 0 && einheitArt(wort) >= 0) { g = einheitArt(wort); name = wort; }
@@ -119,6 +128,13 @@ document.addEventListener("submit", e => {
   }
 }, true);
 const nahe = (a, b, tol) => Math.abs(a - b) <= tol + 1e-9;
+/* Welcher typische Fehler passt? Liegen mehrere in Reichweite, gilt der nächstgelegene, bei gleichem Abstand der erste in der Liste.
+   fehler: [{ wert, tol }], bei mehreren Feldern [[a, b, Text], …] und n = [a, b]. null heißt: egal. */
+function naechsterFehler(fehler, n, tol, fest) {
+  let bester, d = Infinity;
+  for (const x of fehler) { const a = Array.isArray(n) ? Math.max(...n.map((v, i) => x[i] === null ? 0 : Math.abs(v - x[i]))) : Math.abs(n - x.wert); if (a <= (fest ?? x.tol ?? tol) + 1e-9 && a < d - 1e-9) { bester = x; d = a; } }
+  return bester;
+}
 
 /* Gilt eine Antwort nur dank der Toleranz, sagt ein kurzer Satz, wie es genauer heißt. Im Zweifel kommt kein Satz.
    Die verlangte Genauigkeit steht im Feld stellen, sonst in der Frage („Runde auf …“). Steht dort nichts, zählt ein glatter Wert ganz und sonst so viele Stellen, wie jemand getippt hat. */
@@ -183,26 +199,26 @@ function aufgabe(ziel, { frage, einheit = "m", wert, auch = wert, tol = .05, ok,
   box.querySelector("form")._aufgabe = true;
   box.querySelector("form").onsubmit = e => {
     e.preventDefault(); if (zu) return;
-    const n = lies(feld.value), falsche = einheitSatz(feld.value, einheit, { frage, nurZahl: true });
+    const roh = glattZahl(feld.value), n = lies(roh), falsche = einheitSatz(roh, einheit, { frage, nurZahl: true });
     if (falsche && !(nahe(n, auch, tolAuch) && !nahe(n, wert, Math.max(tol, .006)))) { zeig(`<p>${falsche}</p>`, "hinweis runden"); return feld.select(); } // kein Fehlversuch. Passt die Zahl schon zum nächsten Schritt, gilt dessen Einheit
-    if (isNaN(n) && zweideutig(feld.value)) { zeig(`<p>${zweideutig(feld.value)}</p>`, "hinweis runden"); return feld.select(); } // kein Fehlversuch
+    if (isNaN(n) && zweideutig(roh)) { zeig(`<p>${zweideutig(roh)}</p>`, "hinweis runden"); return feld.select(); } // kein Fehlversuch
     if (isNaN(n)) return zeig(`<p>Tipp bitte eine Zahl ein, zum Beispiel ${nahe(7.5, wert, tol) || nahe(7.5, auch, tolAuch) ? "12,5" : "7,5"}.</p>`, "hinweis");
     const eng = enger?.(n), kommazahl = einheit === "%" && nahe(100 * auch, wert, .011) && nahe(n, auch, tolAuch) && !nahe(n, wert, tol); // 0,25 statt 25 % gilt, 0,25 % nicht
-    if (kommazahl && /%|prozent/i.test(feld.value)) { zeig(`<p>${feld.value.replace(/[^\d,.]/g, "").replace(".", ",")} ist die Kommazahl. Für Prozent nimmst du sie noch mal 100.</p>`, "hinweis runden"); return feld.select(); }
+    if (kommazahl && /%|prozent/i.test(roh)) { zeig(`<p>${roh.replace(/[^\d,.]/g, "").replace(".", ",")} ist die Kommazahl. Für Prozent nimmst du sie noch mal 100.</p>`, "hinweis runden"); return feld.select(); }
     if (nahe(n, wert, eng ?? tol) || nahe(n, auch, eng ?? tolAuch)) {
       zu = true; feld.readOnly = true; box.classList.add("geloest");
       box.querySelector(".haupt").hidden = true; h.hidden = true;
       zeig(`<p><strong>Richtig.</strong> ${ok}</p>`, "ok"); if (!offen) geloest(ziel, aus);
-      let satz = ""; try { satz = genauerSatz(feld.value, n, { frage, ok, wert, auch, tol, tolAuch, stellen, alsText, umfeld: umfeld() }) || nochRunden(feld.value, n, { frage, ok, hilfen, wert, auch, stellen, alsText }, true); } catch { } // der Zusatz darf eine richtige Antwort nie aufhalten
-      if (kommazahl) satz = `${String(n).replace(".", ",")} ist die Kommazahl. In Prozent sind das ${String(+(+wert).toFixed(2)).replace(".", ",")} %.`;
+      let satz = ""; try { satz = genauerSatz(roh, n, { frage, ok, wert, auch, tol, tolAuch, stellen, alsText, umfeld: umfeld() }) || nochRunden(roh, n, { frage, ok, hilfen, wert, auch, stellen, alsText }, true); } catch { } // der Zusatz darf eine richtige Antwort nie aufhalten
+      if (kommazahl) satz = `${roh.includes("/") ? "Das ist der Bruch" : String(n).replace(".", ",") + " ist die Kommazahl"}. In Prozent sind das ${String(+(+wert).toFixed(2)).replace(".", ",")} %.`;
       const html = satz && `<div class="genauer">${satz}</div>`;
       if (html) { aus.insertAdjacentHTML("beforeend", html); ziel._notiz = html.replace(">", ">Zum Schritt davor: "); } dann && dann(versuche, stufe); delete ziel._notiz; // zeigt die Lektion sofort den nächsten Schritt, steht der Satz dort
       if (html && aus.isConnected && !aus.querySelector(".genauer") && /\bok\b/.test(aus.className)) aus.insertAdjacentHTML("beforeend", html); // die Lektion hat den Text ausgetauscht
       return;
     }
-    const f = fehler.find(x => nahe(n, x.wert, eng ?? x.tol ?? tol)), satz = eng !== undefined ? "" : nochRunden(feld.value, n, { frage, ok, hilfen, wert, auch, stellen, umfeld: umfeld() });
+    const f = naechsterFehler(fehler, n, tol, eng), satz = eng !== undefined ? "" : nochRunden(roh, n, { frage, ok, hilfen, wert, auch, stellen, umfeld: umfeld() });
     // Ein typischer Rechenfehler geht vor. Passt die Zahl zu einem gerundeten Zwischenschritt und zum groben Runden, sagt der Satz nur, was in beiden Fällen hilft.
-    const falle = f && (nahe(n, f.wert, 1e-6) || nahe(n, rund(f.wert, (feld.value.match(/[.,](\d+)/)?.[1] || "").length), 1e-6)); // liegt n nur zufällig in der Nähe, ist es keine
+    const falle = f && (nahe(n, f.wert, 1e-6) || nahe(n, rund(f.wert, (roh.match(/[.,](\d+)/)?.[1] || "").length), 1e-6)); // liegt n nur zufällig in der Nähe, ist es keine
     const rundung = !satz || !f ? satz : /zu grob/.test(satz) ? !falle ? satz : /Zwischenschritt/.test(f.text) ? "Fast. Rechne mit allen Stellen weiter und runde erst am Ende." : /rund|Stelle/i.test(f.text) ? f.text : "" : nahe(n, f.wert, 1e-6) && !/^(Fast|Das stimmt schon fast)\b/.test(f.text) ? "" : satz;
     if (rundung) { zeig(`<p>${rundung}</p>${hilfeText()}`, "hinweis runden"); return feld.select(); } // kein Fehlversuch
     versuche++;

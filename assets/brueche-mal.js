@@ -43,7 +43,7 @@ function mass(add, x1, x2, y, text, kl = "", farbe = TEXT, unter = true) { const
 /* ---------- Fragen ---------- */
 const frag = (ziel, o) => { aufgabe(ziel, { ...o, frage: br(o.frage), ok: br(o.ok || ""), hilfen: o.hilfen.map(br), sonst: br(o.sonst), fehler: (o.fehler || []).filter(f => Math.abs(f.wert - o.wert) > .06).map(f => ({ ...f, text: br(f.text) })) }); ziel.dataset.soll = o.wert;
   // Auch „3 1/3“ ist eine Zahl
-  ziel.querySelector("form").addEventListener("submit", () => { const f = ziel.querySelector("input"), m = f.value.match(/^\s*(\d+)\s+(\d+)\s*\/\s*([1-9]\d*)\s*$/); if (m && !f.readOnly) f.value = `${m[1] * m[3] + +m[2]}/${m[3]}`; }, true);
+  ziel.querySelector("form").addEventListener("submit", () => { const f = ziel.querySelector("input"), m = glattZahl(f.value).match(/^\s*(\d+)\s+(\d+)\s*\/\s*([1-9]\d*)\s*$/); if (m && !f.readOnly) f.value = `${m[1] * m[3] + +m[2]}/${m[3]}`; }, true);
   // Wer statt „8“ gleich „8/12“ eintippt, meint dasselbe
   if (o.von) ziel.querySelector("form").addEventListener("submit", () => { const f = ziel.querySelector("input"), m = f.value.match(/^\s*(\d+)\s*\/\s*(\d+)\s*$/); if (m && +m[2] === o.von && !f.readOnly) f.value = m[1]; }, true); };
 const wahl = (ziel, o) => { auswahl(ziel, { ...o, frage: br(o.frage), antworten: o.antworten.map(([t, s, r]) => [t, s, br(r)]) }); ziel.querySelectorAll(".auswahl button").forEach(b => { b.innerHTML = `<span>${br(b.textContent)}</span>`; }); };
@@ -66,7 +66,7 @@ function bruchfeld(ziel, { frage, z, n, gekuerzt = false, fehler = [], sonst, hi
   const weiter = () => { stufe = Math.min(stufe + 1, hilfen.length); if (stufe === hilfen.length) h.hidden = true; else h.lastChild.textContent = "Noch ein Schritt"; };
   h.onclick = () => { weiter(); zeig(hilfeText(), "hinweis"); };
   box.querySelector("form").onsubmit = e => {
-    e.preventDefault(); if (zu) return; const g = oben.value.match(/^\s*(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)\s*$/), h2 = oben.value.match(/^\s*(\d+)\s+(\d+)\s*$/), u2 = +unten.value;
+    e.preventDefault(); if (zu) return; const g = glattZahl(oben.value).match(/^\s*(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)\s*$/), h2 = oben.value.match(/^\s*(\d+)\s+(\d+)\s*$/), u2 = +unten.value;
     if (g) { oben.value = (+g[1] || 0) * g[3] + +g[2]; unten.value = g[3]; } else if (h2 && u2) oben.value = h2[1] * u2 + +h2[2]; // auch „3 1/3“ zählt
     const a = lies(oben.value), b = lies(unten.value), kommazahl = !unten.value.trim() && !isNaN(a) && (!Number.isInteger(a) || a * n === z);
     if (kommazahl && nahe(a, z / n, 6e-3) && gekuerzt) return zeig("<p>Als Kommazahl stimmt das. Gesucht ist hier der gekürzte Bruch.</p>", "hinweis");
@@ -299,7 +299,7 @@ function ueben() {
     if (art === "K") do { [a, b] = echt(3, 12); [c, d] = echt(3, 12); neu = `K ${a}/${b} ${c}/${d}`; } while (ggt(a, d) < 2 || ggt(c, b) < 2 || b * d > 110);
     if (art === "D" || art === "R") { do [c, d] = echt(3, 7); while (c < 2 || c > 4); t = zw(1, 3); w = c * t; neu = `D ${w} ${c}/${d}`; }
     if (art === "N") { w = zw(2, 5); neu = `N ${a}/${b} ${w}`; } if (art === "G") neu = `G ${w} ${c}/${d}`; if (art === "X") { [a, b] = echt(2, 4); g = zw(1, 3); neu = `X ${g}_${a}/${b} ${c}/${d}`; } if (art === "S") { do [c, d] = echt(3, 6); while (2 * c < d); w = wuerfel([6, 10, 12, 20]); neu = `S ${w} ${mal} ${c}/${d}`; }
-  } while (neu === zuletzt || VERGEBEN.includes(neu) || ((art === "M" || art === "T") && ((a === 1 && c === 1) || (art === "M" && (ggt(a, d) > 1 || ggt(b, c) > 1)))) || (art === "T" && a * d === b * c) || (art === "D" && w * d > 24) || (art === "R" && w * d / c > 15) || (art === "N" && a === 1 && w === 2) || (art === "G" && w * c > 30));
+  } while (neu === zuletzt || VERGEBEN.includes(neu) || ((art === "M" || art === "T") && ((a === 1 && c === 1) || (art === "M" && (ggt(a, d) > 1 || ggt(b, c) > 1)))) || (art === "T" && a * d === b * c) || (art === "D" && (w * d > (gefuehrt ? 30 : 24) || gefuehrt && (w === c || w + d === w * d / c))) || (art === "R" && w * d / c > 15) || (art === "N" && a === 1 && w === 2) || (art === "G" && w * c > 30));
   zuletzt = neu; let bild, geg, liste, auftrag, falsch = 0; delete ziel.dataset.nenner; delete ziel.dataset.soll; const Z = a * c, N = b * d;
   if (art === "M" || art === "K") { const k = art === "K", p = ggt(a, d), q = ggt(c, b), G = ggt(Z, N); auftrag = k ? "Erst kürzen, dann malnehmen" : "Bruch mal Bruch"; geg = `Rechne ${a}/${b} · ${c}/${d}.`;
     bild = k ? ok => einStrich("", [a, b, c, d], { svg, ...(ok ? { paare: 1, neu: [a / p, b / q, c / q, d / p], erg: [Z / G, N / G] } : {}) }) : ok => { svg.id = "s7"; teilVom("s7", [a, b], [c, d])(ok ? 9999 : null); };

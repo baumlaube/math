@@ -92,7 +92,7 @@ function felder(ziel, { frage, felder: fs, nach = "", ok, hilfen, dann, offen = 
   const passt = (n, f) => nahe(n, f.wert, f.tol ?? .006) || (f.auch !== undefined && nahe(n, f.auch, .006));
   box.querySelector("form").onsubmit = e => {
     e.preventDefault(); if (zu) return;
-    if (fs.length === 2 && !da[0] && !da[1] && !feld(1).value.trim()) { const t = feld(0).value.replace(/[a-zA-Z()\s]*\(|\)/g, "").split(/\s*(?:[|;/]|und)\s*/); if (t.length === 2 && t[1]) { feld(0).value = t[0]; feld(1).value = t[1]; } }
+    if (fs.length === 2 && !da[0] && !da[1] && !feld(1).value.trim()) { const t = feld(0).value.replace(/[a-zA-Z()\s]*\(|\)/g, "").split(/\s*(?:[|;]|und)\s*/); if (t.length === 2 && t[1]) { feld(0).value = t[0]; feld(1).value = t[1]; } }
     const voll = fs.map((f, i) => i).filter(i => !da[i] && feld(i).value.trim());
     if (!voll.length || voll.some(i => isNaN(lies(feld(i).value)))) return zeig("<p>Tipp bitte eine Zahl ein, zum Beispiel 7 oder 7,5.</p>", "hinweis");
     let falsch = null; const gut = [];
@@ -103,7 +103,9 @@ function felder(ziel, { frage, felder: fs, nach = "", ok, hilfen, dann, offen = 
     }
     const lob = gut.length ? `<strong>${zahl(fs[gut[0]].wert)} stimmt.</strong> ` : "";
     if (!falsch) { zeig(`<p>${lob}Jetzt fehlt noch das andere Feld.</p>`, "hinweis"); feld(da.indexOf(false)).focus({ preventScroll: true }); return; }
-    versuche++; const [i, n] = falsch, f = (fs[i].fehler || []).find(x => nahe(n, x.wert, x.tol ?? .02));
+    const [i, n] = falsch, f = naechsterFehler(fs[i].fehler || [], n, .02);
+    if (f?.frei) { zeig(`<p>${lob}${f.text}</p>`, "hinweis runden"); return feld(i).select(); } // mehrdeutig: kein Fehlversuch
+    versuche++;
     let t = `<p>${lob}${f ? f.text : typeof fs[i].sonst === "function" ? fs[i].sonst(n) : fs[i].sonst}</p>`;
     if (versuche >= 2) { mehr(); t += "<p><strong>Wir gehen es zusammen durch:</strong></p>" + hilfeText(); }
     zeig(t, "hinweis"); feld(i).focus({ preventScroll: true }); feld(i).select();
@@ -136,7 +138,7 @@ function kette(ziel, schritte) {
   los(0);
 }
 const ein = ({ wert, auch, gerundet, tol, fehler, sonst, einheit, vor, ...o }) => ({ ...o, felder: [{ wert, auch, gerundet, tol, fehler, sonst, einheit, vor }] });
-const sauber = (alle, ...l) => alle.filter((f, i) => Number.isFinite(f.wert) && !l.some(s => Math.abs(f.wert - s) < .006) && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < .006));
+const sauber = (alle, ...l) => alle.filter((f, i) => Number.isFinite(f.wert) && !l.some(s => Math.abs(f.wert - s) < .006) && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < 1e-6));
 
 /* ---------- Die Rinne an der Wand ----------
    Eine Platte der Wand ist 44 breit und hoch, x = 0 liegt bei 100, y = 0 am Boden. Die Rinne ist in der Mitte bei A(6|5) angeschraubt und reicht dann von (0|8) bis B(12|2).
@@ -243,8 +245,8 @@ kette($("a-steig1"), [
 
 const S2 = { x: [0, 8], y: [0, 30], sy: 5, zy: 62, punkte: [[2, 5, "A(2|5)"], [6, 25, "B(6|25)"]], titel: "Gerade durch A(2|5) und B(6|25). Gestrichelte Linien führen von den Punkten zu den Achsen." }, s2 = (tx, ty, o = {}) => koord($("s2"), { ...S2, geraden: [{ m: 5, t: -5 }], lote: [[2, 5], [6, 25]], drei: { a: [2, 5], b: [6, 25], tx, ty }, ...o });
 kette($("a-steig2"), [
-  ein({ frage: "Wie groß ist der Unterschied in y? Das ist die lila Strecke.", bild: () => s2("", "?"), wert: 20, auch: 5, gerundet: "5 ist schon die Steigung m. Hier ist der Schritt dahin:", ok: "y von B minus y von A: 25 − 5 = 20.", fehler: [{ wert: 30, text: "Du hast zusammengezählt. Für einen Unterschied rechnest du minus." }, { wert: 25, text: "25 ist das y von B. A liegt aber schon bei y = 5." }, { wert: 4, text: "4 Kästchen hoch ist die Strecke. Aber ein Kästchen ist hier 5 hoch. Rechne mit den Koordinaten." }], sonst: "Von welchem y bis zu welchem y geht die lila Strecke?", hilfen: ["y ist die zweite Zahl. A hat y = 5, B hat y = 25.", "25 − 5 = 20."] }),
-  ein({ frage: "Wie groß ist der Unterschied in x? Das ist die schwarze Strecke.", bild: () => s2("?", "20"), wert: 4, auch: 5, gerundet: "5 ist schon die Steigung m. Hier ist der Schritt dahin:", ok: "x von B minus x von A: 6 − 2 = 4.", fehler: [{ wert: 8, text: "Du hast zusammengezählt. Für einen Unterschied rechnest du minus." }, { wert: 6, text: "6 ist das x von B. A liegt aber schon bei x = 2." }], sonst: "Von welchem x bis zu welchem x geht die schwarze Strecke?", hilfen: ["x ist die erste Zahl. A hat x = 2, B hat x = 6.", "6 − 2 = 4."] }),
+  ein({ frage: "Wie groß ist der Unterschied in y? Das ist die lila Strecke.", bild: () => s2("", "?"), wert: 20, ok: "y von B minus y von A: 25 − 5 = 20.", fehler: [{ wert: 5, frei: true, text: "5 ist das y von A und auch schon die Steigung m. Gefragt ist hier erst: Wie weit geht es von A nach B nach oben?" }, { wert: 30, text: "Du hast zusammengezählt. Für einen Unterschied rechnest du minus." }, { wert: 25, text: "25 ist das y von B. A liegt aber schon bei y = 5." }, { wert: 4, text: "4 Kästchen hoch ist die Strecke. Aber ein Kästchen ist hier 5 hoch. Rechne mit den Koordinaten." }], sonst: "Von welchem y bis zu welchem y geht die lila Strecke?", hilfen: ["y ist die zweite Zahl. A hat y = 5, B hat y = 25.", "25 − 5 = 20."] }),
+  ein({ frage: "Wie groß ist der Unterschied in x? Das ist die schwarze Strecke.", bild: () => s2("?", "20"), wert: 4, ok: "x von B minus x von A: 6 − 2 = 4.", fehler: [{ wert: 5, frei: true, text: "5 ist schon die Steigung m. Gefragt ist hier erst: Wie weit geht es von A nach B nach rechts?" }, { wert: 8, text: "Du hast zusammengezählt. Für einen Unterschied rechnest du minus." }, { wert: 6, text: "6 ist das x von B. A liegt aber schon bei x = 2." }], sonst: "Von welchem x bis zu welchem x geht die schwarze Strecke?", hilfen: ["x ist die erste Zahl. A hat x = 2, B hat x = 6.", "6 − 2 = 4."] }),
   ein({ frage: "Wie groß ist die Steigung m?", bild: () => s2("4", "20"), vor: "m =", wert: 5, ok: `m = ${bruch("25 − 5", "6 − 2")} = ${bruch(20, 4)} = 5. Der Bruchstrich heißt „geteilt durch“. Du teilst den Unterschied in y durch den Unterschied in x. Oben und unten steht zuerst B, dann A.`, fehler: [{ wert: .2, text: "Du hast 4 : 20 gerechnet, also andersherum. Der Unterschied in y wird geteilt." }, { wert: 80, text: "Nicht mal, sondern geteilt." }, { wert: 16, text: "Nicht minus, sondern geteilt." }], sonst: "Teile „nach oben“ durch „nach rechts“.", hilfen: ["20 nach oben verteilen sich auf 4 nach rechts.", "20 : 4 = 5."],
     dann: () => spiel($("s2"), 2600, t => { const a = weich(t, 300, 800), b = weich(t, 1200, 1000); s2(a === 1 ? "6 − 2 = 4" : "", b === 1 ? "25 − 5 = 20" : "", { drei: { a: [2, 5], b: [6, 25], tx: a === 1 ? "4" : "", ty: b === 1 ? "20" : "", u: [a, b] } }); }) })]);
 

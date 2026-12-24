@@ -87,7 +87,7 @@ function irrwege(art, { G, W, p, e = "€" }) {
       [W, `${W} sind nur ${p} %. Gesucht sind 100 %.`], [W * 100, `Du hast mal 100 gerechnet. ${W} sind aber ${p} %, nicht 1 %.`], [W / 100, `Du hast durch 100 geteilt. ${W} sind aber ${p} %, nicht 100 %.`], [100, "100 % ist das Ganze in Prozent. Wie viel ist das in " + wo + "?"], [p, `${p} ist die Prozentzahl.`]],
     rabatt: [[W, "Das ist der Rabatt. So viel fällt weg. Gefragt ist, was du noch bezahlst."], [G - p, `Du hast ${p} € abgezogen. Es sind aber ${p} %, nicht ${p} €.`], [G / p, `Du hast durch ${p} geteilt. Für 1 % rechnest du ${zahl(G)} : 100.`], [100 - p, `So viel Prozent bezahlst du noch. Wie viel Euro sind das?`], [p, `${p} ist die Prozentzahl. Gesucht sind Euro.`], [G + W, "Du hast den Rabatt dazugezählt. Er fällt aber weg."], [G / 100, "So viel ist 1 %."]]
   }[art];
-  return alle.filter(([w], i) => Math.abs(w - soll) > .03 && !alle.slice(0, i).some(([v]) => Math.abs(v - w) < .025)).map(([wert, text]) => ({ wert, text, tol: .011 }));
+  return alle.filter(([w], i) => Math.abs(w - soll) > .03 && !alle.slice(0, i).some(([v]) => Math.abs(v - w) < 1e-6)).map(([wert, text]) => ({ wert, text, tol: .011 }));
 }
 
 /* ---------- Das Bad: Beide Wannen haben dieselbe Form (200 l und 10 l, jede Kante geteilt durch 2,714). Die Wände sind gerade, darum ist die Wasserhöhe selbst ein Balken ---------- */

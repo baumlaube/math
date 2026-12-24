@@ -51,7 +51,7 @@ const spaet = (e, t, ab) => { e.setAttribute("opacity", weich(t, ab, 400)); retu
 
 /* ---------- Aufgaben ---------- */
 const frag = (ziel, o) => { const tol = o.tol ?? .01, l = o.fehler || []; aufgabe(ziel, { ...o, tol, frage: fest(o.frage), ok: fest(o.ok || ""), hilfen: o.hilfen.map(fest), sonst: typeof o.sonst === "function" ? n => fest(o.sonst(n)) : fest(o.sonst),
-  fehler: l.filter((f, i) => Math.abs(f.wert - o.wert) > 2 * tol && !l.slice(0, i).some(g => Math.abs(g.wert - f.wert) < 2 * tol)).map(f => ({ ...f, text: fest(f.text) })) }); };
+  fehler: l.filter((f, i) => Math.abs(f.wert - o.wert) > 2 * tol && !l.slice(0, i).some(g => Math.abs(g.wert - f.wert) < 1e-6)).map(f => ({ ...f, text: fest(f.text) })) }); };
 /* Aufgabe in Schritten. Wer gleich das Endergebnis eintippt, ist fertig. nach: was nach einem Zwischenschritt passiert */
 function schritte(ziel, liste, i = 0) {
   const s = liste[i], ende = liste[liste.length - 1], frage = liste.length > 1 ? `Schritt ${i + 1} von ${liste.length}: ${s.frage}` : s.frage; ziel.dataset.soll = s.wert;

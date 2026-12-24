@@ -20,7 +20,7 @@ festIn(document.querySelector("main"));
 /* ---------- Terme lesen: a·x² + b·x + c ----------
    Gibt { k: [c, b, a], roh } zurück. roh: Es stimmt vielleicht schon, ist aber noch nicht fertig zusammengefasst. null: nicht lesbar. */
 function liesTerm(text) {
-  let s = text.toLowerCase().split("=").pop().replace(/\s/g, "").replace(/[−–—]/g, "-").replace(/[·*×∙•]/g, "*").replace(/²/g, "^2").replace(/,/g, ".").replace(/[cd]?m(\^2|2)?$/, "").replace(/(\d)½/g, "$1.5").replace(/½/g, "0.5").replace(/:/g, "/");
+  let s = gemischtAlsKomma(text).toLowerCase().split("=").pop().replace(/\s/g, "").replace(/[−–—]/g, "-").replace(/[·*×∙•]/g, "*").replace(/²/g, "^2").replace(/,/g, ".").replace(/[cd]?m(\^2|2)?$/, "").replace(/(\d)½/g, "$1.5").replace(/½/g, "0.5").replace(/:/g, "/");
   if (!s || !/^[-+*/^().\dx]+$/.test(s) || /x\d/.test(s)) return null;
   let i = 0, roh = /[()]/.test(s) || /[-+][-+]/.test(s), kaputt = false;
   const plus = (a, b, v = 1) => [0, 1, 2].map(n => a[n] + v * b[n]), art = k => k.filter(v => v).length;

@@ -330,7 +330,7 @@ function irrwege(art, a) {
     ac: [{ wert: zc, text: `${z(zc)} ist die ganze Strecke von Z bis C. Gesucht ist nur das Stück von A bis C.` },
       { wert: za / k, text: "Du hast geteilt. Von ZA zu ZC wird es aber größer." }]
   }[art];
-  return alle.filter((f, i) => !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < .11));
+  return alle.filter((f, i) => !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < 1e-6));
 }
 const PLAN = [["x", "leicht"], ["y", "leicht", "gleich"], ["x", "leicht", "dreh"], ["y", "mittel", "dreh"], ["ab", "mittel", "dreh"], ["ac", "mittel", "dreh"]];
 let richtig = 0, nr = 0, fig = null;

@@ -32,73 +32,24 @@ function quadrat(svg, { fl = "", s = "", n = 0, g = 270, x = 360 - g / 2, zaun =
   return { add, x, y, g, feld: e, text: f, mass: m };
 }
 
-/* ---------- Der Garten schräg von oben (Film und Schluss) ---------- */
+/* ---------- Der Garten schräg von oben (Schluss) ---------- */
 const TIEF = Y => 1 / (1 + .0337 * Y), ORT = (X, Y) => [360 + (X - 6.25) * 43.2 * TIEF(Y), -404 + 844 * TIEF(Y)];
-/* s = Seite vom Quadrat, ab = linke vordere Ecke, bahnen: wie viele Bahnen (je 1 m breit) schon liegen, seil: wie weit das Seil gespannt ist (0 bis 1) */
-function garten(svg, { s = 12.5, ab = [0, 0], bahnen = 0, seil = 1, text = "", ganz = false }) {
+/* s = Seite vom Quadrat, ab = linke vordere Ecke, seil: wie weit das Seil gespannt ist (0 bis 1) */
+function garten(svg, { s = 12.5, ab = [0, 0], seil = 1, ganz = false }) {
   const add = leeren(svg, 490), P = (x, y) => ORT(x + ab[0], y + ab[1]);
   add(rechteck(0, 0, 720, 150, { fill: "#cdeafc" })); add(el("circle", { cx: 560, cy: 50, r: 26, fill: "#ffd23f" }));
   for (let i = 0; i < 13; i++) add(el("ellipse", { cx: i * 60, cy: 142, rx: 44, ry: 34 + (i * 7) % 11, fill: i % 2 ? "#3f8a48" : "#4a9852" }));
   add(rechteck(0, 150, 720, 340, { fill: MATSCH }));
   for (const [x, y, r] of [[60, 190, 30], [660, 215, 38], [40, 330, 34], [690, 380, 30], [300, 215, 36], [480, 260, 44], [220, 280, 40], [400, 330, 34]]) add(el("ellipse", { cx: x, cy: y, rx: r, ry: r * .25, fill: MATSCH2 }));
   if (ganz) { add(el("polygon", { points: punkte([P(0, 0), P(s, 0), P(s, s), P(0, s)]), fill: GRAS })); for (let i = 1; i < s; i++) add(linie(P(0, i), P(s, i), { stroke: GRAS2, "stroke-width": 2 })); }
-  let rolle = null;
-  for (let i = 0; i < bahnen; i++) {
-    const u = Math.min(1, bahnen - i), hin = i % 2 === 0, a = hin ? 0 : s, b = hin ? s * u : s * (1 - u);
-    add(el("polygon", { points: punkte([P(a, i), P(b, i), P(b, i + 1), P(a, i + 1)]), fill: GRAS, stroke: GRAS2, "stroke-width": 2 }));
-    if (u < 1) rolle = { x: b, i, r: 6 + 11 * (1 - u), hin };
-  }
-  if (rolle) { const r = rolle.r, p = P(rolle.x, rolle.i), q = P(rolle.x, rolle.i + 1); add(linie([p[0], p[1] - r], [q[0], q[1] - r], { stroke: GRAS2, "stroke-width": 2 * r })); add(el("circle", { cx: p[0], cy: p[1] - r, r, fill: MATSCH2, stroke: GRAS2, "stroke-width": 4 })); }
   const E = [P(0, 0), P(s, 0), P(s, s), P(0, s)];
   if (seil) for (let i = 0; i < 4; i++) { const u = Math.min(1, Math.max(0, seil * 4 - i)); if (u) add(linie(E[i], misch(E[i], E[(i + 1) % 4], u), { stroke: "#fff6c9", "stroke-width": 4 })); add(linie(E[i], [E[i][0], E[i][1] - 20], { stroke: "#f7c600", "stroke-width": 7 })); }
-  if (text) { add(imBild([360, E[0][1] + 28], text)); const l = P(0, s / 2); add(imBild([l[0] - 12, l[1]], text, "end")); }
   return P;
 }
 function figur(svg, wie = "steht") { const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(wie); svg.append(g); return g; }
 /* Professor an die Stelle p stellen. blick: 1 = nach links, -1 = nach rechts, tiefer = so weit ist er eingesunken */
 const stelle = (g, p, gr, blick = 1, tiefer = 0) => g.setAttribute("transform", `translate(${p[0]} ${p[1] + tiefer}) scale(${gr * blick} ${gr})`);
-/* ---------- Denkblase im Film: erst die Mathefrage, dann sein Denkfehler ---------- */
-/* Die Blase ist auch im Dunkelmodus weiß, darum stehen hier feste Farben. bild(g) zeichnet den Inhalt in die Gruppe g */
-const denkText = (g, x, y, t, px = 60, f = "#24221f") => { const e = schrift([x, y], t); e.style.cssText = `font-size:${px}px;font-weight:700;fill:${f};stroke:none`; g.append(e); };
-const denkBlase = (svg, kasten, bild) => { const g = gedankenblase(e => svg.append(e), kasten); bild(g); return g; };
-const denkBlende = (g, von, nach) => g.animate([{ opacity: von }, { opacity: nach }], { duration: von < nach ? 300 : 200, fill: "both" }).finished;
-async function denkAblauf(svg, alt, kasten, frage, irrtum) {
-  for (const [bild, ms] of [[frage, 2800], [irrtum, 1700]]) { const g = denkBlase(svg, kasten, bild); await denkBlende(g, 0, 1); await warte(ms); if (alt()) return; await denkBlende(g, 1, 0); g.remove(); }
-}
-const R_KASTEN = { x: 124, y: -76, b: 486, h: 206 }, seiteVon50 = g => { // Mathefrage: 50 m² als Quadrat. Wie lang ist eine Seite?
-  g.append(rechteck(218, -46, 142, 142, { fill: GRAS, stroke: "#24221f", "stroke-width": 5 })); denkText(g, 289, 26, "50 m²", 40);
-  const m = { stroke: "#8a1660", "stroke-width": 5 }; g.append(linie([384, -44], [384, 94], m), linie([373, -44], [395, -44], m), linie([373, 94], [395, 94], m)); denkText(g, 430, 27, "?", 84, "#8a1660"); denkText(g, 484, 32, "m", 52, "#8a1660"); };
-const durchVier = g => { // sein Denkfehler: Ein Quadrat hat 4 Seiten, also teilt er die Fläche durch 4
-  g.append(rechteck(212, -16, 84, 84, { fill: GRAS, stroke: "#8a1660", "stroke-width": 8 })); [[254, -37], [318, 26], [254, 90], [190, 26]].forEach(([x, y], i) => denkText(g, x, y, i + 1, 30, "#8a1660"));
-  denkText(g, 446, 2, "50 : 4", 54); denkText(g, 446, 60, "= 12,5 m", 46, "#b84a00"); };
-const nurSeite = g => { const m = { stroke: "#8a1660", "stroke-width": 6 }; g.append(rechteck(230, -40, 128, 128, { fill: GRAS, stroke: "#24221f", "stroke-width": 5 }), linie([388, -38], [388, 86], m), linie([376, -38], [400, -38], m), linie([376, 86], [400, 86], m)); denkText(g, 440, 24, "?", 92, "#8a1660"); denkText(g, 500, 32, "m", 56, "#8a1660"); }; // Schluss: nur noch die Frage
-const rasenWeg = svg => { const e = imBild([360, 392], "50 m² sind weg"); e.style.fontSize = "44px"; svg.append(e); };
-async function szeneRasen(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; };
-  blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen hat 50 Quadratmeter Rasen und fragt sich: Wie lang ist eine Seite vom Quadrat? Er rechnet 50 geteilt durch 4 gleich 12,5. Er spannt ein Seil um ein großes Quadrat im Matsch. Er rollt vier Bahnen Rasen aus, dann ist der Rasen zu Ende. Mehr als die Hälfte bleibt Matsch. Er geht einen Schritt weiter und sinkt bis zu den Knien ein. Auf dem Rasen steht: 50 Quadratmeter sind weg. In der Denkblase steht: Wie viel Meter?"><defs></defs><svg></svg><g></g></svg>';
-  const svg = ziel.firstChild, hinten = svg.children[1], vorn = svg.lastChild; svg.setAttribute("viewBox", "0 -82 720 572"); svg.style.background = "#cdeafc"; hinten.setAttribute("width", 720); hinten.setAttribute("height", 490);
-  const p = figur(vorn), q = s => p.querySelector(s), gr = Y => .62 * TIEF(Y), M = "12,5 m";
-  const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  const sinkt = u => { const o = ORT(5.2, 5.6); svg.firstChild.innerHTML = `<clipPath id="matschkante"><rect width="720" height="${o[1] + 3}"/></clipPath>`; vorn.setAttribute("clip-path", "url(#matschkante)"); stelle(p, o, gr(5.6), 1, 24 * u); };
-  const frage = () => denkBlase(svg, { ...R_KASTEN, kopf: [330, 218] }, nurSeite);
-  if (ruhig) { garten(hinten, { bahnen: 4, text: M }); profHaltung(p, "verlegen"); sinkt(1); rasenWeg(hinten); frage(); sag("„Der Rasen ist alle. Der Matsch nicht.“"); return fertig(); }
-  garten(hinten, { seil: 0 }); stelle(p, ORT(1.2, .3), gr(0), -1);
-  await warte(700); if (alt()) return;
-  await denkAblauf(svg, alt, { ...R_KASTEN, kopf: [176, 318] }, seiteVon50, durchVier); if (alt()) return;
-  sag("„12,5 m auf jeder Seite!“");
-  await zeit(1000, u => garten(hinten, { seil: u })); if (alt()) return;
-  garten(hinten, { text: M }); await warte(500); if (alt()) return; blase.hidden = true;
-  for (let i = 0; i < 4; i++) {
-    const hin = i % 2 === 0; if (!i) profHaltung(p, ["steht", { arm: [66, 74], arm2: [48, 66] }]); laufen(q, 620);
-    await zeit(620, u => { garten(hinten, { bahnen: i + Math.max(u, .001), text: M }); const x = 12.5 * (hin ? u : 1 - u) + (hin ? -1 : 1); stelle(p, ORT(Math.min(11.7, Math.max(.8, x)), i + .4), gr(i), hin ? -1 : 1); }); if (alt()) return;
-  }
-  profHaltung(p, "steht"); sag("„Der Rasen ist alle?“"); laufen(q, 700);
-  await zeit(700, u => stelle(p, misch(ORT(.8, 3.4), ORT(5.2, 5.6), u), gr(3 + 2.6 * u), -1)); if (alt()) return;
-  await warte(200); if (alt()) return;
-  profHaltung(p, "erschrickt"); await zeit(700, u => sinkt(u * u)); if (alt()) return;
-  profHaltung(p, "verlegen"); sag("„Der Rasen ist alle. Der Matsch nicht.“"); rasenWeg(hinten); await warte(900); if (alt()) return; await denkBlende(frage(), 0, 1); await warte(1700); if (!alt()) fertig();
-}
+const FILMTEXT = "Professor Daumen steht im Matsch neben einer Rolle Rasen, 50 Quadratmeter groß und 1 Meter breit. Er fragt sich: Wie lang ist eine Seite, wenn der Rasen ein Quadrat wird? Er zählt vier Seiten und rechnet 50 geteilt durch 4 gleich 12,5 Meter. Er legt vier Streifen, je 12,5 Meter lang und 1 Meter breit. Sie bedecken nur den Rand. In der Mitte ist Matsch. Dort sitzt er zufrieden im Liegestuhl, trinkt Saft und sinkt bis zur Brust ein. 50 geteilt durch 4 ist durchgestrichen. Am Schluss fragt er: Wie lang ist eine Seite, wenn das ganze Quadrat Rasen ist?";
 function szeneFertig() {
   const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Das Quadrat ist kleiner und ganz mit Rasen bedeckt. Professor Daumen steht daneben, an einem Fuß hat er nur eine Socke. Unter dem Rasen ist eine Beule, eine Schuhspitze schaut heraus." })), ab = [2.6, 1.6], s = Math.sqrt(50);
   const P = garten(svg, { s, ab, ganz: true }), v = P(s / 2, 0), b = P(5.2, .35);
@@ -127,7 +78,7 @@ $("seite").oninput = () => {
   if (genau) fertigMit($("rasen-1"));
 };
 $("seite").oninput();
-beimZeigen["rasen-1"] = einmal(filmBuehne($("rasen-1"), szeneRasen));
+beimZeigen["rasen-1"] = einmal(filmBuehne($("rasen-1"), szeneFilm("wurzeln-1", FILMTEXT)));
 
 /* Zaun außen herum oder Rasen innen. lauf: 0 bis 1, so weit ist die rote Linie herumgelaufen */
 function zaunRasen(svg, lauf = 0) {

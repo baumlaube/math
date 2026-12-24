@@ -54,7 +54,7 @@ function felder(ziel, { frage, felder: vorgabe, nach = "", zeilen = false, menge
     }
     const lob = gut.length ? `<strong>${mi(fs[gut[0]].wert)} stimmt.</strong> ` : "";
     if (!falsch) { const i = da.indexOf(false); zeig(`<p>${lob}${menge ? "Es gibt noch eine zweite Zahl. Rechne auch mit dem anderen Zeichen von ±." : "Jetzt fehlt noch das andere Feld."}</p>`, "hinweis"); feld(i).focus({ preventScroll: true }); return; }
-    versuche++; const [i, n] = falsch, doppelt = menge && da[1 - i] && passt(n, 1 - i), f = (fs[i].fehler || []).find(x => nahe(n, x.wert, x.tol ?? .02));
+    versuche++; const [i, n] = falsch, doppelt = menge && da[1 - i] && passt(n, 1 - i), f = naechsterFehler(fs[i].fehler || [], n, .02);
     let t = `<p>${lob}${doppelt ? `${mi(n)} hast du schon. Es fehlt die andere Zahl.` : f ? f.text : typeof fs[i].sonst === "function" ? fs[i].sonst(n) : fs[i].sonst}</p>`;
     if (versuche >= 2) { mehr(); t += "<p><strong>Wir gehen es zusammen durch:</strong></p>" + hilfeText(); }
     zeig(t, "hinweis"); feld(i).focus({ preventScroll: true }); feld(i).select();
@@ -89,7 +89,7 @@ function kette(ziel, schritte, bild) {
 const einFeld = ({ wert, fehler, sonst, einheit, vor, ...o }) => ({ ...o, felder: [{ wert, fehler, sonst, einheit, vor }] });
 const punktFeld = ({ n, x, y, fx = [], fy = [], sx, sy, ...o }) => ({ ...o, nach: ")", felder: [{ vor: n + "(", wert: x, fehler: fx, sonst: sx, name: n + ", erste Zahl" }, { vor: "|", wert: y, fehler: fy, sonst: sy, name: n + ", zweite Zahl" }] });
 /* Ein erkannter Irrweg gilt nur, wenn er nicht zufällig richtig ist oder dieselbe Zahl hat wie ein früherer */
-const sauber = (alle, ...l) => alle.filter((f, i) => Number.isFinite(f.wert) && !l.some(s => Math.abs(f.wert - s) < .03) && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < .03));
+const sauber = (alle, ...l) => alle.filter((f, i) => Number.isFinite(f.wert) && !l.some(s => Math.abs(f.wert - s) < .03) && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < 1e-6));
 
 /* ---------- Bausteine für die Rechenschritte ax² + bx + c = 0 ---------- */
 const diskr = (a, b, c) => b * b - 4 * a * c, wurzeln = (a, b, c) => { const w = Math.sqrt(diskr(a, b, c)); return [(-b + w) / 2 / a, (-b - w) / 2 / a]; };

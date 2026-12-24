@@ -38,7 +38,7 @@ function felder(ziel, { frage, felder: fs, nach = "", zeilen = false, ok, hilfen
   m.onclick = () => { if (zu) return; const f = feld(zuletzt) || box.querySelector("input"); f.value = /^\s*[−–-]/.test(f.value) ? f.value.replace(/^\s*[−–-]\s*/, "") : "−" + f.value; f.focus({ preventScroll: true }); f.setSelectionRange(f.value.length, f.value.length); };
   box.querySelector("form").onsubmit = e => {
     e.preventDefault(); if (zu) return;
-    if (fs.length === 2 && !da[0] && !da[1] && !feld(1).value.trim()) { const t = feld(0).value.replace(/[sS()\s]/g, "").split(/[|;]/); if (t.length === 2 && t[1]) { feld(0).value = t[0]; feld(1).value = t[1]; } }
+    if (fs.length === 2 && !da[0] && !da[1] && !feld(1).value.trim()) { const t = feld(0).value.replace(/[sS()]/g, "").split(/[|;]/); if (t.length === 2 && t[1]) { feld(0).value = t[0]; feld(1).value = t[1]; } }
     const voll = fs.map((f, i) => i).filter(i => !da[i] && feld(i).value.trim());
     if (!voll.length || voll.some(i => isNaN(lies(feld(i).value)))) return zeig(`<p>Tipp bitte ${fs.length > 1 && !da.some(Boolean) ? "in jedes Feld eine Zahl" : "eine Zahl"} ein, zum Beispiel 7 oder −7.</p>`, "hinweis");
     let falsch = null, gut = [];
@@ -49,7 +49,7 @@ function felder(ziel, { frage, felder: fs, nach = "", zeilen = false, ok, hilfen
     }
     const lob = gut.length ? `<strong>${mi(fs[gut[0]].wert)} stimmt.</strong> ` : "";
     if (!falsch) { const i = da.indexOf(false); zeig(`<p>${lob}Jetzt fehlt noch das andere Feld.</p>`, "hinweis"); feld(i).focus({ preventScroll: true }); return; }
-    versuche++; const [i, n] = falsch, f = (fs[i].fehler || []).find(x => nahe(n, x.wert, x.tol ?? .02));
+    versuche++; const [i, n] = falsch, f = naechsterFehler(fs[i].fehler || [], n, .02);
     let t = `<p>${lob}${f ? f.text : typeof fs[i].sonst === "function" ? fs[i].sonst(n) : fs[i].sonst}</p>`;
     if (versuche >= 2) { mehr(); t += "<p><strong>Wir gehen es zusammen durch:</strong></p>" + hilfeText(); }
     zeig(t, "hinweis"); feld(i).focus({ preventScroll: true }); feld(i).select();
@@ -445,7 +445,7 @@ const PLAN = ["plus", "minus", "rueck", "faktor", "mitte", "ball", "faktor"];
 const zwischen = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), ohne0 = (a, b) => { let n; do n = zwischen(a, b); while (!n); return n; };
 let richtig = 0, nr = 0, fig = null;
 /* Ein erkannter Irrweg gilt nur, wenn er nicht zufällig die Lösung ist oder dieselbe Zahl hat wie ein früherer */
-const sauber = (alle, l) => alle.filter((f, i) => Math.abs(f.wert - l) > .01 && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < .01));
+const sauber = (alle, l) => alle.filter((f, i) => Math.abs(f.wert - l) > .01 && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < 1e-6));
 /* Karte mit großen Zeilen, [Text, Farbklasse] */
 function karte(svg, zeilen) { const add = leeren(svg, 40 + zeilen.length * 74); add(rechteck(20, 10, 680, 20 + zeilen.length * 74, { rx: 16, fill: "var(--papier)", stroke: LE, "stroke-width": 4 })); zeilen.forEach(([t, k = ""], i) => add(gross(schrift([360, 58 + i * 74], t, k), Math.min(50, 1150 / t.length)))); }
 const sicht = (a, d, e) => ({ x: [Math.min(-1, d - 3), Math.max(1, d + 3)], y: a > 0 ? [Math.min(-1, e - 1), Math.max(1, e + 5)] : [Math.min(-1, e - 5), Math.max(1, e + 1)], ux: 58, rechts: d < 0, oben: e < 0 });

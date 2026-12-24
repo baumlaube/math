@@ -102,7 +102,7 @@ function eingabe(ziel, t) {
     const tol = t.tol ?? .006, ok = n.map((v, i) => nahe(v, soll[i], tol));
     if (ok.every(Boolean)) { f.forEach(i => { i.readOnly = true; }); return o.gut(t.ok); }
     if (t.sprung?.(n, t.art)) return;
-    const treffer = (t.fehler || []).find(z => n.every((v, i) => z[i] === null || nahe(v, z[i], tol)));
+    const treffer = naechsterFehler(t.fehler || [], n, tol, tol);
     let s = treffer?.at(-1);
     if (!s && zwei && soll[0] !== soll[1] && nahe(n[0], soll[1], tol) && nahe(n[1], soll[0], tol)) s = t.art === "spalte" ? "Du hast die beiden Zahlen vertauscht. Oben steht x, also rechts oder links. Unten steht y, also oben oder unten." : "Du hast die beiden Zahlen vertauscht. Zuerst kommt x, dann y.";
     if (!s && zwei && ok.some(Boolean)) { const i = ok[0] ? 1 : 0; s = `Die ${namen[1 - i]} Zahl stimmt. ` + (t.einzeln?.[i] || (nahe(n[i], -soll[i], tol) ? `Prüf bei der ${namen[i]}n Zahl das Vorzeichen.` : `Rechne die ${namen[i]} Zahl noch einmal.`)); }

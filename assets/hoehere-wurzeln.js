@@ -156,7 +156,7 @@ function reihe(ziel, schritte, wie = "Schritt") {
   los();
 }
 /* Irrwege, die zu nah am richtigen Wert oder doppelt sind, fallen weg */
-const sieb = (alle, soll, tol) => alle.filter(([w], i) => isFinite(w) && Math.abs(w - soll) > 2 * tol && !alle.slice(0, i).some(([v]) => Math.abs(v - w) <= tol)).map(([wert, text, t]) => ({ wert, text, tol: t ?? tol }));
+const sieb = (alle, soll, tol) => alle.filter(([w], i) => isFinite(w) && Math.abs(w - soll) > 2 * tol && !alle.slice(0, i).some(([v]) => Math.abs(v - w) < 1e-6)).map(([wert, text, t]) => ({ wert, text, tol: t ?? tol }));
 const malkette = (b, n) => bis(n).map(() => b < 0 ? `(${z(b)})` : z(b)).join(" · ");
 /* Probe mit der eingetippten Zahl */
 const probe = (n, a) => e => Math.abs(e) > 1e4 ? "Das ist viel zu viel. Mach die Probe: Nimm deine Zahl so oft mal sich selbst, wie die Hochzahl sagt." : `Mach die Probe: ${malkette(rund(e, 3), n)} ${Number.isInteger(e) ? "=" : "≈"} ${z(rund(rund(e, 3) ** n, 3))}. Es sollen ${z(a)} sein.`;

@@ -94,7 +94,7 @@ function punktfrage(ziel, { frage, soll, irrweg, ok, hilfen, dann }) {
   form.onsubmit = e => { p = f.map(i => lies(i.value)); code.value = p.some(isNaN) ? "" : p.every((v, i) => nahe(v, soll[i], .001)) ? "1" : "0"; pruef(e); if (p.some(isNaN)) ziel.querySelector(".antwort").innerHTML = "<p>Tipp in beide Felder eine Zahl ein.</p>"; };
 }
 /* Irrwege, die zu nah am richtigen Wert oder doppelt sind, fallen weg */
-const sieb = (alle, soll, tol) => alle.filter(([w], i) => isFinite(w) && Math.abs(w - soll) > 2 * tol && !alle.slice(0, i).some(([v]) => Math.abs(v - w) <= tol)).map(([wert, text, t]) => ({ wert, text, tol: t ?? tol }));
+const sieb = (alle, soll, tol) => alle.filter(([w], i) => isFinite(w) && Math.abs(w - soll) > 2 * tol && !alle.slice(0, i).some(([v]) => Math.abs(v - w) < 1e-6)).map(([wert, text, t]) => ({ wert, text, tol: t ?? tol }));
 
 /* ---------- 1 Film: Mit dem Gummiband über das Eis. Kerbe x, danach rutscht der Schlitten x · x Meter. Die Suppe steht bei 9 m. Er zieht auf Kerbe 9 und rutscht 81 m. Maßstab auf dem Eis: 1 m = 42. ---------- */
 const FB = "#1259a8", FW = "#b84a00", FL = "#8a1660", FT = "#24221f", RINDE = "#3b2c21", EIS = 352, PFOSTEN = 290, METER = 42, KERBE = 22, SUPPE = 9;

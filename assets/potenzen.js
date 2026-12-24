@@ -313,7 +313,7 @@ const PLAN = ["wert", "rueck", "mal"], ARTEN = ["wert", "rueck", "mal", "geteilt
 const WERTE = [[2, 3], [2, 4], [2, 5], [2, 6], [3, 3], [3, 4], [4, 3], [5, 3], [6, 3], [10, 3], [10, 4]];
 let richtig = 0, nr = 0, fig = {};
 const zwischen = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), aus = (a, n) => Array(n).fill(a).join(" · "), Z = n => zahl(n, 4);
-const pot = (a, n) => `${a}^{${n}}`, sauber = (alle, l) => alle.filter((f, i) => Math.abs(f[0] - l) > .002 && !alle.slice(0, i).some(g => Math.abs(g[0] - f[0]) < .002)).map(([wert, text]) => ({ wert, text, tol: .001 }));
+const pot = (a, n) => `${a}^{${n}}`, sauber = (alle, l) => alle.filter((f, i) => Math.abs(f[0] - l) > .002 && !alle.slice(0, i).some(g => Math.abs(g[0] - f[0]) < 1e-6)).map(([wert, text]) => ({ wert, text, tol: .001 }));
 /* q: Bild und Frage mit „?“, l: Lösung, wie: so steht die Rechnung nach der Antwort darunter */
 function neueAufgabe(art) {
   if (art === "wert") { const [a, n] = wuerfel(WERTE), l = a ** n; return { l, q: `${pot(a, n)} = ?`, frage: `Wie viel ist ${pot(a, n)}?`, wie: aus(a, n), ok: `${pot(a, n)} = ${aus(a, n)} = ${l}.`, sonst: `Schreib die Potenz aus: Wie oft steht die ${a} da?`,

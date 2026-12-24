@@ -132,7 +132,7 @@ function irrwege(art, { za, zb, ab, zc, k, cd, ac }) {
     zc: [{ wert: za / k, text: kl }, { wert: za + cd - ab, text: plus }, { wert: za * k + za, text: "Das ist die ganze Linie von A bis C. Gesucht ist nur das Stück ab Z." }, { wert: za * k - za, text: "Hier musst du nichts abziehen. ZC beginnt schon bei Z." }],
     g: [{ wert: ab * ac / za, text: ganz }, { wert: ab + zc - za, text: plus }, { wert: ab + ac - za, text: plus }, { wert: ab / k, text: kl }, { wert: ab * (ac + za) / za, text: "ZA steckt schon in AC. Zieh es ab, statt es dazuzuzählen." }]
   }[art];
-  return alle.filter((f, i) => !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < .11));
+  return alle.filter((f, i) => !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < 1e-6));
 }
 function neueZahlen(art, leicht) {
   for (;;) {

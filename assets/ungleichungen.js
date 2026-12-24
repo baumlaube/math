@@ -92,7 +92,7 @@ const wahr = (a, z, b) => z === "<" ? a < b : z === ">" ? a > b : z === "≤" ? 
 const WORT = { "<": "kleiner als", ">": "größer als", "≤": "kleiner oder gleich", "≥": "größer oder gleich" };
 /* „x ≥ −4“, „-4<=x“, „x>=-4“ → { z, w } mit x links. „zahl“: nur eine Zahl. null: nicht lesbar */
 function liesUngl(t) {
-  const s = t.toLowerCase().replace(/\s/g, "").replace(/[−–—]/g, "-").replace(/>=|=>/g, "≥").replace(/<=|=</g, "≤").replace(/×/g, "x"), m = s.match(/^(.+?)([<>≤≥=])(.+)$/);
+  const s = gemischtAlsKomma(t).toLowerCase().replace(/\s/g, "").replace(/[−–—]/g, "-").replace(/>=|=>/g, "≥").replace(/<=|=</g, "≤").replace(/×/g, "x"), m = s.match(/^(.+?)([<>≤≥=])(.+)$/);
   if (!m) return isNaN(lies(s)) ? null : "zahl"; const [, a, z, b] = m;
   if (a === "x" && !isNaN(lies(b))) return { z, w: lies(b) }; if (b === "x" && !isNaN(lies(a))) return { z: DREH[z] || z, w: lies(a) }; return null;
 }

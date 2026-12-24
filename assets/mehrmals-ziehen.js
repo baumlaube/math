@@ -266,12 +266,12 @@ function szeneDrei() {
 /* ---------- Wahrscheinlichkeit eintippen: Bruch, Kommazahl oder Prozent ---------- */
 /* kurs.js liest „25 %“ als 25. Hier wird daraus vor dem Prüfen 0,25, danach steht wieder da, was getippt wurde. Auch „1 von 4“ und „1 : 4“ gehen. */
 function leseChance(t) {
-  t = t.trim().replace(/^.*=\s*/, ""); const m = t.match(/^(.*?)\s*(%|prozent)$/i), v = t.match(/^(\d+)\s*(?:von|:|\/|⁄)\s*(\d+)$/i);
+  t = glattZahl(t).trim().replace(/^.*=\s*/, ""); const m = t.match(/^(.*?)\s*(%|prozent)$/i), v = t.match(/^(\d+)\s*(?:von|:|\/|⁄)\s*(\d+)$/i);
   return m ? lies(m[1]) / 100 : v && +v[2] ? v[1] / v[2] : lies(t);
 }
 function vorleser(ziel) {
   if (ziel._vor) return; ziel._vor = true; let feld, roh;
-  ziel.addEventListener("submit", () => { feld = ziel.querySelector("input"); roh = feld.value; if (ziel._chance) { ziel._prozent = /(%|prozent)$/i.test(roh.trim()); const n = leseChance(roh); feld.value = isNaN(n) ? "" : String(+n.toFixed(8)).replace(".", ","); } ziel._roh = roh; ziel._letzt = lies(feld.value); }, true);
+  ziel.addEventListener("submit", () => { feld = ziel.querySelector("input"); roh = feld.value; if (ziel._chance) { ziel._prozent = /(%|prozent)$/i.test(roh.trim()); const n = leseChance(roh); feld.value = isNaN(n) ? "" : String(+n.toFixed(8)).replace(".", ","); } ziel._roh = glattZahl(roh); ziel._letzt = lies(feld.value); }, true);
   ziel.addEventListener("submit", () => {
     if (!ziel._chanceWar) return; feld.value = roh; if (!feld.isConnected) return;
     if (isNaN(ziel._letzt)) ziel.querySelector(".antwort").innerHTML = /\d\s*[·*×x+]\s*\d/.test(roh) ? "<p>Das ist eine Rechnung. Tipp hier nur das Ergebnis ein.</p>" : "<p>Das kann ich nicht lesen. Schreib zum Beispiel 3/4 oder 0,75 oder 75 %.</p>";
