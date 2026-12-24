@@ -143,7 +143,7 @@ const sauber = (alle, ...l) => alle.filter((f, i) => Number.isFinite(f.wert) && 
    w: Drehung in Grad (26,57 = rechtes Ende bei B, −8 = linkes Ende liegt auf seinem Kopf), wasser: { rohr, rinne, ende } je 0 bis 1, so weit ist das Wasser, nach: "l" | "r",
    schraube2: zweite Schraube sitzt, prof: "links" | "tonne" | "", masse: Punkte und Zahlen, frage: Text an der Stelle x = 10, nass: Pfütze */
 const RX = x => 100 + 44 * x, RY = y => 470 - 44 * y, SOLL = Math.atan(.5) * 180 / Math.PI, AUF = -8, LANG = 295, WA = "#3f93cf";
-function rinne(svg, { w = SOLL, wasser = {}, nach = "r", schraube2 = false, prof = "links", px = -.55, masse = false, frage = "", nass = 0, kipp = 0, lagen = [] } = {}) {
+function rinne(svg, { w = SOLL, wasser = {}, nach = "r", schraube2 = false, prof = "links", px = -.55, masse = false, frage = "", nass = 0, kipp = 0 } = {}) {
   svg.classList.add("hell"); const add = leeren(svg, 540), [cx, cy] = [RX(6), RY(5)], r = w * Math.PI / 180, spitze = s => [cx + s * LANG * Math.cos(r), cy + s * LANG * Math.sin(r)];
   add(rechteck(0, 0, 720, 540, { fill: "#c3ced8" })); add(rechteck(0, 470, 720, 70, { fill: "#b9b3a6" }));
   add(rechteck(0, 40, RX(11), 430, { fill: "#f3ead6" })); const fuge = { stroke: "#d5c7a8", "stroke-width": 2.5 };
@@ -161,7 +161,6 @@ function rinne(svg, { w = SOLL, wasser = {}, nach = "r", schraube2 = false, prof
   if (!prof || prof === "links") add(el("ellipse", { cx: 652, cy: 396, rx: 40, ry: 8, fill: "#1f3f2d", stroke: "#28543b", "stroke-width": 4 }));
   // Rohr: Das Wasser fällt senkrecht in die Rinne
   const trifft = cy + (RX(.6) - cx) * Math.tan(r) - 6; if (wasser.rohr) add(linie([RX(.6), 90], [RX(.6), 90 + (trifft - 90) * wasser.rohr], { stroke: WA, "stroke-width": 11 }));
-  for (const l of lagen) add(el("g", { transform: `translate(${cx} ${cy}) rotate(${l})`, opacity: .4 })).append(rechteck(-LANG, -9, 2 * LANG, 20, { rx: 5, fill: "#b9c3cd", stroke: "#4f5863", "stroke-width": 3 })); // blass: So lag sie vorher
   const g = add(el("g", { transform: `translate(${cx} ${cy}) rotate(${w})` })); g.append(rechteck(-LANG, -9, 2 * LANG, 20, { rx: 5, fill: "#8d99a5", stroke: "#4f5863", "stroke-width": 3 }));
   if (wasser.rinne) { const s = (RX(.6) - cx) / Math.cos(r), e = nach === "r" ? LANG : -LANG; g.append(linie([s, -7], [s + (e - s) * wasser.rinne, -7], { stroke: WA, "stroke-width": 7 })); }
   if (wasser.ende) { const [x, y] = spitze(nach === "r" ? 1 : -1), tief = nach === "r" ? 392 : 486, d = nach === "r" ? 14 : -14; add(el("path", { d: `M${x} ${y - 4}q${d} 4 ${d} ${(tief - y) * wasser.ende}`, fill: "none", stroke: WA, "stroke-width": 13, "stroke-linecap": "round", opacity: .85 })); if (nach === "l" && wasser.ende > .3) add(el("path", { d: `M${x + 6} ${y + 4}q22 6 24 ${(tief - y) * wasser.ende * .9}`, fill: "none", stroke: WA, "stroke-width": 8, "stroke-linecap": "round", opacity: .7 })); }
@@ -177,45 +176,48 @@ function rinne(svg, { w = SOLL, wasser = {}, nach = "r", schraube2 = false, prof
 }
 const verlauf = (ms, f, alt = () => false) => new Promise(g => { if (ruhig) { f(1, 0); return g(); } const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, t); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
 const sanft = u => u * u * (3 - 2 * u), NASS = { w: AUF, nach: "l", wasser: { rohr: 1, rinne: 1, ende: 1, regen: .2 }, nass: 1 };
-/* Denkblase: Rinne zur Tonne, wie viele Schrauben? Danach sein Denkfehler: eine reicht. Am Schluss nur noch die Frage */
-const RINNE_BLASE = { x: 14, y: -210, b: 620, h: 252, kopf: [84, 276] }, RINNE_ENDE = { ...RINNE_BLASE, b: 380 };
-const schraube = (g, x, y, r) => g.append(el("circle", { cx: x, cy: y, r, fill: "#f7c600", stroke: "#24221f", "stroke-width": 4 }), linie([x - r * .5, y - r * .5], [x + r * .5, y + r * .5], { stroke: "#24221f", "stroke-width": r * .24 }));
-const kleineRinne = g => g.append(el("path", { d: "M322 -82l7 58h44l7-58z", fill: "#3f7f5a", stroke: "#28543b", "stroke-width": 4 }), linie([118, -150], [336, -92], { stroke: "#4f5863", "stroke-width": 20 }), linie([120, -149.5], [334, -92.5], { stroke: "#8d99a5", "stroke-width": 13 }));
-const wieVieleSchrauben = g => { kleineRinne(g); denkText(g, 440, -92, "?", 100, DENKFRAGE); schraube(g, 510, -92, 30); };
-const eineReicht = g => { kleineRinne(g); schraube(g, 227, -121, 15); denkText(g, 440, -92, "1", 90, "#b84a00"); schraube(g, 510, -92, 30); };
-const nurSchrauben = g => { denkText(g, 164, -84, "?", 130, DENKFRAGE); schraube(g, 252, -84, 40); };
-async function szeneRinne(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = !t; }, ende = "„Die Schraube hält. Nur die Rinne nicht.“";
-  ziel.innerHTML = '<svg role="img" aria-label="An einer Hauswand hängt eine gerade Rinne an einer einzigen Schraube in der Mitte. Ihr rechtes Ende liegt über einer Regentonne. Links steht Professor Daumen. In seiner Denkblase führt eine Rinne zur Tonne: Wie viele Schrauben braucht sie? Er denkt: eine. Es regnet, aus dem Fallrohr läuft Wasser in das linke Ende der Rinne. Die Rinne dreht sich um die Schraube und senkt sich auf seinen Kopf. Das ganze Wasser läuft über ihn. Blass sieht man noch, wie die Rinne vorher lag. Alle Lagen gehen durch dieselbe Schraube. In der Denkblase steht jetzt nur noch: Wie viele Schrauben?"></svg>';
-  const svg = ziel.firstChild, LAGEN = [SOLL, 15, 3], R = o => { rinne(svg, o); denkRaum(svg, 216, "#c3ced8"); }, takt = t => (t / 1000) % 1, schluss = () => { R({ ...NASS, lagen: LAGEN }); return denkBlase(svg, RINNE_ENDE, nurSchrauben); }; blase.hidden = true;
-  if (ruhig) { schluss(); sag(ende); return fertig(); }
-  R({}); await warte(500); if (alt()) return;
-  await denkAblauf(svg, alt, RINNE_BLASE, wieVieleSchrauben, eineReicht); if (alt()) return;
-  sag("„Eine Schraube reicht.“"); await verlauf(1500, (u, t) => R({ wasser: { regen: takt(t) + .01 } }), alt); if (alt()) return;
-  await verlauf(500, (u, t) => R({ wasser: { regen: takt(t) + .01, rohr: u } }), alt); if (alt()) return;
-  await verlauf(450, (u, t) => R({ wasser: { regen: takt(t) + .01, rohr: 1, rinne: .22 * u } }), alt); if (alt()) return; blase.hidden = true;
-  // Sie dreht sich langsam. Jede Lage bleibt blass stehen, alle gehen durch dieselbe Schraube
-  await verlauf(1900, (u, t) => { const w = SOLL + (AUF - SOLL) * u * u; R({ w, lagen: LAGEN.filter(l => l > w + 1), nach: u > .8 ? "l" : "r", wasser: { regen: takt(t) + .01, rohr: 1, rinne: u > .8 ? (u - .8) * 5 : .22 } }); }, alt); if (alt()) return;
-  const N = { ...NASS, lagen: LAGEN }; await verlauf(500, (u, t) => R({ ...N, kipp: 4 * Math.sin(u * Math.PI * 3) * (1 - u), nass: u, wasser: { regen: takt(t) + .01, rohr: 1, rinne: 1, ende: u } }), alt); if (alt()) return;
-  await verlauf(1600, (u, t) => R({ ...N, wasser: { ...NASS.wasser, regen: takt(t) + .01 } }), alt); if (alt()) return;
-  sag(ende); await denkBlende(schluss(), 0, 1); await warte(1500); if (!alt()) fertig();
+/* ---------- 1 Wegweiser (Film), danach selbst nageln ---------- */
+const FILMTEXT = "Eine Bretterwand an einem Weg, hinten ein Bahnhof mit Uhr und Zug. Professor Daumen nagelt einen Pfeil mit der Aufschrift Bahnhof an. Er denkt: Ein Nagel hält die Richtung fest. Ein Vogel setzt sich auf den Pfeil, der Pfeil dreht sich und zeigt nach unten. Also gräbt der Professor mit einem Suppenlöffel ein Loch. Hinter ihm fährt der Zug ab. „Ein Nagel reicht“ ist falsch: Der Pfeil dreht sich. Auf der Wand sind jetzt Kästchen. Auf welches Kreuz kommt der zweite Nagel, damit der Pfeil zur Uhr zeigt?";
+/* Die Wand hat 6 mal 5 Kästchen. Gezählt wird vom ersten Nagel aus: x nach rechts, y nach oben. Die Uhr liegt bei (6|3), der Pfeil reicht PFEIL Kästchen weit.
+   w: Richtung des Pfeils in Grad (−90 = nach unten), wahl: angetipptes Kreuz, sicht: Linie vom Nagel in diese Richtung, fest: zweiter Nagel steckt */
+const PFEIL = 2.43, WZ = 66, WX = x => 176 + WZ * x, WY = y => 252 - WZ * y, UHRW = Math.atan2(3, 6) * 180 / Math.PI;
+function wegweiser(svg, { w = -90, wahl = null, sicht = 0, fest = false } = {}) {
+  const add = leeren(svg, 470), holz = "#dcc196", nagel = (x, y, f) => { add(el("circle", { cx: WX(x), cy: WY(y), r: 12, fill: f, stroke: "#fff", "stroke-width": 4 })); };
+  add(rechteck(0, 0, 720, 470, { fill: "#d9ecf8" })); add(rechteck(0, 128, 720, 342, { fill: "#a5d492" })); add(linie([0, 128], [720, 128], { stroke: "#5b4a3a", "stroke-width": 6 }));
+  const [ux, uy] = [WX(6), WY(3)]; add(rechteck(ux - 62, 70, 124, 58, { fill: "#efe3cc", stroke: "#5b4a3a", "stroke-width": 3 })); add(el("path", { d: `M${ux - 82} 84L${ux} 4L${ux + 82} 84Z`, fill: "#a3553a", stroke: "#5e2d1c", "stroke-width": 3, "stroke-linejoin": "round" }));
+  add(el("circle", { cx: ux, cy: uy, r: 23, fill: "#fff", stroke: "#24221f", "stroke-width": 5 })); add(el("path", { d: `M${ux} ${uy - 14}V${uy}H${ux + 10}`, fill: "none", stroke: "#24221f", "stroke-width": 4, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+  add(rechteck(WX(-2) - 8, WY(2) - 8, 6 * WZ + 16, 5 * WZ + 16, { rx: 4, fill: holz, stroke: "#6b4a2a", "stroke-width": 4 }));
+  for (let i = -2; i <= 4; i++) add(linie([WX(i), WY(2)], [WX(i), WY(-3)], { stroke: "#7d5c38", "stroke-width": 2.5 })); for (let j = -3; j <= 2; j++) add(linie([WX(-2), WY(j)], [WX(4), WY(j)], { stroke: "#7d5c38", "stroke-width": 2.5 }));
+  const g = add(el("g", { transform: `translate(${WX(0)} ${WY(0)}) rotate(${-w})` })), L = PFEIL * WZ; g.append(el("path", { d: `M${-.6 * WZ} -24H${L - 40}L${L} 0L${L - 40} 24H${-.6 * WZ}Z`, fill: "#f5c93b", stroke: "#24221f", "stroke-width": 4, "stroke-linejoin": "round", "fill-opacity": .88 }));
+  if (sicht) { const r = w * Math.PI / 180, l = 8 * WZ * sicht; add(linie([WX(0), WY(0)], [WX(0) + l * Math.cos(r), WY(0) - l * Math.sin(r)], { stroke: "#8a1660", "stroke-width": 5, "stroke-dasharray": "3 12", "stroke-linecap": "round" })); }
+  nagel(0, 0, "#24221f"); if (wahl) { if (!fest) add(el("circle", { cx: WX(wahl[0]), cy: WY(wahl[1]), r: 21, fill: "none", stroke: "#8a1660", "stroke-width": 5 })); nagel(...wahl, "#8a1660"); }
 }
-
-/* ---------- 1 Rinne ---------- */
-function brett(svg, { w = 0, zwei = 0, schatten = true } = {}) { // Rinne ganz nah: eine Schraube, sie dreht sich; zwei Schrauben, sie hält
-  svg.classList.add("hell"); const add = leeren(svg, 330, zwei ? "Eine Rinne mit zwei Schrauben. Sie dreht sich nicht mehr." : "Eine Rinne mit einer Schraube in der Mitte. Gestrichelt: Sie kann sich um die Schraube drehen."), C = [360, 165];
-  add(rechteck(0, 0, 720, 330, { fill: "#f3ead6" })); for (let i = 0; i <= 5; i++) add(linie([i * 144, 0], [i * 144, 330], { stroke: "#d5c7a8", "stroke-width": 3 })); for (const y of [93, 237]) add(linie([0, y], [720, y], { stroke: "#d5c7a8", "stroke-width": 3 }));
-  const teil = (r, attr) => { const g = add(el("g", { transform: `translate(${C}) rotate(${r})` })); g.append(rechteck(-270, -17, 540, 34, { rx: 7, ...attr })); return g; };
-  if (schatten) for (const r of [-22, 22]) teil(r, { fill: "none", stroke: "#8a1660", "stroke-width": 4, "stroke-dasharray": "3 12", "stroke-linecap": "round" });
-  const g = teil(w, { fill: "#8d99a5", stroke: "#4f5863", "stroke-width": 4 }), s = (x, y = 0, o = 1) => { g.append(el("circle", { cx: x, cy: y, r: 13, fill: "#f7c600", stroke: "#24221f", "stroke-width": 3, opacity: o }), linie([x - 7, y - 7], [x + 7, y + 7], { stroke: "#24221f", "stroke-width": 4, opacity: o })); };
-  s(0); if (zwei) s(190, -120 * (1 - zwei), Math.min(1, zwei * 3));
-}
-brett($("l1")); beimZeigen["rinne-1"] = einmal(filmBuehne($("rinne-1"), szeneRinne));
-kette($("a-film"), [ein({ frage: "Wie viele Schrauben braucht die Rinne mindestens, damit sie sich nicht mehr drehen kann?", einheit: "Schrauben", wert: 2,
-  ok: "Um eine einzige Schraube kann sich die Rinne drehen. Mit einer zweiten hält sie. Wohin die zweite Schraube muss, rechnest du am Ende aus.",
-  fehler: [{ wert: 1, text: "Eine Schraube hatte der Professor schon. Um sie hat sich die Rinne gedreht." }, { wert: 3, text: "Drei halten auch. Gefragt ist aber die kleinste Zahl, die reicht." }, { wert: 0, text: "Ohne Schraube fällt die Rinne herunter." }],
-  sonst: "Gefragt ist die kleinste Zahl, die reicht.", hilfen: ["Halte einen Stift mit einem Finger auf dem Tisch fest. Er lässt sich noch drehen.", "Halte ihn an zwei Stellen fest. Jetzt dreht er sich nicht mehr. Es sind also 2."],
-  dann: () => spiel($("l1"), 4300, t => t < 1700 ? brett($("l1"), { w: 20 * Math.sin(t / 1700 * 2 * Math.PI) }) : brett($("l1"), { zwei: weich(t, 1700, 600), schatten: t < 2300, w: t > 2700 ? 1.3 * Math.sin((t - 2700) / 45) * Math.max(0, 1 - (t - 2700) / 900) : 0 })) })]);
+beimZeigen["rinne-1"] = einmal(filmBuehne($("rinne-1"), szeneFilm("geradengleichung-1", FILMTEXT)));
+{ const svg = $("l1"), ziel = $("a-film"), HILFE = ["Such zuerst den Weg vom ersten Nagel zur Uhr: Wie viele Kästchen nach rechts, wie viele nach oben?", "Zur Uhr sind es 6 nach rechts und 3 nach oben. Teil den Weg in 3 gleiche Schritte: Wie weit geht ein Schritt nach rechts, wie weit nach oben?"];
+  let cur = null, w = -90, stufe = 0, versuche = 0, zu = false, lauf = 0;
+  const lage = t => svg.setAttribute("aria-label", `Bretterwand mit Kästchen, 6 breit und 5 hoch. Der erste Nagel sitzt auf einem Kreuz. Die Uhr am Bahnhof ist von dort 6 Kästchen nach rechts und 3 nach oben. ${t}`);
+  ziel.innerHTML = `<div class="aufgabe"><p>Tipp das Kreuz an, auf das der zweite Nagel kommt.</p><div class="knoepfe"><button type="button" class="haupt">${symbol("check")} Prüfen</button><button type="button" class="hilfe">${symbol("lightbulb")} <span>Hilf mir</span></button></div><div class="antwort" role="status"></div></div>`;
+  const box = ziel.firstChild, aus = box.querySelector(".antwort"), h = box.querySelector(".hilfe"), pr = box.querySelector(".haupt"), zeig = (t, art) => { aus.className = "antwort " + art; aus.innerHTML = t; inSicht(aus); };
+  const mehr = () => { stufe = Math.min(stufe + 1, 2); if (stufe === 2) h.hidden = true; else h.lastChild.textContent = "Noch ein Schritt"; }, hilfe = () => HILFE.slice(0, stufe).map(t => `<p>${t}</p>`).join("");
+  const wo = ([x, y]) => `${Math.abs(x)} nach ${x < 0 ? "links" : "rechts"}, ${Math.abs(y)} nach ${y < 0 ? "unten" : "oben"}`;
+  const setz = (x, y) => { lauf++; cur = [Math.max(-2, Math.min(4, x)) + 0, Math.max(-3, Math.min(2, y)) + 0]; wegweiser(svg, { w, wahl: cur }); lage(`Gewählt vom ersten Nagel aus: ${wo(cur)}.`); };
+  const dreh = async (soll, fest) => { const von = w, ich = ++lauf, wahl = cur; w = soll; await verlauf(900, u => wegweiser(svg, { w: von + (soll - von) * sanft(u), wahl }), () => ich !== lauf); if (ich !== lauf) return; await verlauf(600, u => wegweiser(svg, { w: soll, wahl, sicht: u, fest }), () => ich !== lauf); };
+  wegweiser(svg); lage("Der Pfeil hängt nach unten."); svg.classList.add("tippbar"); svg.tabIndex = 0;
+  svg.addEventListener("click", e => { if (zu) return; const r = svg.getBoundingClientRect(), s = 720 / r.width; setz(Math.round(((e.clientX - r.left) * s - WX(0)) / WZ), Math.round((WY(0) - (e.clientY - r.top) * s) / WZ)); });
+  svg.addEventListener("keydown", e => { if (zu) return; if (e.key === "Enter") return pr.click(); const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!d) return; e.preventDefault(); setz((cur?.[0] ?? 0) + d[0], (cur?.[1] ?? 0) + d[1]); });
+  h.onclick = () => { mehr(); zeig(hilfe(), "hinweis"); };
+  pr.onclick = () => {
+    if (!cur) return zeig("<p>Tipp zuerst im Bild ein Kreuz an. Ein Kreuz ist dort, wo sich zwei Linien treffen.</p>", "hinweis");
+    svg.closest(".rahmen").classList.add("klebt"); // Das Bild bleibt zu sehen, wenn die Seite zur Rückmeldung rollt
+    const [x, y] = cur, q = 6 * y - 3 * x; // q = 0: Das Kreuz liegt auf der Linie zur Uhr
+    if (x === 2 && y === 1) { zu = true; box.classList.add("geloest"); pr.parentNode.hidden = true; svg.classList.remove("tippbar"); svg.removeAttribute("tabindex"); lage("Der zweite Nagel sitzt 2 nach rechts und 1 nach oben. Der Pfeil zeigt genau zur Uhr."); dreh(UHRW, true);
+      zeig("<p><strong>Richtig.</strong> 2 nach rechts und 1 nach oben. Geh das noch zweimal, dann bist du bei der Uhr. Zwei Nägel halten den Pfeil fest.</p>", "ok"); return geloest(ziel, aus); }
+    let t;
+    if (!x && !y) t = "Dort sitzt schon der erste Nagel. Um ihn dreht sich der Pfeil.";
+    else if (q === 0) { dreh(UHRW); t = x > 0 ? "Die Richtung stimmt. Aber so weit reicht der Pfeil nicht. Such ein Kreuz, das er noch bedeckt." : "Dieses Kreuz liegt auf der richtigen Linie. Aber so weit reicht das kurze Ende vom Pfeil nicht. Such auf der Seite zur Uhr."; }
+    else { dreh(Math.atan2(y, x) * 180 / Math.PI); const nah = Math.hypot(x, y) <= PFEIL; t = x <= 0 ? "Dreht man den Pfeil zu diesem Kreuz, zeigt er nicht zum Bahnhof. Die Uhr ist rechts oben." : `Dreht man den Pfeil zu diesem Kreuz, zeigt er ${q > 0 ? "über die Uhr hinweg" : "unter der Uhr vorbei"}.${nah ? "" : " Außerdem ist er für dieses Kreuz zu kurz."}`; }
+    versuche++; if (versuche >= 2) { mehr(); t += "</p><p><strong>Wir gehen es zusammen durch:</strong></p>" + hilfe(); } zeig(`<p>${t}</p>`, "hinweis");
+  }; }
 
 const DR = { x: [0, 6], y: [0, 9], zy: 50, punkte: [[2, 3, "A(2|3)"], [4, 7, "B(4|7)"]], still: [{ m: 2, t: -1 }], titel: "Koordinatensystem mit den Punkten A(2|3) und B(4|7). Durch A geht eine Gerade, die sich drehen lässt." };
 let gedreht = false;
@@ -223,7 +225,7 @@ const drehen = () => { const m = +$("dreh").value, da = m === 2, aus = $("dreh-t
   if (!gedreht) { aus.classList.toggle("gut", da); aus.textContent = da ? "Passt! Sie geht durch beide Punkte. Jetzt die Frage darunter." : y < 7 ? "Durch A geht sie, aber sie läuft unter B vorbei." : "Durch A geht sie, aber sie läuft über B vorbei."; }
   if (da && !gedreht) { gedreht = true; frageEine(); inSicht($("a-dreh")); } };
 const frageEine = () => wahl($("a-dreh"), { frage: "Durch A allein gehen unendlich viele Geraden. Wie viele Geraden gehen durch A und B zugleich?", hilfen: ["Dreh den Regler ein kleines Stück weiter. Geht die Gerade dann noch durch B?", "Sie geht an B vorbei. Nur bei einer einzigen Stellung trifft sie beide Punkte."], antworten: [
-  ["keine", false, "Du hast gerade eine gefunden. Stell den Regler noch einmal auf 2."], ["genau eine", true, "Drehst du sie nur ein bisschen weiter, geht sie an B vorbei. Zwei Punkte legen eine Gerade fest. B ist also die zweite Schraube. Diese Gerade hat die Steigung 2. Wie du das ohne Drehen findest, kommt jetzt."], ["unendlich viele", false, "Durch A allein schon. Aber dreh den Regler weiter: Geht die Gerade dann noch durch B?"]],
+  ["keine", false, "Du hast gerade eine gefunden. Stell den Regler noch einmal auf 2."], ["genau eine", true, "Drehst du sie nur ein bisschen weiter, geht sie an B vorbei. Zwei Punkte legen eine Gerade fest. B ist also wie der zweite Nagel. Diese Gerade hat die Steigung 2. Wie du das ohne Drehen findest, kommt jetzt."], ["unendlich viele", false, "Durch A allein schon. Aber dreh den Regler weiter: Geht die Gerade dann noch durch B?"]],
   dann: () => { $("dreh-feld").hidden = true; $("dreh-text").hidden = true; const S = [-2, -1, -.5, 0, .5, 1, 3, 4]; spiel($("g1"), 3600, t => koord($("g1"), { ...DR, geraden: [...S.map((m, i) => ({ m, t: 3 - 2 * m, farbe: LE, breite: 4, o: .7 * weich(t, 200 + i * 150, 250) * (1 - .75 * weich(t, 2000, 500)) })), { m: 2, t: -1, anteil: weich(t, 2000, 900) }], zeit: t, blink: [2600, 2600] })); } });
 $("dreh").oninput = drehen; drehen();
 
@@ -504,7 +506,7 @@ kette($("a-ende"), [
   ein({ frage: `Die Gleichung hat die Form ${nw(`y = −${HALB}x + t`)}. Setz A(6|5) ein. Wie groß ist t?`, bild: () => E(""), vor: "t =", wert: 8, ok: `5 = −${HALB} · 6 + t, also 5 = −3 + t und t = 8. Die Gleichung heißt ${nw(`y = −${HALB}x + 8`)}. Probe mit B: −${HALB} · 12 + 8 = 2 ✓`, fehler: [{ wert: 2, text: "Du hast 3 abgezogen. In 5 = −3 + t rechnest du auf beiden Seiten der Gleichung plus 3." }, { wert: 5, text: "5 ist das y von A bei x = 6. t gehört zu x = 0." }, { wert: 17, text: "Du hast mit −2 statt mit −1/2 gerechnet." }], sonst: "Setz x = 6 und y = 5 ein.", hilfen: [`Setz A ein: 5 = −${HALB} · 6 + t.`, `Die Hälfte von 6 ist 3: 5 = −3 + t.`, "Rechne auf beiden Seiten der Gleichung plus 3: t = 8."] }),
   ein({ frage: `Die Gleichung heißt ${nw(`y = −${HALB}x + 8`)}. Bei B ist keine Wand mehr, darum kommt die zweite Schraube bei x = 10 in die Wand. Wie viele Platten hoch?`, bild: () => E("y = ?"), einheit: "Platten", wert: 3, ok: `−${HALB} · 10 + 8 = −5 + 8 = 3. Die zweite Schraube kommt an die Stelle (10|3).`, fehler: [{ wert: 13, text: "−1/2 · 10 ist −5, nicht +5. Rechne −5 + 8." }, { wert: -12, text: "Du hast mit −2 statt mit −1/2 gerechnet." }, { wert: 2, text: "2 ist die Höhe bei x = 12, also am Ende der Rinne." }, { wert: 5, text: "5 ist die Höhe der ersten Schraube bei x = 6." }, { wert: -5, text: "Dazu kommt noch 8." }], sonst: "Setz x = 10 in die Gleichung ein.", hilfen: [`Setz 10 für x ein: y = −${HALB} · 10 + 8.`, "Die Hälfte von 10 ist 5: y = −5 + 8.", "−5 + 8 = 3."], dann: gerettet })]);
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
-nachAntwort("a-film", { satz: "„Zwei Schrauben. Das hätte mir jemand vor dem Regen sagen sollen.“" });
+nachAntwort("a-film", { satz: "„Zwei Nägel. Das hätte mir jemand vor dem Graben sagen sollen.“" });
 nachHilfe("a-bruch", { seite: "links" });
 nachAntwort("a-erwisch", { gesicht: "verlegen" });
 starten();

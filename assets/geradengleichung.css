@@ -10,14 +10,13 @@
 .paar .fest{display:inline-block;min-width:2.4rem;text-align:center;color:var(--gut);background:var(--gutbg);border-radius:.5rem;padding:.35rem .5rem}
 button.hilfe{display:inline-flex;align-items:center;gap:.45rem}
 .wahl-hilfe{margin-top:.6rem}
-/* Film: Unten ist Boden, dort sitzen die Knöpfe. Die Tafel steht unter dem Bild, das Endbild bleibt frei. */
-#rinne-1:not(.film) .ecke{left:auto;right:.3rem}
-#rinne-1 .zwischen{position:static;background:#1c1a17}
-#rinne-1 .zwischen strong{margin:.2rem 0}
+/* Nach dem Film: Knöpfe unter dem Bild */
+#rinne-1:not(.film) .ecke{position:static;margin:.6rem .3rem .3rem}
+.tippbar{cursor:crosshair;touch-action:manipulation}
 .ohne-prof #ende .bild{display:block}
-/* Die Spitze der Blase zeigt auf den Professor: im Film links, am Ende rechts in der Tonne */
-#film-blase,#blase-ende{width:100%;margin-inline:auto}#film-blase:before{left:8%}#blase-ende:before{left:92%}
-@media (min-width:52rem){#film-blase,#blase-ende{max-width:36rem}}
+/* Die Spitze der Blase zeigt auf den Professor: am Ende rechts in der Tonne */
+#blase-ende{width:100%;margin-inline:auto}#blase-ende:before{left:92%}
+@media (min-width:52rem){#blase-ende{max-width:36rem}}
 #ueben .rahmen>.pfeil:not(.bereit){display:none}
 @media (min-width:561px){.rahmen svg text{font-size:28px}}
 @media (min-width:52rem){.schritte ol{flex-wrap:wrap}.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:28rem;margin:auto}.rahmen.wechsel svg:not(.symbol),.rahmen.szene svg:not(.symbol){max-width:36rem;margin:auto}}
@@ -27,10 +26,3 @@ button.hilfe{display:inline-flex;align-items:center;gap:.45rem}
 #recht-1 .rahmen.klebt{position:relative;top:0}
 .tasten{display:flex;gap:.4rem}
 .tasten button{min-width:2.9rem;padding:.3rem .7rem;font-size:1.25rem;font-weight:700}
-/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
-#rinne-1.film .zwischen{position:static;background:#1c1a17}
-#rinne-1.film .pfeil.nur-film,#rinne-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#rinne-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
-@media (min-width:52rem){#rinne-1.film .rahmen{max-width:clamp(20rem,calc((100vh - 29rem) * 0.95),36rem);margin-inline:auto}}
-@media (min-width:52rem){#rinne-1.film #film-blase{width:max-content;max-width:100%;box-sizing:border-box;margin-inline:auto}#rinne-1.film #film-blase:before{left:45%}}
-@media (min-width:52rem) and (max-height:56rem){#rinne-1.film h1{font-size:2.1rem;margin-block:.5rem}#rinne-1.film .rahmen{max-width:19rem}#rinne-1.film .kern{display:none}#rinne-1.film .zwischen{padding-block:.5rem}#rinne-1.film .zwischen strong{font-size:1.15rem}}
