@@ -14,11 +14,12 @@
 .wege div{padding:.6rem .8rem;border:2px solid var(--linie);border-radius:.6rem}
 .wege p{margin:.2rem 0}.wege strong{display:block}
 #zeilen-text p{margin:.3rem 0}
-/* Erste Seite: Unten links ist nur Wiese, dort sitzt der Knopf */
-#bank-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:auto;bottom:.4rem}
+/* Film: Alle Knöpfe liegen unten auf dem Bild, dort ist nur Boden. Die Tafel steht darunter */
+#bank-1 .zwischen{position:static;background:#1c1a17}
+#bank-1.film .ecke{top:auto;bottom:.4rem;left:auto;right:.3rem}
+#bank-1 .pfeil.nur-film,#bank-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:auto;bottom:.4rem}
 /* Oben links liegen die beiden Beine zum Vergleichen */
 #bank-1:not(.film) .ecke{top:auto;bottom:.3rem}
 @media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding-inline:.2rem;font-size:.92rem}
 .rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:30rem;margin:auto}.rahmen.wechsel svg:not(.symbol),.rahmen.szene svg:not(.symbol){max-width:38rem;margin:auto}}
-/* Die Tafel steht unter dem Bild, das Endbild bleibt frei */
-#bank-1 .zwischen{position:static;background:#1c1a17}
+@media (min-width:52rem){#bank-1.film .rahmen{max-width:clamp(24rem,calc((100vh - 25rem) * 1.3),34rem)}}

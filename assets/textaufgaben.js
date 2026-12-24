@@ -161,27 +161,68 @@ function hang(svg, { latte = 0, schnitt = 0, beine = [30, 110], flug = 0, brett 
     const a = A + l * z + 4, b = A + r * z, s = { stroke: LILA, "stroke-width": 5 }; add(linie([a, 30], [b, 30], s)); for (const q of [a, b]) add(linie([q, 18], [q, 42], s)); const m = add(el("rect", { x: (a + b) / 2 - 46, y: 10, width: 92, height: 40, fill: "#cdeafc" })); add(gross([(a + b) / 2, 32], frage, "t-z", "middle", 36));
   }
 }
-const SCHIEF = Math.atan2(-60, 300) * 180 / Math.PI, aufBrett = x => HANG(BL) - 45 - .2 * (x - BL) - 14; // Oberkante vom schiefen Brett
 const LIEGT = { prof: { sitzt: true, x: 112, y: 322, w: 18, bein: 96 } };
+/* ---------- Die Bank am Hang (Film) ----------
+   Gezeichnet in Bögen von 390 Punkten Breite. Am Hang ist 1 cm = 0,85 Punkte, die Latte nah 2,4 Punkte, der Vergleich 1,5 Punkte.
+   Er rechnet die Hälfte plus 40 und merkt nicht, dass dem linken Bein diese 40 fehlen. Der Unterschied ist nie zu lesen, er ist die erste Aufgabe. */
+const bankfilm = (() => {
+  const RAND = "#3b2c21", LILA = "#8a1660", D = "#24221f", BLAU = "#1259a8", ROT = "#c22a22";
+  const gruppe = (attr, ...t) => { const g = el("g", attr); g.append(...t); return g; }, flaeche = (d, fill, a = {}) => el("path", { d, fill, ...a }), zug = (d, st = RAND, w = 2, a = {}) => el("path", { d, fill: "none", stroke: st, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...a });
+  const kasten = (x, y, b, h, fill, a = {}) => el("rect", { x, y, width: b, height: h, fill, ...a }), schrift2 = (x, y, t, gr = 16, f = D) => { const e = el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central" }, t); e.style.cssText = `font-size:${gr}px;font-weight:700;fill:${f};stroke:none`; return e; };
+  const striche = (farbe, w, ...d) => gruppe({}, ...d.map(p => zug(p, farbe, w)));
+  { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, G = "#8f8779", br = d => s(d, "#8f8779", 2.6), a = x => `<ellipse cx="${x}" cy="-116.5" rx="4.3" ry="5" fill="#fff" stroke="${R}" stroke-width="1.1"/>`; Object.assign(PROFFIGUR.GESICHT, { augenhoch: a(-9.8) + a(3.8) + `<circle cx="-9.6" cy="-119.4" r="2"/><circle cx="4" cy="-119.4" r="2"/>` + br("M-13.6-124.6q3-2 6-.8M.6-125.2q4-2.4 7.2.4") + s("M-6-98H1.6", R, 1.7), ratlos: `<ellipse cx="-9.8" cy="-116" rx="4.6" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.1"/><circle cx="-11" cy="-114" r="2" fill="#1d1a19"/><ellipse cx="4" cy="-116" rx="4.6" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.1"/><circle cx="2.6" cy="-114" r="2" fill="#1d1a19"/>` + s("M-15-122.4l7-1.6M.4-128.4q4.4-3 8 .4", G, 2.6) + s("M-8.4-97.4q3-3 5.6-.6t5.6-1.6", R, 1.9), gruebelt: a(-10.2, -3.8, .4) + a(4.6, -3.8, .4) + s("M-17-122.6l9.4-1.4M.2-128.6q5.4-4.4 10.6-.4", G, 3) + s("M-8-97.4q3.4-2.6 6-.6t6-2.4", R, 2) }); }
+function professor({ x, y, gr = 160, haltung = "steht", gesicht, greift, greift2, spiegel = false, dreh = 0, um = [0, 0], mehr = {} }) {
+  const m = gr / 160, o = { ...(typeof haltung === "string" ? PROFFIGUR.HALTUNG[haltung] : haltung), ...mehr }; if (gesicht) o.gesicht = gesicht;
+  const arm = (ziel, sx) => { const r = dreh * Math.PI / 180, px = (ziel[0] - x) / m * (spiegel ? -1 : 1) - um[0], py = (ziel[1] - y) / m - um[1], qx = px * Math.cos(r) + py * Math.sin(r) + um[0], qy = -px * Math.sin(r) + py * Math.cos(r) + um[1], dx = qx - sx, dy = qy + 86, w = Math.atan2(-dx, dy) * 180 / Math.PI; return [w - 6, w + 6, Math.hypot(dx, dy) / 43.8]; };
+  if (greift) o.arm = arm(greift, -10); if (greift2) o.arm2 = arm(greift2, 12);
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m}) rotate(${dreh} ${um[0]} ${um[1]})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(o); return g;
+}
+const saege = (x, y, w = 0, m = 1) => gruppe({ transform: `translate(${x} ${y}) rotate(${w}) scale(${m})` }, flaeche("M0-8L-56-2V3L-50 7L-44 3L-38 7L-32 4L-26 8L-20 5L-14 9L-8 6L0 10Z", "#c9d2da", { stroke: "#24221f", "stroke-width": 1.6, "stroke-linejoin": "round" }), flaeche("M-2-11H12Q20-10 20 2Q18 13 8 13H-2Z", "#a86b32", { stroke: "#24221f", "stroke-width": 1.8 }), el("ellipse", { cx: 9, cy: 1, rx: 4.5, ry: 5.5, fill: "#fff" }));
+  function denkblase({ x, y, b, h, kopf, op = 1 }, ...t) { const g = gruppe({ opacity: op }); gedankenblase(e => g.append(gruppe({ transform: "scale(.5)" }, e)), { x: 2 * x, y: 2 * y, b: 2 * b, h: 2 * h, kopf: kopf.map(v => 2 * v) }); g.append(...t); return g; }
+  const mix = (a, b, u) => a + (b - a) * u, blass = (op, ...t) => gruppe({ opacity: op }, ...t);
+  function buehne(svg) { svg.setAttribute("viewBox", "0 0 720 552"); const g = gruppe({ transform: `scale(${720 / 390})` }); svg.replaceChildren(g); return e => (g.append(e), e); }
+  const HOLZ = "#c08a4a", HR = "#6b4014", OR = "#e8730c", BL = 160, BR = 316, CM = .85, H = x => 194 + .218 * (x - BL), LAUB = ["#c2532d", "#f2b705", "#d6402b", "#d98324"];
+  const berg = () => gruppe({}, kasten(0, 0, 390, 300, "#cdeafc"), el("circle", { cx: 366, cy: 22, r: 13, fill: "#ffd23f" }), flaeche(`M0 ${H(0)}L390 ${H(390)}V300H0Z`, "#8cc36c"));
+  const blatt = (x, y, f, w = 0, m = 1) => flaeche("M-8 0q8-9 16 0q-8 9-16 0z", LAUB[f % 4], { stroke: "#7a3a0c", "stroke-width": .8, transform: `translate(${x} ${y}) rotate(${w}) scale(${m})` });
+  const haufen = () => gruppe({}, flaeche(`M10 ${H(10) + 4}Q18 136 52 130Q88 134 102 ${H(102) + 3}Q56 ${H(56) + 8} 10 ${H(10) + 4}Z`, "#d98324", { stroke: "#8a4a0c", "stroke-width": 1.6 }), ...[[34, 154, 0], [54, 142, 1], [72, 156, 0], [44, 166, 1], [84, 170, 2], [26, 170, 2], [62, 172, 1]].map(([x, y, f], i) => blatt(x, y, f, i * 40)));
+  const bein = (x, o, u) => kasten(x - 6, o, 12, u - o, HOLZ, { stroke: HR, "stroke-width": 2 }), brett = (l, r, dy = 0) => { const y0 = H(BL) - l * CM - 4 - dy, y1 = H(BR) - r * CM - 4 - dy, k = .12 * (y1 - y0), a = [BL - 19, y0 - k], b = [BR + 19, y1 + k]; return gruppe({}, linie(a, b, { stroke: HR, "stroke-width": 12 }), linie(a, b, { stroke: "#dba968", "stroke-width": 8 })); };
+  const tiefer = () => gruppe({}, linie([BL, H(BL)], [346, H(BL)], { stroke: D, "stroke-width": 2, "stroke-dasharray": "6 5" }), zug(`M340 ${H(BL)}V${H(BL) + 34}M334 ${H(BL)}h12M334 ${H(BL) + 34}h12`, "#b84a00", 4), schrift2(366, H(BL) + 9, "40", 19, "#b84a00"), schrift2(366, H(BL) + 27, "cm", 16, "#b84a00"));
+  const steht = (x, o = {}) => professor({ x, y: H(x) + 3, gr: 128, spiegel: true, ...o });
+  /* Er sitzt, Hüfte bei x, y, Füße nach links. w: Neigung */
+  const sitzt = (x, y, w, gesicht, arme = {}, b = 78) => { const m = 128 / 160; return professor({ x, y: y + 36 * m, gr: 128, dreh: w, um: [0, -36], gesicht, mehr: { bein1: [b, b - 26, b - 26, 1.15], bein2: [b + 7, b - 12, b - 12, 1.15], ...arme } }); };
+  const W = Math.atan2(H(BR) - 110 * CM - H(BL) + 30 * CM, BR - BL) * 180 / Math.PI, auf = x => H(BL) - 30 * CM - 11 + Math.tan(W * Math.PI / 180) * (x - BL);
+  return {
+    frage(svg, t) { // Die Bank soll am Hang gerade stehen. Wie lang müssen die Beine sein?
+      const add = buehne(svg), op = weich(t, 500, 250); add(berg()); add(haufen()); add(tiefer()); add(steht(128, { gesicht: "augenhoch", greift: [150, 122], greift2: [106, 122] })); add(kasten(76, 116, 119, 13, HOLZ, { stroke: HR, "stroke-width": 2 })); add(schrift2(258, 137, "Latte für beide Beine:", 16)); add(schrift2(258, 157, "140 cm", 19)); 
+      if (op) add(denkblase({ x: 160, y: 2, b: 206, h: 112, kopf: [142, 62], op }, flaeche("M196 66L332 92V96H196Z", "#8cc36c"), kasten(218, 42, 8, 30, HOLZ, { stroke: HR, "stroke-width": 1.4 }), kasten(302, 42, 8, 46, HOLZ, { stroke: HR, "stroke-width": 1.4 }), kasten(208, 34, 112, 8, "#dba968", { rx: 2, stroke: HR, "stroke-width": 1.4 }), schrift2(240, 59, "?", 25, LILA), schrift2(288, 63, "?", 25, LILA)));
+    },
+    saegen(svg, t) { // Er nimmt die Hälfte und rückt den Strich um 40 cm
+      const add = buehne(svg), u = weich(t, 1350, 750), X = 27, k = 2.4, S = mix(70, 30, u), cut = t > 3000 ? weich(t, 3000, 200) : 0, z = t > 2300 && t < 3000 ? 8 * Math.sin(t / 50) : 0, y = 132, sx = X + S * k; add(kasten(0, 0, 390, 300, "#cdeafc")); add(kasten(0, 226, 390, 80, "#8cc36c")); add(professor({ x: 322, y: 250, gr: 212, gesicht: t > 1350 ? "stolz" : "freundlich" }));
+      for (const q of [70, 330]) add(zug(`M${q} ${y + 16}L${q - 16} 236M${q} ${y + 16}L${q + 16} 236`, "#7a5a3a", 7)); add(kasten(X - 5 * cut, y, S * k, 28, HOLZ, { stroke: HR, "stroke-width": 2.5 })); add(kasten(sx + 5 * cut, y, (140 - S) * k, 28, HOLZ, { stroke: HR, "stroke-width": 2.5 })); if (u > 0) add(kasten(sx + 5 * cut, y + 2, 40 * k * u, 24, OR, { opacity: .85 })); if (u === 1) add(schrift2(X + 50 * k + 5 * cut, y + 15, "+ 40", 21, "#fff"));
+      add(zug(`M${sx} ${y - 12}V${y + 40}`, LILA, cut ? 0 : 4)); const l = u < 1 ? 70 : 30; if (!u || u === 1) for (const [x, n] of [[X + S * k / 2, l], [232, 140 - l]]) { add(kasten(x - 40, y + 38, 80, 30, "#fff", { rx: 8 })); add(schrift2(x, y + 54, n + " cm", 22)); } if (t > 2150 && !cut) add(saege(sx, y - 34 + z, -90, 1.3));
+    },
+    bauen(svg, t) { // Die Beine kommen an den Hang, das Brett darauf wird schief
+      const add = buehne(svg), a = weich(t, 100, 450), b = weich(t, 500, 450), c = weich(t, 1000, 350); add(berg()); add(haufen()); add(steht(116, { gesicht: t > 1350 ? "ratlos" : "stolz", greift: [138, 128] })); if (a) add(gruppe({ transform: `translate(${-22 * (1 - a)} ${-60 * (1 - a)})`, opacity: Math.min(1, a * 5) }, bein(BL, H(BL) - 30 * CM, H(BL) + 3))); if (b) add(gruppe({ transform: `translate(${-170 * (1 - b)} ${-20 * (1 - b) - 60 * Math.sin(b * Math.PI)})`, opacity: Math.min(1, b * 5) }, bein(BR, H(BR) - 110 * CM, H(BR) + 3))); if (c) add(blass(Math.min(1, c * 3), brett(30, 110, 60 * (1 - c)))); if (c === 1) { add(schrift2(BL + 38, H(BL) - 8, "30 cm", 18)); add(schrift2(BR + 40, H(BR) - 34, "110 cm", 18)); }
+    },
+    rutschen(svg, t) { // Er setzt sich und rutscht bergauf in den Laubhaufen
+      const add = buehne(svg), s = Math.max(0, Math.min(1, (t - 800) / 800)) ** 2, f = Math.max(0, Math.min(1, (t - 1600) / 380)), p = Math.max(0, Math.min(1, (t - 1980) / 800)); add(berg()); add(bein(BL, H(BL) - 30 * CM, H(BL) + 3)); add(bein(BR, H(BR) - 110 * CM, H(BR) + 3)); add(brett(30, 110)); if (f === 1) add(haufen());
+      const x = mix(286, 146, s); if (!f) add(sitzt(x, auf(x), W, t < 800 ? "stolz" : "erschrocken", t < 800 ? { arm: [50, 86] } : { arm: [80, 130], arm2: [-60, -120] })); else if (f < 1) add(sitzt(mix(146, 56, f), mix(auf(146), 152, f * f) - 16 * Math.sin(f * Math.PI), mix(W, 16, f), "erschrocken", { arm: [80, 130], arm2: [-60, -120] })); else { add(sitzt(56, 152, 16, "verlegen", { arm: [60, 40], arm2: [-70, -40] }, 96)); add(gruppe({}, flaeche(`M10 ${H(10) + 4}Q30 150 56 160Q90 156 102 ${H(102) + 3}Q56 ${H(56) + 8} 10 ${H(10) + 4}Z`, "#d98324", { stroke: "#8a4a0c", "stroke-width": 1.6 }))); add(blatt(58, 60, 2, -20, 1.3)); }
+      if (f < 1) add(haufen()); if (p > 0 && p < 1) [[-60, 120], [-30, 170], [6, 190], [44, 160], [78, 130], [100, 90], [-10, 120]].forEach(([dx, v], i) => add(blatt(56 + dx * p * 1.3, 140 - v * 4 * p * (1 - p) * .7 + 30 * p, i, p * 400 + i * 50, 1.2)));
+    },
+    schluss(svg, t = 9e3) { // Beide Beine nebeneinander: 40 cm wollte er, wie viel ist es wirklich?
+      const add = buehne(svg), k = 1.4, B = 234, a = weich(t, 150, 350), b = weich(t, 550, 350), c = weich(t, 1050, 250), y30 = B - 30 * k, y110 = B - 110 * k; add(kasten(0, 0, 390, 300, "#cdeafc")); add(kasten(0, B - 6, 390, 80, "#8cc36c")); add(professor({ x: 62, y: 250, gr: 164, spiegel: true, gesicht: "gruebelt" })); add(blatt(58, 88, 2, -20, 1.5)); add(blatt(84, 104, 1, 30, 1.2)); 
+      add(kasten(150, y30, 40, 30 * k, HOLZ, { stroke: HR, "stroke-width": 2.5 })); add(schrift2(170, B - 18, "30", 21)); add(kasten(232, y110, 40, 110 * k, HOLZ, { stroke: HR, "stroke-width": 2.5 })); add(schrift2(252, B - 18, "110", 21)); if (a) { add(blass(a, kasten(150, y30 - 40 * k, 40, 40 * k, OR, { stroke: "#8a3f00", "stroke-width": 2.5 }), schrift2(170, y30 - 20 * k, "40", 21, "#fff"), schrift2(170, y30 - 40 * k - 14, "gewollt", 17, "#8a3f00"))); }
+      if (b) add(blass(b, zug(`M194 ${y30}H296`, LILA, 2.5, { "stroke-dasharray": "5 5" }), zug(`M290 ${y30}V${y110}M282 ${y30}h16M282 ${y110}h16`, LILA, 4.5))); if (c) add(blass(c, schrift2(342, (y30 + y110) / 2 - 24, "wirklich", 17, LILA), schrift2(342, (y30 + y110) / 2 + 4, "? cm", 31, LILA)));
+    }
+  };
+})();
 async function szeneBank(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht an einem Hang. Rechts liegt der Boden 40 cm tiefer als links. Er sägt eine Latte von 140 cm in zwei Beine, 30 cm und 110 cm, und baut daraus eine Bank. Das rechte Bein ist viel zu lang, die Bank ist schief. Er setzt sich, rutscht den Hang hinauf und landet in einem Haufen Blätter."></svg>';
-  const svg = ziel.firstChild, B = o => hang(svg, o), ende = "„Ich bin bergauf gerutscht!“", steht = { x: 206, y: HANG(206), spiegel: -1 };
-  if (ruhig) { B({ ...LIEGT, masse: ["30 cm", "110 cm"] }); sag(ende); return fertig(); }
-  const bau = { latte: 1, brett: null, prof: steht };
-  B(bau); sag("„Aus dieser Latte säge ich beide Beine.“"); await warte(2300); if (alt()) return;
-  B({ ...bau, tiefer: true }); sag("„Rechts ist der Boden 40 cm tiefer. Das rechte Bein muss 40 cm länger sein.“"); await warte(3300); if (alt()) return;
-  sag("„Die Hälfte ist 70. Plus 40 sind 110. Fertig gerechnet!“"); await warte(1500); if (alt()) return;
-  await verlauf(400, u => B({ ...bau, tiefer: true, schnitt: Math.max(u, .01) }), alt); if (alt()) return; await warte(1900); if (alt()) return;
-  await verlauf(900, u => B({ ...bau, schnitt: 1, flug: weich(u, 0, 1) }), alt); if (alt()) return;
-  await verlauf(350, u => B({ brett: Math.max(u, .01), prof: steht }), alt); if (alt()) return;
-  sag("„Und jetzt: Pause.“"); await warte(700); if (alt()) return;
-  await verlauf(1500, u => { const x = 206 + 242 * u; B({ prof: { x, y: HANG(x), spiegel: -1, gang: u * 19 } }); }, alt); if (alt()) return;
-  const sitz = x => ({ sitzt: true, x, y: aufBrett(x), w: SCHIEF }); B({ prof: sitz(448) }); await warte(900); if (alt()) return; blase.hidden = true;
-  await verlauf(850, u => B({ prof: sitz(448 - 222 * u * u) }), alt); if (alt()) return;
-  const [ax, ay] = [226, aufBrett(226)]; await verlauf(420, u => B({ prof: { sitzt: true, x: ax + (112 - ax) * u, y: ay + (322 - ay) * u * u, w: SCHIEF + (18 - SCHIEF) * u, bein: 78 + 18 * u } }), alt); if (alt()) return;
-  await verlauf(700, u => B({ ...LIEGT, blaetter: Math.min(u, .999) }), alt); if (alt()) return;
-  B({ ...LIEGT, masse: ["30 cm", "110 cm"] }); sag(ende); await warte(2000); if (!alt()) fertig();
+  const nr = ++filmLauf, alt = () => nr !== filmLauf; blase.hidden = true;
+  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen will am Hang eine gerade Bank bauen. Rechts liegt der Boden 40 cm tiefer. Er teilt eine Latte von 140 cm in der Mitte und rückt den Strich dann um 40 cm. So werden die Beine 30 cm und 110 cm lang. Die Bank ist schief. Er setzt sich, rutscht den Hang hinauf und landet in einem Laubhaufen. Am Ende stehen beide Beine nebeneinander: 40 cm mehr sollten es sein, der wirkliche Unterschied hat ein Fragezeichen."></svg>'; const svg = ziel.firstChild;
+  if (ruhig) { bankfilm.schluss(svg); return fertig(); }
+  const lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const v = Math.min(Math.max(t - t0, 0), ms); f(v); v < ms && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
+  for (const [ms, bild] of [[3500, "frage"], [3500, "saegen"], [2300, "bauen"], [3100, "rutschen"], [2700, "schluss"]]) { await lauf(ms, t => bankfilm[bild](svg, t)); if (alt()) return; }
+  fertig();
 }
 
 /* ---------- 1 Die Bank ---------- */
