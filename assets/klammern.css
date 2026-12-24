@@ -15,9 +15,7 @@
 .paare .an{background:var(--gutbg);border-color:var(--gut)}
 #steg-1 .zwischen{position:static;background:#1c1a17}
 #steg-1 .pfeil:not(.nur-film){top:.4rem}
-/* Tafel und Knöpfe stehen unter dem Film, sonst verdecken sie Teile vom Bild. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
-#steg-1.film .pfeil.nur-film,#steg-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#steg-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
+/* Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
 @media (min-width:52rem){#steg-1.film .rahmen{max-width:clamp(24rem,calc((100vh - 34rem) * 1.5),38rem);margin-inline:auto}}
 #steg-1:not(.film) .ecke{left:auto;right:.3rem}
 @media (max-width:420px){.heft>li>b{font-size:1.2rem}}

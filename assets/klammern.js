@@ -272,7 +272,7 @@ const FILM = (() => {
     for (const [ms, f] of BILDER) { await new Promise(g => { let t = 0, vor = null; male(f, 0); requestAnimationFrame(function s(jetzt) { if (alt()) return g(); if (vor !== null) t += Math.min(jetzt - vor, 100); vor = jetzt; male(f, Math.min(t, ms)); t < ms ? requestAnimationFrame(s) : g(); }); }); if (alt()) return; }
     fertig();
   }
-  return { szene, badeente };
+  return { szene, badeente, TEXT };
 })();
 
 /* ---------- 1 Der Steg ---------- */
@@ -290,7 +290,7 @@ aufgabe($("a-steg-1"), { frage: "Wie viele Bretter hat der Steg wirklich noch?",
   ok: "8 + 5 = 13 Bretter sind weg, also 20 − 13 = 7. Du kannst sie auch nacheinander wegnehmen: 20 − 8 − 5 = 7. Der Professor hat die 5 vom Tisch dazugezählt, statt sie abzuziehen.",
   fehler: [{ wert: 17, text: "So hat der Professor gerechnet. Die 5 Bretter für den Tisch kommen aber nicht dazu, sie gehen auch weg." }, { wert: 13, text: "13 Bretter sind weg. Gefragt ist, wie viele übrig bleiben." }, { wert: 12, text: "Du hast nur die Bank abgezogen. Der Tisch braucht auch Bretter." }, { wert: 15, text: "Du hast nur den Tisch abgezogen. Die Bank braucht auch Bretter." }, { wert: 33, text: "Du hast alles zusammengezählt. Die Bretter für Bank und Tisch gehen aber weg." }],
   sonst: "Wie viele Bretter sind zusammen weg? Zieh sie von 20 ab.", hilfen: ["Bank und Tisch zusammen: 8 + 5 = 13 Bretter.", "20 − 13 = 7."] });
-beimZeigen["steg-1"] = einmal(filmBuehne($("steg-1"), FILM.szene));
+beimZeigen["steg-1"] = einmal(filmBuehne($("steg-1"), szeneFilm("klammern-1", FILM.TEXT)));
 
 const S2 = $("b-steg-2");
 function zurueckLegen(t) {
