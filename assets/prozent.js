@@ -90,90 +90,44 @@ function irrwege(art, { G, W, p, e = "€" }) {
   return alle.filter(([w], i) => Math.abs(w - soll) > .03 && !alle.slice(0, i).some(([v]) => Math.abs(v - w) < .025)).map(([wert, text]) => ({ wert, text, tol: .011 }));
 }
 
-/* ---------- Das Zimmer: Der Boden ist selbst ein Balken, ohne Striche, sonst könnte man 90 % abzählen ---------- */
-const FARBTON = "#c2452d", YB = 290;
-function zimmer(svg, { x = 648, w = 0, bis = 90, nass = true, eimer = null, halten = true, masse = null, trockner = null, spuren = false, sag = "", gesicht = "verlegen" }) {
-  svg.classList.add("zimmer"); svg.setAttribute("viewBox", eimer !== null ? "0 -85 720 435" : `0 0 720 ${masse ? 460 : 350}`); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", sag); svg.replaceChildren();
-  const add = e => (svg.append(e), e);
-  if (masse) add(el("rect", { y: 345, width: 720, height: 120, fill: "#fff" }));
-  add(el("rect", { y: -90, width: 720, height: YB + 90, fill: "#f6ecd6" })); add(el("rect", { y: -90, width: X0, height: 435, fill: "#cdb98f" })); add(el("rect", { x: 680, y: -90, width: 40, height: 435, fill: "#cdb98f" }));
-  add(el("rect", { x: 56, y: 112, width: 84, height: YB - 112, fill: "#8d6238", stroke: "#5f3f20", "stroke-width": 4 })); add(el("circle", { cx: 126, cy: 206, r: 5, fill: "#f7c600" }));
-  add(el("rect", { x: X0, y: YB, width: BREIT, height: 45, fill: "#e6cfa0" }));
-  const farbe = add(el("rect", { x: X0, y: YB, width: 0, height: 45, fill: FARBTON })), glanz = add(el("g", { stroke: "#fff", "stroke-width": 4, "stroke-linecap": "round", opacity: .55 }));
-  add(el("rect", { x: X0, y: YB, width: BREIT, height: 45, fill: "none", stroke: "#5f3f20", "stroke-width": 3 })); add(el("rect", { y: 335, width: 720, height: 15, fill: "#a58c60" }));
-  let tafel = null;
-  if (eimer !== null) {
-    add(el("rect", { x: 262, y: 8, width: 290, height: 128, rx: 14, fill: "#fff", stroke: "#625d55", "stroke-width": 3 }));
-    add(el("path", { d: "M286 36Q328 -4 370 36", fill: "none", stroke: "#7a8290", "stroke-width": 4 }));
-    add(el("rect", { x: 284, y: 32, width: 88, height: 95, fill: "#e8ebf0" })); const f = add(el("rect", { x: 284, width: 88, fill: FARBTON })); add(el("path", { d: "M284 32V127H372V32", fill: "none", stroke: "#4c525c", "stroke-width": 5 }));
-    const k = add(el("path", { fill: "none", stroke: "#24221f", "stroke-width": 3 })), t = add(schrift([466, 54], "", "t-gross")); add(schrift([466, 100], "verbraucht", "sp"));
-    tafel = v => { const y = 32 + v * .95; f.setAttribute("y", y); f.setAttribute("height", 127 - y); k.setAttribute("d", `M380 32H390V${y}H380`); t.textContent = Math.round(v) + " %"; };
-    tafel(eimer);
-  }
-  if (trockner) { add(el("rect", { x: 48, y: 212, width: 118, height: 74, rx: 10, fill: "#3d4a63", stroke: "#1f2838", "stroke-width": 3 })); add(el("rect", { x: 57, y: 222, width: 100, height: 46, rx: 5, fill: "#fff" })); const t = add(schrift([107, 247], trockner, "t-gross")); t.style.stroke = "none"; if (trockner.startsWith("?")) { t.style.fill = "#8a1660"; } }
-  if (spuren) for (let i = 0; i < 9; i++) add(el("ellipse", { cx: 250 + i * 46, cy: i % 2 ? 303 : 320, rx: 15, ry: 6, fill: "#7d2313" }));
-  const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }));
-  const EIMER = (a, b) => `<path d="M${a - 13} ${b - 30}Q${a} ${b - 50} ${a + 13} ${b - 30}" fill="none" stroke="#7a8290" stroke-width="3"/><path d="M${a - 14} ${b - 32}H${a + 14}V${b}H${a - 14}Z" fill="#aab2be" stroke="#4c525c" stroke-width="3"/>`;
-  p.innerHTML = profBild(halten ? ["steht", { arm: [107, 107], arm2: [-26, 10, .85], hand: "faust", gesicht }] : ["verlegen", { gesicht }]) + (halten ? `<path d="M-52-108L-38-10" stroke="#b98f5c" stroke-width="6"/><path d="M-52-1H-24" stroke="${FARBTON}" stroke-width="12"/>` + EIMER(16, -10) : EIMER(3, 2));
-  const stell = (x, w = 0) => { p.style.transform = ort(x, 306, w); }; stell(x, w);
-  const streich = b => { farbe.setAttribute("width", b / 100 * BREIT); glanz.replaceChildren(); if (nass) for (let i = 0, x = X0 + 18; x + 34 < px(b); i++, x += [47, 81, 38, 66, 93][i % 5]) glanz.append(linie([x, 303 + i % 3 * 9], [x + 22, 303 + i % 3 * 9])); }; streich(bis);
-  if (masse) {
-    add(schrift([X0, 382], "Boden", "", "start")); add(schrift([X0, 434], "Prozent", "", "start"));
-    for (const [q, lx, o, u] of [[90, 470, "18 m²", masse], [100, 632, "20 m²", "100 %"]]) { add(el("path", { d: `M${px(q)} ${YB}V344L${lx} 362`, fill: "none", stroke: "#24221f", "stroke-width": 3 })); add(schrift([lx, 382], o, "t-klein")); add(schrift([lx, 434], u, u === "?" ? "fr" : "t-gross")); }
-  }
-  return { p, stell, streich, tafel };
+/* ---------- Das Bad: Beide Wannen haben dieselbe Form (200 l und 10 l, jede Kante geteilt durch 2,714). Die Wände sind gerade, darum ist die Wasserhöhe selbst ein Balken ---------- */
+const FILMTEXT = "Professor Daumen will baden. Seine Wanne soll zu 40 Prozent voll sein. Bei der kleinen Wanne von der Badeente machen 4 Krüge Wasser 40 Prozent. Er denkt: Auch bei mir sind 4 Krüge 40 Prozent, und gießt 4 Krüge in seine große Wanne. Mit Anzug, Taucherbrille und Schnorchel setzt er sich hinein. Das Wasser ist hauchdünn, die Badeente kippt um. Auf der Karte ist „4 Krüge = 40 %“ bei der großen Wanne durchgestrichen, dort sind es weniger als 40 %. Am Ende fragt er sich: 40 Prozent. Wovon?";
+function schlussbild(ziel, blase, fertig = () => {}) { filmLauf++; blase.hidden = true; ziel.innerHTML = `<img class="film3d" src="../assets/filme/prozent-1-ende.jpg" width="780" height="520" alt="${FILMTEXT}">`; fertig(); }
+const LILA40 = "#8a1660", MESSING = "#c9a24a";
+/* x links, y Wannenboden, b Breite, voll: Anteil der Höhe. Vorn ist Glas. seite: wo der Hahn ist */
+function wanne(add, x, y, b, voll, seite = 1) {
+  const h = b * .257, w = b / 440, r = seite > 0 ? x + b : x, k = seite * w, rohr = `M${r} ${y - h}v${-44 * w}q0 ${-26 * w} ${-26 * k} ${-26 * w}t${-26 * k} ${26 * w}`;
+  for (const [f, d] of [["#7a5c1a", 15], [MESSING, 9]]) add(el("path", { d: rohr, fill: "none", stroke: f, "stroke-width": d * w }));
+  for (const q of [.1, .9]) add(el("path", { d: `M${x + b * q - 13 * w} ${y}h${26 * w}l${-6 * w} ${24 * w}h${-14 * w}Z`, fill: MESSING, stroke: "#7a5c1a", "stroke-width": 2 }));
+  if (voll) { add(el("rect", { x, y: y - h * voll, width: b, height: h * voll, fill: "#3f9fe0", opacity: .8 })); add(linie([x, y - h * voll], [x + b, y - h * voll], { stroke: "#1259a8", "stroke-width": 2 })); }
+  add(el("path", { d: `M${x - 2.5} ${y - h}V${y + 2.5}H${x + b + 2.5}V${y - h}`, fill: "none", stroke: "#5f7480", "stroke-width": 5 }));
+  add(linie([x - 9 * w, y - h], [x + b + 9 * w, y - h], { stroke: "#5f7480", "stroke-width": 20 * w, "stroke-linecap": "round" })); add(linie([x - 9 * w, y - h], [x + b + 9 * w, y - h], { stroke: "#fff", "stroke-width": 20 * w - 5, "stroke-linecap": "round" }));
 }
-/* ---------- Denkblase im Film: erst die Mathefrage, dann sein Denkfehler ---------- */
-/* Die Blase ist auch im Dunkelmodus weiß, darum stehen hier feste Farben. bild(g) zeichnet den Inhalt in die Gruppe g */
-const denkText = (g, x, y, t, px = 60, f = "#24221f") => { const e = schrift([x, y], t); e.style.cssText = `font-size:${px}px;font-weight:700;fill:${f};stroke:none`; g.append(e); };
-const denkBlase = (svg, kasten, bild) => { const g = gedankenblase(e => svg.append(e), kasten); bild(g); return g; };
-const denkBlende = (g, von, nach) => g.animate([{ opacity: von }, { opacity: nach }], { duration: von < nach ? 300 : 200, fill: "both" }).finished;
-async function denkAblauf(svg, alt, kasten, frage, irrtum) {
-  for (const [bild, ms] of [[frage, 2800], [irrtum, 1700]]) { const g = denkBlase(svg, kasten, bild); await denkBlende(g, 0, 1); await warte(ms); if (alt()) return; await denkBlende(g, 1, 0); g.remove(); }
-}
-/* v: So viel ist gestrichen (0 bis 1) */
-const denkBoden = (g, x, y, b, v) => { g.append(el("rect", { x, y, width: b, height: 34, fill: "#e6cfa0" }), el("rect", { x, y, width: b * v, height: 34, fill: FARBTON }), el("rect", { x, y, width: b, height: 34, fill: "none", stroke: "#5f3f20", "stroke-width": 4 })); };
-const wieWeit = x => g => { // Mathefrage: Wie viel Prozent vom Boden sind gestrichen?
-  denkBoden(g, x + 80, -88, 260, 0); const v = el("linearGradient", { id: "denk-nass" }); v.append(el("stop", { offset: .12, "stop-color": FARBTON }), el("stop", { offset: .88, "stop-color": FARBTON, "stop-opacity": 0 })); // verläuft, damit niemand eine Zahl ablesen kann
-  g.append(v, el("rect", { x: x + 82, y: -86, width: 256, height: 30, fill: "url(#denk-nass)" })); denkText(g, x + 182, -128, "?", 78, "#8a1660"); denkText(g, x + 242, -126, "%", 58, "#1259a8"); };
-const wieEimer = x => g => { // sein Denkfehler: Der Eimer zeigt, wie weit der Boden ist
-  g.append(el("rect", { x: x + 78, y: -160, width: 70, height: 96, fill: "#e8ebf0" }), el("rect", { x: x + 78, y: -122, width: 70, height: 58, fill: FARBTON }), el("path", { d: `M${x + 78} -160V-64H${x + 148}V-160`, fill: "none", stroke: "#4c525c", "stroke-width": 5 }), el("path", { d: `M${x + 80} -158Q${x + 113} -196 ${x + 146} -158`, fill: "none", stroke: "#7a8290", "stroke-width": 4 }));
-  denkText(g, x + 190, -112, "=", 64); denkBoden(g, x + 226, -128, 130, .4); };
-const Z_LINKS = { x: 20, y: -206, b: 420, h: 190, kopf: [214, 158] };
-/* Im Film ist die Wand höher: Platz für die Denkblase */
-const hoch = svg => { svg.setAttribute("viewBox", "0 -212 720 562"); svg.append(el("rect", { y: -212, width: 720, height: 130, fill: "#f6ecd6" }), el("rect", { y: -212, width: X0, height: 130, fill: "#cdb98f" }), el("rect", { x: 680, y: -212, width: 40, height: 130, fill: "#cdb98f" })); };
-/* Schluss: zwei gleich lange Balken. Oben das Ganze vom Eimer, unten der ganze Boden. u: So weit ist der untere schon gewachsen */
-function zweiBalken(svg, u = 1) {
-  svg.querySelector(".zwei")?.remove(); const g = el("g", { class: "zwei" }), T = (x, y, t, px, f) => denkText(g, x, y, t, px, f); svg.append(g);
-  g.append(el("rect", { x: 14, y: -200, width: 692, height: 186, rx: 14, fill: "#fff", stroke: "#24221f", "stroke-width": 4 }));
-  [["Farbe", "verbraucht", .4, "40 %", "#1259a8"], ["Boden", "gestrichen", .9 * u, u < 1 ? "" : "? %", "#8a1660"]].forEach(([a, b, v, t, f], i) => { const y = -152 + i * 88; T(118, y - 17, a, 32); T(118, y + 17, b, 32); g.append(el("rect", { x: 222, y: y - 24, width: 350, height: 48, fill: "#e6cfa0" }), el("rect", { x: 224, y: y - 22, width: 346 * v, height: 44, fill: FARBTON }), el("rect", { x: 222, y: y - 24, width: 350, height: 48, fill: "none", stroke: "#5f3f20", "stroke-width": 4 })); T(638, y, t, i ? 52 : 44, f); });
-}
-const SAGT = "„Erst 40 Prozent! Hinter mir ist noch viel Platz.“";
-async function szeneBoden(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = "<svg></svg>"; const svg = ziel.firstChild, NAME = "Professor Daumen fragt sich: Wie viel Prozent vom Boden sind gestrichen? Er denkt: So viel, wie im Eimer verbraucht ist. Er streicht und geht dabei rückwärts, von der Tür weg. Der Eimer zeigt 40 Prozent. Da stößt er hinten an die Wand. Vor ihm ist der ganze Boden nass. Zwei Balken zeigen: 40 Prozent der Farbe sind verbraucht. Der Balken für den Boden ist viel länger, daneben steht: Wie viel Prozent?", HUCH = "„Huch. Die Wand ist schon da.“";
-  if (ruhig) { zimmer(svg, { eimer: 40, sag: NAME }); hoch(svg); zweiBalken(svg); sag(HUCH); return fertig(); }
-  const z = zimmer(svg, { x: 180, bis: 16, eimer: 5, sag: NAME, gesicht: "freundlich" }), q = s => svg.querySelector(s);
-  const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  hoch(svg); await warte(700); if (alt()) return;
-  await denkAblauf(svg, alt, Z_LINKS, wieWeit(20), wieEimer(20)); if (alt()) return;
-  laufen(q, 2400, -1);
-  await zeit(2400, u => { const x = 180 + 404 * u; z.stell(x, Math.sin(u * 32) * 2); z.streich((x - 36 - X0) / 6.4); z.tafel(5 + 35 * u); }); if (alt()) return;
-  sag(SAGT); await warte(1700); if (alt()) return;
-  laufen(q, 520, -1);
-  await zeit(560, u => { const x = 584 + 68 * u; z.stell(x); z.streich(Math.min(90, (x - 36 - X0) / 6.4)); }); if (alt()) return;
-  blase.hidden = true; profGesicht(z.p, "erschrocken");
-  await zeit(900, u => z.stell(652 - 4 * u, -13 * Math.sin(u * 15) * (1 - u))); if (alt()) return; // Rumms an die Wand
-  profGesicht(z.p, "verlegen"); sag(HUCH); await warte(500); if (alt()) return; await zeit(1100, u => zweiBalken(svg, Math.min(u, .999))); if (alt()) return; zweiBalken(svg); await warte(1900); if (!alt()) fertig();
+const wannenlinie = (add, x, y, b, wo) => { const Y = y - b * .257 * .4; add(linie([x - 10, Y], [x + b + 10, Y], { stroke: LILA40, "stroke-width": 4, "stroke-dasharray": "11 7" })); const t = add(schrift([wo, Y], "40 %", "t-klein")); t.style.setProperty("fill", LILA40, "important"); };
+const badeente = (x, y, m, dreh = 0) => `<g transform="translate(${x} ${y}) scale(${m}) rotate(${dreh})" stroke="#6b4a08" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M-24-14Q-28 5-8 6H12Q30 4 30-24Q20-14 8-18Q-8-24-24-14Z" fill="#f7c600"/><path d="M-2-10Q10-16 19-10Q14 0 4-1Q-2-3-2-10Z" fill="#e8ae00"/><circle cx="-13" cy="-29" r="15.5" fill="#f7c600"/><path d="M-26-27Q-40-30-42-24Q-36-22-28-22Q-36-20-37-17Q-28-15-23-21Z" fill="#e8730c"/><circle cx="-16" cy="-33" r="3" fill="#1d1a19" stroke="none"/></g>`;
+/* Taucherbrille und Schnorchel in den Maßen vom Professor, wenn er sitzt */
+const TAUCHER = `<g transform="translate(0 37) rotate(6)" fill="none"><path transform="translate(0 -13)" d="M-20-123H12Q17-123 16-114Q15-105 7-106L-2-110L-11-106Q-20-105-21-114Q-22-123-20-123Z" fill="#a8ecf0" fill-opacity=".45" stroke="#1b7a5f" stroke-width="3.4" stroke-linejoin="round"/><path d="M-4-96Q8-88 18-98Q24-106 23-160" stroke="#f08a1c" stroke-width="4.6" stroke-linecap="round"/><path d="M23-160v-9" stroke="#2b2b2e" stroke-width="5.6"/></g>`;
+/* klein: kleine Wanne daneben. voll: Anteil Wasser in seiner Wanne. unten: Schrift unter dem Bild als [x, Name, Zahl] */
+function bad(svg, { klein = false, voll = .02, unten = null, sag }) {
+  svg.classList.add("zimmer"); const Y = 330, B = klein ? 392 : 440, x = klein ? 304 : 124; svg.setAttribute("viewBox", `0 0 720 ${unten ? 486 : 384}`); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", sag); svg.replaceChildren();
+  const add = e => (svg.append(e), e), html = t => { add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" })).innerHTML = t; };
+  add(el("rect", { width: 720, height: 300, fill: "#dfeeee" })); for (let i = 1; i < 12; i++) add(linie([i * 60, 0], [i * 60, 298], { stroke: "#fff", "stroke-width": 2 })); for (let i = 1; i < 5; i++) add(linie([0, i * 60], [720, i * 60], { stroke: "#fff", "stroke-width": 2 }));
+  add(el("rect", { y: 298, width: 720, height: 86, fill: "#dcc3a0" })); if (unten) add(el("rect", { y: 384, width: 720, height: 102, fill: "#fff" }));
+  add(el("rect", { x, y: Y - B * .257, width: B, height: B * .257, fill: "#fff" }));
+  if (profAn) html(`<g transform="translate(${x + B * .66} ${Y - 9}) scale(${B / 205})">${profBild(["sitzt", { gesicht: "stolz" }])}${TAUCHER}</g>`);
+  if (voll < .3) html(badeente(x + 70, Y - 48, 1.1, 172)); else html(badeente(x + 66, Y - B * .257 * voll - 2, 1.15));
+  wanne(add, x, Y, B, voll); wannenlinie(add, x, Y, B, klein ? 259 : 62);
+  if (klein) { add(el("rect", { x: 84, y: Y + 16 - B / 2.714 * .257, width: B / 2.714, height: B / 2.714 * .257, fill: "#fff" })); wanne(add, 84, Y + 16, B / 2.714, .4, -1); wannenlinie(add, 84, Y + 16, B / 2.714, 38); for (const [u, v, t] of [[156, Y - 62, "4 Krüge"], [386, Y - 142, "auch 4 Krüge"]]) add(schrift([u, v], t, "")).style.cssText = "font-size:26px;font-weight:700;fill:#24221f"; }
+  unten?.forEach(([u, o, z]) => { add(schrift([u, 406], o, "t-klein")); add(schrift([u, 452], z, z.startsWith("?") ? "fr" : "t-gross")); });
 }
 
-/* ---------- 1 Der Eimer ---------- */
-beimZeigen["eimer-1"] = einmal(filmBuehne($("eimer-1"), szeneBoden));
-zimmer($("b1"), { eimer: 40, sag: "Professor Daumen steht rechts in der Ecke, fast der ganze Boden ist gestrichen. Auf dem Bild vom Eimer ist oben ein Stück leer, daneben steht: 40 % verbraucht." });
-auswahl($("a-wovon"), { frage: "Was hat er verwechselt?", antworten: [
-  ["Er hat am Eimer eine falsche Zahl abgelesen.", false, "Die Zahl stimmt: 40 % der Farbe sind verbraucht. Er hat sie nur falsch benutzt."],
-  ["Er dachte, die 40 % gelten für den Boden.", true, "Die 40 % gelten für die Farbe im Eimer. Wie viel Prozent vom Boden nass sind, rechnest du am Ende aus. Dann kommt er aus der Ecke."],
-  ["Er dachte, der Eimer ist schon leer.", false, "Er hat richtig gelesen, dass erst 40 % der Farbe weg sind. Dann hat er auf den Platz hinter sich geschlossen."]] });
+/* ---------- 1 Die Wanne ---------- */
+beimZeigen["wanne-1"] = einmal(filmBuehne($("wanne-1"), szeneFilm("prozent-1", FILMTEXT, schlussbild)));
+const bildAnfang = () => bad($("b1"), { klein: true, sag: "Links die kleine Wanne: Das Wasser von 4 Krügen reicht genau bis zur Linie bei 40 %. Rechts die große Wanne: Das Wasser von 4 Krügen bedeckt kaum den Boden, die Linie bei 40 % ist weit darüber. Professor Daumen sitzt mit Taucherbrille und Schnorchel darin, die Badeente ist umgekippt." }); bildAnfang();
+auswahl($("a-wovon"), { frage: "Wovon waren die 4 Krüge 40 %?", antworten: [
+  ["von der kleinen Wanne", true, "Das Ganze war dort die kleine Wanne. Seine Wanne ist ein anderes Ganzes. Wie viel Prozent davon voll sind, rechnest du am Ende aus."],
+  ["von der großen Wanne", false, "Schau auf die lila Linie in der großen Wanne: Das Wasser ist weit darunter. Dort sind 4 Krüge viel weniger als 40 %."],
+  ["von beiden Wannen", false, "Das hat der Professor auch gedacht. Aber die Wannen sind verschieden groß: In die kleine passen 10 l, in seine 200 l. Darum sind 4 Krüge in seiner Wanne viel weniger als 40 %."]] });
 
 /* ---------- 2 Prozent ---------- */
 hundert($("b2"), 30, "?");
@@ -366,18 +320,21 @@ erwisch([["Der ganze Preis ist 100 %.", "Diese Zeile stimmt. Es geht um Prozent 
 aufgabe($("a-erwisch"), { frage: "Wie viel kostet das Fahrrad wirklich?", einheit: "€", wert: 500, dann: () => drei($("e2"), "5 €", [12, "gespart: 60 €", "12 %"], "500 €"),
   ok: "1 % sind 60 € : 12 = 5 €. 100 % sind 100 · 5 € = 500 €.", fehler: [{ wert: 60, text: "Das ist sein Ergebnis. 60 € sind aber nur 12 % vom Preis." }, ...irrwege("ganz", { G: 500, W: 60, p: 12 })],
   sonst: "Wie viel Euro sind 1 %?", hilfen: ["60 € sind 12 %. Das sind 12 kleine Stücke.", "1 % sind 60 € : 12 = 5 €.", "100 % sind 100 · 5 € = 500 €."] });
-zimmer($("k1"), { masse: "?", trockner: "? %", sag: "Professor Daumen steht rechts in der Ecke. Der ganze Boden ist 20 Quadratmeter groß, 18 davon sind gestrichen und nass. An der Tür steht ein Trockner, auf seiner Anzeige steht ein Fragezeichen." });
-aufgabe($("a-boden"), { frage: "Wie viel Prozent vom Boden sind nass?", einheit: "%", wert: 90,
-  dann: () => zimmer($("k1"), { masse: "90 %", trockner: "90 %", nass: false, sag: "Auf der Anzeige vom Trockner steht 90 %. Der Boden ist jetzt trocken." }),
-  ok: "Das Ganze ist der Boden, 20 m². 10 % davon sind 2 m². In 18 m² passen 9 solche Stücke, also 90 %. Der Trockner läuft, der Boden ist trocken.",
-  fehler: [{ wert: 40, text: "40 % steht am Eimer. Das sind 40 % von der Farbe. Gefragt ist hier der Boden." }, { wert: 10, text: "10 % sind noch trocken. Gefragt ist, wie viel nass ist." }, { wert: .9, text: "0,9 ist 18 : 20. Mal 100 sind es Prozent." }, ...irrwege("prozent", { G: 20, W: 18, p: 90, e: "m²" })],
-  sonst: "Das Ganze ist der Boden: 20 m² sind 100 %.", hilfen: ["Das Ganze ist der Boden: 20 m² sind 100 %.", "10 % sind 20 : 10 = 2 m².", "Wie oft passen 2 m² in 18 m²? 18 : 2 = 9. Also 9 Stücke mit je 10 %, das sind 90 %."] });
-{ const s = $("szene-ende").appendChild(el("svg"));
-  zimmer(s, { x: 205, nass: false, halten: false, spuren: true, sag: "Der Boden ist trocken. Professor Daumen ist bei der Tür. Ein Fuß steckt im Farbeimer, und quer über den Boden gehen dunkle Farbspuren." });
-  $("blase-ende").textContent = "„Ich bin frei! Nur der Eimer klemmt am Fuß.“"; $("blase-ende").hidden = false; }
+const FRAGEBILD = { unten: [[110, "Wasser", "4 l"], [348, "in Prozent", "? %"], [592, "ganze Wanne", "200 l"]], sag: "Professor Daumen sitzt in seiner Wanne. Darin sind 4 Liter Wasser, in die ganze Wanne passen 200 Liter. Gesucht ist, wie viel Prozent das sind." };
+const einlaufen = t => { const u = weich(t, 1500, 2500), l = Math.round(4 + 76 * u); // erst 2 %, dann steigt das Wasser bis zur Linie
+  bad($("k1"), { voll: l / 200, unten: [[110, "Wasser", l + " l"], [348, "in Prozent", Math.round(l / 2) + " %"], [592, "ganze Wanne", "200 l"]], sag: "4 Liter sind 2 Prozent von 200 Litern. Danach steigt das Wasser auf 80 Liter, das sind 40 Prozent. Die Badeente schwimmt." }); };
+bad($("k1"), FRAGEBILD);
+aufgabe($("a-wanne"), { frage: "Wie viel Prozent von seiner Wanne sind voll?", einheit: "%", wert: 2,
+  dann: () => bewegung($("k1"), 4200, einlaufen),
+  ok: "Das Ganze ist seine Wanne, 200 l. 1 % davon sind 2 l. In 4 l passen 2 l zweimal, also sind es 2 %. Für 40 % braucht er 40 · 2 l = 80 l. So viel läuft jetzt ein.",
+  fehler: [{ wert: 40, text: "40 % waren es in der kleinen Wanne. Das Ganze ist jetzt seine Wanne mit 200 l." }, ...irrwege("prozent", { G: 200, W: 4, p: 2, e: "l" })],
+  sonst: "Das Ganze ist seine Wanne: 200 l sind 100 %.", hilfen: ["Das Ganze ist seine Wanne: 200 l sind 100 %.", "1 % sind 200 l : 100 = 2 l.", "Wie oft passen 2 l in 4 l? 4 : 2 = 2. Also sind es 2 %."] });
+const bildSchluss = $("szene-ende").appendChild(el("svg")), bildEnde = () => { bad(bildSchluss, { voll: .4, sag: "Das Wasser steht genau an der Linie bei 40 Prozent. Professor Daumen sitzt mit Taucherbrille und Schnorchel in der Wanne, die Badeente schwimmt." }); $("blase-ende").hidden = !profAn; };
+$("blase-ende").textContent = "„80 Krüge geschleppt. Jetzt brauche ich wirklich ein Bad.“"; bildEnde();
+$("prof-aus").addEventListener("click", () => setTimeout(() => { bildAnfang(); bildEnde(); if ($("a-wanne").querySelector(".geloest")) einlaufen(9e9); else bad($("k1"), FRAGEBILD); }));
 
 /* Rechnungen, „12 %“ und „60 €“ brechen nicht mitten in der Zeile um */
-const fest = wo => { const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { const n = t.data.replace(/(\d|€|Kinder|Plätze) ([+−·:=]) (?=[\d?])/g, "$1\u00a0$2\u00a0").replace(/([\dp]) (?=€|%|GB|m²)/g, "$1\u00a0"); if (n !== t.data) t.data = n; } };
+const fest = wo => { const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { const n = t.data.replace(/(\d|€|Kinder|Plätze) ([+−·:=]) (?=[\d?])/g, "$1\u00a0$2\u00a0").replace(/([\dp]) (?=€|%|GB|m²|l\b)/g, "$1\u00a0"); if (n !== t.data) t.data = n; } };
 new MutationObserver(l => l.forEach(m => m.target.closest?.("svg") || fest(m.target))).observe(document.querySelector("main"), { childList: true, subtree: true });
 fest(document.querySelector("main"));
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
