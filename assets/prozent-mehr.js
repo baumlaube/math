@@ -340,6 +340,21 @@ reihe($("a-umauf"), [
   { text: "Der Preis von einem Zelt steigt <strong>auf</strong> 130 %.", frage: "Um wie viel Prozent ist er gestiegen?", einheit: "%", wert: 30, vor: () => preis($("s2"), { p: 130, pz: "130 %", stueck: ["", "+ ? %"] }), nach: () => bewegt($("s2"), { p: 130, pz: "130 %", stueck: ["", "+ 30 %"] }),
     ok: "100 % waren es schon vorher. Dazugekommen sind 130 − 100 = 30 %.", fehler: [{ wert: 130, text: "130 % sind es am Ende. Davon waren 100 % schon vorher da." }, { wert: 70, text: "Rechne von 100 % aus: Wie viel fehlt bis 130 %?" }], sonst: "Vorher waren es 100 %. Jetzt sind es 130 %.", hilfen: ["Vorher waren es 100 %.", "Jetzt sind es 130 %.", "130 − 100 = 30."] }]);
 
+/* ---------- Prozentpunkte: zwei Balken, gefärbt ist der Teil mit Rad. kinder: Anzahl dazuschreiben. mehr: Beschriftung für das neue Stück ---------- */
+function radBalken(svg, { kinder = false, mehr = "" } = {}) {
+  const S = 6.4, b = "var(--gross)", Y = [44, 152]; svg.setAttribute("viewBox", "0 0 720 246"); svg.replaceChildren(); const add = e => (svg.append(e), e);
+  [["Herbst", 20, 40], ["Frühling", 25, 50]].forEach(([n, p, k], i) => { const y = Y[i], teil = (a, z, op, m = {}) => add(el("rect", { x: X0 + a * S, y, width: (z - a) * S, height: 46, fill: b, "fill-opacity": op, stroke: b, "stroke-width": 3, ...m }));
+    add(schrift([X0, y - 20], kinder ? `${n}: ${k} von 200 mit dem Rad` : `${n}: ${p} % mit dem Rad`, "", "start")); teil(0, 100, .05); teil(0, 20, .45); if (i) teil(20, 25, .9); });
+  if (mehr) add(schrift([X0 + 25 * S + 12, Y[1] + 24], mehr, "t-gross", "start"));
+  svg.setAttribute("aria-label", `Zwei Balken, jeder steht für alle Kinder. ${kinder ? "Im Herbst kommen 40 von 200 Kindern mit dem Rad, im Frühling 50." : "Im Herbst kommen 20 % mit dem Rad, im Frühling 25 %."}${mehr ? ` Dazugekommen: ${mehr.replace("?", "gesucht")}.` : ""}`);
+}
+reihe($("a-punkte"), [
+  { frage: "Um wie viele Prozentpunkte ist die Zahl gestiegen?", einheit: "Prozentpunkte", wert: 5, vor: () => radBalken($("pp"), { mehr: "+ ?" }), nach: () => radBalken($("pp"), { mehr: "+ 5 Prozentpunkte" }),
+    ok: "25 − 20 = 5. Es sind 5 Prozentpunkte mehr.", fehler: [{ wert: 45, text: "Du hast zusammengezählt. Gefragt ist der Unterschied." }, { wert: 25, text: "25 % sind es am Ende. Gefragt ist, wie viel seit dem Herbst dazugekommen ist." }], sonst: "Zieh die kleinere Prozentzahl von der größeren ab.", hilfen: ["Im Herbst waren es 20 %, im Frühling 25 %.", "25 − 20 = 5."] },
+  { text: "Die Schule hat 200 Kinder. Im Herbst kamen 40 mit dem Rad, im Frühling 50.", frage: "Um wie viel Prozent ist die Zahl der Kinder mit Rad gestiegen?", einheit: "%", wert: 25, vor: () => radBalken($("pp"), { kinder: true, mehr: "+ ? %" }), nach: () => radBalken($("pp"), { kinder: true, mehr: "+ 10 Kinder, 25 % mehr" }),
+    ok: "10 Kinder sind dazugekommen. Das Ganze sind die 40 Kinder vom Herbst: 10 : 40 = 0,25 = 25 %. Es sind also 5 Prozentpunkte mehr, aber 25 % mehr Kinder mit Rad.", fehler: [{ wert: 5, text: "5 ist der Unterschied zwischen 20 % und 25 %. Das sind Prozentpunkte. Rechne hier vom alten Wert aus: 40 Kinder sind 100 %." }, { wert: 20, text: "Du hast durch 50 geteilt. 100 % ist aber der alte Wert, also 40." }, { wert: 10, text: "10 Kinder sind dazugekommen. Wie viel Prozent von 40 sind das?" }, { wert: 125, text: "125 % sind es am Ende. Gefragt ist nur, was dazugekommen ist." }],
+    sonst: "100 % sind die 40 Kinder vom Herbst. Wie viel Prozent davon sind die 10 neuen?", hilfen: ["Es sind 50 − 40 = 10 Kinder mehr.", "100 % sind die 40 Kinder vom Herbst.", "10 : 40 = 0,25, also 25 %."] }]);
+
 const malFrage = (id, p, text, ok, mehr = {}) => ({ text, frage: malText, einheit: "-mal", wert: p / 100, tol: .001, vor: () => preis($(id), { p, pz: `${p} %`, mal: "?-mal" }), nach: () => bewegt($(id), { p, pz: `${p} %`, mal: `${zahl(p / 100)}-mal` }), ok, fehler: faktorFehler(p - 100), sonst: `100 % ist einmal der alte Preis. Wie oft sind dann ${p} %?`, hilfen: ["100 % ist einmal der alte Preis.", `Wie oft passen 100 in ${p}? Teile ${p} durch 100.`, `${p} : 100 = ${zahl(p / 100)}.`], ...mehr });
 reihe($("a-mal"), [
   malFrage("s3", 200, "Ein altes Comicheft ist wertvoll geworden. Der neue Preis ist 200 % vom alten Preis.", "200 % ist zweimal 100 %. Also zweimal der alte Preis."),

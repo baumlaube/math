@@ -195,10 +195,11 @@ const profIn = (ziel, s) => { const p = el("g", { "stroke-linecap": "round", "st
 const TUER_BLASE = { x: 14, y: -238, b: 600, h: 262, kopf: [214, 176] }, TUER_ENDE = { ...TUER_BLASE, kopf: [128, 270] };
 const wieBreit = g => { g.append(tuer(222, -66, 22, 50, ORANGE)); denkText(g, 146, -92, "70 cm", 36); denkText(g, 222, -40, "30 cm", 36); denkPfeil(g, [262, -110], [318, -110]); g.append(tuer(382, -66, 64, 150, BLAU)); denkText(g, 480, -140, "210 cm", 36); denkText(g, 382, -38, "? cm", 46, DENKFRAGE); };
 const gleichVielDazu = g => { denkText(g, 314, -146, "70 + 140 = 210", 50); denkText(g, 314, -76, "30 + 140 = 170", 50, "#b84a00"); };
+const zuBreit = g => { g.append(tuer(190, -66, 22, 50, ORANGE)); denkText(g, 114, -92, "70 cm", 36); denkText(g, 190, -40, "30 cm", 36); denkPfeil(g, [230, -110], [286, -110]); g.append(tuer(372, -66, 121, 150, BLAU)); denkText(g, 502, -140, "210 cm", 36); denkText(g, 372, -42, "170 cm", 42, "#b84a00"); };
 async function szeneTuer(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
   blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht vor einem Haus mit einer kleinen Hundetür und einer großen Öffnung. In seiner Denkblase wird aus der Hundetür, 30 Zentimeter breit und 70 Zentimeter hoch, eine Tür mit 210 Zentimeter Höhe. Bei der Breite steht ein Fragezeichen. Dann denkt er: 70 plus 140 gleich 210, also auch 30 plus 140 gleich 170. Er geht hinein und zieht die neue Tür zu. Sie ist viel breiter als die Öffnung und klemmt. Er steckt den Kopf durch die Hundetür. Der Hund sieht ihn an. In der Denkblase steht wieder die Frage nach der Breite."></svg>';
+  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht vor einem Haus mit einer kleinen Hundetür und einer großen Öffnung. In seiner Denkblase wird aus der Hundetür, 30 Zentimeter breit und 70 Zentimeter hoch, eine Tür mit 210 Zentimeter Höhe. Bei der Breite steht ein Fragezeichen. Dann denkt er: 70 plus 140 gleich 210, also auch 30 plus 140 gleich 170. Er geht hinein und zieht die neue Tür zu. Sie ist viel breiter als die Öffnung und klemmt. Er steckt den Kopf durch die Hundetür. Der Hund sieht ihn an. In der Denkblase steht 170 Zentimeter mit dem Schild: falsch. Danach steht dort wieder die Frage nach der Breite."></svg>';
   const svg = ziel.firstChild, add = hauswand(svg), { m, boden, hund, neu } = WAND, id = "oeffnung-film", oben = boden - 210 * m; denkRaum(svg, 246, "#cdeafc");
   const c = el("clipPath", { id }); c.append(el("rect", { x: neu - 45 * m, y: oben, width: 90 * m, height: 210 * m })); add(c);
   const innen = add(el("g", { "clip-path": `url(#${id})` })), platte = add(el("g")), vorn = add(el("g"));
@@ -221,7 +222,7 @@ async function szeneTuer(ziel, blase, fertig = () => {}) {
   await lauf(420, alt, kopf); if (alt()) return;
   // Der Hund rückt heran und schaut ihn still an
   await warte(500); if (alt()) return; await lauf(350, alt, u => wau.setAttribute("transform", `translate(${45 - 12 * u} ${boden + 34 - 18 * Math.sin(Math.PI * u)}) scale(.95)`)); if (alt()) return; await warte(1300); if (alt()) return;
-  sag("„Zu breit. Jetzt klemmt sie.“"); await denkBlende(ende(), 0, 1); await warte(1000); if (!alt()) fertig();
+  sag("„Zu breit. Jetzt klemmt sie.“"); ende().remove(); await denkFalsch(svg, alt, TUER_ENDE, zuBreit, { x: 372, y: 6 }); if (alt()) return; await denkBlende(ende(), 0, 1); await warte(1000); if (!alt()) fertig();
 }
 function szeneOffen() {
   const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Die neue Tür steht offen neben der Öffnung und ist genauso breit wie sie. Der Hund sitzt in der großen Öffnung. Professor Daumen steckt mit dem Kopf in der Hundetür." }));

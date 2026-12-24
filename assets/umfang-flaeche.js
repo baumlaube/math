@@ -110,9 +110,10 @@ const ZAUN_BLASE = { x: 112, y: -190, b: 500, h: 264, kopf: [366, 172] };
 const gartenKlein = (g, rand) => { g.append(el("rect", { x: 236, y: -138, width: 176, height: 132, fill: GRAS, stroke: rand || "#4a7a34", "stroke-width": rand ? 14 : 4 })); denkText(g, 196, -72, "6", 48); denkText(g, 324, 26, "8", 48); };
 const wieVielZaun = g => { gartenKlein(g, DENKFRAGE); denkText(g, 500, -70, "? m", 84, DENKFRAGE); };
 const malGerechnet = g => { gartenKlein(g); denkText(g, 324, -72, "8 · 6", 52); denkText(g, 502, -70, "= 48", 66, "#b84a00"); }; // sein Denkfehler: rechnet die Fläche
+const zuVielZaun = g => { gartenKlein(g, DENKFRAGE); denkText(g, 500, -70, "48 m", 60, "#b84a00"); };
 async function szeneZaun(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht in seinem Garten, 8 Meter lang und 6 Meter breit. In seiner Denkblase leuchtet der Rand vom Garten, daneben steht ein Fragezeichen: Wie viele Meter Zaun? Dann denkt er: 8 mal 6 gleich 48. Er baut einen Zaun einmal um den Garten herum. Es ist noch Zaun übrig. Er baut innen weiter, immer im Kreis, bis er mitten im Zaun steht. Draußen sieht ihm eine Ente zu. In der Denkblase steht wieder die Frage."></svg>';
+  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht in seinem Garten, 8 Meter lang und 6 Meter breit. In seiner Denkblase leuchtet der Rand vom Garten, daneben steht ein Fragezeichen: Wie viele Meter Zaun? Dann denkt er: 8 mal 6 gleich 48. Er baut einen Zaun einmal um den Garten herum. Es ist noch Zaun übrig. Er baut innen weiter, immer im Kreis, bis er mitten im Zaun steht. Draußen sieht ihm eine Ente zu. In der Denkblase steht 48 Meter mit dem Schild: falsch. Danach steht dort wieder die Frage."></svg>';
   const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), MITTE = [4, 1.9];
   const bild = o => { bauplatz(svg, o); denkRaum(svg, 200, KIES); }, schluss = "„Und wo ist jetzt der Ausgang?“";
   if (ruhig) { bild(); denkBlase(svg, ZAUN_BLASE, wieVielZaun); sag(schluss); return fertig(); }
@@ -122,7 +123,7 @@ async function szeneZaun(ziel, blase, fertig = () => {}) {
   bild({ zaun: 28, prof: amZaun(28), haltung: "stolz" }); sag("„Fertig! Komisch, es ist noch Zaun übrig.“"); await warte(1200); if (alt()) return;
   await lauf(1800, u => { const s = 28 + 20 * u; bild({ zaun: s, prof: misch(amZaun(s), MITTE, u * u), haltung: "steht", gang: s }); }); if (alt()) return;
   blase.hidden = true; bild({ haltung: "erschrickt" }); await warte(500); if (alt()) return;
-  bild(); sag(schluss); await denkBlende(denkBlase(svg, ZAUN_BLASE, wieVielZaun), 0, 1); await warte(1300); if (!alt()) fertig();
+  bild(); sag(schluss); await denkFalsch(svg, alt, ZAUN_BLASE, zuVielZaun, { x: 500, y: -12 }); if (alt()) return; await denkBlende(denkBlase(svg, ZAUN_BLASE, wieVielZaun), 0, 1); await warte(1300); if (!alt()) fertig();
 }
 beimZeigen["zaun-1"] = einmal(filmBuehne($("zaun-1"), szeneZaun));
 

@@ -441,7 +441,7 @@ function sortenBild(i) {
 sortiere($("a-sorten"), { frage: "Kannst du das kürzer schreiben, als eine Zahl mal eine Wurzel? So wie 3x + 5x = 8x.", arten: [["j", "geht"], ["n", "geht nicht"]], beiKarte: sortenBild, tipp: "Schau, ob unter beiden Wurzeln dieselbe Zahl steht.", ok: "Fertig sortiert: Nur gleiche Wurzeln lassen sich zusammenzählen, so wie 2x + 3y stehen bleibt.", fertig: aus => geloest($("a-sorten"), aus), karten: [
   { t: "3√2 + 5√3", art: "n", ok: "Die Stangen sind verschieden lang. 3√2 + 5√3 bleibt stehen, so wie 3x + 5y.", sonst: "8 Stangen sind es zwar. Aber 3 sind √2 lang und 5 sind √3 lang. Es gibt keine gemeinsame Sorte." },
   { t: "4√5 + √5", art: "j", ok: "4√5 + 1√5 = 5√5.", sonst: "Unter beiden Wurzeln steht 5. √5 ist 1√5." },
-  { t: "√2 + √3", art: "n", ok: "√5 wäre falsch: √2 + √3 ≈ 1,41 + 1,73 = 3,14, aber √5 ≈ 2,24.", sonst: "Meinst du √5? √2 + √3 ≈ 1,41 + 1,73 = 3,14. √5 ist aber nur rund 2,24." },
+  { t: "√2 + √3", art: "n", ok: "√2 + √3 bleibt so stehen. √5 wäre falsch: √2 + √3 ≈ 1,41 + 1,73 = 3,14, aber √5 ≈ 2,24.", sonst: "Meinst du √5? √2 + √3 ≈ 1,41 + 1,73 = 3,14. √5 ist aber nur rund 2,24." },
   { t: "6√3 − 2√3", art: "j", ok: "6√3 − 2√3 = 4√3.", sonst: "Unter beiden Wurzeln steht 3. 6 Stangen, 2 kommen weg." },
   { t: "2√7 + 3", art: "n", ok: "Die 3 ist eine Zahl ohne Wurzel. 2√7 + 3 bleibt stehen, so wie 2x + 3.", sonst: "Hinter der 3 steht keine √7. Das ist wie 2x + 3, das bleibt auch stehen." }] });
 
@@ -560,7 +560,7 @@ window.pruefLoesung = () => soll; // für tools/pruefen.mjs
 /* ---------- 9 Erwisch ihn: zwei Leinwände, eine Stange ---------- */
 zweiQuad($("b-erwisch-1"), { A: 50, text: "√50 m" }, { A: 18, text: "√18 m" }, { px: 50, unten: "eine lange Stange: ? m", eine: true });
 erwisch([["Große Leinwand: √50 = √25 · √2 = 5√2", "Diese Zeile stimmt. 50 = 25 · 2 und √25 = 5."], ["Kleine Leinwand: √18 = √9 · √2 = 3√2", "Diese Zeile stimmt. 18 = 9 · 2 und √9 = 3."], ["Beide zusammen: √50 + √18 = √68", null], ["√68 ≈ 8,25. Die Stange muss also 8,25 m lang sein.", "8,25 m ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { tipp: "Wo zählt er Zahlen unter der Wurzel zusammen?", ok: "Er hat 50 + 18 unter eine Wurzel geschrieben. Bei plus geht das nicht. √50 ≈ 7,07 und √18 ≈ 4,24, das sind zusammen rund 11,31 und nicht 8,25." });
+  { richtig: { 3: "Beide zusammen: √50 + √18 = 5√2 + 3√2", 4: "√50 + √18 ≈ 7,07 + 4,24 = 11,31. Die Stange muss rund 11,31 m lang sein." }, tipp: "Wo zählt er Zahlen unter der Wurzel zusammen?", ok: "Er hat 50 + 18 unter eine Wurzel geschrieben. Bei plus geht das nicht. √50 ≈ 7,07 und √18 ≈ 4,24, das sind zusammen rund 11,31 und nicht 8,25." });
 
 const SE = $("b-ende"), EP = 40, EA = Math.sqrt(50) * EP, EB = Math.sqrt(18) * EP, EK = Math.sqrt(2) * EP, EX = 238, EY = 372;
 /* Schatten: dieselbe Figur, alle Farben dunkel */

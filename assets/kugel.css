@@ -8,13 +8,7 @@ svg.hell{background:#fff}
 .heft b,.nowrap{white-space:nowrap}
 @media (max-width:400px){.heft>li>b{font-size:1.2rem}}
 .blase small{display:block;font-size:.9rem;font-weight:400}
-/* Erste Seite: Im Film stehen Tafel und Knöpfe unter dem Bild, sonst verdecken sie etwas. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
-.filmecke{position:absolute;top:.3rem;right:.3rem;display:flex;gap:.3rem;z-index:1}
 .ohne-prof #film-noch{display:none}
-#ball-1.film .pfeil.nur-film,#ball-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#ball-1.film .filmecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
-#ball-1 .zwischen{position:static;background:#1c1a17}
-@media (min-width:52rem){#ball-1.film .rahmen{max-width:clamp(22rem,calc((100vh - 30rem) * 1.5),38rem);margin-inline:auto}}
 @media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding-inline:.3rem;font-size:.92rem}}
 /* Schätzen: vier Knöpfe nebeneinander */
 .auswahl.schaetzen{grid-template-columns:repeat(4,auto)}.auswahl.schaetzen button{text-align:center;padding-inline:.3rem}

@@ -613,7 +613,7 @@ window.pruefLoesung = () => fig.liste[fig.nr].wert; // für tools/pruefen.mjs
 const falsch = st => [{ n: "I", z: ["3x", "+ 2y", "18"] }, { n: "II", z: ["3x", "− y", "9"] }, ...(st === null ? [] : [{ strich: true }, { n: "I − II", z: ["", st ? "3y" : "?", "9"] }, { ende: [st > 1 ? 4 : "?", st ? 3 : "?"] }])];
 alsBild("f1", falsch(null));
 erwisch([["Ich rechne I − II. Dann fällt 3x weg.", "Diese Zeile stimmt. 3x steht in beiden Gleichungen, und 3x − 3x = 0."], ["Rechts: 18 − 9 = 9.", "Diese Zeile stimmt. Rechts minus rechts ist 9."], ["Links bleibt bei I − II: y.", null], ["Also ist y = 9.", "y = 9 ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { tipp: "Schau genau auf die Vorzeichen in Gleichung II.", ok: "In Gleichung II steht − y. Beim Abziehen wird daraus plus: 2y − (−y) = 3y. Richtig ist also 3y = 9 und y = 3. Aus II folgt 3x − 3 = 9, also x = 4." });
+  { richtig: { 3: "Links bleibt bei I − II: 2y − (−y) = 3y.", 4: "Es ist 3y = 9, also y = 3." }, tipp: "Schau genau auf die Vorzeichen in Gleichung II.", ok: "In Gleichung II steht − y. Beim Abziehen wird daraus plus: 2y − (−y) = 3y. Richtig ist also 3y = 9 und y = 3. Aus II folgt 3x − 3 = 9, also x = 4." });
 $("zeilen").querySelectorAll("button")[2].addEventListener("click", () => { if (!$("f1").dataset.fertig) { $("f1").dataset.fertig = 1; verrechnen($("f1"), falsch(2), 0, 1, 0, 3); } });
 const E = o => eisstand($("sz"), { limos: 2, bon: "? €", ...o });
 E(); $("sz").setAttribute("aria-label", "Professor Daumen steht mit einem Eis vor einem Eisstand. Auf dem Preisschild steht: Eis 2 Euro, Limo 3 Euro. Auf der Theke stehen 2 Limos. Kassenzettel: 1 Eis, 2 Limos, gegeben 10 Euro, zurück: gesucht.");

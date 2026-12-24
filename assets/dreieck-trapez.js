@@ -113,6 +113,8 @@ const profBei = (g, x, y, sx, w = 0, gr = 1.5, wie = "steht") => { const p = el(
 const RASEN_BLASE = { x: 10, y: -208, b: 600, h: 256, kopf: [560, 196] }, RASEN_ENDE = { ...RASEN_BLASE, kopf: [352, 262] };
 const wieVielRasen = g => { const Q = ([a, b]) => [300 + a * 18, -58 - b * 18 * 1.05], add = e => (g.append(e), e); add(el("circle", { cx: 116, cy: -100, r: 42, fill: ERDE, stroke: GRAS, "stroke-width": 11 })); for (const r of [27, 14]) add(el("circle", { cx: 116, cy: -100, r, fill: "none", stroke: GRAS, "stroke-width": 5 })); denkText(g, 120, -28, "? m²", 44, DENKFRAGE); denkPfeil(g, [178, -96], [222, -96]);
   add(vieleck(BEET.map(Q), { fill: ERDE, stroke: "#6d4c31", "stroke-width": 4 })); add(linie(Q([0, 0]), Q([12, 0]), { stroke: "#1259a8", "stroke-width": 7 })); add(linie(Q([0, 0]), Q([3, 4]), { stroke: "#24221f", "stroke-width": 7 })); denkText(g, 408, -28, "12 m", 40, "#1259a8"); denkText(g, 288, -124, "5 m", 40); };
+const zuVielRasen = g => { const Q = ([a, b]) => [70 + a * 18, -58 - b * 18 * 1.05], add = e => (g.append(e), e); // sein Denkfehler: das Rechteck um die Fläche herum
+  add(vieleck([[0, 0], [12, 0], [12, 5], [0, 5]].map(Q), { fill: GRAS, "fill-opacity": .45, stroke: GRASD, "stroke-width": 4, "stroke-dasharray": "10 7" })); add(vieleck(BEET.map(Q), { fill: ERDE, stroke: "#6d4c31", "stroke-width": 4 })); denkText(g, 430, -92, "60 m²", 62, "#b84a00"); };
 /* Film, Bild 1: Der Professor steht neben der Tafel mit seiner Skizze. mess: so viel von der schrägen Kante ist schon gemessen. kipp: Er stellt die schräge Kante in Gedanken gerade hin (0 bis 1). Daraus wird sein Rechteck, 12 m mal 5 m */
 function skizze(svg, { mess = 1, kipp = 0, rechnung = false }) {
   svg.setAttribute("viewBox", "0 0 720 470"); svg.replaceChildren(); const add = e => (svg.append(e), e), P = ([x, y]) => [70 + x * 33, 266 - y * 33];
@@ -147,7 +149,7 @@ function rollen(svg, x, { sinkt = 0, ente = 0, spritz = 0 } = {}) {
 }
 async function szeneRasen(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, fest(t)); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen denkt an eine Rolle Rasen und an eine Fläche, unten 12 Meter lang, an der schrägen Kante 5 Meter lang. Wie viele Quadratmeter Rasen braucht er? Auf seiner Skizze stellt er die schräge Kante gerade hin. So wird daraus ein Rechteck, 12 mal 5 gleich 60. Es ist größer als die Fläche. Dann rollt er Rasen aus. Die Fläche ist fertig, aber auf der Rolle ist noch viel. Er rollt weiter, über den Weg und über einen Teich. Dort sinkt er ein. Auf seinem Kopf sitzt eine Ente. In der Denkblase steht wieder die Frage."></svg>';
+  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen denkt an eine Rolle Rasen und an eine Fläche, unten 12 Meter lang, an der schrägen Kante 5 Meter lang. Wie viele Quadratmeter Rasen braucht er? Auf seiner Skizze stellt er die schräge Kante gerade hin. So wird daraus ein Rechteck, 12 mal 5 gleich 60. Es ist größer als die Fläche. Dann rollt er Rasen aus. Die Fläche ist fertig, aber auf der Rolle ist noch viel. Er rollt weiter, über den Weg und über einen Teich. Dort sinkt er ein. Auf seinem Kopf sitzt eine Ente. In der Denkblase steht 60 Quadratmeter mit dem Schild: falsch. Danach steht in der Denkblase wieder die Frage."></svg>';
   const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
   const ende = () => { rollen(svg, TEICH.m, { sinkt: 1, ente: 1 }); return denkBlase(svg, RASEN_ENDE, wieVielRasen); };
   if (ruhig) { ende(); sag("„Hier ist der Boden etwas weich.“"); return fertig(); }
@@ -161,7 +163,7 @@ async function szeneRasen(ziel, blase, fertig = () => {}) {
   blase.hidden = true; await warte(500); if (alt()) return;
   await lauf(650, u => rollen(svg, TEICH.m, { sinkt: Math.max(.01, u * u), spritz: Math.max(.01, u) })); if (alt()) return;
   rollen(svg, TEICH.m, { sinkt: 1 }); await warte(500); if (alt()) return; rollen(svg, TEICH.m, { sinkt: 1, ente: 1 }); await warte(900); if (alt()) return;
-  sag("„Hier ist der Boden etwas weich.“"); await denkBlende(ende(), 0, 1); await warte(1000); if (!alt()) fertig();
+  sag("„Hier ist der Boden etwas weich.“"); await denkFalsch(svg, alt, RASEN_ENDE, zuVielRasen, { x: 430, y: -28 }); if (alt()) return; await denkBlende(ende(), 0, 1); await warte(1000); if (!alt()) fertig();
 }
 beimZeigen["rasen-1"] = einmal(filmBuehne($("rasen-1"), szeneRasen));
 rasen($("t1"), { kasten: true, ergebnis: "? m²", text: { a: "12 m", s: "5 m" } });

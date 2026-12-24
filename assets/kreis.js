@@ -170,7 +170,7 @@ const T_KASTEN = { x: 40, y: 5, b: 500, h: 170 };
 async function szeneTorte(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t);
   blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht neben einer großen runden Torte. Sie ist 2 Meter breit. Er fragt sich: Wie lang muss das rote Band außen herum sein? Er denkt: 2 Meter hin und 2 Meter zurück. Vorne bleibt eine breite Lücke. Er zieht die Enden zusammen, das Band schnellt zurück, und er landet kopfüber in der Torte. Nur seine Beine schauen heraus. Jetzt sieht man die Torte von oben: 4 Meter Band liegen darum, ein großes Stück fehlt. Dort steht ein Fragezeichen."></svg>';
+  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht neben einer großen runden Torte. Sie ist 2 Meter breit. Er fragt sich: Wie lang muss das rote Band außen herum sein? Er denkt: 2 Meter hin und 2 Meter zurück. Vorne bleibt eine breite Lücke. Er zieht die Enden zusammen, das Band schnellt zurück, und er landet kopfüber in der Torte. Nur seine Beine schauen heraus. In der Denkblase steht 2 Meter plus 2 Meter mit dem Schild: falsch. Jetzt sieht man die Torte von oben: 4 Meter Band liegen darum, ein großes Stück fehlt. Dort steht ein Fragezeichen."></svg>';
   const svg = ziel.firstChild, { x, y, rx, ry } = TORTE, WEIT = Math.PI - 2; // 4 m von 6,28 m, die Lücke liegt vorne
   const schritt = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
   const steckt = (wackel = 0) => {
@@ -200,7 +200,7 @@ async function szeneTorte(ziel, blase, fertig = () => {}) {
     p.style.transform = ort(360 + (x - 360) * u, 440 + (y - 88 - 440) * u - 190 * Math.sin(Math.PI * u), 180 * u);
   }); if (alt()) return;
   await schritt(1200, u => steckt(Math.sin(u * 22) * 13 * (1 - u))); if (alt()) return; await warte(600); if (alt()) return; await schritt(500, u => steckt(5 * Math.sin(u * 2 * Math.PI))); if (alt()) return; await warte(500); if (alt()) return;
-  sag("„Mmpf. Zu kurz.“"); await denkBlende(frage(), 0, 1); await warte(1500); if (!alt()) fertig();
+  sag("„Mmpf. Zu kurz.“"); await denkFalsch(svg, alt, { ...T_KASTEN, kopf: [246, 238] }, hinHer); if (alt()) return; await denkBlende(frage(), 0, 1); await warte(1500); if (!alt()) fertig();
 }
 function szeneFest(u) {
   const z = $("szene-ende"); let svg = z.firstChild;

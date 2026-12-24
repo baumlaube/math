@@ -151,7 +151,7 @@ async function szeneTausch(ziel, blase, fertig = () => {}) {
 }
 let aufgelegt = false;
 $("schieb").oninput = () => { const e = $("schieb"), v = +e.value, da = v >= 96; if (aufgelegt) return; tisch($("k1"), { auf: da ? 1 : v / 100, haltung: "verlegen", froh: true, rest: da, namen: v < 4 }); if (!da) return;
-  aufgelegt = true; e.disabled = true; sag("schieb-text", "<strong>Die halbe große Pizza ist mehr.</strong> Die ganze kleine passt darauf, und es ist noch etwas übrig. Der Professor hat nur auf „halb“ und „ganz“ gehört. Er hat nicht gefragt: halb wovon?", "ok", true); };
+  aufgelegt = true; e.disabled = true; sag("schieb-text", "<strong>Die halbe große Pizza ist mehr.</strong> Die ganze kleine passt darauf, und es ist noch etwas übrig. Der Professor hat nur auf „halb“ und „ganz“ gehört. Er hat nicht gefragt: halb wovon? „Eine ganze ist mehr als eine halbe“ stimmt sicher nur, wenn beide Pizzen gleich groß sind.", "ok", true); };
 $("prof-aus").addEventListener("click", () => setTimeout($("schieb").oninput)); // mit oder ohne Professor neu zeichnen
 $("schieb").oninput(); beimZeigen["pizza-1"] = einmal(filmBuehne($("pizza-1"), szeneTausch));
 

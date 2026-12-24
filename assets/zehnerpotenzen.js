@@ -334,7 +334,7 @@ function mal(t) {
 offen("r1", "2 mal 10 hoch 3 mal 3 mal 10 hoch 4 gleich Fragezeichen mal 10 hoch Fragezeichen", mal);
 kurzform($("a-mal"), { frage: "Wie viel ist (2 · 10^3) · (3 · 10^4)? Schreib das Ergebnis vorn mit einer Zahl zwischen 1 und 10.", m: 6, e: 7, dann: laeuft("r1", 3100, mal, "Umgestellt: 2 mal 3 gleich 6, 10 hoch 3 mal 10 hoch 4 gleich 10 hoch 7. Zusammen 6 mal 10 hoch 7.", 92),
   ok: "Die Zahlen vorn: 2 · 3 = 6. Die Zehnerpotenzen: 10^3 · 10^4 = 10^7, denn bei gleicher Grundzahl zählst du die Hochzahlen zusammen. Ergebnis: 6 · 10^7.",
-  fehler: [{ e: 12, text: "Du hast 3 · 4 gerechnet. 10^3 · 10^4 sind aber 3 Zehner und noch 4 Zehner, alle mit Malzeichen. Wie viele sind das?" }, { m: 5, text: "Du hast 2 + 3 gerechnet. Zwischen den Kärtchen stehen Malzeichen." }, { e: 1, text: "Beim Malnehmen werden die Hochzahlen nicht abgezogen." }],
+  fehler: [{ e: 12, text: "Du hast 3 · 4 gerechnet. Bei 10^3 steht die 10 dreimal da, bei 10^4 noch viermal, immer mit Malzeichen. Wie oft steht sie zusammen da?" }, { m: 5, text: "Du hast 2 + 3 gerechnet. Zwischen den Kärtchen stehen Malzeichen." }, { e: 1, text: "Beim Malnehmen werden die Hochzahlen nicht abgezogen." }],
   vorn: "Nimm zuerst nur die beiden Zahlen ohne Hochzahl mal: 2 und 3.", sonst: "Sortiere um: erst die beiden Zahlen ohne Hochzahl, dann die beiden Zehnerpotenzen.", hilfen: ["Sortiere um: 2 · 3 · 10^3 · 10^4.", "2 · 3 = 6. Das steht vorn.", "10^3 · 10^4 = 10^7, denn 3 + 4 = 7. Also 6 · 10^7."] });
 
 function zehner(t) {
@@ -351,7 +351,7 @@ rechne($("a-zehner"), { frage: "40 · 10^5 = 4 · 10^{?}<br>Welche Hochzahl steh
   sonst: "Zerleg die 40 in 4 mal … Was passiert mit dem zweiten Teil?", hilfen: ["40 ist 4 · 10.", "Also ist 40 · 10^5 = 4 · 10 · 10^5.", "10 · 10^5 = 10^6. Also 4 · 10^6."] });
 
 { const add = leeren($("h2"), 130); $("h2").setAttribute("aria-label", "2 mal 10 hoch 9, geteilt durch 5 mal 10 hoch 3, gleich Fragezeichen mal 10 hoch Fragezeichen"); add(term([360, 72], "(2 · 10^9) : (5 · 10^3) = ?", { g: 52 })); }
-$("heft-2").innerHTML = heftSchritte([["Teile die Zahlen vorn.", "2 : 5 = 0,4"], ["Teile die Zehnerpotenzen. Dafür ziehst du die Hochzahlen ab, 9 − 3 = 6.", "10^9 : 10^3 = 10^6"], ["Setz beides zusammen.", "0,4 · 10^6"], ["Vorn soll eine Zahl zwischen 1 und 10 stehen. 0,4 ist zu klein. Mach vorn 10‑mal so viel und die Hochzahl um 1 kleiner.", "= 4 · 10^5"]].map(z => z.map(H)));
+$("heft-2").innerHTML = heftSchritte([["Teile die Zahlen vorn.", "2 : 5 = 0,4"], ["Teile die Zehnerpotenzen. Oben steht die 10 neunmal, unten dreimal. Drei davon kürzen sich weg. Darum ziehst du die Hochzahlen ab, 9 − 3 = 6.", "10^9 : 10^3 = 10^6"], ["Setz beides zusammen.", "0,4 · 10^6"], ["Vorn soll eine Zahl zwischen 1 und 10 stehen. 0,4 ist zu klein. Mach vorn 10‑mal so viel und die Hochzahl um 1 kleiner.", "= 4 · 10^5"]].map(z => z.map(H)));
 
 /* ---------- 6 Im Alltag ---------- */
 function fotos(t) {
@@ -476,7 +476,7 @@ const LANG = "0,000 000 000 000 000 000 000 03 Gramm";
 wasser($("e1"), -1, "Wo steckt der Fehler?"); $("e1").lastChild.setAttribute("class", "t-z"); [...$("e1").lastChild.children].forEach(x => x.setAttribute("class", "t-z")); $("e1").setAttribute("aria-label", LANG + ". Wo steckt der Fehler in der Rechnung?");
 wasser($("e2"), -1, "= ? · 10^? g"); $("e2").setAttribute("aria-label", LANG + " gleich Fragezeichen mal 10 hoch Fragezeichen Gramm");
 erwisch([["Hinter dem Komma stehen 22 Nullen.", "Diese Zeile stimmt. 7 Dreiergruppen sind 21 Nullen, und vor der 3 steht noch eine."], ["Bis hinter die 3 wandert das Komma also 22 Stellen.", null], ["Die Zahl ist kleiner als 1. Also bekommt die Hochzahl ein Minus.", "Diese Zeile stimmt. Kleiner als 1 heißt: Hochzahl mit Minus."], ["Das Teilchen wiegt ungefähr 3 · 10^{−22} g.", "Das Ergebnis ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { tipp: "Denk an 0,03. Wie viele Nullen stehen dort hinter dem Komma, und wie viele Stellen wandert das Komma bis hinter die 3?", ok: "Er hat nur die Nullen gezählt. Das Komma muss aber auch noch über die 3 springen." });
+  { richtig: { 2: "Das Komma wandert über die 22 Nullen und dann noch über die 3.", 4: "" }, tipp: "Denk an 0,03. Wie viele Nullen stehen dort hinter dem Komma, und wie viele Stellen wandert das Komma bis hinter die 3?", ok: "Er hat nur die Nullen gezählt. Das Komma muss aber auch noch über die 3 springen." });
 document.querySelectorAll("#zeilen button").forEach(b => { b.innerHTML = H(b.textContent.replace(/^(\d\.) /, `$1${NB}`)); });
 kurzform($("a-wasser"), { frage: "Wie viel Gramm wiegt ein Wasserteilchen ungefähr? Schreib die Zahl kurz, vorn mit einer Zahl zwischen 1 und 10.", einheit: "g", m: 3, e: -23, dann: laeuft("e2", 5700, t => wasser($("e2"), t, t > 5300 ? "= 3 · 10^{−23} g" : "= ? · 10^? g"), "Das Komma springt über sieben Dreiergruppen und dann noch über 0 und 3, zusammen 23 Stellen: 3 mal 10 hoch minus 23 Gramm.", 92),
   ok: "7 Dreiergruppen sind 21 Stellen, dazu die letzte 0 und die 3: 23 Stellen. Ein Wasserteilchen wiegt ungefähr 3 · 10^{−23} g. Du hast die Aufgabe vom Professor gelöst.",

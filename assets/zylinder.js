@@ -164,7 +164,7 @@ function dosenbild(svg, { dreh = 0, px = 590, klebt = null, w = 0 }) {
 }
 async function szeneDose(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht neben einer riesigen Dose. In seiner Denkblase ist die Dose 1 Meter breit. Daneben liegt ein flaches Etikett mit einem Fragezeichen: Wie breit muss es sein? Dann denkt er: auch 1 Meter. Vorne sieht das Etikett richtig aus. Die Dose dreht sich auf einem Drehteller, und hinten fehlt ein großes Stück. Er lehnt sich an die Lücke, bleibt am Kleber hängen und fährt mit der Dose im Kreis. Sie hält kurz an und dreht sich dann noch einmal. In der Denkblase steht wieder die Frage."></svg>';
+  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht neben einer riesigen Dose. In seiner Denkblase ist die Dose 1 Meter breit. Daneben liegt ein flaches Etikett mit einem Fragezeichen: Wie breit muss es sein? Dann denkt er: auch 1 Meter. Vorne sieht das Etikett richtig aus. Die Dose dreht sich auf einem Drehteller, und hinten fehlt ein großes Stück. Er lehnt sich an die Lücke, bleibt am Kleber hängen und fährt mit der Dose im Kreis. Sie hält kurz an und dreht sich dann noch einmal. In der Denkblase steht 1 Meter mit dem Schild: falsch. Danach steht dort wieder die Frage."></svg>';
   const svg = ziel.firstChild, PI = Math.PI, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
   const ende = () => { dosenbild(svg, { dreh: PI, klebt: 0 }); return denkBlase(svg, DOSE_ENDE, wieBreitPapier); }, runde = ms => lauf(ms, u => { const a = 2 * PI * weich(u, 0, 1); dosenbild(svg, { dreh: PI + a, klebt: a }); });
   if (ruhig) { ende(); sag("„Jetzt ist die Lücke zu.“"); return fertig(); }
@@ -175,7 +175,7 @@ async function szeneDose(ziel, blase, fertig = () => {}) {
   await lauf(900, u => dosenbild(svg, { dreh: PI, px: 590 - 290 * u, w: Math.sin(u * 18) * 3 })); if (alt()) return; await warte(300); if (alt()) return;
   await runde(2200); if (alt()) return; sag("„Jetzt ist die Lücke zu.“"); await warte(800); if (alt()) return;
   blase.hidden = true; await runde(1400); if (alt()) return;
-  await denkBlende(ende(), 0, 1); await warte(1000); if (!alt()) fertig();
+  ende().remove(); await denkFalsch(svg, alt, DOSE_ENDE, soBreitWieDose, { x: 375, y: 36 }); if (alt()) return; await denkBlende(ende(), 0, 1); await warte(1000); if (!alt()) fertig();
 }
 beimZeigen["dose-1"] = einmal(filmBuehne($("dose-1"), szeneDose));
 const D1 = { x: 360, y: 208, R: 55, h: 165 * CN };

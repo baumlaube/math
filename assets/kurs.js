@@ -239,3 +239,11 @@ function erwisch(zeilen, { tipp, ok, richtig, form }) {
   let pruef = () => {}; addEventListener("pointerdown", () => { pruef(); pruef = () => {}; });
   addEventListener("touchstart", halt, { passive: false });
 }
+
+/* ---------- Einstiegsfilm: nach dem Reinfall sein Denkfehler noch einmal, jetzt mit „✗ falsch“ ---------- */
+/* Erst danach kommt die Frage zurück in die Denkblase. Im Bild steht das falsche Maß, nicht die Rechnung: 12 · 5 = 60 stimmt ja, nur 60 m² Rasen nicht. Braucht denkBlase und denkBlende aus dem Film. y: Mitte vom Schild, sonst unten in der Blase */
+async function denkFalsch(svg, alt, kasten, irrtum, { x = kasten.x + kasten.b / 2, y = kasten.y + kasten.h - 8, ms = 2600 } = {}) {
+  const g = denkBlase(svg, kasten, irrtum), w = el("text", { x, y: y + 13, "text-anchor": "middle" });
+  g.append(el("rect", { x: x - 92, y: y - 27, width: 184, height: 54, rx: 10, fill: "#b3261e", stroke: "#fff", "stroke-width": 4 })); w.textContent = "✗ falsch"; w.style.cssText = "font-size:38px;font-weight:700;fill:#fff;stroke:none"; g.append(w);
+  await denkBlende(g, 0, 1); await warte(ms); if (alt()) return; await denkBlende(g, 1, 0); g.remove();
+}
