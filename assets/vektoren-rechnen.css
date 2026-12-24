@@ -41,10 +41,9 @@ svg.tippen{cursor:pointer;touch-action:manipulation}
 #ueb-gegeben{font-size:1.2rem}#ueb-gegeben:empty{display:none}
 .kurz{margin:0;padding-left:1.2rem;font-size:1.2rem}.kurz li+li{margin-top:.5rem}
 /* Erste Seite */
-.film-ecke{position:absolute;top:.3rem;right:.3rem;display:flex;gap:.3rem}
+#drachen-1:not(.film) .ecke{left:auto;right:.3rem}
+.ohne-prof #drachen-1 .ecke{position:absolute;padding:0}
 .ohne-prof .prof-figur{display:none}
-#drachen-1 .zwischen{position:static;background:#1c1a17}
-#drachen-1 .pfeil.nur-film:not(.bereit){right:.4rem;left:auto;top:auto;bottom:.4rem}
 #film-blase,#blase-ende{margin-left:auto;margin-right:auto}
 .ohne-prof #blase-ende{display:none}
 .rahmen:not(.wechsel){position:relative}
@@ -62,7 +61,3 @@ svg.tippen{cursor:pointer;touch-action:manipulation}
 .geloest .stell{display:none}
 svg.drehen{cursor:grab;touch-action:none}
 .dreimal{list-style:none;margin:0;padding:0}.dreimal li{padding:.15rem 0}
-#drachen-1 .pfeil.nur-film:not(.bereit){left:.4rem;right:auto}
-/* Film: Oben stehen Denkblasen, die runden Knöpfe kommen nach unten rechts */
-#drachen-1.film .film-ecke{top:auto;bottom:.4rem}
-#drachen-1.film .rahmen:has(.zwischen:not([hidden])) .film-ecke{top:.3rem;bottom:auto}

@@ -214,104 +214,10 @@ function wiese(svg, { p = [470, 478], h = "steht", s = 1.05, d = [200, 130], dre
   const vorn = d[1] > p[1] - 60, drachen = () => { const g = add(el("g", { transform: `translate(${d}) rotate(${dreh}) scale(.95)` })); g.innerHTML = '<path d="M-4-52L32-6L6 58L-32 6Z" fill="#e88f98" stroke="#7a4b2a" stroke-width="3"/><path d="M-32 6L32-6M-4-52L6 58" stroke="#7a4b2a" stroke-width="4"/><path d="M6 58q14 14 2 26t4 26" fill="none" stroke="#c22a22" stroke-width="4"/>'; };
   if (!vorn) drachen(); figurP(add, h, p[0], p[1], s); if (vorn) drachen();
 }
-/* ---------- Film: Drei Drachen ----------
-   Drehbuch: entwurf/drehbuecher/vektoren-rechnen.md. Gezeichnet in 390 × 295 Punkten, unten bleiben rund 40 für die Knöpfe frei.
-   Winkel zwischen den Stäben: erster 60°, zweiter 74°, gekaufter 90°, dritter wie in der Aufgabe: a = (3|1), b = (−2|5). Ob der dritte stimmt, verrät der Film nicht. */
-const drachenBild = (() => {
-  const R = "#3b2c21", D = "#24221f", LP = "#8a1660", BS = "#1259a8", E = 250, W2 = Math.PI / 180;
-  Object.assign(PROFFIGUR.GESICHT, (() => { const r = PROFFIGUR.PF.rand, st = PROFFIGUR.strich, a = x => `<ellipse cx="${x}" cy="-116.5" rx="4.3" ry="5" fill="#fff" stroke="${r}" stroke-width="1.1"/>`;
-    return { nachoben: a(-9.8) + a(3.8) + '<circle cx="-10.6" cy="-119.2" r="2"/><circle cx="3" cy="-119.2" r="2"/>' + st("M-13.6-124.6q3-2 6-.8M.6-125.2q4-2.4 7.2.4", "#8f8779", 2.6) + st("M-6-98H1.6", r, 1.7) }; })());
-  const G = (attr, ...t) => { const g = el("g", attr); g.append(...t); return g; }, F = (d, fill, a = {}) => el("path", { d, fill, ...a }), Z = (d, st = R, w = 2, a = {}) => el("path", { d, fill: "none", stroke: st, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...a });
-  const K = (x, y, b, h, fill, a = {}) => el("rect", { x, y, width: b, height: h, fill, ...a }), T = (x, y, t, gr, f = D) => { const e = el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central" }, t); e.style.cssText = `font-size:${gr}px;font-weight:700;fill:${f};stroke:none`; return e; };
-  const kreis = (x, y, r, von, bis) => { const P = w => [x + r * Math.cos(w * W2), y - r * Math.sin(w * W2)].map(v => v.toFixed(1)).join(" "); return `M${P(von)}A${r} ${r} 0 0 0 ${P(bis)}`; }; // Winkel wie im Heft, gegen den Uhrzeigersinn
-  const pfeil = (x1, x2, y, f = D) => G({}, Z(`M${x1} ${y}H${x2 - 5}`, f, 4), F(`M${x2 + 5} ${y}l-11-7.5v15z`, f));
-  const rechterW = (x, y, r, quer = 0, f = LP, w = 3) => G({}, Z(kreis(x, y, r, quer, quer + 90), f, w), el("circle", { cx: x + r * .55 * Math.cos((quer + 45) * W2), cy: y - r * .55 * Math.sin((quer + 45) * W2), r: w * .8, fill: f }));
-  const DREI = { quer: Math.atan2(1, 3) / W2, winkel: (Math.atan2(5, -2) - Math.atan2(1, 3)) / W2, farbe: "#e88f98" }, EINS = { winkel: 60, farbe: "#f0a43a" }, ZWEI = { winkel: 74, farbe: "#8fcdb0" }, BLAU = { winkel: 90, farbe: "#6fb1e8" };
-  /* x, y: Kreuz der Stäbe. quer: Richtung vom rechten Ende des Querstabs. luecke: 0 bis 1, zeigt gestrichelt den rechten Winkel und rot, wie viel fehlt (nie beim dritten) */
-  function drachen({ x, y, m = 7, quer = 0, winkel, farbe, schwanz = true, staebe = false, dicke = .5, luecke = 0 }) {
-    const P = (l, w) => [x + m * l * Math.cos(w * W2), y - m * l * Math.sin(w * W2)], q = Math.sqrt(10), s = Math.sqrt(29), re = P(q, quer), li = P(q, quer + 180), sp = P(s, quer + winkel), un = P(s, quer + winkel + 180), g = G({});
-    if (schwanz) g.append(Z(`M${un}q${m} ${m} 0 ${m * 2}t0 ${m * 2}t0 ${m * 1.6}`, "#c22a22", Math.max(1.6, m * .3)));
-    if (!staebe) g.append(el("polygon", { points: punkte([sp, re, un, li]), fill: farbe, stroke: "#7a4b2a", "stroke-width": Math.max(1.4, m * .2), "stroke-linejoin": "round" }));
-    const holz = { stroke: "#7a4b2a", "stroke-width": m * dicke }; g.append(linie(li, re, holz), linie(sp, un, holz), el("circle", { cx: x, cy: y, r: m * .32, fill: "#c9ccd4", stroke: R }));
-    if (luecke) { const e = P(s * 1.12, quer + 90); g.append(G({ opacity: luecke }, F(kreis(x, y, m * s * .92, quer + winkel, quer + 90).replace("M", `M${x} ${y}L`) + "Z", "#e2453b", { opacity: .75 }), linie([x, y], e, { stroke: "#fff", "stroke-width": 5 }), linie([x, y], e, { stroke: D, "stroke-width": 2.8, "stroke-dasharray": "6 5" }), rechterW(x, y, m * 2, quer, D, 2))); }
-    return g;
-  }
-  function prof({ x, y = E, gr = 150, h = "steht", gesicht, hand, dreh = 0 }) {
-    const m = gr / 160, o = { ...PROFFIGUR.HALTUNG[h] }; if (gesicht) o.gesicht = gesicht;
-    if (hand) { const dx = (hand[0] - x) / m + 10, dy = (hand[1] - y) / m + 86, w = Math.atan2(-dx, dy) / W2, l = Math.hypot(dx, dy) / 44, k = Math.acos(Math.min(1, l)) / W2; o.arm = [w - k, w + k, Math.max(1, l)]; }
-    const g = G({ class: "prof-figur", transform: `translate(${x} ${y}) rotate(${dreh}) scale(${m})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(o); return g;
-  }
-  /* „Sieht so aus“: er selbst beim Peilen */
-  const augenmass = (x, y, m = 1) => { const s = el("svg", { x: x - 33 * m, y: y - 27 * m, width: 66 * m, height: 54 * m, viewBox: "-64 -158 104 85" }); s.append(prof({ x: 0, y: 0, gr: 160, h: "peilt" })); return s; };
-  /* n: wie viele Lagen Schnur schon um ihn liegen, von den Schuhen bis zum Kinn sind es LAGEN. ab der wievielten zwei Farben */
-  const LAGEN = 19, lageY = n => -5 - n * 4.6;
-  function schnur({ x, y = E, gr = 150, n, zwei = 99, dreh = 0 }) {
-    const g = G({ transform: `translate(${x} ${y}) rotate(${dreh}) scale(${gr / 160})` }), breit = i => 14 + 8 * Math.sin(Math.min(1, i / (LAGEN - 2)) * Math.PI * .72); if (n > 1) { let l = "", r = ""; for (let i = 0; i < n; i++) { l += `L${-breit(i)} ${lageY(i)}`; r = `L${breit(i)} ${lageY(i)}` + r; } g.append(F("M" + l.slice(1) + r + "Z", "#fff", { opacity: .93 })); }
-    for (let i = 0; i < n; i++) { const b = breit(i), u = Math.min(1, n - i), h = i % 2 ? 3.4 : -2.4; g.append(Z(`M${-b} ${lageY(i)}Q0 ${lageY(i) + 7} ${-b + 2 * b * u} ${lageY(i) + h * u}`, i >= zwei && i % 2 ? BS : LP, 2.5)); } return g;
-  }
-  /* zeigt: ein Arm nach oben. um: Blick zur anderen Seite. kopf: Gesicht seitlich verschoben, −1 bis 1, zum Kopfschütteln */
-  function kind({ x, y = E, gr = 92, hemd = "#2f9c57", haar = "#2b211b", zeigt = false, um = false, mund = "froh", kopf = 0 }) {
-    const m = gr / 102, k = kopf * 5, g = G({ transform: `translate(${x} ${y}) scale(${um ? -m : m} ${m})`, "stroke-linecap": "round", "stroke-linejoin": "round", stroke: R, "stroke-width": 1.6 }, Z("M-7 0V-34M7 0V-34", "#2f4870", 9), F("M-14-36Q-14-68 0-70Q14-68 14-36Z", hemd), Z(`M-11-60L-24-42M11-60L${zeigt ? "34-86" : "24-42"}`, "#f2c6a0", 7), el("circle", { cy: -84, r: 15, fill: "#f2c6a0" }), F("M-15-86Q-14-103 0-102Q14-103 15-86Q0-95-15-86Z", haar));
-    for (const q of [-5, 5]) g.append(el("circle", { cx: q + k, cy: -83, r: 1.7, fill: "#1d1a19", stroke: "none" })); g.append(Z({ froh: "M-5-75.5Q0-72 5-75.5", ernst: "M-4-75H5", offen: "M-2-75.5a2.2 2.4 0 1 0 4 0z" }[mund], R, 1.6, { transform: `translate(${k} 0)` })); return g;
-  }
-  const HAT = { hemd: "#e8730c", haar: "#6d431a" };
-  function blase({ x, y, b, h, kopf, op = 1 }, ...inhalt) { const g = G({ opacity: op }); gedankenblase(e => g.append(G({ transform: "scale(.5)" }, e)), { x: 2 * x, y: 2 * y, b: 2 * b, h: 2 * h, kopf: kopf.map(v => 2 * v) }); g.append(...inhalt); return g; }
-  const siehtSoAus = (x, y) => [augenmass(x, y), pfeil(x + 40, x + 52, y), Z(`M${x + 68} ${y - 19}V${y + 16}H${x + 102}`, "#7a4b2a", 6), rechterW(x + 68, y + 16, 21)];
-  const buehne = (svg, innen) => { svg.setAttribute("viewBox", "0 0 720 545"); svg.replaceChildren(); const g = G({ transform: `scale(${720 / 390})` }); svg.append(g); const add = e => (g.append(e), e); add(K(0, 0, 390, 296, innen ? "#f6efe2" : "#cdeafc")); add(K(0, 222, 390, 74, innen ? "#d9c3a0" : "#8cc36c")); return add; };
-  return {
-    LAGEN,
-    wunsch(svg, op, t = 0) { // Das Kind will auch einen
-      const add = buehne(svg), y = 52 + 3 * Math.sin(t / 380); add(Z(`M50 184Q40 134 56 ${y + 26}`, "#625d55", 1.6)); add(drachen({ x: 56, y, ...BLAU })); add(kind({ x: 32, gr: 74, ...HAT, zeigt: true })); add(kind({ x: 132, um: true, zeigt: true }));
-      add(prof({ x: 324, gr: 146, gesicht: "nachoben" })); add(blase({ x: 128, y: 4, b: 196, h: 118, kopf: [300, 128], op }, drachen({ x: 204, y: 63, m: 7.4, winkel: 90, staebe: true, schwanz: false }), rechterW(204, 63, 17), T(264, 62, "?", 46, LP)));
-    },
-    peilen(svg, op, nickt = 0) { // Der erste Drachen auf der Staffelei
-      const add = buehne(svg, true); add(Z("M40 250L92 30L144 250M52 200H132", "#a5793f", 6)); add(K(20, 26, 150, 170, "#fff", { stroke: "#8a5a32", "stroke-width": 4 })); add(drachen({ x: 96, y: 110, m: 13.5, ...EINS, schwanz: false }));
-      add(Z("M277 142L96 110", LP, 2, { "stroke-dasharray": "6 5" })); add(kind({ x: 356, gr: 84, um: true })); add(prof({ x: 288, h: "peilt", dreh: -nickt })); add(blase({ x: 178, y: 2, b: 196, h: 86, kopf: [290, 110], op }, ...siehtSoAus(238, 45)));
-    },
-    /* flug: [{ x, y, m, neig, vorn }] für einen oder zwei Drachen, n: Lagen Schnur */
-    kreisen(svg, { flug, n = 0, zwei = 99, luecke = 1, bahn = null, wackel = 0, gesicht = "erschrocken", mund = "offen" }) {
-      const add = buehne(svg), X = 190, fertig = n >= LAGEN - .5, knoten = [X, E + lageY(Math.min(n, LAGEN - 1)) * 150 / 160]; if (bahn) add(el("ellipse", { cx: X, cy: bahn[2], rx: bahn[0], ry: bahn[1], fill: "none", stroke: LP, "stroke-width": 2.5, "stroke-dasharray": "9 7", opacity: .55 }));
-      const teil = f => { add(Z(`M${n ? knoten : [X - 20, E - 76]}Q${(X + f.x) / 2} ${(knoten[1] + f.y) / 2 + 14} ${f.x} ${f.y}`, f.nr ? BS : LP, 1.9)); add(drachen({ x: f.x, y: f.y, m: f.m, quer: f.neig, ...(f.nr ? ZWEI : EINS), luecke })); };
-      add(kind({ x: 356, gr: 86, um: true, mund })); flug.filter(f => !f.vorn).forEach(teil);
-      add(prof({ x: X, gesicht: fertig ? "nachoben" : gesicht, dreh: wackel, ...(n ? {} : { hand: [X - 20, E - 76] }) })); if (n) add(schnur({ x: X, n, zwei, dreh: wackel })); flug.filter(f => f.vorn).forEach(teil);
-    },
-    dritter(svg, op, zug, kopf) { // Das Kind zieht den Drachen zu sich
-      const add = buehne(svg), dx = 34 * zug, kx = 128 - dx, dy = 178 - dx, PX = 272 - 8 * zug, H = [PX - 52, 172]; add(blase({ x: 4, y: 2, b: 134, h: 108, kopf: [kx - 2, 134], op }, el("ellipse", { cx: 72, cy: 54, rx: 38, ry: 28, fill: "none", stroke: LP, "stroke-width": 2.5, "stroke-dasharray": "6 5" }), drachen({ x: 42, y: 44, m: 3.8, quer: 14, ...EINS, schwanz: false }), prof({ x: 78, y: 88, gr: 58 }), schnur({ x: 78, y: 88, gr: 58, n: 19 })));
-      add(kind({ x: kx, gr: 110, mund: "ernst", kopf })); add(drachen({ x: dy, y: 174, m: 11.5, ...DREI, quer: 90 - DREI.winkel, schwanz: false })); const a = `M${kx + 13} 194L${dy - 4} 206M${kx - 9} 198Q${kx + 6} 224 ${dy - 8} 217`; add(Z(a, R, 10)); add(Z(a, "#f2c6a0", 7));
-      if (kopf !== 0) add(Z(`M${kx - 22} 150q-6 9 0 18M${kx + 22} 150q6 9 0 18`, D, 2.4));
-      add(prof({ x: PX, gr: 158, hand: H })); add(blase({ x: 178, y: 2, b: 196, h: 84, kopf: [PX + 2, 98], op }, ...siehtSoAus(238, 44)));
-    },
-    papier(svg, op = 1) { // Schlussbild: a = (3|1), b = (−2|5) auf dem Gitter
-      const add = buehne(svg, true), m = 21, X = 134, Y = 132; add(K(8, 8, 258, 238, "#fffdf4", { stroke: "#b9a679", "stroke-width": 2 })); let d = ""; for (let i = -5; i <= 6; i++) d += `M${X + i * m} 9V245`; for (let j = -5; j <= 5; j++) d += `M9 ${Y + j * m}H265`; add(Z(d, "#8a98a6", 1, { opacity: .8 }));
-      add(el("polygon", { points: punkte([[X + 3 * m, Y - m], [X - 2 * m, Y - 5 * m], [X - 3 * m, Y + m], [X + 2 * m, Y + 5 * m]]), fill: DREI.farbe, opacity: .38 })); add(drachen({ x: X, y: Y, m, ...DREI, staebe: true, schwanz: false, dicke: .38 }));
-      add(G({ opacity: op }, Z(kreis(X, Y, 40, DREI.quer, DREI.quer + DREI.winkel), LP, 4), K(166, 44, 88, 42, "#fffdf4", { rx: 8 }), T(210, 66, "90°?", 36, LP))); add(prof({ x: 330, gesicht: "nachoben" }));
-    }
-  };
-})();
-async function szeneDrachen(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf; blase.hidden = true;
-  ziel.innerHTML = '<svg class="hell" role="img" aria-label="Ein Kind möchte einen Drachen, der ruhig fliegt. Professor Daumen fragt sich, ob die Stäbe im rechten Winkel stehen, und peilt sie nur mit dem Daumen an. Seine ersten zwei Drachen sind schief. Sie fliegen im Kreis und wickeln ihn in ihre Schnüre, bis nur noch sein Gesicht herausschaut. Den dritten Drachen lässt das Kind nicht los. Auf Kästchenpapier steht am Winkel zwischen den Stäben: 90 Grad, Fragezeichen."></svg>'; const svg = ziel.firstChild, B = drachenBild;
-  if (ruhig) { B.papier(svg); return fertig(); }
-  const lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), auf = u => weich(u, 0, .12), mix = (a, b, u) => a + (b - a) * u;
-  await lauf(2700, (u, t) => B.wunsch(svg, auf(u), t)); if (alt()) return;
-  await lauf(2200, u => B.peilen(svg, auf(u), 5 * Math.sin(Math.PI * weich(u, .5, .15)) + 5 * Math.sin(Math.PI * weich(u, .7, .15)))); if (alt()) return;
-  /* Ein Umlauf ist 2π. w wächst immer schneller, bei sin w > 0 ist der Drachen vor ihm. */
-  const START = { x: 72, y: 78, m: 11, neig: 12 }, auto = (w, rx, ry, cy, m) => ({ x: 190 + rx * Math.cos(w), y: cy + ry * Math.sin(w), m, neig: 12 + 16 * Math.sin(w), vorn: Math.sin(w) > 0 }), misch2 = (a, b, u) => ({ ...b, x: mix(a.x, b.x, u), y: mix(a.y, b.y, u), m: mix(a.m, b.m, u), neig: mix(a.neig, b.neig, u) }), W0 = Math.PI * 1.12;
-  await lauf(900, (u, t) => B.kreisen(svg, { flug: [{ ...START, y: 78 + 3 * Math.sin(t / 160) }], luecke: weich(u, .15, .3), gesicht: "stolz", mund: "froh" })); if (alt()) return;
-  const A = 2 * Math.PI * 2, wA = u => W0 - A * u * (.45 + .55 * u);
-  await lauf(2300, u => B.kreisen(svg, { flug: [misch2(START, auto(wA(u), 128, 62, 104, 8.4), weich(u, 0, .14))], n: 6 * weich(u, .1, .9) , bahn: [128, 62, 104], wackel: 3 * Math.sin(u * 16) })); if (alt()) return;
-  const NEU = { x: 312, y: 84, m: 11, neig: -8, nr: 1 }, ALT = { ...START, x: 72 };
-  const ende = auto(W0 - A, 128, 62, 104, 8.4); await lauf(900, u => B.kreisen(svg, { flug: [misch2(ende, ALT, weich(u, 0, .4)), { ...NEU, y: mix(-60, 84, weich(u, 0, .4)) }], n: 6, luecke: 1, gesicht: "freundlich", mund: "ernst" })); if (alt()) return;
-  await lauf(3300, u => { const w = 2 * Math.PI * 7 * u * u * (.35 + .65 * u), r = 128 - 46 * u, h = 62 - 18 * u, a = auto(W0 - w, r, h, 104 + 26 * u, 8.4 - 1.4 * u), b = { ...auto(W0 + Math.PI - w, r, h, 104 + 26 * u, 8.4 - 1.4 * u), nr: 1 }, v = weich(u, 0, .12); B.kreisen(svg, { flug: [misch2(ALT, a, v), misch2(NEU, b, v)], n: 6 + (B.LAGEN - 6) * weich(u, .08, .88) ** 1.15, zwei: 6, bahn: [r, h, 104 + 26 * u], wackel: (3 + 4 * u) * Math.sin(u * u * 44), luecke: 1 }); }); if (alt()) return;
-  await lauf(1000, (u, t) => { const s = 5 * Math.exp(-t / 300) * Math.sin(t / 60), f = weich(u, 0, .4); B.kreisen(svg, { flug: [{ x: 108 - 20 * f, y: 118 + 60 * f, m: 7, neig: 12 + 30 * f }, { x: 272 + 20 * f, y: 118 + 60 * f, m: 7, neig: -8 - 30 * f, nr: 1 }], n: B.LAGEN, zwei: 6, wackel: s, luecke: 0 }); }); if (alt()) return;
-  await lauf(2400, (u, t) => B.dritter(svg, auf(u), weich(u, .22, .2), u > .42 ? Math.sin((t - 1008) / 95) : 0)); if (alt()) return;
-  await lauf(1700, u => B.papier(svg, auf(u))); if (!alt()) fertig();
-}
-
 schritte("a-drachen", [{ art: "wahl", quer: true, springt: false, frage: "Siehst du im Bild, ob die zwei Stäbe senkrecht stehen?", antworten: [["Ja", false, "Der Professor war sich auch sicher. Könntest du 90° von 92° unterscheiden?"], ["Nein", false, "Kann sein. Aber könntest du 90° von 92° unterscheiden?"], ["Sieht man nicht sicher", true, "Es ist nah an 90°. Ob es genau 90° sind, kann das Auge nicht entscheiden."]], dann: () => { $("drachen-zahlen").hidden = false; } }, { art: "spalte", klebt: false, vor: VB, frage: "Stab b geht von K bis zur Spitze vom Drachen. Welcher Vektor ist das?", soll: [-2, 5], ok: "2 nach links, 5 nach oben. Mit diesen Zahlen findest du gleich heraus, ob die Stäbe senkrecht stehen.",
   fehler: [[2, 5, "Die untere Zahl stimmt. Der Pfeil geht nach links, also gehört oben ein Minus hin."], [3, 1, "Das ist Stab a, der grüne Pfeil. Gefragt ist der lila Pfeil."], [2, -5, "Das ist der Weg von der Spitze zu K. Starte bei K."]], sonst: "Starte bei K. Zähl zuerst die Kästchen nach links, dann die nach oben.", hilfen: ["Starte bei K und geh zur Spitze vom lila Pfeil.", "Es sind 2 Kästchen nach links. Links heißt Minus: oben steht −2.", "Dann sind es 5 Kästchen nach oben: " + sp(-2, 5)], bild: null, dann: () => bauplan($("b-drachen"), { mass: true }) }]);
 bauplan($("b-drachen"));
-beimZeigen["drachen-1"] = einmal(filmBuehne($("drachen-1"), szeneDrachen));
+beimZeigen["drachen-1"] = einmal(filmBuehne($("drachen-1"), szeneFilm("vektoren-rechnen-1", "Ein Kind möchte einen Drachen, der ruhig fliegt. Professor Daumen fragt sich, ob die Stäbe im rechten Winkel stehen, und peilt sie nur mit dem Daumen an. Sein erster Drachen ist schief: Ein roter Keil zeigt, wie weit der Stab vom rechten Winkel entfernt ist. Der Drachen fliegt im Kreis und wickelt ihm die Schnur um die Beine. Der zweite Drachen ist auch schief. Beide kreisen immer schneller, bis nur noch sein Gesicht aus der Schnur herausschaut. Den dritten Drachen lässt das Kind nicht los. Auf Kästchenpapier steht am Winkel zwischen den Stäben: 90 Grad, Fragezeichen.")));
 
 /* ---------- Pfeil drehen, die Zahl läuft mit ---------- */
 const DG = { x: [-6, 6], y: [-3.2, 5.2] }, DL = 5;
