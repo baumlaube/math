@@ -243,7 +243,7 @@ $("breite").oninput();
 beimZeigen["tuer-1"] = einmal(filmBuehne($("tuer-1"), szeneTuer));
 balken($("t2"), false);
 aufgabe($("a-plus"), { frage: "Wie breit wird die Tür, wenn der Professor so rechnet?", einheit: "cm", wert: 170, dann: () => balken($("t2"), true),
-  ok: '30 + 140 = 170.<br><b class="urteil">✗ falsch:</b> So breit wird seine Tür, und sie klemmt. In die neue Höhe passt die alte genau 3‑mal, in die neue Breite aber mehr als 5‑mal.<br><b class="urteil gut-so">✓ richtig:</b> Die Höhe ist 3‑mal so groß, also muss auch die Breite 3‑mal so groß sein: 30 · 3.',
+  ok: '30 + 140 = 170.<br><b class="urteil">✗ 170 cm ist falsch:</b> So breit wird seine Tür, und sie klemmt. In die neue Höhe passt die alte genau 3‑mal, in die neue Breite aber mehr als 5‑mal.<br><b class="urteil gut-so">✓ richtig:</b> Die Höhe ist 3‑mal so groß, also muss auch die Breite 3‑mal so groß sein: 30 · 3.',
   fehler: [{ wert: 90, text: "90 cm wäre richtig. Gefragt ist hier aber, was bei der Rechnung vom Professor herauskommt." }, { wert: 110, text: "Du hast abgezogen. Er zählt aber 140 cm dazu." }, { wert: 210, text: "210 cm ist die Höhe. Gefragt ist die Breite." }, { wert: 140, text: "140 cm kommen dazu. Die alten 30 cm sind auch noch da." }],
   sonst: "Schau auf den unteren Balken. Aus welchen zwei Stücken besteht er?", hilfen: ["Die Hundetür ist 30 cm breit.", "Der Professor zählt 140 cm dazu.", "30 + 140 = 170."] });
 raster($("t3"), { text: { h: "70 cm", H: "210 cm" } });

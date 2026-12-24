@@ -201,7 +201,7 @@ const FILM = (() => {
   return { standbild, kind, ball, ente, fundregal };
 })();
 { const svg = $("b-start"); FILM.standbild(svg); svg.setAttribute("aria-label", "Ein Haus im Schnitt. Der Aufzug steht im Stockwerk 0. Er fuhr 2 Stockwerke pro Minute nach unten. Eingestiegen ist der Professor 3 Minuten, bevor er bei Stockwerk 0 war. Ein großer Pfeil zeigt nach oben ins Dunkle über Stockwerk 2, dort stehen eine Tasche und ein Fragezeichen. Die Taste nach unten ist durchgestrichen. In welchem Stockwerk steht die Tasche?"); }
-beimZeigen["aufzug-1"] = einmal(filmBuehne($("aufzug-1"), szeneFilm("minuszahlen-1", "In welchem Stockwerk steht seine Tasche? Er fährt nach unten, 2 Stockwerke in jeder Minute. Er will 3 Minuten zurück und drückt auf „runter“. Falsch! Im Stockwerk −6 steht nur ein Badeentchen. Läuft die Zeit zurück, fährt der Aufzug nach oben. 3 Minuten zurück heißt nach oben. In welches Stockwerk?")));
+beimZeigen["aufzug-1"] = einmal(filmBuehne($("aufzug-1"), szeneFilm("minuszahlen-1", "In welchem Stockwerk steht seine Tasche? Er fährt nach unten, 2 Stockwerke in jeder Minute. Er will 3 Minuten zurück und drückt auf „runter“. „Runter“ ist falsch: Im Stockwerk −6 steht nur ein Badeentchen. Läuft die Zeit zurück, fährt der Aufzug nach oben. 3 Minuten zurück heißt nach oben. In welches Stockwerk?")));
 let tipp = "";
 { const ziel = $("a-tipp"); ziel.innerHTML = '<div class="aufgabe"><p>Was schätzt du: In welchem Stockwerk steht die Tasche?</p><div class="auswahl"></div><div class="antwort" role="status"></div></div>'; const aus = ziel.querySelector(".antwort");
   ["Stockwerk 6", "Stockwerk 1", "Stockwerk −1", "Stockwerk −5"].forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t;
