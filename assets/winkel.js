@@ -153,48 +153,13 @@ const setz = (add, innen, x, y, s, w = 0, spiegel = 1) => { const g = add(el("g"
 const vorn = (h, x, b) => { let f = x + b; for (let i = 0; i < 12; i++) f = x + Math.sqrt(Math.max(0, b * b - (h(f) - h(x)) ** 2)); return [f, h(f)]; };
 function wagen(add, h, x, m) { const [fx, fy] = vorn(h, x, .62 * m), w = Math.atan2(fy - h(x), fx - x) / RAD; return setz(add, WAGEN + BUCH, x, h(x), m / 100, w); }
 
-/* ---------- Film: Der Wagen kommt zurück ---------- */
-/* x: Hinterrad in px, prof: "schiebt" | "drin", busch: ob der Wagen im Busch steckt */
 /* Beide Hände am Griff vom Wagen. w: Stelle im Schritt */
 const schiebt = (w, gesicht = "freundlich") => ["steht", { arm: [107, 107], arm2: [102, 102, 1.43], hand: "faust", schritt: w, gesicht }];
-const FILM = { m: 112, fuss: 420, boden: 372 };
-/* Denkblase: zwei Längen, gesucht ist der Winkel. Danach sein Denkfehler: Kurz ist gut, da ist man schnell oben */
-const RAMPE_BLASE = { x: 10, y: -208, b: 560, h: 256, kopf: [196, 148] }, RAMPE_ENDE = { ...RAMPE_BLASE, kopf: [112, 214] };
-const kleineRampe = g => g.append(el("path", { d: "M170 -50H370V-170Z", fill: "#e9c79b", stroke: "none" }), linie([170, -50], [370, -50], { stroke: FEST.an, "stroke-width": 8 }), linie([370, -50], [370, -170], { stroke: FEST.gegen, "stroke-width": 8 }), linie([170, -50], [370, -170], { stroke: "#6f431b", "stroke-width": 10, "stroke-linecap": "round" }));
-const wieSteil = g => { kleineRampe(g); g.append(el("path", { d: `M248 -50A78 78 0 0 0 ${170 + 78 * F.cos(31)} ${-50 - 78 * F.sin(31)}`, fill: "none", stroke: DENKFRAGE, "stroke-width": 6 })); denkText(g, 140, -100, "? °", 60, DENKFRAGE); denkText(g, 270, -20, "1 m", 40, FEST.an); denkText(g, 432, -104, "0,6 m", 40, FEST.gegen); };
-const kurzUndGut = g => { // Gleich hoch, zwei Wege: Der kurze gefällt ihm, der lange ist blass
-  const weg = (x, b, farbe, breit, deck) => { const w = Math.atan2(100, b) * 180 / Math.PI, l = Math.hypot(b, 100), t = el("g", { opacity: deck }); g.append(t);
-    t.append(el("path", { d: `M${x} -40H${x + b}V-140Z`, fill: "#e9c79b", stroke: "#6f431b", "stroke-width": 6, "stroke-linejoin": "round" }), el("path", { transform: `translate(${x} -40) rotate(${-w})`, d: `M4 -20H${l - 6}m-20 -14l20 14l-20 14`, fill: "none", stroke: farbe, "stroke-width": breit, "stroke-linecap": "round", "stroke-linejoin": "round" })); };
-  weg(110, 90, "#1d6b34", 12, 1); weg(236, 224, "#6b655c", 7, .5); };
-/* aylin: [x, Neigung]. Sie wartet unten vor dem Haus und schaut nach links zu ihm */
-function rampenFilm(svg, { x, prof = "schiebt", schief = 0, blatt = 0, aylin = 610, nick = 0 }) {
-  const { m, fuss, boden } = FILM, kante = fuss + m, h = q => q <= fuss ? boden : q >= kante ? boden - TUER * m : boden - (q - fuss) * TUER;
-  svg.setAttribute("viewBox", "0 0 720 430"); svg.replaceChildren(); const add = e => (svg.append(e), e);
-  himmel(add, 720, 430, boden); haus(add, kante, boden, m); kasten(add, kante + .2 * m, -6, 720, 16, "#8f4d35"); brett(add, [fuss, boden], [kante, boden - TUER * m]);
-  add(el("path", { d: `M-10 ${boden + 4}V${boden - 110}q30-40 62-18q40-6 44 36q30 22 10 54q8 24-8 38z`, fill: "#2f7d46" }));
-  if (prof === "schiebt") { wagen(add, h, x, m); setz(add, profBild(schiebt(x / 13, schief > 9 ? "erschrocken" : "freundlich")), x - .5 * m, h(x - .5 * m), m / 100, schief, -1); }
-  else { const g = setz(add, profBild(["erschrickt", { gesicht: blatt ? "verlegen" : "erschrocken" }]), x + .42 * m, h(x) - .3 * m, m / 100, schief, -1); g.querySelectorAll(".bein1,.bein2").forEach(b => b.remove()); wagen(add, h, x, m); }
-  if (blatt) { add(el("path", { d: `M-10 ${boden + 6}V${boden - 60}q26-20 50-4q30 4 28 30q16 16 4 34z`, fill: "#3b9254" })); for (const [a, b] of [[60, 150], [130, 175], [170, 120], [95, 205]]) add(el("ellipse", { cx: a, cy: boden - b + (1 - blatt) * -20, rx: 9, ry: 5, fill: "#3b9254", transform: `rotate(${a} ${a} ${boden - b})` })); }
-  setz(add, AYLIN, aylin, boden + 50, m / 100, nick, -1); denkRaum(svg, 214, "#cdeafc");
-}
-/* wo: Mitte vom Professor in Pixeln, dorthin zeigt die Spitze der Sprechblase */
-async function szeneRampe(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = (t, wo) => { blase.textContent = "Professor Daumen: " + t; blase.style.setProperty("--spitze", wo / 720); blase.hidden = false; };
-  blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Aylin wartet im Rollstuhl unten vor einer Tür. Professor Daumen steht mit einem Einkaufswagen vor einer kurzen Rampe. In seiner Denkblase ist die Rampe 1 Meter lang am Boden und 0,6 Meter hoch. Am Winkel steht ein Fragezeichen. Dann denkt er: kurz heißt schnell oben. Er schiebt den Wagen hinauf. Kurz vor dem Ziel rollt der Wagen zurück. Der Professor landet darin und rollt mit ihm in einen Busch. Aylin rollt zur Rampe und schaut still zu ihm. In der Denkblase steht wieder die Frage nach dem Winkel."></svg>';
-  const svg = ziel.firstChild, bild = o => rampenFilm(svg, o), start = 252, hoch = FILM.fuss + 24, busch = 62, IM_BUSCH = { x: busch, prof: "drin", schief: -8, blatt: 1 };
-  const ende = () => { bild({ ...IM_BUSCH, aylin: 400 }); return denkBlase(svg, RAMPE_ENDE, wieSteil); };
-  if (ruhig) { ende(); sag("„Die Rampe ist etwas steil.“", 109); return fertig(); }
-  bild({ x: start }); await warte(600); if (alt()) return;
-  await denkAblauf(svg, alt, RAMPE_BLASE, wieSteil, kurzUndGut); if (alt()) return;
-  await gleiten(1500, u => bild({ x: start + (hoch - start) * u, schief: 8 * u + Math.sin(u * 30) * 1.5 }), alt); if (alt()) return;
-  sag("„Gleich bin ich oben!“", 388); await gleiten(1700, u => bild({ x: hoch + Math.sin(u * 40) * 2, schief: 10 + 4 * u }), alt); if (alt()) return; blase.hidden = true;
-  await gleiten(500, u => bild({ x: hoch - 55 * u, schief: 14 - 14 * u }), alt); if (alt()) return;
-  { const t0 = hoch - 55; await gleiten(1400, u => bild({ x: t0 + (busch - t0) * u, prof: "drin", schief: -14 * Math.sin(u * Math.PI) - 8 * u, blatt: u > .93 ? 1 : 0 }), alt); } if (alt()) return;
-  // Stille. Aylin rollt heran und schaut zum Busch
-  await warte(700); if (alt()) return; await gleiten(1300, u => bild({ ...IM_BUSCH, aylin: 610 - 210 * u }), alt); if (alt()) return; await warte(1100); if (alt()) return;
-  sag("„Die Rampe ist etwas steil.“", 109); await denkBlende(ende(), 0, 1); await warte(1000); if (!alt()) { fertig(); inSicht($("zwischen")); }
-}
+
+/* ---------- Film: Das schiefe Denkmal, 3D ----------
+   Drehbuch: entwurf/drehbuecher/winkel.md, Szene: entwurf/3d. Lässt er sich nicht abspielen, zeigt szeneFilm das Schlussbild. */
+const FILMTEXT = "Im Park lehnt das Denkmal von Professor Daumen schief auf einer Stütze. Die Stütze ist 1 Meter hoch und steht 1 Meter neben dem Fuß. Das Denkmal steht bei 45 Grad. Der Professor denkt an ein gerades Denkmal mit 90 Grad. Er denkt: 1 Meter hoch sind 45 Grad, also sind 2 Meter hoch 90 Grad. Jetzt steht dort eine 2 Meter hohe Stütze. Das Denkmal ist steiler, aber immer noch schief. Zwei Kinder und ein Hund schauen zu. Der Professor holt einen kleinen Stab und lehnt sich genauso schief daneben. Dann lehnen sich auch die Kinder und der Hund genauso schief an, jeder an einen eigenen Stab. Eine Karte zeigt das Denkmal als schrägen Strich neben einer gestrichelten Senkrechten. Die 90 Grad werden durchgestrichen. Am Schluss steht der Professor wieder gerade. Die Stütze ist 2 Meter hoch und steht 1 Meter neben dem Fuß. Am Winkel zwischen Boden und Denkmal steht ein Fragezeichen.";
+
 /* Schluss: zwei Stücke zu 5 m, je 0,3 m hoch, dazwischen 1,5 m eben. */
 const ZIEL = { m: 48, x0: 36, boden: 226 };
 function rampenEnde(svg, { a, p, w, profBleibt = false }) {
@@ -216,18 +181,21 @@ async function szeneOben() {
   rampenEnde(svg, { a: oben, w: 20, p: pr, profBleibt: true }); bl.textContent = "Professor Daumen: „Der Wagen wollte noch einmal.“"; bl.hidden = false;
 }
 
-/* ---------- 1 Die Rampe ---------- */
+/* ---------- 1 Das Denkmal ---------- */
+/* Das Denkmal ist 3 m lang und dreht sich um seinen Fuß. Die Stütze ist 2 m hoch und steht 1 m daneben, passend sind 63,4° */
 $("brett").oninput = () => {
-  const w = +$("brett").value, t = $("brett-text"), genau = w === 31, svg = $("r1"), m = 215, A = [235, 370], kante = A[0] + m, L = Math.hypot(1, TUER) * m, d = Math.min(L, m / F.cos(w)), B = [A[0] + d * F.cos(w), A[1] - d * F.sin(w)];
-  svg.setAttribute("viewBox", "0 0 720 430"); svg.replaceChildren(); const add = e => (svg.append(e), e); himmel(add, 720, 430, A[1]); haus(add, kante, A[1], m);
-  add(linie(A, [kante, A[1]], { stroke: FEST.an, "stroke-width": 6 })); add(linie([kante, A[1]], [kante, A[1] - TUER * m], { stroke: FEST.gegen, "stroke-width": 6 })); brett(add, A, B); add(linie(A, B, { stroke: FEST.winkel, "stroke-width": 4 }));
-  bogen(add, A, [kante, A[1]], B, { r: 70 }); add(bunt([A[0] - 52, A[1] - 40], w + "°", FEST.winkel)); add(bunt([A[0] + m / 2, A[1] + 34], "1 m", FEST.an)); add(bunt([kante + 14, A[1] - TUER * m / 2], "0,6 m", FEST.gegen, "start"));
+  const w = +$("brett").value, t = $("brett-text"), genau = w === 63, svg = $("r1"), m = 122, A = [350, 384], X = A[0] + m, oben = A[1] - 2 * m, B = [A[0] + 3.05 * m * F.cos(w), A[1] - 3.05 * m * F.sin(w)];
+  svg.setAttribute("viewBox", "0 0 720 430"); svg.replaceChildren(); const add = e => (svg.append(e), e); himmel(add, 720, 430, A[1]);
+  const d = add(el("g", { transform: `translate(${A[0]} ${A[1]}) rotate(${90 - w})` })); d.innerHTML = `<g transform="translate(-52 -22) scale(${2.8 * m / 160})" stroke-linecap="round" stroke-linejoin="round" style="filter:sepia(1) saturate(.5) hue-rotate(75deg) brightness(.85)">${profBild("stolz")}</g><rect x="-104" y="-24" width="104" height="24" fill="#9aa3a8" stroke="#5d6672" stroke-width="3"/>`;
+  add(linie([X, A[1]], [X, oben], { stroke: "#5c3a18", "stroke-width": 18 })); add(linie([X, A[1]], [X, oben], { stroke: "#d6a25e", "stroke-width": 12 }));
+  add(linie(A, B, { stroke: "#fff", "stroke-width": 8 })); add(linie(A, B, { stroke: FEST.winkel, "stroke-width": 4 })); bogen(add, A, [X, A[1]], B, { r: 58 }); add(linie(A, [X, A[1]], { stroke: FEST.an, "stroke-width": 6 }));
+  add(bunt([A[0] + 86, A[1] - 34], w + "°", FEST.winkel)); add(bunt([A[0] + m / 2, A[1] + 32], "1 m", FEST.an)); add(bunt([X + 22, A[1] - .7 * m], "2 m", FEST.gegen, "start"));
   $("brett").setAttribute("aria-valuetext", w + " Grad"); t.classList.toggle("gut", genau);
-  t.textContent = genau ? "Passt. Die Rampe ist rund 31° steil, viel zu steil für einen Rollstuhl. Hier konntest du den Winkel ausprobieren. Man kann ihn aber auch aus den 0,6 m und dem 1 m ausrechnen." : w < 31 ? `${w}°: zu flach. Das Brett stößt gegen die Mauer.` : `${w}°: zu steil. Das Brett endet über der Kante.`;
+  t.textContent = genau ? "Passt. Das Denkmal steht bei rund 63°. Das ist näher an 45° als an 90°. Hier konntest du den Winkel ausprobieren. Man kann ihn aber auch aus den 2 m und dem 1 m ausrechnen." : w < 63 ? `${w}°: zu flach. Die Stütze ist im Weg.` : `${w}°: zu steil. Das Denkmal liegt nicht auf der Stütze.`;
   if (genau) fertigMit($("rampe-1"));
 };
 $("brett").oninput();
-beimZeigen["rampe-1"] = einmal(filmBuehne($("rampe-1"), szeneRampe));
+beimZeigen["rampe-1"] = einmal(filmBuehne($("rampe-1"), szeneFilm("winkel-1", FILMTEXT)));
 
 /* u: 0 = nebeneinander, 1 = Rampe A liegt auf Rampe B, gleicher Anfang */
 function zweiRampen(u) {
@@ -428,13 +396,13 @@ erwisch([["Die Rampe darf höchstens 6 % Steigung haben.", "Diese Zeile stimmt.
   { richtig: { 3: "6 % sind keine 6°. Den Winkel rechne ich aus: tan α = 6 : 100.", 4: "" }, tipp: "Denk an das Schild mit 12 %. Waren das 12°?", ok: "6 % ist ein Verhältnis: 6 m hoch auf 100 m waagrecht. Ein Winkel in Grad ist etwas anderes. Wie groß er wirklich ist, rechnest du auf der nächsten Seite aus." });
 const e2 = t => gelaende($("e2"), { an: 100, gegen: 6, m: 5.3, x0: 70, oben: 110, wt: t, wo: [96, -84], r: 260, text: { an: "100 m", gegen: "6 m" }, extra: (add, { M, R, T }) => add(el("polygon", { points: punkte([M, R, T]), fill: "#b9793a" })) }); e2("?");
 aufgabe($("a-e2"), { frage: "Wie groß ist der Winkel bei 6 % Steigung? Runde auf eine Stelle nach dem Komma.", einheit: "°", ...grad(INV.tan(.06), 1), dann: () => ergebnis("e2", () => e2("3,4°"), "3,4°"),
-  ok: "tan⁻¹(6 : 100) = 3,43…, gerundet 3,4°. Die Rampe vom Professor hat 5°. Sie ist also immer noch zu steil.",
+  ok: "tan⁻¹(6 : 100) = 3,43…, gerundet 3,4°. Die Rampe vom Professor hat 5°. Sie ist also zu steil.",
   fehler: [{ wert: 6, text: "Das ist der Fehler vom Professor. 6 ist die Prozentzahl, also 6 m hoch auf 100 m waagrecht. Rechne daraus den Winkel." }, { wert: 3, text: "3° stimmt auf ganze Grad. Bei so kleinen Winkeln willst du es genauer wissen: eine Stelle nach dem Komma." }, ...irrwege("tan", 6, 100, 1).filter(i => i.wert < 3 || i.wert > 3.7)],
   sonst: "Die 6 m sind die Gegenkathete, die 100 m die Ankathete.", hilfen: ["Es ist wie beim Schild mit 12 %: Höhe geteilt durch waagrechte Länge, dann tan⁻¹.", "Winkel = tan⁻¹(6 : 100), also tan⁻¹(0,06).", "Der Rechner zeigt 3,43…, gerundet 3,4."] });
 const e3 = t => vorDerTuer("e3", { an: 10, m: 52, text: { an: t } }); e3("?");
 aufgabe($("a-e3"), { frage: "Wie weit reicht die Rampe am Boden?", wert: 10.05, tol: .06, dann: () => ergebnis("e3", () => e3("10 m"), "10 m", { ding: `line[stroke="${FEST.an}"]` }),
-  ok: "6 m Höhe brauchen 100 m. 0,6 m ist ein Zehntel davon, also reichen 10 m. Als Rechnung: 0,6 : 0,06 = 10. Mit den gerundeten 3,4° kommt 10,1 heraus, das zählt auch. Beim ersten Versuch hatte der Professor nur 1 m.",
-  fehler: [{ wert: .036, tol: .002, text: "Du hast 0,6 · 0,06 gerechnet. Dann wäre die Rampe nur 3,6 cm lang. Überleg mit den 100 m: 6 m Höhe brauchen 100 m." }, { wert: 1, text: "1 m war die erste Rampe, die war 31° steil. Oder ist dir das Komma verrutscht? 6 m Höhe brauchen 100 m. Wie viel brauchen 0,6 m?" }, { wert: 100, text: "100 m brauchst du für 6 m Höhe. Hier sind es nur 0,6 m." }, { wert: 3.6, text: "Du hast 0,6 mal 6 gerechnet. 6 % heißt: 6 m Höhe brauchen 100 m." }, { wert: .1, tol: .01, text: "Du hast 0,6 : 6 gerechnet. Das zeigt: 0,6 m ist ein Zehntel von 6 m. Nimm jetzt auch von den 100 m ein Zehntel." }],
+  ok: "6 m Höhe brauchen 100 m. 0,6 m ist ein Zehntel davon, also reichen 10 m. Als Rechnung: 0,6 : 0,06 = 10. Mit den gerundeten 3,4° kommt 10,1 heraus, das zählt auch.",
+  fehler: [{ wert: .036, tol: .002, text: "Du hast 0,6 · 0,06 gerechnet. Dann wäre die Rampe nur 3,6 cm lang. Überleg mit den 100 m: 6 m Höhe brauchen 100 m." }, { wert: 1, text: "Bei 1 m wäre die Rampe viel zu steil. Ist dir das Komma verrutscht? 6 m Höhe brauchen 100 m. Wie viel brauchen 0,6 m?" }, { wert: 100, text: "100 m brauchst du für 6 m Höhe. Hier sind es nur 0,6 m." }, { wert: 3.6, text: "Du hast 0,6 mal 6 gerechnet. 6 % heißt: 6 m Höhe brauchen 100 m." }, { wert: .1, tol: .01, text: "Du hast 0,6 : 6 gerechnet. Das zeigt: 0,6 m ist ein Zehntel von 6 m. Nimm jetzt auch von den 100 m ein Zehntel." }],
   sonst: "6 m Höhe brauchen 100 m waagrecht. Welcher Teil von 6 m sind 0,6 m?", hilfen: ["6 m Höhe brauchen 100 m waagrecht.", "0,6 m ist ein Zehntel von 6 m. Also brauchst du auch nur ein Zehntel von 100 m.", "100 : 10 = 10."] });
 beimZeigen.ende = szeneOben;
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */

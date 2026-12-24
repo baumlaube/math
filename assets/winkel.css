@@ -1,7 +1,4 @@
-/* Sinus, Kosinus, Tangens: Winkel. Rechts im Bild steht das Haus, die Knöpfe kommen links in den Himmel. */
-#rampe-1 .pfeil{right:auto;left:.4rem;top:.4rem;bottom:auto}
-#rampe-1 .ecke{left:auto;right:.3rem;flex-direction:column}
-.ohne-prof #rampe-1 .ecke{position:absolute;padding:0}
+/* Sinus, Kosinus, Tangens: Winkel. */
 #entdecken-1 .rahmen{position:relative;display:block}#entdecken-1 .pfeil{position:absolute;left:.4rem;top:.4rem}
 .formeln p{display:grid;grid-template-columns:auto auto auto 1.6rem auto;justify-content:start;align-items:center;gap:.4rem;margin:.5rem 0}
 .wertetafel{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:1.25rem;text-align:center;font-variant-numeric:tabular-nums}
@@ -10,19 +7,9 @@
 .anzeige{background:#d5e2cf;color:#1b2418;border-radius:.5rem;padding:.5rem .8rem;font:600 1.3rem ui-monospace,monospace}
 .anzeige small{display:block;font-size:1rem}
 .anzeige b{display:block;text-align:right;font-size:2rem;line-height:1.3}
-/* Die Tafel nach dem Film steht unter dem Bild, damit man das Endbild sieht. Die Blasenspitze zeigt auf den Professor. */
-#zwischen{position:static;border-radius:.8rem;margin:.6rem 0}
-.film:has(#zwischen:not([hidden])) .rahmen .pfeil{display:none}
-#film-blase{min-width:12rem;margin-top:0}#film-blase:before{left:calc(var(--spitze,.2)*min(100vw - 1.5rem,44rem) - .5rem)}
 #blase-ende{margin-left:auto;margin-right:0}#blase-ende:before{left:auto;right:min(18.8vw,9.3rem)}
 .nochmal{margin:-.4rem 0 .8rem}
 .tasten{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
 .tasten button{font-size:1.25rem;font-weight:600}
 /* Beim Üben füllt die Straße das ganze Bild, der Pfeil liegt in der Ecke */
 #ueben .rahmen{position:relative;display:block}#ueben .rahmen>.pfeil{position:absolute;right:.4rem;top:.4rem;margin:0}
-/* Film: Die Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
-#rampe-1.film .pfeil.nur-film,#rampe-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#rampe-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem;flex-direction:row}
-@media (min-width:52rem){#rampe-1.film{--fb:clamp(20rem,calc((100vh - 31rem) * 1.1),36rem)}#rampe-1.film .rahmen,#rampe-1.film #film-blase{box-sizing:border-box;width:100%;max-width:var(--fb);margin-inline:auto}#rampe-1.film #film-blase:before{left:calc(var(--spitze,.2) * var(--fb) - .5rem)}}
-/* Am Ende macht die Sprechblase Platz für die Tafel */
-#rampe-1.film:has(#zwischen:not([hidden])) :is(.ecke,#film-blase){display:none}
