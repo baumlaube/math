@@ -111,8 +111,8 @@ function keller(add, x, y, b, h) {
 }
 /* Streifen unter dem Haus: Wo die Tasche steht, darf das Bild nicht andeuten */
 function taschenfrage(add) { add(el("rect", { y: 479, width: HAUSB, height: 91, fill: "#fff" })); add(linie([0, 480], [HAUSB, 480], { stroke: "#24221f", "stroke-width": 3 })); tasche(add, 60, 558, .98); text(add, 116, 510, "In welchem Stockwerk", 32, "t-z", "start"); text(add, 116, 548, "steht die Tasche?", 32, "t-z", "start"); }
-/* ---------- Der Film: gezeichnet nach entwurf/drehbuecher/minuszahlen.md, Bild 390 × 260 ----------
-   Jedes Bild ist eine Funktion (b, t): b(teil) zeichnet, t sind Millisekunden seit Bildanfang. Lila sind nur der Weg des Aufzugs und die Zeit.
+/* ---------- Bild zur Schätzfrage und gezeichnete Teile ----------
+   Der Film selbst ist gerechnet (assets/filme/minuszahlen-1, Quelle entwurf/3d/szenen/minuszahlen). Lila sind nur der Weg des Aufzugs und die Zeit.
    Nie zu sehen: Stockwerk 4 oder 6, die Rechnung, das Stockwerk beim Einsteigen. Ab Stockwerk 3 liegt der Schacht im Dunkeln. */
 const FILM = (() => {
   const LILA = "#8a1660", RAND = "#3b2c21", TINTE = "#24221f", GELB = "#ffd84a";
@@ -142,9 +142,6 @@ const FILM = (() => {
     for (const p of [-5, 5]) k.append(el("circle", { cx: p + (zeigt ? 2 : 0), cy: -82, r: 1.7, fill: "#1d1a19", stroke: "none" }));
     k.append(zug({ froh: "M-5-75.5Q0-72 5-75.5", ernst: "M-4-75H5", offen: "M-1-75.5a2.4 2.6 0 1 0 3 0z" }[mund], RAND, 1.6)); return k;
   }
-  /* Denkblase, Kasten und Kopf in Bildpunkten */
-  function denkblase({ x, y, b, h, kopf, op = 1 }, ...inhalt) { const g = el("g", { opacity: op }); gedankenblase(t => g.append(gruppe({ transform: "scale(.5)" }, t)), { x: x * 2, y: y * 2, b: b * 2, h: h * 2, kopf: kopf.map(v => v * 2) }); g.append(...inhalt.filter(Boolean)); return g; }
-
   /* Stoppuhr mit 6 Minuten. feld: [von, bis] färbt Minuten ein. zurueck: Pfeil außen rückwärts, vor: vorwärts */
   function uhr({ x, y, r = 26, minute = 0, feld, zurueck, vor }) {
     const g = gruppe({}, kasten(x - r * .14, y - r * 1.3, r * .28, r * .4, "#6b6459"), el("circle", { cx: x, cy: y, r, fill: "#fff", stroke: TINTE, "stroke-width": Math.max(2, r * .1) }));
@@ -162,9 +159,6 @@ const FILM = (() => {
     if (wo !== undefined) { g.append(kab(wo, 1)); if (!leer) g.append(professor({ x: x + b * .715, y: Y(wo) + st * hoch * .44, gr: st * hoch * .92, spiegel: true })); }
     const d = Y(dunkelAb) + st / 2; g.append(kasten(x - 1.5, 0, b + 3, d, "#1b2030")); if (frage) g.append(wort(x + b / 2, d / 2, "?", frage, GELB)); return g;
   }
-  const anzeige = (x, y, z, gr = 1) => gruppe({}, kasten(x - 34 * gr, y - 19 * gr, 68 * gr, 38 * gr, "#15171c", { rx: 5, stroke: "#8f8f8f", "stroke-width": 2.5 }), wort(x, y + 1, typeof z === "number" ? Z(Math.round(z)) : z, 28 * gr, "#ffb03a"));
-  /* Kabine von innen */
-  function kabine({ x, y = 6, b, h = 248 }) { const g = gruppe({}, kasten(x, y, b, h, "#d8c49a", { stroke: TINTE, "stroke-width": 3 })); for (let i = 1; i < 4; i++) g.append(linie([x + i * b / 4, y + 62], [x + i * b / 4, y + h - 20], { stroke: "#b89f6d", "stroke-width": 2 })); g.append(kasten(x + 1.5, y + h - 22, b - 3, 20.5, "#7d6a4a")); return g; }
   const ball = (x, y, r = 11) => gruppe({}, el("circle", { cx: x, cy: y, r, fill: "#fff", stroke: RAND, "stroke-width": 1.6 }), flaeche(`M${x - r} ${y}A${r} ${r} 0 0 1 ${x} ${y - r}V${y}ZM${x + r} ${y}A${r} ${r} 0 0 1 ${x} ${y + r}V${y}Z`, "#e2453b", { stroke: RAND, "stroke-width": 1.2 }));
   /* Tasche mit Ball, x, y = Mitte am Boden. fehlt: dasselbe Bild blass und gestrichelt, hier steht sie nicht */
   function tasche({ x, y, m = 1, mitBall = true, fehlt = false }) {
@@ -183,57 +177,6 @@ const FILM = (() => {
     g.append(flaeche(`M${x + 12} ${B(2)}v-24h30v24z`, "#4aa85a", st), flaeche(`M${x + 16} ${B(2) - 24}v-10h24v10z`, "#b04a9c", st), flaeche(`M${x + 62} ${B(2)}q-6-22 6-34h20q12 12 6 34z`, "#8fcdb0", st), zug(`M${x + 78} ${B(2) - 34}V${B(2) - 50}M${x + 72} ${B(2) - 44}q-6-2-6-8M${x + 84} ${B(2) - 44}q6-2 6-8`, "#2f7d46", 3), zug(`M${x + 118} ${B(2) - 10}h32`, "#e8730c", 5), kreis(122, B(2) - 7, 6, "#37312e", {}), kreis(146, B(2) - 7, 6, "#37312e", {})); return g; // Bücher, Vase, Rollbrett
   }
 
-  const lauf = (t, ab, ms) => Math.min(Math.max((t - ab) / ms, 0), 1), grund = b => b(kasten(0, 0, 390, 260, "#efe7d8")), RUECK = "M-2-10v20l-14-10zM14-10v20l-14-10z";
-  /* Schacht groß, mit der letzten Minute: u = 0 bei Stockwerk 2 und Minute 2, u = 1 bei Stockwerk 0 und Minute 3 */
-  const NAH = { null0: 158, st: 34, b: 104, von: -2, alle: true, hoch: .94, gr: 24, frage: 40 };
-  const keller = b => { b(kasten(0, 0, 390, 260, "#454a5c")); b(kasten(0, 240, 390, 20, "#353948")); };
-
-  const BILDER = [
-    [1700, (b, t) => { // 1 Die Tür geht zu, die Tasche bleibt draußen
-      const w = 14 + 70 * weich(t, 500, 900);
-      b(kasten(0, 0, 390, 260, "#f6efe2")); b(kasten(0, 232, 390, 28, "#b98a5a")); b(kabine({ x: 186, y: 34, b: 168, h: 202 })); b(uhr({ x: 234, y: 76, r: 24 })); b(professor({ x: 284, y: 226, gr: 138 }));
-      for (const x of [186, 354 - w]) b(kasten(x, 34, w, 202, "#9aa3b2", { stroke: "#5d6573", "stroke-width": 2.5 }));
-      b(kasten(236, 3, 68, 28, "#15171c", { rx: 5 })); b(wort(270, 18, "?", 24, GELB)); b(tasche({ x: 94, y: 246, m: 1.2 }));
-    }],
-    [2900, (b, t) => { // 2 Die letzte Minute: 1 Minute, 2 Stockwerke
-      const u = lauf(t, 600, 1600), k = 2 - 2 * u, Y = n => NAH.null0 - n * NAH.st;
-      grund(b); b(schacht({ x: 6, ...NAH, wo: k, geist: u ? [2] : [] })); b(lot(126, Y(2), Y(k))); if (u > .3) b(wort(136, Y(1), "1 min", 19, LILA, "start"));
-      b(kabine({ x: 196, b: 188 })); b(anzeige(240, 36, k, 1.1)); b(uhr({ x: 326, y: 56, r: 36, minute: 2 + u, feld: [2, 2 + u] })); b(professor({ x: 290, y: 246, gr: 136 }));
-    }],
-    [1700, (b, t) => { // 3 Bei 0 ist die Tasche nicht da
-      const u = weich(t, 200, 400);
-      b(kasten(0, 0, 390, 260, "#cdeafc")); b(kasten(0, 232, 150, 28, "#8cc36c")); b(kabine({ x: 150, b: 234 })); b(anzeige(196, 36, 0)); b(uhr({ x: 262, y: 42, r: 25, minute: 3 }));
-      b(denkblase({ x: 4, y: 26, b: 122, h: 92, kopf: [66, 150] }, ball(65, 72, 23))); b(kind({ x: 74, y: 250, gr: 96, zeigt: 1, mund: "offen" }));
-      if (t > 300) b(tasche({ x: 218, y: 246, m: 1.1, fehlt: true })); b(professor({ x: 322, y: 246, gr: 150, gesicht: u ? "erschrocken" : "freundlich", greift: [300 - 46 * u, 210 - 18 * u] }));
-    }],
-    [2400, (b, t) => { // 4 Vor 3 Minuten war sie noch da. Wo war das?
-      const u = weich(t, 350, 1000), da = lauf(t, 1350, 200), g = gruppe({ opacity: da }, pfeil("M140 72H158", [160, 72], 0, TINTE, 5), tasche({ x: 204, y: 104, m: .95 }), wort(256, 74, "?", 50, LILA));
-      grund(b); b(kabine({ x: 6, b: 378 })); b(denkblase({ x: 14, y: 6, b: 280, h: 136, kopf: [294, 132], op: lauf(t, 0, 250) }, uhr({ x: 92, y: 68, r: 30, minute: 3 - 3 * u, feld: [3 - 3 * u, 3], zurueck: true }), wort(92, 113, "3 min", 17, LILA), g));
-      b(professor({ x: 326, y: 246, gr: 148, gesicht: "augenhoch" })); b(kind({ x: 62, y: 246, mund: "ernst" }));
-    }],
-    [3400, (b, t) => { // 5 Er denkt: zurück heißt runter. Dann drückt er die Taste nach unten.
-      const op = lauf(t, 0, 200) * (1 - lauf(t, 1750, 200)), h = weich(t, 1700, 350), an = t > 2050, k = -6 * weich(t, 2300, 1000), Y = n => 122 - 17 * n;
-      grund(b); b(schacht({ x: 6, wo: k, geist: [0, -2, -4].filter(n => k < n - .5) })); b(lot(105, Y(0), Y(k), LILA, 6)); b(kabine({ x: 122, b: 262 }));
-      b(kasten(134, 118, 60, 122, "#c9ccd4", { rx: 6, stroke: "#5d6573", "stroke-width": 2.5 })); b(anzeige(164, 138, k, .72));
-      for (const [y, r] of [[174, -1], [212, 1]]) { const w = an && r > 0; b(el("circle", { cx: 164, cy: y, r: 15, fill: w ? GELB : "#fff", stroke: w ? "#b84a00" : "#5d6573", "stroke-width": w ? 4 : 2.5 })); b(flaeche(`M155 ${y - 4 * r}h18l-9 ${11 * r}z`, TINTE)); }
-      b(kind({ x: 350, y: 246, gr: 84, spiegel: true, mund: "ernst" })); b(professor({ x: 252, y: 246, gr: 132, gesicht: t < 1750 ? "freundlich" : "stolz", greift: [230 - 48 * h, 196 + 14 * h] }));
-      if (op > 0) b(denkblase({ x: 124, y: 3, b: 262, h: 108, kopf: [292, 128], op }, uhr({ x: 196, y: 59, r: 27, zurueck: true }), wort(264, 56, "=", 38), lot(316, 26, 90, TINTE, 9)));
-    }],
-    [1700, (b, t) => { // 6 Lauter fremde Sachen. Ist die Ente vielleicht die Tasche?
-      const u = weich(t, 150, 550), hand = [236 + 10 * u, 176 - 54 * u];
-      keller(b); b(anzeige(46, 28, -6)); b(fundregal({ x: 12, y: 58, b: 166, h: 184 })); b(professor({ x: 306, y: 252, gr: 208, gesicht: u > .6 ? "peilt" : "freundlich", greift: hand })); b(ente(hand[0] - 8, hand[1] - 6, 1.6)); b(kind({ x: 364, y: 252, spiegel: true, mund: "ernst" }));
-    }],
-    [2500, (b, t) => { // 7 Das Kind spult den Film zurück. Der echte Aufzug steht daneben still.
-      const an = t > 400, u = lauf(t, 600, 1400), k = 2 * u, X = 128, O = 14, B = 196, H = 142, Y = n => 96 - n * 24;
-      keller(b); b(schacht({ x: 6, wo: -6, leer: true }));
-      b(kasten(X + 60, O + H, 76, 14, "#15171c")); b(kasten(X - 11, O - 11, B + 22, H + 22, "#15171c", { rx: 10, stroke: "#c9ccd4", "stroke-width": 2 }));
-      const g = gruppe({ transform: `translate(${X} ${O})`, "clip-path": "url(#mz-schirm)" }, kasten(0, 0, B, H, "#cdeafc"), schacht({ x: 0, null0: 96, st: 24, b: 78, von: -2, alle: true, hoch: .94, gr: 18, frage: 26, wo: k, geist: u ? [0] : [] }), lot(92, Y(0), Y(k)), uhr({ x: 148, y: 88, r: 32, minute: 3 - u, feld: [3 - u, 3], zurueck: an }));
-      if (an) g.append(kasten(150, 6, 40, 26, "#15171c", { rx: 5 }), flaeche(RUECK, "#fff", { transform: "translate(171 19) scale(.8)" })); const c = el("clipPath", { id: "mz-schirm" }); c.append(kasten(0, 0, B, H, "#000", { rx: 3 })); b(c); b(g);
-      b(kind({ x: 146, y: 254, gr: 78, zeigt: 1 })); b(kasten(168, 176, 50, 30, an ? GELB : "#fff", { rx: 6, stroke: TINTE, "stroke-width": 2.5 })); b(flaeche(RUECK, LILA, { transform: "translate(194 191)" }));
-      b(professor({ x: 359, y: 254, gr: 114, gesicht: "staunt" }));
-    }],
-    [700, b => ende(b)]
-  ];
   /* 8 Oben im Dunkeln: Wo steht die Tasche? Der Weg zurück beginnt bei 0, denn von dort sind es 3 Minuten. */
   function ende(b) {
     b(kasten(0, 0, 390, 260, "#454a5c")); b(kasten(0, 0, 390, 109, "#1b2030")); b(kasten(0, 240, 390, 20, "#353948"));
@@ -241,23 +184,15 @@ const FILM = (() => {
     b(tasche({ x: 178, y: 96, m: 1.15 })); b(wort(262, 54, "?", 88, GELB)); b(uhr({ x: 172, y: 164, r: 29, feld: [0, 3] })); b(kreispfeil(172, 164, 38, 125, 15, "#d873ae", 4.5)); b(wort(172, 212, "3 min", 18, "#fff"));
     b(professor({ x: 318, y: 254, gr: 138, gesicht: "augenhoch" })); b(kind({ x: 246, y: 254, gr: 84 }));
   }
-  const TEXT = "Professor Daumen steht im Aufzug, die Tür geht zu. Draußen bleibt seine Tasche stehen, darin steckt ein Ball. Der Aufzug fährt nach unten, in 1 Minute 2 Stockwerke. Bei Stockwerk 0 will ein Kind seinen Ball, aber die Tasche ist nicht da. Vor 3 Minuten war sie noch da. Der Professor denkt: Zurück heißt nach unten. Er fährt zum Stockwerk −6. Dort liegen nur fremde Sachen. Das Kind spult einen Film vom Aufzug zurück: Darin fährt der Aufzug nach oben. Über den beiden ist es dunkel. In welchem Stockwerk steht die Tasche?";
-  async function szene(ziel, blase, fertig = () => {}) {
-    const lauf = ++filmLauf, alt = () => lauf !== filmLauf; blase.hidden = true; ziel.innerHTML = `<svg class="haus" viewBox="0 0 390 260" role="img" aria-label="${TEXT}"></svg>`;
-    const svg = ziel.firstChild, male = (f, t) => { svg.replaceChildren(); f(e => e && svg.append(e), t); };
-    if (ruhig) { male(ende); return fertig(); }
-    for (const [ms, f] of BILDER) { await new Promise(g => { let t = 0, vor = null; male(f, 0); requestAnimationFrame(function s(jetzt) { if (alt()) return g(); if (vor !== null) t += Math.min(jetzt - vor, 100); vor = jetzt; male(f, Math.min(t, ms)); t < ms ? requestAnimationFrame(s) : g(); }); }); if (alt()) return; }
-    fertig();
-  }
   /* Bild zur Schätzfrage: das Schlussbild, darunter die zwei Angaben */
   function standbild(svg) {
     svg.classList.add("haus"); svg.setAttribute("viewBox", "0 0 390 330"); svg.replaceChildren(); const b = e => e && svg.append(e); ende(b);
     b(kasten(0, 260, 390, 70, "#fff")); b(lot(24, 266, 292, LILA, 4)); b(wort(44, 279, "2 Stockwerke pro Minute nach unten", 17, TINTE, "start")); b(uhr({ x: 24, y: 312, r: 10, minute: 3 })); b(wort(44, 312, "Eingestiegen: 3 Minuten, bevor er bei 0 war", 15.5, TINTE, "start"));
   }
-  return { szene, standbild, TEXT, kind, ball, ente, fundregal };
+  return { standbild, kind, ball, ente, fundregal };
 })();
 { const svg = $("b-start"); FILM.standbild(svg); svg.setAttribute("aria-label", "Ein Aufzugschacht. Der Aufzug steht im Stockwerk −6. Er fuhr 2 Stockwerke pro Minute nach unten. Eingestiegen ist der Professor 3 Minuten, bevor er bei Stockwerk 0 war. Über Stockwerk 2 ist es dunkel, dort stehen die Tasche mit dem Ball und ein Fragezeichen. In welchem Stockwerk steht die Tasche?"); }
-beimZeigen["aufzug-1"] = einmal(filmBuehne($("aufzug-1"), FILM.szene));
+beimZeigen["aufzug-1"] = einmal(filmBuehne($("aufzug-1"), szeneFilm("minuszahlen-1", "Professor Daumen steht im Aufzug, die Tür geht zu. Draußen bleibt seine Tasche stehen, darin steckt ein Ball. Der Aufzug fährt nach unten, in 1 Minute 2 Stockwerke. Bei Stockwerk 0 will ein Kind seinen Ball, aber die Tasche ist nicht da. Vor 3 Minuten war sie noch da. Der Professor denkt: Zurück heißt nach unten. Er fährt zum Stockwerk −6. Dort liegen nur fremde Sachen. Das Kind spult einen Film vom Aufzug zurück: Darin fährt der Aufzug nach oben. Über den beiden ist es dunkel. In welchem Stockwerk steht die Tasche?")));
 let tipp = "";
 { const ziel = $("a-tipp"); ziel.innerHTML = '<div class="aufgabe"><p>Was schätzt du: In welchem Stockwerk steht die Tasche?</p><div class="auswahl"></div><div class="antwort" role="status"></div></div>'; const aus = ziel.querySelector(".antwort");
   ["Stockwerk 6", "Stockwerk 1", "Stockwerk −1", "Stockwerk −5"].forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t;
