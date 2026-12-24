@@ -6,7 +6,7 @@ const FARBE = ["var(--klein)", "var(--z)", "var(--gross)"], TON = ["t-klein", "t
 /* ---------- Zeichnungen ---------- */
 /* Haus mit Dachrinne in 4 m Höhe. fuss = Abstand der Leiter von der Wand, laenge = Leiter. text: { boden, wand, leiter } */
 const HAUS = { m: 68, wand: 470, boden: 385 };
-function haus(svg, { fuss = 3, laenge = 4, text = {}, liegt = false }) {
+function haus(svg, { fuss = 3, laenge = 4, text = {} }) {
   const { m, wand, boden } = HAUS, rinne = boden - 4 * m;
   svg.setAttribute("viewBox", "0 0 720 470"); svg.replaceChildren();
   const add = e => (svg.append(e), e);
@@ -18,8 +18,7 @@ function haus(svg, { fuss = 3, laenge = 4, text = {}, liegt = false }) {
   add(el("ellipse", { cx: wand - 88, cy: boden + 2, rx: 84, ry: 11, fill: "#7a4b2a" }));
   [["#d6402b", 0], ["#f7c600", 1], ["#d6402b", 2], ["#ffffff", 3], ["#f7c600", 4]].forEach(([f, i]) => { const x = wand - 156 + i * 34; add(linie([x, boden], [x, boden - 20], { stroke: "#2f7d46", "stroke-width": 4 })); add(el("circle", { cx: x, cy: boden - 24, r: 8, fill: f })); });
   const F = [wand - fuss * m, boden]; let S;
-  if (liegt) S = [F[0] - laenge * m * .62, boden - 6];
-  else if (laenge * laenge <= fuss * fuss + 16.001) S = [wand, boden - Math.sqrt(Math.max(0, laenge * laenge - fuss * fuss)) * m];
+  if (laenge * laenge <= fuss * fuss + 16.001) S = [wand, boden - Math.sqrt(Math.max(0, laenge * laenge - fuss * fuss)) * m];
   else { const c = Math.hypot(fuss, 4); S = [F[0] + fuss / c * laenge * m, boden - 4 / c * laenge * m]; }
   const l = Math.hypot(S[0] - F[0], S[1] - F[1]), r = [(S[0] - F[0]) / l, (S[1] - F[1]) / l], n = [-r[1] * 9, r[0] * 9];
   const g = add(el("g", { stroke: "#1259a8", "stroke-width": 6 }));
@@ -137,50 +136,11 @@ function wiese(svg, { quer = "?", spar = false }) {
 
 /* ---------- Professor ---------- */
 const profAnLeiter = (svg, wie = "steht") => { const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); p.innerHTML = `<g transform="scale(-.75,.75)">${profBild(wie)}</g>`; svg.append(p); return p; };
-/* ---------- Denkblase im Film: erst die Mathefrage, dann sein Denkfehler ---------- */
-/* Die Blase ist auch im Dunkelmodus weiß, darum stehen hier feste Farben. bild(g) zeichnet den Inhalt in die Gruppe g */
-const denkText = (g, x, y, t, px = 60, f = "#24221f") => { const e = schrift([x, y], t); e.style.cssText = `font-size:${px}px;font-weight:700;fill:${f};stroke:none`; g.append(e); };
-const denkBlase = (svg, kasten, bild) => { const g = gedankenblase(e => svg.append(e), kasten); bild(g); return g; };
-const denkBlende = (g, von, nach) => g.animate([{ opacity: von }, { opacity: nach }], { duration: von < nach ? 300 : 200, fill: "both" }).finished;
-async function denkAblauf(svg, alt, kasten, frage, irrtum) {
-  for (const [bild, ms] of [[frage, 2800], [irrtum, 1700]]) { const g = denkBlase(svg, kasten, bild); await denkBlende(g, 0, 1); await warte(ms); if (alt()) return; await denkBlende(g, 1, 0); g.remove(); }
-}
-const L_KASTEN = { x: 4, y: 6, b: 376, h: 222 }, denkLeiter = (g, a, b) => { // kleine Leiter von a nach b
-  const l = Math.hypot(b[0] - a[0], b[1] - a[1]), r = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], n = [-r[1] * 8, r[0] * 8], q = (d, s) => [a[0] + r[0] * d + n[0] * s, a[1] + r[1] * d + n[1] * s];
-  for (const s of [1, -1]) g.append(linie(q(0, s), q(l, s), { stroke: "#1259a8", "stroke-width": 5 })); for (let d = 14; d < l - 5; d += 18) g.append(linie(q(d, 1), q(d, -1), { stroke: "#1259a8", "stroke-width": 4 }));
-};
-const wieLang = g => { // Mathefrage: 3 m weg von der Wand, 4 m hinauf. Wie lang muss die Leiter sein?
-  g.append(linie([150, 168], [240, 168], { stroke: "#b84a00", "stroke-width": 8 }), linie([240, 168], [240, 48], { stroke: "#8a1660", "stroke-width": 8 })); denkLeiter(g, [150, 164], [234, 52]);
-  denkText(g, 195, 194, "3 m", 38, "#b84a00"); denkText(g, 294, 110, "4 m", 44, "#8a1660"); denkText(g, 134, 94, "?", 80, "#1259a8");
-};
-const gleichLang = g => { // sein Denkfehler: Leiter so lang wie die Wand hoch
-  denkLeiter(g, [148, 180], [148, 60]); g.append(linie([246, 180], [246, 60], { stroke: "#8a1660", "stroke-width": 10 })); denkText(g, 92, 118, "4 m", 44, "#1259a8"); denkText(g, 197, 118, "=", 60); denkText(g, 298, 118, "4 m", 44, "#8a1660");
-};
-async function szeneLeiter(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
-  blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen überlegt: Unten steht die Leiter 3 Meter von der Wand weg, oben soll sie 4 Meter hoch reichen. Wie lang muss sie sein? Er denkt: Die Wand ist 4 Meter hoch, also reichen 4 Meter. Ganz an der Wand reicht sie bis zur Dachrinne. Er zieht sie unten aus dem Blumenbeet, da rutscht die Spitze nach unten. Er klettert hinauf, springt und hängt an der Dachrinne. Die Leiter fällt um. Er denkt wieder an seine Frage."></svg>';
-  const svg = ziel.firstChild, HAENGT = ort(445, 233), EINARMIG = ["haengt", { arm2: [-150, -110, 1.1] }]; let p; // die Hand an der Rinne ist der Drehpunkt
-  const bild = (o, wie) => { const r = haus(svg, o); p = profAnLeiter(svg, wie); return r; };
-  const frage = () => denkBlase(svg, { ...L_KASTEN, kopf: [408, 128] }, wieLang);
-  if (ruhig) { bild({ fuss: 3, laenge: 4, liegt: true }, EINARMIG); p.style.transform = HAENGT; frage(); sag("„Rechne du bitte. Aber zügig.“"); return fertig(); }
-  const lauf2 = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u * u * (3 - 2 * u)); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  bild({ fuss: .12, laenge: 4 }, ["steht", { arm: [40, 150] }]); p.style.transform = ort(400, 388); await warte(700); if (alt()) return;
-  await denkAblauf(svg, alt, { ...L_KASTEN, kopf: [372, 262] }, wieLang, gleichLang); if (alt()) return;
-  sag("„Nur noch raus aus dem Beet …“");
-  await lauf2(1300, u => { bild({ fuss: .12 + 2.88 * u, laenge: 4 }, ["steht", { arm: [62, 96], arm2: [40, 88], schritt: -22 * u }]); p.style.transform = ort(400 - 185 * u, 388); }); if (alt()) return;
-  await warte(200); if (alt()) return; blase.hidden = true;
-  const r = haus(svg, { fuss: 3, laenge: 4 }); p = profAnLeiter(svg);
-  await lauf2(1300, u => { profHaltung(p, ["steht", { arm: [80, 118 + 18 * Math.sin(u * 20)], arm2: [76, 118 - 18 * Math.sin(u * 20)], bein1: [40 + 28 * Math.sin(u * 20), -20], bein2: [40 - 28 * Math.sin(u * 20), -20] }]); p.style.transform = ort(r.F[0] - 26 + (r.S[0] - r.F[0] - 30) * u, r.F[1] + (r.S[1] - r.F[1] + 40) * u + Math.sin(u * 40) * 3); }); if (alt()) return;
-  profHaltung(p, ["steht", { arm: [150, 176, 1.3], bein1: [34, -14], bein2: [12, -8] }]); sag("„Ein kleines Stück fehlt. Ich hüpfe.“"); await warte(900); if (alt()) return;
-  await lauf2(380, u => { p.style.transform = ort(414 + 31 * u, 245 - 12 * u - 26 * Math.sin(Math.PI * u)); }); if (alt()) return;
-  bild({ fuss: 3, laenge: 4, liegt: true }, EINARMIG); p.style.transformOrigin = "0 0"; p.style.transform = HAENGT;
-  await lauf2(900, u => { const w = Math.sin(u * 14) * 12 * (1 - u), g = w * Math.PI / 180; p.style.transform = ort(463 - 18 * Math.cos(g) - 120 * Math.sin(g), 113 - 18 * Math.sin(g) + 120 * Math.cos(g), w); }); if (alt()) return;
-  sag("„Rechne du bitte. Aber zügig.“"); await denkBlende(frage(), 0, 1); await warte(1500); if (!alt()) fertig();
-}
+/* Der Ball in der Dachrinne, den das Kind haben will */
+const ball = (svg, x, y, r = 11) => svg.append(el("circle", { cx: x, cy: y, r, fill: "#e2453b", stroke: "#24221f", "stroke-width": 2 }), el("path", { d: `M${x - r * .9} ${y - r * .2}Q${x} ${y + r * .5} ${x + r * .9} ${y - r * .2}`, fill: "none", stroke: "#fff", "stroke-width": 3 }));
 function szeneBeet() {
-  const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Die 5 Meter lange Leiter reicht bis zur Dachrinne. Professor Daumen ist heruntergeklettert und steht mitten im Blumenbeet." }));
-  haus(svg, { fuss: 3, laenge: 5, text: { leiter: "5 m" } }); const p = profAnLeiter(svg, "stolz"); p.style.transform = ort(385, 390);
+  const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Die 5 Meter lange Leiter reicht bis zur Dachrinne. Professor Daumen hat den Ball geholt und steht mitten im Blumenbeet." }));
+  haus(svg, { fuss: 3, laenge: 5, text: { leiter: "5 m" } }); const p = profAnLeiter(svg, "stolz"); p.style.transform = ort(385, 390); ball(svg, 414, 322, 12);
   $("blase-ende").textContent = "„Die Leiter war richtig. Nur das Beet habe ich vergessen.“"; $("blase-ende").hidden = false;
 }
 
@@ -188,12 +148,13 @@ function szeneBeet() {
 $("laenge").oninput = () => {
   const l = +$("laenge").value, t = $("laenge-text"), genau = Math.abs(l - 5) < .01;
   haus($("l1"), { laenge: l, text: { boden: "3 m", wand: "4 m", leiter: zahl(l) + " m" } });
+  if (l < 4.99) ball($("l1"), HAUS.wand - 1, HAUS.boden - 4 * HAUS.m - 14);
   t.classList.toggle("gut", genau); $("laenge").setAttribute("aria-valuetext", zahl(l) + " Meter");
   t.textContent = genau ? "5 m. Die Leiter ist länger als die Wand hoch ist, weil sie schräg steht." : l < 5 ? "Zu kurz. Die Leiter kommt nicht bis zur Dachrinne." : "Zu lang. Die Leiter ragt über die Dachrinne hinaus.";
   if (genau) fertigMit($("leiter-1"));
 };
 $("laenge").oninput();
-beimZeigen["leiter-1"] = einmal(filmBuehne($("leiter-1"), szeneLeiter));
+beimZeigen["leiter-1"] = einmal(filmBuehne($("leiter-1"), szeneFilm("pythagoras-1", "Vor einer Hauswand aus Holz ist ein Beet. In der Dachrinne, 4 Meter hoch, liegt ein Ball. Ein Kind zeigt darauf. Professor Daumen überlegt: Unten sind es 3 Meter, oben 4 Meter, wie lang muss die Leiter sein? Seine 4 Meter lange Leiter reicht senkrecht genau bis zur Rinne. Er zieht sie unten 3 Meter von der Wand weg, jetzt ist sie zu kurz. Er zieht die Wand mit einem Seil um. Das offene Fenster geht genau über ihn hinweg. Die Leiter liegt neben der liegenden Wand, beide sind gleich lang. Die Frage ist noch offen.")));
 haus($("l2"), { laenge: 5, text: { boden: "3 m", wand: "4 m", leiter: "5 m" } });
 aufgabe($("a-weg"), { frage: "Eine Ameise startet unten an der Leiter. Sie krabbelt am Boden bis zur Wand und dann die Wand hinauf bis zur Dachrinne. Wie weit krabbelt sie?", wert: 7,
   ok: "3 + 4 = 7. Außen herum sind es 7 m, an der Leiter entlang nur 5 m. Mit Zusammenzählen bekommst du die Leiter also nicht heraus. Wie dann?",
