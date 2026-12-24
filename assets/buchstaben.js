@@ -148,63 +148,24 @@ function mass(add, x0, x1, y, t, { px = 36, ueber = false, f = GRAU } = {}) { co
 const flug = (von, nach, u, hoch = 60) => { const r = misch(von, nach, u); r[1] -= hoch * Math.sin(u * Math.PI); return r; };
 
 /* ---------- Das Fest ----------
-   Ein Raum mit Tür. px: wo der Professor steht. wand: Zettel an der Wand (Anzahl der Gäste). berg: 0 bis 1, so viele Zettel liegen. gross: der Zettel, den er gerade schreibt.
-   lesbar: 0 bis 1, so viele lesbare Zettel liegen vorn. denk: Deckkraft der Denkblase. tuer: 0 bis 1 offen. gaeste: [[x, y, s, i], …] */
+   Ein Raum mit Tür. px: wo der Professor steht. berg: 0 bis 1, so viele Zettel liegen. weg: 0 bis 1, die Zettel fliegen davon.
+   tuer: 0 bis 1 offen. gaeste: [[x, y, s, i], …] */
 let saat = 7; const zufall = () => (saat = saat * 16807 % 2147483647) / 2147483647;
 const BLATT = Array.from({ length: 150 }, (_, i) => { const u = (zufall() + zufall() + zufall()) / 1.5 - 1, x = u * 190, oben = 112 * Math.exp(-((x / 105) ** 2)); return { x, y: 372 - oben * zufall() ** .7, w: zufall() * 90 - 45, start: zufall(), hin: i % 3 === 0 }; }).sort((a, b) => b.y - a.y).map((b, i, a) => ({ ...b, nr: i / a.length }));
-const LESBAR = [[-100, 334, -6, 38], [102, 332, 7, 62], [0, 282, -3, 97], [-80, 388, 3, 19], [82, 388, -4, 54]];
-const rechnung = (n, px) => termText([0, 3], `4 · ${n} + 5`, px, { farben: { 5: "t-z", [n]: "t-gross" } });
-function fest(svg, { px = 330, wie = "steht", blick = -1, wand = [], berg = 0, wurf = 0, gross = 0, lesbar = 0, denk = 0, denkBei = [14, 10], tuer = 0, gaeste = [], weg = 0 }) {
+function fest(svg, { px = 330, wie = "steht", berg = 0, tuer = 0, gaeste = [], weg = 0 }) {
   const add = neuBild(svg, 420);
   add(kasten(0, 0, 720, 340, { fill: "#f3e6cd" })); add(kasten(0, 340, 720, 80, { fill: "#c79a66" })); add(kasten(0, 332, 720, 9, { fill: "#a87a48" }));
   add(kasten(578, 128, 124, 212, { fill: "#8a5a34" })); add(kasten(588, 138, 104, 202, { fill: "#a9d3ea" })); add(el("path", { d: "M588 340V286Q640 268 692 286V340Z", fill: "#8cc36c" }));
   if (tuer) gaeste.filter(g => g[4]).forEach(g => gast(add, g[0], g[1], g[2], g[3], { opacity: weich(tuer, .3, .5) }));
   const bt = 104 * (1 - tuer * .88); add(kasten(588, 138, bt, 202, { fill: "#b97b46", stroke: "#6b4326", "stroke-width": 3 })); if (tuer < .5) add(kreis(588 + bt - 14, 244, 6, { fill: "#f2cf63", stroke: "#6b4326", "stroke-width": 2 }));
-  wand.forEach(([n, u = 1], i) => { const [x, y] = flug([px + 50, 250], [92 + i * 172, 62], u, 40), z = zettel(add, x, y, 164, 96, (1 - u) * 60 + [-2, 1.5, -1][i]); z(text([0, -24], n === 1 ? "1 Gast" : n + " Gäste", 30)); z(rechnung(n, 36)).setAttribute("y", 22); });
-  const blatt = b => { // fliegt aus der Hand in den Haufen
-    if (!berg && !wurf || b.nr > berg && !(wurf && b.nr < wurf)) return; let x = px + b.x, y = b.y, w = b.w, o = 1;
-    if (wurf) { const u = Math.min(Math.max((wurf - b.nr) / .1, 0), 1); if (u < 1) { [x, y] = flug([px + 40, 230], [x, y], u, 190); w += (1 - u) * 300; } }
+  const blatt = b => { // ein Zettel im Haufen
+    if (!berg || b.nr > berg) return; let x = px + b.x, y = b.y, w = b.w, o = 1;
     if (weg) { const u = weich(weg, b.start * .5, .5); x += (b.x > 0 ? 1 : -1) * u * 260; y -= 420 * u; w += u * 260; o = 1 - weich(u, .7, .3); if (u === 1) return; }
     const g = add(el("g", { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${w.toFixed(0)})`, opacity: o })); g.append(kasten(-34, -20, 68, 40, { fill: "#fffef6", stroke: "#a99f8b", "stroke-width": 1.8 }), el("path", { d: "M-24-8H10M-24 5H22", stroke: "#8f98a8", "stroke-width": 4 }));
   };
-  BLATT.filter(b => b.hin).forEach(blatt); profi(add, px, 392, wie, 1.25, blick); BLATT.filter(b => !b.hin).forEach(blatt);
-  LESBAR.forEach(([x, y, w, n], i) => { const u = weich(lesbar, i * .15, .4); if (!u || weg > .1) return; const p = flug([px + 40, 220], [px + x, y], u, 100), z = zettel(add, ...p, 150, 56, w + (1 - u) * 90); z(rechnung(n, 34)); });
-  if (gross) { const z = zettel(add, px + 142, 196, 196, 78, 3); z(rechnung(gross, 42)); }
+  BLATT.filter(b => b.hin).forEach(blatt); profi(add, px, 392, wie, 1.25, -1); BLATT.filter(b => !b.hin).forEach(blatt);
   gaeste.filter(g => !g[4]).forEach(g => gast(add, ...g));
-  if (denk) denkblase(add, denkBei, [px - 20, 178], denk);
   return add;
-}
-/* Denkblase ohne Worte: Wie viele Gäste? Und darum: Wie viele Kekse? */
-function denkblase(alle, [x, y], kopf, op) {
-  const add = gruppe(alle, { opacity: op }), W = [[60, 62, 52], [128, 46, 46], [204, 50, 50], [268, 66, 48], [70, 100, 44], [150, 108, 44], [230, 104, 48]], ende = [x + 190, y + 150];
-  for (const [u, r] of [[.3, 11], [.72, 7]]) add(kreis(...misch(ende, kopf, u), r, { fill: "#fff", stroke: DUNKEL, "stroke-width": 3 }));
-  W.forEach(([a, b, r]) => add(kreis(x + a, y + b, r, { fill: "#fff", stroke: DUNKEL, "stroke-width": 5 }))); W.forEach(([a, b, r]) => add(kreis(x + a, y + b, r - 2, { fill: "#fff" })));
-  for (const [a, s] of [[44, .54], [106, .54], [75, .64]]) { const p = add(el("g", { transform: `translate(${x + a} ${y + 126}) scale(${s})`, fill: "#9aa3b0", stroke: "#fff", "stroke-width": 3 })); p.append(el("path", { d: "M-24 0L-17-52Q0-66 17-52L24 0Z" }), kreis(0, -76, 19)); }
-  add(text([x + 76, y + 40], "?", 42, ORANGE));
-  add(el("path", { d: `M${x + 134} ${y + 88}H${x + 172}m-13-12l14 12l-14 12`, fill: "none", stroke: DUNKEL, "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round" }));
-  for (const [a, b] of [[204, 112], [238, 112], [221, 86]]) keks(add, x + a, y + b, 17); add(text([x + 274, y + 72], "?", 58, ORANGE));
-}
-const VOR = [[622, 344, 1, 1, 1], [664, 350, 1.05, 0, 1]];
-
-/* Der Film zeigt: immer dieselbe Rechnung 4 · __ + 5, nur eine Zahl wechselt, und jedes Mal ein neuer Zettel */
-async function szeneFest(ziel, blase, fertigF = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; };
-  blase.hidden = true; ziel.innerHTML = '<svg class="hell" role="img" aria-label="Professor Daumen überlegt: Wie viele Gäste kommen, und wie viele Kekse braucht er? Er schreibt für jede Anzahl von Gästen einen eigenen Zettel: 4 mal 1 plus 5, 4 mal 2 plus 5, 4 mal 3 plus 5 und immer so weiter. Am Ende steckt er bis zum Hals in Zetteln, und die Gäste stehen in der Tür."></svg>';
-  const svg = ziel.firstChild, zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  const P = 300, GRUEBEL = ["steht", { arm: [40, 150], hals: "rotate(-5 -1 -92)" }], SCHREIBT = ["steht", { arm: [60, 110] }], STECKT = ["steht", { arm: [150, 172, 1.3], gesicht: "verlegen" }];
-  const ENDE = { px: P, wie: STECKT, berg: 1, lesbar: 1, tuer: 1, gaeste: VOR, denk: 1 }, letzt = "„Herein! Ich suche nur noch den richtigen Zettel.“";
-  if (ruhig) { fest(svg, ENDE); sag(letzt); return fertigF(); }
-  fest(svg, { px: P }); await warte(500); if (alt()) return;
-  await zeit(300, u => fest(svg, { px: P, wie: GRUEBEL, denk: u })); await warte(3000); if (alt()) return;
-  await zeit(250, u => fest(svg, { px: P, wie: GRUEBEL, denk: 1 - u })); if (alt()) return;
-  sag("„Ich schreibe für jede Anzahl von Gästen einen Zettel.“");
-  for (const n of [1, 2, 3]) { await zeit(450, u => fest(svg, { px: P, wie: SCHREIBT, wand: [1, 2, 3].slice(0, n).map(k => [k, k === n ? weich(u, 0, 1) : 1]) })); await warte(700); if (alt()) return; }
-  // Ab jetzt immer schneller: Der große Zettel bleibt gleich, nur die blaue Zahl springt weiter
-  const W3 = [[1], [2], [3]]; let war = 0;
-  await zeit(3900, u => { const n = Math.min(100, 4 + Math.floor(96 * u ** 2.2)); if (n - war > 9 || n === 100 || !war) { war = n; sag(`„${n} Gäste …“`); } fest(svg, { px: P, wie: ["steht", { arm: [70 + 40 * Math.sin(u * 36), 120 + 30 * Math.sin(u * 36)], gesicht: u > .6 ? "erschrocken" : "freundlich" }], wand: W3, gross: n, wurf: .001 + 1.1 * u ** 1.5, lesbar: Math.max(0, u * 2 - 1) }); }); if (alt()) return;
-  fest(svg, { px: P, wie: STECKT, wand: W3, berg: 1, lesbar: 1 }); await warte(300); if (alt()) return;
-  sag(letzt); await zeit(600, u => fest(svg, { px: P, wie: STECKT, wand: W3, berg: 1, lesbar: 1, tuer: weich(u, 0, 1), gaeste: VOR })); await warte(700); if (alt()) return;
-  await zeit(300, u => fest(svg, { ...ENDE, denk: u })); await warte(1900); if (!alt()) fertigF();
 }
 
 /* ---------- 1 Die Zettel ---------- */
@@ -217,7 +178,10 @@ const KEKSE4 = [[-22, 0], [8, 6], [-6, -20], [24, -16]], KEKSE5 = [[-30, 2], [0,
 male(-1); aufgabe($("a-fest-1"), { frage: "Wie viele Kekse braucht er für 3 Gäste und sich selbst?", einheit: "Kekse", wert: 17, tol: 0, dann: () => spiel(svg, 3600, male), ok: "3 Gäste mit je 4 Keksen sind 4 · 3 = 12. Dazu 5 für den Professor: 12 + 5 = 17.",
   fehler: [{ wert: 12, text: "12 Kekse sind für die Gäste. Der Professor will auch noch 5." }, { wert: 9, text: "So viele reichen für 1 Gast und den Professor. Es sind aber 3 Gäste." }, { wert: 27, text: "Nur die Gäste bekommen 4 Kekse. Rechne erst 4 · 3, dann die 5 dazu." }, { wert: 32, text: "Rechne zuerst mal: 4 · 3. Erst danach kommen die 5 dazu." }],
   sonst: "Jeder der 3 Gäste bekommt 4 Kekse. Dazu kommen 5 für den Professor.", hilfen: ["Die Gäste bekommen zusammen 4 · 3 = 12 Kekse.", "Dazu 5 Kekse für den Professor: 12 + 5 = 17."] }); }
-beimZeigen["fest-1"] = einmal(filmBuehne($("fest-1"), szeneFilm("zettelberg-1", "Ein Kind kommt zum Fest von Professor Daumen und möchte Kekse. Er denkt an 4 Kekse für das Kind und 5 für sich und schreibt 4 mal 1 plus 5 auf einen Zettel. Immer mehr Kinder kommen, für jede Anzahl schreibt er einen neuen Zettel: 4 mal 2 plus 5, 4 mal 3 plus 5, 4 mal 7 plus 5. Wütend wirft er den Berg Zettel in die Luft. Dann hat er eine Idee und hält vor vielen Kindern einen einzigen Zettel hoch: 4 mal x plus 5.", szeneFest)));
+/* Lässt sich der 3D-Film nicht abspielen, steht sein Schlussbild da */
+const FILMTEXT = "Ein Kind kommt zum Fest von Professor Daumen und möchte Kekse. Er denkt an 4 Kekse für das Kind und 5 für sich und schreibt 4 mal 1 plus 5 auf einen Zettel. Immer mehr Kinder kommen, für jede Anzahl schreibt er einen neuen Zettel: 4 mal 2 plus 5, 4 mal 3 plus 5, 4 mal 7 plus 5. Wütend wirft er den Berg Zettel in die Luft. Dann hat er eine Idee und hält vor vielen Kindern einen einzigen Zettel hoch: 4 mal x plus 5.";
+function schlussbild(ziel, blase, fertig = () => {}) { filmLauf++; blase.hidden = true; ziel.innerHTML = `<img class="film3d" src="../assets/filme/zettelberg-1-ende.jpg" width="780" height="520" alt="${FILMTEXT}">`; fertig(); }
+beimZeigen["fest-1"] = einmal(filmBuehne($("fest-1"), szeneFilm("zettelberg-1", FILMTEXT, schlussbild)));
 
 /* Knopf im Bild: Fläche und Inhalt, mit Tastatur bedienbar */
 function knopf(add, [x, y, b, h], name, tun, attr = {}) {

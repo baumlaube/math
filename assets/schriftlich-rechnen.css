@@ -4,8 +4,8 @@
 /* Nach dem Film bleibt das Schlussbild sichtbar, die Tafel steht darunter */
 #ballon-1 .zwischen{position:static}
 #ballon-1:not(.film) .ecke{left:auto;right:.3rem}
-#film-blase,#blase-ende{width:100%}
-#film-blase:before,#blase-ende:before{left:calc(var(--spitze,60%) - .5rem)}
+#blase-ende{width:100%}
+#blase-ende:before{left:calc(var(--spitze,60%) - .5rem)}
 .antwort button.weiter{margin-top:.5rem}
 .eingabe input[type=text]{width:9rem;font-variant-numeric:tabular-nums}
 /* Ziffernblock: große Tasten, zwei Reihen. Darüber steht, was gerade dran ist */
