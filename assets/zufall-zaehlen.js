@@ -107,6 +107,7 @@ function bude(svg, { wuerfe = [], schirm = "auf", nass = false, gesicht = "freun
   if (nass) for (const [x, y] of [[132, 240], [210, 252], [150, 300], [196, 312], [118, 200], [222, 206], [168, 268]]) add(TROPFEN(x, y, 6));
   if (absetzen) add(linie([313, 390], [313, 436], { stroke: "#24221f", "stroke-width": 4 })); // fünf Würfe, dann der sechste
   mal(6, i => wuerfelBild(add, 40 + i * 58 + (absetzen && i === 5 ? 26 : 0), 412, 48, i < wuerfe.length ? wuerfe[i] : offen && i === wuerfe.length ? "?" : "", { mark: wuerfe[i] === 6 }));
+  if (svg.dataset.hoch) denkRaum(svg, +svg.dataset.hoch, "#cdeafc"); // im Film: Platz für die Denkblase
   return { p, eimer, stein, add };
 }
 /* Der Stein rollt, dann ist die neue Zahl da. Danach Wasser oder Eis. */
@@ -124,17 +125,25 @@ async function wurfZeigen(svg, vorher, neu, { schirm = "auf", alt = () => false,
   if (!trocken) { bude(svg, { wuerfe: alle, schirm, nass: true, gesicht: "erschrocken", absetzen }); return nachher(); }
   await Promise.all(tr);
 }
+/* Denkblase: fünf Würfe ohne Sechs, was kommt jetzt? Am Schluss: Kommt die Sechs jetzt eher? */
+const denkReihe = (g, sechster, mehr = {}) => { FILMWURF.slice(0, 5).forEach((w, i) => wuerfelBild(e => (g.append(e), e), 126 + i * 74, -108, 60, w, {})); wuerfelBild(e => (g.append(e), e), 548, -108, 104, sechster, mehr); };
+const wasKommt = g => denkReihe(g, "?");
+const jetztSechs = g => { denkReihe(g, 6); g.append(el("rect", { x: 486, y: -170, width: 124, height: 124, rx: 22, fill: "none", stroke: "#b84a00", "stroke-width": 9 })); }; // sein Denkfehler: Die Sechs ist dran
+const jetztEher = g => { wuerfelBild(e => (g.append(e), e), 214, -108, 116, 6, {}); denkText(g, 450, -106, "eher?", 100, DENKFRAGE); };
 async function szeneBude(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht unter einem Eimer mit Wasser und hält einen Schirm. Er würfelt fünfmal, nie kommt eine Sechs, jedes Mal kippt der Eimer. Dann macht er den Schirm zu. Beim sechsten Wurf kommt eine Fünf. Jetzt ist er nass."></svg>';
-  const svg = ziel.firstChild, NASS = "„Der Würfel hat wohl nicht mitgezählt.“", absetzen = true;
-  if (ruhig) { bude(svg, { wuerfe: FILMWURF, schirm: "zu", nass: true, gesicht: "erschrocken", absetzen: true }); sag(NASS); return fertig(); }
-  bude(svg, { absetzen }); sag("„Ich will das Eis. Mit Schirm bleibe ich trocken.“"); await warte(1700); if (alt()) return;
-  for (let i = 0; i < 5; i++) { await wurfZeigen(svg, FILMWURF.slice(0, i), FILMWURF[i], { alt, absetzen }); if (alt()) return; await warte(120); if (alt()) return; }
-  sag("„Fünfmal keine Sechs. Jetzt ist die Sechs dran.“"); await warte(1900); if (alt()) return;
-  bude(svg, { wuerfe: FILMWURF.slice(0, 5), schirm: "zu", gesicht: "stolz", absetzen }); sag("„Den Schirm brauche ich nicht mehr.“"); await warte(1700); if (alt()) return;
-  await wurfZeigen(svg, FILMWURF.slice(0, 5), 5, { schirm: "zu", alt, gesicht: "stolz", absetzen, nachher: () => sag(NASS) }); if (alt()) return;
-  await warte(2300); if (!alt()) fertig();
+  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; };
+  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht unter einem Eimer mit Wasser und hält einen Schirm. Er würfelt fünfmal, nie kommt eine Sechs. In seiner Denkblase sind die fünf Würfe, dann ein Würfel mit Fragezeichen. Dann denkt er: Jetzt kommt die Sechs. Er macht den Schirm zu. Beim sechsten Wurf kommt eine Fünf. Der Eimer kippt, und er ist nass. In der Denkblase ist jetzt ein Würfel mit Sechs, daneben steht: eher, mit Fragezeichen."></svg>';
+  const svg = ziel.firstChild, NASS = "„Der Würfel hat wohl nicht mitgezählt.“", absetzen = true, fuenf = FILMWURF.slice(0, 5), KASTEN = { x: 30, y: -208, b: 650, h: 200 }; svg.dataset.hoch = 214;
+  const frage = () => denkBlase(svg, { ...KASTEN, kopf: [250, 210] }, jetztEher);
+  if (ruhig) { bude(svg, { wuerfe: FILMWURF, schirm: "zu", nass: true, gesicht: "erschrocken", absetzen }); frage(); sag(NASS); return fertig(); }
+  bude(svg, { absetzen }); await warte(400); if (alt()) return;
+  await wurfZeigen(svg, [], fuenf[0], { alt, absetzen }); if (alt()) return;
+  for (let i = 2; i <= 5; i++) { bude(svg, { wuerfe: fuenf.slice(0, i), absetzen }); await warte(260); if (alt()) return; }
+  await denkAblauf(svg, alt, { ...KASTEN, kopf: [282, 212] }, wasKommt, jetztSechs); if (alt()) return;
+  bude(svg, { wuerfe: fuenf, schirm: "zu", gesicht: "stolz", absetzen }); sag("„Den Schirm brauche ich nicht mehr.“"); await warte(1000); if (alt()) return;
+  await wurfZeigen(svg, fuenf, 5, { schirm: "zu", alt, gesicht: "stolz", absetzen, nachher: () => sag(NASS) }); if (alt()) return;
+  await warte(900); if (alt()) return;
+  await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
 }
 let meine = [], rollt = false; bude($("b1"));
 $("b1-los").onclick = async () => {
