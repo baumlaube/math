@@ -31,6 +31,7 @@
 #sieb-feld .weg:after{content:"";position:absolute;left:22%;right:22%;top:50%;height:3px;background:var(--klein);transform:rotate(-28deg)}
 #sieb .rahmen{grid-template-columns:minmax(0,1fr)}#sieb .rahmen>.pfeil{display:none}
 #sieb-text{min-height:6.8em}
+#sieb-text.dein-auftrag p{margin:0}
 #sieb-hilfe{display:inline-flex}
 /* Baum */
 .baum-knoten{cursor:pointer}

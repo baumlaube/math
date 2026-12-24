@@ -326,7 +326,7 @@ folge($("a-eins-zwei"), [
 (() => {
   const feld = $("sieb-feld"), aus = $("sieb-text"), h = $("sieb-hilfe"), weg = new Set(), pr = new Set(), B = {}; let phase = "eins", p = 1, offen = 0, laeuft = false, fertig = false;
   const N = 60, naechste = () => reihe(N).map(i => i + 1).find(n => !weg.has(n) && !pr.has(n)), rest = () => reihe(N).map(i => i + 1).filter(n => n > p && n % p === 0 && !weg.has(n));
-  const sag = (t, art = "") => { aus.className = "meldung " + (art && "antwort " + art); aus.innerHTML = `<p>${t}</p>`; };
+  const sag = (t, art = "") => { aus.className = "meldung " + (art ? "antwort " + art : "dein-auftrag"); aus.innerHTML = `<p>${t}</p>`; };
   const streich = n => { weg.add(n); B[n].classList.add("weg"); B[n].setAttribute("aria-label", n + ", gestrichen"); }, kreis = n => { pr.add(n); B[n].classList.add("prim"); B[n].setAttribute("aria-label", n + ", Primzahl"); };
   const suche = vor => { phase = "prim"; sag(vor + " <strong>Tipp jetzt die kleinste Zahl an, die noch übrig ist.</strong>"); };
   function schluss() {

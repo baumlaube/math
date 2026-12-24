@@ -183,13 +183,15 @@ const UMMS = 300 + 3 * TAKT + 300;
 
 /* ---------- 1 Der Riesenbecher: 1 m weit, 1,2 m hoch, 1,5 Bildpunkte je Zentimeter. Der Professor ist 1,6 m groß. ---------- */
 const RB = { x: 400, y: 446, R: 75, H: 180 * CN };
+/* Letzte Aufgabe wie im Film: 1 m weit, 2,4 m hoch, 1,2 Bildpunkte je Zentimeter */
+const RE = { x: 400, y: 446, R: 60, H: 288 * CN, gr: 1.2 };
 /* v: Inhalt der Riesentüte, giess: sie ist gekippt, p: Professor [x, y, Drehung], stand: Wasser im Becher (0 bis 1), klar: Becher durchsichtig, spritz: 0 bis 1 */
-function riesenbild(svg, { v = 1, giess = false, p = null, stand = 0, klar = false, spritz = 0, nass = false, wie = nass ? "verlegen" : "steht" }) {
-  const add = leer(svg, 500), { x, y, R, H } = RB, lip = [x - R + 14, y - H - 26], o = y - H;
+function riesenbild(svg, { v = 1, giess = false, p = null, stand = 0, klar = false, spritz = 0, nass = false, wie = nass ? "verlegen" : "steht", B = RB }) {
+  const add = leer(svg, 500), { x, y, R, H, gr = 1.5 } = B, lip = [x - R + 14, y - H - 26], o = y - H;
   add(el("rect", { width: 720, height: 340, fill: "#e6eef2" })); add(el("rect", { y: 340, width: 720, height: 160, fill: "#cdb48f" }));
   const w = giess ? neigung(R, H, v) : 0, A = drehPunkt([-2 * R, 0], w); for (const q of [A, [0, 0]]) { const a = [lip[0] + q[0], lip[1] + q[1]], b = [a[0], -10]; add(linie(a, b, { stroke: "#7a5c33", "stroke-width": 9 })); add(linie(a, b, { stroke: "#e6cf9f", "stroke-width": 4, "stroke-dasharray": "5 9" })); add(el("circle", { cx: a[0], cy: a[1], r: 9, fill: "#7a5c33" })); } // zwei gerade Seile, sonst sieht es aus wie ein zweiter Kegel
   add(ellipse(x, o, R, { fill: klar ? "#f7fbfd" : "#8f979f" })); if (klar) add(el("path", { d: `M${x - R} ${o}V${y}A${R} ${R * SN} 0 0 0 ${x + R} ${y}V${o}Z`, fill: "#fff", "fill-opacity": .5 }));
-  if (p) { const g = profEcht(svg, p, wie); if (p[3]) { const c = el("clipPath", { id: `im-becher-${klar ? 2 : 1}` }), h = el("g", { "clip-path": `url(#${c.id})` }); c.append(el("path", { d: `M0-300H720V${o}H${x + R}V${y}A${R} ${R * SN} 0 0 1 ${x - R} ${y}V${o}H0Z` })); g.before(c, h); h.append(g); } } // im Becher ragt nichts durch die Wand
+  if (p) { const g = profEcht(svg, p, wie, gr); if (p[3]) { const c = el("clipPath", { id: `im-becher-${klar ? 2 : 1}` }), h = el("g", { "clip-path": `url(#${c.id})` }); c.append(el("path", { d: `M0-300H720V${o}H${x + R}V${y}A${R} ${R * SN} 0 0 1 ${x - R} ${y}V${o}H0Z` })); g.before(c, h); h.append(g); } } // im Becher ragt nichts durch die Wand
   if (giess && v > .02 && v < .98) add(linie([lip[0] + 5, lip[1]], [lip[0] + 9, klar ? y - H * stand : o + 14], { stroke: WASSER, "stroke-width": 11 }));
   if (klar) { zyl(add, { x, y, R, h: H, glas: true, voll: stand }); }
   else { add(el("path", { d: `M${x - R} ${o}V${y}A${R} ${R * SN} 0 0 0 ${x + R} ${y}V${o}A${R} ${R * SN} 0 0 1 ${x - R} ${o}Z`, fill: "#d9534a", stroke: "#24221f", "stroke-width": 4, "stroke-linejoin": "round" })); add(el("path", { d: HALB(x, o, R, false), fill: "none", stroke: "#24221f", "stroke-width": 4 }));
@@ -200,7 +202,7 @@ function riesenbild(svg, { v = 1, giess = false, p = null, stand = 0, klar = fal
   return add;
 }
 const BEUGT = { arm: [110, 140], arm2: [96, 136], bein1: [10, -6], bein2: [-10, -14] }, FALLT = (t = 0) => ["steht", { arm: [150, 172], arm2: [130, 166], bein1: [20 + 14 * Math.sin(t), -16 + 20 * Math.sin(t), -10], bein2: [-6 - 14 * Math.sin(t), -40 - 20 * Math.sin(t), -20], gesicht: "erschrocken" }];
-function profEcht(svg, [x, y, w = 0], wie) { const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${y}) rotate(${w}) scale(1.5)` }); g.innerHTML = profBild(wie); svg.append(g); return g; }
+function profEcht(svg, [x, y, w = 0], wie, gr = 1.5) { const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${y}) rotate(${w}) scale(${gr})` }); g.innerHTML = profBild(wie); svg.append(g); return g; }
 const DRIN = [RB.x + 16, RB.y + 4, 0, true], DRAUSSEN = [600, 458, 0];
 async function szeneBecher(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
@@ -220,7 +222,7 @@ async function szeneBecher(ziel, blase, fertig = () => {}) {
   await lauf(700, u => bild({ v: 0, p: [DRIN[0], mix(690, DRIN[1], weich(u, 0, 1)), 0, true], nass: true })); if (alt()) return;
   sag("„Der Becher ist doch nicht voll.“"); await warte(2200); if (!alt()) fertig();
 }
-beimZeigen["becher-1"] = einmal(filmBuehne($("becher-1"), szeneBecher));
+beimZeigen["becher-1"] = einmal(filmBuehne($("becher-1"), szeneFilm("kegel-1", "Eine riesige Glastüte voll Wasser hängt neben einem leeren Glasbecher. Beide sind gleich hoch und oben gleich weit. Die Tüte wird in den Becher geleert. Professor Daumen schaut weg und setzt Badekappe und Schwimmbrille auf. Er springt vom Sprungturm in den Becher. Das Wasser reicht ihm nur bis zur Hüfte. Trotzdem macht er Schwimmzüge. Ein Kind fragt sich, wie viele volle Tüten der Becher braucht.", szeneBecher)));
 umfuellen($("t1"), null, { vergleich: true });
 /* Schätzen: Jede Schätzung ist in Ordnung, danach zeigt das Umfüllen, wie es ist. */
 { const ziel = $("a-t1"); ziel.innerHTML = '<div class="aufgabe"><p>Schätz zuerst: Wie viele volle Eistüten füllen den Becher genau?</p><div class="auswahl schaetzen"></div><div class="antwort" role="status"></div></div>';
@@ -449,14 +451,14 @@ schritte($("a-erwisch"), [{ frage: "Wie groß ist die Körperhöhe h?", einheit:
 function popcorn(t) { const o = pop("e2", { h: t > 1600 ? "15 cm" : null, V: t > 1600 ? "1004,8 cm³" : null }, { vPlatz: [600, 390], grund: null }), n = 90 * weich(t, 100, 1400), g = el("g"); $("e2").insertBefore(g, $("e2").firstChild); for (let i = 0; i < n; i++) { const f = Math.cbrt((i + 1) / 90), w = i * 2.4, q = Math.sqrt((i * .618) % 1) * .8; g.append(el("circle", { cx: o.x + Math.cos(w) * q * o.R * f, cy: o.y + o.H * (1 - f) + Math.sin(w) * q * o.R * f * SN + 6, r: 11, fill: "#fff3c4", stroke: "#d9b35c", "stroke-width": 2 })); } }
 
 /* ---------- 9 Der Riesenbecher ---------- */
-const rest = (t = null) => { const n = t === null ? 0 : Math.min(2, Math.max(0, Math.floor((t - 400) / 2600))), u = t === null || t < 400 || n >= 2 ? 0 : ((t - 400) / 2600) % 1, raus = weich(u, .12, .7), stand = (1 + n + raus) / 3, hebt = (stand - 1 / 3) * RB.H, aus = t === null ? 0 : weich(t, 6300, 1300);
-  const p = aus ? [mix(DRIN[0], 620, aus), mix(DRIN[1] - RB.H * 2 / 3, 462, aus) - 60 * Math.sin(Math.PI * aus), 0] : [DRIN[0], DRIN[1] - hebt, u ? Math.sin(t / 160) * 3 : 0, true];
-  riesenbild($("x1"), { v: u > .1 ? 1 - raus : u / .1, giess: u > .1 && u < .9, stand, klar: true, p: profAn ? p : null, wie: aus === 1 ? "stolz" : aus ? "erschrickt" : "steht" }); };
-rest(); mass(e => ($("x1").append(e), e), [RB.x + RB.R, RB.y], [RB.x + RB.R, RB.y - RB.H], "120 cm", [22, 0], "t-h", HK); { const o = RB.y - RB.H - 26, x = RB.x - 2 * RB.R + 14; $("x1").append(linie([x, o], [x + RB.R, o], { stroke: RAD, "stroke-width": 7 }), schrift([x + RB.R / 2 + 12, o - 46], "50 cm", "t-klein")); }
-const XV = [{ wert: 942, tol: 4, text: "So viel passt in den ganzen Becher. Eine Tüte ist aber schon darin." }];
-schritte($("a-ende"), [{ frage: "Wie viele Kubikzentimeter passen in die Riesentüte? Runde auf ganze Kubikzentimeter.", einheit: "cm³", ...mitPi(p => p * 100000), nach: () => {}, sonst: fast3(314000, "Grundfläche mal Körperhöhe, und davon ein Drittel."), fehler: kegelFalsch(50, 120), hilfen: ["Grundfläche: 3,14 · 50² = 3,14 · 2500 = 7850 cm².", "Mal die Körperhöhe: 7850 · 120 = 942000. So viel passt in den Becher.", "Davon ein Drittel: 942000 : 3 = 314000."] },
-  { frage: "In eine Tüte passen ungefähr 314000 cm³. Wie viele Liter sind das? 1000 cm³ sind 1 Liter. Runde auf ganze Liter.", einheit: "Liter", wert: 314, tol: .6, sonst: "1000 cm³ sind 1 Liter. Teile durch 1000.", fehler: [{ wert: 3140, tol: 2, text: "Du hast durch 100 geteilt. 1 Liter sind 1000 cm³." }, { wert: 31.4, text: "Du hast durch 10000 geteilt. 1 Liter sind 1000 cm³." }, ...XV], hilfen: ["1000 cm³ sind 1 Liter. Also teilst du durch 1000.", "314000 : 1000 = 314."] },
-  { frage: "Eine Tüte sind 314 Liter. Eine ist schon im Becher. Wie viele Liter fehlen noch, bis er voll ist?", einheit: "Liter", wert: 628, tol: 1.5, sonst: "Wie viele Tüten passen in den Becher? Wie viele fehlen dann noch?", fehler: [...XV, { wert: 314, tol: 1, text: "Das ist nur eine Tüte. Wie viele fehlen noch?" }], hilfen: ["Drei Tüten füllen den Becher. Eine ist schon darin, zwei fehlen noch.", "2 · 314 = 628."], ok: "2 · 314 = 628. Zwei Tüten fehlen noch.",
+const rest = (t = null) => { const n = t === null ? 0 : Math.min(2, Math.max(0, Math.floor((t - 400) / 2600))), u = t === null || t < 400 || n >= 2 ? 0 : ((t - 400) / 2600) % 1, raus = weich(u, .12, .7), stand = (1 + n + raus) / 3, hebt = (stand - 1 / 3) * RE.H, aus = t === null ? 0 : weich(t, 6300, 1300);
+  const p = aus ? [mix(DRIN[0], 620, aus), mix(DRIN[1] - RE.H * 2 / 3, 462, aus) - 60 * Math.sin(Math.PI * aus), 0] : [DRIN[0], DRIN[1] - hebt, u ? Math.sin(t / 160) * 3 : 0, true];
+  riesenbild($("x1"), { B: RE, v: u > .1 ? 1 - raus : u / .1, giess: u > .1 && u < .9, stand, klar: true, p: profAn ? p : null, wie: aus === 1 ? "stolz" : aus ? "erschrickt" : "steht" }); };
+rest(); mass(e => ($("x1").append(e), e), [RE.x + RE.R, RE.y], [RE.x + RE.R, RE.y - RE.H], "240 cm", [22, 0], "t-h", HK); { const o = RE.y - RE.H - 26, x = RE.x - 2 * RE.R + 14; $("x1").append(linie([x, o], [x + RE.R, o], { stroke: RAD, "stroke-width": 7 }), schrift([x + RE.R / 2 + 12, o - 46], "50 cm", "t-klein")); }
+const XV = [{ wert: 1884, tol: 4, text: "So viel passt in den ganzen Becher. Eine Tüte ist aber schon darin." }];
+schritte($("a-ende"), [{ frage: "Wie viele Kubikzentimeter passen in die Riesentüte? Runde auf ganze Kubikzentimeter.", einheit: "cm³", ...mitPi(p => p * 200000), nach: () => {}, sonst: fast3(628000, "Grundfläche mal Körperhöhe, und davon ein Drittel."), fehler: kegelFalsch(50, 240), hilfen: ["Grundfläche: 3,14 · 50² = 3,14 · 2500 = 7850 cm².", "Mal die Körperhöhe: 7850 · 240 = 1884000. So viel passt in den Becher.", "Davon ein Drittel: 1884000 : 3 = 628000."] },
+  { frage: "In eine Tüte passen ungefähr 628000 cm³. Wie viele Liter sind das? 1000 cm³ sind 1 Liter. Runde auf ganze Liter.", einheit: "Liter", wert: 628, tol: .6, sonst: "1000 cm³ sind 1 Liter. Teile durch 1000.", fehler: [{ wert: 6280, tol: 2, text: "Du hast durch 100 geteilt. 1 Liter sind 1000 cm³." }, { wert: 62.8, text: "Du hast durch 10000 geteilt. 1 Liter sind 1000 cm³." }, ...XV], hilfen: ["1000 cm³ sind 1 Liter. Also teilst du durch 1000.", "628000 : 1000 = 628."] },
+  { frage: "Eine Tüte sind 628 Liter. Eine ist schon im Becher. Wie viele Liter fehlen noch, bis er voll ist?", einheit: "Liter", wert: 1256, tol: 1.5, sonst: "Wie viele Tüten passen in den Becher? Wie viele fehlen dann noch?", fehler: [...XV, { wert: 628, tol: 1, text: "Das ist nur eine Tüte. Wie viele fehlen noch?" }], hilfen: ["Drei Tüten füllen den Becher. Eine ist schon darin, zwei fehlen noch.", "2 · 628 = 1256."], ok: "2 · 628 = 1256. Zwei Tüten fehlen noch.",
     dann: () => { $("ende-merke").hidden = false; bewegung($("x1"), 7700, rest, 90); if (profAn) spricht($("blase-ende"), "„Nächstes Mal warte ich auf die dritte Tüte.“"); } }]);
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
 nachAntwort("a-k2", { satz: "„113 cm³ Eis. Davon sind 10 schon auf meiner Jacke.“" });

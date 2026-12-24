@@ -6,10 +6,10 @@
 .t-fl{fill:var(--fl)!important}.t-h{fill:var(--hk)!important}.t-hd{fill:var(--hd)!important}
 .heft b,.nowrap{white-space:nowrap}
 .blase small{display:block;font-size:.9rem;font-weight:400}
-/* Erste Seite: Der Becher steht unten, die Knöpfe kommen an den oberen Rand. Eigene Ecke, damit der Wiederholknopf sie nicht ersetzt. */
+/* Erste Seite: Eigene Ecke, damit der Wiederholknopf sie nicht ersetzt. Beim Film liegen die Knöpfe unter dem Bild, oben ist die Denkblase. */
 .filmecke{position:absolute;top:.3rem;right:.3rem;display:flex;gap:.3rem;z-index:1}
 .ohne-prof #film-noch{display:none}
-#becher-1 .pfeil.nur-film:not(.bereit){top:.4rem;bottom:auto;left:.4rem;right:auto}
+#becher-1.film .filmecke{top:auto;bottom:.4rem;left:.4rem;right:auto}
 @media (max-width:400px){.heft>li>b{font-size:1.2rem}}
 svg.hell{background:#fff}
 @media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding-inline:.3rem;font-size:.92rem}}
