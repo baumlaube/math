@@ -30,13 +30,7 @@
 #b-zerlegen-1 .griff{touch-action:none;cursor:ns-resize}
 .tafel b{white-space:normal}
 #tafel-text{min-height:3.4em;font-size:1.2rem;font-weight:600}
-/* Unter dem Film steht die Tafel, das Schlussbild bleibt frei */
-#kueken-1 .zwischen{position:static;background:#1c1a17}
-#kueken-1:not(.film) .ecke{left:auto;right:.3rem}
-#kueken-1.film .rahmen{padding-bottom:3.6rem}
-#kueken-1.film .rahmen:has(.zwischen:not([hidden])){padding-bottom:0}
-#kueken-1.film .ecke{top:auto;bottom:.4rem;left:.4rem;right:auto}
-.ohne-prof #kueken-1 .ecke{position:absolute}
+#hotel-1:not(.film) .ecke{left:auto;right:.3rem;top:.2rem}
 #ende .rahmen{position:relative;top:0}
 #film-blase,#blase-ende{width:100%;box-sizing:border-box}
 #film-blase:before,#blase-ende:before{left:calc(var(--sp,62%) - .5rem)}

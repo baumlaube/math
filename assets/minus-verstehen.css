@@ -1,11 +1,6 @@
 /* Lektion Minuszahlen verstehen. Farben durchgehend: Minuszahlen blau (kalt), Pluszahlen orange (warm), Gesuchtes lila. */
 /* In der Geschichte bleiben die Farben auch im Dunkelmodus hell */
 .winterbild{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--gut:#1d6b34;--leise:#625d55}
-/* Nach dem Film bleibt das Schlussbild sichtbar, die Tafel steht darunter */
-#baenke-1 .zwischen{position:static;background:#1c1a17}
-#baenke-1:not(.film) .ecke{position:static;padding:.4rem;justify-content:flex-end}
-#baenke-1 .pfeil.nur-film:not(.bereit){right:.4rem;top:auto;bottom:.4rem}
-#baenke-1.film .ecke{position:static;padding:.4rem;justify-content:flex-start}
 #film-blase,#blase-ende{width:100%}
 #film-blase:before,#blase-ende:before{left:calc(var(--spitze,48%) - .5rem)}
 .p{color:var(--klein)}.m{color:var(--gross)}
@@ -57,3 +52,5 @@
 .zeilen span{white-space:pre}
 #betrag-kasten .merke.satz{font-size:1.5rem}
 #kasten p+p{font-size:1.35rem;margin-top:.4rem}
+/* Knöpfe unter dem Bild, sonst verdecken sie das Schild −3 °C */
+#baenke-1:not(.film) .ecke{position:static;margin:.6rem .3rem .3rem}

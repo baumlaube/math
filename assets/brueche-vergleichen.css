@@ -30,19 +30,10 @@ svg [role=button]:focus-visible{outline:none;stroke:var(--z);stroke-width:7}
 .reihen small{display:block;font-size:1rem;margin-top:.35rem}
 .auftrag{display:block;font-size:1.2rem}
 .blase small{display:block;font-size:.9rem;font-weight:400}
-/* Erste Seite: Die Tafel und „Überspringen“ stehen unter dem Bild, das Endbild bleibt frei */
-#tank-1 .zwischen{position:static;background:#1c1a17}
-#tank-1 .zwischen strong{margin:.2rem 0}
-#tank-1 .pfeil{top:24%;right:.4rem}
-#tank-1 .pfeil.nur-film,#tank-1 .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#tank-1:not(.film) .ecke{left:auto;right:.3rem}
-#film-blase,#blase-ende{width:100%}
+/* Nach dem Film: Knöpfe unter dem Bild */
+#tank-1:not(.film) .ecke{position:static;margin:.6rem .3rem .3rem}
+#tank-1 .pfeil:not(.nur-film){top:22%}
+#blase-ende{width:100%}
 /* Der Wiederholknopf sitzt unten rechts, dort ist in allen Bildern Platz. Am Ende steht unten rechts das Haus. */
 .seite:not(.film):not(#tank-1):not(#ende) .ecke{top:auto!important;bottom:.3rem}
 @media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding:.3rem .25rem;font-size:.92rem}}
-/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
-#tank-1.film .zwischen{position:static;background:#1c1a17}
-#tank-1.film .pfeil.nur-film,#tank-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#tank-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem;padding:0}
-#tank-1 #film-blase{min-width:14rem}
-@media (min-width:52rem){#tank-1.film .rahmen{max-width:clamp(22rem,calc((100vh - 29rem) * 1.1),32rem)}}

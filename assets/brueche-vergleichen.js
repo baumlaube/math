@@ -90,76 +90,45 @@ const danach = (id, ms, bild) => bewegung($(id), ms, bild, 93);
 const heft = zeilen => heftSchritte(zeilen).replace(/<li>.*?<\/li>/g, br);
 
 /* ---------- 1 Der Tank ---------- */
+/* Einstiegsfilm „Der Kanister“. Drehbuch: entwurf/drehbuecher/brueche-vergleichen.md, Szene: entwurf/3d. Lässt er sich nicht abspielen, zeigt szeneFilm das Schlussbild. */
+const FILMTEXT = "Professor Daumen steht neben seinem Auto. Auf dem Heck ist ein Tank aus Glas mit 4 gleich großen Feldern, 2 davon sind voll. Bis nach Hause braucht er 3 Viertel vom Tank. Er malt in jedes Feld noch einen Strich. Jetzt sind 4 von 8 Feldern voll, und er denkt: 4 Achtel sind mehr als 3 Viertel. Er fährt los. Vor dem Haus ist der Tank leer. Ein Nachbar bringt ihm einen vollen Kanister. Auch darauf malt der Professor Striche und gibt ihn stolz zurück. Eine Karte zeigt 3 große Felder neben 4 kleinen: 4 Achtel sind nicht mehr als 3 Viertel. Am Schluss fragt er sich: 3 Viertel, wie viele Achtel sind das?";
 /* Prof an der Stelle x, y (Füße), nach rechts gewandt, in einer Haltung aus professor.js */
 const MALT = { arm: [130, 165, 1.4], arm2: [-14, 4], hand: "faust", gesicht: "peilt" }, FAEHRT = { ...PROFFIGUR.HALTUNG.sitzt, arm: [58, 84, 1.05], arm2: [50, 80, 1.05], hand: "faust" };
-/* Schritt beim Malen: Die Beine wechseln sich ab, w läuft im Bogenmaß */
-const schreitet = w => { const v = Math.sin(w); return { ...MALT, bein1: [24 * v, 24 * v - 14 * Math.max(0, -v), 0], bein2: [-24 * v, -24 * v - 14 * Math.max(0, v), 0] }; };
 function figurProf(add, x, y, s, haltung) { const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${y}) scale(${-s} ${s})` })); p.innerHTML = PROF; profHaltung(p, haltung); return p; }
 /* Seine vordere Hand, wenn er malt: Schulter bei -10|-86, dann Oberarm und Unterarm */
 const hand = (x, y, s) => { const [a, b, l] = MALT.arm; return [x + s * (10 + 22 * l * (Math.sin(a * GRAD) + Math.sin(b * GRAD))), y + s * (-86 + 22 * l * (Math.cos(a * GRAD) + Math.cos(b * GRAD)))]; };
-/* Pinsel mit fester Länge: Er rutscht durch die Hand */
-const pinsel = (add, a, spitze, lang) => { const d = Math.hypot(a[0] - spitze[0], a[1] - spitze[1]) || 1, e = [0, 1].map(i => spitze[i] + (a[i] - spitze[i]) * Math.max(lang, d + 12) / d); add(linie(e, spitze, { stroke: "#8a5a34", "stroke-width": 7 })); add(scheibe(...spitze, 8, { fill: "#24221f" })); add(scheibe(...a, 7, { fill: "#f2c6a0", stroke: "#3b2c21", "stroke-width": 1.5 })); };
-const BENZIN = "#f0a040";
-/* Tank aus Glas. voll 0 bis 1, striche: Liste von Stellen 0 bis 1, letzter: wie weit der letzte Strich schon gemalt ist */
-function tank(add, { x, y, b, h, voll, striche = [], letzter = 1, dick = 4 }) {
-  add(rechteck(x, y, b, h, { rx: 8, fill: "#fff" })); if (voll > 0) add(rechteck(x, y, b * voll, h, { rx: voll > .97 ? 8 : 0, fill: BENZIN }));
-  striche.forEach((s, i) => { const u = i === striche.length - 1 ? letzter : 1; if (u > 0) add(linie([x + b * s, y + h], [x + b * s, y + h - h * u], { stroke: "#24221f", "stroke-width": dick })); });
-  add(rechteck(x, y, b, h, { rx: 8, fill: "none", stroke: "#4a5563", "stroke-width": 6 }));
+const pinsel = (add, a, spitze) => { add(linie(a, spitze, { stroke: "#8a5a34", "stroke-width": 6 })); add(scheibe(...spitze, 6, { fill: "#1259a8" })); add(scheibe(...a, 6, { fill: "#f2c6a0", stroke: "#3b2c21", "stroke-width": 1.5 })); };
+const BENZIN = "#f0a040", ALT = "#24221f", NEU = "#1259a8";
+/* Aufrechter Tank aus Glas mit n Feldern, wie im Film: die Striche der Viertel schwarz, die neuen blau. voll 0 bis 1 */
+function tank(add, { x, y, b, h, voll, n = 8, dick = 4 }) {
+  add(rechteck(x, y, b, h, { fill: "#fff" })); if (voll > 0) add(rechteck(x, y + h * (1 - voll), b, h * voll, { fill: BENZIN }));
+  for (let i = 1; i < n; i++) { const q = y + h * (1 - i / n), alt = i * 4 % n === 0; add(linie([x, q], [x + b, q], { stroke: alt ? ALT : NEU, "stroke-width": n > 8 && !alt ? dick * .4 : dick })); }
+  add(rechteck(x, y, b, h, { rx: 4, fill: "none", stroke: "#4a5563", "stroke-width": dick * 1.7 })); add(rechteck(x + b * .3, y - dick * 3.4, b * .4, dick * 2.6, { rx: 2, fill: "#26667f" }));
 }
-const teiler = n => bis(n - 1).map(i => (i + 1) / n);
-/* Straße mit Auto. p: Weg 0 bis 1, im: Benzin im Auto, tafel: großer Tank oben { voll, n, marken: [[Stelle, Zähler, Nenner, Text], …] } */
-function strasse(svg, { p = 0, im = 0, n = 1, rauch = 0, draussen = null, ruettel = 0, tafel = null, dick = 3 }) {
-  const add = leer(svg, 440), X = 74 + 292 * p, y0 = 372 + ruettel; add(rechteck(0, 0, 720, 440, { fill: "#cdeafc" })); add(el("path", { d: "M0 330Q180 270 380 325T720 300V440H0Z", fill: "#9fce7e" })); add(rechteck(0, 362, 720, 44, { fill: "#7d828c" })); for (const i of bis(10)) add(rechteck(10 + i * 74, 382, 40, 5, { fill: "#fff" })); add(rechteck(0, 406, 720, 34, { fill: "#8cc36c" }));
-  // Tankstelle links, Haus rechts
-  add(rechteck(14, 268, 46, 96, { rx: 5, fill: "#d6402b", stroke: "#7c2115", "stroke-width": 3 })); add(rechteck(22, 278, 30, 24, { fill: "#fff" })); add(el("path", { d: "M60 300q12 4 8 30t-8 22", fill: "none", stroke: "#24221f", "stroke-width": 4 }));
+/* Links der Tank groß: { voll, n, kopf: Überschrift, zaehlen: volle Felder nummerieren, braucht: [Zähler, Nenner], linie: braucht als Linie zeigen }. Rechts die Straße. p: Weg 0 bis 1, im: Benzin im Auto */
+function strasse(svg, { p = 0, im = 0, n = 8, ruettel = 0, saeule = false, malt = false, gross }) {
+  const add = leer(svg, 440), k = .72, X0 = saeule ? 308 : 246, X = X0 + (432 - X0) * p, text = (q, t, px, anker) => { const e = add(schrift(q, t, "", anker)); e.style.fontSize = px + "px"; return e; };
+  add(rechteck(0, 0, 720, 440, { fill: "#cdeafc" })); add(el("path", { d: "M0 330Q180 270 380 325T720 300V440H0Z", fill: "#9fce7e" })); add(rechteck(0, 362, 720, 44, { fill: "#7d828c" })); for (const i of bis(10)) add(rechteck(10 + i * 74, 382, 40, 5, { fill: "#fff" })); add(rechteck(0, 406, 720, 34, { fill: "#8cc36c" }));
+  if (saeule) { add(rechteck(246, 268, 46, 96, { rx: 5, fill: "#d6402b", stroke: "#7c2115", "stroke-width": 3 })); add(rechteck(254, 278, 30, 24, { fill: "#fff" })); add(el("path", { d: "M292 300q12 4 8 30t-8 22", fill: "none", stroke: "#24221f", "stroke-width": 4 })); }
   add(rechteck(618, 272, 92, 92, { fill: "#f6e3c0", stroke: "#8a5a34", "stroke-width": 3 })); add(vieleck([[606, 274], [664, 222], [720, 274]], { fill: "#b5482a", stroke: "#7c2f18", "stroke-width": 3 })); add(rechteck(632, 312, 26, 52, { fill: "#8a5a34" })); add(rechteck(672, 300, 26, 24, { fill: "#cfe8ff", stroke: "#8a5a34", "stroke-width": 3 }));
   // Auto: hinten der Tank, vorne der Professor
-  if (draussen === null && profAn) figurProf(add, X + 168, y0 - 38, .95, rauch ? { ...FAEHRT, gesicht: "erschrocken" } : FAEHRT); add(linie([X + 192, y0 - 70], [X + 208, y0 - 96], { stroke: "#24221f", "stroke-width": 6 }));
-  add(el("path", { d: `M${X} ${y0 - 76}H${X + 196}L${X + 226} ${y0 - 58}Q${X + 236} ${y0 - 50} ${X + 234} ${y0 - 20}H${X}Z`, fill: "#2f7d9c", stroke: "#1b4a5d", "stroke-width": 4 }));
-  for (const w of [48, 184]) { add(scheibe(X + w, y0 - 16, 25, { fill: "#24221f" })); add(scheibe(X + w, y0 - 16, 10, { fill: "#c3ccd6" })); }
-  tank(add, { x: X + 4, y: y0 - 142, b: 128, h: 64, voll: im, striche: draussen ? draussen.striche : teiler(n), letzter: draussen ? draussen.letzter : 1, dick });
-  for (const i of bis(4)) { const u = rauch * 1.6 - i * .2; if (u > 0) add(scheibe(X + 214 + 8 * i, y0 - 70 - 60 * Math.min(u, 1) - 8 * i, 10 + 12 * Math.min(u, 1), { fill: "#8d9099", opacity: .75 })); }
-  if (draussen && profAn) { figurProf(add, draussen.x, 398, 1.15, draussen.haltung || MALT); if (draussen.spitze !== null) pinsel(add, hand(draussen.x, 398, 1.15), draussen.spitze || [X + 4 + 128 * draussen.striche.at(-1), y0 - 78 - 64 * draussen.letzter], 75); }
-  if (tafel) { const x = tafel.los ? 20 : 104, b = 390, v = tafel.los ? 28 : 0; add(tafel.los ? schrift([20, 24], "Tank beim Losfahren:", "", "start") : schrift([92, 54], "Tank", "", "end")); if (tafel.braucht) { add(schrift([512, 36], "er braucht", "", "start")); zBruch(add, [600, 92], ...tafel.braucht, { g: 36 }); } tank(add, { x, y: 22 + v, b, h: 62, voll: tafel.voll, striche: teiler(tafel.n || 1), dick: tafel.n > 20 ? 2 : 4 });
-    for (const [s, z, n2, t, nach] of tafel.marken || []) { add(linie([x + b * s, 14 + v], [x + b * s, 104 + v], { stroke: "#8a1660", "stroke-width": 6, "stroke-dasharray": "10 7" })); if (t) add(schrift([x + b * s + (nach ? 28 : -28), 140 + v], t, "", nach ? "start" : "end")); zBruch(add, [x + b * s, 144 + v], z, n2, { g: 32 }); } }
+  const auto = add(el("g", { transform: `translate(${X} ${388 + ruettel}) scale(${k})` })), an = e => (auto.append(e), e);
+  if (!malt && profAn) figurProf(an, 160, -38, .95, FAEHRT); an(linie([184, -70], [200, -96], { stroke: "#24221f", "stroke-width": 6 }));
+  an(el("path", { d: "M0 -76H188L218 -58Q228 -50 226 -20H0Z", fill: "#2f7d9c", stroke: "#1b4a5d", "stroke-width": 4 })); for (const w of [46, 178]) { an(scheibe(w, -16, 25, { fill: "#24221f" })); an(scheibe(w, -16, 10, { fill: "#c3ccd6" })); }
+  tank(an, { x: 12, y: -242, b: 78, h: 166, voll: im, n, dick: 4 });
+  if (malt && profAn) { figurProf(add, X - 34, 400, 1, { ...MALT, gesicht: "verlegen" }); pinsel(add, hand(X - 34, 400, 1), [X + 16, 300]); }
+  // Der Tank noch einmal groß
+  const G = { x: 24, y: 74, b: 108, h: 344 }, ho = u => G.y + G.h * (1 - u); add(rechteck(0, 0, 232, 440, { fill: "#fff", stroke: "#4a5563", "stroke-width": 4 })); text([116, 28], gross.kopf, 27); tank(add, { ...G, voll: gross.voll, n: gross.n || 8, dick: 5 });
+  if (gross.zaehlen) for (const i of bis(Math.round(gross.voll * 8))) text([G.x + G.b / 2, ho((i + .5) / 8)], i + 1, 30);
+  if (gross.braucht) { const y = gross.linie ? ho(gross.braucht[0] / gross.braucht[1]) : 170; if (gross.linie) add(linie([10, y], [148, y], { stroke: "#8a1660", "stroke-width": 7, "stroke-dasharray": "12 7" })); text([184, y - 62], "braucht", 20); zBruch(add, [184, y], ...gross.braucht, { g: 34 }); }
   return add;
 }
-const wieWeit = v => { const f = v / 24, rest = Math.max(0, f - .75); strasse($("k1"), { p: Math.min(1, f / .75), im: rest, tafel: { voll: f, los: true } }); };
-$("benzin").oninput = () => { const v = +$("benzin").value, t = $("benzin-text"), genau = v === 18; wieWeit(v); t.classList.toggle("gut", genau);
-  t.textContent = genau ? "Passt! Am Ende kannst du diese Menge selbst ausrechnen, ganz ohne Probieren." : v < 18 ? "Zu wenig. Das Auto bleibt vor dem Haus stehen." : "Er kommt an, aber es ist noch Benzin übrig. Such die Menge, die genau reicht."; $("benzin").setAttribute("aria-valuetext", t.textContent); if (genau) fertigMit($("tank-1")); };
-/* Nah am Tank: Er malt Striche. m: wie viele neue Striche schon fertig sind (0 bis 4, auch dazwischen) */
-function malen(svg, m, schild) {
-  const add = leer(svg, 440), x = 60, b = 620, y = 118, h = 100; add(rechteck(0, 0, 720, 440, { fill: "#cdeafc" })); add(rechteck(0, 372, 720, 68, { fill: "#8cc36c" })); add(el("path", { d: "M20 218H720V352H20Z", fill: "#2f7d9c", stroke: "#1b4a5d", "stroke-width": 5 })); add(scheibe(560, 352, 56, { fill: "#24221f" })); add(scheibe(560, 352, 22, { fill: "#c3ccd6" }));
-  const nr = Math.min(3, Math.floor(m)), rest = m >= 4 ? 1 : m - nr, geht = weich(rest, 0, .4), malt = m >= 4 ? 1 : weich(rest, .4, .55), da = m > 0 || schild === "8", stelle = i => .125 + i * .25;
-  tank(add, { x, y, b, h, voll: .5, striche: [...teiler(4), ...(da ? bis(nr + 1).map(stelle) : [])], letzter: da ? malt : 1, dick: 6 });
-  const lx = x + b * (da ? mix(nr ? stelle(nr - 1) : stelle(0) - .06, stelle(nr), geht) : stelle(0) - .06), px = Math.max(64, lx - 62), s = 1.4, spitze = [lx, malt > 0 && malt < 1 ? y + h * (1 - malt) : m >= 4 ? y + h + 14 : y + h + 14];
-  if (m >= 4) figurProf(add, px - 40, 428, s, "stolz"); else { figurProf(add, px, 428, s, geht > 0 && geht < 1 ? schreitet(geht * 2 * Math.PI) : MALT); pinsel(add, hand(px, 428, s), spitze, 170); }
-  add(schrift([150, 56], "im Tank:", "", "end")); zBruch(add, [180, 56], schild === "8" ? 4 : 2, schild === "8" ? 8 : 4, { g: 36 }); add(schrift([430, 56], "er braucht:", "", "end")); zBruch(add, [462, 56], 3, 4, { g: 36 });
-}
+const wieWeit = v => strasse($("k1"), { p: Math.min(1, v / 6), im: Math.max(0, v - 6) / 8, gross: { kopf: "beim Losfahren", voll: v / 8, zaehlen: true } });
+$("benzin").oninput = () => { const v = +$("benzin").value, t = $("benzin-text"), genau = v === 6; wieWeit(v); t.classList.toggle("gut", genau);
+  t.innerHTML = genau ? br("Passt! 3 große Felder sind so viel wie 6 kleine: 3/4 = 6/8.") : v < 6 ? `${v === 1 ? "1 kleines Feld reicht" : v + " kleine Felder reichen"} nicht. Das Auto bleibt vor dem Haus stehen.` : `Mit ${v} kleinen Feldern kommt er an, aber es bleibt Benzin übrig. Such die Menge, die genau reicht.`;
+  $("benzin").setAttribute("aria-valuetext", `${v} von 8 Feldern voll`); if (genau) fertigMit($("tank-1")); };
 const spricht = (blase, t) => { blase.innerHTML = `<small>Professor Daumen:</small> ${br(t)}`; blase.hidden = false; };
-const ENDBILD = { p: 2 / 3, im: 0, rauch: 1, draussen: { x: 74 + 292 * 2 / 3 - 34, striche: teiler(16), letzter: 1 }, tafel: { voll: .5, n: 4, los: true, marken: [[.5, 2, 4, "hatte"], [.75, 3, 4, "braucht", true]] } };
-/* Er steht hinter dem Auto, damit man den Tank noch sieht */
-const amAuto = m => { const alle = bis(8).map(i => (i * 2 + 1) / 16), nr = Math.min(7, Math.floor(m)), X = 74 + 292 * 2 / 3; return { x: X - 34, striche: [...teiler(8), ...alle.slice(0, nr + 1)], letzter: m >= 8 ? 1 : Math.min(1, Math.max(.02, (m - nr) * 1.4)) }; };
-/* Denkblase: Tank mit 2/4, Tank mit 4/8. Ist in einem mehr? */
-const TANK_BLASE = { x: 176, y: -134, b: 534, h: 270, kopf: [408, 206] }, TANK_ENDE = { ...TANK_BLASE, kopf: [266, 206] };
-const zweiTanks = (g, zeichen, f) => { for (const [x, n, z] of [[230, 4, "2"], [492, 8, "4"]]) { tank(e => g.append(e), { x, y: -90, b: 164, h: 66, voll: .5, striche: teiler(n), dick: 5 }); denkBruch(g, x + 82, 44, z, n + "", 54, "#b84a00"); } denkText(g, 443, -4, zeichen, zeichen === "?" ? 104 : 84, f); };
-const mehrBenzin = g => zweiTanks(g, "?", DENKFRAGE), vierIstMehr = g => zweiTanks(g, "<", "#b84a00");
-async function szeneTank(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht neben einem Auto mit einem Tank aus Glas. In seiner Denkblase sind zwei Tanks: einer mit zwei Vierteln, einer mit vier Achteln, dazwischen ein Fragezeichen: Wo ist mehr drin? Dann denkt er: Vier Achtel sind mehr. Er malt auf seinen Tank zwischen die Striche weitere Striche, jetzt sind vier von acht Teilen voll. Er fährt los. Vor dem Haus ist der Tank leer. Er steigt aus und malt noch mehr Striche auf den leeren Tank. In der Denkblase steht wieder die Frage."></svg>';
-  const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  const fahrt = o => { strasse(svg, o); denkRaum(svg, 142, "#cdeafc"); }, nah = (m, schild) => { malen(svg, m, schild); denkRaum(svg, 142, "#cdeafc"); }, ende = { ...ENDBILD, tafel: null }, schluss = "„Dann male ich eben Sechzehntel.“";
-  if (ruhig) { fahrt(ende); denkBlase(svg, TANK_ENDE, mehrBenzin); sag(schluss); return fertig(); }
-  fahrt({ im: .5, n: 4, draussen: { x: 376, striche: teiler(4), letzter: 1, haltung: { arm: [40, 60], arm2: [-14, 4], gesicht: "verlegen" }, spitze: null } }); await warte(700); if (alt()) return;
-  await denkAblauf(svg, alt, TANK_BLASE, mehrBenzin, vierIstMehr); if (alt()) return;
-  sag("„Da fehlen nur ein paar Striche.“"); await lauf(1500, u => nah(4 * u, "4")); if (alt()) return;
-  nah(4, "8"); sag("„4/8! Jetzt reicht es.“"); await warte(1000); if (alt()) return;
-  await lauf(1300, (u, t) => { const p = 2 / 3 * (u < .75 ? u * 1.12 : .84 + .16 * (1 - (1 - (u - .75) / .25) ** 2)); fahrt({ p, im: Math.max(0, .5 - .75 * p), n: 8, ruettel: 1.5 * Math.sin(t / 45) }); }); if (alt()) return; blase.hidden = true;
-  await lauf(450, (u, t) => fahrt({ p: 2 / 3, n: 8, rauch: u, ruettel: u < .4 ? 3 * Math.sin(t / 30) * (1 - u / .4) : 0 })); if (alt()) return;
-  sag(schluss); await lauf(900, u => fahrt({ p: 2 / 3, n: 8, rauch: 1, draussen: amAuto(8 * u) })); if (alt()) return;
-  fahrt(ende); await denkBlende(denkBlase(svg, TANK_ENDE, mehrBenzin), 0, 1); await warte(1300); if (!alt()) fertig();
-}
-$("benzin").oninput(); beimZeigen["tank-1"] = einmal(filmBuehne($("tank-1"), szeneTank));
+$("benzin").oninput(); beimZeigen["tank-1"] = einmal(filmBuehne($("tank-1"), szeneFilm("brueche-vergleichen-1", FILMTEXT)));
 
 /* ---------- 2 Brüche ---------- */
 function viertel(t = null) {
@@ -309,7 +278,7 @@ let nr = 0, zuletzt = "";
 const echt = (lo, hi) => { let n, z; do { n = lo + Math.floor(Math.random() * (hi - lo + 1)); z = 1 + Math.floor(Math.random() * (n - 1)); } while (ggt(z, n) > 1); return [z, n]; };
 function ueben() {
   const [art, gefuehrt] = PLAN[nr] || [UEBEN.naechste() || wuerfel([..."EKRMVGL"]), false], svg = $("s7"), ziel = $("a-ueben"); let z, n, k, neu; nr++;
-  do { [z, n] = echt(3, art === "K" || art === "G" ? 7 : 9); if (z === 1 && art !== "G") [z, n] = [n - 1, n]; k = art === "K" ? wuerfel([4, 6, 8, 9, 10]) : art === "E" ? wuerfel([2, 3, 4, 5, 6, 7]) : 3 + Math.floor(Math.random() * 6); neu = `${art} ${z}/${n} ${k}`; } while (neu === zuletzt || VERGEBEN.includes(neu) || (art === "E" && n * k > 60)); zuletzt = neu;
+  do { [z, n] = echt(3, art === "K" || art === "G" ? 7 : 9); if (z === 1 && art !== "G") [z, n] = [n - 1, n]; k = art === "K" ? wuerfel([4, 6, 8, 9, 10]) : art === "E" ? wuerfel([2, 3, 4, 5, 6, 7]) : 3 + Math.floor(Math.random() * 6); neu = `${art} ${z}/${n} ${k}`; } while (neu === zuletzt || VERGEBEN.includes(neu) || (z === 2 && k === 2) || (art === "E" && n * k > 60)); zuletzt = neu;
   const N = n * k, Z = z * k, ding = wuerfel(DINGE); let bild, geg, liste, auftrag, zeig = () => bild(true), falsch = 0; delete ziel.dataset.nenner;
   if (art === "E") { auftrag = "Erweitern"; geg = `${z}/${n} soll ein Bruch mit dem Nenner ${N} werden.`; bild = ok => { const add = leer(svg, 240); streifen(add, { x: 20, y: 20, b: 680, n, z, k: ok ? k : 1 }); rechnung(add, [300, 182], [[z, n], "=", [ok ? Z : "?", N]], 42); };
     const F = [{ wert: z, text: `Unten nimmst du mal ${k}. Oben musst du auch mal ${k} nehmen.` }, { wert: z + N - n, text: `Du hast oben und unten ${N - n} dazugezählt. Beim Erweitern nimmst du mal.` }, { wert: z + k, text: `Du hast ${z} + ${k} gerechnet. Nimm oben mal ${k}.` }];
@@ -362,12 +331,12 @@ $("zeilen").querySelectorAll("button").forEach(b => { b.addEventListener("click"
 frag($("a-g2"), { frage: "Bis zu welchem Strich muss das Wasser stehen? Zähl von unten. Der Boden zählt nicht mit.", einheit: ". Strich", wert: 6, von: 9, sonst: "Erweitere 2/3 auf Neuntel: oben und unten mal dieselbe Zahl.", fehler: [{ wert: 8, text: "Das hat auch der Professor. Er hat dazugezählt. Du musst malnehmen." }, { wert: 2, text: "Unten nimmst du mal 3. Oben musst du auch mal 3 nehmen." }, { wert: 3, text: "3 Neuntel sind erst 1/3 von der Tonne. Sie soll zu 2/3 voll werden." }, { wert: 5, text: "Du hast 2 + 3 gerechnet. Nimm oben mal 3." }], hilfen: ["3 · 3 = 9. Oben also auch mal 3.", "2 · 3 = 6. Das Wasser muss bis zum 6. Strich stehen."], ok: "Oben und unten mal 3: 2/3 = 6/9. Also bis zum 6. Strich.", dann: () => danach("g2", 2200, s => { const u = weich(s, 200, 1500); tonne("g2", { voll: 6 * u, drittel: s > 1700 }); }) });
 
 /* ---------- 9 Die Fahrt ---------- */
-const start = (o = {}) => strasse($("h1b"), { p: 0, im: .5, n: 8, tafel: { voll: .5, n: 8, braucht: [3, 4] }, ...o }); start();
+const start = braucht => strasse($("h1b"), { im: .5, saeule: true, gross: { kopf: "im Tank", voll: .5, braucht } }); start([3, 4]);
 function heim(t) {
-  const u = weich(t, 300, 1200), p = weich(t, 1700, 2800), da = t >= 4700; if (da && profAn && $("blase-ende").hidden) spricht($("blase-ende"), "„Jetzt sind es 64 Teile. Und kein Tropfen mehr.“"); const voll = .5 + .25 * u;
-  strasse($("h1b"), { p, im: Math.max(0, voll - .75 * p), n: da ? 64 : 8, dick: da ? 1.2 : 3, ruettel: p > 0 && p < 1 ? 1.5 * Math.sin(t / 45) : 0, draussen: da && profAn ? { x: 332, striche: teiler(64), letzter: 1, spitze: [432, 300], haltung: { ...MALT, gesicht: "verlegen" } } : null, tafel: da ? { voll: 0, n: 64 } : { voll: voll, n: 8, marken: [[.75, "6", "8", "er braucht"]] } });
+  const u = weich(t, 300, 1200), p = weich(t, 1700, 2800), da = t >= 4700; if (da && profAn && $("blase-ende").hidden) spricht($("blase-ende"), "„Jetzt sind es 64 Teile. Und kein Tropfen mehr.“"); const voll = .5 + .25 * u, im = Math.max(0, voll - .75 * p);
+  strasse($("h1b"), { p, im, n: da ? 64 : 8, saeule: true, malt: da, ruettel: p > 0 && p < 1 ? 1.5 * Math.sin(t / 45) : 0, gross: da ? { kopf: "im Tank", voll: 0, n: 64 } : { kopf: "im Tank", voll: im, braucht: p > 0 ? null : [6, 8], linie: true } });
 }
-schritte($("a-h1b"), [{ frage: "Für den Weg braucht er 3/4 vom Tank. Wie viele Achtel sind das?", einheit: "Achtel", von: 8, wert: 6, sonst: "Aus Vierteln werden Achtel: Nimm oben und unten mal 2.", fehler: [{ wert: 3, text: "3 sind es bei den Vierteln. Achtel sind halb so groß, also brauchst du mehr davon." }, { wert: 7, text: "Du hast oben und unten 4 dazugezählt. Beim Erweitern nimmst du mal." }, { wert: 4, text: "4 Achtel sind schon im Tank. Gefragt ist, wie viele er für den Weg braucht." }, { wert: 2, text: "Ein Schritt nach dem anderen: Wie viele Achtel braucht er insgesamt für den Weg?" }, { wert: 24, text: "Du hast 3 · 8 gerechnet. Mal wie viel wird aus der 4 die 8?" }], hilfen: ["4 · 2 = 8. Oben also auch mal 2.", "3 · 2 = 6."], nach: () => start({ tafel: { voll: .5, n: 8, braucht: [6, 8] } }) },
+schritte($("a-h1b"), [{ frage: "Für den Weg braucht er 3/4 vom Tank. Wie viele Achtel sind das?", einheit: "Achtel", von: 8, wert: 6, sonst: "Aus Vierteln werden Achtel: Nimm oben und unten mal 2.", fehler: [{ wert: 3, text: "3 sind es bei den Vierteln. Achtel sind halb so groß, also brauchst du mehr davon." }, { wert: 7, text: "Du hast oben und unten 4 dazugezählt. Beim Erweitern nimmst du mal." }, { wert: 4, text: "4 Achtel sind schon im Tank. Gefragt ist, wie viele er für den Weg braucht." }, { wert: 2, text: "Ein Schritt nach dem anderen: Wie viele Achtel braucht er insgesamt für den Weg?" }, { wert: 24, text: "Du hast 3 · 8 gerechnet. Mal wie viel wird aus der 4 die 8?" }], hilfen: ["4 · 2 = 8. Oben also auch mal 2.", "3 · 2 = 6."], nach: () => start([6, 8]) },
   { frage: "Er braucht 6/8, im Tank sind 4/8. Wie viele Achtel muss er mindestens dazutanken?", einheit: "Achtel", von: 8, wert: 2, sonst: "Zähl von 4 Achteln weiter bis 6 Achtel.", fehler: [{ wert: 6, text: "6 Achtel braucht er insgesamt. 4 davon sind schon im Tank." }, { wert: 4, text: "4 Achtel sind schon im Tank. Mit 4 weiteren wäre er ganz voll. So viel braucht er nicht." }, { wert: 10, text: "Du hast zusammengezählt. Gefragt ist, was noch fehlt." }, { wert: .25, tol: .001, text: "1/4 vom Tank stimmt. Wie viele Achtel sind das?" }], hilfen: ["6 Achtel braucht er, 4 Achtel hat er schon.", "6 − 4 = 2."], ok: "2 Achtel fehlen. Das ist 1/4 vom Tank. Damit kommt er genau bis nach Hause.",
     dann: () => { $("ende-merke").hidden = false; danach("h1b", 5000, heim); } }]);
 starten();
