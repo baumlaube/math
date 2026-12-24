@@ -134,76 +134,48 @@ function ausgleich(svg, o, t, je = 480) {
 }
 
 /* ---------- Der Bus ----------
-   Von der Seite, aufgeschnitten. Boden bei y = 312. geld: Beträge der Sitzenden. mil: Stelle vom Millionär oder null. prof: { x, wie }, eis: Kugeln im Turm, kipp: 0 bis 1, kopf: Eis auf dem Kopf */
+   Von der Seite, aufgeschnitten. Boden bei y = 312. mil: Stelle vom Millionär oder null. */
 const BODEN = 312, SITZ = [62, 158, 254, 350], EISF = ["#7a4b2a", "#f6e2a0", "#e98aa2", "#a9d39a", "#f6e2a0"], LEUTE = [["#5a3a22", "#f0c39c", "#2f7f8f"], ["#d8b04a", "#f7d3b4", "#a8486a"], ["#2b2420", "#9a6642", "#5b8a3c"], ["#9a9a9a", "#e8b893", "#6a5aa8"]];
 const kugel = (x, y, i, r = 15) => el("circle", { cx: x, cy: y, r, fill: EISF[i % 5], stroke: "#3b2c21", "stroke-width": 2 });
-function waffel(add, x, y, n, { r = 15, kipp = 0 } = {}) { add(el("path", { d: `M${x - r * .8} ${y}h${r * 1.6}L${x} ${y + r * 2.4}Z`, fill: "#d9a254", stroke: "#3b2c21", "stroke-width": 2 })); for (let i = 0; i < n; i++) { const h = r * .5 + i * r * 1.45, w = kipp * .5 * (i / n); add(kugel(x + h * Math.sin(w), y - h * Math.cos(w), i, r)); } }
-function sitzt(add, i, eis) {
+function waffel(add, x, y, n, { r = 15 } = {}) { add(el("path", { d: `M${x - r * .8} ${y}h${r * 1.6}L${x} ${y + r * 2.4}Z`, fill: "#d9a254", stroke: "#3b2c21", "stroke-width": 2 })); for (let i = 0; i < n; i++) { const h = r * .5 + i * r * 1.45; add(kugel(x, y - h, i, r)); } }
+function sitzt(add, i) {
   const x = SITZ[i], [haar, haut, hemd] = LEUTE[i], g = el("g", { transform: `translate(${x} ${BODEN}) scale(.92)`, stroke: "#3b2c21", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" });
   g.innerHTML = `<path d="M-34-96h10v58h52v12h-62z" fill="#8a5a5a"/><path d="M-10-44H20Q26-44 26-36V-4H14V-28H-10Z" fill="#3a4a66"/><path d="M12-8h20q4 0 4 8H12z" fill="#2b2725"/><path d="M-18-40V-78Q-18-92-4-92H4Q16-92 16-78V-40Z" fill="${hemd}"/><path d="M0-76L10-54L28-58" fill="none" stroke="#3b2c21" stroke-width="12"/><path d="M0-76L10-54L28-58" fill="none" stroke="${hemd}" stroke-width="8"/><circle cx="29" cy="-58" r="5" fill="${haut}"/><circle cx="0" cy="-110" r="19" fill="${haut}"/><path d="${i % 2 ? "M-19-108Q-26-84-20-78L-10-84Q-14-104-6-118Q8-114 17-118Q12-132-2-132Q-19-130-19-108Z" : "M-19-106Q-22-131 0-132Q18-132 18-118Q4-116-8-121Q-12-112-19-106Z"}" fill="${haar}"/><circle cx="9" cy="-111" r="2" fill="#1d1a19" stroke="none"/><path d="M4-100q5 3 10 0" fill="none"/>`;
-  add(g); if (eis) waffel(add, x + 30, BODEN - 74, 1, { r: 11 });
+  add(g);
 }
-function reicher(add, x, schein) {
+function reicher(add, x) {
   const g = el("g", { transform: `translate(${x} ${BODEN})`, stroke: "#3b2c21", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" });
-  g.innerHTML = `<path d="M-13-50H13L11-4H2L0-40L-2-4H-11Z" fill="#3c3c46"/><path d="M-20 0q0-7 9-7h7v7zM-3 0q0-7 9-7h7v7z" fill="#1d1a19"/><path d="M-18-46L-15-88Q-14-98 0-98Q14-98 15-88L18-46Z" fill="#2b2b36"/><path d="M-6-97L0-78L6-97Z" fill="#fff"/><path d="M-4-93l8 5v-5l-8 5z" fill="#c22a22"/><circle cx="0" cy="-113" r="17" fill="#f0c39c"/><path d="M-22-124H20V-128H14V-152H-16V-128H-22Z" fill="#1d1a19"/><path d="M-16-105q5-6 9-1q5-4 9 1q-9 4-18 0z" fill="#6b6b6b"/><circle cx="-8" cy="-116" r="2" fill="#1d1a19" stroke="none"/>` + (schein ? "" : `<path d="M10-86L26-48" stroke-width="11"/><path d="M10-86L26-48" stroke="#2b2b36" stroke-width="8"/><path d="M20-44v-6h16v6" fill="none" stroke-width="3"/><rect x="6" y="-44" width="44" height="34" rx="4" fill="#b98a2e"/>`);
+  g.innerHTML = `<path d="M-13-50H13L11-4H2L0-40L-2-4H-11Z" fill="#3c3c46"/><path d="M-20 0q0-7 9-7h7v7zM-3 0q0-7 9-7h7v7z" fill="#1d1a19"/><path d="M-18-46L-15-88Q-14-98 0-98Q14-98 15-88L18-46Z" fill="#2b2b36"/><path d="M-6-97L0-78L6-97Z" fill="#fff"/><path d="M-4-93l8 5v-5l-8 5z" fill="#c22a22"/><circle cx="0" cy="-113" r="17" fill="#f0c39c"/><path d="M-22-124H20V-128H14V-152H-16V-128H-22Z" fill="#1d1a19"/><path d="M-16-105q5-6 9-1q5-4 9 1q-9 4-18 0z" fill="#6b6b6b"/><circle cx="-8" cy="-116" r="2" fill="#1d1a19" stroke="none"/>` + `<path d="M10-86L26-48" stroke-width="11"/><path d="M10-86L26-48" stroke="#2b2b36" stroke-width="8"/><path d="M20-44v-6h16v6" fill="none" stroke-width="3"/><rect x="6" y="-44" width="44" height="34" rx="4" fill="#b98a2e"/>`;
   add(g);
 }
 function schild(add, x, y, t, b, { rand = "#24221f", px = 31, dick = 2, tipp } = {}) { const r = add(kasten(x - b / 2, y - 21, b, 42, { fill: "#fff", stroke: rand, "stroke-width": dick, rx: 8 })), e = wort(add, [x, y + 2], t, px); e.style.fill = "#24221f"; e.style.stroke = "none"; e.style.pointerEvents = "none"; return r; }
 const GELD4 = [4, 8, 12, 16];
-function bus(svg, { mil = null, prof = null, eis = 0, kipp = 0, kopf = 0, preis = "1 Eis: 2 €", kleine = false, schein = false, H = 400, beutel = GELD4 } = {}) {
+function bus(svg, { mil = null, H = 400 } = {}) {
   const add = neuBild(svg, H); svg.classList.add("hell"); svg.setAttribute("viewBox", `0 -44 720 ${H + 44}`); // oben Himmel für die Knöpfe
   add(kasten(0, -44, 720, 444, { fill: "#cdeafc" })); add(kasten(0, 372, 720, 28, { fill: "#a9a49b" }));
   add(el("path", { d: "M8 352V84Q8 58 34 58H686Q712 58 712 84V130H700V312H712V352Q712 360 704 360H16Q8 360 8 352Z", fill: "#e9b93a", stroke: "#3b2c21", "stroke-width": 3 }));
   add(kasten(20, 74, 680, BODEN - 74, { fill: "#fbf3e2" })); for (const x of [30, 150, 270, 390, 530]) add(kasten(x, 142, x === 530 ? 140 : 100, 74, { fill: "#d9effb", stroke: "#c9b98f", "stroke-width": 3, rx: 8 }));
   add(kasten(20, BODEN, 692, 8, { fill: "#8d7a55" }));
   for (const x of [110, 610]) { add(el("circle", { cx: x, cy: 362, r: 26, fill: "#2b2725" })); add(el("circle", { cx: x, cy: 362, r: 11, fill: "#c9c5ba" })); }
-  const s = wort(add, [360, 341], preis, 34); s.style.fill = "#24221f"; s.style.stroke = "none";
-  SITZ.forEach((_, i) => sitzt(add, i, kleine)); if (mil !== null) reicher(add, mil, schein);
-  beutel.forEach((g, i) => schild(add, SITZ[i], 108, geld(g), 84)); if (mil !== null) schild(add, mil - 44, 108, MIO, 200);
-  if (schein) { add(kasten(mil - 66, BODEN - 92, 54, 28, { fill: "#a9d39a", stroke: "#3b2c21", "stroke-width": 2 })); const e = wort(add, [mil - 39, BODEN - 77], "€", 22); e.style.fill = "#24221f"; e.style.stroke = "none"; add(linie([mil - 6, BODEN - 82], [mil - 20, BODEN - 76], { stroke: "#2b2b36", "stroke-width": 8 })); }
-  if (prof) {
-    const g = add(el("g", { class: "prof-da", "stroke-linecap": "round", "stroke-linejoin": "round" })), a = e => (g.append(e), e); g.innerHTML = `<g transform="translate(${prof.x} ${BODEN}) scale(.95)">${profBild(prof.wie || "steht")}</g>`;
-    if (eis) waffel(a, prof.x - 50, BODEN - 98, eis, { kipp }); if (eis || kopf) { const k = [[-4, -157], [-20, -146], [13, -148], [-12, -168], [6, -166]]; if (kopf) k.forEach(([x, y], i) => { const u = Math.min(Math.max(kopf * 1.6 - i * .15, 0), 1), v = misch([prof.x - 40 + i * 6, BODEN - 105 - i * 22], [prof.x + x, BODEN + y], u); v[1] -= 36 * Math.sin(u * Math.PI); a(kugel(...v, i, 13)); }); }
-    if (kopf) { a(el("path", { d: `M${prof.x - 60} ${BODEN - 98}h24l-12 34z`, fill: "#d9a254", stroke: "#3b2c21", "stroke-width": 2 })); if (kopf >= 1) for (const [x, y] of [[-14, -140], [9, -139]]) a(el("path", { d: `M${prof.x + x} ${BODEN + y}q-3 14 0 18q4-3 2-18z`, fill: "#e98aa2" })); }
-  }
+  const s = wort(add, [360, 341], "1 Eis: 2 €", 34); s.style.fill = "#24221f"; s.style.stroke = "none";
+  SITZ.forEach((_, i) => sitzt(add, i)); if (mil !== null) reicher(add, mil);
+  GELD4.forEach((g, i) => schild(add, SITZ[i], 108, geld(g), 84)); if (mil !== null) schild(add, mil - 44, 108, MIO, 200);
   return add;
 }
-const PX = 472, MX = 640, HAELT = ["stolz", { arm: [60, 104] }];
-/* Denkblase: Alles Geld zusammen, gerecht verteilt. Hat dann jeder so viel? */
-const GELD_BLASE = { x: 126, y: -210, b: 580, h: 250, kopf: [474, 152] }, GELD_ENDE = { ...GELD_BLASE, kopf: [436, 140] };
-const saeule = (g, x, h, st = {}) => { g.append(kasten(x, -h - 14, 32, h, { fill: "#f2c230", stroke: "#8a6a00", "stroke-width": 4, ...st })); if (h > 60 && !st["stroke-dasharray"]) denkText(g, x + 16, -h + 12, "€", 30); };
-const gerechtVerteilt = g => { [8, 13, 18, 23, 146].forEach((h, i) => saeule(g, 194 + i * 40, h)); denkPfeil(g, [408, -76], [456, -76]); for (const i of [0, 1, 2, 3, 4]) saeule(g, 474 + i * 34, 62, { width: 28, fill: "#fff", "stroke-dasharray": "8 6" }); denkText(g, 558, -118, "?", 90, DENKFRAGE); };
-const alleReich = g => { for (const i of [0, 1, 2, 3, 4]) saeule(g, 268 + i * 66, 146); }; // sein Denkfehler: jeder hat so viel
-async function szeneBus(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; }, TEUER = "1 Eis: 50 €", ENDE = { mil: MX, prof: { x: PX, wie: ["verlegen", { arm: [60, 104] }] }, kopf: 1, preis: TEUER };
-  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Vier Leute sitzen im Bus, sie haben 4, 8, 12 und 16 Euro dabei. Ein Millionär mit einer Million Euro steigt ein. In der Denkblase von Professor Daumen wird das Geld von allen gleich verteilt, daneben steht ein Fragezeichen: Hat jeder so viel? Dann denkt er sich fünf gleich hohe, große Geldstapel. Er verlangt jetzt 50 Euro für ein Eis und baut einen hohen Eisturm. Niemand kauft. Der Turm kippt ihm auf den Kopf. In der Denkblase steht wieder die Frage."></svg>';
-  const svg = ziel.firstChild, letzt = "„50 € für ein Eis. Warum kauft denn niemand?“", zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  const bild = o => { bus(svg, o); denkRaum(svg, 220, "#cdeafc"); }, frage = () => denkBlase(svg, GELD_ENDE, gerechtVerteilt);
-  if (ruhig) { bild(ENDE); frage(); sag(letzt); return fertig(); }
-  await zeit(1100, u => bild({ mil: 780 + (MX - 780) * Math.min(u * 1.2, 1), prof: { x: PX, wie: u > .6 ? "erschrickt" : "steht" } })); if (alt()) return;
-  bild({ mil: MX, prof: { x: PX, wie: ["steht", { arm: [40, 150] }] } });
-  await denkAblauf(svg, alt, GELD_BLASE, gerechtVerteilt, alleReich); if (alt()) return;
-  bild({ mil: MX, prof: { x: PX, wie: "stolz" }, preis: TEUER }); sag("„Im Durchschnitt sind jetzt alle reich.“"); await warte(1500); if (alt()) return;
-  sag("„Dann kostet ein Eis ab jetzt 50 €.“"); for (let n = 1; n <= 5; n++) { bild({ mil: MX, prof: { x: PX, wie: HAELT }, eis: n, preis: TEUER }); await warte(260); if (alt()) return; }
-  await warte(400); if (alt()) return;
-  await zeit(700, u => bild({ mil: MX, prof: { x: PX, wie: HAELT }, eis: 5, kipp: Math.sin(u * 9) * .35 * u + u * u * .8, preis: TEUER })); if (alt()) return;
-  await zeit(600, u => bild({ ...ENDE, prof: { x: PX, wie: ["erschrickt", { arm: [60, 104] }] }, kopf: Math.max(u, .01) })); if (alt()) return;
-  bild(ENDE); sag(letzt); await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
+const MX = 640;
+/* ---------- 1 Der leere Teller ---------- */
+const TEIG = "#e3a94f", ESSER = ["Kind", "Kind", "Kind", "Prof.", "Ente"];
+/* Der Stapel links wird reihum auf fünf Teller verteilt. t < 0: noch alles auf dem Stapel */
+function stapelBild(svg, t = -1) {
+  const p = 14, H = 330, u0 = H - 86, X = i => 120 * (i + .5), Y = k => u0 - (k + 1) * p, hoch = [15, 0, 0, 0, 0, 0], extra = [], fertig = t > 300 + 15 * 170;
+  for (let k = 0; k < 15; k++) { const u = weich(t, 300 + k * 170, 420), z = k % 5 + 1; if (u <= 0) break; hoch[0]--; if (u >= 1) { hoch[z]++; continue; } const q = misch([X(0), Y(14 - k)], [X(z), Y(Math.floor(k / 5))], u); q[1] -= 40 * Math.sin(u * Math.PI); extra.push(q); }
+  tuerme(svg, { namen: ["Stapel", ...ESSER], hoch, p, H, farbe: TEIG, extra, zahlen: [fertig ? null : t < 0 ? 15 : null, ...ESSER.map(() => fertig ? 3 : "?")], mehr: ({ add, X, u, b }) => { for (let i = 1; i < 6; i++) add(el("path", { d: `M${X(i) - b / 2 - 12} ${u - 1}h${b + 24}l-14 7h${-b + 4}z`, fill: "#cfe0ee", stroke: "#24221f", "stroke-width": 2 })); } });
 }
-
-/* ---------- 1 Der Bus ---------- */
-{ const svg = $("b-bus-1"); let erledigt = false;
-  const leute = [...SITZ, MX], betrag = [...GELD4, 1e6], mal = (t = -1) => {
-    const add = bus(svg, { mil: MX, prof: { x: PX, wie: ["verlegen", { arm: [60, 104] }] }, kopf: 1, preis: "1 Eis: 50 €" });
-    leute.forEach((x, i) => {
-      const gross = i === 4; if (t >= 0) { const u = Math.max(0, Math.sin(Math.min(t / 1400, 1) * 2 * Math.PI) ** 2) * 6; const r = schild(add, gross ? MX - 44 : x, 108, geld(betrag[i]), gross ? 200 : 84, { rand: gross ? "#1d6b34" : "#8a1660", dick: 3 + u }); return r; }
-      if (!erledigt) tippbar(add(kasten(gross ? 496 : x - 44, 84, gross ? 200 : 88, BODEN - 84, { fill: "#fff", "fill-opacity": 0, rx: 8 })), `Person mit ${betrag[i]} Euro`, () => antwort(i));
-    }); };
-  let antwort = () => {};
-  folge($("a-bus-1"), [{ frage: "Wer kann 50 € für ein Eis bezahlen?", ok: "Nur der Millionär. Es sind also nicht alle reich. Die anderen haben genauso viel Geld wie vorher. Der Durchschnitt sagt nicht, wie viel jeder Einzelne hat. Wie man ihn ausrechnet, kommt gleich.",
-    hilfen: ["Schau auf die Zahl über jeder Person. Ist sie mindestens 50?", "4, 8, 12 und 16 sind kleiner als 50. Nur der Millionär hat genug. Tipp ihn an."],
-    tun: (melde, fertig) => { antwort = i => i === 4 ? (erledigt = true, fertig()) : melde(`Diese Person hat nur ${geld(betrag[i])}. Das Eis kostet 50 €.`); } }], { zeig: i => i ? spiel(svg, 1400, mal) : mal() });
-  beimZeigen["bus-1"] = einmal(filmBuehne($("bus-1"), szeneBus)); }
+const FILMTEXT = "Drei Kinder sitzen am Tisch. Sie haben 7, 5 und 3 Pfannkuchen. Professor Daumen sitzt daneben, sein Teller ist leer. Alle vier wollen gleich viel. Der Professor stapelt alles aufeinander und rechnet: 7 plus 5 plus 3 gleich 15, und 15 geteilt durch 3 gleich 5. Jedes Kind bekommt 5 Pfannkuchen. Der Professor will essen, aber sein Teller ist leer. Er gießt trotzdem Sirup darauf. Dann werden die Kinder gezählt: 1, 2, 3. Ihn hat er vergessen. 15 geteilt durch 3 ist falsch, denn auch wer 0 hat, zählt mit. Alle Pfannkuchen liegen wieder auf dem Stapel. Eine Ente kommt mit einem fünften Teller dazu. Die Frage ist noch offen.";
+stapelBild($("b-teller-1")); beimZeigen["teller-1"] = einmal(filmBuehne($("teller-1"), szeneFilm("durchschnitt-1", FILMTEXT)));
+folge($("a-teller-1"), [{ frage: "Wie viele Pfannkuchen bekommt jeder?", einheit: "Pfannkuchen", wert: 3, ok: "15 : 5 = 3. Alle fünf zählen mit, auch wer vorher einen leeren Teller hatte.",
+  fehler: [{ wert: 5, text: "Du hast durch 3 geteilt. Auch wer einen leeren Teller hat, zählt mit." }, { wert: 3.75, text: "Du hast durch 4 geteilt. Die Ente isst auch mit." }, { wert: 15, text: "15 sind alle zusammen. Verteil sie auf die fünf Teller." }],
+  sonst: "Verteil die 15 Pfannkuchen auf alle Teller, auf jeden gleich viele.", hilfen: ["Zähl die Teller: drei Kinder, der Professor und die Ente. Das sind 5.", "15 Pfannkuchen auf 5 Teller: 15 : 5 = 3."] }], { zeig: i => i ? spiel($("b-teller-1"), 3300, t => stapelBild($("b-teller-1"), t)) : stapelBild($("b-teller-1")) });
 
 /* ---------- 2 Diagramme ---------- */
 { const svg = $("b-strich"), S = ["Schoko", "Vanille", "Erdbeere"], F = ["#7a4b2a", "#f6e2a0", "#e98aa2"], A = [0, 1, 0, 2, 0, 1, 0, 0, 1, 2, 1, 0], SOLL = [6, 4, 2], da = [0, 0, 0];
@@ -477,16 +449,24 @@ window.pruefLoesung = () => soll; // für tools/pruefen.mjs
       folge($("a-erwisch"), [{ frage: "19 Kugeln wurden verkauft. Wie viele Kugeln kauft ein Kunde wirklich im Durchschnitt?", einheit: "Kugeln", wert: 1.9, ok: "5 + 3 + 2 = 10 Kunden, also 19 : 10 = 1,9 Kugeln. Das sind ungefähr 2 Kugeln für jeden, nicht 6.", fehler: [{ wert: 6.33, tol: .4, text: "So hat der Professor gerechnet, durch 3. Wie viele Kunden sind es?" }, { wert: 2, text: "Gerundet stimmt das. Schreib das genaue Ergebnis mit Komma." }, { wert: 10, text: "10 Kunden sind es. Teile jetzt die 19 Kugeln durch 10." }, { wert: 2.33, tol: .05, text: "Du hast (1 + 2 + 4) : 3 gerechnet. Die Zahlen kommen aber verschieden oft vor." }], sonst: "Teile die 19 Kugeln durch die Anzahl der Kunden.", hilfen: ["Kunden: 5 + 3 + 2 = 10.", "19 : 10 = 1,9."] }], { zeig: j => j && spiel(svg, 2400, t => mal(1, t)) }); inSicht($("a-erwisch")); };
     li.append(b); $("zeilen").append(li); }); }
 
-/* Schluss: Ein Eis kostet wieder 2 €, alle haben eines. Der Millionär hat nur einen großen Schein. */
+/* Schluss: Alle fünf am Tisch, jeder hat 3 Pfannkuchen. */
+const ENTE = `<g stroke="#3b2c21" stroke-width="2" stroke-linejoin="round"><path d="M-34-30Q-44-52-24-44Q-6-34 6-46Q30-46 34-22Q34 4 0 4Q-32 4-34-30Z" fill="#f4c62e"/><circle cx="14" cy="-60" r="20" fill="#f4c62e"/><path d="M-6-62l-20 5l20 7z" fill="#e8792b"/><circle cx="6" cy="-65" r="2.6" fill="#1d1a19" stroke="none"/><path d="M-10-24q14 12 28-2" fill="none"/></g>`;
 let endeLauf = 0;
-async function szeneEis() {
+async function szeneTisch() {
   const ziel = $("szene-ende"), blase = $("blase-ende"), lauf = ++endeLauf, alt = () => lauf !== endeLauf || !ziel.offsetHeight; blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Im Bus kostet ein Eis wieder 2 Euro. Alle vier Leute essen ein Eis. Der Millionär hält dem Professor einen Schein über eine Million Euro hin. Der Professor kann nicht herausgeben."></svg>';
-  const svg = ziel.firstChild, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; };
-  if (!ruhig) { bus(svg, { mil: MX, kleine: true, beutel: [2, 6, 10, 14], prof: { x: PX, wie: "stolz" } }); sag("„2 € kann hier jeder bezahlen.“"); await warte(2600); if (alt()) return; }
-  bus(svg, { mil: MX, kleine: true, beutel: [2, 6, 10, 14], schein: true, prof: { x: PX, wie: "verlegen" } }); sag("„Auf eine Million kann ich nicht herausgeben.“");
+  ziel.innerHTML = '<svg role="img" aria-label="Drei Kinder, Professor Daumen und die Ente sitzen am Tisch. Vor jedem liegen 3 Pfannkuchen."></svg>';
+  const svg = ziel.firstChild, X = [80, 210, 340, 500, 642], bild = (t, wie) => {
+    const add = neuBild(svg, 360); svg.classList.add("hell"); add(kasten(0, 0, 720, 360, { fill: "#fbf3e2" }));
+    [0, 1, 2].forEach(i => { const g = el("g", { transform: `translate(${X[i] - 1.25 * SITZ[i]} -98) scale(1.25)` }); sitzt(e => g.append(e), i); add(g); });
+    const g = add(el("g", { class: "prof-da", "stroke-linecap": "round", "stroke-linejoin": "round" })); g.innerHTML = `<g transform="translate(${X[3]} 306) scale(1.25)">${profBild(wie)}</g>`;
+    add(el("g", { transform: `translate(${X[4]} 242) scale(1.2)` })).innerHTML = ENTE;
+    add(kasten(0, 242, 720, 118, { fill: "#d6e4ef" })); add(linie([0, 242], [720, 242], { stroke: "#3b2c21", "stroke-width": 3 }));
+    X.forEach((x, i) => { add(el("ellipse", { cx: x, cy: 306, rx: 56, ry: 11, fill: "#fff", stroke: "#3b2c21", "stroke-width": 2 })); for (let k = 0; k < 3; k++) if (t > 200 + (k * 5 + i) * 90) add(kasten(x - 40, 288 - k * 15, 80, 14, { fill: TEIG, stroke: GOLDRAND, "stroke-width": 2, rx: 6 })); if (t > 1700) wort(add, [x, 338], "3", 36); });
+  };
+  if (!ruhig) { await spiel(svg, 1900, t => bild(t, "steht")); if (alt()) return; }
+  bild(1e6, "stolz"); blase.textContent = "Professor Daumen: „Mit Pfannkuchen schmeckt der Sirup gleich viel besser.“"; blase.hidden = false;
 }
-beimZeigen.ende = szeneEis;
+beimZeigen.ende = szeneTisch;
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
 nachAntwort("a-null", { gesicht: "verlegen", satz: "„Am Dienstag habe ich alle Becher selbst gegessen.“" });
 nachHilfe("a-noten", { seite: "links" });
