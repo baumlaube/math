@@ -335,7 +335,7 @@ const BILDCHEN = { Quadrat: [[0, 0], [1, 0], [1, -1], [0, -1]], Rechteck: RECHT(
     { kopf: "Schritt 3 von 3", bild: () => bild({ h: "5,2 cm", f: "15,6 cm²" }), frage: "Wie groß ist die Fläche vom ganzen Sechseck?", einheit: "cm²", wert: 93.6, tol: .3, ok: "Sechs gleiche Dreiecke: 6 · 15,6 = 93,6 cm². Weil die Höhe gerundet ist, sind es ungefähr 93,6 cm².", fehler: [{ wert: 15.6, text: "Das ist erst ein Dreieck. Wie viele sind es im Sechseck?" }, { wert: 78, text: "Du hast mal 5 gerechnet. Das orange Dreieck zählt auch mit." }, { wert: 36, text: "36 cm ist der Rand, 6 mal 6 cm. Gefragt ist die Fläche." }], sonst: "Das Sechseck besteht aus sechs gleichen Dreiecken.", hilfen: ["Zähl die Dreiecke: Es sind sechs.", "6 · 15,6 = 93,6."], dann: () => bewegung(svg, 2300, t => bild({ h: "5,2 cm", f: "15,6 cm²", alle: 1 + Math.floor(Math.min(t, 1900) / 360) })) }]); }
 
 /* Der Zusatz lässt sich überspringen und zählt dann als erledigt */
-$("x1-weg").onclick = () => { fertigMit($("sechseck-1")); zeige(seiten.indexOf($("ueben"))); };
+$("x1-weg").onclick = () => { fertigMit($("sechseck-1")); zeige(seiten.indexOf($("sechseck-1")) + 1); };
 
 /* ---------- 7 Üben ---------- */
 const WUERFEL = (von, bis, st = 1) => von + st * Math.floor(Math.random() * ((bis - von) / st + 1)), UD = [0, 15, 90, 160, 180, 200, 270, 335], ECKEN4 = ["A", "B", "C", "D"];
