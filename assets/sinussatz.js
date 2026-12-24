@@ -134,7 +134,7 @@ const T0 = "#24221f";
 const setz = (add, innen, x, y, s, w = 0, spiegel = 1) => { const g = add(el("g", { transform: `translate(${x} ${y}) rotate(${w}) scale(${s * spiegel} ${s})`, "stroke-linecap": "round", "stroke-linejoin": "round" })); g.innerHTML = innen; return g; };
 const pfosten = (add, p) => { add(el("circle", { cx: p[0], cy: p[1], r: 11, fill: "#7a4b2a", stroke: "#fff", "stroke-width": 3 })); };
 const maul = (() => {
-  const RAND = "#3b2c21", D = T0, LILA = "#8a1660", ROT = "#c22a22", LANG = Math.sqrt(34), TH = 218;
+  const RAND = "#3b2c21", D = T0, LILA = "#8a1660", ROT = "#c22a22", LANG = Math.sqrt(34);
   const gruppe = (attr, ...t) => { const g = el("g", attr); g.append(...t); return g; }, flaeche = (d, fill, a = {}) => el("path", { d, fill, ...a }), zug = (d, st = RAND, w = 2, a = {}) => el("path", { d, fill: "none", stroke: st, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...a });
   const kasten = (x, y, b, h, fill, a = {}) => el("rect", { x, y, width: b, height: h, fill, ...a }), schrift2 = (x, y, t, gr = 16, f = D) => { const e = el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central" }, t); e.style.cssText = `font-size:${gr}px;font-weight:700;fill:${f};stroke:none`; return e; };
 { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, br = d => s(d, "#8f8779", 2.6), a = x => `<ellipse cx="${x}" cy="-116.5" rx="4.3" ry="5" fill="#fff" stroke="${R}" stroke-width="1.1"/>`; PROFFIGUR.GESICHT.augenhoch = a(-9.8) + a(3.8) + `<circle cx="-9.6" cy="-119.4" r="2"/><circle cx="4" cy="-119.4" r="2"/>` + br("M-13.6-124.6q3-2 6-.8M.6-125.2q4-2.4 7.2.4") + s("M-6-98H1.6", R, 1.7); }
@@ -145,9 +145,6 @@ function professor({ x, y, gr = 160, haltung = "steht", gesicht, greift, greift2
   const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m}) rotate(${dreh} ${um[0]} ${um[1]})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(o); return g;
 }
 const gebueckt = ({ beuge = 70, nick = 0, ...p }) => professor({ ...p, dreh: -beuge, um: [0, -46], mehr: { bein1: [beuge + 12, beuge - 10, beuge], bein2: [beuge - 12, beuge - 2, beuge], hals: `rotate(${beuge - 14 - nick} 0 -92)`, ...(p.mehr || {}) } });
-const pfeil = (d, ende, winkel, farbe = GELB, w = 4) => gruppe({}, zug(d, farbe, w), flaeche("M0 0L-11-7.5V7.5Z", farbe, { transform: `translate(${ende}) rotate(${winkel}) translate(6 0) scale(${w / 4})`, stroke: farbe, "stroke-width": 1, "stroke-linejoin": "round" }));
-const kreisend = (cx, cy, r, von, bis) => { const P = w => [cx + r * Math.sin(w * Math.PI / 180), cy - r * Math.cos(w * Math.PI / 180)].map(v => v.toFixed(1)).join(" "); return `M${P(von)}A${r} ${r} 0 ${Math.abs(bis - von) > 180 ? 1 : 0} ${bis > von ? 1 : 0} ${P(bis)}`; };
-const kreispfeil = (cx, cy, r, von, bis, farbe = LILA, w = 4) => { const a = bis * Math.PI / 180; return pfeil(kreisend(cx, cy, r, von, bis - Math.sign(bis - von) * 4), [cx + r * Math.sin(a), cy - r * Math.cos(a)], bis > von ? bis : bis + 180, farbe, w); };
 function badeente({ x, y, m = 1, spiegel = false, blick = [-.4, 0], lid = .35, dreh = 0, spur = false }) {
   const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m}) rotate(${dreh})`, stroke: "#6b4a08", "stroke-width": 1.8, "stroke-linejoin": "round", "stroke-linecap": "round" });
   g.append(flaeche("M-24-14Q-28 5-8 6H12Q30 4 30-24Q20-14 8-18Q-8-24-24-14Z", "#f7c600"), flaeche("M-2-10Q10-16 19-10Q14 0 4-1Q-2-3-2-10Z", "#e8ae00"), el("circle", { cx: -13, cy: -29, r: 15.5, fill: "#f7c600" }), zug("M-14-44q-3-7 3-9M-11-44q3-5 8-4", "#6b4a08", 2));
@@ -188,22 +185,13 @@ const holzstab = (A, B, text, d = 9, ab = [0, 0]) => gruppe({}, linie(A, B, { st
 /* Zahnbürste, x, y = wo die Hand greift, w: Drehung, Borsten nach links. */
 const zahnbuerste = (x, y, w = 0, m = 1) => gruppe({ transform: `translate(${x} ${y}) rotate(${w}) scale(${m})` }, zug("M0 16V-34", "#1259a8", 6), kasten(-4, -58, 8, 26, "#1259a8", { rx: 3 }), flaeche("M-4-57H-15V-34H-4Z", "#fff", { stroke: "#24221f", "stroke-width": 1.6 }), zug("M-4-49H-14M-4-42H-14", "#8fc7e8", 1.6));
 const schaum = (...p) => gruppe({}, ...p.map(([x, y, r]) => el("circle", { cx: x, cy: y, r, fill: "#fff", stroke: "#8fb9cf", "stroke-width": 1.5 })), ...p.map(([x, y, r]) => el("circle", { cx: x - r * .3, cy: y - r * .3, r: r * .25, fill: "#d3ecf7" })));
-/* Säge, Blatt nach links */
-const saege = (x, y, w = 0, m = 1) => gruppe({ transform: `translate(${x} ${y}) rotate(${w}) scale(${m})` }, flaeche("M0-8L-56-2V3L-50 7L-44 3L-38 7L-32 4L-26 8L-20 5L-14 9L-8 6L0 10Z", "#c9d2da", { stroke: "#24221f", "stroke-width": 1.6, "stroke-linejoin": "round" }), flaeche("M-2-11H12Q20-10 20 2Q18 13 8 13H-2Z", "#a86b32", { stroke: "#24221f", "stroke-width": 1.8 }), el("ellipse", { cx: 9, cy: 1, rx: 4.5, ry: 5.5, fill: "#fff" }));
 
 /* ---- Wahre Größe: Der Kopf vom Professor ist mit Haaren rund 3 dm breit. Man sieht ihn nur bis zum Gürtel, der Rest ist hinter der Theke.
    kopf: [x, y] Mitte vom Kopf, u: Punkte je dm wie beim Nilpferd, beuge: so weit lehnt er sich nach rechts ins Maul ---- */
 function zahnarzt({ kopf, u, beuge = 40, ...p }) { const gr = 7 * u, m = gr / 160, r = beuge * Math.PI / 180, hx = kopf[0] - 74 * m * Math.sin(r), hy = kopf[1] + 74 * m * Math.cos(r); return gebueckt({ x: hx, y: hy + 46 * m, gr, beuge, spiegel: true, ...p }); }
 const theke6 = (y, h = 260 - y) => gruppe({}, kasten(-4, y, 398, h + 4, "#f4f8fa", { stroke: "#5d7685", "stroke-width": 2.5 }), kasten(-4, y, 398, 7, "#b8cfd8", { stroke: "#5d7685", "stroke-width": 1.5 }));
-/* Wo der Oberkiefer bei 90° war: blasser gestrichelter Umriss. nurWinkel: nur die alte Kante */
-function altmaul({ x, y, u, nurWinkel = false }) {
-  const m = u / 30, P = maulpunkte({ x, y, u, w: 90 }), g = gruppe({});
-  if (!nurWinkel) g.append(el("path", { d: "M2 1H-86Q-108-4-108-28Q-106-56-76-58Q-54-58-44-44Q-26-62 4-60", fill: "#9d90ae", "fill-opacity": .18, stroke: "#3a3046", "stroke-width": 2, "stroke-dasharray": "6 5", opacity: .75, transform: `translate(${x} ${y}) scale(${m}) rotate(${90 - KIEFER})` }));
-  g.append(zug(`M${P.K}L${P.O}`, "#fff", 6, { opacity: .7 }), zug(`M${P.K}L${P.O}`, "#24221f", 3.4, { "stroke-dasharray": "7 6", opacity: .8 })); return g;
-}
 const gradschild = (x, y, t = "90°") => gruppe({}, kasten(x - 21, y - 12, 42, 24, "#fff", { rx: 5, stroke: "#c22a22", "stroke-width": 2 }), schrift2(x, y + .5, t, 17, "#c22a22"));
-  function denkblase({ x, y, b, h, kopf, op = 1 }, ...t) { const g = gruppe({ opacity: op }); gedankenblase(e => g.append(gruppe({ transform: "scale(.5)" }, e)), { x: 2 * x, y: 2 * y, b: 2 * b, h: 2 * h, kopf: kopf.map(v => 2 * v) }); g.append(...t); return g; }
-  const mix = (a, b, u) => a + (b - a) * u, mix2 = (p, q, u) => [mix(p[0], q[0], u), mix(p[1], q[1], u)], entlang = (A, B, l) => mix2(A, B, l / Math.hypot(B[0] - A[0], B[1] - A[1])), blass = (op, ...t) => gruppe({ opacity: op }, ...t);
+  const mix = (a, b, u) => a + (b - a) * u, mix2 = (p, q, u) => [mix(p[0], q[0], u), mix(p[1], q[1], u)], entlang = (A, B, l) => mix2(A, B, l / Math.hypot(B[0] - A[0], B[1] - A[1]));
   /* Punkt in der Mitte vom Maul, q dm vom Maulwinkel */
   const innen = (N, q) => { const r = (N.w / 2 - KIEFER) * Math.PI / 180; return [N.x - q * N.u * Math.cos(r), N.y - q * N.u * Math.sin(r)]; };
   const schildchen = (x, y, t = "5,8 dm") => gruppe({}, kasten(x - 34, y - 12, 68, 24, "#fff7e6", { rx: 5, stroke: "#5c3a18", "stroke-width": 2 }), schrift2(x, y + .5, t, 17));
@@ -212,43 +200,8 @@ const gradschild = (x, y, t = "90°") => gruppe({}, kasten(x - 21, y - 12, 42, 2
   const arzt = o => { const g = zahnarzt(o); g.classList.add("prof-da"); return g; }, lager = {};
   /* hoch: Höhe vom Bild in Punkten der 720er-Breite */
   function buehne(svg, hoch = 552) { svg.setAttribute("viewBox", `0 0 720 ${hoch}`); const g = gruppe({ transform: `scale(${720 / 390})` }), add = e => (g.append(e), e); svg.replaceChildren(g); add(svg.wand ||= praxis()); return add; }
-  const M0 = { x: 292, y: 120, u: 26, w: 90 }, IN = { x: 284, y: 132, u: 30, w: 90 };
-  const tafel = (o1, o2) => { const p = maulpunkte({ x: 134, y: 48, u: 12, w: 90 }), W = (A, B) => linie(A, B, { stroke: "#fff", "stroke-width": 3.5 }); return gruppe({ opacity: o1 }, kasten(8, 5, 190, 76, "#2c5446", { rx: 5, stroke: "#8a5a32", "stroke-width": 6 }), W(p.K, p.U), W(p.K, p.O), linie(p.U, p.O, { stroke: "#ffd84a", "stroke-width": 4 }), zug("M120.4 54.3A15 15 0 0 1 127.7 34.4", "#ff8f80", 3), el("circle", { cx: 126.4, cy: 45.6, r: 2.2, fill: "#ff8f80" }), schrift2(161, 50, "90°", 18, "#ff8f80"), gruppe({ opacity: o2 }, schrift2(62, 32, "5,8 dm", 18, "#ffd84a"))); };
   return {
     LANG,
-    frage(svg, op1, op2) { // Ein Stab soll das Maul offen halten. Wie lang?
-      const add = buehne(svg); add(nilpferd({ ...M0, blick: [-.8, .4] })); add(blass(op1, mauldreieck(M0))); add(endchen(M0)); add(arzt({ kopf: [76, 146], u: 26, beuge: 0, gesicht: "augenhoch", greift: [122, 170] })); add(zahnbuerste(123, 166, 12, 1)); add(theke6(TH, 90)); if (!op2) return;
-      const v = el("svg", { x: 34, y: 8, width: 170, height: 84, viewBox: "0 0 170 84", style: "clip-path:ellipse(82px 46px at 78px 42px)" }), N = { x: 100, y: 48, u: 13, w: 90 }, p = maulpunkte(N); v.append(nilpferd({ ...N, blick: [-.8, .4] }), linie(p.U, p.O, { stroke: "#fff", "stroke-width": 8 }), linie(p.U, p.O, { stroke: LILA, "stroke-width": 5, "stroke-dasharray": "7 5" }), schrift2(30, 26, "? dm", 18, LILA));
-      add(denkblase({ x: 14, y: 0, b: 206, h: 98, kopf: [92, 106], op: op2 }, v));
-    },
-    saegen(svg, t) { // Er zeichnet einen rechten Winkel hinein und sägt 5,8 dm
-      const add = buehne(svg), w = weich(t, 150, 350), z = t > 1300 && t < 2350 ? Math.sin(t / 55) * 12 : 0, ab = weich(t, 2350, 300); add(nilpferd({ ...M0, blick: [-.9, .6], lid: .2 })); add(mauldreieck(M0)); add(blass(w, mauldreieck({ ...M0, winkel: "rechts" }), gradschild(M0.x + 24, M0.y + 14))); add(endchen(M0)); if (t > 600) add(tafel(weich(t, 600, 250), weich(t, 950, 250)));
-      add(arzt({ kopf: [66, 144], u: 26, beuge: 0, greift: [118, 190 + z], gesicht: t > 2350 ? "stolz" : "freundlich" })); add(theke6(TH, 90)); add(holzstab([10, 212], [10 + LANG * 26, 212])); if (ab < 1) add(blass(1 - ab, holzstab([10 + LANG * 26 + 3 + 14 * ab, 212 + 26 * ab], [196 + 14 * ab, 212 + 34 * ab]))); if (t < 2400) add(saege(10 + LANG * 26 - 36, 192 + z, 82, .9)); add(holzstab([10, 212], [114, 212]));
-    },
-    passt(svg, t) { // Der Stab klickt ein, er steckt den Kopf hinein
-      const add = buehne(svg), p = maulpunkte(IN), k = innen(IN, 1.6), e = weich(t, 0, 320), v = [-46 * (1 - e), 12 * (1 - e)], w = weich(t, 550, 450), K = mix2([k[0] - 105, k[1] + 6], k, w), r = t > 320 && t < 520 ? Math.sin(t / 14) * 1.6 : 0, H = mix2([K[0] + 40, K[1] + 50], [k[0] + 14, k[1] + 55], w);
-      add(nilpferd({ ...IN, blick: [-.6, .8] }, arzt({ kopf: K, u: 30, beuge: mix(8, 40, w), gesicht: "stolz", greift: H }), zahnbuerste(H[0] + 2, H[1], 62, .75), holzstab([p.U[0] + v[0] + r, p.U[1] + v[1]], [p.O[0] + v[0] + r, p.O[1] + v[1]], null, 10))); add(mauldreieck({ ...IN, winkel: "rechts", zahlen: false })); add(gradschild(IN.x + 30, IN.y + 18)); add(endchen(IN)); add(theke6(TH, 90)); add(schildchen((p.U[0] + p.O[0]) / 2 - 42 + v[0], (p.U[1] + p.O[1]) / 2 - 24 + v[1]));
-    },
-    putzt(svg, t) { // Dem Nilpferd gefällt es, das Maul geht weiter auf. Der Unterkiefer liegt still
-      const add = buehne(svg), auf = weich(t, 550, 1300), N = { ...IN, w: 90 + 17 * auf }, p = maulpunkte(N), k = innen(IN, 1.6), b = Math.sin(t / 60) * 6, s = weich(t, 150, 900);
-      add(nilpferd({ ...N, froh: t > 350, blick: [-.6, .8] }, arzt({ kopf: k, u: 30, greift: [k[0] + 14 + b, k[1] + 55 - b * .5], gesicht: "freundlich" }), zahnbuerste(k[0] + 16 + b, k[1] + 55 - b * .5, 62, .75), holzstab(p.U, entlang(p.U, p.O, LANG * 30), null, 10), schaum(...[[54, 38, 7], [42, 46, 8], [62, 48, 6], [30, 34, 5]].map(([x, y, r]) => [k[0] + x + b * .3, k[1] + y, r * s + .1])))); add(altmaul(IN)); add(endchen(IN)); add(theke6(TH, 90)); if (auf > .05) add(blass(Math.min(1, auf * 3), kreispfeil(IN.x, IN.y, 121, -44, mix(-36, -2, auf), ROT, 5)));
-    },
-    faellt(svg, t) { // Der Stab fällt draußen herunter, er schaut ihm nach
-      const add = buehne(svg), N = { x: 338, y: 146, u: 48, w: 120 }, k = innen(N, 2.3), f = Math.max(0, t - 250) / 750, y = 330 * f * f - 60, z = 2.5 * Math.sin(t / 130); add(nilpferd({ ...N, froh: true }, altmaul({ ...N, nurWinkel: true }), arzt({ kopf: k, u: 48, gesicht: t > 620 ? "fragend" : "stolz", greift: [k[0] - 100, k[1] + 14 + (t > 900 ? z : 0)] }), zahnbuerste(k[0] - 101, k[1] + 12 + (t > 900 ? z : 0), -14, 1.15)));
-      if (f < 1.3) { const g = gruppe({ transform: `rotate(${mix(16, -6, Math.min(f, 1))} 40 ${y})` }, holzstab([24, y - 74], [56, y + 74], null, 13), schildchen(42, y - 20)); add(g); } add(theke6(236, 70)); const r = Math.max(0, Math.min(1, (t - 1050) / 300)); if (r > 0 && r < 1) add(zug("M22 228l-10-13M44 226V210M66 228l10-13", D, 3, { opacity: 1 - r }));
-    },
-    zu(svg, t) { // Das Maul geht sanft zu, die Bürste winkt
-      const add = buehne(svg), w = mix(78, 24, weich(t, 0, 550)), N = { x: 284, y: 128, u: 34, w }, z = t > 350 ? Math.sin((t - 350) / 75) : 0, H = [84 + 11 * z, 84 - 2 * Math.abs(z)]; add(nilpferd({ ...N, froh: true }, arzt({ kopf: [226, 136], u: 34, beuge: 62, greift2: H, greift: [104, 206] }))); add(zahnbuerste(H[0], H[1] - 4, -8 + 14 * z, 1)); if (t > 500) for (const d of ["M50 44q-8 10-4 22", "M38 42q-9 14-3 28", "M118 40q8 10 4 22", "M130 38q9 14 3 28"]) add(zug(d, D, 3));
-      add(badeente({ x: 236, y: 76 - 34 * (w - 24) / 54, m: .74, blick: [-.9, .8], lid: .15 })); add(theke6(TH, 90)); add(holzstab([190, 236], [190 + LANG * 34, 236], null, 9));
-    },
-    schaumig(svg, t) { // Es geht wieder auf: der Kopf voller Schaum
-      const add = buehne(svg), N = { x: 318, y: 160, u: 40, w: mix(62, 120, weich(t, 0, 450)) }, k = innen({ ...N, w: 120 }, 2.5), [X, Y] = k, q = 1 + .03 * Math.sin(t / 110);
-      add(nilpferd({ ...N, froh: true }, arzt({ kopf: k, u: 40, beuge: 34, gesicht: "schaum" }), schaum(...[[-44, -20, 16], [-50, 6, 15], [-42, 30, 13], [44, -22, 14], [-28, -42, 19], [30, -40, 17], [0, -50, 21], [-22, 46, 11], [2, 50, 12], [22, 44, 9], [66, 40, 12], [86, 50, 9], [58, 56, 8]].map(([a, c, r]) => [X + a, Y + c, r * q])))); add(badeente({ x: X, y: Y - 62 - 2 * Math.sin(t / 110), m: .74, blick: [.5, .9], lid: .3 })); add(theke6(234, 70));
-    },
-    schluss(svg, op = 1) { // Der Stab ist zu kurz. Wie lang muss er sein?
-      const add = buehne(svg), N = { x: 262, y: 128, u: 34, w: 120 }, p = maulpunkte(N), E = entlang(p.U, p.O, LANG * 34), n = [-.63 * 36, -.77 * 36], v = (A, q = 1) => [A[0] + n[0] * q, A[1] + n[1] * q]; add(nilpferd({ ...N, blick: [-.8, .5] }, altmaul({ ...N, nurWinkel: true }))); add(mauldreieck({ ...N, winkel: "bogen" })); add(linie(p.U, p.O, { stroke: "#fff", "stroke-width": 7 })); add(linie(E, p.O, { stroke: LILA, "stroke-width": 5, "stroke-dasharray": "6 6" })); add(endchen(N, { x: 366, y: 50 })); add(theke6(TH + 8, 90)); add(holzstab(p.U, E, "5,8 dm", 10, [0, 4]));
-      const g = blass(op, linie(v(p.U), v(p.O), { stroke: LILA, "stroke-width": 4, "stroke-dasharray": "3 7" }), schrift2(104, 50, "? dm", 36, LILA)); for (const A of [p.U, p.O]) g.append(linie(v(A, .75), v(A, 1.25), { stroke: LILA, "stroke-width": 4 })); add(g);
-    },
     /* Selbst probieren: Der Stab beginnt an der unteren Spitze und zeigt zur oberen */
     probe(svg, w) {
       const add = buehne(svg, 430), N = { x: 252, y: 140, u: 30, w }, p = maulpunkte(N), a = p.a, E = entlang(p.U, p.O, LANG * 30); add(nilpferd({ ...N, blick: [-.8, .5] })); add(endchen(N, { x: 352, y: 72 })); add(theke6(214, 30)); add(mauldreieck({ ...N, winkel: w === 90 ? "rechts" : "bogen" })); if (a > LANG + .02) { add(linie(E, p.O, { stroke: "#fff", "stroke-width": 7 })); add(linie(E, p.O, { stroke: FEST.rot, "stroke-width": 4.5, "stroke-dasharray": "2 6" })); } add(holzstab(p.U, E, null, 9)); add(schildchen((p.U[0] + E[0]) / 2 - 44, (p.U[1] + E[1]) / 2 - 20)); add(gradschild(N.x + 32, N.y + 18, w + "°"));
@@ -263,14 +216,9 @@ const gradschild = (x, y, t = "90°") => gruppe({}, kasten(x - 21, y - 12, 42, 2
     }
   };
 })();
-async function szeneStab(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf; blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen zeichnet in das offene Maul eines Nilpferds einen rechten Winkel ein und sägt einen 5,8 Dezimeter langen Stab. Der Stab passt. Beim Putzen geht das Maul weiter auf, und der Stab fällt heraus. Am Ende ist sein Kopf voller Schaum. Das Schlussbild zeigt: Der Stab ist zu kurz, die gesuchte Länge hat ein Fragezeichen."></svg>'; const svg = ziel.firstChild;
-  if (ruhig) { maul.schluss(svg); return fertig(); }
-  const lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const v = Math.min(Math.max(t - t0, 0), ms); f(v); v < ms && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  for (const [ms, f] of [[3000, t => maul.frage(svg, weich(t, 200, 300), weich(t, 700, 250))], [2800, t => maul.saegen(svg, t)], [1700, t => maul.passt(svg, t)], [2200, t => maul.putzt(svg, t)], [2600, t => maul.faellt(svg, t)], [1300, t => maul.zu(svg, t)], [1500, t => maul.schaumig(svg, t)], [1700, t => maul.schluss(svg, weich(t, 150, 250))]]) { await lauf(ms, f); if (alt()) return; }
-  fertig(); inSicht($("zwischen"));
-}
+/* Lässt sich der 3D-Film nicht abspielen, steht sein Schlussbild da */
+const FILMTEXT = "Professor Daumen zeichnet in das offene Maul eines Nilpferds einen rechten Winkel ein und sägt einen 5,8 Dezimeter langen Stab. Der Stab passt. Beim Putzen geht das Maul weiter auf, und der Stab fällt heraus. Das Maul geht sanft zu, die Zahnbürste winkt noch heraus. Danach ist sein Kopf voller Schaum. Das Schlussbild zeigt: Der Stab ist zu kurz, die gesuchte Länge hat ein Fragezeichen.";
+function schlussbild(ziel, blase, fertig = () => {}) { filmLauf++; blase.hidden = true; ziel.innerHTML = `<img class="film3d" src="../assets/filme/sinussatz-1-ende.jpg" width="780" height="520" alt="${FILMTEXT}">`; fertig(); }
 $("ecke").oninput = () => {
   const w = +$("ecke").value, t = $("ecke-text"), ja = w === 90; maul.probe($("b1"), w);
   $("ecke").setAttribute("aria-valuetext", w + " Grad"); t.classList.toggle("gut", ja);
@@ -278,7 +226,7 @@ $("ecke").oninput = () => {
 };
 $("ecke").onchange = () => { if (+$("ecke").value === 90) fertigMit($("stab-1")); };
 $("ecke").oninput();
-beimZeigen["stab-1"] = einmal(filmBuehne($("stab-1"), szeneStab));
+beimZeigen["stab-1"] = einmal(filmBuehne($("stab-1"), szeneFilm("sinussatz-1", FILMTEXT, schlussbild)));
 
 /* Ein rechter Winkel aus Pappe wird an jede Ecke gelegt. Er passt nirgends. */
 const D2 = loes({ c: 10 }, { a: 50, b: 60 }), b2 = t => {
@@ -638,7 +586,7 @@ async function szeneHeil() {
   const bl = $("blase-ende"), svg = $("x1"), nr = ++filmLauf, alt = () => nr !== filmLauf; $("ende-merke").hidden = false;
   svg.setAttribute("aria-label", "Der neue Stab ist 7 Dezimeter lang und reicht von Spitze zu Spitze. Er hält das Maul offen. Professor Daumen putzt dem Nilpferd die Zähne, das Entchen schaut zu."); svg.closest(".rahmen").classList.add("klebt");
   if (!ruhig) { await warte(1900); if (alt()) return; const t0 = performance.now(); await new Promise(g => (function s(t) { const v = Math.min(Math.max(t - t0, 0), 4400); maul.heil(svg, v, profAn); v < 4400 && !alt() ? requestAnimationFrame(s) : g(); })(t0)); if (alt()) return; }
-  maul.heil(svg, 4400, profAn); if (!profAn) return; bl.textContent = "„Heute geht das Maul 7 dm weit auf. Wie bestellt.“"; bl.hidden = false;
+  maul.heil(svg, 4400, profAn); if (!profAn) return; bl.textContent = "„7 dm. Wie bestellt.“"; bl.hidden = false;
   const rahmen = svg.closest(".rahmen"); if (ruhig || rahmen.querySelector(".ecke")) return; const e = document.createElement("div"); e.className = "ecke"; e.innerHTML = `<button type="button" class="rund" aria-label="Noch mal ansehen" title="Noch mal ansehen">${symbol("arrow-clockwise")}</button>`; e.firstChild.onclick = () => { bl.hidden = true; maulFrage("a = 7 dm"); szeneHeil(); }; rahmen.append(e);
 }
 zweiSchritte("a-ende", { frage: "Die gesuchte Länge heißt a. Rechne zuerst a² aus.", einheit: "dm²", wert: 49, ok: "a² = 3² + 5² − 2 · 3 · 5 · cos 120° = 34 − 30 · (−0,5) = 34 + 15 = 49.",
