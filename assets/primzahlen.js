@@ -2,7 +2,7 @@
 /* Lektion Teiler und Primzahlen. Gerüst in kurs.js, Grundformen in figuren.js, Professor in professor.js, Bewegung in bewegung.js.
    Farben: Blau und Orange = volle Gruppen, Lila = übrig oder gesucht, Grün = Primzahl. */
 const KL = "var(--klein)", GR = "var(--gross)", ZZ = "var(--z)", LEISE = "var(--leise)", GUT = "var(--gut)";
-const BLAU = "#3b78b5", ORANGE = "#d9772b", LILA = "#a5418f", RAND = "#3b2c21", HOLZ = "#d8a860";
+const BLAU = "#3b78b5", ORANGE = "#d9772b", LILA = "#a5418f", RAND = "#3b2c21";
 const reihe = n => Array.from({ length: n }, (_, i) => i), zw = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const neuBild = (svg, h) => { svg.setAttribute("viewBox", `0 0 720 ${Math.round(h)}`); svg.replaceChildren(); return e => (svg.append(e), e); };
 const kasten = (x, y, b, h, attr = {}) => el("rect", { x, y, width: b, height: h, ...attr });
@@ -87,67 +87,34 @@ function sortiere(ziel, { frage, arten, karten, lang = false, beiKarte = () => {
   los(0);
 }
 
-/* ---------- 1 Das Podest ---------- */
-function kiste(add, x, y, s, { f = HOLZ, dreh = 0 } = {}) { // x, y: links unten
-  const g = add(el("g", { transform: `translate(${x} ${y}) rotate(${dreh} ${s} 0)` })); g.append(kasten(1.5, -s + 1.5, s - 3, s - 3, { rx: s * .06, fill: f, stroke: RAND, "stroke-width": s > 45 ? 4 : 3 }), el("path", { d: `M${s * .2} ${-s * .2}L${s * .8} ${-s * .8}M${s * .16} ${-s * .84}H${s * .84}M${s * .16} ${-s * .16}H${s * .84}`, stroke: RAND, "stroke-width": s * .05, "stroke-linecap": "round", opacity: .55, fill: "none" })); return g;
+/* ---------- 1 Das dreizehnte Ei ---------- */
+const EI = "#fdf3e1", PAPPE = "#a9bbb0", MULDE = "#73857b", UEBRIG = "#a5418f";
+/* x, y: Mitte. rest: lila Ring um das übrige Ei */
+function ei(add, x, y, r, { rest = false, dreh = 0 } = {}) {
+  const g = add(el("g", { transform: `translate(${x} ${y}) rotate(${dreh})` })); if (rest) g.append(el("ellipse", { rx: r * 1.4, ry: r * 1.65, fill: "none", stroke: UEBRIG, "stroke-width": 5 }));
+  g.append(el("path", { d: `M0 ${-r * 1.25}C${r * .72} ${-r * 1.25} ${r} ${-r * .15} ${r} ${r * .25}A${r} ${r * .95} 0 0 1 ${-r} ${r * .25}C${-r} ${-r * .15} ${-r * .72} ${-r * 1.25} 0 ${-r * 1.25}Z`, fill: EI, stroke: RAND, "stroke-width": 3 })); return g;
 }
-const UEBRIG = "#cf8fc3";
-/* n Kisten in r Reihen übereinander. Gibt [x, y, übrig?] in Kistenbreiten zurück, y nach oben */
-const podest = (n, r) => { const w = Math.floor(n / r); return reihe(n).map(i => i < r * w ? [i % w, Math.floor(i / w), false] : [w + .7 + (i - r * w) * 1.15, 0, true]); };
-function kistenFrage(t) {
-  const svg = $("b-kisten-1"), add = neuBild(svg, 350), s = 50, n = 13, b = 296, q = podest(n, 5), u = i => t < 0 ? 0 : weich(t, 400 + i * 170, 700);
-  add(linie([20, b + 2], [700, b + 2], { stroke: LEISE, "stroke-width": 4 }));
-  reihe(n).forEach(i => { const von = [32 + i * 50.4, b], [x, y, rest] = q[i], bis = [180 + x * s, b - y * s], p = misch(von, bis, u(i)); kiste(add, p[0], p[1] - 40 * Math.sin(Math.PI * u(i)), s - .5, { f: rest && u(i) > .5 ? UEBRIG : HOLZ }); });
-  if (t < 0) { text(add, 360, 120, "5 Reihen übereinander", 38, ""); text(add, 360, 176, "übrig: ?", 40, "t-z"); text(add, 360, 330, "13 Kisten", 34); }
-  else { const v = weich(t, 3300, 400); sicht(text(add, 490, 146, "13 : 5 = 2 Rest 3", 40, ""), v); sicht(text(add, 410, 210, "3 übrig", 40, "t-z"), v); sicht(text(add, 90, 170, "5 Reihen", 34, ""), v); sicht(text(add, 230, 326, "je 2", 34), v); }
-  name(svg, t < 0 ? "13 Kisten stehen nebeneinander. Daraus sollen 5 gleich lange Reihen übereinander werden." : "5 Reihen übereinander mit je 2 Kisten. 3 Kisten sind übrig.");
+/* Leere Schachtel mit z Reihen zu je s Fächern, x, y: links oben, f: Fachgröße */
+function schachtel(add, x, y, z, s, f, u = 1) {
+  const g = add(el("g", { opacity: u })); g.append(kasten(x - 8, y - 8, s * f + 16, z * f + 16, { rx: 10, fill: PAPPE, stroke: RAND, "stroke-width": 4 }));
+  for (const i of reihe(z * s)) g.append(el("circle", { cx: x + (i % s + .5) * f, cy: y + (Math.floor(i / s) + .5) * f, r: f * .43, fill: MULDE })); return g;
 }
-folge($("a-kisten-1"), [{ frage: "Wie viele Kisten bleiben bei 5 Reihen übrig?", einheit: "Kisten", wert: 3, ok: "In jede Reihe kommen 2 Kisten. Das sind 5 · 2 = 10. Von 13 bleiben 3 übrig. Auch 5 Reihen gehen nicht auf.",
-  fehler: [[1, "1 blieb bei 2, 3 und 4 Reihen übrig. Jetzt sind es 5 Reihen. Verteil die Kisten neu."], [2, "2 Kisten kommen in jede Reihe. Gefragt ist, wie viele übrig bleiben."], [8, "Dann wäre in jeder Reihe nur 1 Kiste. Es passen noch mehr hinein."], [0, "5 · 2 = 10 und 5 · 3 = 15. Die 13 liegt dazwischen."], [10, "10 Kisten stehen in den Reihen. Wie viele sind dann übrig?"], [2.6, "Kisten kannst du nicht zersägen. Wie viele ganze Kisten bleiben übrig?"]],
-  sonst: "Gib jeder Reihe eine Kiste, dann noch eine. Reicht es für eine dritte Runde?", hilfen: ["5 Reihen mit je 1 Kiste sind 5 Kisten. 5 Reihen mit je 2 Kisten sind 10.", "Für 3 in jeder Reihe bräuchte er 15 Kisten. Es bleibt bei je 2.", "13 − 10 = 3."] }], { zeig: i => i ? spiel($("b-kisten-1"), 3800, kistenFrage) : kistenFrage(-1) });
+const fachOrt = (i, x, y, s, f) => [x + (i % s + .5) * f, y + (Math.floor(i / s) + .5) * f];
+function eierFrage(t) {
+  const svg = $("b-kisten-1"), add = neuBild(svg, 350), n = 13, f = 52, X = 230, Y = 34, u = i => t < 0 ? 0 : weich(t, 500 + i * 160, 700);
+  if (t >= 0) schachtel(add, X, Y, 5, 2, f, weich(t, 0, 400));
+  reihe(n).forEach(i => { const von = [36 + i * 54, 250], bis = i < 10 ? fachOrt(i, X, Y, 2, f) : [410 + (i - 10) * 66, 266], p = misch(von, bis, u(i)); ei(add, p[0], p[1] - 40 * Math.sin(Math.PI * u(i)), 18, { rest: i > 9 && u(i) > .5 }); });
+  if (t < 0) { text(add, 360, 80, "5 gleich lange Reihen", 38, ""); text(add, 360, 140, "übrig: ?", 40, "t-z"); text(add, 360, 318, "13 Eier", 34); }
+  else { const v = weich(t, 3300, 400); sicht(text(add, 530, 90, "13 : 5 = 2 Rest 3", 40, ""), v); sicht(text(add, 476, 200, "3 übrig", 40, "t-z"), v); sicht(text(add, 110, 170, "5 Reihen", 34, ""), v); sicht(text(add, 282, 330, "je 2", 34), v); }
+  name(svg, t < 0 ? "13 Eier liegen nebeneinander. Sie sollen in 5 gleich lange Reihen." : "5 Reihen mit je 2 Eiern. 3 Eier sind übrig.");
+}
+folge($("a-kisten-1"), [{ frage: "Wie viele Eier bleiben bei 5 Reihen übrig?", einheit: "Eier", wert: 3, ok: "In jede Reihe kommen 2 Eier. Das sind 5 · 2 = 10. Von 13 bleiben 3 übrig. Auch 5 Reihen gehen nicht auf.",
+  fehler: [[1, "1 blieb bei 2, 3 und 4 Reihen übrig. Jetzt sind es 5 Reihen. Verteil die Eier neu."], [2, "2 Eier kommen in jede Reihe. Gefragt ist, wie viele übrig bleiben."], [8, "Dann wäre in jeder Reihe nur 1 Ei. Es passen noch mehr hinein."], [0, "5 · 2 = 10 und 5 · 3 = 15. Die 13 liegt dazwischen."], [10, "10 Eier liegen in den Reihen. Wie viele sind dann übrig?"], [2.6, "Eier kannst du nicht zerteilen. Wie viele ganze Eier bleiben übrig?"]],
+  sonst: "Gib jeder Reihe ein Ei, dann noch eins. Reicht es für eine dritte Runde?", hilfen: ["5 Reihen mit je 1 Ei sind 5 Eier. 5 Reihen mit je 2 Eiern sind 10.", "Für 3 in jeder Reihe bräuchte er 15 Eier. Es bleibt bei je 2.", "13 − 10 = 3."] }], { zeig: i => i ? spiel($("b-kisten-1"), 3800, eierFrage) : eierFrage(-1) });
 
-/* Die Werkstatt im Film. kisten: [[x, y, Farbe, Drehung]] in Bildpunkten, links unten */
-const BODEN = 352, KS = 40;
-function werkstatt(svg, { kisten = [], prof = null, stern = 0, an = false, blick = "" }) {
-  svg.setAttribute("viewBox", "0 0 720 420"); svg.replaceChildren(); svg.classList.add("hell"); const add = e => (svg.append(e), e);
-  add(kasten(0, 0, 720, 420, { fill: "#e6eef0" })); add(kasten(0, 330, 720, 90, { fill: "#b9a083" })); add(linie([0, 330], [720, 330], { stroke: "#927a5e", "stroke-width": 4 }));
-  add(kasten(40, 90, 120, 120, { fill: "#cdeafc", stroke: "#8a6a3e", "stroke-width": 8 })); add(el("path", { d: "M100 90V210M40 150H160", stroke: "#8a6a3e", "stroke-width": 5 }));
-  add(linie([LX, 0], [LX, 34], { stroke: RAND, "stroke-width": 4 })); if (an) add(el("circle", { cx: LX, cy: 72, r: 46, fill: "#ffe88a", opacity: .75 })); add(el("circle", { cx: LX, cy: 66, r: 13, fill: an ? "#ffd23f" : "#c9c9c4", stroke: RAND, "stroke-width": 3 })); add(el("path", { d: `M${LX - 34} 60L${LX - 14} 32H${LX + 14}L${LX + 34} 60Z`, fill: "#4e7a68", stroke: RAND, "stroke-width": 3, "stroke-linejoin": "round" }));
-  const malK = () => kisten.forEach(([x, y, f = HOLZ, d = 0]) => kiste(add, x, y, KS, { f, dreh: d })); malK();
-  if (prof) { svg.closest(".seite")?.querySelector(".blase:not([hidden])")?.style.setProperty("--sp", Math.min(Math.max(prof.x / 7.2, 8), 92) + "%"); const g = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${prof.x} ${prof.y ?? BODEN}) rotate(${prof.dreh || 0}) scale(${(prof.blick || 1) * .95} .95)` })); g.innerHTML = profBild(prof.wie || "steht"); }
-  if (stern) for (const i of reihe(5)) { const w = (i - 2) * .6 - Math.PI / 2, r = 40 + 40 * stern; add(sicht(linie([prof.x + Math.cos(w) * r, BODEN + 6 + Math.sin(w) * r * .4], [prof.x + Math.cos(w) * (r + 16), BODEN + 6 + Math.sin(w) * (r + 16) * .4], { stroke: "#7a5a30", "stroke-width": 5 }), 1 - stern)); }
-}
-const LX = 392;
-const stand = (n, r, x0) => podest(n, r).map(([x, y, rest]) => [x0 + x * KS, BODEN - y * KS, rest ? UEBRIG : HOLZ, 0]);
-const zug = (a, b, t) => a.map((p, i) => { const u = weich(t, i * 45, 600), q = b[i]; return [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u - 26 * Math.sin(Math.PI * u), u > .5 ? q[2] : p[2], 0]; });
-const zeitlauf = alt => (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-/* Denkblase: 13 Kisten sollen gleich lange Reihen werden. Geht das? */
-const PODEST_BLASE = { x: 430, y: -154, b: 284, h: 296, kopf: [612, 194] };
-const dreizehn = g => { denkText(g, 546, -78, "13", 60); kiste(e => (g.append(e), e), 588, -54, 48); denkPfeil(g, [572, -38], [572, -8]); };
-const gleicheReihen = g => { dreizehn(g); for (const i of reihe(3)) g.append(kasten(478, 6 + i * 36, 134, 29, { rx: 4, fill: "#f7ecd6", stroke: "#8a6a3e", "stroke-width": 4, "stroke-dasharray": "9 6" })); denkText(g, 654, 58, "?", 92, DENKFRAGE); };
-const gehtAuf = g => { dreizehn(g); for (const i of reihe(12)) kiste(e => (g.append(e), e), 490 + i % 4 * 42, 39 + Math.floor(i / 4) * 42, 41); }; // sein Denkfehler: ein volles Rechteck, die übrige Kiste ahnt er nicht
-async function szenePodest(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; }, zeit = zeitlauf(alt), X0 = 170, PX = 610;
-  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen will an eine Lampe. In seiner Denkblase sollen aus 13 Kisten gleich lange Reihen werden, daneben steht ein Fragezeichen. Dann stellt er sich ein volles Rechteck aus Kisten vor. Er baut ein Podest mit 4, dann mit 3, dann mit 2 gleich langen Reihen. Jedes Mal bleibt eine Kiste übrig. Er stellt sie oben an den Rand und steigt darauf. Sie kippt, und er landet auf dem Boden. In der Denkblase steht wieder die Frage."></svg>';
-  const svg = ziel.firstChild, R0 = reihe(13).map(i => [18 + i * KS, BODEN, HOLZ, 0]), R4 = stand(13, 4, 230), R3 = stand(13, 3, 210), R2 = stand(13, 2, X0), rechts = X0 + 6 * KS, oben = BODEN - 2 * KS;
-  const auf = [rechts - 20, oben], mitExtra = (p, d = 0) => [...R2.slice(0, 12), [p[0], p[1], UEBRIG, d]], liegt = mitExtra([rechts + 34, BODEN]), unten = ["sitzt", { gesicht: "verlegen" }], aus = "„Die letzte war eine zu viel.“";
-  const bild = o => { werkstatt(svg, o); denkRaum(svg, 164, "#e6eef0"); svg.firstChild.after(linie([LX, -164], [LX, 2], { stroke: RAND, "stroke-width": 4 })); svg.append(linie([LX, -2], [LX, 4], { stroke: RAND, "stroke-width": 4 })); }; // das Kabel der Lampe geht bis oben
-  const frageAmEnde = () => denkBlase(svg, { ...PODEST_BLASE, kopf: [574, 232] }, gleicheReihen);
-  if (ruhig) { sag(aus); bild({ kisten: liegt, prof: { x: 560, wie: unten } }); frageAmEnde(); return fertig(); }
-  bild({ kisten: R0, prof: { x: PX, wie: ["steht", { arm: [40, 150] }] } }); await warte(600); if (alt()) return;
-  await denkAblauf(svg, alt, PODEST_BLASE, gleicheReihen, gehtAuf); if (alt()) return;
-  let vor = R0; for (const [r, ziel2, s] of [[4, R4, "„4 Reihen. Eine bleibt übrig.“"], [3, R3, "„3 Reihen. Wieder eine.“"], [2, R2, "„2 Reihen. Schon wieder!“"]]) {
-    await zeit(600, u => { if (u > .6 && blase.dataset.r !== r + "") { sag(s); blase.dataset.r = r; } bild({ kisten: zug(vor, ziel2, u * 1200), prof: { x: PX } }); }); if (alt()) return;
-    bild({ kisten: ziel2, prof: { x: PX, wie: r === 2 ? ["steht", { gesicht: "erschrocken" }] : "peilt" } }); await warte(500); if (alt()) return; vor = ziel2; }
-  const a = R2[12]; delete blase.dataset.r; sag("„Dann kommt sie eben obendrauf.“"); await zeit(600, u => bild({ kisten: mitExtra([a[0] + (auf[0] - a[0]) * u, a[1] + (auf[1] - a[1]) * Math.sin(u * Math.PI / 2)]), prof: { x: PX, wie: "steht" } })); if (alt()) return;
-  const P = [rechts + 4, oben - KS];
-  await zeit(550, u => bild({ kisten: mitExtra(auf), prof: { x: PX + (P[0] - PX) * u, y: BODEN + (P[1] - BODEN) * Math.sin(u * Math.PI / 2) - 20 * Math.sin(u * Math.PI), wie: ["steht", { arm: [100, 150], arm2: [-60, -90] }] } })); if (alt()) return;
-  await zeit(650, u => { const w = 5 * Math.sin(u * 3 * Math.PI) * u; bild({ kisten: mitExtra(auf, Math.max(w, 0)), prof: { x: P[0], y: P[1], dreh: w, wie: u < .4 ? ["steht", { arm: [150, 172, 1.1], arm2: [-50, -80] }] : ["erschrickt", {}] } }); }); if (alt()) return; blase.hidden = true;
-  const F = [560, BODEN]; await zeit(420, u => bild({ kisten: mitExtra([auf[0] + (rechts + 34 - auf[0]) * u, auf[1] + (BODEN - auf[1]) * u * u], 90 * u), prof: { x: P[0] + (F[0] - P[0]) * u, y: P[1] + (F[1] - P[1]) * u * u, wie: "erschrickt" } })); if (alt()) return;
-  await zeit(300, u => bild({ kisten: liegt, stern: Math.max(u, .01), prof: { x: F[0], wie: ["sitzt", { gesicht: "erschrocken" }] } })); if (alt()) return;
-  sag(aus); bild({ kisten: liegt, prof: { x: F[0], wie: unten } }); await denkBlende(frageAmEnde(), 0, 1); await warte(1100); if (!alt()) fertig();
-}
-beimZeigen["kisten-1"] = einmal(filmBuehne($("kisten-1"), szenePodest));
+/* Einstieg als 3D-Film. Drehbuch: entwurf/drehbuecher/primzahlen.md, Szene: entwurf/3d. Lässt er sich nicht abspielen, zeigt szeneFilm das Schlussbild */
+const FILMTEXT = "Professor Daumen steht in einem Hühnerstall. Auf dem Tisch liegen 13 Eier, daneben sitzt eine Henne im Nest. In seiner Denkblase sollen die 13 Eier in eine Schachtel. Er füllt eine Schachtel mit 2 Reihen zu je 6 Eiern. Ein Ei bleibt übrig. Er füllt eine Schachtel mit 3 Reihen zu je 4 Eiern. Wieder bleibt ein Ei übrig. Er dreht die Schachtel, jetzt sind es 4 Reihen mit je 3 Eiern. Es bleibt immer noch ein Ei übrig. Aus diesem Ei schlüpft ein Küken und hüpft zur Henne. Er schließt den Deckel, darauf steht 12, und er strahlt. Da legt die Henne ein neues Ei, es rollt auf den Tisch. In seiner Denkblase steht: Fragezeichen mal Fragezeichen gleich 13.";
+beimZeigen["kisten-1"] = einmal(filmBuehne($("kisten-1"), szeneFilm("primzahlen-1", FILMTEXT)));
 
 /* ---------- 2 Teiler ---------- */
 /* 12 Punkte in Reihen mit je w. Der Griff rechts wird gezogen. */
@@ -307,7 +274,7 @@ function reihenBild(t) {
   name(svg, t < 0 ? "Die Zahlen 2 bis 13, jede als eine Reihe Punkte. Daneben 12 Punkte als 3 Reihen mit je 4." : "4, 6, 8, 9, 10 und 12 zerfallen in gleich lange Stücke. 2, 3, 5, 7, 11 und 13 bleiben ganz.");
 }
 folge($("a-prim-1"), [{ frage: "Welche Zahlen lassen sich <strong>nicht</strong> in mehrere gleich lange Reihen legen? Tipp sie alle an.", bau: mehrfach, zahlen: reihe(12).map(i => i + 2), ist: prim, warum: n => { const f = faktoren(n)[0]; return `${n} geht in mehreren Reihen: ${f} Reihen mit je ${n / f}.`; }, fehlt: o => o.includes(2) ? "Probier auch die kleinste Zahl: 2 Punkte." : "Findest du für jede Zahl, die du weggelassen hast, wirklich mehrere gleich lange Reihen?",
-  hilfen: ["4 = 2 · 2, 6 = 2 · 3, 8 = 2 · 4. Diese Zahlen gehören nicht dazu.", "Auch 9 = 3 · 3, 10 = 2 · 5 und 12 = 3 · 4 gehören nicht dazu.", "Übrig bleiben 2, 3, 5, 7, 11 und 13."], ok: "Diese Zahlen heißen <strong>Primzahlen</strong>. Die 13 ist auch eine. Darum blieb beim Podest immer etwas übrig. Die anderen zerfallen im Bild in gleich lange Stücke." }],
+  hilfen: ["4 = 2 · 2, 6 = 2 · 3, 8 = 2 · 4. Diese Zahlen gehören nicht dazu.", "Auch 9 = 3 · 3, 10 = 2 · 5 und 12 = 3 · 4 gehören nicht dazu.", "Übrig bleiben 2, 3, 5, 7, 11 und 13."], ok: "Diese Zahlen heißen <strong>Primzahlen</strong>. Die 13 ist auch eine. Darum blieb bei den 13 Eiern immer etwas übrig. Die anderen zerfallen im Bild in gleich lange Stücke." }],
   { zeig: i => { if (i) { $("regel-p").hidden = false; spiel($("b-prim-1"), 3400, reihenBild); } else reihenBild(-1); } });
 
 function teilerTafel(stufe) {
@@ -517,28 +484,46 @@ erwisch([["Es geht nur auf, wenn 4 ein Teiler von 130 ist.", "Diese Zeile stimmt
 folge($("a-erwisch-2"), [{ frage: "Wie viele Stühle bleiben übrig?", einheit: "Stühle", wert: 2, ok: "Der Hunderter geht auf. 30 : 4 = 7 Rest 2. In jedem Saal stehen 32 Stühle, 2 bleiben übrig.", fehler: [[0, "Das sagt der Professor. Teile 30 durch 4: Bleibt ein Rest?"], [32, "So viele Stühle kommen in jeden Saal. Wie viele bleiben übrig?"], [32.5, "Halbe Stühle gibt es nicht. In jeden Saal kommen 32. Wie viele bleiben übrig?"], [30, "Der Hunderter geht auf, das stimmt. Aber 30 Stühle kannst du noch weiter verteilen."], [6, "Du kannst noch jedem Saal einen Stuhl geben."], [7, "7 Vierer passen in die 30. Wie viele Stühle bleiben dann noch?"]], sonst: "Der Hunderter geht durch 4 auf. Schau dir nur noch die 30 an.", hilfen: ["100 : 4 = 25, das geht auf. Es bleiben 30 Stühle.", "7 · 4 = 28.", "30 − 28 = 2."] }],
   { zeig: i => i ? spiel($("b-erwisch-2"), 2200, t => saele($("b-erwisch-2"), t)) : saele($("b-erwisch-2"), -1) });
 
-/* ---------- 9 Schluss: Podest aus 12 Kisten, die dreizehnte ist die Stufe ---------- */
+/* ---------- 9 Schluss: 12 Eier in die Schachtel, das dreizehnte bekommt die Henne zurück ---------- */
+const zeitlauf = alt => (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
 function endeFrage(i) {
-  const svg = $("b-ende"), add = neuBild(svg, 250), s = 50, b = 180; add(linie([20, b + 2], [700, b + 2], { stroke: LEISE, "stroke-width": 4 }));
-  if (i === 0) { reihe(13).forEach(k => kiste(add, 32 + k * 50.4, b, s - .5)); text(add, 360, 216, "13 Kisten", 36); return name(svg, "13 Kisten in einer Reihe."); }
-  reihe(12).forEach(k => kiste(add, 14 + k * 50.4, b, s - .5)); kiste(add, 652, b, s - .5, { f: UEBRIG }); text(add, 316, 216, "12 Kisten", 36); text(add, 660, 216, "1 weg", 34, "t-z"); text(add, 316, 70, "2 Reihen übereinander, je ?", 38, "t-z"); name(svg, "12 Kisten in einer Reihe, eine Kiste steht daneben. Aus den 12 sollen 2 Reihen übereinander werden.");
+  const svg = $("b-ende"), add = neuBild(svg, 250);
+  if (i === 0) { reihe(13).forEach(k => ei(add, 36 + k * 54, 110, 19)); text(add, 360, 196, "13 Eier", 36); return name(svg, "13 Eier in einer Reihe."); }
+  text(add, 310, 50, "2 gleich lange Reihen, je ?", 38, "t-z"); reihe(12).forEach(k => ei(add, 34 + k * 50, 130, 18)); ei(add, 666, 130, 18, { rest: true }); text(add, 310, 206, "12 Eier", 36); text(add, 660, 206, "1 weg", 34, "t-z"); name(svg, "12 Eier in einer Reihe, ein Ei liegt daneben. Aus den 12 sollen 2 gleich lange Reihen werden.");
 }
+const HENNE = `<path d="M22-20q16-12 14-20q-16 2-22 12z" fill="#e9e2d2"/><ellipse cx="4" cy="-13" rx="22" ry="15" fill="#fff"/><circle cx="-17" cy="-29" r="10" fill="#fff"/><path d="M-24-39q3-8 7-1q4-7 7 2z" fill="#d6402b" stroke="none"/><path d="M-27-30l-10 4l10 3z" fill="#e8930c" stroke="none"/><circle cx="-20" cy="-31" r="2" fill="#222" stroke="none"/>`;
+const NEST = [600, 262], TISCH = 268;
+/* Der Stall wie im Film: Tisch, Henne im Nest. eier: [[x, y, Ring?]], zu: Deckel 0 bis 1, hoch: so weit hebt sich die Henne */
+function stall(svg, { eier = [], zu = 0, hoch = 0, prof = null }) {
+  svg.setAttribute("viewBox", "0 0 720 420"); svg.replaceChildren(); svg.classList.add("hell"); const add = e => (svg.append(e), e);
+  add(kasten(0, 0, 720, 420, { fill: "#d9b585" })); for (const i of reihe(6)) add(linie([0, 52 + i * 52], [720, 52 + i * 52], { stroke: "#c39a66", "stroke-width": 3 })); add(kasten(0, 330, 720, 90, { fill: "#c9a468" }));
+  if (prof) { svg.closest(".seite")?.querySelector(".blase:not([hidden])")?.style.setProperty("--sp", prof.x / 7.2 + "%"); const g = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${prof.x} 384) scale(-1.5 1.5)` })); g.innerHTML = profBild(prof.wie || "steht"); }
+  for (const x of [196, 474]) add(kasten(x, TISCH, 18, 116, { fill: "#6b4023", stroke: RAND, "stroke-width": 3 })); add(kasten(176, TISCH, 334, 18, { rx: 4, fill: "#8a5630", stroke: RAND, "stroke-width": 4 }));
+  add(kasten(526, TISCH, 160, 116, { rx: 4, fill: "#9a683c", stroke: RAND, "stroke-width": 4 })); for (const y of [306, 344]) add(linie([528, y], [684, y], { stroke: RAND, "stroke-width": 3 }));
+  const h = add(el("g", { transform: `translate(${NEST[0] + 4} ${NEST[1] - 24 - hoch}) scale(2)`, stroke: "#8b8272", "stroke-width": 1.6, "stroke-linejoin": "round" })); h.innerHTML = HENNE;
+  const eierDavor = eier.filter(e => !e[3]); for (const [x, y] of eier.filter(e => e[3])) ei(add, x, y, 16);
+  add(el("path", { d: `M534 236Q606 258 678 236L664 ${TISCH}H548Z`, fill: "#e8c14f", stroke: RAND, "stroke-width": 4, "stroke-linejoin": "round" })); add(el("path", { d: "M552 250l18 10M590 254l16 9M626 262l18-9M650 252l10 7", fill: "none", stroke: "#a67f1e", "stroke-width": 4, "stroke-linecap": "round" }));
+  schachtel(add, SX, SY, 2, 6, FA); for (const [x, y, rest] of eierDavor) ei(add, x, y, 14, { rest });
+  if (zu) { add(kasten(SX - 8, SY - 8, 6 * FA + 16, (2 * FA + 16) * zu, { rx: 10, fill: PAPPE, stroke: RAND, "stroke-width": 4 })); if (zu === 1) { const e = text(add, SX + 3 * FA, SY + FA + 2, "2 · 6 = 12", 40); e.style.fill = "#24221f"; e.style.stroke = "none"; } }
+}
+const SX = 198, SY = 174, FA = 42;
 async function szeneEnde2() {
-  const svg = $("b-ende"), blase = $("blase-ende"), nr = (laeufe.get(svg) || 0) + 1; laeufe.set(svg, nr); const alt = () => laeufe.get(svg) !== nr || !svg.getBoundingClientRect().height, zeit = zeitlauf(alt), sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = !profAn; }, X0 = 330, P = p => profAn ? p : null;
-  svg.closest(".rahmen").classList.add("klebt"); name(svg, "12 Kisten sind ein Podest aus 2 Reihen mit je 6. Die dreizehnte Kiste steht als Stufe davor. Professor Daumen steht oben und erreicht die Lampe. Sie leuchtet.");
-  const R0 = [...reihe(12).map(i => [20 + i * KS, BODEN, HOLZ, 0]), [530, BODEN, UEBRIG, 0]], R1 = [...reihe(12).map(i => [X0 + (i % 6) * KS, BODEN - Math.floor(i / 6) * KS, HOLZ, 0]), [X0 - KS, BODEN, UEBRIG, 0]], oben = BODEN - 2 * KS, ZX = LX + 36, greift = ["steht", { arm: [150, 168, 1.75], gesicht: "stolz" }];
+  const svg = $("b-ende"), blase = $("blase-ende"), nr = (laeufe.get(svg) || 0) + 1; laeufe.set(svg, nr); const alt = () => laeufe.get(svg) !== nr || !svg.getBoundingClientRect().height, zeit = zeitlauf(alt), sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = !profAn; }, P = wie => profAn ? { x: 96, wie } : null;
+  svg.closest(".rahmen").classList.add("klebt"); name(svg, "12 Eier liegen in einer geschlossenen Schachtel, 2 Reihen mit je 6. Das dreizehnte Ei liegt wieder im Nest unter der Henne.");
+  const START = reihe(12).map(i => [212 + i % 6 * 30 + (i > 5 ? 14 : 0), i > 5 ? 118 : 148]), drin = reihe(12).map(i => fachOrt(i, SX, SY, 6, FA)), L = [490, 250], freut = ["steht", { gesicht: "stolz" }], zeigt = ["steht", { arm: [70, 80], gesicht: "stolz" }];
   if (!ruhig) {
-    await warte(700); if (alt()) return; await zeit(1300, u => werkstatt(svg, { kisten: zug(R0, R1, u * 1300), prof: P({ x: 680 }) })); if (alt()) return; sag("„Nichts übrig. Und die Dreizehnte wird die Stufe.“"); await warte(1500); if (alt()) return;
-    await zeit(900, u => werkstatt(svg, { kisten: R1, prof: P({ x: 200 + 60 * u, blick: -1, wie: ["steht", { schritt: u * 2 * Math.PI }] }) })); if (alt()) return;
-    for (const [a, b] of [[[260, BODEN], [X0 - 20, BODEN - KS]], [[X0 - 20, BODEN - KS], [X0 + 26, oben]]]) { await zeit(500, u => werkstatt(svg, { kisten: R1, prof: P({ x: a[0] + (b[0] - a[0]) * u, y: a[1] + (b[1] - a[1]) * Math.sin(u * Math.PI / 2) - 12 * Math.sin(u * Math.PI), blick: -1, wie: ["steht", { bein1: [50, 0, 0], bein2: [-10, -10, 0] }] }) })); if (alt()) return; }
-    await zeit(900, u => werkstatt(svg, { kisten: R1, prof: P({ x: X0 + 26 + (ZX - X0 - 26) * u, y: oben, blick: -1, wie: ["steht", { schritt: u * 3 * Math.PI }] }) })); if (alt()) return;
+    const reihen = u => reihe(12).map(i => { const v = weich(u * 1900, i * 110, 600), p = misch(START[i], drin[i], v); return [p[0], p[1]]; });
+    stall(svg, { eier: [...reihen(0), [...L, true]], prof: P() }); await warte(500); if (alt()) return;
+    await zeit(1900, u => stall(svg, { eier: [...reihen(u), [...L, true]], prof: P(zeigt) })); if (alt()) return; await warte(400); if (alt()) return;
+    await zeit(400, u => stall(svg, { eier: [...drin, [...L, true]], zu: Math.max(u, .02), prof: P(freut) })); if (alt()) return; await warte(700); if (alt()) return;
+    await zeit(900, u => { const v = weich(u * 900, 100, 700), p = misch(L, [562, 226], v); stall(svg, { eier: [...drin, [p[0], p[1] - 60 * Math.sin(Math.PI * v), v < .5, v > .7]], zu: 1, hoch: 26 * Math.sin(Math.PI * Math.min(u * 1.05, 1)), prof: P(freut) }); }); if (alt()) return;
   }
-  sag("„Zwölf zum Stehen, eine als Stufe. Das schreibe ich auf Seite 4.“"); werkstatt(svg, { kisten: R1, an: true, prof: P({ x: ZX, y: oben, wie: greift }) });
+  sag("„Zwölf in die Schachtel. Das dreizehnte bekommt die Henne zurück.“"); stall(svg, { zu: 1, prof: P(freut) });
 }
 folge($("a-ende"), [
-  { frage: "Warum gab es aus 13 Kisten kein Podest mit mehreren gleich langen Reihen und mindestens 2 Kisten je Reihe?", antworten: [["Weil 13 eine Primzahl ist", true, "Die Teiler von 13 sind nur 1 und 13. Es geht also nur 1 Reihe mit 13 Kisten, oder es sind 13 Reihen mit je 1 Kiste."], ["Weil 13 ungerade ist", false, "15 ist auch ungerade, und 3 Reihen mit je 5 gehen auf. Es liegt an etwas anderem."], ["Weil 13 zu groß ist", false, "24 ist größer, und 4 Reihen mit je 6 gehen auf."]] },
-  { frage: "Er stellt eine Kiste beiseite. Aus den anderen baut er 2 gleich lange Reihen übereinander. Wie viele Kisten kommen in jede Reihe?", einheit: "Kisten", wert: 6, ok: "13 − 1 = 12, und 12 : 2 = 6. Alles geht auf.", fehler: [[6.5, "Das wäre 13 : 2. Eine Kiste steht aber beiseite."], [12, "12 Kisten sind es zusammen. Sie kommen in 2 Reihen."], [7, "2 · 7 = 14. So viele Kisten hat er nicht."], [24, "Du hast malgenommen. Die 12 Kisten werden auf 2 Reihen verteilt."]], sonst: "Wie viele Kisten sind noch da? Verteil sie auf 2 Reihen.", hilfen: ["13 − 1 = 12 Kisten.", "12 : 2 = 6."] }],
-  { zeig: i => { $("ende-titel").textContent = i ? "Wie lang wird jede Reihe vom neuen Podest?" : "Warum klappte es mit 13 Kisten nicht?"; if (i < 2) return endeFrage(i); $("schluss").hidden = false; szeneEnde2(); } });
+  { frage: "Warum passen 13 Eier nicht in mehrere gleich lange Reihen mit mindestens 2 Eiern je Reihe?", antworten: [["Weil 13 eine Primzahl ist", true, "Die Teiler von 13 sind nur 1 und 13. Es geht also nur 1 Reihe mit 13 Eiern, oder es sind 13 Reihen mit je 1 Ei."], ["Weil 13 ungerade ist", false, "15 ist auch ungerade, und 3 Reihen mit je 5 gehen auf. Es liegt an etwas anderem."], ["Weil 13 zu groß ist", false, "24 ist größer, und 4 Reihen mit je 6 gehen auf."]] },
+  { frage: "Er legt ein Ei beiseite. Die anderen kommen in 2 gleich lange Reihen. Wie viele Eier kommen in jede Reihe?", einheit: "Eier", wert: 6, ok: "13 − 1 = 12, und 12 : 2 = 6. Alles geht auf.", fehler: [[6.5, "Das wäre 13 : 2. Ein Ei liegt aber beiseite."], [12, "12 Eier sind es zusammen. Sie kommen in 2 Reihen."], [7, "2 · 7 = 14. So viele Eier hat er nicht."], [24, "Du hast malgenommen. Die 12 Eier werden auf 2 Reihen verteilt."]], sonst: "Wie viele Eier sind noch da? Verteil sie auf 2 Reihen.", hilfen: ["13 − 1 = 12 Eier.", "12 : 2 = 6."] }],
+  { zeig: i => { $("ende-titel").textContent = i ? "Wie lang wird jede Reihe?" : "Warum klappte es mit 13 Eiern nicht?"; if (i < 2) return endeFrage(i); $("schluss").hidden = false; szeneEnde2(); } });
 
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
 nachAntwort("a-prim-1", { gesicht: "stolz", satz: "„Die 13 war schuld. Ich wusste es.“" });

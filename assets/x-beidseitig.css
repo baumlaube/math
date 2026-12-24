@@ -9,16 +9,9 @@ svg .gl{font-size:44px;font-weight:700}
 .nr{display:block;font-size:1rem;font-weight:400;color:var(--leise)}
 .griffe{display:grid;gap:.5rem;margin:.6rem 0}
 .griffe button{text-align:left}
-#wippe-1 .zwischen{position:static;background:#1c1a17}
-#wippe-1 .pfeil:not(.nur-film){top:.4rem}
-#wippe-1:not(.film) .ecke{left:auto;right:.3rem}
-#film-blase{min-width:12rem}
 @media (max-width:420px){.heft>li>b{font-size:1.2rem}.um{margin-left:.6rem}}
 @media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding-inline:.3rem;font-size:.95rem}
 .rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:30rem;margin:auto}.rahmen.wechsel svg:not(.symbol),.rahmen.szene svg:not(.symbol){max-width:38rem;margin:auto}}
-/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
-#wippe-1.film .zwischen{position:static;background:#1c1a17}
-#wippe-1.film .pfeil.nur-film,#wippe-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#wippe-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem;padding:0;flex-direction:row}
-#wippe-1 #film-blase{min-width:14rem}
-@media (min-width:52rem){#wippe-1.film .rahmen{max-width:clamp(20rem,calc((100vh - 31rem) * 1.22),32rem)}#wippe-1.film .zwischen{padding:.5rem;gap:.4rem;font-size:.95rem;line-height:1.3}#wippe-1.film .zwischen strong{font-size:1.1rem;margin:.1rem 0}#wippe-1.film .zwischen p{margin:0}}
+#tuerme-1 .rahmen svg:not(.symbol),#tuerme-2 .rahmen svg:not(.symbol),#ende .rahmen svg:not(.symbol){max-width:none}
+#tuerme-1:not(.film) .ecke{left:auto;right:.3rem;top:.2rem}
+.ohne-prof #tuerme-1 .ecke{position:absolute}

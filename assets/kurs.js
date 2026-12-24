@@ -18,8 +18,30 @@ function pfeil(bereit) {
 }
 function stellen(b, bereit) { b.classList.toggle("bereit", bereit); b.innerHTML = symbol(bereit ? "arrow-right" : "skip-forward"); b.title = bereit ? "Weiter" : "Überspringen"; b.setAttribute("aria-label", b.title);
   if (!bereit && b.classList.contains("nur-film")) b.insertAdjacentHTML("afterbegin", "<span>Überspringen</span>"); } // im Film steht das Wort dabei
-/* Rückmeldung in den Blick holen, falls sie unter dem Bildschirmrand steht */
-const inSicht = e => requestAnimationFrame(() => e.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }));
+/* Rückmeldung in den Blick holen, falls sie unter dem Bildschirmrand steht. Wünsche aus demselben Augenblick (Rückmeldung und nächste Frage) zählen zusammen.
+   Das Bild klebt nach der Antwort oben (.klebt) und darf nichts verdecken: --klebt sagt lektion.css, wie viel Platz jedes Rollen oben frei lässt.
+   Bleibt zu wenig Platz, klebt es nicht: .zu-hoch bei niedrigem Fenster, .weicht, solange Frage und Rückmeldung nicht zusammen darunter passen. Test: tools/pruefe-klebt.mjs */
+const inSicht = (() => {
+  const alle = [...document.querySelectorAll(".seite .rahmen")], fest = r => r.classList.contains("klebt") && r.offsetHeight > 0 && getComputedStyle(r).position === "sticky", wollen = new Set(); let bald = false;
+  const mass = r => { const h = r.classList.contains("klebt") ? r.offsetHeight : 0; if (!h && r.classList.contains("klebt")) return; // Seite ist gerade nicht zu sehen
+    r.classList.toggle("zu-hoch", h > .55 * innerHeight || h > 0 && innerHeight - h < 280); if (!h && r.classList.contains("weicht")) r.classList.remove("weicht");
+    r.parentElement.style.setProperty("--klebt", Math.max(0, ...alle.filter(x => x.parentElement === r.parentElement && fest(x)).map(x => x.offsetHeight + 14)) + "px"); };
+  const rollen = () => {
+    bald = false; const l = [...wollen].filter(e => e.isConnected && e.getClientRects().length), hier = seiten[jetzt], unten = innerHeight; wollen.clear();
+    alle.filter(r => r.classList.contains("weicht")).forEach(r => { r.classList.remove("weicht"); mass(r); }); // wieder neu entscheiden
+    const letzte = l.at(-1), r = alle.find(x => hier.contains(x) && fest(x)), platz = r ? r.offsetHeight + 14 : 0, ort = e => e.getBoundingClientRect();
+    const spanne = () => [Math.min(...l.map(e => ort(e).top)), Math.max(...l.map(e => ort(e).bottom + (e.classList.contains("antwort") ? 16 : 0)))];
+    if (r) { const p = [...hier.querySelectorAll(".aufgabe:not(.geloest) > p")].find(e => e.getClientRects().length && e.textContent.trim() && r.compareDocumentPosition(e) & 4);
+      if (p && !l.includes(p)) { let d = 0; if (l.length) { const [o, u] = spanne(); d = u > unten ? u - unten : o < platz ? o - platz : 0; } if (ort(p).top - d < platz && ort(p).bottom - d > 0) l.unshift(p); } // die offene Frage läge sonst unter dem Bild
+      if (l.length) { const [o, u] = spanne(); if (u - o > unten - platz) { r.classList.add("weicht"); mass(r); } } }
+    if (!l.length) return; const [o, u] = spanne(), frei = r && fest(r) ? platz : 0;
+    const e = u - o > unten - frei ? letzte || l[0] : u > unten ? l.reduce((a, b) => ort(b).bottom > ort(a).bottom ? b : a) : o < frei ? l.reduce((a, b) => ort(b).top < ort(a).top ? b : a) : letzte || l[0];
+    e.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); };
+  const plane = () => { if (!bald) { bald = true; requestAnimationFrame(rollen); } };
+  const neu = new MutationObserver(l => l.forEach(({ target: r, oldValue }) => { if (r.className === oldValue) return; mass(r); if (r.classList.contains("klebt") && !/\bklebt\b/.test(oldValue || "")) plane(); })), gross = new ResizeObserver(l => l.forEach(e => mass(e.target)));
+  alle.forEach(r => { neu.observe(r, { attributes: true, attributeFilter: ["class"], attributeOldValue: true }); gross.observe(r); }); addEventListener("resize", () => alle.forEach(mass));
+  return e => { wollen.delete(e); wollen.add(e); plane(); };
+})();
 
 const regVon = s => register.indexOf(s.closest("section"));
 const seitenIn = r => seiten.filter(s => regVon(s) === r);

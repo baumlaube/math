@@ -24,21 +24,11 @@
 .prueftasten{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
 .prueftasten button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem}
 .ziehbar{touch-action:none;cursor:grab}
-/* Erste Seite: Die Tafel und „Überspringen“ stehen unter dem Bild, das Endbild bleibt frei */
-#fliesen-1 .zwischen{position:static;background:#1c1a17}
-#fliesen-1 .zwischen strong{margin:.2rem 0}
-#fliesen-1 .pfeil.nur-film,#fliesen-1 .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#fliesen-1:not(.film) .ecke{top:auto;bottom:.3rem;right:.3rem;left:auto}
-#fliesen-1.film .pfeil.nur-film:not(.bereit){height:2.75rem}
 .formeln{font-size:1.15rem}
 /* Wiederholknopf unten rechts, dort ist in allen Bildern Platz */
 :where(.seite:not(.film,#fliesen-1,#fliesen-2)) .ecke{top:auto!important;bottom:.3rem}
 #fliesen-2 .ecke{top:auto!important;bottom:.3rem;left:auto!important;right:.3rem}
 #treppe .ecke,#flaeche .ecke,#hektar .ecke,#zehntelstunde .ecke,#tempo .ecke{top:.3rem!important;bottom:auto!important}
 .rahmen svg.breit{grid-column:1/-1}
-/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
-#fliesen-1.film .zwischen{position:static;background:#1c1a17}
-#fliesen-1.film .pfeil.nur-film,#fliesen-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#fliesen-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem;padding:0}
-#fliesen-1 #film-blase{min-width:14rem}
-@media (min-width:52rem){#fliesen-1.film .rahmen{max-width:clamp(22rem,calc((100vh - 29rem) * 1.0),32rem)}}
+/* Nach dem Film stehen die Knöpfe unten links auf dem Holzboden */
+#fliesen-1:not(.film) .ecke{top:auto;right:auto;bottom:.3rem;left:.3rem}

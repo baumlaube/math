@@ -169,6 +169,9 @@ summary{cursor:pointer;min-height:2.75rem;padding:.5rem 0}
 .t1{color:var(--klein)}.t2{color:var(--z)}.t3{color:var(--gross)}
 /* Bild bleibt oben sichtbar, während es sich nach der Antwort bewegt */
 .rahmen.klebt{position:sticky;top:.3rem;z-index:2}
+/* Ist das Bild zu hoch für das Fenster, bleibt es an seinem Platz. Sonst hält jedes Rollen den Platz unter dem Bild ein (Maße: kurs.js) */
+.rahmen.klebt:is(.zu-hoch,.weicht){position:relative!important;top:auto}
+.rahmen.klebt~*,.rahmen.klebt~* *{scroll-margin-top:var(--klebt,0px)}
 /* Logo in den Brotkrumen */
 @media (prefers-color-scheme:dark){:root{--logo-blau:#86bdff}}
 .pfad li{display:flex;align-items:center}

@@ -142,81 +142,51 @@ const HOLZ = "#d9a866", HOLZRAND = "#7a4f24";
 const brett = (add, x, y, w, h = 46) => { add(el("rect", { x, y, width: w, height: h, fill: HOLZ, stroke: HOLZRAND, "stroke-width": 3 })); add(el("path", { d: `M${x + 10} ${y + h * .35}H${x + w * .6}M${x + w * .35} ${y + h * .7}H${x + w - 10}`, stroke: HOLZRAND, "stroke-width": 1.5, opacity: .5, fill: "none" })); };
 const aufHolz = (x, y, t, g = 32) => { const e = txt(x, y, t, g, "#24221f"); e.style.stroke = "none"; return e; };
 
-/* ---------- Die Geschichte: Brett, Regenschirm und zwei Tritte ----------
+/* ---------- Das rote Buch: Brett, Regenschirm und zwei Tritte (Seiten erwisch-1, erwisch-2 und ende) ----------
    Maßstab 150 Punkte = 1 m, der Boden liegt bei 345. Der Professor ist doppelt so groß gezeichnet wie in professor.js.
    Er hält den Schirm in der vorderen Hand (-52|-99). Der Griff reicht bis 2,25 m, das Brett hängt bei 2,5 m. */
 const M = 150, BODEN = 345, HAKEN = 226, BUECHER = [[140, 24, 40, "#2f7d46"], [166, 20, 46, "#e0a020"], [188, 25, 38, "#3b6fb0"], [215, 24, 44, "#c22a22"], [241, 20, 40, "#7a4fa0"], [263, 26, 46, "#2b8a8a"], [291, 22, 36, "#8a6a3e"], [315, 25, 43, "#4b5a78"]];
-const LIEGT = [[196, 338, 90], [238, 332, 84], [262, 318, 96], null, [418, 338, 90], [402, 324, 78], [330, 0, 0], [382, 338, 94]];
 function tritt(add, x, h, t, u = 1) { const H = h * M, g = add(el("g")); g.append(el("rect", { x: x - 46, y: BODEN - H, width: 92, height: 9, rx: 3, fill: "#3b6fb0", stroke: "#1d3a63", "stroke-width": 2.5 }), el("path", { d: `M${x - 38} ${BODEN - H + 9}V${BODEN}M${x + 38} ${BODEN - H + 9}V${BODEN}`, stroke: "#1d3a63", "stroke-width": 8 })); if (t) t.forEach((z, i) => g.append(txt(x, BODEN - H - 22 - 34 * (t.length - 1 - i), z, 32))); return deck(g, u); }
 const buch = (x, y, w, h, farbe, dreh = 0, titel) => { const g = el("g", { transform: `translate(${x} ${y}) rotate(${dreh})` }); g.append(el("rect", { x: -w / 2, y: -h, width: w, height: h, rx: 2, fill: farbe, stroke: "#24221f", "stroke-width": 2 }), el("path", { d: `M${-w / 2 + 3} ${-h + 9}h${w - 6}M${-w / 2 + 3} -9h${w - 6}`, stroke: "#fff", "stroke-width": 2.5, opacity: .75 })); return g; };
-function regal(svg, { x = 330, auf = 0, hub = 0, kipp = 0, faellt = 0, wahl = 0, katalog = true, neben = null, masse = null, schirm = true, gesicht = "", trittDa = 1, trittX = 330, leserBuch = false, sag }) {
+function regal(svg, { x = 330, auf = 0, hub = 0, neben = null, masse = null, schirm = true, gesicht = "", trittDa = 1, trittX = 330, leserBuch = false, sag }) {
   svg.classList.add("regalbild"); svg.setAttribute("viewBox", "0 -85 720 435"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", sag || ""); svg.replaceChildren(); const add = e => (svg.append(e), e), by = BODEN - 2.5 * M;
   add(el("rect", { y: -85, width: 720, height: BODEN + 85, fill: "#f6ecd6" })); add(el("rect", { y: BODEN, width: 720, height: 10, fill: "#a58c60" }));
-  // Brett mit Büchern, der linke Haken hält, rechts rutscht es vom Haken
-  const w = add(el("g", { transform: `rotate(${kipp} 128 ${by})` })); w.append(el("rect", { x: 118, y: by, width: 226, height: 11, fill: HOLZ, stroke: HOLZRAND, "stroke-width": 2.5 }));
+  const w = add(el("g")); w.append(el("rect", { x: 118, y: by, width: 226, height: 11, fill: HOLZ, stroke: HOLZRAND, "stroke-width": 2.5 }));
   for (const bx of [134, 326]) add(el("path", { d: `M${bx} ${by + 12}v22q0 0 -8 0`, fill: "none", stroke: "#4c525c", "stroke-width": 5 }));
-  const spaeter = [];
-  BUECHER.forEach(([bx, bw, bh, f], i) => {
-    if (i === 3) { if (!leserBuch) w.append(buch(bx + bw / 2, by, bw, bh, f)); return; }
-    if (!faellt) return w.append(buch(bx + bw / 2, by, bw, bh, f));
-    const u = weich(faellt, i * .05, .62), auf2 = i === 6, ziel = auf2 ? [x + 4, BODEN - auf - hub - 298, 0] : LIEGT[i], a = [bx + bw / 2, by + (bx - 128) * Math.sin(kipp * Math.PI / 180), kipp];
-    const px = a[0] + (ziel[0] - a[0]) * u, py = a[1] + (ziel[1] - a[1]) * u * u, pw = a[2] + (ziel[2] - a[2]) * u;
-    spaeter.push(auf2 && u > .85 ? el("path", { d: `M${px - 48} ${py + 26}L${px} ${py - 6}L${px + 48} ${py + 26}L${px} ${py + 6}Z`, fill: f, stroke: "#24221f", "stroke-width": 3, "stroke-linejoin": "round" }) : buch(px, py, bw, bh, f, pw));
-  });
-  if (katalog) {
-    add(el("rect", { x: 432, y: 14, width: 276, height: 156, rx: 8, fill: "#fff", stroke: "#625d55", "stroke-width": 3 })); add(txt(570, 42, "Katalog", 28, "#625d55")); add(txt(570, 88, "Tritt A: 0,12 m", 34)); add(txt(570, 138, "Tritt B: 0,3 m", 34));
-    if (wahl > 0) deck(add(el("rect", { x: 440, y: 64, width: 260, height: 46, rx: 23, fill: "none", stroke: "#b3261e", "stroke-width": 5 })), wahl);
-  }
+  BUECHER.forEach(([bx, bw, bh, f], i) => { if (i !== 3 || !leserBuch) w.append(buch(bx + bw / 2, by, bw, bh, f)); }); // Buch 3 ist das rote
   if (auf && trittDa) tritt(add, trittX, auf / M);
   if (neben) for (const [nx, nh, t] of neben.liste) tritt(add, nx, nh, t, neben.u);
   const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${BODEN - auf - hub}) scale(2)` })); p.innerHTML = PROF + (schirm ? '<path d="M-52-62V-160Q-52-167.5-58.5-167.5Q-65-167.5-65-159" fill="none" stroke="#24221f" stroke-width="3.4"/><path d="M-52-150L-56.5-112L-52-68L-47.5-112Z" fill="#3a4a7a" stroke="#1d2744" stroke-width="1.4"/><circle cx="-52" cy="-99" r="6" fill="#f2c6a0"/>' : "");
   if (gesicht && typeof profGesicht === "function") profGesicht(p, gesicht);
-  spaeter.forEach(add);
   if (leserBuch) { const g = add(el("g", { transform: `translate(${x - 136} ${BODEN - auf - 214})` })); g.append(el("rect", { x: -118, y: -112, width: 204, height: 118, rx: 5, fill: "#c22a22", stroke: "#24221f", "stroke-width": 3 })); for (const [i, z] of ["Kommazahlen", "leicht", "gemacht"].entries()) { const e = txt(-16, -84 + i * 32, z, 26, "#fff"); e.style.stroke = "none"; g.append(e); } }
   if (masse) { const { schirmText, brettText, zusammen } = masse, oben = BODEN - auf - 2.25 * M;
     if (brettText) mass(add, [52, BODEN], [52, by], brettText, undefined, 32, .75); if (schirmText) mass(add, [HAKEN - 26, BODEN - auf], [HAKEN - 26, oben], schirmText);
     if (zusammen) mass(add, [100, BODEN], [100, oben], zusammen, LILA, 32, .42); }
   return p;
 }
-const ENDE_A = { auf: .12 * M, kipp: 13, faellt: 1, wahl: 1, gesicht: "verlegen" };
-/* ---------- Denkblase im Film: erst die Mathefrage, dann sein Denkfehler ---------- */
-/* Die Blase ist auch im Dunkelmodus weiß, darum stehen hier feste Farben. bild(g) zeichnet den Inhalt in die Gruppe g */
-const denkText = (g, x, y, t, px = 60, f = "#24221f") => { const e = schrift([x, y], t); e.style.cssText = `font-size:${px}px;font-weight:700;fill:${f};stroke:none`; g.append(e); };
-const denkBlase = (svg, kasten, bild) => { const g = gedankenblase(e => svg.append(e), kasten); bild(g); return g; };
-const denkBlende = (g, von, nach) => g.animate([{ opacity: von }, { opacity: nach }], { duration: von < nach ? 300 : 200, fill: "both" }).finished;
-async function denkAblauf(svg, alt, kasten, frage, irrtum) {
-  for (const [bild, ms] of [[frage, 2800], [irrtum, 1700]]) { const g = denkBlase(svg, kasten, bild); await denkBlende(g, 0, 1); await warte(ms); if (alt()) return; await denkBlende(g, 1, 0); g.remove(); }
-}
-const K_KASTEN = { x: 96, y: -274, b: 530, h: 184 }, denkTritt = (g, x) => g.append(el("rect", { x: x - 44, y: -152, width: 88, height: 10, rx: 3, fill: "#3b6fb0", stroke: "#1d3a63", "stroke-width": 3 }), el("path", { d: `M${x - 34} -142V-120M${x + 34} -142V-120`, stroke: "#1d3a63", "stroke-width": 9 }));
-const welcherHoeher = g => { // Mathefrage: Was ist mehr, 0,12 m oder 0,3 m? Beide Tritte sind gleich gezeichnet, die Antwort bleibt offen
-  denkText(g, 246, -196, "0,12 m", 52); denkTritt(g, 246); denkText(g, 372, -184, "?", 84, "#8a1660"); denkText(g, 486, -196, "0,3 m", 52); denkTritt(g, 486); };
-const nurZiffern = g => denkText(g, 361, -180, "12 > 3", 80); // sein Denkfehler: ohne die Null und das Komma
-async function szeneTritt(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = "<svg></svg>"; const svg = ziel.firstChild, NAME = "Professor Daumen angelt mit dem Regenschirm nach einem roten Buch auf einem hohen Brett. Im Katalog stehen Tritt A mit 0,12 Meter und Tritt B mit 0,3 Meter. Er fragt sich, welcher höher ist, und denkt: 12 ist mehr als 3. Er nimmt Tritt A. Der ist zu niedrig. Er hüpft, bleibt am Brett hängen, und alle Bücher fallen herunter, nur das rote nicht. Er denkt wieder an seine Frage.";
-  const bild = o => { regal(svg, { ...o, sag: NAME }); svg.setAttribute("viewBox", "0 -280 720 630"); svg.prepend(el("rect", { y: -280, width: 720, height: 200, fill: "#f6ecd6" })); }; // oben Platz für die Denkblase
-  const frage = () => denkBlase(svg, { ...K_KASTEN, kopf: [392, -22] }, welcherHoeher), LETZT = "„Alle sind unten. Nur das rote nicht.“"; if (ruhig) { bild(ENDE_A); frage(); sag(LETZT); return fertig(); }
-  const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), sanft = u => u * u * (3 - 2 * u), A = .12 * M;
-  bild({}); await warte(700); if (alt()) return;
-  await denkAblauf(svg, alt, { ...K_KASTEN, kopf: [386, 0] }, welcherHoeher, nurZiffern); if (alt()) return;
-  sag("„Tritt A, bitte.“"); await zeit(500, u => bild({ wahl: u })); await warte(500); if (alt()) return;
-  await zeit(900, u => bild({ wahl: 1, auf: 0, neben: { u: 1, liste: [[790 - 370 * sanft(u), .12]] } })); if (alt()) return; // Der Tritt kommt von rechts
-  await zeit(500, u => bild({ wahl: 1, auf: A, trittX: 420 - 90 * sanft(u), hub: 26 * Math.sin(Math.PI * u) - A * (1 - u) * (u < 1 ? 1 : 0) })); if (alt()) return;
-  sag("„Fast.“"); await warte(800); if (alt()) return;
-  sag("„Ein kleiner Hüpfer …“"); await zeit(420, u => bild({ auf: A, wahl: 1, hub: 34 * Math.sin(Math.PI / 2 * u) })); if (alt()) return;
-  blase.hidden = true;
-  await zeit(420, u => bild({ auf: A, wahl: 1, hub: 34 * (1 - u * u), kipp: 13 * sanft(u), gesicht: "erschrocken" })); if (alt()) return;
-  await zeit(1100, u => bild({ ...ENDE_A, gesicht: "erschrocken", faellt: Math.max(u, .001) })); await warte(300); if (alt()) return;
-  bild(ENDE_A); sag(LETZT); await denkBlende(frage(), 0, 1); await warte(1500); if (!alt()) fertig();
-}
-beimZeigen["tritt-1"] = einmal(filmBuehne($("tritt-1"), szeneTritt));
 const ZWEI = [[536, .12, ["A:", "0,12 m"]], [656, .3, ["B:", "0,3 m"]]];
-regal($("b-tritt"), { ...ENDE_A, sag: "Professor Daumen steht auf dem niedrigen Tritt A, ein Buch liegt wie ein Dach auf seinem Kopf. Das Brett hängt schief, nur das rote Buch ist noch oben. Im Katalog: Tritt A 0,12 Meter, Tritt B 0,3 Meter." });
-reihe($("a-tritt"), [{ frage: "Welcher Tritt ist höher? Rate ruhig.", antworten: [
-  ["Tritt A mit 0,12 m", false, "So hat der Professor auch gedacht: 12 ist mehr als 3. Hinter dem Komma zählt man aber anders. Probier eine andere Antwort."],
-  ["Tritt B mit 0,3 m", true, "Im Bild stehen jetzt beide Tritte nebeneinander. Warum 0,3 mehr ist als 0,12, siehst du auf den nächsten Seiten."],
-  ["Beide sind gleich hoch.", false, "Die Tritte sind verschieden hoch. Probier eine andere Antwort."]],
-  nach: () => { $("b-tritt").closest(".rahmen").classList.add("klebt"); spiel($("b-tritt"), 2000, t => regal($("b-tritt"), { ...ENDE_A, neben: { u: weich(t, 700, 1000), liste: ZWEI }, sag: "Neben dem Professor stehen beide Tritte. Tritt B mit 0,3 Meter ist deutlich höher als Tritt A mit 0,12 Meter." })); } }]);
+
+/* ---------- 1 Der Schirm ----------
+   Zuerst steht das Schlussbild vom Film da: drei Griffe, die Breite sieht man nicht. Nach der Antwort gehen die Schirme auf, 320 Punkte = 1 m. */
+const FILMTEXT = "Es regnet. Professor Daumen steht unter einem Schirm, auf dem Schild steht 0,5 Meter. Er ist ihm zu schmal. Im Ständer stecken zwei andere: 0,25 Meter und 0,125 Meter. Man sieht nur die Griffe. Er denkt: 25 ist mehr als 5, und nimmt 0,25 Meter. Der Schirm ist nur halb so breit, seine Haare werden nass. Er denkt: 125 ist noch mehr, und nimmt 0,125 Meter. Dieser Schirm ist so klein, dass nur sein Daumen trocken bleibt. Eine Karte zeigt alle drei: Dass 0,125 Meter am breitesten ist, war falsch, es ist der schmalste. Am Ende stecken drei neue Schirme im Ständer: 0,6 Meter, 0,75 Meter und 0,375 Meter. Welcher ist am breitesten?";
+const SCHIRME = [[.6, "0,6 m", "#8e3fa8", 153], [.75, "0,75 m", "#e8811a", 429], [.375, "0,375 m", "#e2679f", 669]];
+function schirme(svg, t = 1e6) {
+  svg.setAttribute("viewBox", "0 0 780 520"); svg.setAttribute("role", "img"); svg.classList.add("regalbild"); svg.replaceChildren(); const add = e => (svg.append(e), e);
+  add(el("rect", { width: 780, height: 520, fill: "#e4edf1" })); add(el("rect", { y: 470, width: 780, height: 50, fill: "#b9c3c6" }));
+  SCHIRME.forEach(([m, text, farbe, x], i) => { const u = weich(t, 300 + i * 500, 700), w = m * 320, b = Math.max(16, w * u), h = 84 + (w * .36 - 84) * u, y = 302;
+    add(el("path", { d: `M${x} ${y - h}V434Q${x} 454 ${x + 14} 454Q${x + 28} 454 ${x + 28} 438`, fill: "none", stroke: farbe, "stroke-width": 10, "stroke-linecap": "round" }));
+    let d = `M${x - b / 2} ${y}Q${x - b / 2} ${y - h} ${x} ${y - h}Q${x + b / 2} ${y - h} ${x + b / 2} ${y}`; for (let k = 4; k > 0; k--) d += `Q${x - b / 2 + (k - .5) * b / 4} ${y - 14 * u} ${x - b / 2 + (k - 1) * b / 4} ${y}`;
+    add(el("path", { d: d + "Z", fill: farbe, stroke: "#24221f", "stroke-width": 3, "stroke-linejoin": "round" }));
+    if (u === 1) { mass(add, [x - w / 2, 340], [x + w / 2, 340], ""); svg.lastChild.remove(); svg.lastChild.remove(); } add(txt(x, 496, text, 38)); });
+  svg.setAttribute("aria-label", "Drei offene Schirme im gleichen Maßstab. 0,75 Meter ist am breitesten, dann kommt 0,6 Meter. 0,375 Meter ist am schmalsten.");
+}
+beimZeigen["schirm-1"] = einmal(filmBuehne($("schirm-1"), szeneFilm("kommazahlen-1", FILMTEXT)));
+{ const s = $("b-schirm"); s.setAttribute("viewBox", "0 0 780 520"); s.setAttribute("aria-label", "Professor Daumen steht mit nassen Haaren neben einem Ständer. Darin stecken drei Schirme, man sieht nur die Griffe. Auf den Schildern steht 0,6 Meter, 0,75 Meter und 0,375 Meter."); s.append(el("image", { href: "../assets/filme/kommazahlen-1-ende.jpg", width: 780, height: 520 })); }
+reihe($("a-schirm"), [{ frage: "0,6&nbsp;m, 0,75&nbsp;m und 0,375&nbsp;m: Welcher Schirm ist am breitesten? Rate ruhig.", antworten: [
+  ["0,6 m", false, "Die kürzeste Zahl ist nicht immer die größte. Vergleich bei allen drei Zahlen die erste Ziffer nach dem Komma."],
+  ["0,75 m", true, "Im Bild sind jetzt alle drei Schirme offen. Warum 0,75 mehr ist als 0,6 und 0,375, siehst du auf den nächsten Seiten."],
+  ["0,375 m", false, "So denkt der Professor auch: 375 klingt nach viel. Im Film war aber der Schirm mit der längsten Zahl der schmalste. Probier eine andere Antwort."]],
+  nach: () => { $("b-schirm").closest(".rahmen").classList.add("klebt"); spiel($("b-schirm"), 2200, t => schirme($("b-schirm"), t)); } }]);
 
 /* ---------- Feiner teilen ---------- */
 { const s = $("b-zehntel"), B = m => strahl(s, { zehntel: false, beschriftet: [.1], ...m });
@@ -464,7 +434,7 @@ const ARTEN = {
       erst: gefuehrt && { frage: `Schritt 1 von 2: Wie viele Zehntel stehen bei ${k(lang)}? Tipp nur die eine Ziffer ein.`, wert: z2, auch: l, sonst: "Die Zehntel sind die erste Ziffer nach dem Komma.", fehler: [{ wert: z2 * 10 + h, text: "Tipp nur eine Ziffer ein. Die Zehntel stehen direkt hinter dem Komma." }, { wert: h, text: `Die ${h} steht bei den Hundertsteln. Die Zehntel stehen direkt hinter dem Komma.` }, { wert: e, text: `Die ${e} steht vor dem Komma. Das sind die Einer.` }, { wert: z1, text: `Das sind die Zehntel von ${k(kurz)}. Gefragt ist ${k(lang)}.` }], hilfen: [`In der Tafel steht z für Zehntel. Such die Zeile mit ${k(lang)}.`, `Dort steht eine ${z2}.`], danach: `Richtig, bei ${k(lang)} sind es ${z2} Zehntel.` } };
   },
   mal(gefuehrt) {
-    let A, B; do { A = zf(2, 9); B = zf(2, 9); } while (A * B % 10 === 0 || (A === 3 && B === 2) || (A === 2 && B === 3)); const a = A / 10, b = B / 10, l = r6(a * b), P = A * B, s = $("b-ueben");
+    let A, B; do { A = zf(2, 9); B = zf(2, 9); } while (A * B % 10 === 0 || A * B === A + B || (A === 3 && B === 2) || (A === 2 && B === 3)); const a = A / 10, b = B / 10, l = r6(a * b), P = A * B, s = $("b-ueben");
     return { text: `Rechne ${k(a)} · ${k(b)}.`, frage: `Wie viel ist ${k(a)} · ${k(b)}?`, l, vor: () => flaeche(s, a, b, -1, ""), nach: () => bewegung(s, 2300, t => flaeche(s, a, b, t, ""), 93), ok: `${A} · ${B} = ${P}. Zehntel mal Zehntel sind Hundertstel, also ${k(l)}. Im Bild sind ${P} von 100 Feldern farbig.`,
       fehler: [{ wert: P, text: `${A} · ${B} = ${P} stimmt. Das Rechteck ist aber kleiner als das ganze Quadrat, also muss das Ergebnis kleiner als 1 sein.` }, { wert: r6(P / 10), text: P > 10 ? `Beide Zahlen sind kleiner als 1. Dann ist das Ergebnis auch kleiner als 1. Zähl die Stellen nach dem Komma.` : `Eine Stelle zu wenig. Zehntel mal Zehntel sind Hundertstel: zwei Stellen nach dem Komma.` }, { wert: r6(a + b), text: "Du hast zusammengezählt. Hier wird malgenommen." }, { wert: r6(P / 1000), text: "Eine Stelle zu viel. Beide Zahlen haben zusammen zwei Stellen nach dem Komma." }],
       sonst: `Rechne ohne Kommas: ${A} · ${B}. Dann setz das Komma so, dass zwei Stellen dahinter stehen.`, hilfen: [`Ohne Kommas: ${A} · ${B} = ${P}.`, "Beide Zahlen haben eine Stelle nach dem Komma, zusammen zwei.", `${P} Hundertstel sind ${k(l)}.`].slice(gefuehrt ? 1 : 0),
@@ -473,7 +443,7 @@ const ARTEN = {
   rueck() {
     const f = wuerfel([10, 10, 100]), n = f === 10 ? 1 : 2, e = f === 10 ? r6(zf(11, 98) / 10) : zf(11, 98), l = r6(e / f), s = $("b-ueben"); if (Number.isInteger(e) && e % 10 === 0) return ARTEN.rueck(); if (f === 10 && Number.isInteger(e)) return ARTEN.rueck();
     return { text: "Hier rechnest du rückwärts.", frage: `Welche Zahl mal ${f} ergibt ${k(e)}?`, l, vor: () => rechnung(s, `? · ${f} = ${k(e)}`), nach: () => bewegung(s, 2600, t => rueckTafel(s, l, n, t, { obenOffen: true }), 93), ok: `Rückwärts heißt: geteilt durch ${f}. ${k(e)} : ${f} = ${k(l)}. Die Probe: ${k(l)} · ${f} = ${k(e)}.`,
-      fehler: [{ wert: r6(e * f), text: `Du hast ${k(e)} mal ${f} genommen. Gesucht ist die Zahl davor. Sie ist kleiner als ${k(e)}.` }, { wert: e, text: `${k(e)} ist das Ergebnis. Gesucht ist die Zahl davor. Teile durch ${f}.` }, { wert: r6(e / 10), text: "Das ist geteilt durch 10. Bei 100 rücken die Ziffern zwei Stellen." }, { wert: r6(e / 100), text: "Eine Stelle zu weit. Bei 10 rücken die Ziffern nur eine Stelle." }, { wert: r6(e / 1000), text: "Eine Stelle zu weit. Bei 100 rücken die Ziffern zwei Stellen." }],
+      fehler: [{ wert: r6(e * f), text: `Du hast ${k(e)} mal ${f} genommen. Gesucht ist die Zahl davor. Sie ist kleiner als ${k(e)}.` }, { wert: e, text: `${k(e)} ist das Ergebnis. Gesucht ist die Zahl davor. Teile durch ${f}.` }, ...(f === 10 ? [{ wert: r6(e / 100), text: "Eine Stelle zu weit. Bei 10 rücken die Ziffern nur eine Stelle." }] : [{ wert: r6(e / 10), text: "Das ist geteilt durch 10. Bei 100 rücken die Ziffern zwei Stellen." }, { wert: r6(e / 1000), text: "Eine Stelle zu weit. Bei 100 rücken die Ziffern zwei Stellen." }])],
       sonst: `Mach die Probe: Nimm deine Zahl mal ${f}. Kommt ${k(e)} heraus?`, hilfen: [`Das Gegenteil von mal ${f} ist geteilt durch ${f}.`, `Bei „geteilt durch ${f}“ rücken die Ziffern ${n === 1 ? "eine Stelle" : "zwei Stellen"} nach rechts.`, `${k(e)} : ${f} = ${k(l)}.`] };
   },
   plus() {
@@ -503,11 +473,11 @@ const ARTEN = {
   },
   runden() {
     const auf = wuerfel([10, 100]), lang = auf === 100 || Math.random() < .5, n = lang ? zf(1111, 8888) / 1000 : zf(111, 888) / 100, x = r6(n), dig = String(Math.round(x * 1000)), dahinter = +dig[auf === 10 ? 2 : 3], stelle = +dig[auf === 10 ? 1 : 2], s = $("b-ueben"), wort = auf === 10 ? "Zehntel" : "Hundertstel", l = r6(Math.round(r6(x * auf)) / auf);
-    if (stelle === 9 || stelle === 0 || dahinter === 0 || dahinter === 5 || dig[3] === "5" || (lang && dig[3] === "0") || x === 2.37 || x === 5.648) return ARTEN.runden();
+    if (stelle === 9 || stelle === 0 || dahinter === 0 || dahinter === 5 || dig[3] === "5" || (lang && dig[3] === "0") || x === 2.37 || x === 5.648 || (auf === 10 && lang && r6(Math.round(r6(x * 100)) / 100) === l)) return ARTEN.runden();
     const ab = r6(Math.floor(r6(x * auf)) / auf), hoch = r6(ab + 1 / auf), anders = l === ab ? hoch : ab, doppelt = auf === 10 && lang ? r6(Math.round(r6(Math.round(r6(x * 100)) / 100 * 10)) / 10) : NaN;
     return { text: `Runde ${k(x)} auf ${wort}.`, frage: `Welche Zahl mit ${auf === 10 ? "einer Stelle" : "zwei Stellen"} nach dem Komma liegt am nächsten?`, l, vor: () => tafel(s, { sp: lang ? "Ezht" : "Ezh", mark: auf === 10 ? "z" : "h", zeilen: [{ s: k(x) }], sag: `Stellentafel mit ${k(x)}. Hervorgehoben ist die Spalte ${wort}.` }), nach: () => bewegung(s, 1500, t => rundBild(s, x, auf, t), 93),
       ok: `Direkt hinter den ${wort}n steht eine ${dahinter}. Also ${dahinter < 5 ? `bleibt die ${stelle}` : `wird aus der ${stelle} eine ${stelle + 1}`}: ${k(l)}.`,
-      fehler: [{ wert: anders, text: doppelt === anders ? "Runde nicht zweimal nacheinander. Es zählt nur die Ziffer direkt hinter den Zehnteln." : dahinter < 5 ? `Hinter den ${wort}n steht eine ${dahinter}. Bei 0 bis 4 bleibt die Stelle, wie sie ist.` : `Hinter den ${wort}n steht eine ${dahinter}. Ab 5 wird die Stelle um 1 größer.` }, { wert: x, text: "Das ist die Zahl selbst. Sie soll kürzer werden." }, { wert: Math.round(x), text: `Das ist auf Ganze gerundet. Gefragt sind ${wort}.` }, { wert: r6(Math.round(r6(x * 100)) / 100), text: "Das ist auf Hundertstel gerundet. Gefragt sind Zehntel." }, { wert: r6(Math.round(r6(x * 10)) / 10), text: "Das ist auf Zehntel gerundet. Gefragt sind Hundertstel." }],
+      fehler: [{ wert: anders, text: doppelt === anders ? "Runde nicht zweimal nacheinander. Es zählt nur die Ziffer direkt hinter den Zehnteln." : dahinter < 5 ? `Hinter den ${wort}n steht eine ${dahinter}. Bei 0 bis 4 bleibt die Stelle, wie sie ist.` : `Hinter den ${wort}n steht eine ${dahinter}. Ab 5 wird die Stelle um 1 größer.` }, { wert: x, text: "Das ist die Zahl selbst. Sie soll kürzer werden." }, { wert: Math.round(x), text: `Das ist auf Ganze gerundet. Gefragt sind ${wort}.` }, auf === 10 ? { wert: r6(Math.round(r6(x * 100)) / 100), text: "Das ist auf Hundertstel gerundet. Gefragt sind Zehntel." } : { wert: r6(Math.round(r6(x * 10)) / 10), text: "Das ist auf Zehntel gerundet. Gefragt sind Hundertstel." }],
       sonst: `Zur Wahl stehen ${k(ab)} und ${k(hoch)}.`, hilfen: [`${k(x)} liegt zwischen ${k(ab)} und ${k(hoch)}.`, `Schau auf die Ziffer direkt hinter den ${wort}n: ${dahinter}.`, `${dahinter < 5 ? "Bei 0 bis 4 bleibt die Stelle" : "Ab 5 wird die Stelle um 1 größer"}: ${k(l)}.`] };
   },
   umwandeln() {
@@ -541,21 +511,21 @@ beimZeigen.ueben = einmal(ueben);
 window.pruefLoesung = () => fig.soll; // für tools/pruefen.mjs
 
 /* ---------- Erwisch ihn ---------- */
-regal($("b-erwisch-1"), { katalog: false, neben: { u: 1, liste: ZWEI }, masse: { schirmText: "2,25 m", brettText: "2,5 m" }, sag: "Professor Daumen steht am Boden und hält den Regenschirm hoch. Der Griff ist 2,25 Meter hoch, das Brett hängt in 2,5 Meter Höhe. Rechts stehen Tritt A mit 0,12 Meter und Tritt B mit 0,3 Meter." });
+regal($("b-erwisch-1"), { neben: { u: 1, liste: ZWEI }, masse: { schirmText: "2,25 m", brettText: "2,5 m" }, sag: "Professor Daumen steht am Boden und hält den Regenschirm hoch. Der Griff ist 2,25 Meter hoch, das Brett hängt in 2,5 Meter Höhe. Rechts stehen Tritt A mit 0,12 Meter und Tritt B mit 0,3 Meter." });
 erwisch([["Mit Tritt A: 2,25 m + 0,12 m = 2,37 m", "Diese Zeile stimmt. 5 Hundertstel und 2 Hundertstel sind 7 Hundertstel, 2 Zehntel und 1 Zehntel sind 3 Zehntel."], ["Mit Tritt B: 2,25 m + 0,3 m = 2,28 m", null], ["2,37 m ist mehr als 2,28 m.", "Dieser Vergleich stimmt: 3 Zehntel sind mehr als 2 Zehntel. Schau, woher die Zahlen kommen."], ["Also nehme ich Tritt A.", "Das ist die falsche Wahl, ja. Aber schon vorher stimmt eine Zeile nicht."]],
   { richtig: { 2: "Mit Tritt B: 2,25 m + 0,30 m. Die 3 Zehntel kommen zu den 2 Zehnteln.", 3: 0, 4: "" }, tipp: "Schreib die Zahlen Komma unter Komma. An welche Stelle gehört die 3 von 0,3?", ok: "Die 3 in 0,3 sind Zehntel. Er hat sie zu den Hundertsteln gezählt: 5 + 3 = 8. Darum sah Tritt B bei ihm wie der schlechtere aus. Wie hoch er mit Tritt B wirklich kommt, rechnest du gleich aus." });
 $("b-erwisch-2").dataset.unten = 1;
 { const s = $("b-erwisch-2"), A = .3 * M, B = t => { // Vorher steht er am Boden neben Tritt B, sonst sieht man schon, ob es reicht. Nach der Antwort steigt er hinauf.
     const u = t < 0 ? 0 : weich(t, 500, 1100), da = u === 1, add = e => (s.append(e), e);
-    regal(s, { katalog: false, auf: da ? A : 0, hub: da ? 0 : A * Math.min(1, u * 2), neben: da ? null : { u: 1, liste: [[490 - 160 * u, .3]] }, masse: { brettText: "2,5 m", schirmText: u > 0 && !da ? "" : "2,25 m", zusammen: t > 2000 ? "2,55 m" : "" }, sag: t < 0 ? "Professor Daumen steht am Boden, mit dem Schirm kommt er 2,25 Meter hoch. Neben ihm steht Tritt B, 0,3 Meter hoch. Das Brett hängt in 2,5 Meter Höhe. Gesucht ist, wie hoch er auf Tritt B kommt." : "Professor Daumen steht auf Tritt B. Der Griff vom Schirm ist 2,55 Meter über dem Boden, etwas höher als das Brett." });
+    regal(s, { auf: da ? A : 0, hub: da ? 0 : A * Math.min(1, u * 2), neben: da ? null : { u: 1, liste: [[490 - 160 * u, .3]] }, masse: { brettText: "2,5 m", schirmText: u > 0 && !da ? "" : "2,25 m", zusammen: t > 2000 ? "2,55 m" : "" }, sag: t < 0 ? "Professor Daumen steht am Boden, mit dem Schirm kommt er 2,25 Meter hoch. Neben ihm steht Tritt B, 0,3 Meter hoch. Das Brett hängt in 2,5 Meter Höhe. Gesucht ist, wie hoch er auf Tritt B kommt." : "Professor Daumen steht auf Tritt B. Der Griff vom Schirm ist 2,55 Meter über dem Boden, etwas höher als das Brett." });
     if (u === 0 || da) { const x = da ? 400 : 560; mass(add, [x, BODEN], [x, BODEN - A], ""); s.lastChild.remove(); s.lastChild.remove(); add(txt(x + 16, BODEN - 22, "0,3 m", 32, "", "start")); }
     add(txt(566, -20, "Professor mit", 31)); add(txt(566, 16, "Schirm: 2,25 m", 31)); add(txt(566, 66, "Tritt B: 0,3 m", 31)); add(linie([440, 94], [692, 94], { stroke: "var(--text)", "stroke-width": 3 })); add(txt(566, 126, t > 2000 ? "zusammen: 2,55 m" : "zusammen: ? m", 31, LILA)); };
   B(-1);
   rechne($("a-erwisch-2"), { frage: "Wie viele Meter hoch kommt er mit dem Schirm, wenn er auf Tritt B steht? Gemessen wird ab dem Boden.", einheit: "m", wert: 2.55, ok: "2,25 + 0,30 = 2,55. Das ist mehr als 2,5, denn 2,5 ist 2,50. Er kommt an das Buch.",
     fehler: [{ wert: 2.28, text: "Das hat der Professor ausgerechnet. Die 3 in 0,3 sind aber Zehntel, keine Hundertstel. Schreib 0,30." }, { wert: 5.25, text: "Der Tritt ist 0,3 m hoch, nicht 3 m." }, { wert: 2.37, text: "Das ist die Höhe mit Tritt A. Gefragt ist Tritt B mit 0,3 m." }, { wert: 2.5, text: "In 2,5 m Höhe hängt das Brett. Gefragt ist, wie hoch er mit dem Schirm kommt." }, { wert: 1.95, text: "Du hast abgezogen. Er steht aber auf dem Tritt, also kommt er höher." }, { wert: 2.253, text: "Die 3 gehört zu den Zehnteln, nicht ganz ans Ende." }, { wert: 2.8, text: "Das wäre 2,5 + 0,3. Der Schirm reicht vom Tritt aus aber 2,25 m weit." }],
     sonst: "Zähl zusammen: 0,3 m Tritt und 2,25 m bis zum Griff vom Schirm.", hilfen: ["Schreib 0,3 als 0,30.", "Schreib 2,25 und 0,30 untereinander, Komma unter Komma.", "2,25 + 0,30 = 2,55."], dann: () => bewegung(s, 2400, B, 93) }); }
-{ const s = $("szene-ende").appendChild(el("svg")); regal(s, { katalog: false, auf: .3 * M, leserBuch: true, schirm: false, gesicht: "verlegen", sag: "Professor Daumen steht auf dem höheren Tritt B und hält das rote Buch in der Hand. Darauf steht: Kommazahlen leicht gemacht. Das Brett hängt gerade, die anderen Bücher stehen alle noch." });
-  $("blase-ende").textContent = "„Das hätte ich vorher gebraucht.“"; $("blase-ende").hidden = false; }
+{ const s = $("szene-ende").appendChild(el("svg")); regal(s, { auf: .3 * M, leserBuch: true, schirm: false, gesicht: "verlegen", sag: "Professor Daumen steht auf dem höheren Tritt B und hält das rote Buch in der Hand. Darauf steht: Kommazahlen leicht gemacht. Das Brett hängt gerade, die anderen Bücher stehen alle noch." });
+  $("blase-ende").textContent = "„Das hätte ich im Regen gebraucht.“"; $("blase-ende").hidden = false; }
 
 /* Rechnungen und „0,3 m“ brechen nicht mitten in der Zeile um */
 const fest = wo => { const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { const n = t.data.replace(/(\d) ([+−·:=<]) (?=[\d?])/g, "$1\u00a0$2\u00a0").replace(/(\d) (?=(€|m²|cm|m|s|ct|Meter|Euro|Cent|Zehntel|Hundertstel|Tausendstel)(?![a-zäöü]))/g, "$1\u00a0").replace(/(\d)-(?=mal\b)/g, "$1\u2011").replace(/(Tritt) (?=[AB]\b)/g, "$1\u00a0"); if (n !== t.data) t.data = n; } };

@@ -162,55 +162,36 @@ function geowerk(id, svg, c) {
 }
 
 /* ---------- 1 Der Matsch: Karte von oben in Metern ----------
-   Haustür T, der Straßenrand ist eine schräge Gerade. Senkrecht sind es 8 m, geradeaus nach oben 10 m. Jedes Brett ist 2 m lang. */
+   Hauseingang T, der Straßenrand ist eine schräge Gerade. Senkrecht sind es 8 m, geradeaus nach oben 10 m. Jedes Brett ist 2 m lang. */
 const TUER = [0, 0], RAND = { p: [-4.8, 6.4], w: Math.atan2(3, 4) / RAD }, QUER = RAND.w + 90, KARTE = [-12.6, 7.4, -1.9, 12.3];
 const wegBis = s => { const f = stelle(RAND, s); return { f, l: weite(TUER, f), w: Math.atan2(f[1], f[0]) / RAD }; };
-/* bretter: [[Richtung, wie viele, auch halbe]], prof: [Haltung, Punkt, eingesunken], fahne: Stelle am Straßenrand, schuhe: Punkt */
-function matsch(K, { bretter = [], prof = null, fahne = null, weg = null, schuhe = null, mass = false } = {}) {
+/* bretter: [[Richtung, wie viele, auch halbe]], prof: [Haltung, Punkt, eingesunken], fahne: Stelle am Straßenrand, ausgehaengt: Seine Haustür liegt hinter dem vierten Brett */
+function matsch(K, { bretter = [], prof = null, fahne = null, weg = null, ausgehaengt = false, mass = false } = {}) {
   const n = nrm(RAND.w), a = stelle(RAND, -40), b = stelle(RAND, 40);
   flaeche(K, [[-20, -9], [20, -9], [20, 20], [-20, 20]], "#8cc36c"); flaeche(K, [a, b, plus(b, n, -40), plus(a, n, -40)], "#b98f61");
   for (const [x, y, r] of [[-9.5, 1.2, 1.1], [-5.6, 2.1, 1.3], [-1.9, 5.2, .9], [3, 3.2, 1.4], [4.9, 7.2, 1.2], [3.4, 9.8, .9], [-8.7, -.8, .9], [5.4, .3, 1]]) { const q = K.P([x, y]); K.auf(0, el("ellipse", { cx: q[0], cy: q[1], rx: r * K.m, ry: r * K.m * .42, fill: "#9c7348" })); }
   flaeche(K, [a, b, plus(b, n, 2.6), plus(a, n, 2.6)], "#8b8f99"); str(K, plus(a, n, 1.3), plus(b, n, 1.3), "#fff", 4, { eb: 0, dash: "26 22" }); str(K, a, b, "#fff", 6, { eb: 0 });
   { const q = K.P([-9.6, 2.8 + 1.65]), e = K.auf(0, schrift(q, "Straße")); e.setAttribute("transform", `rotate(${-RAND.w} ${q[0]} ${q[1]})`); e.style.fill = "#fff"; e.style.stroke = "#5a5e68"; }
   const h = K.P([-.7, 0]), hb = 4.9 * K.m; K.auf(0, el("rect", { x: h[0], y: h[1], width: hb, height: 90, fill: "#c9623a", stroke: "#7a3a20", "stroke-width": 4 })); K.auf(0, linie([h[0], h[1] + 38], [h[0] + hb, h[1] + 38], { stroke: "#7a3a20", "stroke-width": 4 })); K.auf(0, el("rect", { x: K.P([-.5, 0])[0], y: h[1] - 7, width: K.m, height: 16, fill: "#f2dfb4", stroke: "#5c3f20", "stroke-width": 4 }));
-  { const e = txt(K, [1.75, 0], "Haustür", TX, 0, 50); e.style.fill = "#fff"; e.style.stroke = "#7a3a20"; }
+  { const e = txt(K, [1.75, 0], "Hauseingang", TX, 0, 50); e.style.fill = "#fff"; e.style.stroke = "#7a3a20"; }
   const dunkel = (e, f = "#24221f") => { e.style.fill = f; e.style.stroke = "#fff"; return e; };
   if (weg) { str(K, TUER, weg.f, "#8a1660", 6, { dash: weg.fest ? undefined : "12 12" }); }
   for (const [w, wie] of bretter) for (let i = 0; i < wie; i++) { const u = rtg(w), v = nrm(w), s = 2 * i + .06, e = 2 * (i + Math.min(wie - i, 1)) - .06, br = .27; if (e <= s) continue;
     flaeche(K, [plus(plus(TUER, u, s), v, br), plus(plus(TUER, u, e), v, br), plus(plus(TUER, u, e), v, -br), plus(plus(TUER, u, s), v, -br)], "#e2b678", { stroke: "#5c3f20", "stroke-width": 3 }); if (mass && wie - i >= 1) dunkel(txt(K, plus(TUER, u, 2 * i + 1), "2\u00a0m", TX, mass * 48 * Math.abs(v[0]), -mass * 48 * v[1] * Math.sign(v[0] || 1))); }
-  if (schuhe) { const q = K.P(schuhe); K.auf(1, el("ellipse", { cx: q[0], cy: q[1] + 6, rx: 40, ry: 11, fill: "#8a6239" })); for (const x of [-17, 13]) K.auf(1, el("path", { d: `M${q[0] + x + 12} ${q[1] + 7}v-26h-12v13q-15 1-16 13z`, fill: "#37312e", stroke: "#fff", "stroke-width": 2.5, "stroke-linejoin": "round" })); }
+  if (ausgehaengt) { // die Haustür als fünftes Stück, 2 m lang, mit Klinke
+    const kasten = (x, y0, y1, f, d) => flaeche(K, [[-x, y0], [x, y0], [x, y1], [-x, y1]], f, { stroke: "#1d4a7d", "stroke-width": d }); kasten(.47, 8.06, 9.94, "#3f7fc4", 3); kasten(.3, 8.26, 8.9, "#2f66a3", 2); kasten(.3, 9.1, 9.74, "#2f66a3", 2);
+    const q = K.P([-.36, 9]); K.auf(1, el("circle", { cx: q[0], cy: q[1], r: 5, fill: "#f0b41c", stroke: "#5c3f20", "stroke-width": 1.5 })); }
   if (fahne !== null) { const q = K.P(stelle(RAND, fahne)); K.auf(3, linie(q, [q[0], q[1] - 62], { stroke: "#24221f", "stroke-width": 5 })); K.auf(3, el("path", { d: `M${q[0]} ${q[1] - 62}l42 14l-42 14z`, fill: "#8a1660", stroke: "#fff", "stroke-width": 2 })); K.auf(3, el("circle", { cx: q[0], cy: q[1], r: 9, fill: "#8a1660", stroke: "#fff", "stroke-width": 3 })); }
-  if (prof) { const q = K.P(prof[1]), t = prof[2] || 0, g = K.auf(3, el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${q[0]} ${q[1] + t}) scale(.62)` })); g.innerHTML = profBild(prof[0]); if (prof[3]) g.querySelectorAll(".bein1>path:last-child,.bein2>path:last-child").forEach(e => e.remove()); // ohne Schuhe sieht man beide Socken
+  if (prof) { const q = K.P(prof[1]), t = prof[2] || 0, g = K.auf(3, el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${q[0]} ${q[1] + t}) scale(.62)` })); g.innerHTML = profBild(prof[0]);
     if (t) K.auf(3, el("ellipse", { cx: q[0], cy: q[1] + t + 1, rx: 34, ry: 11, fill: "#8a6239" })); }
   return dunkel;
 }
-/* Denkblase: von der Haustür zur Straße. Welcher Weg ist am kürzesten, wie lang ist er? Alle Wege sehen gleich aus, sonst wäre es verraten */
-const WEG_BLASE = { x: 96, y: 0, b: 590, h: 250, kopf: [466, 608], tief: 180 }, WEG_ENDE = { ...WEG_BLASE, kopf: [454, 314], tief: 0 };
-const strasseKlein = g => { g.append(linie([206, 154], [374, 28], { stroke: "#8b8f99", "stroke-width": 30 }), linie([206, 154], [374, 28], { stroke: "#fff", "stroke-width": 4, "stroke-dasharray": "16 12" })); };
-const tuerKlein = g => g.append(el("rect", { x: 318, y: 208, width: 64, height: 22, fill: "#c9623a", stroke: "#7a3a20", "stroke-width": 4 }));
-const wieKurz = g => { strasseKlein(g); for (const p of [[350, 70], [282, 121], [232, 158]]) g.append(linie([350, 204], p, { stroke: "#8a1660", "stroke-width": 7, "stroke-dasharray": "13 9" })); tuerKlein(g); denkText(g, 530, 128, "? m", 92, DENKFRAGE); };
-const geradeaus = g => { strasseKlein(g); for (const i of [0, 1, 2, 3]) g.append(el("rect", { x: 341, y: 173 - i * 34, width: 18, height: 32, fill: "#e2b678", stroke: "#5c3f20", "stroke-width": 3 })); tuerKlein(g); denkText(g, 520, 128, "4", 100, "#b84a00"); g.append(el("rect", { x: 566, y: 92, width: 20, height: 68, fill: "#e2b678", stroke: "#5c3f20", "stroke-width": 4 })); }; // sein Denkfehler: geradeaus ist am kürzesten, 4 Bretter reichen
-async function szeneMatsch(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Eine Karte von oben. Die Straße läuft schräg. In der Denkblase von Professor Daumen gehen mehrere Wege von der Haustür zur Straße, daneben steht ein Fragezeichen und Meter: Wie lang ist der kürzeste? Dann denkt er: geradeaus, mit 4 Brettern. Er legt 4 Bretter gerade nach oben durch den Matsch. Nach dem vierten Brett fehlt noch ein Stück. Er macht einen großen Schritt und bleibt mit den Schuhen im Matsch stecken. In der Denkblase steht wieder die Frage."></svg>';
-  const [x0, x1, y0, y1] = KARTE, svg = ziel.firstChild, K = karte(svg, [x0, x1, y0, y1 + 7.6]), bild = o => { K.leeren(); matsch(K, o); }, R = 90, ende = () => bild({ bretter: [[R, 4]], prof: [["erschrickt", {}], [0, 8.75], 16], mass: 1 }), frage = () => denkBlase(svg, WEG_ENDE, wieKurz), schluss = "„Meine Schuhe bleiben wohl hier.“"; // oben mehr Platz für die Blase
-  if (ruhig) { ende(); frage(); sag(schluss); return fertig(); }
-  const lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  bild({ prof: [["steht", { arm: [40, 150] }], [0, .1]] }); await warte(700); if (alt()) return;
-  await denkAblauf(svg, alt, WEG_BLASE, wieKurz, geradeaus); if (alt()) return;
-  sag("„Immer der Nase nach. Das ist bestimmt am kürzesten.“");
-  for (let i = 0; i < 4; i++) { await lauf(300, u => bild({ bretter: [[R, i + u]], prof: [["steht", { arm: [60, 40], arm2: [40, 40] }], [0, Math.max(2 * i - .3, .1)]] })); if (alt()) return;
-    await lauf(330, (u, t) => bild({ bretter: [[R, i + 1]], prof: [["steht", { schritt: t / 55 }], [0, Math.max(2 * i - .3, .1) + (2 * i + 1.7 - Math.max(2 * i - .3, .1)) * u]] })); if (alt()) return; }
-  bild({ bretter: [[R, 4]], prof: [["steht", { gesicht: "verlegen" }], [0, 7.7]], mass: 1 }); sag("„Das waren alle vier. Dann eben ein großer Schritt.“"); await warte(1500); if (alt()) return;
-  blase.hidden = true; await lauf(350, u => bild({ bretter: [[R, 4]], prof: ["geht", [0, 7.7 + 1.05 * u]], mass: 1 })); if (alt()) return;
-  await lauf(600, u => bild({ bretter: [[R, 4]], prof: [["erschrickt", {}], [0, 8.75], 16 * u], mass: 1 })); if (alt()) return;
-  ende(); sag(schluss); await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
-}
+const FILMTEXT = "Ein Haus ohne Dach, davor viel Matsch. Dahinter läuft eine Straße schräg durch das Bild. Professor Daumen steht mit 4 Brettern im Haus. In der Denkblase gehen mehrere Wege vom Hauseingang zur Straße: Welcher ist am kürzesten? Er denkt: Geradeaus ist am kürzesten, und legt die 4 Bretter geradeaus, jedes 2 Meter lang. Bis zur Straße fehlt noch ein Stück. Da nimmt er seine Haustür und legt sie als letztes Stück hin. Drüben schließt er die liegende Tür sorgfältig ab. Das Haus steht offen, eine Ente geht hinein. Von oben sieht man: Geradeaus ist nicht am kürzesten, denn die Straße ist schräg. Mehrere lila Wege führen zur Straße. Wie weit ist es auf dem kürzesten Weg?";
 let fahne = null;
 ziehen("a-d1", $("d1"), { kasten: KARTE, frage: "Zieh die Fahne im Bild oder schieb den Regler.", min: -6, max: 7, step: .1, start: 6.6, label: "Fahne am Straßenrand entlangschieben", wert: v => "Fahne steht am Straßenrand", offen: true,
   bild: (K, v) => { matsch(K, { fahne: v }); }, griff: v => plus(stelle(RAND, v), [0, .9]), wo: p => laengs(plus(p, [0, -.9]), RAND),
   beim: v => { fahne = v; const a = $("a-d1").querySelector(".antwort"); if (!a.textContent) { a.className = "antwort ok"; a.innerHTML = "<p>Deine Fahne steht. Du kannst sie noch verschieben. Am Ende siehst du, ob die 4 Bretter bis dahin reichen.</p>"; geloest($("a-d1"), a); } } });
-beimZeigen["matsch-1"] = einmal(filmBuehne($("matsch-1"), szeneMatsch));
+beimZeigen["matsch-1"] = einmal(filmBuehne($("matsch-1"), szeneFilm("parallel-1", FILMTEXT)));
 
 /* ---------- 2 Linien ---------- */
 /* breit: so viele Zentimeter sind im Bild zu sehen. fett: Nummer der Linie. namen: wie viele Fachnamen schon dastehen */
@@ -472,20 +453,20 @@ $("ueb-neu").onclick = () => { ueben(); $("s1").scrollIntoView({ block: "center"
 beimZeigen.ueben = einmal(ueben); window.pruefLoesung = () => soll; // für tools/pruefen.mjs
 
 /* ---------- 8 Erwisch ihn ---------- */
-{ const K = karte($("e1"), KARTE); matsch(K, { bretter: [[90, 4]], schuhe: [0, 8.75], mass: 1 }); }
-erwisch([["Der Straßenrand ist eine Gerade. Ich suche den kürzesten Weg von der Haustür dorthin.", "Diese Zeile stimmt. Genau das ist die Aufgabe."], ["Der kürzeste Weg steht senkrecht auf dem Straßenrand.", "Diese Zeile stimmt. Das hast du beim Messen auch gesehen."], ["Meine Bretter gehen auf der Karte gerade nach oben. Also stehen sie senkrecht auf dem Straßenrand.", null], ["Darum liegen meine Bretter auf dem kürzesten Weg.", "Falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
+{ const K = karte($("e1"), KARTE); matsch(K, { bretter: [[90, 4]], ausgehaengt: true, mass: 1 }); }
+erwisch([["Der Straßenrand ist eine Gerade. Ich suche den kürzesten Weg vom Hauseingang dorthin.", "Diese Zeile stimmt. Genau das ist die Aufgabe."], ["Der kürzeste Weg steht senkrecht auf dem Straßenrand.", "Diese Zeile stimmt. Das hast du beim Messen auch gesehen."], ["Meine Bretter gehen auf der Karte gerade nach oben. Also stehen sie senkrecht auf dem Straßenrand.", null], ["Darum liegen meine Bretter auf dem kürzesten Weg.", "Falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
   { richtig: { 3: "Ich lege die Bretter im rechten Winkel zum Straßenrand. Auf der Karte liegen sie dann schräg.", 4: "" }, tipp: "Schau im Bild, welcher Winkel zwischen den Brettern und dem Straßenrand wäre.", ok: "Die Straße liegt schräg. Auf der Karte gerade nach oben ist deshalb nicht senkrecht zu ihr. Er hat „senkrecht“ mit „von unten nach oben“ verwechselt." });
-{ const lg = v => wegBis(v).l; ziehen("a-e2a", $("e2"), { kasten: KARTE, frage: '<span class="schritt">Schritt 1 von 2</span>Schieb das Ende vom Weg dorthin, wo er am kürzesten ist.', min: -6, max: 7, step: .1, start: 6, label: "Ende vom Weg am Straßenrand verschieben", wert: v => "Weg von der Haustür zum Straßenrand", bild: (K, v) => { const w = wegBis(v); matsch(K, { weg: w, schuhe: [0, 8.75] }); const q = K.P(w.f); K.auf(3, el("circle", { cx: q[0], cy: q[1], r: 17, fill: "#8a1660", stroke: "#fff", "stroke-width": 4 })); }, griff: v => stelle(RAND, v), wo: p => laengs(p, RAND), knopf: "Bretter legen", loesung: 0, offen: true,
+{ const lg = v => wegBis(v).l; ziehen("a-e2a", $("e2"), { kasten: KARTE, frage: '<span class="schritt">Schritt 1 von 2</span>Schieb das Ende vom Weg dorthin, wo er am kürzesten ist.', min: -6, max: 7, step: .1, start: 6, label: "Ende vom Weg am Straßenrand verschieben", wert: v => "Weg vom Hauseingang zum Straßenrand", bild: (K, v) => { const w = wegBis(v); matsch(K, { weg: w, ausgehaengt: true }); const q = K.P(w.f); K.auf(3, el("circle", { cx: q[0], cy: q[1], r: 17, fill: "#8a1660", stroke: "#fff", "stroke-width": 4 })); }, griff: v => stelle(RAND, v), wo: p => laengs(p, RAND), knopf: "Bretter legen", loesung: 0, offen: true,
   pruef: v => Math.abs(v) < .95 ? null : `Die 4 Bretter reichen hier nicht. ${Math.abs(v) < 2.4 ? "Es fehlt nur noch wenig. " : ""}Welcher Winkel muss zwischen Weg und Straßenrand sein?`, hilfen: ["Der kürzeste Weg steht senkrecht auf dem Straßenrand. Halte in Gedanken deine gefaltete Ecke an die Straße.", "Hier ist der rechte Winkel. Tipp jetzt auf „Bretter legen“."], ok: "Hier ist ein rechter Winkel. Die 4 Bretter reichen genau bis zum Straßenrand.",
-  dann: K => { const s = (n, m) => { K.leeren(); matsch(K, { bretter: [[QUER, n]], schuhe: [0, 8.75], mass: m }); rechter(K, wegBis(0).f, RAND.w + 180, "#24221f", 26); }; bewegung($("e2"), 2600, t => s(4 * weich(t, 300, 2000), t >= 2600 ? 1 : 0));
+  dann: K => { const s = (n, m) => { K.leeren(); matsch(K, { bretter: [[QUER, n]], ausgehaengt: true, mass: m }); rechter(K, wegBis(0).f, RAND.w + 180, "#24221f", 26); }; bewegung($("e2"), 2600, t => s(4 * weich(t, 300, 2000), t >= 2600 ? 1 : 0));
     frage(); } });
-  const frage = () => { aufgabe($("a-e2b"), { frage: '<span class="schritt">Schritt 2 von 2</span>4 Bretter liegen hintereinander, jedes ist 2\u00a0m lang. Wie weit ist es auf dem kürzesten Weg von der Haustür zur Straße?', einheit: "m", wert: 8, tol: .01, ok: "4\u00a0·\u00a02 = 8. Auf der Karte gerade nach oben sind es 10\u00a0m, da fehlt genau ein Brett.", fehler: [{ wert: 4, text: "4 ist die Zahl der Bretter. Jedes ist 2\u00a0m lang." }, { wert: 6, text: "Du hast 4 + 2 gerechnet. Es sind viermal 2\u00a0m." }, { wert: 2, text: "Das ist nur ein Brett. Es liegen 4 hintereinander." }, { wert: 10, text: "10\u00a0m wären es auf der Karte gerade nach oben, mit einem fünften Brett. Gefragt ist der kürzeste Weg." }], sonst: "Zähl die Bretter zusammen. Jedes ist 2\u00a0m lang.", hilfen: ["Ein Brett sind 2\u00a0m, zwei Bretter 4\u00a0m, drei Bretter 6\u00a0m.", "4\u00a0·\u00a02 = 8."] }); }; spaeter("a-e2b", frage); }
+  const frage = () => { aufgabe($("a-e2b"), { frage: '<span class="schritt">Schritt 2 von 2</span>4 Bretter liegen hintereinander, jedes ist 2\u00a0m lang. Wie weit ist es auf dem kürzesten Weg vom Hauseingang zur Straße?', einheit: "m", wert: 8, tol: .01, ok: "4\u00a0·\u00a02 = 8. Auf der Karte gerade nach oben sind es 10\u00a0m, da fehlt genau ein Brett. Dort liegt die Haustür.", fehler: [{ wert: 4, text: "4 ist die Zahl der Bretter. Jedes ist 2\u00a0m lang." }, { wert: 6, text: "Du hast 4 + 2 gerechnet. Es sind viermal 2\u00a0m." }, { wert: 2, text: "Das ist nur ein Brett. Es liegen 4 hintereinander." }, { wert: 10, text: "10\u00a0m wären es auf der Karte gerade nach oben, mit einem fünften Brett. Gefragt ist der kürzeste Weg." }], sonst: "Zähl die Bretter zusammen. Jedes ist 2\u00a0m lang.", hilfen: ["Ein Brett sind 2\u00a0m, zwei Bretter 4\u00a0m, drei Bretter 6\u00a0m.", "4\u00a0·\u00a02 = 8."] }); }; spaeter("a-e2b", frage); }
 
-/* Ende: Er geht in Socken über die Bretter zur Straße */
+/* Ende: Er geht über die Bretter zur Straße */
 beimZeigen.ende = () => {
-  const z = $("szene-ende"); z.innerHTML = '<svg role="img" aria-label="Die 4 Bretter liegen jetzt senkrecht zum Straßenrand. Professor Daumen ist in Socken an der Straße angekommen, eine Socke rot, eine grün. Seine Schuhe stecken noch im Matsch."></svg>';
-  const K = karte(z.firstChild, KARTE), F = wegBis(0).f, b = $("blase-ende"), nr = ++filmLauf, mal = (p, h) => { K.leeren(); matsch(K, { bretter: [[QUER, 4]], schuhe: [0, 8.75], mass: 1, fahne, prof: [h, p, 0, true] }); rechter(K, F, RAND.w + 180, "#24221f", 26); };
-  const schluss = () => { mal(plus(F, nrm(RAND.w), .9), "stolz"); b.hidden = false; }; b.textContent = "„Acht Meter. Meine Schuhe hole ich, wenn es trocken ist.“";
+  const z = $("szene-ende"); z.innerHTML = '<svg role="img" aria-label="Die 4 Bretter liegen jetzt senkrecht zum Straßenrand. Professor Daumen ist an der Straße angekommen. Seine Haustür liegt noch dort, wo er zuerst gegangen ist."></svg>';
+  const K = karte(z.firstChild, KARTE), F = wegBis(0).f, b = $("blase-ende"), nr = ++filmLauf, mal = (p, h) => { K.leeren(); matsch(K, { bretter: [[QUER, 4]], ausgehaengt: true, mass: 1, fahne, prof: [h, p] }); rechter(K, F, RAND.w + 180, "#24221f", 26); };
+  const schluss = () => { mal(plus(F, nrm(RAND.w), .9), "stolz"); b.hidden = false; }; b.textContent = "„Acht Meter, ganz ohne Haustür. Jetzt hänge ich sie wieder ein. Wo ist nur der Schlüssel?“";
   if (fahne !== null) { const l = rund(wegBis(fahne).l, 1); $("ende-fahne").innerHTML = `<b>Und deine Fahne vom Anfang?</b> ` + (l <= 8.05 ? `Sie steht an der richtigen Stelle. Bis dorthin sind es ${cm(l, "m")}, die 4 Bretter reichen.` : `Bis dorthin sind es ungefähr ${cm(l, "m")}. Die 4 Bretter sind zusammen 8\u00a0m lang. Sie reichen nicht ganz.`); }
   if (ruhig || !profAn) return schluss(); b.hidden = true; let t0 = null; requestAnimationFrame(function s(t) { if (nr !== filmLauf || !z.offsetHeight) return; t0 ??= t; const u = Math.min((t - t0) / 3600, 1); if (u === 1) return schluss(); mal(mitte([0, .1], plus(F, nrm(RAND.w), .9), u), ["steht", { schritt: (t - t0) / 90 }]); requestAnimationFrame(s); });
 };

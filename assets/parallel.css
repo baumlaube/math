@@ -27,15 +27,9 @@ button.hilfe,.knoepfe .haupt{display:inline-flex;align-items:center;gap:.45rem}
 .saetze span{display:flex;gap:.4rem}.saetze button{padding:.3rem .7rem}
 .saetze .an{background:var(--gutbg);border-color:var(--gut)}
 .weiter{padding-left:1.2rem}.weiter li{padding:.35rem 0}
-/* Erste Seite: Tafel unter dem Endbild, Knöpfe in die freien Ecken */
-#matsch-1 .zwischen{position:static;background:#1c1a17;border-radius:.8rem}
-#matsch-1 .zwischen strong{margin:.2rem 0}
-.zwischen p{max-width:24rem;margin:auto}
-#matsch-1 .pfeil{top:auto;bottom:.4rem}
-#matsch-1 .ecke{left:auto;right:.3rem}
-.ohne-prof #matsch-1 .ecke{position:absolute;padding:0}
-#film-blase,#blase-ende{margin-left:auto;margin-right:auto;min-width:14rem}
-#film-blase:before{left:55%;right:auto}
+/* Erste Seite: Knöpfe unter der Karte, sonst verdecken sie den Hauseingang */
+#matsch-1:not(.film) .ecke{position:static;margin:.6rem .3rem .3rem}
+#blase-ende{margin-left:auto;margin-right:auto;min-width:14rem}
 /* Am Ende steht die Blase über dem Bild, die Spitze zeigt auf den Professor. Ihr Platz ist von Anfang an frei. */
 #ende #blase-ende{width:auto;margin:.6rem 0 .9rem;text-align:center}#ende #blase-ende[hidden]{display:block!important;visibility:hidden}.ohne-prof #ende #blase-ende{display:none!important}
 #ende #blase-ende:before{left:calc(36% - .5rem);top:auto;bottom:-.6rem;border-width:0 2px 2px 0}
@@ -47,9 +41,3 @@ svg .papierecke{touch-action:none}
 #ueben .rahmen>.pfeil{margin:.3rem .4rem .4rem auto}
 #ueben .rahmen>.pfeil:not(.bereit){display:none}
 .ganz{white-space:nowrap}
-/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
-#matsch-1.film .zwischen{position:static;background:#1c1a17}
-#matsch-1.film .pfeil.nur-film,#matsch-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#matsch-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem;padding:0}
-#matsch-1 #film-blase{min-width:14rem}
-@media (min-width:52rem){#matsch-1.film .rahmen{max-width:clamp(20rem,calc((100vh - 31rem) * 0.95),32rem)}#matsch-1.film .zwischen{padding:.5rem;gap:.4rem;font-size:.95rem;line-height:1.3}#matsch-1.film .zwischen strong{font-size:1.1rem;margin:.1rem 0}#matsch-1.film .zwischen p{margin:0}}

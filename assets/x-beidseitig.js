@@ -130,88 +130,55 @@ function paketeWeg(svg, vor, nach, tun = "") {
   });
 }
 
-/* ---------- Die Wippe ----------
-   links: Professor (70 kg) und außen sein Paket, rechts 4 Pakete und der Mehlsack, oben: Bildrand, im Film mit Platz für die Knöpfe. Beide Gewichte wirken gleich weit außen: 70 · 187 + 20 · 245 = 90 · 200.
-   w: Neigung, prof: { d: Abstand von der Mitte, hub, dreh, bein } oder { x, y } am Boden, paketL: Weg des linken Pakets (0 = auf dem Brett, 1 = am Boden, null = fort), r: Pakete rechts, sack: true. */
-const MITTE = 340, BRETT = 316, GRAS = 388, KIPP = 14.5, SCHRAEG = Math.PI / 180;
-function wippe(svg, { w = 0, prof = { d: 187 }, paketL = 0, r = 4, sack = true, text = "x", kg = true, breit = 62, hoch = 0, wolke = 0, oben: rand = 26 }) {
-  svg.setAttribute("viewBox", `-60 ${rand} 780 ${430 - rand}`); svg.classList.add("hell"); svg.replaceChildren(); const add = e => (svg.append(e), e);
-  add(el("rect", { x: -60, y: -60, width: 780, height: GRAS + 60, fill: "#cdeafc" })); add(el("rect", { x: -60, y: GRAS, width: 780, height: 60, fill: "#8cc36c" }));
-  add(el("path", { d: `M${MITTE - 34} ${GRAS}L${MITTE} ${BRETT - 4}L${MITTE + 34} ${GRAS}Z`, fill: "#5d6b7d", stroke: "#33405a", "stroke-width": 3 }));
-  const g = add(el("g", { transform: `rotate(${w} ${MITTE} ${BRETT})` })), gadd = e => (g.append(e), e), weg = (e, h) => { if (h) { e.setAttribute("transform", `translate(0 ${-150 * h})`); e.setAttribute("opacity", 1 - h); } return e; };
-  gadd(el("rect", { x: MITTE - 278, y: BRETT - 6, width: 556, height: 13, rx: 5, fill: "#d6402b", stroke: "#7d1f12", "stroke-width": 2 })); add(el("circle", { cx: MITTE, cy: BRETT, r: 8, fill: "#f2b705", stroke: "#7a5600", "stroke-width": 2 }));
-  const oben = BRETT - 7, b = breit, h = 50, ml = b > 70 ? 248 : 245, mr = b > 70 ? 196 : 200; // breite Pakete: 70 · 181 + 20 · 248 = 90 · 196
-  for (let i = 0; i < r; i++) paket(e => gadd(weg(e, i === r - 1 ? hoch : 0)), MITTE + mr + (i % 2 ? 1 : -b - 1), oben - h - Math.floor(i / 2) * (h + 1), b, h, text);
-  if (paketL !== null) for (let i = 0; i < 4 - r; i++) paket(add, 648, GRAS - h - i * (h + 1), b, h, text);
-  const mehl = (f, x, y) => { f(el("path", { d: `M${x + 6} ${y - 64}Q${x + 55} ${y - 74} ${x + 104} ${y - 64}Q${x + 114} ${y - 33} ${x + 106} ${y - 2}Q${x + 55} ${y + 3} ${x + 4} ${y - 2}Q${x - 4} ${y - 33} ${x + 6} ${y - 64}Z`, fill: "#f4efe3", stroke: "#8f8672", "stroke-width": 3 })); for (const [w, dy, kl] of [["Mehl", 49, ""], ["10 kg", 20, "t-gross"]]) { const t = schrift([x + 55, y - dy], w, kl); t.style.cssText = "font-size:29px;stroke:none"; f(t); } };
-  if (sack) mehl(gadd, MITTE + 145, oben - Math.ceil(r / 2) * (h + 1) - 1); else mehl(add, 604, GRAS);
-  if (paketL !== null) { // rutscht nach links über die Kante, fällt dann ins Gras
-    const u = Math.min(paketL / .45, 1), f = Math.max(0, (paketL - .45) / .55), x = MITTE - ml - b / 2 - 48 * u;
-    if (!f) paket(e => gadd(weg(e, hoch)), x, oben - h, b, h, text); else { const y0 = oben - h, x1 = Math.max(x - 30 * f, -52); const p = add(el("g", { transform: `rotate(${-18 * Math.sin(f * Math.PI)} ${x1 + 31} ${y0 + 25 + (GRAS - oben) * f * f})` })); paket(e => p.append(e), x1, y0 + (GRAS - oben) * f * f, b, h, text); }
-  }
-  const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); p.innerHTML = `<g transform="scale(1.1)">${profBild(prof.wie || (prof.bein ? ["steht", { bein1: [prof.bein * 1.5, prof.bein], arm2: [-14, 4], gesicht: w > 2 ? "erschrocken" : "freundlich" }] : w > 5 && prof.x === undefined ? ["steht", { arm: [70, 96], arm2: [-116, -160], gesicht: "erschrocken" }] : "steht"))}</g>`; svg.append(p);
-  let [x, y] = [prof.x, prof.y]; if (x === undefined) { const a = w * SCHRAEG, q = [-prof.d, -7]; x = MITTE + q[0] * Math.cos(a) - q[1] * Math.sin(a); y = BRETT + q[0] * Math.sin(a) + q[1] * Math.cos(a) - (prof.hub || 0); }
-  p.style.transform = ort(x, y, prof.dreh ?? w * .5);
-  if (kg) add(schrift([x + 88, y - 60], "70 kg", "t-gross"));
-  if (wolke) { for (const [dx, dy, gr] of [[0, 0, 1], [-70, 12, .8], [66, 8, .85], [-34, -52, .75], [44, -58, .7], [-120, 40, .55], [105, 44, .5]]) add(el("circle", { cx: 530 + dx * (.4 + .6 * wolke), cy: 268 + dy * (.4 + .6 * wolke) - 14 * wolke, r: 62 * gr * wolke, fill: "#fbf3df", stroke: "#c9b98f", "stroke-width": 3, opacity: .9 }));
-    if (wolke > .7) { const t = schrift([530, 262], "Mehl"); t.style.cssText = "font-size:40px;fill:#6b4720;stroke:none"; t.setAttribute("opacity", (wolke - .7) / .3); add(t); } }
-  svg.setAttribute("aria-label", `Eine Wippe. Links steht Professor Daumen, 70 kg${paketL === null || paketL >= 1 ? ", sein Paket liegt daneben im Gras" : ", neben ihm ein Paket"}. Rechts ${r === 1 ? "liegt 1 Paket" : `liegen ${r} Pakete`}${sack ? " und ein Sack Mehl mit 10 kg" : ""}. ${!w ? "Die Wippe steht gerade." : w > 0 ? "Die rechte Seite ist unten, der Professor ist oben." : "Die linke Seite mit dem Professor ist unten."}`);
+/* ---------- Die zwei Türme ----------
+   Er steht mit je einem Fuß auf einem Turm. l, r: Teile von unten nach oben, k = Kiste (3 Ziegel hoch), z = Ziegel. Beide Türme sind am Anfang 10 Ziegel hoch: 3x + 1 = x + 7.
+   weg: { l: { Stelle: u }, r: … }, u von 0 bis 1: Das Teil rutscht heraus, was darüber steht, sackt nach. ziel: { l: { Stelle: [x, y] } } Platz am Boden, sonst verschwindet es.
+   links, rechts: Schrift neben dem Turm. boden: Schrift unter den Türmen. */
+const TU = 21, TB = 76, TBODEN = 452, TX = [282, 362], TL = "kkkz", TR = "zzzzzzzk", PM = 1.5;
+const teilHoch = t => t === "k" ? 3 * TU : TU;
+function turmTeil(add, t, x, y) { // x, y: Ecke links unten
+  const h = teilHoch(t); add(el("rect", { x: x + 1, y: y - h + 1, width: TB - 2, height: h - 2, rx: 3, fill: t === "k" ? "#a06abf" : "#d9783f", stroke: t === "k" ? "#5a2f74" : "#74380f", "stroke-width": 2.5 }));
+  if (t === "k") { const e = schrift([x + TB / 2, y - h / 2 + 1], "x"); e.style.cssText = "font-size:40px;fill:#fff;stroke:none"; add(e); }
 }
-const zeit = (ms, f, alt = () => false) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = ruhig ? 1 : Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-/* Aufprall: beschleunigt nach unten, dann zweimal kleines Nachfedern */
-const aufprall = u => u < .55 ? (u / .55) ** 2 : 1 - .16 * Math.abs(Math.sin((u - .55) / .45 * 2 * Math.PI)) * (1 - u) / .45;
-/* Denkblase: Wie schwer ist ein Paket? Am Schluss: links ein Paket weg, was muss rechts weg? */
-const denkPaket = (g, x, y) => { const p = el("g", { transform: `translate(${x} ${y}) scale(1.3)` }); g.append(p); paket(e => (p.append(e), e), 0, 0, 62, 50, "x"); };
-const wieSchwer = g => { denkPaket(g, 172, -114); denkText(g, 322, -82, "=", 84); denkText(g, 474, -82, "? kg", 92, DENKFRAGE); };
-const nurMeins = g => { denkText(g, 262, -84, "−", 110, "#b84a00"); denkPaket(g, 324, -114); }; // sein Denkfehler: nur links etwas wegnehmen
-const wasRechts = g => { g.append(el("path", { d: "M330 -26L358 18L302 18Z", fill: "#5d6b7d" }), el("rect", { x: 120, y: -36, width: 420, height: 11, rx: 5, fill: "#d6402b" })); denkText(g, 146, -74, "−", 84); denkPaket(g, 190, -106); denkText(g, 412, -74, "−", 84); denkText(g, 482, -86, "?", 104, DENKFRAGE); };
-async function szeneWippe(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
-  blase.hidden = true; ziel.innerHTML = '<svg role="img"></svg>'; const svg = ziel.firstChild, letzt = "„Und wie komme ich jetzt wieder herunter?“", LINKS = { d: 187 };
-  const bild = o => { wippe(svg, { oben: -206, ...o }); svg.prepend(el("rect", { x: -60, y: -206, width: 780, height: 200, fill: "#cdeafc" })); svg.setAttribute("aria-label", "Eine Wippe steht gerade. Links stehen Professor Daumen, 70 kg, und ein Paket x. Rechts liegen 4 Pakete x und ein Sack Mehl mit 10 kg. In seiner Denkblase ist ein Paket: Wie viele kg? Dann denkt er: mein Paket weg. Er schiebt sein Paket von der Wippe. Jetzt kippt sie, die rechte Seite ist unten, der Professor ist oben. In der Denkblase ist eine gerade Wippe, links minus ein Paket, rechts minus Fragezeichen."); };
-  const frage = () => denkBlase(svg, { x: 6, y: -200, b: 650, h: 250, kopf: [196, 104] }, wasRechts), ende = { w: KIPP, paketL: 1 };
-  if (ruhig) { bild(ende); frage(); sag(letzt); return fertig(); }
-  bild({ prof: { ...LINKS, wie: ["steht", { arm: [40, 150] }] } }); await warte(700); if (alt()) return;
-  await denkAblauf(svg, alt, { x: 6, y: -200, b: 650, h: 236, kopf: [186, 146] }, wieSchwer, nurMeins); if (alt()) return;
-  bild({}); sag("„Meins hier stört. Weg damit!“"); await warte(700); if (alt()) return;
-  await zeit(260, u => bild({ prof: { d: 187, bein: 24 * u, dreh: 3 * u } }), alt); if (alt()) return;
-  await zeit(420, u => bild({ paketL: .45 * u * u, prof: { d: 187, bein: 24 + 26 * u, dreh: 3 } }), alt); if (alt()) return;
-  // Das Paket fällt, seine Seite wird leichter: Er schießt nach oben
-  await zeit(900, u => { const w = KIPP * aufprall(Math.max(0, (u - .12) / .88)); bild({ w, paketL: .45 + .55 * Math.min(u * 1.7, 1), prof: { d: 187, bein: 50 * (1 - Math.min(u * 2, 1)), dreh: 3 + 12 * Math.sin(u * Math.PI), hub: 26 * Math.sin(Math.min(Math.max((u - .5) / .4, 0), 1) * Math.PI) } }); }, alt); if (alt()) return;
-  sag("„Huch!“"); await zeit(1400, u => bild({ ...ende, prof: { d: 187, dreh: 7 + 13 * Math.sin(u * 16) * (1 - u) } }), alt); if (alt()) return;
-  bild(ende); sag(letzt); await warte(500); if (alt()) return;
-  await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
+/* Ein Bein von der Hüfte zum Fuß: Winkel von Ober- und Unterschenkel. Fuß in Maßen der Figur, die Hüfte ist fest. */
+function beinZu(n, fx, fy) {
+  const hx = (n ? 7 : -7) * .74, hy = -42, g = 17, w = 19, dx = fx - hx, dy = fy - 6 - hy, d = Math.min(Math.hypot(dx, dy), g + w - .1), grad = (x, y) => Math.atan2(-x, y) * 180 / Math.PI;
+  const mitte = Math.atan2(dy, dx), auf = Math.acos((g * g + d * d - w * w) / (2 * g * d)), knie = [mitte - auf, mitte + auf].map(q => [Math.cos(q) * g, Math.sin(q) * g]).sort((p, q) => n ? q[0] - p[0] : p[0] - q[0])[0]; // das Knie zeigt nach außen
+  return [grad(...knie), grad(dx - knie[0], dy - knie[1]), 0];
 }
-/* Schluss: Er steigt ab, links fehlen 70 kg, rechts nicht. Der Mehlsack staubt */
-let endeLauf = 0;
-async function szeneEndeWippe() {
-  const ziel = $("szene-ende"), blase = $("blase-ende"), lauf = ++endeLauf, alt = () => lauf !== endeLauf || !ziel.offsetHeight; ziel.innerHTML = '<svg role="img"></svg>'; const svg = ziel.firstChild, spruch = "„Links fehlen jetzt meine 70 kg. Rechts hätten auch 70 kg wegmüssen!“";
-  const o = { text: "20 kg", breit: 80, paketL: 0, prof: { d: 181 }, kg: false }, schluss = u => wippe(svg, { ...o, w: KIPP, prof: { x: -8, y: GRAS + 14, dreh: 0, wie: "verlegen" }, wolke: u }); blase.hidden = true;
-  if (!ruhig) {
-    wippe(svg, o); await warte(1300); if (alt()) return;
-    const a = [MITTE - 181, BRETT - 7], z = [-8, GRAS + 14];
-    await zeit(750, u => wippe(svg, { ...o, w: KIPP * aufprall(Math.max(0, (u - .15) / .85)), prof: { x: a[0] + (z[0] - a[0]) * u, y: a[1] + (z[1] - a[1]) * u - 260 * u * (1 - u), dreh: -10 * Math.sin(u * Math.PI), wie: ["steht", { arm: [110, 140], arm2: [-110, -140], bein1: [50, -10], bein2: [10, -50, -20] }] }, wolke: Math.max(0, (u - .65) * 1.4) }), alt); if (alt()) return;
-    await zeit(900, u => schluss(.5 + .5 * weich(u, 0, 1)), alt); if (alt()) return;
-  }
-  schluss(1); blase.textContent = spruch; blase.hidden = false;
+function tuerme(svg, { l = TL, r = TR, weg = {}, ziel = {}, links = "", rechts = "", boden = null, gesicht = "freundlich", arm = null, linieAn = true, eng = 0 } = {}) {
+  svg.setAttribute("viewBox", `0 0 720 ${boden ? 540 : 480}`); svg.setAttribute("role", "img"); svg.classList.add("hell"); svg.replaceChildren(); const add = e => (svg.append(e), e);
+  add(el("rect", { x: -400, width: 1520, height: TBODEN, fill: "#cfe0d6" })); add(el("rect", { x: -400, y: TBODEN, width: 1520, height: 28, fill: "#c79a63" })); if (boden) add(el("rect", { x: -400, y: 480, width: 1520, height: 60, fill: "#fff" }));
+  const oben = [l, r].map((turm, n) => { const w = weg[n ? "r" : "l"] || {}, z = ziel[n ? "r" : "l"] || {}; let y = TBODEN; const raus = [];
+    [...turm].forEach((t, i) => { const u = w[i] || 0; if (!u) turmTeil(add, t, TX[n], y); else raus.push([t, i, u, y]); y -= teilHoch(t) * (1 - weich(u, .45, .55)); });
+    for (const [t, i, u, y0] of raus) { const v = weich(u, 0, z[i] ? 1 : .6), [zx, zy] = z[i] || [TX[n] + (n ? 130 : -130), y0], g = add(el("g", { opacity: z[i] ? 1 : 1 - weich(u, .35, .3) })); if (z[i] || u < 1) turmTeil(e => g.append(e), t, TX[n] + (zx - TX[n]) * v, y0 + (zy - y0) * v * v); }
+    return y; });
+  if (linieAn) { const gleich = Math.abs(oben[0] - oben[1]) < 1; for (const n of gleich ? [0] : [0, 1]) add(el("path", { d: gleich ? `M250 ${oben[0]}H470` : n ? `M${TX[1]} ${oben[1]}H470` : `M250 ${oben[0]}H${TX[0] + TB}`, stroke: "#24221f", "stroke-width": 3, "stroke-dasharray": "9 7" })); }
+  // Die Füße stehen auf den Türmen, am Schluss am Boden enger zusammen. Der tiefere Fuß bestimmt, wie hoch die Hüfte ist.
+  const mx0 = (TX[0] + TX[1] + TB) / 2, fuss = [0, 1].map(n => (TX[n] + TB / 2 - mx0) * (1 - eng) / PM + (n ? 7 : -7) * eng), tief = Math.max(...oben), quer = Math.abs(fuss[0]) - 5.2, hoch = Math.sqrt(35.4 ** 2 - quer ** 2) + 6, y0 = tief - (hoch - 42) * PM;
+  const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${mx0} ${y0}) scale(${PM})` })), bein = n => beinZu(n, fuss[n], (oben[n] - y0) / PM);
+  p.innerHTML = profBild(["steht", { gesicht, bein1: bein(0), bein2: bein(1), ...(arm || {}) }]);
+  if (links) { add(el("path", { d: `M272 ${TBODEN - 32}H236M250 ${TBODEN - 44}L236 ${TBODEN - 32}L250 ${TBODEN - 20}`, fill: "none", stroke: "#24221f", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" })); add(schrift([224, TBODEN - 31], links, "", "end")).style.fontSize = "34px"; }
+  if (rechts) { const e = add(schrift([454, TBODEN - 31], rechts, "t-z", "start")); e.style.fontSize = "42px"; }
+  if (boden) add(gl([360, 511], boden));
+  const n = t => `${[...t].filter(q => q === "k").length} Kisten und ${[...t].filter(q => q === "z").length} Ziegel`, h = oben.map(y => Math.round((TBODEN - y) / TU));
+  svg.setAttribute("aria-label", h[0] + h[1] ? `Professor Daumen steht auf zwei Türmen, mit jedem Fuß auf einem. Am Anfang: links ${n(l)}, rechts ${n(r)}. ${h[0] === h[1] ? "Beide Türme sind gleich hoch." : "Links ist der Turm jetzt niedriger als rechts. Er steht schief."}${boden ? ` Darunter steht: ${boden}.` : ""}` : "Professor Daumen steht mit beiden Füßen am Boden. Neben ihm liegen die Kisten und Ziegel aus beiden Türmen.");
 }
 
 /* ---------- 1 Auf beiden Seiten ---------- */
-const W1 = $("b-wippe-1"); let schief = KIPP, wLauf = 0;
-function wippeStell(o, ziel) { // von der letzten Lage in die neue
-  const von = schief, lauf = ++wLauf; schief = ziel; if (ruhig || von === ziel) return wippe(W1, { oben: -50, ...o, w: ziel });
-  zeit(800, u => { const f = ziel ? aufprall(u) : weich(u, 0, 1); wippe(W1, { oben: -50, ...o, w: von + (ziel - von) * f }); }, () => lauf !== wLauf);
-}
-wippe(W1, { oben: -50, w: KIPP, paketL: 1 });
-{ const G = [["Den Sack Mehl", { r: 4, sack: false }, KIPP, "Die rechte Seite bleibt unten: Der Sack ist leichter als das Paket, das links fehlt. Was ist sicher genauso schwer wie dieses Paket?"],
-    ["1 Paket", { r: 3 }, 0, "Links ist 1 Paket weg, rechts jetzt auch. Alle Pakete sind gleich schwer, also steht die Wippe wieder gerade. Dafür musst du nicht wissen, wie schwer ein Paket ist. Das rechnest du am Ende aus."],
-    ["2 Pakete", { r: 2 }, -KIPP, "Jetzt ist rechts mehr weg als links. Der Professor saust nach unten. Links fehlt nur 1 Paket."]];
-  let zu = false;
-  G.forEach(([t, o, w, rueck]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; $("griffe").append(b);
-    b.onclick = () => { if (zu) return; const m = $("griffe-text"), gut = !w; $("wippe-1").querySelector(".rahmen").classList.add("klebt"); wippeStell({ paketL: 1, ...o }, w); m.className = "nur-stab antwort " + (gut ? "ok" : "hinweis"); m.innerHTML = `<p>${gut ? "<strong>Richtig.</strong> " : ""}${rueck}</p>`;
+const FILMTEXT = "Professor Daumen steht mit je einem Fuß auf zwei gleich hohen Türmen. Links sind 3 Kisten und 1 Ziegel, rechts 1 Kiste und 7 Ziegel. Er will hinunter und denkt: links 1 weg, rechts 1 weg, das ist gleich viel. Mit einer Stange zieht er links eine Kiste heraus und rechts einen Ziegel. Das macht er dreimal. Jetzt steht er ganz schief, ein Fuß ist fast am Boden, das andere Knie ist oben an seiner Brust. Eine Karte zeigt: Das ist falsch, eine Kiste ist höher als 1 Ziegel. Am Ende stehen die Türme wieder wie am Anfang. Links soll 1 Kiste weg. Was muss rechts weg?";
+beimZeigen["tuerme-1"] = einmal(filmBuehne($("tuerme-1"), szeneFilm("x-beidseitig-1", FILMTEXT)));
+{ const T1 = $("b-tuerme-1"), G = [["1 Ziegel", [0], "Links fehlt jetzt eine ganze Kiste, rechts nur ein Ziegel. Er steht schief, denn eine Kiste ist höher als ein Ziegel. Was ist sicher genauso hoch wie eine Kiste?"],
+    ["3 Ziegel", [0, 1, 2], "Das passt auch, er steht gerade. Im Bild kannst du abzählen: Eine Kiste ist so hoch wie 3 Ziegel. <strong>Und wenn du die Höhe von einer Kiste nicht kennst?</strong> Was nimmst du dann rechts weg?"],
+    ["1 Kiste", [7], "Auf beiden Seiten ist jetzt 1 Kiste weg. Alle Kisten sind gleich hoch, also steht er wieder gerade. Dafür musst du nicht wissen, wie hoch eine Kiste ist. Das rechnest du am Ende aus."]];
+  let zu = false; tuerme(T1, { links: "1 Kiste weg", rechts: "? weg" });
+  G.forEach(([t, raus, rueck], i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; $("griffe").append(b);
+    b.onclick = () => { if (zu) return; const m = $("griffe-text"), gut = i === 2; $("tuerme-1").querySelector(".rahmen").classList.add("klebt");
+      const ms = 1900, bild = v => tuerme(T1, { weg: { l: { 0: weich(v, 100, 800) }, r: Object.fromEntries(raus.map(q => [q, weich(v, 900, 800)])) }, gesicht: i === 0 && v > 1500 ? "verlegen" : "freundlich" });
+      const lauf = (laeufe.get(T1) || 0) + 1; laeufe.set(T1, lauf); if (ruhig) bild(ms); else { const t0 = performance.now(); (function s(z) { if (laeufe.get(T1) !== lauf) return; const v = Math.min(Math.max(z - t0, 0), ms); bild(v); if (v < ms) requestAnimationFrame(s); })(t0); }
+      m.className = "nur-stab antwort " + (i ? "ok" : "hinweis"); m.innerHTML = `<p>${gut ? "<strong>Richtig.</strong> " : ""}${rueck}</p>`;
       if (gut) { zu = true; b.style.borderColor = "var(--gut)"; geloest($("griffe"), m); } inSicht(m); }; });
 }
-beimZeigen["wippe-1"] = einmal(filmBuehne($("wippe-1"), szeneWippe));
 
 const V = { l: { x: 5, k: 1 }, r: { x: 2, k: 13 }, gleichung: ["5x + 1", "2x + 13"] }, V2 = { l: { x: 3, k: 1 }, r: { k: 13 }, gleichung: ["3x + 1", "13"] };
 folge($("a-weg"), [
@@ -517,12 +484,22 @@ erwisch([["3x + 12 − (x − 2) = x + 20", "Diese Zeile stimmt. 3 · x = 3x und
     sonst: "Löse zuerst beide Klammern auf. Achte auf das Minus vor der zweiten.", hilfen: ["Klammern weg: 3x + 12 − x + 2 = x + 20.", "Zusammenfassen: 2x + 14 = x + 20.", "Auf beiden Seiten x weg: x + 14 = 20.", "20 − 14 = 6."] }],
     { zeig: i => i ? blattWeiter(svg, z, 1, EO) : blatt(svg, [E1, ["x", "?"]], { platz: 5, ...EO }) }); }
 
-{ const svg = $("b-wippe-2"), t0 = { text: "x", breit: 80, prof: { d: 181 } };
-  folge($("a-wippe"), [{ frage: "Wie schwer ist ein Paket?", einheit: "kg", wert: 20, ok: "Auf beiden Seiten ein Paket weg: 70 = 3x + 10. Auf beiden Seiten 10 weg: 60 = 3x. Durch 3: x = 20. Probe: 20 + 70 = 90 und 4 · 20 + 10 = 90.",
-    fehler: [{ wert: 60, text: "60 kg wiegen 3 Pakete zusammen. Es fehlt noch das Teilen." }, { wert: 12, text: "Du hast x und 4x zusammengezählt. Nimm auf beiden Seiten ein Paket weg." }, { wert: 26.67, tol: .05, text: "Du hast die 10 dazugezählt. Rechts nimmst du sie weg, also auch links wegnehmen." }, { wert: 80, text: "Du hast die 10 dazugezählt. Rechts nimmst du sie weg, also auch links wegnehmen." }, { wert: 15, text: "Du hast durch 4 geteilt. Links liegt aber auch ein Paket. Nimm auf beiden Seiten eins weg." }, { wert: 17.5, text: "Du hast 70 : 4 gerechnet. Nimm zuerst auf beiden Seiten ein Paket weg, danach die 10 kg." }],
-    sonst: "Wo stehen weniger x? Nimm so viele auf beiden Seiten weg.", hilfen: ["Auf beiden Seiten ein Paket weg: 70 = 3x + 10.", "Auf beiden Seiten 10 weg: 60 = 3x.", "60 : 3 = 20."] }],
-    { zeig: i => i ? bewegung(svg, 2600, t => { const h = weich(t, 400, 1100); wippe(svg, h < 1 ? { ...t0, hoch: h } : { text: t > 2000 ? "20 kg" : "x", breit: 80, paketL: null, r: 3, prof: { d: 196 } }); }) : wippe(svg, t0) }); }
-beimZeigen.ende = szeneEndeWippe;
+{ const svg = $("b-tuerme-2");
+  folge($("a-tuerme"), [{ frage: "Wie hoch ist eine Kiste?", einheit: "Ziegel", wert: 3, ok: "Auf beiden Seiten eine Kiste weg: 2x + 1 = 7. Auf beiden Seiten einen Ziegel weg: 2x = 6. Durch 2: x = 3. Probe: 3 · 3 + 1 = 10 und 3 + 7 = 10.",
+    fehler: [{ wert: 6, text: "6 Ziegel sind so hoch wie 2 Kisten zusammen. Es fehlt noch das Teilen." }, { wert: 2, text: "Rechts steht auch eine Kiste. Nimm auf beiden Seiten eine Kiste weg. Links bleiben dann 2 Kisten." }, { wert: 4, text: "Du hast den Ziegel dazugezählt. Links nimmst du ihn weg, also auch rechts wegnehmen." }, { wert: 8, text: "Du hast den Ziegel dazugezählt. Nimm ihn auf beiden Seiten weg. Danach fehlt noch das Teilen." }, { wert: 3.5, text: "Links liegt noch ein Ziegel. Nimm auf beiden Seiten einen Ziegel weg, bevor du teilst." }, { wert: 1.5, text: "Du hast x und 3x zusammengezählt. Nimm auf beiden Seiten eine Kiste weg." }, { wert: 7, text: "Rechts sind es 7 Ziegel und eine Kiste. Nimm zuerst auf beiden Seiten eine Kiste weg." }, { wert: 10, text: "10 Ziegel ist der ganze Turm hoch. Gefragt ist nur eine Kiste." }],
+    sonst: "Wo stehen weniger x? Nimm so viele auf beiden Seiten weg.", hilfen: ["Auf beiden Seiten eine Kiste weg: 2x + 1 = 7.", "Auf beiden Seiten einen Ziegel weg: 2x = 6.", "6 : 2 = 3."] }],
+    { zeig: i => i ? bewegung(svg, 5200, t => tuerme(svg, { weg: { l: { 0: weich(t, 300, 900), 3: weich(t, 2000, 900) }, r: { 7: weich(t, 300, 900), 0: weich(t, 2000, 900) } }, boden: t > 3900 ? "x = 3" : t > 2700 ? "2x = 6" : t > 1000 ? "2x + 1 = 7" : "3x + 1 = x + 7" })) : tuerme(svg, { boden: "3x + 1 = x + 7" }) }); }
+/* Schluss: Auf beiden Seiten kommt gleich viel weg, er kommt gerade herunter */
+beimZeigen.ende = () => {
+  const ziel = $("szene-ende"), blase = $("blase-ende"); ziel.innerHTML = "<svg></svg>"; const svg = ziel.firstChild, B = TBODEN, K = 3 * TU, ZIEL = { l: { 0: [8, B], 1: [90, B], 2: [172, B], 3: [8, B - K] }, r: { 7: [636, B], 0: [636, B - K], 1: [472, B], 2: [472, B - TU], 3: [472, B - 2 * TU], 4: [554, B], 5: [554, B - TU], 6: [554, B - 2 * TU] } };
+  const AB = { l: { 0: 600, 3: 2000, 1: 3400, 2: 4800 }, r: { 7: 600, 0: 2000, 1: 3400, 2: 3400, 3: 3400, 4: 4800, 5: 4800, 6: 4800 } }, MS = 6600; blase.hidden = true;
+  const bild = t => tuerme(svg, { ziel: ZIEL, weg: Object.fromEntries(["l", "r"].map(q => [q, Object.fromEntries(Object.entries(AB[q]).map(([i, ab]) => [i, weich(t, ab, 900)]))])), linieAn: t < 5000, eng: weich(t, 5700, 500), gesicht: t > 6200 ? "stolz" : "freundlich" });
+  spieleEnde(svg, MS, bild, () => { blase.textContent = "„Diesmal sind beide Füße gleichzeitig angekommen.“"; blase.hidden = false; });
+};
+function spieleEnde(svg, ms, bild, danach) {
+  if (ruhig) { bild(ms); return danach(); } const t0 = performance.now(); bild(0);
+  requestAnimationFrame(function s(t) { if (!svg.isConnected) return; const v = svg.getBoundingClientRect().height ? Math.min(Math.max(t - t0, 0), ms) : ms; bild(v); v < ms ? requestAnimationFrame(s) : danach(); });
+}
 
 /* Gleichungen brechen nicht mitten in der Zeile um: feste Leerzeichen um die Rechenzeichen, auch in Hilfen und Rückmeldungen */
 const fest = wo => { const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { const n = t.data.replace(/ ([+−·:=|]) (?=[\dx?(−])/g, "\u00a0$1\u00a0").replace(/(\d) (?=kg|€)/g, "$1\u00a0"); if (n !== t.data) t.data = n; } };
