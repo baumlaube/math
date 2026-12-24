@@ -386,9 +386,7 @@ function zettel(svg, x = X) {
 }
 zettel($("e1")); zettel($("e2"));
 const ZEILEN = [["Für 15 Muffins braucht man 10 Löffel. Das Verhältnis Löffel zu Muffins ist 10/15.", "Diese Zeile stimmt. Oben stehen die Löffel, unten die Muffins."], ["Ich will 24 Muffins. Also gilt 10/15 = 24/x.", null], ["Über Kreuz: 10 · x = 15 · 24 = 360.", "Hier hat er mit der Zeile davor richtig weitergerechnet. Aber schon vorher stimmt etwas nicht."], ["Ich brauche 36 Löffel Zucker.", "36 ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]];
-erwisch(ZEILEN, { tipp: "Sag zu jeder Zahl dazu, ob sie Löffel oder Muffins ist.", ok: `Links stehen die Löffel oben, rechts die Muffins. Gleiche Dinge gehören an gleiche Stellen: ${bruch(10, 15)} = ${bruch(xb, 24)}.` });
-// kurs.js schreibt die Zeilen als reinen Text, hier werden daraus Brüche mit Bruchstrich, auch nach dem Antippen
-$("zeilen").querySelectorAll("button").forEach((b, i) => { const s = () => { b.innerHTML = `${b.classList.contains("falsch") ? "✗ " : ""}${i + 1}. ${bruchText(nb(ZEILEN[i][0]))}`; }; s(); b.addEventListener("click", s); });
+erwisch(ZEILEN, { form: t => bruchText(nb(t)), richtig: { 2: (t => bruchText(nb(t)))("Ich will 24 Muffins. Die Löffel stehen wieder oben: 10/15 = x/24."), 3: "", 4: "" }, tipp: "Sag zu jeder Zahl dazu, ob sie Löffel oder Muffins ist.", ok: `Links stehen die Löffel oben, rechts die Muffins. Gleiche Dinge gehören an gleiche Stellen: ${bruch(10, 15)} = ${bruch(xb, 24)}.` });
 zahlFrage($("a-erwisch"), { frage: "So viele Löffel Zucker braucht er für 24 Muffins:", einheit: "Löffel", wert: 16, dann: () => zettel($("e2"), "16"),
   ok: `${bruch(10, 15)} = ${bruch(xb, 24)}. Über Kreuz: 10 · 24 = 15 · x, also 240 = 15x. Und 240 : 15 = 16.`,
   fehler: [{ wert: 36, text: "Das ist sein Ergebnis. Schreib in beiden Brüchen die Löffel nach oben und die Muffins nach unten." }, { wert: 19, text: "Du hast 9 dazugezählt, weil es 9 Muffins mehr sind. Dann wären sie zu süß." }, { wert: 240, text: "10 · 24 = 240 stimmt. Teile jetzt noch durch 15." }, { wert: 6.25, tol: .06, text: "Du hast 10 · 15 : 24 gerechnet. Für mehr Muffins braucht er aber mehr Zucker." }],

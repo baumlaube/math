@@ -240,141 +240,7 @@ function zimmer(svg, hell, schild = true) {
   const licht = an => { wand.setAttribute("fill", an ? "#fbe7c2" : "#262f55"); boden.setAttribute("fill", an ? "#c99a68" : "#3a3550"); himmel.setAttribute("fill", "#141a3a"); mond.setAttribute("fill", "#f4e9b0"); birne.setAttribute("fill", an ? "#ffd84a" : "#59607f"); svg.querySelectorAll(".holz").forEach(e => e.setAttribute("fill", an ? "#b77b45" : "#6b5250")); };
   licht(hell); fuss(1); fuss(2); return { p, fuss, wie: h => { profHaltung(p, h); fuss(1, an[1]); fuss(2, an[2]); }, licht, lade, lose, himmel, mond, q: s => p.querySelector(s) };
 }
-/* ---------- Film: Die neue Mode ----------
-   Drehbuch: entwurf/drehbuecher/mehrmals-ziehen.md. Gezeichnet in 390 × 314 Punkten, unten bleiben rund 58 für die Knöpfe frei.
-   Plan: gleich, verschieden, gleich, verschieden. Echt: verschieden, verschieden, verschieden, gleich. 40 % und 60 % kommen nie vor. */
-const modeBild = (() => {
-  const R = "#3b2c21", D = "#24221f", LI = "#8a1660", E = 252, m0 = 720 / 390, GRAU = "#7d8296", HAUT = "#f2c6a0", mix = (a, b, u) => a + (b - a) * u;
-  const G = (attr, ...t) => { const g = el("g", attr); g.append(...t); return g; }, F = (d, fill, a = {}) => el("path", { d, fill, ...a }), Z = (d, st = R, w = 2, a = {}) => el("path", { d, fill: "none", stroke: st, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...a });
-  const K = (x, y, b, h, fill, a = {}) => el("rect", { x, y, width: b, height: h, fill, ...a }), C = (cx, cy, r, fill, a = {}) => el("circle", { cx, cy, r, fill, ...a }), T = (x, y, t, gr, f = D) => { const e = el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central" }, t); e.style.cssText = `font-size:${gr}px;font-weight:700;fill:${f};stroke:none`; return e; };
-  /* Was sich nicht ändert, wird nur einmal gezeichnet. Das schont langsame Handys */
-  const lager = new Map(), fest = (k, f) => { if (!lager.has(k)) lager.set(k, f()); return lager.get(k); };
-  /* Augen, die wandern: dx, dy = Pupille. mund: stolz oder schaemt */
-  const gesicht = (dx, dy, mund = "stolz") => { const r = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, a = x => `<ellipse cx="${x}" cy="-116" rx="6.4" ry="7.8" fill="#fff" stroke="${r}" stroke-width="1.2"/><circle cx="${x + dx}" cy="${-116 + dy}" r="2.3" fill="#1d1a19"/>`;
-    return mund === "stolz" ? a(-10.4) + a(4.6) + s("M-17.4-124.4q4.6-4.4 10-1.4M.4-126.4q5.6-4 10.6 .8", "#8f8779", 2.8) + `<path d="M-13-102.6Q-2-97.4 11.6-105Q8.6-89.6-1.6-89.8Q-10.4-90.4-13-102.6Z" fill="#fff" stroke="${r}" stroke-width="1.5"/>` + s("M-11.4-98Q-1.6-93.4 9.8-99.4", r, .9) + s("M-14.4-103.4l2.4-.4M10.6-106.6l2 2.4", r, 1.4)
-      : (mund === "schaemt" ? `<ellipse cx="-14.5" cy="-105" rx="4.6" ry="3" fill="#e8705f" opacity=".75"/><ellipse cx="10.5" cy="-105" rx="5" ry="3" fill="#e8705f" opacity=".75"/>` : "") + a(-10.2) + a(4.6) + s("M-17-123.6l8.6-4.4M1-128l9.6 4", "#8f8779", 2.8) + s("M-6.6-96.6q2.4-2.6 4.6-.4t4.4-1.2", r, 1.9); };
-  const ZU = PROFFIGUR.strich("M-14-116q4 4 8 0M0-116q4 4 8 0", PROFFIGUR.PF.rand, 2) + PROFFIGUR.strich("M-7-98H1", PROFFIGUR.PF.rand, 1.7);
-  /* Socke: x, y = Sohle, bei m = 1 rund 40 hoch. f: R mit Streifen, G mit Punkten, ? grau im Dunkeln, H nackter Fuß */
-  function sock(x, y, f, m = 1, dreh = 0) {
-    const g = el("g", { transform: `translate(${x} ${y}) rotate(${dreh}) scale(${m})` }), d = "M-7-40H7V-6Q7 1 0 1H-15Q-22 1-22-5Q-22-11-15-12Q-7-13-7-20Z";
-    g.append(F(d, { R: "#d6402b", G: "#2f9c57", H: HAUT }[f] || GRAU)); if (f === "R") g.append(Z("M-7-32H7M-7-24H7M-7-16H7M-15.6-12V1M-8-12.6L-6.6 1", "#fff", 3.3, { "stroke-linecap": "butt" }));
-    if (f === "G") g.append(F([[-3, -34], [3.4, -28], [-3, -22], [3.4, -15], [-3, -9], [-10, -5], [-17, -6], [2.4, -4]].map(([a, b]) => `M${a - 1.9} ${b}a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0-3.8 0z`).join(""), "#fff", { stroke: "none" }));
-    g.append(F(d, "none", { stroke: R, "stroke-width": 2, "stroke-linejoin": "round" })); return g;
-  }
-  const paar = (x, y, f, m = 1) => G({}, sock(x - 9 * m, y, f[0], m), sock(x + 23 * m, y, f[1], m));
-  /* Professor ohne Schuhe. f: Socken, tief: Hosenbeine heruntergezogen, kreuz: ein Fuß geht hinter den anderen, beides 0 bis 1. hand, hand2: Punkte für die vordere und hintere Hand */
-  function prof({ x, y = E, gr = 150, spiegel = false, haltung = "steht", ge, hand, hand2, f = "HH", tief = 0, kreuz = 0, dreh = 0 }) {
-    const m = gr / 160, o = { ...PROFFIGUR.HALTUNG[haltung] }; if (ge) { PROFFIGUR.GESICHT.film = PROFFIGUR.GESICHT[ge] || ge; o.gesicht = "film"; }
-    const arm = (z, sx) => { const dx = (z[0] - x) / m * (spiegel ? -1 : 1) - sx, dy = (z[1] - y) / m + 86, w = Math.atan2(-dx, dy) * 180 / Math.PI, l = Math.hypot(dx, dy) / 44, k = Math.acos(Math.min(1, l)) * 180 / Math.PI, s = sx < 0 ? 1 : -1; return [w - k * s, w + k * s, Math.max(1, l)]; };
-    if (hand) o.arm = arm(hand, -10); if (hand2) o.arm2 = arm(hand2, 12);
-    const g = G({ class: "prof-figur", transform: `translate(${x} ${y}) rotate(${dreh}) scale(${spiegel ? -m : m} ${m})`, "stroke-linecap": "round", "stroke-linejoin": "round" }), u = -31 + tief * 16, H = PROFFIGUR.PF.hose, auf = Math.sin(Math.PI * kreuz) * 5;
-    const bein = (a, b, n, hoch) => G({}, sock(b, hoch, f[n], .84), F(`M${a - 6.5}-54H${a + 6.5}L${b + 7.4} ${u}H${b - 7.4}Z`, H[n], { stroke: R, "stroke-width": 1.4 }));
-    const k = G({}); k.innerHTML = profBild(o); k.querySelectorAll(".bein1, .bein2").forEach(e => e.replaceChildren()); g.append(bein(7, mix(14, -9, kreuz), 1, -2 * kreuz - auf), bein(-7, mix(-9, 6, kreuz), 0, 0), k); return g;
-  }
-  const HEMD = ["#2a9a9a", "#e8730c", "#3f8fd2", "#b04a9c"], HAAR = ["#6d431a", "#6d431a", "#8b3a1c", "#c98a2c"];
-  /* nick: 0 bis 1, der Kopf geht nach unten. mund: froh, offen, ernst */
-  function kind({ x, y = E, gr = 104, nr = 1, blick = [0, 0], mund = "froh", socken, nick = 0 }) {
-    const g = G({ transform: `translate(${x} ${y}) scale(${gr / 102})`, "stroke-linecap": "round", "stroke-linejoin": "round", stroke: R, "stroke-width": 1.6 }, Z(socken ? "M-7-14V-34M7-14V-34" : "M-7 0V-34M7 0V-34", "#2f4870", 9), F("M-14-36Q-14-68 0-70Q14-68 14-36Z", HEMD[nr]), Z("M-11-60L-24-42M11-60L24-42", HAUT, 7));
-    if (socken) g.append(sock(-8, 1, socken[0], .62), sock(9, 1, socken[1], .62)); else g.append(Z("M-7-2H-13M7-2H1", "#37312e", 7));
-    const k = G({ transform: `translate(0 ${6 * nick}) rotate(${-5 * nick} 0 -70)` }, C(0, -84, 15, HAUT), F("M-15-86Q-14-103 0-102Q14-103 15-86Q0-95-15-86Z", HAAR[nr])); for (const p of [-5.6, 5.6]) k.append(C(p, -83, 4.3, "#fff", { "stroke-width": 1 }), C(p + blick[0] * 2.2, -83 + blick[1] * 2.2, 2, "#1d1a19", { stroke: "none" }));
-    k.append(Z({ froh: "M-5-75.5Q0-71 5-75.5", ernst: "M-4-75H5", offen: "M-2-75.5a2.2 2.4 0 1 0 4 0z" }[mund], R, 1.6)); g.append(k); return g;
-  }
-  function hund(x, y, m, blick, mund = "froh") {
-    const g = el("g", { transform: `translate(${x} ${y}) scale(${m})`, "stroke-linejoin": "round", "stroke-linecap": "round" }), f = "#d9a35c", d = "#8a5a2c", st = { stroke: R, "stroke-width": 2.2 }; g.append(Z("M38-38Q58-44 54-62", R, 9), Z("M38-38Q58-44 54-62", f, 5.5));
-    [-22, 24, -10, 36].forEach((p, i) => g.append(F(`M${p - 5}-30H${p + 5}V0H${p - 9}Q${p - 9}-6 ${p - 5}-7Z`, i < 2 ? "#c48e49" : f, st), sock(p, 1, "RGGR"[i], .52)));
-    g.append(F("M-30-46Q-28-54-10-52L30-50Q46-48 44-34Q42-22 28-24L-18-22Q-32-24-30-46Z", f, st), F("M8-51Q22-52 32-50Q30-38 18-38Q8-40 8-51Z", d, { opacity: .8 }), F("M-20-44Q-14-62-20-74Q-30-86-46-80Q-54-76-56-66L-68-60Q-74-54-66-49Q-52-44-40-44Z", f, st), F("M-26-80Q-10-84-10-66Q-10-50-18-48Q-27-54-26-80Z", d, st), el("ellipse", { cx: -69, cy: -59, rx: 5, ry: 4.4, fill: "#1d1a19" }), Z(mund === "froh" ? "M-64-52Q-54-46-46-52" : "M-64-51H-50", R, 2));
-    for (const p of [-51, -38]) g.append(C(p, -68, 5.6, "#fff", { stroke: R, "stroke-width": 1.4 }), C(p + blick[0] * 3, -68 + blick[1] * 3, 2.4, "#1d1a19")); return g;
-  }
-  /* Offene Schublade mit fünf Plätzen, x = Mitte, y = Unterkante. f: Buchstaben, „.“ = leerer Platz */
-  const PLATZ = (x, m, i) => x + (-70 + i * 38) * m;
-  const lade = (x, y, m, f = "RRRGG") => G({}, K(x - 106 * m, y - 8 * m, 212 * m, E - y + 2 + 8 * m, "#a56c39", { stroke: "#5b3517", "stroke-width": 3 }), K(x - 100 * m, y - 76 * m, 200 * m, 66 * m, "#4a2f18", { rx: 3, stroke: "#5b3517", "stroke-width": 3 }), ...[...f].map((a, i) => a === "." ? G({}) : sock(PLATZ(x, m, i), y - 22 * m, a, 1.12 * m)), K(x - 106 * m, y - 20 * m, 212 * m, 22 * m, "#b77b45", { rx: 4, stroke: "#5b3517", "stroke-width": 3 }), C(x, y - 9 * m, 4.5 * m, "#f0c36a", { stroke: "#5b3517", "stroke-width": 1.5 }));
-  /* Strichliste: oben gleich, unten verschieden. gl, ve dürfen Bruchteile sein, dann wächst der letzte Strich */
-  function liste(x, y, m, gl, ve) {
-    const g = G({ transform: `translate(${x} ${y}) scale(${m})` }, fest("liste", () => G({}, K(0, 0, 112, 92, "#fffdf6", { rx: 4, stroke: R, "stroke-width": 2.5 }), Z("M0 46H112M52 0V92", "#b9b2a4", 1.6), paar(26.5, 39, "RR", .76), paar(26.5, 85, "RG", .76))));
-    [[gl, 9], [ve, 55]].forEach(([n, Y]) => { for (let i = 0; i < n; i++) { const u = Math.min(1, n - i); g.append(Z(`M${66 + i * 15} ${Y}l${-2 * u} ${28 * u}`, D, 5)); } }); return g;
-  }
-  const TAGE = ["Mo", "Di", "Mi", "Do"], PLANT = ["RR", "RG", "RR", "RG"], ECHT = ["RG", "RG", "RG", "RR"], GLEICH = p => p[0] === p[1];
-  /* Plan beim Schreiben: bis so viele Tage */
-  const planGross = bis => { const g = G({ transform: "translate(35 34)" }, K(0, 0, 320, 84, "#fff", { rx: 4, stroke: R, "stroke-width": 2.5 }), K(0, 0, 320, 20, "#1259a8", { rx: 4 }), Z("M80 20V84M160 20V84M240 20V84", "#b9b2a4", 1.6)); TAGE.forEach((t, i) => { const X = 40 + 80 * i; g.append(T(X, 10.5, t, 15, "#fff")); if (i < bis) g.append(paar(X, 60, PLANT[i], .84), T(X, 73, GLEICH(PLANT[i]) ? "gleich" : "verschieden", 12.5)); }); return g; };
-  /* Plan und echt untereinander. tag: der heutige, echt, strich: 0 bis 1 */
-  function plan(tag, echt, strich) {
-    const x0 = 183, B = 38.5, L = 46, g = G({ transform: `translate(${x0} 4)` }, fest("plan" + tag, () => { const q = G({}, K(0, 0, L + 4 * B, 94, "#fff", { rx: 4, stroke: R, "stroke-width": 2.5 }), K(0, 0, L + 4 * B, 19, "#1259a8", { rx: 4 }), Z(`M0 57H${L + 4 * B}`, "#b9b2a4", 1.6), T(L / 2, 38, "Plan", 16), T(L / 2, 76, "echt", 16));
-      TAGE.forEach((t, i) => { const X = L + B * (i + .5); q.append(T(X, 10, t, 14, "#fff"), Z(`M${X - B / 2} 19V94`, "#b9b2a4", 1.6), paar(X, 50, PLANT[i], .56)); if (i < tag - 1) { q.append(paar(X, 88, ECHT[i], .56)); if (GLEICH(ECHT[i]) !== GLEICH(PLANT[i])) q.append(kreuz(X, 1)); } }); return q; }));
-    const X = L + B * (tag - .5); if (echt) g.append(G({ transform: `translate(${X} 76) scale(${.4 + .6 * echt}) translate(${-X} -76)` }, paar(X, 88, ECHT[tag - 1], .56))); if (strich) g.append(kreuz(X, strich));
-    g.append(K(X - B / 2, 1, B, 92, "none", { rx: 4, stroke: LI, "stroke-width": 3.6 })); return g;
-  }
-  const kreuz = (X, u) => { const a = Math.min(1, u * 2), b = Math.max(0, u * 2 - 1); return Z(`M${X - 15} 23l${30 * a} ${30 * a}` + (b ? `M${X + 15} 23l${-30 * b} ${30 * b}` : ""), LI, 4.5); };
-  const zimmer = () => fest("zimmer", () => G({}, K(0, 0, 390, 316, "#fbe7c2"), K(0, 214, 390, 102, "#c99a68")));
-  const strasse = (haus, y = 206) => fest("strasse" + haus + y, () => G({}, K(0, 0, 390, 316, "#dff1fb"), K(0, y, 390, 316 - y, "#d9d2c4"), Z(`M0 ${y}H390`, "#8c8577", 2.5), ...(haus === null ? [] : [K(haus - 20, 0, 118, 207, "#f0d9a8", { stroke: "#8a6a3e", "stroke-width": 3 }), K(haus + 14, 86, 68, 121, "#20284a", { stroke: "#5b3517", "stroke-width": 5 })])));
-  const wolke = (kasten, op, ...inhalt) => { const { x, y, b, h, kopf } = kasten, g = G({ opacity: op }); gedankenblase(e => g.append(G({ transform: "scale(.5)" }, e)), { x: 2 * x, y: 2 * y, b: 2 * b, h: 2 * h, kopf: kopf.map(v => 2 * v) }); g.append(...inhalt); return g; };
-  const LX = 288, LM = .82, LY = 214, NX = 178, NG = 150;
-  /* Jedes Bild zeichnet alles, wie es t Millisekunden nach seinem Anfang aussieht */
-  const TEIL = {
-    /* Er glaubt: beides kommt gleich oft */
-    denkt(add, t, ms) {
-      add(zimmer()); add(fest("lade1", () => lade(276, 212, .98))); add(prof({ x: 84, spiegel: true, ge: gesicht(-1, -4, "ernst") })); const s = i => weich(t, 750 + i * 330, 260);
-      add(wolke({ x: 122, y: 5, b: 262, h: 130, kopf: [108, 104] }, weich(t, 0, 250) * (1 - weich(t, ms - 180, 180)), liste(162, 24, .94, s(0) + s(2), s(1) + s(3)), ...(t > 2000 ? [T(314, 54, "gleich", 22), T(314, 80, "oft", 22)] : [])));
-    },
-    /* Er schreibt den Plan, Tag für Tag */
-    schreibt(add, t) {
-      const n = Math.min(3, t / 370), i = Math.floor(n), x = 75 + 80 * (i + weich(n - i, .55, .45)); add(zimmer()); add(T(195, 17, "Plan", 24)); add(fest("gross" + Math.min(4, i + 1), () => planGross(Math.min(4, i + 1))));
-      const px = x - 40, hx = x - 6 + 4 * Math.sin(t / 45), hy = 134; add(prof({ x: px, y: E - Math.abs(Math.sin(t / 60)) * 2, gr: 126, spiegel: true, ge: "stolz", hand: [hx, hy] })); add(Z(`M${hx} ${hy}l7-13`, "#e0a800", 5));
-    },
-    /* Nacht: Augen zu, Griff in die Schublade. ab: Abend davor, da kommen die zwei Socken zurück */
-    nacht(add, t, ms, { nr }) {
-      const vor = nr > 1 ? 240 : 0, abend = t < vor, g = t - vor, auf = nr === 1 && g < 420 && !(g > 170 && g < 240), hin = nr === 1 ? weich(g, 430, 260) : weich(g, 0, 150), her = weich(g, nr === 1 ? 760 : 200, 200), n = nr === 4 ? [1, 2] : [2, 3];
-      const farbig = nr > 1 && abend, voll = farbig ? "RR..G" : her ? (nr === 4 ? "?..??" : "??..?") : "?????", H = [mix(mix(NX + 24, LX - 16, hin), LX - 34, her), mix(mix(196, 158, hin), 132, her) - 24 * Math.sin(Math.PI * hin)];
-      add(zimmer()); if (farbig) add(fest("l" + voll, () => lade(LX, LY, LM, voll))); add(prof({ x: NX, gr: NG, spiegel: true, ge: ZU, hand: farbig ? null : H })); add(K(0, 0, 390, 316, "#0c1236", { opacity: farbig ? .45 : .8 }));
-      if (!farbig) { add(fest("n" + voll, () => { const q = lade(LX, LY, LM, voll); q.querySelectorAll("rect").forEach((e, i) => { e.setAttribute("fill", ["#232544", "#12142c", "#2f3154"][i]); e.setAttribute("stroke", "#4b5078"); }); q.querySelector("circle").setAttribute("fill", "#8a86a0"); return q; }));
-        const m = NG / 160, a = G({ transform: `translate(${NX} ${E}) scale(${-m} ${m})` }); for (const x of [-9.8, 3.8]) a.append(...(auf ? [C(x, -116.5, 5.6, "#fff"), C(x - .6, -116, 2.4, "#1d1a19")] : [Z(`M${x - 5.6}-117.5q5.6 6 11.2 0`, "#fff", 3)])); add(a);
-        if (her) add(paar(H[0] - 4, H[1] + 34, "??", .8)); if (hin) add(G({}, Z(`M${NX + 11} 172L${H}`, "#6f6482", 8), C(H[0], H[1], 6.5, "#d9b49f", { stroke: "#4b5078", "stroke-width": 1.5 }))); }
-      else { const u = weich(t, 0, 210); "RG".split("").forEach((f, i) => add(sock(mix(NX + 34 + i * 18, PLATZ(LX, LM, 2 + i), u), mix(150, LY - 22 * LM, u) - 26 * Math.sin(Math.PI * u), f, 1.12 * LM))); }
-      add(fest("mond" + farbig, () => G({}, K(28, 22, 84, 80, farbig ? "#5a5f96" : "#1b2350", { stroke: "#8a7a78", "stroke-width": 5 }), Z("M70 22V102M28 62H112", "#8a7a78", 3), C(88, 42, 13, "#f7ecb4"))));
-    },
-    /* Montag: Der Plan stimmt nicht */
-    mo(add, t) {
-      const da = weich(t, 0, 320), st = weich(t, 700, 330); add(strasse(-6)); add(prof({ x: mix(70, 142, da), gr: 144, spiegel: true, f: "RG", ge: st > .3 ? gesicht(-1.5, 3.5, "ernst") : "freundlich" }));
-      add(kind({ x: 310, gr: 112, nr: 1, blick: [-1, t > 350 ? 1 : .2], mund: t > 500 ? "offen" : "ernst" })); add(plan(1, weich(t, 260, 220), st));
-    },
-    /* Dienstag: wie geplant. Das Kind schaut auf seine Füße und nickt */
-    di(add, t) {
-      const runter = t > 420, nick = runter ? .35 + .65 * Math.abs(Math.sin((t - 420) / 150)) : 0; add(strasse(-40)); add(prof({ x: mix(60, 112, weich(t, 0, 260)), gr: 144, spiegel: true, f: "RG", ge: "stolz" }));
-      add(kind({ x: 206, gr: 98, nr: 2, blick: [-1, 1], mund: "offen" })); add(kind({ x: 276, gr: 116, nr: 1, blick: runter ? [-.1, 1.05] : [-1, .9], mund: runter ? "froh" : "ernst", nick })); add(kind({ x: 346, gr: 94, nr: 3, blick: [-1, 1], mund: "offen" })); add(plan(2, weich(t, 160, 220), 0));
-    },
-    /* Mittwoch: Das Kind trägt es selbst. Er schämt sich und zieht die Hosenbeine herunter */
-    mi(add, t) {
-      const st = weich(t, 480, 300), tief = weich(t, 850, 380), hin = weich(t, 700, 180), hy = mix(mix(200, 214, hin), 230, tief), hell = 1 + .05 * Math.sin(Math.min(t, 700) / 70); add(strasse(null));
-      add(prof({ x: 84, gr: 170, f: "RG", tief: .62 * tief, ge: st > .4 ? gesicht(3.6, 1, "schaemt") : "freundlich", ...(hin ? { hand: [mix(66, 70, tief), hy], hand2: [mix(110, 108, tief), hy] } : {}) }));
-      add(kind({ x: 198, gr: 100, nr: 2, blick: [1, 1], mund: "offen" })); add(kind({ x: 270, gr: 118 * hell, nr: 1, blick: t < 800 ? [0, 1] : [-1, .3], socken: "RG" })); add(kind({ x: 342, gr: 98, nr: 3, blick: [-1, 1], mund: "offen" })); add(plan(3, weich(t, 140, 220), st));
-    },
-    /* Donnerstag: zwei gleiche. Erst er allein, dann kommen die anderen, alle mit einer roten und einer grünen */
-    do(add, t) {
-      const u = weich(t, 550, 550), s = mix(1.22, 1, u), w = 1 - u, g = G({ transform: `translate(${118 - 118 * s - 14 * w} ${E - E * s}) scale(${s})` }), hop = (x, i) => ({ x, y: E - (w && u ? Math.abs(Math.sin(t / 70 + i)) * 4 : 0) }), b = e => g.append(e); add(strasse(null, 176));
-      if (u) { b(kind({ x: 186 + 260 * w, y: 200, gr: 88, nr: 0, socken: "RG", blick: [-1, .5] })); b(kind({ x: 368 + 200 * w, y: 200, gr: 88, nr: 2, socken: "GR", blick: [-1, .5] })); }
-      b(prof({ x: 118, gr: 168, f: "RR", haltung: "stolz", ge: "stolz" })); if (u) { b(kind({ ...hop(36 - 160 * w, 1), gr: 114, nr: 1, socken: "RG", blick: [1, .6] })); b(kind({ ...hop(214 + 240 * w, 2), gr: 106, nr: 3, socken: "RG", blick: [-1, .6] })); b(G({ transform: `translate(${260 * w} 0)` }, fest("hund", () => hund(322, E, .95, [-.6, .3])))); }
-      add(g); add(plan(4, weich(t, 1100, 200), weich(t, 1300, 300)));
-    },
-    /* Dieselbe Szene näher: Das Lächeln bleibt, die Augen gehen von Fuß zu Fuß, dann verschwindet ein Fuß hinter dem anderen */
-    nah(add, t) {
-      const a = weich(t, 350, 220), b = weich(t, 720, 200); add(strasse(null, 176)); add(prof({ x: 188, y: 254, gr: 240, f: "RR", haltung: "stolz", kreuz: weich(t, 1050, 380), ge: gesicht(mix(-.6, mix(-3, .8, b), a), mix(-.6, mix(4.8, 3.6, b), a)) }));
-      add(fest("gucker", () => G({}, kind({ x: 38, y: 254, gr: 152, nr: 1, socken: "RG", blick: [1, 1.05], mund: "offen" }), kind({ x: 292, y: 254, gr: 142, nr: 3, socken: "RG", blick: [-1, 1.05], mund: "offen" }), hund(368, 256, 1.05, [-.8, 1], "ernst"))));
-    },
-    /* Die Frage */
-    schluss(add) { add(zimmer()); add(liste(12, 62, 1.24, 1, 3)); add(paar(206, 92, "RR", 1.4)); add(T(316, 62, "Wie oft?", 31, LI)); add(fest("lade1", () => lade(276, 212, .98))); }
-  };
-  return (svg, teil, t = 0, ms = 0, mehr) => { const add0 = malen(svg, 580), g = add0(G({ transform: `scale(${m0})` })); TEIL[teil](e => (g.append(e), e), t, ms, mehr); };
-})();
-const MODETEXT = "Professor Daumen denkt: Zwei gleiche und zwei verschiedene Socken kommen gleich oft. Er macht einen Plan für vier Morgen: gleich, verschieden, gleich, verschieden. An drei Morgen erwischt er im Dunkeln eine rote und eine grüne Socke, am vierten zwei rote. Da tragen draußen alle eine rote und eine grüne. Am Ende steht da eine Strichliste: gleich ein Strich, verschieden drei Striche. Darüber die Frage: Wie oft?";
-const MODEABLAUF = [["denkt", 2750], ["schreibt", 1750], ["nacht", 1100, { nr: 1 }], ["mo", 1500], ["nacht", 640, { nr: 2 }], ["di", 1450], ["nacht", 640, { nr: 3 }], ["mi", 1650], ["nacht", 640, { nr: 4 }], ["do", 1950], ["nah", 1850], ["schluss", 900]];
-async function szeneMode(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf; blase.hidden = true; ziel.innerHTML = `<svg role="img" aria-label="${MODETEXT}"></svg>`; const svg = ziel.firstChild;
-  if (ruhig) { modeBild(svg, "schluss"); return fertig(); }
-  for (const [teil, ms, mehr] of MODEABLAUF) {
-    await new Promise(f => { const t0 = performance.now(); let vor = -99; (function s(jetzt) { const t = Math.min(Math.max(jetzt - t0, 0), ms); if (t - vor > 24 || t === ms) { modeBild(svg, teil, t, ms, mehr); vor = t; } t < ms && !alt() ? requestAnimationFrame(s) : f(); })(t0); });
-    if (alt()) return;
-  }
-  fertig();
-}
+const FILMTEXT = "Professor Daumen denkt: Zwei gleiche oder zwei verschiedene Socken, das ist halb, halb. Er plant vier Morgen: gleich, verschieden, gleich, verschieden. Im Dunkeln zieht er blind zwei Socken. An drei Morgen sind es eine rote und eine grüne, am Donnerstag zwei rote. Der Plan stimmt nicht: Zwei Arten heißt nicht halb, halb. Am Ende steht da eine Strichliste: gleich ein Strich, verschieden drei Striche. Daneben die Schublade mit 3 roten und 2 grünen Socken und die Frage: Wie oft?";
 function szeneDrei() {
   const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Morgens im Schlafzimmer. Professor Daumen trägt zwei rote Socken. Die dritte, eine grüne, hat er sich als Mütze aufgesetzt." }));
   const z = zimmer(svg, true, false); z.himmel.setAttribute("fill", "#bfe3fa"); z.mond.setAttribute("fill", "#ffd23f"); z.lade.querySelectorAll(":scope > g").forEach(e => e.remove()); [["R", 545, -14], ["G", 640, 10]].forEach(([f, x, d]) => z.lade.prepend(socke(e => (z.lade.append(e), e), x, 196, f, { dreh: d }))); z.wie(["stolz", { hals: "" }]); z.fuss(1, "R"); z.fuss(2, "R"); z.p.style.transform = ort(330, 372); for (const [x, y] of [[320, 344], [342, 349]]) socke(e => (z.lose.append(e), e), x, y, "R", { s: .95 });
@@ -458,7 +324,7 @@ $("ziehen").onclick = () => {
     : `Bei ${gl} von 5 Paaren waren die Socken gleich. Andere bekommen andere Paare. 5 Versuche verraten also noch nicht, wie wahrscheinlich es ist. Das rechnest du am Ende aus.`;
   $("ziehen").textContent = n === 5 ? "Noch einmal 5 Paare" : "Zwei Socken ziehen"; if (n === 5) { fertigMit($("socken-1")); inSicht($("ziehen-text")); }
 };
-beimZeigen["socken-1"] = einmal(filmBuehne($("socken-1"), szeneMode));
+beimZeigen["socken-1"] = einmal(filmBuehne($("socken-1"), szeneFilm("mehrmals-ziehen-1", FILMTEXT)));
 
 /* ---------- 2 Alle Fälle ---------- */
 zettelBild($("f1"), null); vierZettel($("f2")); tabelle($("f3"));
@@ -653,7 +519,7 @@ window.pruefLoesung = () => fig.jetzt; // für tools/pruefen.mjs
 /* ---------- 8 Erwisch ihn, die Socken vom Anfang ---------- */
 for (const i of ["e1", "e2"]) beutelBild($(i), misch2(6, 4), [["6 rot", ""], ["4 blau", ""], ["ohne Zurücklegen", "t-gross"]], true);
 erwisch([["Im Beutel sind 10 Kugeln. 6 davon sind rot.", "Diese Zeile stimmt: 6 + 4 = 10."], ["Die erste Kugel ist rot: 6/10.", "Diese Zeile stimmt. Beim ersten Zug sind 6 von 10 Kugeln rot."], ["Die erste war rot. Dann ist die zweite auch rot mit 6/10.", null], ["6/10 · 6/10 = 36/100 = 36 %.", "36 % ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { tipp: "Was liegt beim zweiten Zug noch im Beutel?", ok: "Er hat so gerechnet, als läge die erste Kugel wieder im Beutel. Sie ist aber draußen. Beim zweiten Zug sind es andere Zahlen." });
+  { richtig: { 3: "Die erste war rot. Eine rote Kugel fehlt. Dann ist die zweite auch rot mit 5/9.", 4: 0 }, tipp: "Was liegt beim zweiten Zug noch im Beutel?", ok: "Er hat so gerechnet, als läge die erste Kugel wieder im Beutel. Sie ist aber draußen. Beim zweiten Zug sind es andere Zahlen." });
 chance($("a-erwisch"), { frage: "Wie wahrscheinlich sind beide Kugeln rot?", wert: 1 / 3,
   ok: `${br(6, 10)} · ${br(5, 9)} = ${br(30, 90)} = ${br(1, 3)} ≈ 33 %.`, dann: () => baumBild($("e2"), { ...baumZahlen(6, 4, false), hell: [0], enden: [[30, 90]] }),
   fehler: [{ wert: .36, text: "Das ist sein Ergebnis. Beim zweiten Zug fehlt aber eine rote Kugel." }, { wert: 5 / 9, text: "Das ist nur der zweite Zug. Die erste Kugel muss auch rot sein." }, { wert: .4, text: "Beim zweiten Zug fehlt auch eine rote Kugel. Es sind nur noch 5 rote." }, { wert: .3, text: "Beim zweiten Zug sind es insgesamt auch weniger Kugeln: nur noch 9." }, { wert: .6, text: "Das ist nur der erste Zug. Die zweite Kugel muss auch rot sein." }, { wert: 6 / 10 + 5 / 9, text: "Du hast zusammengezählt. Entlang eines Pfades wird malgenommen." }],
@@ -662,8 +528,8 @@ schublade($("p1"), null, 1);
 zweiSchritte($("a-socken"), { frage: "Wie wahrscheinlich sind beide Socken <u>rot</u>?", wert: .3, ok: `Beide rot: ${br(3, 5)} · ${br(2, 4)} = ${br(6, 20)}.`,
   fehler: [{ wert: .36, text: "So wäre es mit Zurücklegen. Die erste Socke liegt aber nicht mehr in der Schublade." }, { wert: .1, text: "Das ist: beide grün. Gefragt ist hier: beide rot." }, { wert: .6, text: "Das ist nur die erste Socke. Die zweite muss auch rot sein." }, { wert: .5, text: "Das ist nur die zweite Socke. Die erste muss auch rot sein." }, { wert: .24, text: "Es sind insgesamt auch weniger Socken: nur noch 4." }, { wert: .45, text: "Beim zweiten Mal ist auch eine rote weniger da: nur noch 2." }, { wert: 1.1, text: "Du hast zusammengezählt. Entlang eines Pfades wird malgenommen." }],
   sonst: "Wie viele rote sind es beim ersten Griff? Wie viele beim zweiten?", hilfen: [`Erster Griff: 3 von 5 Socken sind rot, also ${br(3, 5)}.`, `Eine rote ist draußen. Zweiter Griff: 2 von 4 sind rot, also ${br(2, 4)}.`, `${br(3, 5)} · ${br(2, 4)} = ${br(6, 20)}.`] },
-  { frage: "Wie wahrscheinlich sind zwei <u>gleiche</u> Socken, egal in welcher Farbe?", wert: .4, ok: `Beide rot: ${br(6, 20)}. Beide grün: ${br(2, 5)} · ${br(1, 4)} = ${br(2, 20)}. Zusammen ${alles(8, 20)}. Es passt also nicht jedes zweite Mal, sondern seltener. Der Computer hat 1000 Paare gezogen: ${oft(1000, () => { const [a, b] = blind(SOCKEN, false); return a === b; })}-mal waren sie gleich.`,
-  fehler: [{ wert: .3, text: "Das sind nur die roten. Zwei grüne sind auch gleich. Rechne den zweiten Pfad aus und zähl ihn dazu." }, { wert: .1, text: "Das sind nur die grünen. Zähl die roten dazu." }, { wert: .6, text: "Das sind zwei verschiedene Socken. Gefragt sind zwei gleiche." }, { wert: .5, text: "Das hat der Professor behauptet. Rechne nach: beide rot plus beide grün." }, { wert: .52, text: "So wäre es mit Zurücklegen. Die erste Socke ist aber draußen." }, { wert: .03, text: "Verschiedene Pfade werden zusammengezählt, nicht malgenommen." }, { wert: .2, text: "Unten bleibt die 20 stehen. Nur oben wird zusammengezählt: 6 + 2." }],
+  { frage: "Wie wahrscheinlich sind zwei <u>gleiche</u> Socken, egal in welcher Farbe?", wert: .4, ok: `Beide rot: ${br(6, 20)}. Beide grün: ${br(2, 5)} · ${br(1, 4)} = ${br(2, 20)}. Zusammen ${alles(8, 20)}. Es ist also nicht halb, halb: Zwei gleiche kommen seltener. Der Computer hat 1000 Paare gezogen: ${oft(1000, () => { const [a, b] = blind(SOCKEN, false); return a === b; })}-mal waren sie gleich.`,
+  fehler: [{ wert: .3, text: "Das sind nur die roten. Zwei grüne sind auch gleich. Rechne den zweiten Pfad aus und zähl ihn dazu." }, { wert: .1, text: "Das sind nur die grünen. Zähl die roten dazu." }, { wert: .6, text: "Das sind zwei verschiedene Socken. Gefragt sind zwei gleiche." }, { wert: .5, text: "„Halb, halb“ dachte auch der Professor, und das war falsch. Rechne nach: beide rot plus beide grün." }, { wert: .52, text: "So wäre es mit Zurücklegen. Die erste Socke ist aber draußen." }, { wert: .03, text: "Verschiedene Pfade werden zusammengezählt, nicht malgenommen." }, { wert: .2, text: "Unten bleibt die 20 stehen. Nur oben wird zusammengezählt: 6 + 2." }],
   sonst: "Zwei Pfade passen: beide rot oder beide grün. Rechne auch den zweiten aus, dann zähl zusammen.", hilfen: [`Beide grün, erster Griff: 2 von 5, also ${br(2, 5)}. Zweiter Griff: Eine grüne fehlt, also ${br(1, 4)}.`, `${br(2, 5)} · ${br(1, 4)} = ${br(2, 20)}.`, `Beide Pfade passen, also zusammenzählen: ${br(6, 20)} + ${br(2, 20)} = ${br(8, 20)} = 40 %.`] },
   { zwischen: () => schublade($("p1"), null, 2), dann: () => { const o = { f: ["R", "G"], ...baumZahlen(3, 2, false), hell: [0, 3], enden: [[6, 20], null, null, [2, 20]] }; zeigen("p1", 3200, (s, t) => summeBild(s, o, 0, 3, [8, 20], t)); } });
 szeneDrei();

@@ -249,7 +249,7 @@ $("winkel").oninput = () => {
   bogen(add, [x0, b], R, T, { r: 48, text: w + "°", hell: true, weit: w < 30 ? 118 : 98 }); rechtsZeichen(add, R, [x0, b], T, "#24221f", 20); kasten(add, x0 - 26, b - 14, 30, 14, "#24221f");
   add(bunt([x0 + 5 * m, b + 34], "10 m", FEST.an)); add(bunt([R[0] + 92, (b + T[1]) / 2], zahl(h) + " m", FEST.gegen, "start"));
   $("winkel").setAttribute("aria-valuetext", w + " Grad"); t.classList.toggle("gut", ist);
-  t.textContent = `tan ${w}° ${ist ? "=" : "≈"} ${zahl(h)} : 10 ${ist ? "= 1. Genau gleich lang, darum kommt 1 heraus. Bei weniger als 45° ist die Zahl kleiner als 1, bei mehr als 45° größer." : `= ${zahl(h / 10)}. Der Turm ist ${w < 45 ? "niedriger, als er weit weg ist." : "höher, als er weit weg ist."}`}`;
+  t.textContent = `tan ${w}° ${ist ? "=" : "≈"} ${zahl(h)} : 10 ${ist ? "= 1. Genau gleich lang, darum kommt 1 heraus. Bei weniger als 45° ist die Zahl kleiner als 1, bei mehr als 45° größer. Vorsicht: Doppelter Winkel heißt nicht doppelte Höhe. Stell 30° und 60° ein: Aus rund 5,8 m werden rund 17,3 m." : `= ${zahl(h / 10)}. Der Turm ist ${w < 45 ? "niedriger, als er weit weg ist." : "höher, als er weit weg ist."}`}`;
   if (ist) fertigMit($("entdecken-3"));
 };
 $("winkel").oninput();
@@ -494,7 +494,7 @@ window.pruefLoesung = () => rund(fig.x, 1); // für tools/pruefen.mjs
 const hoehe = { e1: "?", e2: "?" }, turm = (id, t = hoehe[id]) => { hoehe[id] = t; turmSzene($(id), { lift: 35, lx: 560, strahl: 35, winkelText: "35°", prof: profAn, text: { an: "20 m", gegen: t } }); };
 beimZeigen["erwisch-1"] = () => turm("e1"); beimZeigen["erwisch-2"] = () => turm("e2");
 erwisch([["Die Höhe liegt gegenüber vom Winkel. Die 20\u00a0m liegen zwischen dem Winkel und dem rechten Winkel.", "Diese Zeile stimmt. Die Höhe ist die Gegenkathete, die 20 m sind die Ankathete."], ["Also passt der Tangens: 0,70 ≈ Höhe\u00a0:\u00a020.", "Diese Zeile stimmt. Tangens ist Gegenkathete geteilt durch Ankathete."], ["Dann ist die Höhe ≈ 20 : 0,70.", null], ["Der Turm ist rund 28,6 m hoch.", "Falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { tipp: "In Zeile 2 wird die Höhe durch 20 geteilt. Wie macht man das rückgängig?", ok: "In Zeile 2 wird die Höhe durch 20 geteilt. Zurück geht es darum mit mal, nicht mit geteilt. Man sieht es auch am Ergebnis: 35° ist weniger als 45°. Dann ist der Turm niedriger, als er weit weg ist, also unter 20 m." });
+  { richtig: { 3: "Dann ist die Höhe ≈ 20 · 0,70.", 4: "" }, tipp: "In Zeile 2 wird die Höhe durch 20 geteilt. Wie macht man das rückgängig?", ok: "In Zeile 2 wird die Höhe durch 20 geteilt. Zurück geht es darum mit mal, nicht mit geteilt. Man sieht es auch am Ergebnis: 35° ist weniger als 45°. Dann ist der Turm niedriger, als er weit weg ist, also unter 20 m." });
 aufgabe($("a-erwisch"), { frage: "Wie hoch ist der Turm?", ...spanne(14, 20 * F.tan(35)), dann: () => turm("e2", "14 m"),
   ok: "20 · 0,70 = 14. Der Professor muss 14 eintippen, nicht 35.",
   fehler: [{ wert: 28.6, tol: .1, text: `Das ist sein Ergebnis. Er hat 20 : 0,70 gerechnet. Die Höhe steht aber über dem Bruchstrich: 0,70 ≈ ${bruch("Höhe", "20")}.` }, { wert: 35, text: "35 ist der Winkel in Grad. Das war der Fehler vom Anfang." }, { ...spanne(11.4, 20 * F.sin(35)), text: "Du hast mit dem Sinus gerechnet. Die 20 m sind aber nicht die Hypotenuse, sondern die Ankathete." }],

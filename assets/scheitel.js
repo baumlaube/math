@@ -572,9 +572,9 @@ window.pruefLoesung = () => fig.loes[fig.nr]; // für tools/pruefen.mjs
 
 /* ---------- 8 Erwisch ihn, Ende ---------- */
 const F1 = { x: [-2, 4], y: [0, 9], ux: 56 };
-koord($("f1"), { ...F1, kurven: [{ a: 3, d: 1, e: 4, farbe: LE }], punkte: [[1, 4, "S(1|4)", LE, 0, 34]] });
+koord($("f1"), { ...F1, kurven: [{ a: 3, d: 1, e: 4, farbe: LE }], punkte: [[1, 4, "S(1|4)", LE, 0, 34]], nach: (add, P) => add(schrift([P(2.4, 0)[0], P(0, 5.5)[1]], "✗ falsch", "t-falsch", "start")) });
 erwisch([["y = 3x² − 6x + 5", "Diese Zeile stimmt. Er hat die Gleichung nur abgeschrieben."], ["y = 3 · (x² − 2x) + 5", "Diese Zeile stimmt. Probe: 3 · (−2x) = −6x."], ["y = 3 · (x² − 2x + 1 − 1) + 5", "Diese Zeile stimmt. Die Ecke ist 1² = 1, sie kommt dazu und gleich wieder weg."], ["y = 3 · (x − 1)² − 1 + 5", null], ["y = 3 · (x − 1)² + 4, also S(1|4)", "Das Ergebnis ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { tipp: "Vor der Klammer steht mal 3. Was passiert mit der − 1, wenn sie aus der Klammer herauskommt?", ok: "Die − 1 stand in der Klammer, und vor der Klammer steht mal 3. Das hat er vergessen." });
+  { richtig: { 4: "y = 3 · (x − 1)² − 3 + 5", 5: "" }, tipp: "Vor der Klammer steht mal 3. Was passiert mit der − 1, wenn sie aus der Klammer herauskommt?", ok: "Die − 1 stand in der Klammer, und vor der Klammer steht mal 3. Das hat er vergessen." });
 koord($("f2"), { ...F1, kurven: [{ a: 3, d: 1, e: 4, farbe: LE }], punkte: [[1, 4, "S(1|4)", LE, 0, 34]], nach: (add, P) => { for (const [a, b] of [[[-.6, 8.4], [2.9, 2.6]], [[-.6, 2.6], [2.9, 8.4]]]) add(linie(P(...a), P(...b), { stroke: LI, "stroke-width": 9 })); add(schrift([P(3, 0)[0], P(0, 5.5)[1]], "falsch", "t-z", "start")); } });
 felder($("a-erwisch"), punktFeld({ frage: "Rechne von hier aus richtig weiter. Wo liegt der Scheitel?", d: 1, e: 2,
   dann: () => spiel($("f2"), 3400, t => { const e = 4 - 2 * weich(t, 400, 1300); koord($("f2"), { ...F1, kurven: [{ a: 3, d: 1, e: 4, farbe: LE, strich: true, breite: 6 }, { a: 3, d: 1, e }], nach: (add, P) => { if (t > 1700) scheitelName(add, $("f2"), P, 1, 1, 2, t, 1700); else add(el("circle", { cx: P(1, e)[0], cy: P(1, e)[1], r: 11, fill: TX })); } }); }),

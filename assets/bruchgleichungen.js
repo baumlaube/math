@@ -281,7 +281,7 @@ zahlFrage($("a-verbot"), { frage: "Welche Zahl darfst du für x nicht einsetzen?
   sonst: "Setz deine Zahl für x ein. Kommt bei x − 3 wirklich 0 heraus?", hilfen: ["Unten darf nicht 0 herauskommen.", "Für welche Zahl ist x − 3 = 0?", "3 − 3 = 0. Also ist 3 verboten."] });
 glBild(Z("verbot-2"), [{ o: "2x", u: "x − 4" }, "=", { o: "8", u: "x − 4" }]);
 heft("heft-5", [["In dieser Gleichung sind beide Nenner gleich.", "2x/(x − 4) = 8/(x − 4)", "· (x − 4)"], ["Mal {(x − 4)} hebt die Nenner auf.", "2x = 8", ": 2"], ["Teile beide Seiten der Gleichung durch 2.", "x = 4"]]);
-wahl($("a-schein"), { frage: "Stimmt x = 4?", dann: () => glBild(Z("verbot-2"), [{ o: "8", u: "0", k: "t-z" }, "=", { o: "8", u: "0", k: "t-z" }]), antworten: [
+wahl($("a-schein"), { frage: "Stimmt x = 4?", dann: () => { const b = $("heft-5").querySelector("li:last-child b"); b.innerHTML = `<b class="urteil">✗ falsch:</b> <s>${b.innerHTML}</s>`; $("heft-5").insertAdjacentHTML("beforeend", '<p class="berichtigt"><b>✓ Richtig:</b> x = 4 ist verboten, denn 4 − 4 = 0. Die Gleichung hat keine Lösung: L = { }</p>'); glBild(Z("verbot-2"), [{ o: "8", u: "0", k: "t-z" }, "=", { o: "8", u: "0", k: "t-z" }]); }, antworten: [
   ["Ja, x = 4 ist die Lösung.", false, "Setz 4 ein und rechne den Nenner aus: 4 − 4. Was steht dann unter dem Bruchstrich?"],
   ["Nein, die Lösung ist x = 0.", false, "Setz 0 ein: Links steht dann 0 : (−4), das ist 0. Rechts steht 8 : (−4), das ist −2. Das ist nicht gleich."],
   ["Nein, die Gleichung hat keine Lösung.", true, "4 − 4 = 0. Unten steht dann 0, also ist 4 verboten. Eine andere Zahl kam nicht heraus. Die Gleichung hat <b>keine Lösung</b>. Darum gehört die Probe immer dazu."]] });
@@ -556,9 +556,7 @@ window.pruefLoesung = () => fig.kette ? offenJetzt() : fig.nun === 1 ? fig.schri
 const ZAUN = x => ({ zaun: true, einheit: "m", tage: ["Mo", "Di"], x });
 weg(Z("erwisch-1"), 3, 5, 16, ZAUN(X)); weg(Z("erwisch-2"), 3, 5, 16, ZAUN(X));
 const ZEILEN = [["Ein Drittel und ein Fünftel sind zusammen 16 m: {x/3 + x/5 = 16}", "Diese Zeile stimmt. Sie sagt genau, was gestrichen ist."], ["Ich nehme mal 15: {5x + 3x = 16}", null], ["5x und 3x sind 8x: {8x = 16}", "Hier hat er mit der Zeile davor richtig weitergerechnet. Aber schon vorher stimmt etwas nicht."], ["Ich teile durch 8: {x = 2}. Der Zaun ist 2 m lang.", "2 m ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]];
-erwisch(ZEILEN, { tipp: "Prüf bei jedem Glied, ob er es mal 15 genommen hat.", ok: T("Er hat die Brüche mal 15 genommen, aber die 16 vergessen. Richtig ist {5x + 3x = 240}.") });
-// kurs.js schreibt die Zeilen als reinen Text, hier werden daraus Brüche mit Bruchstrich, auch nach dem Antippen
-$("zeilen").querySelectorAll("button").forEach((b, i) => { const s = () => { b.innerHTML = `${b.classList.contains("falsch") ? "✗ " : ""}${i + 1}. ${T(ZEILEN[i][0])}`; }; s(); b.addEventListener("click", s); });
+erwisch(ZEILEN, { form: T, richtig: { 2: T("Ich nehme jedes Glied mal 15: {5x + 3x = 240}"), 3: "", 4: "" }, tipp: "Prüf bei jedem Glied, ob er es mal 15 genommen hat.", ok: T("Er hat die Brüche mal 15 genommen, aber die 16 vergessen. Richtig ist {5x + 3x = 240}.") });
 zahlFrage($("a-zaun"), { frage: "So lang ist der ganze Zaun:", einheit: "m", wert: 30, dann: () => weg(Z("erwisch-2"), 3, 5, 16, ZAUN("30")),
   ok: "Mal 15: {5x + 3x = 240}, also 8x = 240 und x = 30. Probe: 30 : 3 = 10 und 30 : 5 = 6. 10 + 6 = 16.",
   fehler: [{ wert: 2, text: "Das ist sein Ergebnis. Nimm auch die 16 mal 15." }, { wert: 240, text: "16 · 15 = 240 stimmt. Links stehen aber 8x. Teile noch durch 8." }, { wert: 64, text: "Du hast die Nenner zusammengezählt. Nimm lieber jedes Glied mal 15." }, { wert: 48, text: "48 m wären es, wenn 16 m nur das Drittel vom Montag wären. In den 16 m steckt aber auch der Dienstag." }],

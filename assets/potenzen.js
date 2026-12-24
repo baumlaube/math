@@ -90,7 +90,7 @@ const FUSS = "Ein Tischbein ganz nah. Bis zum Boden fehlen 2 Millimeter. Daneben
 /* ---------- 1 Das Papier ----------
    Der Film ist gerechnet: assets/filme/potenzen-1, Quelle entwurf/3d/szenen/potenzen */
 $("p1").setAttribute("aria-label", FUSS); fuss($("p1"));
-beimZeigen["papier-1"] = einmal(filmBuehne($("papier-1"), szeneFilm("potenzen-1", "Ein Tisch wackelt, unter einem Bein fehlen 2 Millimeter. Professor Daumen denkt: Wenn ich Papier 10-mal falte, ist es genau so dick. Er faltet. Von der Seite sieht man: Das Papier wird jedes Mal doppelt so dick. Bald ist es höher als 2 Millimeter, aber er faltet weiter. Nach 7-mal geht es nicht mehr. Er schiebt es unter das Bein. Der Tisch steht schief, und die Tasse rutscht ihm auf die Schuhe. Gefragt ist, wie dick das Papier nach 10-mal falten wäre.")));
+beimZeigen["papier-1"] = einmal(filmBuehne($("papier-1"), szeneFilm("potenzen-1", "Professor Daumen hält ein Blatt Papier. Sein Tisch wackelt, unter einem Bein fehlen 2 Millimeter. Er fragt sich, wie dick das Papier ist, wenn er es 10-mal faltet. Er denkt: Jedes Falten macht es gleich viel dicker, nach 10-mal sind es genau 2 Millimeter. Er faltet. Von der Seite sieht man: Das Papier wird jedes Mal doppelt so dick. Bald ist es höher als 2 Millimeter, aber er faltet weiter. Nach 7-mal geht es nicht mehr. Er schiebt es unter das Bein, Lücke und Stapel sind gleich stark vergrößert gezeichnet. Der Tisch steht schief, und die Tasse rutscht ihm auf die Schuhe. Gefragt ist, wie dick das Papier nach 10-mal falten wäre.")));
 let tipp = "";
 { const ziel = $("a-tipp"); ziel.innerHTML = '<div class="aufgabe"><p>Was schätzt du: Wie dick wäre das Papier, wenn man es 10‑mal in der Mitte falten könnte?</p><div class="auswahl"></div><div class="antwort" role="status"></div></div>'; const aus = ziel.querySelector(".antwort");
   ["genau 2 mm", "ungefähr 1 cm", "ungefähr 10 cm", "ungefähr 1 m"].forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t[0].toUpperCase() + t.slice(1);
@@ -235,7 +235,7 @@ function paare(t) {
 }
 offen("r4", "2 hoch 3 mal 5 hoch 3 gleich Fragezeichen hoch 3. Ausgeschrieben: drei Zweien, dann drei Fünfen.", paare);
 rechne($("a-klammer"), { frage: "2^3 · 5^3 = ?^3<br>Welche Grundzahl steht statt „?“", einheit: "", wert: 10, tol: .01, dann: laeuft("r4", 3600, paare, "Immer eine 2 und eine 5 bilden ein Paar. Drei Paare: 10 mal 10 mal 10"),
-  ok: "Immer eine 2 und eine 5 ergeben zusammen 10. Das sind 3 Zehner: 10^3 = 1000. Bei gleicher Hochzahl nimmst du die Grundzahlen mal: <span class=\"regel\">(a · b)<sup>n</sup> = a<sup>n</sup> · b<sup>n</sup></span>",
+  ok: "Immer eine 2 mal eine 5 ist 10. Die 10 steht also 3‑mal da, mit Malzeichen: 10 · 10 · 10 = 10^3 = 1000. Bei gleicher Hochzahl nimmst du die Grundzahlen mal: <span class=\"regel\">(a · b)<sup>n</sup> = a<sup>n</sup> · b<sup>n</sup></span>",
   fehler: [HF(7, "Du hast 2 + 5 gerechnet. Zwischen den Zahlen stehen aber Malzeichen."), HF(1000, "1000 ist der Wert, das stimmt. Gefragt ist die Grundzahl: Welche Zahl hoch 3 ergibt 1000?")],
   sonst: "Bilde Paare: immer eine 2 und eine 5.", hilfen: ["Stell um: 2 · 5 · 2 · 5 · 2 · 5. Beim Malnehmen darfst du das.", "Jedes Paar ist 2 · 5 = 10. Es sind 3 Paare.", "10 · 10 · 10 = 10^3."] });
 
@@ -372,7 +372,7 @@ window.pruefLoesung = () => fig.l; // für tools/pruefen.mjs
 fuss($("e1"), null, "", ["Wo steckt", "der Fehler?"]); $("e1").setAttribute("aria-label", "Ein Tischbein ganz nah. Bis zum Boden fehlen 2 Millimeter. Daneben liegt gefaltetes Papier. Wo steckt der Fehler in der Rechnung?");
 fuss($("e2"), null, "", ["Wie viele", "Lagen?"]); $("e2").setAttribute("aria-label", "Ein Tischbein ganz nah. Daneben liegt Papier, 10‑mal gefaltet. Wie viele Lagen sind es?");
 erwisch([["Nach 1‑mal falten sind es 2 Lagen.", "Diese Zeile stimmt. Jede Lage liegt danach zweimal da."], ["Nach 2‑mal falten sind es 2 · 2 = 4 Lagen.", "Diese Zeile stimmt. Aus 2 Lagen werden 4."], ["Nach 10‑mal falten sind es 2 · 10 = 20 Lagen.", null], ["20 Lagen sind 20 · 0,1 mm = 2 mm dick.", "2 mm ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { tipp: "Rechne nach, wie viele Lagen es nach 3‑mal falten sind. Passt seine Rechnung dazu?", ok: H("Er hat 2 · 10 gerechnet statt 2^{10}. Es kommen nicht jedes Mal 2 Lagen dazu. Es werden jedes Mal doppelt so viele.") });
+  { richtig: { 3: H("Nach 10‑mal falten sind es 2^{10} Lagen. Die 2 steht 10-mal da, immer mit mal."), 4: 0 }, tipp: "Rechne nach, wie viele Lagen es nach 3‑mal falten sind. Passt seine Rechnung dazu?", ok: H("Er hat 2 · 10 gerechnet statt 2^{10}. Es kommen nicht jedes Mal 2 Lagen dazu. Es werden jedes Mal doppelt so viele.") });
 const waechst = t => { const k = Math.min(10, Math.floor(Math.max(0, t - 300) / 420)); fuss($("e2"), k, k === 10 ? "102,4 mm" : ""); };
 rechne($("a-lagen10"), { frage: "Schritt 1 von 2: Wie viele Lagen sind es nach 10‑mal falten?", einheit: "Lagen", wert: 1024, auch: 102.4, tol: .01, offen: true, ok: "2^{10} = 1024 Lagen.",
   dann: () => { const e = $("a-lagen10").querySelector("input"); if (Math.abs(lies(e.value) - 102.4) > 1) { $("a-dick").hidden = false; fuss($("e2"), null, "", ["1024 Lagen:", "Wie dick?"]); $("e2").setAttribute("aria-label", FUSS); return; }

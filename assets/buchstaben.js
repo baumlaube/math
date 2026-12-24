@@ -304,7 +304,7 @@ const rTerm = (id, t = id) => ({ id, name: "Term " + t.replace("·", "mal").repl
   folge($("a-raetsel"), [
     { frage: "Probier es zuerst mit der Zahl 4. Was kommt am Ende heraus?", wert: 3, ok: "4, 8, 14, 7 und am Ende 3.", fehler: f(4), sonst: "Rechne Zeile für Zeile. Jede Zeile rechnet mit dem Ergebnis der Zeile darüber.", hilfen: h(4) },
     { frage: "Nimm jetzt die Zahl 10. Was kommt am Ende heraus?", wert: 3, ok: "10, 20, 26, 13 und wieder 3.", fehler: f(10), sonst: "Rechne Zeile für Zeile. Zum Schluss ziehst du 10 ab.", hilfen: h(10) },
-    { frage: "Was kommt heraus, wenn du dir irgendeine andere Zahl x denkst?", antworten: [["Das kann man nicht wissen.", false, "Probier noch eine Zahl, zum Beispiel 1 oder 100. Was kommt heraus?"], ["Immer 3.", true, "Im Bild ist x eine Tüte Murmeln. Niemand weiß, wie viele darin sind. Zum Schluss ist die Tüte weg, und 3 Murmeln bleiben. Mit x zeigst du es für alle Zahlen auf einmal."]] }],
+    { frage: "Was kommt heraus, wenn du dir irgendeine andere Zahl x denkst?", antworten: [["Das kann man nicht wissen.", false, "Probier noch eine Zahl, zum Beispiel 1 oder 100. Was kommt heraus?"], ["Immer 3.", true, "Im Bild sind in der Tüte x Murmeln. Niemand weiß, wie viele es sind. Zum Schluss ist die Tüte weg, und 3 Murmeln bleiben. Mit x zeigst du es für alle Zahlen auf einmal."]] }],
     { zeig: i => { ruheBild(svg); i < 2 ? male([4, 10][i]) : spiel(svg, 4000, t => male(i === 2 ? 10 : 0, t)); } }); }
 
 /* ---------- 4 Figuren und Muster ---------- */
@@ -449,7 +449,7 @@ function schrank(svg, t, mitTerm) {
 }
 schrank($("b-erwisch-1"), -1, true);
 erwisch([["2x heißt 2 mal x.", "Diese Zeile stimmt. Den Malpunkt schreibt man oft nicht hin."], ["Für x setze ich 8 ein: 30 − 2 · 8.", "Diese Zeile stimmt. Die 8 steht genau an der Stelle von x."], ["30 − 2 · 8 = 28 · 8.", null], ["28 · 8 = 224. Es bleiben 224 Becher.", "224 Becher sind falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { tipp: "Was muss man zuerst rechnen, mal oder minus?", ok: "Er hat zuerst 30 − 2 gerechnet. Mal kommt aber vor minus. Im Schrank waren nur 30 Becher, 224 können gar nicht übrig bleiben." });
+  { richtig: { 3: "30 − 2 · 8 = 30 − 16, denn mal kommt zuerst.", 4: "" }, tipp: "Was muss man zuerst rechnen, mal oder minus?", ok: "Er hat zuerst 30 − 2 gerechnet. Mal kommt aber vor minus. Im Schrank waren nur 30 Becher, 224 können gar nicht übrig bleiben." });
 { const svg = $("b-erwisch-2"); folge($("a-erwisch-2"), [{ frage: "Wie viel ist 30 − 2x für x = 8?", einheit: "Becher", wert: 14, ok: "2 · 8 = 16 Becher sind weg. 30 − 16 = 14.", fehler: [{ wert: 224, text: "Das ist sein Ergebnis. Rechne zuerst 2 · 8." }, { wert: 16, text: "16 Becher nehmen die Gäste. Gefragt ist, was übrig bleibt." }, { wert: 2, text: "2x heißt 2 mal 8, nicht 28." }, { wert: 20, text: "2x heißt 2 mal 8, nicht 2 plus 8." }, { wert: 22, text: "Jeder Gast nimmt 2 Becher, nicht nur einen." }], sonst: "Wie viele Becher nehmen die 8 Gäste zusammen?", hilfen: ["Setz ein: 30 − 2 · 8.", "Punkt vor Strich: 2 · 8 = 16.", "30 − 16 = 14."] }], { zeig: i => i ? spiel(svg, 2800, t => schrank(svg, t)) : schrank(svg, -1) }); }
 
 const ZWOELF = Array.from({ length: 12 }, (_, i) => [408 + i % 6 * 54 + (i > 5 ? 14 : 0), i > 5 ? 408 : 338, .8, i + (i > 5 ? 1 : 0)]);

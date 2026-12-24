@@ -182,19 +182,46 @@ const bruch = (o, u) => `<span class="bruch"><i>${o}</i><i>${u}</i></span>`;
 const heftSchritte = schritte => `<ol class="heft">${schritte.map(([s, z]) => [s.replace(/(\d) ([·:=+−]) (?=\d)/g, "$1\u00a0$2\u00a0"), z]).map(([s, z]) => `<li><span>${s}</span><b>${z}</b></li>`).join("")}</ol>`;
 const zeileHeft = (a, b = "") => `<p>${a}${b && ` <span class="neben">${b}</span>`}</p>`;
 
-/* ---------- Erwisch ihn: Zeilen [Text, Rückmeldung], bei der falschen Zeile steht null ---------- */
-function erwisch(zeilen, { tipp, ok }) {
+/* ---------- Falsch Angetipptes in jeder .auswahl bekommt ein ✗ und ein Wort, auch in den eigenen Auswahlen der Lektionen ----------
+   Umwege, die an sich stimmen, heißen „passt nicht“. Nur direkte Kinder: In Reihen zum Ordnen kann dieselbe Zahl später richtig sein. */
+addEventListener("click", e => {
+  const b = e.target.closest?.(".auswahl > button"), aus = b?.closest(".aufgabe")?.querySelector(".antwort");
+  if (b?.isConnected && aus?.classList.contains("ok") && b.closest(".auswahl").querySelector(".daneben") && !b.closest(".auswahl").querySelector(".urteil.gut-so")) return b.insertAdjacentHTML("beforeend", ' <b class="urteil gut-so">✓ richtig</b>');
+  if (!b?.isConnected || !aus?.classList.contains("hinweis") || b.hasAttribute("aria-pressed") || b.querySelector(".urteil")) return;
+  const umweg = /^(Das geht|Das stimmt( auch)?,|Das ist erlaubt|Diese Gleichung stimmt zwar|Die Höhe geht auch)|Das geht auch/.test(aus.textContent.trim());
+  b.classList.add("daneben"); b.insertAdjacentHTML("beforeend", ` <b class="urteil">✗ ${umweg ? "passt nicht" : "falsch"}</b>`);
+});
+
+/* ---------- Erwisch ihn: Zeilen [Text, Rückmeldung], bei der falschen Zeile steht null ----------
+   richtig: { Nummer der Zeile: "richtige Zeile" }. Für Folgezeilen auch: "" = auch falsch, ohne Ergebnis (das rechnet man auf der nächsten Seite), 0 = für sich richtig, aber mit dem Fehler weitergerechnet.
+   form macht aus dem Text HTML, zum Beispiel Brüche. */
+function richtigstellen(erste, richtig = {}) {
+  const l = [...$("zeilen").children], b = l[erste].querySelector("button"), y = b.getBoundingClientRect().top;
+  l.forEach((li, i) => {
+    const r = richtig[i + 1], k = li.querySelector("button"); if (i !== erste && r === undefined) return;
+    if (r === 0) return k.insertAdjacentHTML("beforeend", ' <b class="urteil">✗ rechnet mit dem Fehler weiter</b>');
+    const s = document.createElement("s"); s.append(...k.childNodes);
+    k.innerHTML = `<b class="urteil">✗ ${i === erste ? "falsch" : "auch falsch"}:</b> `; k.append(s); k.classList.add(i === erste ? "falsch" : "auch-falsch");
+    if (r) li.insertAdjacentHTML("beforeend", `<p class="berichtigt"><b>✓ Richtig:</b> ${r}</p>`);
+  });
+  scrollBy({ top: b.getBoundingClientRect().top - y, behavior: "instant" }); // die angetippte Zeile bleibt, wo sie ist
+}
+function erwisch(zeilen, { tipp, ok, richtig, form }) {
   let daneben = 0;
   zeilen.forEach(([t, r], i) => {
     const li = document.createElement("li"), b = document.createElement("button");
-    b.type = "button"; b.textContent = `${i + 1}. ${t}`;
+    b.type = "button"; b.textContent = `${i + 1}. ${t}`; if (form) b.innerHTML = form(b.textContent);
     b.onclick = () => {
       const m = $("zeilen-text");
       if (m.classList.contains("ok")) return;
       if (r) { daneben++; m.className = "antwort hinweis"; m.textContent = r + (daneben >= 2 ? " Tipp: " + tipp : ""); inSicht(m); return; }
-      b.className = "falsch"; b.textContent = "✗ " + b.textContent; m.className = "antwort ok";
+      richtigstellen(i, richtig); m.className = "antwort ok";
       m.innerHTML = `<p><strong>Erwischt!</strong> ${ok}</p>`;
-      geloest($("zeilen"), m); inSicht(m);
+      geloest($("zeilen"), m);
+      requestAnimationFrame(() => { // erst jetzt steht fest, ob das Bild oben klebt. Es darf die Zeile nicht verdecken
+        const bild = li.closest(".seite").querySelector(".rahmen"), oben = bild && getComputedStyle(bild).position === "sticky" ? bild.offsetHeight + 12 : 0; li.style.scrollMarginTop = oben + "px";
+        const passt = m.getBoundingClientRect().bottom - li.getBoundingClientRect().top < innerHeight - oben; if (passt) inSicht(m); else li.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+      });
     };
     li.append(b); $("zeilen").append(li);
   });

@@ -390,9 +390,9 @@ window.pruefLoesung = () => fig.loes[fig.nr]; // für tools/pruefen.mjs
 
 /* ---------- 8 Erwisch ihn, Ende ---------- */
 const E1 = { x: [-4, 4], y: [0, 6] };
-koord($("e1"), { ...E1, kurven: [{ d: 2, e: 3, farbe: "var(--leise)" }], punkte: [[2, 3, "S(2|3)", "var(--leise)", 0, 34]] });
+koord($("e1"), { ...E1, kurven: [{ d: 2, e: 3, farbe: "var(--leise)" }], punkte: [[2, 3, "S(2|3)", "var(--leise)", 0, 34]], nach: (add, P) => add(schrift([P(-1.9, 0)[0], P(0, 4.5)[1]], "✗ falsch", "t-falsch", "start")) });
 erwisch([["In der Klammer steht + 2, dahinter steht + 3.", "Diese Zeile stimmt. Lies in der Gleichung nach."], ["+ 3 dahinter heißt: 3 nach oben.", "Diese Zeile stimmt. Hinter der Klammer bleibt das Vorzeichen."], ["+ 2 in der Klammer heißt: 2 nach rechts.", null], ["Der Scheitel ist S(2|3).", "Der Scheitel ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { tipp: "Denk an den Regler: Welches Zeichen stand in der Klammer, als die Parabel rechts lag?", ok: "Plus in der Klammer schiebt nach links, nicht nach rechts." });
+  { richtig: { 3: "+ 2 in der Klammer heißt: 2 nach links.", 4: "" }, tipp: "Denk an den Regler: Welches Zeichen stand in der Klammer, als die Parabel rechts lag?", ok: "Plus in der Klammer schiebt nach links, nicht nach rechts." });
 tippen($("a-erwisch"), $("e2"), E1, [{ frage: `Wo liegt der Scheitel von ${nw("y = (x + 2)² + 3")} wirklich? Tipp auf die Stelle und drück auf „Prüfen“.`, soll: [-2, 3], ok: "2 nach links, 3 nach oben: S(−2|3).", schluss: () => bewegung($("e2"), 3000, t => { const d = 2 - 4 * stufe(t, 500, 2100); koord($("e2"), { ...E1, kurven: [{ d: 2, e: 3, farbe: "var(--leise)", strich: true, breite: 5 }, { d, e: 3 }], nach: (add, P) => { punkt(add, P(d, 3), TX, blink(t, 2100)); if (d === -2) add(schrift([P(-2, 0)[0], P(0, 3)[1] + 36], "S(−2|3)")); } }); }),
   fehler: [[2, 3, "Das ist der Scheitel vom Professor. + 2 in der Klammer schiebt aber nach links."], [3, 2, "Du hast die beiden Zahlen vertauscht. Schau zuerst in die Klammer."], [-3, 2, "Du hast die beiden Zahlen vertauscht. Schau zuerst in die Klammer."]], sonst: "Die Zahl in der Klammer schiebt nach rechts oder links, die Zahl dahinter nach oben oder unten.", hilfen: ["In der Klammer steht + 2: Geh von 0 aus 2 nach links.", "Dahinter steht + 3: Geh von dort 3 nach oben."] }]);
 

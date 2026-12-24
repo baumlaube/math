@@ -421,7 +421,7 @@ window.pruefLoesung = () => fig.l; // für tools/pruefen.mjs
 const E1 = { a: 6, b: 8, texte: ["36 m²", "64 m²", ""] };
 for (const i of ["e1", "e2"]) beete($(i), E1);
 erwisch([["Das erste Beet ist 36 m² groß. √36 = 6, also ist es 6 m lang.", "Diese Zeile stimmt. 6 · 6 = 36."], ["Das zweite Beet ist 64 m² groß. √64 = 8, also ist es 8 m lang.", "Diese Zeile stimmt. 8 · 8 = 64."], ["Das neue Beet ist 6 + 8 = 14 m lang.", null], ["Der Zaun um das neue Beet ist 14 · 4 = 56 m lang.", "56 m ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { tipp: "Mach bei jeder Länge die Probe: mal sich selbst.", ok: "Ein Beet mit 14 m langen Seiten hat 14 · 14 = 196 m². Die beiden Beete haben zusammen aber nur 36 + 64 = 100 m²." });
+  { richtig: { 3: "Das neue Beet ist 36 + 64 = 100 m² groß. Die Wurzel daraus ist die Länge.", 4: "" }, tipp: "Mach bei jeder Länge die Probe: mal sich selbst.", ok: "Ein Beet mit 14 m langen Seiten hat 14 · 14 = 196 m². Die beiden Beete haben zusammen aber nur 36 + 64 = 100 m²." });
 aufgabe($("a-erwisch"), { frage: "Wie lang ist eine Seite vom neuen Beet?", wert: 10, dann: () => bewegung($("e2"), 4200, t => beete($("e2"), { ...E1, s: t > 3900 ? "10 m" : "?", texte: ["36 m²", "64 m²", t > 3900 ? "100 m²" : ""], u: i => weich(t, 300 + i * 28, 700) })),
   ok: "Zuerst die Flächen: 36 + 64 = 100. Dann die Wurzel: √100 = 10.",
   fehler: [{ wert: 14, text: "Das ist sein Ergebnis. Er hat die Seiten zusammengezählt. Zähl zuerst die Flächen zusammen." }, { wert: 100, text: "100 m² ist die Fläche vom neuen Beet. Wie lang ist eine Seite?" }, { wert: 50, text: "Du hast 100 halbiert. Gesucht ist die Zahl, die mal sich selbst 100 ergibt." }, { wert: 25, text: "Du hast 100 : 4 gerechnet. Das passt nur für den Weg außen herum." }],

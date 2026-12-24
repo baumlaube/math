@@ -242,7 +242,7 @@ $("breite").oninput();
 beimZeigen["tuer-1"] = einmal(filmBuehne($("tuer-1"), szeneTuer));
 balken($("t2"), false);
 aufgabe($("a-plus"), { frage: "Wie breit wird die Tür, wenn der Professor so rechnet?", einheit: "cm", wert: 170, dann: () => balken($("t2"), true),
-  ok: "30 + 140 = 170. Schau auf die Striche: In die neue Höhe passt die alte genau 3‑mal. In die neue Breite passt die alte mehr als 5‑mal. Die Breite wächst also viel stärker als die Höhe. Darum sieht seine Tür anders aus.",
+  ok: '30 + 140 = 170.<br><b class="urteil">✗ falsch:</b> So breit wird seine Tür, und sie klemmt. In die neue Höhe passt die alte genau 3‑mal, in die neue Breite aber mehr als 5‑mal.<br><b class="urteil gut-so">✓ richtig:</b> Die Höhe ist 3‑mal so groß, also muss auch die Breite 3‑mal so groß sein: 30 · 3.',
   fehler: [{ wert: 90, text: "90 cm wäre richtig. Gefragt ist hier aber, was bei der Rechnung vom Professor herauskommt." }, { wert: 110, text: "Du hast abgezogen. Er zählt aber 140 cm dazu." }, { wert: 210, text: "210 cm ist die Höhe. Gefragt ist die Breite." }, { wert: 140, text: "140 cm kommen dazu. Die alten 30 cm sind auch noch da." }],
   sonst: "Schau auf den unteren Balken. Aus welchen zwei Stücken besteht er?", hilfen: ["Die Hundetür ist 30 cm breit.", "Der Professor zählt 140 cm dazu.", "30 + 140 = 170."] });
 raster($("t3"), { text: { h: "70 cm", H: "210 cm" } });
@@ -441,7 +441,7 @@ window.pruefLoesung = () => fig.l; // für tools/pruefen.mjs
 const E1 = { b: 60, h: 80, k: .25 };
 for (const i of ["e1", "e2"]) paar($(i), { ...E1, text: { b: "60 cm", h: "80 cm", B: "15 cm", H: "?" }, hoch: 260 });
 erwisch([["Das Poster ist 60 cm breit. Das kleine Bild soll 15 cm breit werden.", "Diese Zeile stimmt. So steht es auch im Bild."], ["15 cm sind 45 cm weniger als 60 cm.", "Diese Zeile stimmt: 60 − 45 = 15. Schau, was er danach damit macht."], ["Also muss auch die Höhe um 45 cm kleiner werden.", null], ["80 − 45 = 35. Das kleine Bild wird 35 cm hoch.", "35 cm ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { tipp: "Wann bleibt eine Figur gleich und wird nicht verzerrt?", ok: "Überall 45 cm abziehen verzerrt das Bild, genauso wie überall gleich viel dazuzählen. Der Hund wäre ganz schmal." });
+  { richtig: { 3: "Also muss ich auch die Höhe mal 0,25 nehmen, denn 60 · 0,25 = 15.", 4: "" }, tipp: "Wann bleibt eine Figur gleich und wird nicht verzerrt?", ok: "Überall 45 cm abziehen verzerrt das Bild, genauso wie überall gleich viel dazuzählen. Der Hund wäre ganz schmal." });
 aufgabe($("a-erwisch"), { frage: "So hoch wird das kleine Bild:", einheit: "cm", wert: 20, dann: () => paar($("e2"), { ...E1, text: { b: "60 cm", h: "80 cm", B: "15 cm", H: "20 cm" }, p: ["· 0,25"], hoch: 260 }),
   ok: "k = 15 : 60 = 0,25. Und 80 · 0,25 = 20.",
   fehler: [{ wert: 35, text: "Das ist sein Ergebnis. Er hat überall 45 cm abgezogen. Nimm stattdessen mal dieselbe Zahl." }, { wert: 320, text: "Du hast mal 4 gerechnet. Das Bild wird aber kleiner." }, { wert: .25, text: "Das ist der Streckfaktor. Gesucht ist die Höhe." }, { wert: 11.25, tol: .06, text: "Du hast 60 und 80 vertauscht. Teile die beiden Breiten: 15 : 60." }],

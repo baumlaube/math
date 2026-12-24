@@ -427,7 +427,7 @@ window.pruefLoesung = () => soll; // für tools/pruefen.mjs
 const PN = preise(25, 60, 25, 19);
 zeichneTreppe($("b-erwisch-1"), ware(PN, { texte: ["25 €", "", "", "? €"] }));
 erwisch([["Der Einkaufspreis ist 25 €.", "Diese Zeile stimmt. So viel bezahlt er dem Hersteller."], ["60 % + 25 % + 19 % = 104 %. Also kommen 104 % vom Einkaufspreis dazu.", null], ["104 % von 25 € sind 26 €.", "Ausgerechnet ist das richtig: 25 · 1,04 = 26. Aber darf er überhaupt 104 % von 25 € nehmen?"], ["25 € + 26 € = 51 €. Das schreibe ich auf das Schild.", "Der Preis ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { tipp: "Wovon nimmt man den Gewinn? Und wovon die Steuer?", ok: "Nur die 60 % gelten für den Einkaufspreis. Der Gewinn gilt für die Selbstkosten, die Steuer für den Nettoverkaufspreis. Mit 51 € hätte er wieder keine 3 € Gewinn." });
+  { richtig: { 2: "60 % vom Einkaufspreis, dann 25 % von den Selbstkosten, dann 19 % vom Nettoverkaufspreis.", 3: 0, 4: "" }, tipp: "Wovon nimmt man den Gewinn? Und wovon die Steuer?", ok: "Nur die 60 % gelten für den Einkaufspreis. Der Gewinn gilt für die Selbstkosten, die Steuer für den Nettoverkaufspreis. Mit 51 € hätte er wieder keine 3 € Gewinn." });
 
 /* ---------- 23 Schluss ---------- */
 const SE = $("b-ende"), NEU = { preis: "59,50 €", teile: [25, 15, 9.5, 10], px: 4.2 };

@@ -217,7 +217,7 @@ const gradschild = (x, y, t = "90°") => gruppe({}, kasten(x - 21, y - 12, 42, 2
   };
 })();
 /* Lässt sich der 3D-Film nicht abspielen, steht sein Schlussbild da */
-const FILMTEXT = "Professor Daumen zeichnet in das offene Maul eines Nilpferds einen rechten Winkel ein und sägt einen 5,8 Dezimeter langen Stab. Der Stab passt. Beim Putzen geht das Maul weiter auf, und der Stab fällt heraus. Das Maul geht sanft zu, die Zahnbürste winkt noch heraus. Danach ist sein Kopf voller Schaum. Das Schlussbild zeigt: Der Stab ist zu kurz, die gesuchte Länge hat ein Fragezeichen.";
+const FILMTEXT = "Professor Daumen zeichnet in das offene Maul eines Nilpferds einen rechten Winkel ein und sägt einen 5,8 Dezimeter langen Stab. Der Stab passt. Beim Putzen geht das Maul weiter auf, und der Stab fällt heraus. Jetzt sind es 120 Grad. Das Maul geht sanft zu, die Zahnbürste winkt noch heraus. Danach ist sein Kopf voller Schaum. Das Schlussbild zeigt: Kiefer 5 Dezimeter und 3 Dezimeter, dazwischen 120 Grad. Der Stab ist zu kurz, die gesuchte Länge hat ein Fragezeichen.";
 function schlussbild(ziel, blase, fertig = () => {}) { filmLauf++; blase.hidden = true; ziel.innerHTML = `<img class="film3d" src="../assets/filme/sinussatz-1-ende.jpg" width="780" height="520" alt="${FILMTEXT}">`; fertig(); }
 $("ecke").oninput = () => {
   const w = +$("ecke").value, t = $("ecke-text"), ja = w === 90; maul.probe($("b1"), w);
@@ -573,7 +573,7 @@ function leine(id, t, prof, nah = 0) {
 }
 beimZeigen["erwisch-1"] = () => leine("e1", "a", true);
 erwisch([["a² = 6² + 7² − 2 · 6 · 7 · cos 40°", "Diese Zeile stimmt. Er hat richtig in den Kosinussatz eingesetzt."], ["a² = 85 − 84 · cos 40°", "Diese Zeile stimmt: 36 + 49 = 85 und 2 · 6 · 7 = 84."], ["a² = 1 · cos 40°", null], ["a² ≈ 0,77", "Diese Zahl ist auch falsch. Der Fehler passiert aber schon vorher."], ["a ≈ 0,9 m", "Diese Zahl ist auch falsch. Der Fehler passiert aber schon vorher."]],
-  { tipp: "Was rechnet man zuerst, mal oder minus?", ok: "Er hat zuerst 85 − 84 gerechnet. Mal kommt aber vor Minus. Der Kosinus gehört nur zur 84." });
+  { richtig: { 3: "Mal kommt vor minus. Ich rechne zuerst 84 · cos 40° und ziehe das von 85 ab.", 4: "", 5: "" }, tipp: "Was rechnet man zuerst, mal oder minus?", ok: "Er hat zuerst 85 − 84 gerechnet. Mal kommt aber vor Minus. Der Kosinus gehört nur zur 84." });
 const DE = loes({ b: 6, c: 7 }, { a: 40 }); leine("e2", "?", false);
 aufgabe($("a-erwisch"), { frage: "Wie lang muss die Wäscheleine sein? Runde auf eine Stelle nach dem Komma.", ...genau(DE.s.a, 1), dann: () => fliegt("e2", () => leine("e2", "4,5 m", false), "4,5 m", '[data-s="a"]', { von: [600, 390] }),
   ok: "84 · cos 40° ≈ 64,3 und 85 − 64,3 = 20,7. √20,7 ≈ 4,5 m.", fehler: [{ wert: .9, tol: .03, text: "Das ist der Fehler vom Professor. Der Kosinus gehört nur zur 84. Rechne zuerst 84 · cos 40°." }, ...irrSeiteCos(6, 7, 40)],

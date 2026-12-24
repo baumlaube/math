@@ -550,7 +550,7 @@ function fruehstueck(svg) {
 }
 fruehstueck($("w1")); fruehstueck($("w2"));
 erwisch([["Zu jedem Brot passen 3 Beläge.", "Diese Zeile stimmt. Jeder Belag darf auf jedes Brot."], ["4 · 3 = 12. Es gibt 12 verschiedene belegte Brote.", "Diese Zeile stimmt. Aus jeder Gruppe eins, also mal."], ["Dazu kommen 2 Getränke: 12 + 2 = 14 Frühstücke.", null], ["Am 15. Tag muss ich ein Frühstück wiederholen.", "Das folgt aus seiner Zeile davor. Der erste Fehler steckt weiter oben."]],
-  { tipp: "Ein belegtes Brot gibt es mit dem einen Getränk und mit dem anderen. Wo rechnet er das falsch?", ok: "Er hat die Getränke dazugezählt. Jedes belegte Brot gibt es aber mit jedem Getränk." });
+  { richtig: { 3: "Jedes der 12 Brote geht mit jedem der 2 Getränke: 12 · 2.", 4: "" }, tipp: "Ein belegtes Brot gibt es mit dem einen Getränk und mit dem anderen. Wo rechnet er das falsch?", ok: "Er hat die Getränke dazugezählt. Jedes belegte Brot gibt es aber mit jedem Getränk." });
 aufgabe($("a-w2"), { frage: "Wie viele verschiedene Frühstücke gibt es?", einheit: "Frühstücke", wert: 24, tol: .01, ok: "12 belegte Brote, jedes mit 2 Getränken: 12 · 2 = 24. Oder gleich 4 · 3 · 2 = 24.",
   fehler: [{ wert: 14, text: "Das ist sein falsches Ergebnis. Jedes der 12 Brote gibt es mit jedem der 2 Getränke." }, { wert: 9, text: "Du hast alles zusammengezählt. Aus jeder Gruppe eins heißt: malnehmen." }, { wert: 12, text: "Das sind die belegten Brote. Jetzt kommt noch die Wahl vom Getränk." }], sonst: "12 belegte Brote gibt es. Jedes davon gibt es mit 2 Getränken.", hilfen: ["4 · 3 = 12 belegte Brote.", "Jedes davon gibt es mit dem einen und mit dem anderen Getränk.", "12 · 2 = 24."] });
 

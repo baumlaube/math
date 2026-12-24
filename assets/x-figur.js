@@ -188,7 +188,7 @@ window.pruefLoesung = () => { const { za, zb, zc, ab, cd } = fig.a, k = zc / za;
 /* ---------- 6 Erwisch ihn ---------- */
 for (const i of ["e1", "e2"]) xfigur($(i), { za: 2, zb: 2.5, ab: 3, k: 4, text: { ZA: "2", AC: "10", AB: "3", CD: "?" }, hoehe: 460 });
 erwisch([["ZA ist 2 cm lang. AC ist 10 cm lang.", "Diese Zeile stimmt."], ["10 : 2 = 5. Also ist CD 5-mal so lang wie AB.", null], ["Also ist CD 5 · 3 = 15 cm lang.", "Falsch, ja. Aber der Fehler passiert schon vorher."]],
-  { tipp: "Wo beginnt die Strecke, mit der er rechnet?", ok: "AC geht durch Z hindurch. Er muss ab Z messen." });
+  { richtig: { 2: "Ich messe ab Z: ZC = 10 − 2 = 8 und 8 : 2 = 4. Also ist CD 4-mal so lang wie AB.", 3: "" }, tipp: "Wo beginnt die Strecke, mit der er rechnet?", ok: "AC geht durch Z hindurch. Er muss ab Z messen." });
 aufgabe($("a-erwisch"), {
   frage: "CD ist so lang:", einheit: "cm", wert: 12,
   ok: "ZC = 10 − 2 = 8. Und 8 : 2 = 4. Also 4 · 3 = 12.",

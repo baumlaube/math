@@ -414,7 +414,7 @@ window.pruefLoesung = () => fig.erst ? fig.q : fig.l; // für tools/pruefen.mjs
 /* ---------- 6 Erwisch ihn ---------- */
 paarSteht("e1", { K: 1000, E: 11000, a: "1000 €", b: "11\u00a0000 €?", tb: "nach 10 Jahren" });
 erwisch([["Zu 100 % kommen jedes Jahr 10 % dazu. Also ist q = 1,1.", "Diese Zeile stimmt: 110 : 100 = 1,1."], ["Es sind 10 Jahre. Ich rechne 1000 € · 1,1¹⁰.", "Diese Zeile stimmt. 10 Jahre lang geht es jedes Jahr mal 1,1."], ["1,1¹⁰ = 1,1 · 10 = 11", null], ["1000 € · 11 = 11\u00a0000 €", "Das Ergebnis ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { tipp: "Was heißt die kleine Zahl oben? Denk an 2³ = 2 · 2 · 2.", ok: "1,1¹⁰ heißt nicht 1,1 · 10. Die 1,1 steht 10-mal da: 1,1 · 1,1 · … · 1,1." });
+  { richtig: { 3: "1,1¹⁰ heißt 10-mal die 1,1, immer mit mal: 1,1 · 1,1 · … · 1,1", 4: "" }, tipp: "Was heißt die kleine Zahl oben? Denk an 2³ = 2 · 2 · 2.", ok: "1,1¹⁰ heißt nicht 1,1 · 10. Die 1,1 steht 10-mal da: 1,1 · 1,1 · … · 1,1." });
 
 const TU = { w: alleW, unten: [..."0123456789", "10"], max: KN10 };
 aufgabe($("a-stapel"), { frage: "Wie hoch sind die Schulden nach 10 Jahren? Runde auf Cent.", einheit: "€", wert: rund(KN10), tol: spiel(KN10, 10), ok: "1000 € · 1,1¹⁰ ≈ 2593,74 €. Das sind fast 600 € mehr, als der Professor am Anfang gedacht hat. Darum steckte er in der Lampe.", fehler: [{ wert: 11000, text: "Das ist sein Ergebnis. 1,1¹⁰ heißt aber nicht 1,1 · 10.", tol: .3 }, ...irrwege({ K: 1000, p: 10, n: 10 }).filter(f => Math.abs(f.wert - 11000) > 1)], sonst: "Jedes Jahr mal 1,1, und das 10-mal. Nimm die Taste für „hoch“.", hilfen: ["100 % + 10 % = 110 %, also q = 1,1.", "Es sind 10 Jahre: 1000 € · 1,1¹⁰.", "Der Taschenrechner zeigt 2593,742… Gerundet: 2593,74."],

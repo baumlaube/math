@@ -363,7 +363,7 @@ window.pruefLoesung = () => fig.erst ? fig.k : { teil: fig.W, prozent: fig.p, ga
 /* ---------- 7 Erwisch ihn ---------- */
 drei($("e1"), null, [12, "gespart: 60 €", "12 %"], "sein Preis: 60 €"); drei($("e2"), null, [12, "gespart: 60 €", "12 %"], "Preis: ?");
 erwisch([["Der ganze Preis ist 100 %.", "Diese Zeile stimmt. Es geht um Prozent vom Preis."], ["12 % sind 60 €.", "Diese Zeile stimmt. So steht es in der Aufgabe."], ["1 % sind 60 € : 100 = 0,60 €.", null], ["100 % sind 0,60 € · 100 = 60 €.", "Falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { tipp: "Wie viel Prozent sind die 60 €?", ok: "60 € sind nur 12 %, nicht 100 %. Er hat den Teil wie das Ganze behandelt. Darum kostet das Fahrrad bei ihm nur so viel, wie er schon hat." });
+  { richtig: { 3: "12 % sind 60 €. Also ist 1 % so viel: 60 € : 12.", 4: "" }, tipp: "Wie viel Prozent sind die 60 €?", ok: "60 € sind nur 12 %, nicht 100 %. Er hat den Teil wie das Ganze behandelt. Darum kostet das Fahrrad bei ihm nur so viel, wie er schon hat." });
 aufgabe($("a-erwisch"), { frage: "Wie viel kostet das Fahrrad wirklich?", einheit: "€", wert: 500, dann: () => drei($("e2"), "5 €", [12, "gespart: 60 €", "12 %"], "500 €"),
   ok: "1 % sind 60 € : 12 = 5 €. 100 % sind 100 · 5 € = 500 €.", fehler: [{ wert: 60, text: "Das ist sein Ergebnis. 60 € sind aber nur 12 % vom Preis." }, ...irrwege("ganz", { G: 500, W: 60, p: 12 })],
   sonst: "Wie viel Euro sind 1 %?", hilfen: ["60 € sind 12 %. Das sind 12 kleine Stücke.", "1 % sind 60 € : 12 = 5 €.", "100 % sind 100 · 5 € = 500 €."] });

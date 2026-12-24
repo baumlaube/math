@@ -472,7 +472,7 @@ function seil(svg, n, { t = 9e3, unten = "" } = {}) {
 }
 seil($("b-erwisch-1"), 0);
 erwisch([["Auf beiden Seiten − 10: −2x ≥ −6", "Diese Zeile stimmt. 4 − 10 = −6, und beim Abziehen bleibt das Zeichen."], ["Auf beiden Seiten : (−2): x ≥ 3", null], ["Probe mit der Grenzzahl 3: 10 − 2 · 3 = 4, und 4 ≥ 4 stimmt.", "Diese Rechnung stimmt. Die Grenzzahl allein zeigt aber nicht, ob die Richtung richtig ist."], ["Also schneide ich mindestens 3 Stücke ab.", "Das ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { tipp: "Durch welche Zahl wird geteilt?", ok: "Er hat durch −2 geteilt und das Zeichen nicht umgedreht. Mit der Grenzzahl allein merkt man das nicht. Man braucht auch eine Zahl, die passen soll." });
+  { richtig: { 2: "Auf beiden Seiten : (−2), das Zeichen dreht sich um: x ≤ 3", 4: "" }, tipp: "Durch welche Zahl wird geteilt?", ok: "Er hat durch −2 geteilt und das Zeichen nicht umgedreht. Mit der Grenzzahl allein merkt man das nicht. Man braucht auch eine Zahl, die passen soll." });
 const S23 = $("b-erwisch-2");
 folge($("a-erwisch-2"), [
   { frage: "Prüf seine Lösung x ≥ 3 mit x = 5. Wie viel Meter Seil bleiben dann übrig?", einheit: "m", wert: 0, ok: "10 − 2 · 5 = 0. Nichts bleibt übrig, es sollten aber mindestens 4 m sein. x ≥ 3 ist also falsch.", fehler: [[10, "5 Stücke zu 2 m werden abgeschnitten. Wie viel bleibt?"], [4, "4 m sollen übrig bleiben. Rechne, wie viel bei 5 Stücken wirklich bleibt."], [40, "Du hast zuerst 10 − 2 gerechnet. Mal kommt vor Minus."], [5, "Jedes Stück ist 2 m lang, nicht 1 m."]], sonst: "5 Stücke zu 2 m sind 10 m. Zieh sie vom Seil ab.", hilfen: ["5 · 2 = 10 m werden abgeschnitten.", "10 − 10 = 0."] },

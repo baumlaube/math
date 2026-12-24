@@ -217,24 +217,18 @@ auswahl($("a-namen"), { dann: () => { $("n1").parentNode.classList.add("klebt");
   ["PQ", false, "PQ beginnt bei P. Sie berührt den rechten Winkel."], ["PR", false, "PR beginnt bei P. Sie berührt den rechten Winkel."],
   ["QR", true, "Diese Seite heißt Hypotenuse. Sie ist immer die längste. Die beiden Seiten am rechten Winkel heißen Katheten."]] });
 
-/* Dreieck mit vertauschten Buchstaben: Nach der Antwort bekommt die längste Seite das c, dann folgen a und b. Klein darunter steht, wie die Seite vorher hieß. */
-const TAUSCH = { a: 8, b: 6, dreh: 180, hoehe: 440 }, ALT = ["b", "c", "a"], CM = [8, 6, 10], RAND = "50 -40 760 440"; // Platz für die langen Beschriftungen
-dreieck($("n3"), { ...TAUSCH, farbig: false, text: CM.map((n, i) => `${ALT[i]} = ${n} cm`) }); $("n3").setAttribute("viewBox", RAND);
-function umbenennen(svg) {
-  dreieck(svg, { ...TAUSCH, text: CM.map((n, i) => `${"abc"[i]} = ${n} cm`) }); svg.setAttribute("viewBox", RAND);
-  const kanten = svg.querySelectorAll(".kante");
-  svg.querySelectorAll("[data-kante]").forEach(s => {
-    const i = +s.dataset.kante, delay = i === 2 ? 400 : 1600 + i * 700, x = s.getAttribute("x"), y = +s.getAttribute("y"), oben = [-34, -4, 0][i];
-    s.setAttribute("y", y + oben); const alt = schrift([+x, y + oben + 32], `vorher ${ALT[i]}`); alt.style.fontSize = "25px"; svg.append(alt);
-    if (ruhig) return;
-    [s, alt].forEach(e => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay, fill: "backwards" }));
-    kanten[i].animate([{ strokeWidth: 6 }, { strokeWidth: 16 }, { strokeWidth: 6 }], { duration: 480, delay, iterations: 2, easing: "ease-in-out" });
-  });
+/* Dreieck mit vertauschten Buchstaben: Nach der Antwort leuchtet zuerst die längste Seite auf, dann die beiden kurzen. Die Buchstaben bleiben, wie sie sind. */
+const TAUSCH = { a: 8, b: 6, dreh: 180, hoehe: 440 }, ALT = ["b", "c", "a"], CM = [8, 6, 10], RAND = "50 -40 760 440", // Platz für die langen Beschriftungen
+  andersBenannt = farbig => { dreieck($("n3"), { ...TAUSCH, farbig, text: CM.map((n, i) => `${ALT[i]} = ${n} cm`) }); $("n3").setAttribute("viewBox", RAND); };
+andersBenannt(false);
+function zuordnen() {
+  andersBenannt(true); if (ruhig) return;
+  $("n3").querySelectorAll(".kante").forEach((k, i) => k.animate([{ strokeWidth: 6 }, { strokeWidth: 16 }, { strokeWidth: 6 }], { duration: 480, delay: i === 2 ? 400 : 1600 + i * 700, iterations: 2, easing: "ease-in-out" }));
 }
-$("n3-nochmal").onclick = () => umbenennen($("n3"));
-auswahl($("a-tausch"), { dann: () => { $("n3").parentNode.classList.add("klebt"); umbenennen($("n3")); $("n3-nochmal").hidden = false; }, frage: "Welche Rechnung stimmt für dieses Dreieck?", antworten: [
+$("n3-nochmal").onclick = () => zuordnen();
+auswahl($("a-tausch"), { dann: () => { $("n3").parentNode.classList.add("klebt"); zuordnen(); $("n3-nochmal").hidden = false; }, frage: "Welche Rechnung stimmt für dieses Dreieck?", antworten: [
   ["10² + 8² = 6²", false, "Du hast die Buchstaben aus dem Bild genommen. Dann wären 100 + 64 dasselbe wie 36. Das kann nicht stimmen. Welche Seite ist die längste?"],
-  ["8² + 6² = 10²", true, "Die längste Seite setzt du immer für c ein, egal welcher Buchstabe daran steht. Hier sind das die 10 cm: 64 + 36 = 100."],
+  ["8² + 6² = 10²", true, "Die längste Seite steht allein. Im Bild heißt sie a. Mit den Buchstaben im Bild heißt der Satz also b² + c² = a²: 64 + 36 = 100."],
   ["10² + 6² = 8²", false, "Dann wären 100 + 36 dasselbe wie 64. Das kann nicht stimmen. Welche Seite ist die längste?"]] });
 
 /* ---------- 4 Rechnen ---------- */
@@ -331,7 +325,7 @@ window.pruefLoesung = () => { const { art, a: { a, b, c } } = fig, frage = $("a-
 /* ---------- 7 Erwisch ihn ---------- */
 for (const i of ["e1", "e2"]) dreieck($(i), { a: 7, b: 24, text: ["7 m", "?", "25 m"], hoehe: 460 });
 erwisch([["Die Feuerwehrleiter ist 25 m lang. Das Quadrat daran ist 625 m² groß.", "Diese Zeile stimmt. 25 · 25 = 625."], ["Unten sind es 7 m bis zur Wand. Das Quadrat daran ist 49 m² groß.", "Diese Zeile stimmt. 7 · 7 = 49."], ["Das Quadrat an der Wand ist 625 + 49 = 674 m² groß.", null], ["Die Leiter reicht rund 26 m hoch.", "Falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { tipp: "Welche Seite ist die Hypotenuse?", ok: "Die Leiter ist die Hypotenuse. Ihr Quadrat ist das größte. Und eine 25 m lange Leiter kann nicht 26 m hoch reichen." });
+  { richtig: { 3: "Das Quadrat an der Wand ist 625 − 49 = 576 m² groß.", 4: "" }, tipp: "Welche Seite ist die Hypotenuse?", ok: "Die Leiter ist die Hypotenuse. Ihr Quadrat ist das größte. Und eine 25 m lange Leiter kann nicht 26 m hoch reichen." });
 aufgabe($("a-erwisch"), { frage: "So hoch reicht die Leiter an der Wand:", wert: 24,
   ok: "625 − 49 = 576. Und √576 = 24.",
   fehler: [{ wert: 26, tol: .06, text: "Das ist sein Ergebnis. Die Höhe muss kleiner sein als die Länge der Leiter." }, { wert: 18, text: "Du hast 25 − 7 gerechnet. Rechne mit den Quadraten." }, { wert: 576, text: "Das ist das Quadrat an der Wand. Jetzt fehlt noch die Wurzel." }],

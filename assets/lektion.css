@@ -1,7 +1,7 @@
 :root{--bg:#fffdf8;--text:#24221f;--leise:#625d55;--linie:#d9d2c5;--karo:#dfe8f1;--papier:#fff;
---klein:#b84a00;--gross:#1259a8;--z:#8a1660;--gut:#1d6b34;--gutbg:#e7f4ea;--tipp:#fff1d6;--akzent:#1259a8;--schatten:#8b8fa0}
+--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--gut:#1d6b34;--gutbg:#e7f4ea;--tipp:#fff1d6;--akzent:#1259a8;--schatten:#8b8fa0;--falsch:#b3261e}
 @media (prefers-color-scheme:dark){:root{--bg:#1c1b1a;--text:#f0ece4;--leise:#b9b2a6;--linie:#4a463f;--karo:#2c3640;--papier:#22262b;
---klein:#ff9d57;--gross:#86bdff;--z:#ff9bd2;--gut:#8fdca5;--gutbg:#1d3324;--tipp:#3a3020;--akzent:#86bdff;--schatten:#70758a}}
+--klein:#ff9d57;--gross:#86bdff;--z:#ff9bd2;--gut:#8fdca5;--gutbg:#1d3324;--tipp:#3a3020;--akzent:#86bdff;--schatten:#70758a;--falsch:#ff9d94}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:1.125rem/1.6 system-ui,sans-serif}
 h3{font-size:1.2rem;margin:1.4em 0 .4em}
@@ -45,7 +45,10 @@ svg text{font:600 20px system-ui,sans-serif;fill:var(--text);paint-order:stroke;
 .bruch i,.f{font-style:normal;padding:0 .3em}.bruch i:first-child{border-bottom:2px solid}
 #zeilen{list-style:none;padding:0;display:grid;gap:.5rem}
 #zeilen button{width:100%;text-align:left}
-#zeilen .falsch{border-color:var(--z);border-width:4px}
+#zeilen .falsch{border-color:var(--falsch);box-shadow:0 0 0 2px var(--falsch)}#zeilen .auch-falsch{border-color:var(--falsch)}
+#zeilen s,.falschzettel s,.heft s{text-decoration:none;background:linear-gradient(var(--falsch),var(--falsch)) 0 66%/100% 2px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}#zeilen .auch-falsch s{color:var(--leise)}
+.urteil{color:var(--falsch);font-weight:700}.auswahl .daneben{border-color:var(--falsch)}.auswahl .urteil{white-space:nowrap}.urteil.gut-so{color:var(--gut)}svg .t-falsch{fill:var(--falsch);font-weight:700}
+.berichtigt{margin:.5rem 0 .4rem;padding:.5rem .9rem;border-left:6px solid var(--gut);border-radius:0 .6rem .6rem 0;background:var(--gutbg);font-size:1.2rem;line-height:1.45}.berichtigt b{color:var(--gut)}
 button.wort{min-height:0;padding:0;border:0;border-bottom:3px dotted var(--akzent);border-radius:0;background:none;color:inherit;font-weight:600}
 .erklaerung{display:flex;gap:1rem;align-items:center;margin:.6rem 0;padding:.7rem 1rem;border-left:5px solid var(--akzent);background:var(--papier)}
 .erklaerung svg{width:7rem;flex:none}

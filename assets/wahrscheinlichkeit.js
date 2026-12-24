@@ -286,7 +286,7 @@ reihe($("w3"), [2, 4, 1, 5, 3, "?"]);
 auswahl($("a-gedaechtnis"), { frage: "Kommt die Sechs jetzt eher?", antworten: [
   ["Ja, sie ist jetzt dran", false, "Woher soll der Würfel wissen, was vorher war? Er hat jedes Mal dieselben 6 Seiten."],
   ["Nein, sie kommt jetzt sogar seltener", false, "Es ist ein normaler Würfel. 5 Würfe ohne Sechs kommen oft vor."],
-  ["Nein, sie kommt genauso leicht wie immer", true, `Der Zufall hat kein Gedächtnis. Der Computer hat es geprüft: 1000-mal kam erst 5-mal keine Sechs. Beim nächsten Wurf kam dann ${nachgeprueft()}-mal eine Sechs. Das sind wieder ungefähr 17 %.<br>Bei der Lostrommel ist es etwas anders: Gezogene Lose kommen nicht zurück, darum ändert sich der Inhalt mit jedem Los.`]] });
+  ["Nein, sie kommt genauso leicht wie immer", true, `Der Zufall hat kein Gedächtnis. Der Computer hat es geprüft: 1000-mal kam erst 5-mal keine Sechs. Beim nächsten Wurf kam dann ${nachgeprueft()}-mal eine Sechs. Das sind wieder ungefähr 17 %.<br>Und die Lose vom Professor? Am Anfang sind 20 von 100 Losen Gewinne, also 20 %. Nach vier Nieten sind es 20 von 96, also rund 21 %. Das ist fast gleich. Vier Nieten machen das fünfte Los nicht zum Gewinn.`]] });
 
 /* ---------- 3 Die Regel ---------- */
 seitenBild($("g1")); seitenBild($("g2"), [5, 6]);
@@ -470,7 +470,7 @@ window.pruefLoesung = () => fig.jetzt; // für tools/pruefen.mjs
 /* ---------- 8 Erwisch ihn, das Los vom Anfang ---------- */
 for (const i of ["e1", "e2"]) trommelBild($(i), gewNie(7, 13), { prof: true });
 erwisch([["7 Lose sind Gewinne.", "Diese Zeile stimmt. So steht es an der Trommel."], ["13 Lose sind Nieten.", "Diese Zeile stimmt. So steht es an der Trommel."], ["7 geteilt durch 13 ist die Wahrscheinlichkeit für einen Gewinn.", null], ["7 : 13 ist rund 0,54, also rund 54 %.", "54 % ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { tipp: "Durch welche Zahl muss er teilen?", ok: "Er hat die Gewinne durch die Nieten geteilt. Geteilt wird aber durch alle Lose. Man sieht es auch so: Es gibt mehr Nieten als Gewinne. Dann kann der Gewinn nicht über 50 % haben." });
+  { richtig: { 3: "7 geteilt durch alle Lose ist die Wahrscheinlichkeit für einen Gewinn. Alle Lose sind 7 + 13.", 4: 0 }, tipp: "Durch welche Zahl muss er teilen?", ok: "Er hat die Gewinne durch die Nieten geteilt. Geteilt wird aber durch alle Lose. Man sieht es auch so: Es gibt mehr Nieten als Gewinne. Dann kann der Gewinn nicht über 50 % haben." });
 chance($("a-erwisch"), { frage: "Wie groß ist die Wahrscheinlichkeit für einen Gewinn?", wert: .35,
   ok: `7 + 13 = 20 Lose. 7 davon sind Gewinne: ${br(7, 20)} = 0,35 = 35 %.`,
   fehler: [{ wert: 7 / 13, tol: .006, text: "Das ist sein Ergebnis. Er hat durch die 13 Nieten geteilt. Wie viele Lose sind es insgesamt?" }, { wert: .65, text: "Das ist die Wahrscheinlichkeit für eine Niete. Gefragt ist der Gewinn." }, { wert: 20, text: "20 Lose sind es insgesamt, das stimmt. Teile jetzt die Gewinne durch alle Lose." }],

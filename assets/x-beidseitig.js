@@ -333,13 +333,13 @@ folge($("a-malminus"), [
   { zeig: i => { const svg = $("b-malminus"), Z = ["40 − 2 · (x − 3)", "40 − (2x − 6)", "40 − 2x + 6"]; if (i < 2) terme(svg, i ? [Z[0], Z[1], "?"] : [Z[0], "40 − (2x − ?)"]); else bewegung(svg, 1100, t => terme(svg, Z, 2, t)); } });
 
 /* ---------- 3 Der Ablauf ---------- */
-{ const svg = $("b-heft"), S = ["Klammern weg", "zusammenfassen", "x auf eine Seite", "Zahlen auf die andere", "teilen", "Probe"]; svg.setAttribute("viewBox", "0 0 720 400"); svg.setAttribute("aria-label", "Der Ablauf: " + S.map((s, i) => `${i + 1} ${s}`).join(", "));
+{ const svg = $("b-heft"), S = ["Klammern weg", "zusammenfassen", "x nur auf einer Seite", "Zahl beim x weg", "teilen", "Probe"]; svg.setAttribute("viewBox", "0 0 720 400"); svg.setAttribute("aria-label", "Der Ablauf: " + S.map((s, i) => `${i + 1} ${s}`).join(", "));
   svg.append(linie([90, 40], [90, 360], { stroke: "var(--linie)", "stroke-width": 6 })); S.forEach((s, i) => { const y = 40 + i * 64; svg.append(el("circle", { cx: 90, cy: y, r: 25, fill: "var(--papier)", stroke: BLAU, "stroke-width": 4 }), schrift([90, y + 2], String(i + 1), "t-gross"), schrift([136, y + 1], s, "", "start")); }); }
 $("heft-1").innerHTML = heftSchritte([
   ["<strong>Klammern weg:</strong> 3 · x = 3x und 3 · 2 = 6.", "3x + 6 + x = 2x + 14"],
   ["<strong>Zusammenfassen:</strong> 3x + x = 4x. Hinter dem Strich steht, was du als Nächstes auf beiden Seiten tust: 2x wegnehmen.", "4x + 6 = 2x + 14" + um("− 2x")],
   ["<strong>x auf eine Seite:</strong> 4x − 2x = 2x. Rechts bleibt 14. Als Nächstes kommt links die 6 weg.", "2x + 6 = 14" + um("− 6")],
-  ["<strong>Zahlen auf die andere Seite:</strong> 14 − 6 = 8. 2x heißt 2 mal x, also teilst du als Nächstes durch 2.", "2x = 8" + um(": 2")],
+  ["<strong>Zahl neben dem x weg:</strong> Nimm auf beiden Seiten 6 weg: 14 − 6 = 8. 2x heißt 2 mal x, also teilst du als Nächstes durch 2.", "2x = 8" + um(": 2")],
   ["<strong>Teilen:</strong> 8 : 2 = 4.", "x = 4"],
   ["<strong>Probe:</strong> Setz 4 in die Aufgabe ganz oben ein, dann findest du auch Fehler beim Auflösen der Klammer. Oben die linke Seite, darunter die rechte. Beide Male kommt 22 heraus, also stimmt x = 4.", "3 · (4 + 2) + 4 = 22<br>2 · 4 + 14 = 22"]]);
 
@@ -443,7 +443,7 @@ function gleichung(a, b, c, d, { vor = [], extra = [], li = n => a * n + b, re =
   g.slice(0, -1).forEach(([, , u], i) => { const m = u.slice(2), z2 = `${g[i + 1][0]} = ${g[i + 1][1]}`; h.push(`${u[0] === ":" ? `Teile beide Seiten durch ${m}` : u[0] === "−" ? `Auf beiden Seiten ${m} weg` : `Auf beiden Seiten ${m} dazu`}: ${z2}.`); });
   const roh = [...extra, [d - b, F_TEILEN], [b - d, F_TEILEN], [(d + b) / n, F_SIGN], [-(d + b) / n, F_SIGN], [(d - b) / (a + c), F_XPLUS], [-x, F_VZ], [(d + b) / (a + c), "Hier sind zwei Vorzeichen vertauscht. Was auf einer Seite weg soll, nimmst du auf beiden Seiten weg."]];
   roh.forEach(([w, text]) => { if (isFinite(w) && Math.abs(w - x) > .1 && !s.some(e => Math.abs(e.wert - w) < .1)) s.push({ wert: w, tol: .05, text }); });
-  return { a, b, c, d, x, zeilen: z, li, re, letzter: { frage: "Wie groß ist x?", wert: x, ok: `${h.slice(-Math.min(3, h.length)).join(" ")} Probe in der ersten Zeile: Links und rechts kommt ${zahl(li(x))} heraus.`, fehler: s, sonst: "Geh der Reihe nach: Klammern weg, zusammenfassen, x auf eine Seite, Zahlen auf die andere, teilen.", hilfen: h } };
+  return { a, b, c, d, x, zeilen: z, li, re, letzter: { frage: "Wie groß ist x?", wert: x, ok: `${h.slice(-Math.min(3, h.length)).join(" ")} Probe in der ersten Zeile: Links und rechts kommt ${zahl(li(x))} heraus.`, fehler: s, sonst: "Geh der Reihe nach: Klammern weg, zusammenfassen, auf beiden Seiten gleich viele x weg, auf beiden Seiten dieselbe Zahl weg, teilen.", hilfen: h } };
 }
 const ARTEN = {
   klammer(gefuehrt) { const a = zf(2, 4), b = zf(1, 6), c = zf(1, a - 1), x = zf(2, 7), d = (a - c) * x + a * b; if (gefuehrt && a - c < 2) return null;
@@ -510,7 +510,7 @@ window.pruefLoesung = () => soll; // für tools/pruefen.mjs
 const E1 = ["3 · (x + 4) − (x − 2)", "x + 20"], EO = { ist: 480, gr: 38 };
 blatt($("b-erwisch-1"), [E1], EO);
 erwisch([["3x + 12 − (x − 2) = x + 20", "Diese Zeile stimmt. 3 · x = 3x und 3 · 4 = 12. Die zweite Klammer steht noch da."], ["3x + 12 − x − 2 = x + 20", null], ["2x + 10 = x + 20", "Falsch, ja. Aber schon vorher stimmt eine Zeile nicht."], ["x = 10", "x = 10 ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { tipp: "Sieh dir an, was mit den Vorzeichen passiert, wenn eine Klammer verschwindet.", ok: "Vor der Klammer (x − 2) steht ein Minus. Darum ändern sich beide Vorzeichen: Aus − 2 wird + 2." });
+  { richtig: { 2: "3x + 12 − x + 2 = x + 20", 3: "", 4: "" }, tipp: "Sieh dir an, was mit den Vorzeichen passiert, wenn eine Klammer verschwindet.", ok: "Vor der Klammer (x − 2) steht ein Minus. Darum ändern sich beide Vorzeichen: Aus − 2 wird + 2." });
 { const z = [E1, ["3x + 12 − x + 2", "x + 20"], ["2x + 14", "x + 20"], ["x + 14", "20"], ["x", "6"]], svg = $("b-erwisch-2");
   folge($("a-erwisch"), [{ frage: "Wie groß ist x?", wert: 6, ok: "3x + 12 − x + 2 = x + 20. Zusammengefasst: 2x + 14 = x + 20. Auf beiden Seiten x weg und 14 weg: x = 6. Probe: 3 · 10 − 4 = 26 und 6 + 20 = 26.",
     fehler: [{ wert: 10, text: "Das ist sein Ergebnis. Er hat aus − 2 in der Klammer kein + 2 gemacht." }, { wert: 14, text: F_ERSTES }, { wert: 34, text: "Du hast die 14 rechts dazugezählt. Nimm sie auf beiden Seiten weg." }, { wert: 2, text: "Du hast die x von beiden Seiten zusammengezählt. Nimm sie auf beiden Seiten weg." }, { wert: -6, text: F_VZ }],

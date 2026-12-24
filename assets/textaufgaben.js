@@ -229,7 +229,7 @@ async function szeneBank(ziel, blase, fertig = () => {}) {
 const bank = f => { hang($("b1"), { ...LIEGT, frage: f }); $("b1").setAttribute("aria-label", `Die Bank am Hang ist schief, der Professor sitzt in einem Haufen Blätter. Oben liegen beide Beine nebeneinander: links 30 cm, rechts 110 cm. Der Unterschied ist ${f === "?" ? "gesucht" : f}.`); };
 bank("?");
 aufgabe($("a-bank"), { frage: "Um wie viel cm ist sein rechtes Bein länger als sein linkes?", einheit: "cm", wert: 80, tol: .4, dann: () => bank("80 cm"),
-  ok: "110 − 30 = 80. Das ist doppelt so viel Unterschied, wie er wollte. Wie lang die Beine wirklich sein müssen, steckt im Text. Am Ende rechnest du es aus.",
+  ok: "110 − 30 = 80. Er hat die Latte halbiert: 70 und 70. Dann hat er den Strich um 40 cm verschoben. Links fehlen dadurch 40, rechts kommen 40 dazu. Das macht 80 cm Unterschied, also doppelt so viel wie gewollt. Wie lang die Beine wirklich sein müssen, rechnest du am Ende aus.",
   fehler: [{ wert: 40, text: "40 cm Unterschied wollte er haben. Miss an den Beinen, die er wirklich gesägt hat: 30 cm und 110 cm." }, { wert: 140, text: "140 cm sind beide Beine zusammen. Gesucht ist der Unterschied." }, { wert: 110, text: "110 cm ist das ganze rechte Bein. Wie viel davon steht über das linke hinaus?" }],
   sonst: "Vergleich die beiden Beine im Bild. Wie weit steht das rechte über?", hilfen: ["Das linke Bein ist 30 cm lang, das rechte 110 cm.", "Den Unterschied bekommst du mit minus: 110 − 30.", "110 − 30 = 80."] });
 beimZeigen["bank-1"] = einmal(filmBuehne($("bank-1"), szeneBank));
@@ -520,7 +520,7 @@ window.pruefLoesung = () => fig.liste[Math.min(fig.nr, fig.liste.length - 1)].we
 const werk = (id, s, l) => angaben($(id), [{ bild: "saege", t: "Säge", w: s }, { bild: "lack", t: "Lack, 5 € weniger", w: l }], ["zusammen", "35 €"]);
 werk("e1", "", ""); werk("e2", "x €", "?");
 erwisch([["x ist der Preis der Säge in Euro.", "Diese Zeile stimmt. Der Lack wird mit der Säge verglichen, also ist x gut gewählt."], ["Der Lack kostet 5 − x.", null], ["Zusammen: x + 5 − x = 35", "Diese Zeile passt nicht zum Text, ja. Aber schon vorher stimmt eine Zeile nicht."], ["x − x fällt weg. Also 5 = 35. Ich suche die fehlenden 30 €.", "5 = 35 kann nicht stimmen, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { tipp: "Setz für x einen Preis ein, zum Beispiel 10 €. Was kostet dann der Lack?", ok: "„5 € weniger als eine Säge“ heißt x − 5. Der Professor hat die Wörter der Reihe nach abgeschrieben." });
+  { richtig: { 2: "Der Lack kostet x − 5.", 3: "Zusammen: x + x − 5 = 35", 4: "" }, tipp: "Setz für x einen Preis ein, zum Beispiel 10 €. Was kostet dann der Lack?", ok: "„5 € weniger als eine Säge“ heißt x − 5. Der Professor hat die Wörter der Reihe nach abgeschrieben." });
 aufgabe($("a-erwisch"), { frage: "Was kostet die Dose Lack?", einheit: "€", wert: 15, tol: .04, dann: () => fertigBild($("e2"), () => werk("e2", "20 €", "15 €")),
   ok: "x ist der Preis der Säge in Euro. x + x − 5 = 35, also 2x = 40 und x = 20. Der Lack kostet 20 − 5 = 15 €. Probe am Text: 20 + 15 = 35.",
   fehler: [{ wert: 20, text: "20 € kostet die Säge. Gefragt ist der Lack." }, { wert: 17.5, text: "Du hast 35 halbiert. Dann würden beide gleich viel kosten." }, { wert: 12.5, text: "Du hast erst halbiert und dann 5 abgezogen. Prüf: Die Säge würde 17,50 € kosten, zusammen wären das nur 30 €." }, { wert: 30, text: "Du hast 35 − 5 gerechnet. In den 35 € steckt aber auch die Säge." }, { wert: 40, text: "2x = 40 stimmt. Jetzt fehlt noch das Teilen, und dann der Lack." }],

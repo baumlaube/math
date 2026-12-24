@@ -394,7 +394,7 @@ window.pruefLoesung = () => fig.erst ? fig.vor.wert : fig.x; // für tools/pruef
 const E = { wert: 6, l: { x: 4, k: 3 }, r: { x: 2, k: 15 } };
 waage($("e1"), E);
 erwisch([["Auf beiden Seiten 2x weg: 2x + 3 = 15", "Diese Zeile stimmt. 4x − 2x = 2x, und rechts bleiben die 15."], ["Auf beiden Seiten 3 weg: 2x = 18", null], ["Beide Seiten durch 2 teilen: x = 9", "x = 9 ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { tipp: "Rechne bei jeder Zeile nach, was rechts herauskommt.", ok: "Links hat er 3 weggenommen, rechts aber 3 dazugezählt. Auf beiden Seiten muss dasselbe passieren." });
+  { richtig: { 2: "Auf beiden Seiten 3 weg: 2x = 12", 3: "" }, tipp: "Rechne bei jeder Zeile nach, was rechts herauskommt.", ok: "Links hat er 3 weggenommen, rechts aber 3 dazugezählt. Auf beiden Seiten muss dasselbe passieren." });
 waagenAufgabe("a-erwisch", "e2", E, { frage: "Wie schwer ist eine Kiste?", wert: 6, nachher: { wert: 6, l: { x: 1 }, r: { k: 6 } },
   ok: "2x + 3 = 15. Auf beiden Seiten 3 weg: 2x = 12. Beide Seiten durch 2: x = 6. Probe: 4 · 6 + 3 = 27 und 2 · 6 + 15 = 27.",
   fehler: [{ wert: 9, text: "Das ist sein Ergebnis. Er hat rechts 3 dazugezählt, statt 3 wegzunehmen." }, { wert: 12, text: "12 kg wiegen zwei Kisten zusammen. Jetzt fehlt noch das Teilen." }, { wert: 7.5, text: "Du hast 15 : 2 gerechnet. Links liegen aber noch 3 Blöcke neben den Kisten. Nimm sie zuerst weg." }, { wert: 3, text: "Du hast 12 : 4 gerechnet. Rechts stehen aber auch Kisten. Nimm auf beiden Seiten 2 Kisten weg." }, { wert: 2, text: "Du hast alle Kisten zusammengezählt. Nimm lieber auf beiden Seiten 2 Kisten weg." }],

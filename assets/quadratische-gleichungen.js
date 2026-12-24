@@ -442,7 +442,7 @@ function faktoren(svg, k, t = -1) {
 faktoren($("m1"), 5);
 const ausFehler = k => [{ wert: k, text: `Setz ${zahl(k)} in die Klammer ein: ${zahl(k)} ${plus(k)} = ${zahl(2 * k)}. Die Klammer soll aber 0 werden.` }];
 zahlen($("a-aus"), { frage: "Gib alle Lösungen von x² + 5x = 0 an.", soll: [0, -5], fehler: ausFehler(5), sonst: "", probe: probeMit(1, 5, 0), fehlt: v => v ? "Was ist, wenn die erste Zahl, das x allein, 0 ist?" : "Wann ist die zweite Zahl, also die Klammer x + 5, gleich 0?", dann: () => bewegung($("m1"), 2600, t => faktoren($("m1"), 5, t), 6),
-  ok: "Die erste Zahl ist 0, wenn x = 0 ist. Die zweite ist 0, wenn x + 5 = 0 ist, also bei x = −5. Die 0 ist eine ganz normale Lösung. Wer am Anfang durch x teilt, verliert sie.", hilfen: ["Entweder ist die erste Zahl 0. Sie heißt x, also ist dann x = 0.", "Oder die zweite Zahl ist 0: x + 5 soll 0 sein. Welche Zahl plus 5 ergibt 0?", "−5 + 5 = 0. Also 0 und −5."] });
+  ok: "Die erste Zahl ist 0, wenn x = 0 ist. Die zweite ist 0, wenn x + 5 = 0 ist, also bei x = −5. Die 0 ist eine ganz normale Lösung. Wer am Anfang durch x teilt, verliert sie.<br>Das klappt nur bei 0. Bei x · (x + 6) = 16 hilft es nicht: Für x = 16 wäre 16 · 22 = 352, nicht 16. Ordne dort zuerst auf = 0.", hilfen: ["Entweder ist die erste Zahl 0. Sie heißt x, also ist dann x = 0.", "Oder die zweite Zahl ist 0: x + 5 soll 0 sein. Welche Zahl plus 5 ergibt 0?", "−5 + 5 = 0. Also 0 und −5."] });
 
 /* ---------- 6 Im Alltag ---------- */
 /* Ein Kind wirft einen Ball. h0: Höhe der Hand, v: Schwung, T: Flugzeit, t: Zeit seit dem Loslassen, text: am Boden, zeile: Gleichung oben */
@@ -512,7 +512,7 @@ window.pruefLoesung = () => offenJetzt(); // für tools/pruefen.mjs, bei zwei L�
 /* ---------- 8 Erwisch ihn ---------- */
 const E1 = [1, -5, -14]; karte($("e1"), glBunt(...E1), "Welche Zeile?");
 erwisch([["Ablesen: a = 1, b = −5, c = −14", "Diese Zeile stimmt. Die Vorzeichen sind dabei."], ["D = (−5)² − 4 · 1 · (−14) = 25 + 56 = 81. √81 = 9", "Diese Zeile stimmt. Minus 4 mal minus 14 ergibt plus 56."], ["Einsetzen: x₁,₂ = (−5 ± 9) : 2", null], ["x₁ = 2 und x₂ = −7", "2 und −7 sind falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { tipp: "In der Formel steht −b. Wie groß ist b?", ok: "In der Formel steht −b. b ist −5, also ist −b = 5. Vorne muss 5 stehen, nicht −5. Am Taschenrechner: −(−5) = 5." });
+  { richtig: { 3: "Einsetzen: x₁,₂ = (5 ± 9) : 2", 4: "" }, tipp: "In der Formel steht −b. Wie groß ist b?", ok: "In der Formel steht −b. b ist −5, also ist −b = 5. Vorne muss 5 stehen, nicht −5. Am Taschenrechner: −(−5) = 5." });
 { const s = formelSchritte(...E1)[1]; karte($("e2"), glBunt(...E1)); s.fehler = [{ wert: 2, text: "2 hat der Professor herausbekommen. −b ist hier 5, nicht −5." }, { wert: -7, text: "−7 hat der Professor herausbekommen. −b ist hier 5, nicht −5." }, ...s.fehler]; s.hilfen = [...dHilfen(...E1), ...s.hilfen];
   zahlen($("a-erwisch"), { ...s, dann: () => bewegung($("e2"), 2100, t => baum($("e2"), ...E1, t), 6), ok: s.ok + " Probe mit 7: 49 − 35 − 14 = 0. Probe mit −2: 4 + 10 − 14 = 0." }); }
 

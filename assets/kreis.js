@@ -438,7 +438,7 @@ window.pruefLoesung = () => { const t = $("a-ueben").querySelector(".aufgabe>p")
 /* ---------- 7 Erwisch ihn ---------- */
 const E1 = { art: "tanz", durch: "8 m" }; for (const i of ["e1", "e2"]) kreis($(i), { ...E1, flaeche: "?" });
 erwisch([["Gesucht ist die Fläche: A = π · r².", "Diese Zeile stimmt. Quadratmeter sind eine Fläche."], ["Der Radius ist 8 m : 2 = 4 m.", "Diese Zeile stimmt. Der Radius ist halb so lang wie der Durchmesser."], ["r² = (4 m)² = 8 m²", null], ["A ≈ 3,14 · 8 m² ≈ 25,1 m²", "Das Ergebnis ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { tipp: "Was heißt die kleine 2?", ok: "Er hat 4 · 2 gerechnet. Die kleine 2 heißt aber: 4 mal sich selbst." });
+  { richtig: { 3: "r² = 4 m · 4 m = 16 m²", 4: "" }, tipp: "Was heißt die kleine 2?", ok: "Er hat 4 · 2 gerechnet. Die kleine 2 heißt aber: 4 mal sich selbst." });
 frag($("a-erwisch"), { frage: "Wie viele Quadratmeter hat die Tanzfläche?" + NUR_EINS, einheit: "m²", ...mitPi(p => p * 16),
   ok: "r² = 4 · 4 = 16. A ≈ 3,14 · 16 ≈ 50,2." + taste(p => p * 16, "m²"), dann: ZEIG("e2", { ...E1, flaeche: "50,2 m²" }),
   fehler: [irr(p => p * 8, "Das ist sein Ergebnis. Er hat 4 · 2 statt 4 · 4 gerechnet."), irr(p => p * 64, "Du hast mit dem Durchmesser gerechnet. In A = π · r² gehört der Radius, also 4 m."), { wert: 16, text: "16 ist 4 · 4. Da fehlt noch π." }, mal3(48)],
