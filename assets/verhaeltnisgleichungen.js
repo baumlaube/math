@@ -112,11 +112,9 @@ function dreiecke(svg, a, b, k, text, spiegel = false) {
 }
 
 /* ---------- Professor ---------- */
-/* ---------- Der Film: gezeichnet nach entwurf/drehbuecher/verhaeltnisgleichungen.md, Bild 390 × 260 ----------
-   Jedes Bild ist eine Funktion (b, t): b(teil) zeichnet, t sind Millisekunden seit Bildanfang. Beide Grün sind berechnet: 2 zu 5 und 17 zu 20.
-   Nie zu sehen: 4 zu 10, 6 zu 15, 8 zu 20 oder „mal 4“. */
+/* ---------- Der Film (3D, entwurf/3d/szenen/verhaeltnisgleichungen) und das gezeichnete Schlussbild, Bild 390 × 260 ---------- */
 const FILM = (() => {
-  const GUT = mischung("gruen", 2, 5), FALSCH = mischung("gruen", 17, 20), ROH = "#f7f1e4", GRAU = "#c9a57a", BLAU = TOEPFE.gruen.fp, GELB = TOEPFE.gruen.fq, OCKER = "#7d5a00", LILA = "#8a1660", RAND = "#3b2c21", TINTE = "#24221f";
+  const GUT = mischung("gruen", 2, 5), ROH = "#f7f1e4", GRAU = "#c9a57a", BLAU = TOEPFE.gruen.fp, GELB = TOEPFE.gruen.fq, OCKER = "#7d5a00", LILA = "#8a1660", RAND = "#3b2c21", TINTE = "#24221f";
   const gruppe = (attr, ...teile) => { const g = el("g", attr); g.append(...teile.filter(Boolean)); return g; };
   const flaeche = (d, fill, mehr = {}) => el("path", { d, fill, ...mehr }), kasten = (x, y, b, h, fill, mehr = {}) => el("rect", { x, y, width: b, height: h, fill, ...mehr });
   const zug = (d, stroke = RAND, w = 2, mehr = {}) => el("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...mehr });
@@ -131,21 +129,11 @@ const FILM = (() => {
     if (greift) o.arm = arm(greift, -10); if (greift2) o.arm2 = arm(greift2, 12);
     const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = PROFFIGUR.profBild(["steht", o]); return g;
   }
-  function kind({ x, y, gr = 96, mund = "offen" }) { // zeigt nach rechts
-    const k = el("g", { transform: `translate(${x} ${y}) scale(${gr / 102})`, "stroke-linecap": "round", "stroke-linejoin": "round", stroke: RAND, "stroke-width": 1.6 });
-    k.append(zug("M-7 0V-34M7 0V-34", "#2f4870", 9), flaeche("M-14-36Q-14-68 0-70Q14-68 14-36Z", "#e8730c"), zug("M-11-60L-24-42M11-60L36-84", "#f2c6a0", 7), el("circle", { cy: -84, r: 15, fill: "#f2c6a0" }), flaeche("M-15-86Q-14-103 0-102Q14-103 15-86Q0-95-15-86Z", "#6d431a"));
-    for (const p of [-3, 7]) k.append(el("circle", { cx: p, cy: -82, r: 1.7, fill: "#1d1a19", stroke: "none" })); k.append(zug(mund === "offen" ? "M-1-75.5a2.4 2.6 0 1 0 3 0z" : "M-5-75.5Q0-72 5-75.5", RAND, 1.6)); return k;
-  }
-  function denkblase({ x, y, b, h, kopf, op = 1 }, ...inhalt) { const g = el("g", { opacity: op }); gedankenblase(t => g.append(gruppe({ transform: "scale(.5)" }, t)), { x: x * 2, y: y * 2, b: b * 2, h: h * 2, kopf: kopf.map(v => v * 2) }); g.append(...inhalt.filter(Boolean)); return g; }
-
   /* Becher: x = Mitte, y = Boden, b = Breite */
   const glas = (x, y, f, b = 18, mehr = {}) => flaeche(`M${x - b / 2} ${y - b}h${b}l${-b * .15} ${b}h${-b * .7}z`, f, { stroke: TINTE, "stroke-width": Math.max(1.2, b * .08), "stroke-linejoin": "round", ...mehr });
   const reihe = (x, y, n, f, { b = 18, weite = b * 1.15, je = 99, hoch = b * 1.25 } = {}) => gruppe({}, ...Array.from({ length: n }, (_, i) => glas(x + (i % je) * weite, y + Math.floor(i / je) * hoch, f, b)));
   const kuebel = (x, y, f, m = 1) => gruppe({ transform: `translate(${x} ${y}) scale(${m})` }, zug("M-23-38C-20-58 20-58 23-38", "#625d55", 2.5), flaeche("M-25-40h50l-5 40h-40z", f, { stroke: TINTE, "stroke-width": 2.5, "stroke-linejoin": "round" }));
-  const pinsel = (x, y, f, w = 0, m = 1) => gruppe({ transform: `translate(${x} ${y}) rotate(${w}) scale(${m})` }, zug("M0 14V-16", "#a86b32", 6), kasten(-10, -26, 20, 10, "#9aa3ad"), flaeche("M-10-26h20l-3-20h-14z", f, { stroke: TINTE, "stroke-width": 1.6, "stroke-linejoin": "round" }));
   const karte = (x, y, b, h) => kasten(x, y, b, h, "#fff", { rx: 8, stroke: TINTE, "stroke-width": 2.5 });
-  /* Leerer Platz für das gesuchte Blau: nur ein blauer Rahmen, kein Becher */
-  const leer = (x, y, b, h = 27) => gruppe({}, kasten(x, y, b, h, "#fff", { rx: 6, stroke: BLAU, "stroke-width": 2.8, "stroke-dasharray": "7 5" }), wort(x + b / 2, y + h / 2 + 1, "Blau", 17, BLAU));
   /* Wand mit Leiste und Boden. teile: [[Breite, Farbe], …] von links */
   const wand = (b, ...teile) => { let x = 0; b(kasten(0, 0, 390, 216, ROH)); for (const [w, f] of teile) { b(kasten(x, 0, w + (x + w < 390 ? .5 : 0), 216, f)); x += w; } b(kasten(0, 226, 390, 34, "#b98a5a")); b(kasten(-2, 214, 394, 13, "#fff", { stroke: "#c9c2b4", "stroke-width": 1.5 })); };
 
@@ -166,67 +154,13 @@ const FILM = (() => {
     if (mund === "ernst" && !versteckt) g.append(zug("M-46-50L-30-46", TINTE, 2.6)); return g;
   }
 
-  const wandern = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
-  const BILDER = [
-    [3100, (b, t) => { // 1 Zwei zu fünf gibt dieses Grün. Das Chamäleon läuft davor und ist weg, bis auf die Augen
-      const u = lauf(t, 500, 1500), v = weich(t, 1900, 450);
-      wand(b, [196, GUT]); b(chamaeleon({ x: 268 - 168 * u, y: 225, m: 1, vorn: GUT, hinten: GRAU, grenze: 196, versteckt: .93 * v, mund: "froh", gang: u && u < 1 ? u * 22 : 0, blick: [-.6 + 1.2 * weich(t, 2400, 250), 0] }));
-      b(karte(208, 10, 118, 66)); b(reihe(228, 38, 2, BLAU, { weite: 20 })); b(reihe(228, 66, 5, GELB, { weite: 20 })); b(professor({ x: 334, y: 252, gr: 140, greift: [296, 146] })); b(pinsel(296, 138, GUT, -10, .9)); b(kuebel(371, 254, GUT, .7));
-    }],
-    [2500, (b, t) => { // 2 Die ganze Wand: 20 Gelb, wie viel Blau?
-      const X = 112 + 160 * weich(t, 100, 700);
-      wand(b, [96, GUT]); if (X > 124) b(gruppe({}, zug(`M108 164H${X - 12}`, TINTE, 4, { "stroke-dasharray": "10 8" }), flaeche(`M${X + 6} 164l-15-10v20z`, TINTE)));
-      b(kind({ x: 56, y: 254 })); b(professor({ x: 334, y: 252, gr: 132, gesicht: "augenhoch" }));
-      const op = lauf(t, 500, 250); if (op) b(denkblase({ x: 82, y: 2, b: 250, h: 130, kopf: [310, 136], op }, wort(130, 40, "?", 36, LILA), leer(150, 26, 134), wort(130, 80, "20", 22, OCKER), reihe(157, 76, 20, GELB, { b: 12.5, weite: 13.6, je: 10, hoch: 18 })));
-    }],
-    [2700, (b, t) => { // 3 Immer ein Blau und ein Gelb dazu, immer schneller
-      const X = i => 20 + i * 16.8 + (i > 4 ? 12 : 0), p = 8.8 * Math.pow(lauf(t, 350, 2350), 1.5), n = Math.floor(p), u = p - n, A = { b: 15, weite: 16.8 }, flug = Math.min(u * 1.25, 1), w = 6 * Math.sin(p * 2 * Math.PI);
-      wand(b, [40, GUT]); b(kasten(0, 172, 390, 12, "#a5793f", { stroke: "#5c3f20", "stroke-width": 1.5 })); for (const x of [8, 372]) b(kasten(x, 184, 9, 70, "#a5793f"));
-      b(reihe(X(0), 146, 2, BLAU, A)); b(reihe(X(0), 171, 5, GELB, A)); if (n) { b(reihe(X(5), 146, n, BLAU, A)); b(reihe(X(5), 171, n, GELB, A)); }
-      b(professor({ x: 322, y: 250, gr: 172, greift: [264, 98 + w], greift2: [266, 128 + w] }));
-      const [ax, ay] = wandern([255, 100 + w], [X(5 + n), 146], flug), [cx, cy] = wandern([255, 131 + w], [X(5 + n), 171], flug); b(glas(ax, ay, BLAU, 17)); b(glas(cx, cy, GELB, 17));
-      if (p > 0) { const g = 25 + 5 * Math.sin(Math.min(u * 2, 1) * Math.PI); b(wort(190, 50, "+1", g, BLAU)); b(wort(190, 82, "+1", g, OCKER)); b(glas(222, 59, BLAU, 17)); b(glas(222, 91, GELB, 17)); }
-    }],
-    [2500, (b, t) => { // 4 17 Blau, 20 Gelb. Die Wand wird ein anderes Grün
-      const u = lauf(t, 250, 1650), F = 96 + 294 * u, y = 146 + 24 * Math.sin(u * 28), A = { b: 13.4, weite: 15 };
-      wand(b, [96, GUT], [F - 96, FALSCH]); if (u && u < 1) b(flaeche(`M${F - 1} 0h10l-6 30l10 34l-9 40l8 40l-10 34l6 36h-9z`, FALSCH)); b(kuebel(366, 253, FALSCH, .85));
-      b(karte(6, 6, 366, 70)); b(wort(28, 26, "17", 21, BLAU)); b(wort(28, 56, "20", 21, OCKER)); b(reihe(54, 33, 2, BLAU, A)); b(reihe(54, 63, 5, GELB, A)); b(reihe(138, 33, 15, BLAU, A)); b(reihe(138, 63, 15, GELB, A));
-      const x = 36 + 272 * u; b(professor({ x, y: 254, gr: 154, spiegel: true, gesicht: "stolz", greift: [x + 58, y + 8], ...(u && u < 1 ? { schritt: u * 20 } : {}) })); b(pinsel(x + 59, y, FALSCH, 14, 1.1));
-    }],
-    [2000, (b, t) => { // 5 Das Chamäleon bleibt auf der Grenze stehen: vorn hell, hinten dunkel
-      const u = lauf(t, 0, 850), a = weich(t, 1050, 250);
-      wand(b, [190, GUT], [200, FALSCH]); b(professor({ x: 354, y: 252, gr: 140, greift: [322, 172] })); b(pinsel(322, 162, FALSCH, -8, 1));
-      b(chamaeleon({ x: 290 - 104 * u, y: 238, m: 2, vorn: GUT, hinten: FALSCH, grenze: 190, gang: u < 1 ? .01 + u * 12 : 0, mund: a ? "ernst" : "froh", blick: [-.8 + 1.6 * a, .5 * a] }));
-    }],
-    [3300, (b, t) => { // 6 Er peilt und nickt zufrieden. Dann sieht ihn das Chamäleon an.
-      const n = lauf(t, 650, 900), nick = n < 1 ? 11 * Math.abs(Math.sin(n * 2 * Math.PI)) : 0, a = weich(t, 1700, 350), op = lauf(t, 100, 250), farbe = (x, f) => kasten(x, 20, 32, 32, f, { stroke: TINTE, "stroke-width": 1.8 });
-      wand(b, [150, GUT], [240, FALSCH]); b(chamaeleon({ x: 134, y: 236, m: 1.75, vorn: GUT, hinten: FALSCH, grenze: 150, blick: [-.8 + 1.7 * a, -.35 * a], lid: .75 * a }));
-      b(professor({ x: 316, y: 254, gr: 160, wie: "peilt", arm: undefined, arm2: undefined, hals: `rotate(${-nick} -1 -92)` })); if (op) b(denkblase({ x: 190, y: 1, b: 166, h: 74, kopf: [318, 92], op }, farbe(222, GUT), wort(272, 36, "=", 32), farbe(290, FALSCH)));
-    }],
-    [900, b => ende(b)]
-  ];
-  /* 7 Wie viel Blau gehört zu 20 Gelb? Beide Karten gleich gebaut: oben Blau, unten Gelb, davor die Zahl */
-  function ende(b) {
-    wand(b, [150, GUT], [240, FALSCH]); b(karte(8, 10, 134, 94)); b(karte(156, 10, 226, 94));
-    b(wort(27, 34, "2", 26, BLAU)); b(reihe(52, 43, 2, BLAU, { b: 16, weite: 18 })); b(wort(27, 76, "5", 26, OCKER)); b(reihe(52, 85, 5, GELB, { b: 16, weite: 18 }));
-    b(wort(180, 36, "?", 34, LILA)); b(leer(202, 20, 170)); b(wort(180, 76, "20", 26, OCKER)); b(reihe(212, 73, 20, GELB, { b: 14, weite: 16.6, je: 10, hoch: 21 }));
-    b(chamaeleon({ x: 146, y: 236, m: 1.5, vorn: GUT, hinten: FALSCH, grenze: 150, blick: [.3, -.9] })); b(professor({ x: 322, y: 254, gr: 136, gesicht: "augenhoch" }));
-  }
-  const TEXT = "2 Becher Blau und 5 Becher Gelb geben ein helles Grün. Damit hat Professor Daumen eine Ecke der Wand gestrichen. Ein Chamäleon läuft davor und ist nicht mehr zu sehen, nur noch seine Augen. Ein Kind zeigt auf die ganze Wand. Dafür stehen 20 Becher Gelb bereit, aber wie viel Blau? Der Professor stellt immer einen Becher Blau und einen Becher Gelb dazu, bis es 17 Blau und 20 Gelb sind. Die Wand wird dunkler grün. Das Chamäleon ist jetzt vorn hell und hinten dunkel. Der Professor findet beide Farben gleich. Das Chamäleon sieht ihn vorwurfsvoll an. Wie viel Blau gehört zu 20 Bechern Gelb?";
-  async function szene(ziel, blase, fertig = () => {}) {
-    const lauf = ++filmLauf, alt = () => lauf !== filmLauf; blase.hidden = true; ziel.innerHTML = `<svg class="hell" viewBox="0 0 390 260" role="img" aria-label="${TEXT}"></svg>`;
-    const svg = ziel.firstChild, male = (f, t) => { svg.replaceChildren(); f(e => e && svg.append(e), t); };
-    if (ruhig) { male(ende); return fertig(); }
-    for (const [ms, f] of BILDER) { await new Promise(g => { let t = 0, vor = null; male(f, 0); requestAnimationFrame(function s(jetzt) { if (alt()) return g(); if (vor !== null) t += Math.min(jetzt - vor, 100); vor = jetzt; male(f, Math.min(t, ms)); t < ms ? requestAnimationFrame(s) : g(); }); }); if (alt()) return; }
-    fertig();
-  }
   /* Schluss der Lektion: Die ganze Wand stimmt, das Chamäleon ist davor nicht mehr zu finden */
   function geschafft(ziel) {
     const svg = ziel.appendChild(el("svg", { class: "hell", viewBox: "0 0 390 260", role: "img", "aria-label": "Die ganze Wand ist jetzt gleich hellgrün. Das Chamäleon sitzt davor, man sieht nur noch seine Augen. Professor Daumen sucht es." })), b = e => svg.append(e);
     wand(b, [390, GUT]); b(karte(8, 10, 134, 94)); b(wort(27, 34, "8", 26, BLAU)); b(reihe(52, 43, 8, BLAU, { b: 9, weite: 10.4 })); b(wort(30, 76, "20", 26, OCKER)); b(reihe(58, 74, 20, GELB, { b: 7, weite: 8.2, je: 10, hoch: 11 }));
     b(chamaeleon({ x: 146, y: 236, m: 1.5, vorn: GUT, versteckt: .93, mund: "froh", blick: [.9, -.3] })); b(kuebel(364, 253, GUT, .85)); b(professor({ x: 300, y: 254, gr: 160, arm: [98, 168, 1.05], arm2: [-22, -8], hals: "rotate(-7 -1 -92)", vorn: true }));
   }
-  return { szene, geschafft };
+  return { geschafft };
 })();
 FILM.geschafft($("szene-ende")); $("blase-ende").textContent = "Professor Daumen: „Die Farbe passt genau. Aber wo ist das Chamäleon?“"; $("blase-ende").hidden = false;
 
@@ -240,7 +174,7 @@ $("blau").oninput = () => {
   if (passt) fertigMit($("farbe-1"));
 };
 $("blau").oninput();
-beimZeigen["farbe-1"] = einmal(filmBuehne($("farbe-1"), FILM.szene));
+beimZeigen["farbe-1"] = einmal(filmBuehne($("farbe-1"), szeneFilm("verhaeltnisgleichungen-1", "Eine Ecke der Wand ist hellgrün gestrichen: 2 Becher Blau und 5 Becher Gelb. Ein orangefarbenes Chamäleon läuft davor und wird genauso grün, man sieht nur noch sein Auge. Ein Kind zeigt auf die ganze Wand. Professor Daumen überlegt: 20 Becher Gelb, wie viel Blau? Er stellt immer einen Becher Blau und einen Becher Gelb dazu, bis es 17 Blau und 20 Gelb sind. Damit streicht er weiter, aber dieses Grün ist viel dunkler. Das Chamäleon ist jetzt vorn hell und hinten dunkel und sieht ihn böse an. Er findet beide Farben gleich. Die Frage ist noch offen.")));
 
 zweiEimer($("f2"), G(2, 5, KL), G(null, 10, { zp: 2, zq: 2 }), undefined, 0, ["", ""]);
 zahlFrage($("a-plus"), { frage: "Wie viele Becher Blau nimmt der Professor, wenn er so rechnet?", einheit: "Becher", wert: 7,
