@@ -1,9 +1,6 @@
 /* Lektion Schriftlich rechnen. Übertrag und Tausch orange, aktives Kästchen lila. */
 /* In der Geschichte bleiben die Farben auch im Dunkelmodus hell */
 .marktbild{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--gut:#1d6b34;--leise:#625d55}
-/* Nach dem Film bleibt das Schlussbild sichtbar, die Tafel steht darunter */
-#ballon-1 .zwischen{position:static}
-#ballon-1:not(.film) .ecke{left:auto;right:.3rem}
 #blase-ende{width:100%}
 #blase-ende:before{left:calc(var(--spitze,60%) - .5rem)}
 .antwort button.weiter{margin-top:.5rem}

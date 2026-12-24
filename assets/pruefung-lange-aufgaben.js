@@ -2,6 +2,7 @@
 /* Prüfung üben, lange Aufgaben (Teil B): Aufgabe lesen, den Anfang finden, Schritt für Schritt rechnen, am Ende die Lösung fürs Heft.
    Aufgaben stehen in pruefung-lange-aufgaben-liste.js. aufgabe(), lies() und heftSchritte() kommen aus kurs.js, starten() wird hier nicht gebraucht.
    Gespeichert wird nichts. Zahlen und Stelle liegen in history.state, damit „Zurück“ (auch aus einer Lektion) wieder an dieselbe Stelle führt. */
+aufgabe.durchgang = "Schritt für Schritt:"; // in der Prüfungsübung sachlicher als in den Lektionen
 const ZWEIGE = { MS: ["Mittelschule", "10. Klasse, M‑Zug"], R2: ["Realschule, Gruppe II und III", "Alle Zweige außer dem Mathe‑Zweig"], R1: ["Realschule, Gruppe I", "Der Mathe‑Zweig"] };
 let auf = null, a = null, stand = null; // Aufgabe, gebaute Aufgabe mit Zahlen, { w: Zahlen, s: Seite, folge: Reihenfolge der Schritte, hilfe: Schritte mit Hilfe }
 const zeigeTeil = id => { ["wahl", "runde"].forEach(x => { $(x).hidden = x !== id; }); scrollTo(0, 0); const h = $(id).querySelector("h1"); h.tabIndex = -1; h.focus({ preventScroll: true }); };
@@ -20,7 +21,7 @@ function huelle(ziel, frage, innen, hilfen) {
   const box = ziel.firstChild, aus = box.querySelector(".antwort"), h = box.querySelector(".hilfe"); let stufe = 0, daneben = 0;
   const zeig = (html, art) => { aus.className = "antwort " + art; aus.innerHTML = html; inSicht(aus); }, schritt = () => { stufe = Math.min(stufe + 1, hilfen.length); if (stufe === hilfen.length) h.hidden = true; else h.lastChild.textContent = "Noch ein Schritt"; return hilfen.slice(0, stufe).map(t => `<p>${t}</p>`).join(""); };
   h.onclick = () => zeig(schritt(), "hinweis");
-  return { box, geholfen: () => daneben || stufe, nein: t => { daneben++; zeig(`<p>${t}</p>` + (daneben >= 2 || stufe ? `<p><strong>Wir gehen es zusammen durch:</strong></p>${schritt()}` : ""), "hinweis"); }, ja: t => { box.classList.add("geloest"); h.hidden = true; zeig(`<p><strong>Richtig.</strong> ${t}</p>`, "ok"); }, still: () => { aus.className = "antwort"; aus.innerHTML = ""; } };
+  return { box, geholfen: () => daneben || stufe, nein: t => { daneben++; zeig(`<p>${t}</p>` + (daneben >= 2 || stufe ? `<p><strong>Schritt für Schritt:</strong></p>${schritt()}` : ""), "hinweis"); }, ja: t => { box.classList.add("geloest"); h.hidden = true; zeig(`<p><strong>Richtig.</strong> ${t}</p>`, "ok"); }, still: () => { aus.className = "antwort"; aus.innerHTML = ""; } };
 }
 const gemischt = l => l.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 

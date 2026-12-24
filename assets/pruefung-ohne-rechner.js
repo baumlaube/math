@@ -4,8 +4,9 @@
    Gespeichert wird nichts. Nur das Ergebnis liegt in history.state, damit „Zurück“ aus einer Lektion wieder hierher führt.
    Jede Aufgabe ist ein eigener Schritt im Verlauf ({ r: Runde, i: Stelle, t: Aufgabentypen, s: Ergebnisse bis dahin }).
    „Zurück“ zeigt so die vorige Aufgabe mit denselben Zahlen, nach dem Neuladen mit neuen. Beim zweiten Mal zählt weiter der erste Versuch. */
+aufgabe.durchgang = "Schritt für Schritt:"; // in der Prüfungsübung sachlicher als in den Lektionen
 const ANZAHL = 8, ZWEIGE = { mittelschule: ["MS", "Mittelschule"], "realschule-2": ["R2", "Realschule, Gruppe II und III"], "realschule-1": ["R1", "Realschule, Gruppe I"] };
-let zweig = "", reihe = [], stelle = 0, ergebnis = [], vorige = [], gast = -1, nr = 0, runden = {}; // runden: Zahlen der Aufgaben, nur im Speicher
+let zweig = "", reihe = [], stelle = 0, ergebnis = [], vorige = [], nr = 0, runden = {}; // runden: Zahlen der Aufgaben, nur im Speicher
 
 const teil = id => { ["wahl", "runde", "ergebnis"].forEach(x => { $(x).hidden = x !== id; }); scrollTo(0, 0); const h = $(id).querySelector("h1,h2"); h.tabIndex = -1; h.focus({ preventScroll: true }); };
 const pfad = () => { $("pfad-hier").hidden = !zweig; $("pfad-hier").textContent = zweig ? ZWEIGE[zweig][1] : ""; };
@@ -20,7 +21,7 @@ function waehlen(ziel, { frage, antworten, hilfen, ok, fest, dann }) {
   mix.forEach(([t, stimmt, rueck]) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = t; box.querySelector(".auswahl").append(b);
     b.onclick = () => { if (box.classList.contains("geloest")) return;
       if (stimmt) { box.classList.add("geloest"); b.classList.add("richtig"); h.hidden = true; box.querySelectorAll(".auswahl button").forEach(x => { x.disabled = x !== b; }); zeig(`<p><strong>Richtig.</strong> ${ok}</p>`, "ok"); return dann(versuche, stufe); }
-      b.classList.add("war"); versuche++; zeig(`<p>${rueck}</p>` + (versuche >= 2 || stufe ? `<p><strong>Wir gehen es zusammen durch:</strong></p>${schritt()}` : ""), "hinweis"); }; });
+      b.classList.add("war"); versuche++; zeig(`<p>${rueck}</p>` + (versuche >= 2 || stufe ? `<p><strong>Schritt für Schritt:</strong></p>${schritt()}` : ""), "hinweis"); }; });
 }
 
 /* nie zweimal hintereinander dieselben Zahlen */
@@ -29,8 +30,7 @@ function frisch(t) { let a, s, i = 0; do { a = t.f(ZWEIGE[zweig][0]); s = a.text
 /* Satz für unbekannte falsche Zahlen. Er verweist nur auf „Hilf mir“, solange es den Knopf noch gibt. */
 const SCHRITTE = "Das passt noch nicht. Rechne die Schritte auf deinem Blatt mit:";
 function stelleAufgabe() {
-  const t = reihe[stelle], a = runden[nr].aufgaben[stelle] ??= frisch(t), ziel = $("a-runde"), dann = (versuche, stufe) => { ergebnis[stelle] ??= versuche || stufe ? 0 : 1; $("weg").hidden = true; const w = $("weiter"); w.hidden = false; w.lastChild.textContent = stelle < reihe.length - 1 ? "Nächste Aufgabe" : "Zum Ergebnis"; leisteZeigen(); inSicht(w);
-    if (stelle === gast) profGast(ziel.querySelector(".antwort"), { gesicht: "freundlich" }); };
+  const t = reihe[stelle], a = runden[nr].aufgaben[stelle] ??= frisch(t), ziel = $("a-runde"), dann = (versuche, stufe) => { ergebnis[stelle] ??= versuche || stufe ? 0 : 1; $("weg").hidden = true; const w = $("weiter"); w.hidden = false; w.lastChild.textContent = stelle < reihe.length - 1 ? "Nächste Aufgabe" : "Zum Ergebnis"; leisteZeigen(); inSicht(w); };
   $("nr").textContent = `Aufgabe ${stelle + 1} von ${reihe.length}`; $("text").innerHTML = a.text || ""; $("text").hidden = !a.text; $("gross").innerHTML = a.gross || ""; $("gross").hidden = !a.gross; $("bild").innerHTML = a.bild || ""; $("bild").hidden = !a.bild; $("weiter").hidden = true; $("weg").hidden = false; $("weg").lastChild.textContent = ergebnis[stelle] === undefined ? "Überspringen" : "Weiter";
   const frage = a.frage + (a.hinweis ? ` <small>${a.hinweis}</small>` : "");
   let falsch = 0;
@@ -50,7 +50,7 @@ function zeigErgebnis() {
   $("sass").hidden = !sass.length; $("sass-liste").innerHTML = sass.map(t => zeile(t)).join(""); $("wacklig").hidden = !wack.length; $("wacklig-liste").innerHTML = wack.map(t => zeile(t, true)).join("");
   $("nochmal").hidden = !wack.length; $("neu").classList.toggle("haupt", !wack.length); symboleSetzen($("ergebnis")); teil("ergebnis");
 }
-function beginne(r) { reihe = r; stelle = 0; ergebnis = []; runden[nr = Date.now()] = { reihe, ergebnis, aufgaben: [] }; history.replaceState(platz(), ""); gast = 2 + Math.floor(Math.random() * 4); profGast.da = 0; stelleAufgabe(); }
+function beginne(r) { reihe = r; stelle = 0; ergebnis = []; runden[nr = Date.now()] = { reihe, ergebnis, aufgaben: [] }; history.replaceState(platz(), ""); stelleAufgabe(); }
 const neueRunde = () => beginne(TEILA.runde(ZWEIGE[zweig][0], ANZAHL, vorige.map(t => t.k)));
 
 /* Adresse: ohne # die Auswahl, #mittelschule usw. eine Runde */

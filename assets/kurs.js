@@ -107,7 +107,7 @@ return function (roh, n, { frage, ok, wert, auch, tol, stellen, umfeld = "", als
 }
 })();
 
-/* Zahl eintippen. fehler: [{ wert, text }] erkennt typische Irrwege, hilfen: Schritt für Schritt bis zur Lösung. */
+/* Zahl eintippen. fehler: [{ wert, text }] erkennt typische Irrwege, hilfen: Schritt für Schritt bis zur Lösung. aufgabe.durchgang: andere Überschrift darüber (Prüfungsseiten). */
 function aufgabe(ziel, { frage, einheit = "m", wert, auch = wert, tol = .05, ok, fehler = [], sonst, hilfen = [], dann, offen = false, stellen, alsText }) {
   ziel.hidden = false;
   ziel.innerHTML = `<div class="aufgabe">${ziel._notiz || ""}<p>${frage}</p><form class="eingabe"><input type="text" inputmode="decimal" autocomplete="off" aria-label="Deine Antwort${einheit ? " in " + einheit : ""}"><span>${einheit}</span>
@@ -136,7 +136,7 @@ function aufgabe(ziel, { frage, einheit = "m", wert, auch = wert, tol = .05, ok,
     let t = `<p>${f ? f.text : typeof sonst === "function" ? sonst(n) : sonst}</p>`;
     if ((versuche >= 2 || stufe) && hilfen.length) {
       stufe = Math.min(stufe + 1, hilfen.length);
-      t += `<p><strong>Wir gehen es zusammen durch:</strong></p>` + hilfeText();
+      t += `<p><strong>${aufgabe.durchgang || "Wir gehen es zusammen durch:"}</strong></p>` + hilfeText();
       if (stufe === hilfen.length) h.hidden = true; else h.lastChild.textContent = "Noch ein Schritt";
     }
     zeig(t, "hinweis"); feld.select();

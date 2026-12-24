@@ -5,14 +5,6 @@
 .g{color:var(--z)}
 .fo{white-space:nowrap}
 .heft>li>b{white-space:nowrap}
-#eimer-1 .zwischen{position:static;background:#1c1a17}
-#eimer-1 .zwischen strong{margin:.2rem 0}
-#eimer-1 .ecke{left:auto;right:.3rem}
-.ohne-prof #eimer-1 .ecke{position:absolute;padding:0}
-/* Film: Oben stehen Denkblasen, alle Knöpfe kommen nach unten */
-#eimer-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:auto;bottom:.4rem}
-#eimer-1.film .ecke{top:auto;bottom:.4rem}
-#eimer-1.film .rahmen:has(.zwischen:not([hidden])) .ecke{top:.3rem;bottom:auto}
 #eimer-1 .pfeil:not(.nur-film){top:.4rem;left:.4rem;right:auto}
 .zwischen p{max-width:25rem}
 /* Umformen: Zeile für Zeile, rechts der Umformungsstrich */

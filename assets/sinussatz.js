@@ -459,8 +459,8 @@ $("heft-g4").innerHTML = heftSchritte([
   ["Geh rückwärts mit cos⁻¹.", "α = cos⁻¹(0,2) ≈ 78°"]]);
 
 const DR = loes({ a: 8, b: 4, c: 6 }, {});
-const kasten = t => figur("m4", DR, { hoehe: 400, farbig: ["a"], bogenAn: ["a"], fuell: 0, weg: 24, seiten: { a: "8 m", b: "4 m", c: "6 m" }, winkel: { a: t }, dazu: (add, P) => { add(el("polygon", { points: punkte([P.a, P.b, P.c]), fill: "#f3dfae", stroke: "#a8641e", "stroke-width": 22, "stroke-linejoin": "round" })); add(el("polygon", { points: punkte([P.a, P.b, P.c]), fill: "#f3dfae" })); } });
-/* Auf dem Sand ist es immer hell */
+const kasten = t => figur("m4", DR, { hoehe: 400, farbig: ["a"], bogenAn: ["a"], fuell: 0, weg: 24, seiten: { a: "8 m", b: "4 m", c: "6 m" }, winkel: { a: t }, dazu: (add, P) => { add(el("polygon", { points: punkte([P.a, P.b, P.c]), fill: "#e3c69c", stroke: "#a8641e", "stroke-width": 22, "stroke-linejoin": "round" })); add(el("polygon", { points: punkte([P.a, P.b, P.c]), fill: "#e3c69c" })); } });
+/* Auf der Erde im Hochbeet ist es immer hell */
 const sand = t => { kasten(t); $("m4").querySelectorAll("text").forEach(e => { if (e.textContent === t) { e.style.fill = FEST.a; e.style.stroke = "#fff"; } }); };
 sand("α");
 aufgabe($("a-rahmen"), { frage: "Wie groß ist α, der Winkel zwischen dem 4 m und dem 6 m langen Brett? Runde auf ganze Grad.", einheit: "°", ...genau(DR.w.a), dann: () => fliegt("m4", () => sand("104°"), "104°", '[data-s="a"],[data-w="a"]', { von: [480, 40], links: 92 }),
