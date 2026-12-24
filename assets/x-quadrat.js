@@ -7,7 +7,7 @@ const rechteck = (x, y, b, h, attr = {}) => el("rect", { x, y, width: b, height:
 const gross = (e, px = 44) => { e.style.fontSize = px + "px"; return e; };
 const nw = t => `<span class="nowrap">${t}</span>`, um = t => `<span class="um">| ${t}</span>`;
 const kreis = (x, y, r, fill) => el("circle", { cx: x, cy: y, r, fill });
-/* Schrift auf der Wiese: gleiche Farben im hellen und im dunklen Modus */
+/* Schrift an der Wand: gleiche Farben im hellen und im dunklen Modus */
 const imBild = (p, t, farbe = "#24221f", anker = "middle") => { const e = schrift(p, t, "", anker); e.style.fill = farbe; e.style.stroke = "#fff"; return e; };
 
 /* ---------- Eingabe: eine oder mehrere Zahlen, auch negative ----------
@@ -65,75 +65,60 @@ function hilfeDazu(ziel, saetze) {
 }
 const HALB = "Du hast halbiert. Gesucht ist aber eine Zahl, die mal sich selbst";
 
-/* ---------- Die Wiese: Zahlengerade in Metern, 0 am Baum, Boden bei y = 300 ----------
+/* ---------- Die Wand vom Gartenhaus: Hakenleiste als Zahlengerade, 0 in der Mitte ----------
    Gibt { p, mal } zurück. p ist der Professor, er bleibt stehen, während mal(o) alles andere neu zeichnet.
-   o: zettel, loecher [[Stelle, Tiefe, Erde darin]], haufen [[Stelle, Höhe]], dose [x, y], marke, brocken [[x, y]] */
-const WX = v => 360 + v * 52, BODEN = 300;
-const DOSE = '<rect x="-14" y="-16" width="28" height="16" rx="3" fill="#d6402b" stroke="#24221f" stroke-width="2.5"/><path d="M-14 -10H14" stroke="#24221f" stroke-width="2.5"/><path d="M-5 -16v-4h10v4" fill="none" stroke="#24221f" stroke-width="2.5"/>';
-const SPATEN = '<path d="M0 -62V-16" stroke="#7a4b2a" stroke-width="6"/><path d="M-9 -64H9" stroke="#7a4b2a" stroke-width="6"/><path d="M-10 -20H10V-6Q0 6 -10 -6Z" fill="#9aa3b0" stroke="#4a5260" stroke-width="2.5"/>';
-function wiese(svg) {
+   o: zettel, haken [Stellen], matte [Stelle, Stelle], wahl (Stelle, lila), rolle (Matte liegt am Boden), falter [x, y, Flügel 0 bis 1]
+   Nie jemanden unter einem einzelnen Haken zeigen, siehe entwurf/drehbuecher/x-quadrat.md */
+const WX = v => 360 + v * 52, BODEN = 440, HAKEN = 184, TUCH = "#e98a3a", HELL = "#fbe3b8", RAND = "#24221f";
+/* Nahe Haken: flach und dick zeichnen, eine schmale tiefe Schlaufe sähe aus wie eine Schlinge */
+const tiefe = s => Math.min(170, 14 + s * .72, Math.sqrt(Math.max(0, 300 ** 2 - (s / 2) ** 2)));
+function wand(svg) {
   svg.setAttribute("viewBox", "0 0 720 470"); svg.replaceChildren(); const h = el("g"), p = el("g", { class: "prof-figur", "stroke-linecap": "round", "stroke-linejoin": "round" }), v = el("g"); p.innerHTML = profBild("steht"); svg.append(h, p, v);
-  const mal = ({ zettel = "x² = 25", loecher = [], haufen = [], dose = null, marke = null, brocken = [], spaten = null } = {}) => {
+  const blume = (a, x, y, f) => { a(linie([x, BODEN + 4], [x, y], { stroke: "#4c8a45", "stroke-width": 4 })); for (let i = 0; i < 6; i++) a(kreis(x + 8 * Math.cos(i * Math.PI / 3), y + 8 * Math.sin(i * Math.PI / 3), 5.5, f)); a(kreis(x, y, 5, "#f2bd30")); };
+  const mal = ({ zettel = "x² = 25", haken = [5], matte = null, wahl = null, rolle = false, falter = null } = {}) => {
     h.replaceChildren(); v.replaceChildren(); const a = e => (h.append(e), e), b = e => (v.append(e), e);
-    a(rechteck(0, 0, 720, BODEN, { fill: "#cdeafc" })); a(kreis(470, 46, 25, "#ffd23f"));
-    a(rechteck(353, BODEN - 44, 14, 48, { fill: "#7a4b2a" })); for (const [u, s, r] of [[36, 128, 62], [92, 180, 48], [146, 226, 34]]) a(el("polygon", { points: punkte([[360 - r, BODEN - u], [360, BODEN - s], [360 + r, BODEN - u]]), fill: "#2f7d46" }));
-    a(rechteck(0, BODEN, 720, 95, { fill: "#8f6644" })); for (const [x, y, r] of [[60, 350, 9], [210, 372, 7], [270, 335, 6], [430, 360, 9], [500, 338, 6], [690, 366, 8]]) a(kreis(x, y, r, "#7a5436"));
-    a(rechteck(0, BODEN - 7, 720, 14, { fill: "#79b356" }));
-    for (const [x, t] of loecher) if (t > 0) a(rechteck(WX(x) - 27, BODEN - 8, 54, t + 8, { fill: "#4e3522" }));
-    for (const [x, g] of haufen) if (g > 0) a(el("path", { d: `M${WX(x) - 42} ${BODEN - 4}Q${WX(x) - 22} ${BODEN - 4 - 1.7 * g} ${WX(x)} ${BODEN - 4 - 1.5 * g}Q${WX(x) + 24} ${BODEN - 4 - 1.6 * g} ${WX(x) + 42} ${BODEN - 4}Z`, fill: "#7a5436" }));
-    if (spaten) a(el("g", { transform: `translate(${spaten[0]} ${spaten[1]}) rotate(${spaten[2] || 0})` })).innerHTML = SPATEN;
-    for (const [x, , e] of loecher) if (e) b(rechteck(WX(x) - 27, BODEN + 85 - e, 54, e, { fill: "#7a5436" }));
-    for (const [x, y] of brocken) b(kreis(x, y, 7, "#7a5436"));
-    if (dose) b(el("g", { transform: `translate(${dose[0]} ${dose[1]}) rotate(${dose[2] || 0})` })).innerHTML = DOSE;
-    b(rechteck(0, 392, 720, 78, { fill: "#fff8e3" })); b(linie([20, 408], [700, 408], { stroke: "#24221f", "stroke-width": 4 }));
-    for (let i = -6; i <= 6; i++) { b(linie([WX(i), 399], [WX(i), 417], { stroke: "#24221f", "stroke-width": 3 })); const t = schrift([WX(i), 444], zahl(i)); t.style.fill = "#24221f"; t.style.stroke = "#fff8e3"; b(t); }
-    const breit = zettel.length * 23 + 34, g = b(el("g", { transform: "rotate(-2 120 50)" })); g.append(rechteck(16, 16, breit, 66, { fill: "#fff", stroke: "#24221f", "stroke-width": 3 }), kreis(16 + breit / 2, 20, 6, "#d6402b")); const z = gross(imBild([16 + breit / 2, 52], zettel), 42); g.append(z);
-    if (marke !== null) { const x = WX(marke), f = "#8a1660"; b(linie([x, 160], [x, 276], { stroke: f, "stroke-width": 7 })); b(el("path", { d: `M${x} ${BODEN - 4}l-15 -26h30z`, fill: f })); b(imBild([Math.min(650, Math.max(66, x)), 134], `x = ${zahl(marke)}`, f)); }
+    a(rechteck(0, 0, 720, 470, { fill: "#b9dad6" })); for (let x = 60; x < 720; x += 60) a(linie([x, 0], [x, BODEN], { stroke: "#9cc3be", "stroke-width": 2 })); a(rechteck(0, BODEN - 8, 720, 38, { fill: "#8cc56f" }));
+    for (const [x, y, f] of [[640, 398, "#fff"], [664, 384, "#d98ac0"], [690, 402, "#fff"]]) blume(a, x, y, f);
+    a(rechteck(16, 98, 688, 54, { rx: 4, fill: "#e3b577", stroke: "#a9713f", "stroke-width": 3 }));
+    if (wahl !== null) a(rechteck(WX(wahl) - 25, 101, 50, 48, { rx: 6, fill: "#fff", stroke: "#8a1660", "stroke-width": 5 }));
+    for (let i = -6; i <= 6; i++) { a(linie([WX(i), 142], [WX(i), 152], { stroke: RAND, "stroke-width": 3 })); const t = schrift([WX(i), 124], zahl(i)); t.style.fill = i === wahl ? "#8a1660" : RAND; t.style.stroke = "none"; a(t); }
+    if (matte) {
+      const [l, r] = matte.map(WX).sort((x, y) => x - y), w = r - l, d = tiefe(w), k = Math.min(1, .5 + w / 440), m = (l + r) / 2, P = u => [m - w / 2 + w * u, HAKEN + 4 * d * u * (1 - u)], dick = u => 40 * k * Math.sin(Math.PI * (u - .12) / .76) ** .7;
+      const u = [...Array(39)].map((_, i) => .12 + .76 * i / 38), oben = u.map(P), form = (q, f) => punkte([...q.map(P), ...[...q].reverse().map(t => [P(t)[0], P(t)[1] + f * dick(t)])]);
+      a(el("polygon", { points: form(u.slice(1, -1), -.35), fill: "#b8601f", stroke: RAND, "stroke-width": 2 })); b(el("polygon", { points: form(u.slice(1, -1), 1), fill: TUCH }));
+      for (let i = 3; i < 36; i += 6) b(el("polygon", { points: form(u.slice(i, i + 3), 1), fill: HELL }));
+      b(el("polygon", { points: form(u.slice(1, -1), 1), fill: "none", stroke: RAND, "stroke-width": 3, "stroke-linejoin": "round" })); b(linie(P(0), oben[1], { stroke: "#7a5a2c", "stroke-width": 5 })); b(linie(P(1), oben[37], { stroke: "#7a5a2c", "stroke-width": 5 }));
+    }
+    for (const x of [...haken, ...wahl === null || haken.includes(wahl) ? [] : [wahl]]) b(el("path", { d: `M${WX(x)} 154v16a8 8 0 1 1 -9 7`, fill: "none", stroke: x === wahl ? "#8a1660" : RAND, "stroke-width": 6, "stroke-linecap": "round" }));
+    if (rolle) { b(rechteck(470, BODEN - 42, 140, 44, { rx: 14, fill: TUCH, stroke: RAND, "stroke-width": 3 })); for (const x of [494, 532, 570]) b(rechteck(x, BODEN - 41, 15, 42, { fill: HELL })); }
+    if (falter) { const [x, y, f] = falter, g = b(el("g", { transform: `translate(${x} ${y}) scale(1.7)` })); for (const q of [-1, 1]) g.append(el("ellipse", { cx: q * 13 * f, cy: -8, rx: 14 * f, ry: 11, fill: TUCH, stroke: RAND, "stroke-width": 2 }), el("ellipse", { cx: q * 9 * f, cy: 6, rx: 9 * f, ry: 8, fill: HELL, stroke: RAND, "stroke-width": 2 })); g.append(el("path", { d: "M0-12Q-2-20-8-23M0-12Q2-20 8-23", fill: "none", stroke: RAND, "stroke-width": 1.8, "stroke-linecap": "round" }), linie([0, -14], [0, 12], { stroke: RAND, "stroke-width": 5 })); }
+    const text = "Haken bei x: " + zettel, breit = text.length * 20 + 44, g = b(el("g", { transform: "rotate(-1 120 50)" })); g.append(rechteck(16, 14, breit, 62, { fill: "#fff", stroke: RAND, "stroke-width": 3 }), kreis(16 + breit / 2, 17, 6, "#d6402b")); g.append(gross(imBild([16 + breit / 2, 48], text), 38));
   };
   return { p, mal };
 }
-const PG = .6, stelle = (p, x, y = BODEN, blick = 1, dreh = 0) => p.setAttribute("transform", `translate(${x} ${y}) rotate(${dreh}) scale(${PG * blick} ${PG})`);
+const PG = .95, stelle = (p, x, y = BODEN, blick = 1, dreh = 0) => p.setAttribute("transform", `translate(${x} ${y}) rotate(${dreh}) scale(${PG * blick} ${PG})`);
 const zeit = (ms, f, alt = () => false) => new Promise(g => { if (ruhig) { f(1); return g(); } const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
+const STEHT = 52, HOCH = 24, liegt = (p, s) => stelle(p, 360 - 72, HAKEN + tiefe(2 * s * 52) - HOCH, 1, 90);
+/* So liegt er entspannt: ein Knie hoch, ein Arm hinter dem Kopf */
+const FAUL = ["steht", { arm: [40, 80], arm2: [-120, -215], bein1: [58, -34, -20], gesicht: "stolz" }];
+/* Vom Stand in die Matte zwischen -s und s: nur überblenden. Bei einem Sprung käme der Kopf an den Seilen vorbei, das soll nie zu sehen sein. */
+const hinein = (p, s, u) => { if (u > .5) { if (!p.dataset.faul) { p.dataset.faul = 1; profHaltung(p, FAUL); } liegt(p, s); } p.style.opacity = Math.min(1, Math.abs(2 * u - 1) * 1.3); };
 
-/* Film: Er gräbt bei 5, findet nichts, und die Erde rutscht zurück ins Loch */
-/* Denkblase: x · x = 25, wo ist die Brotdose? Am Schluss: 5 war es nicht, welches x noch? */
-const denkDose = (g, x, y, s) => { const e = el("g", { transform: `translate(${x} ${y + 9 * s}) scale(${s})` }); e.innerHTML = DOSE; g.append(e); };
-const woDose = g => { denkText(g, 268, -98, "x · x = 25", 76); denkDose(g, 508, -98, 3.2); denkText(g, 592, -98, "?", 108, DENKFRAGE); };
-const nurFuenf = g => denkText(g, 372, -98, "x = 5", 100, "#b84a00"); // sein Denkfehler: nur eine Stelle
-const welchesNoch = g => { denkText(g, 440, -134, "x · x = 25", 70); denkText(g, 332, -52, "x = 5", 66); denkText(g, 550, -52, "x = ?", 76, DENKFRAGE); };
-async function szeneDose(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; };
-  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht auf einer Wiese mit Zahlengerade, auf einem Zettel steht x² = 25. In seiner Denkblase steht x mal x gleich 25, daneben eine Brotdose mit Fragezeichen. Dann denkt er: x gleich 5. Er geht auf der Zahlengeraden zur 5 und gräbt ein tiefes Loch. Die Brotdose ist nicht da. Dann rutscht der Erdhaufen zurück ins Loch, und er steckt bis zur Brust in der Erde. In der Denkblase steht jetzt: x mal x gleich 25, x gleich 5, x gleich Fragezeichen."></svg>';
-  const svg = ziel.firstChild, { p, mal } = wiese(svg), q = s => p.querySelector(s), X = WX(5), H = 3.75, letzt = "„Die Erde ist wieder da. Die Dose nicht.“"; denkRaum(svg, 216, "#cdeafc");
-  const ende = () => { mal({ loecher: [[5, 85, 52]], haufen: [[H, 8]], spaten: [WX(6.35), BODEN, 0] }); profHaltung(p, "verlegen"); stelle(p, X, BODEN + 85); }, frage = () => denkBlase(svg, { x: 190, y: -208, b: 506, h: 226, kopf: [622, 268] }, welchesNoch);
-  if (ruhig) { ende(); frage(); sag(letzt); return fertig(); }
-  mal(); profHaltung(p, ["steht", { arm: [40, 150] }]); stelle(p, WX(1.4), BODEN, -1); await warte(700); if (alt()) return;
-  await denkAblauf(svg, alt, { x: 40, y: -206, b: 650, h: 216, kopf: [424, 194] }, woDose, nurFuenf); if (alt()) return;
-  profHaltung(p, "steht"); sag("„Also liegt meine Brotdose bei 5.“"); laufen(q, 1000); await zeit(1000, u => stelle(p, WX(1.4 + 3.6 * u), BODEN, -1), alt); if (alt()) return;
-  profHaltung(p, ["steht", { arm: [60, 130], arm2: [50, 110, 1.3], hand: "faust" }]); await zeit(2000, u => { // vier Stiche: Das Loch wird tiefer, die Erde fliegt auf den Haufen links
-    const d = 85 * u, s = u * 4 % 1, w = Math.sin(s * Math.PI); stelle(p, X, BODEN + d - 5 * w, 1);
-    const flug = [0, .14, .28].map(k => (s - k) / .7).filter(k => k > 0 && k < 1).map(k => [X - 20 - (X - WX(H) - 20) * k, BODEN - 10 - 330 * k * (1 - k) * .6]);
-    mal({ loecher: [[5, d]], haufen: [[H, 52 * u]], brocken: flug, spaten: [X - 24, BODEN + d + 4 - 24 * w, -18 * w] }); }, alt); if (alt()) return;
-  mal({ loecher: [[5, 85]], haufen: [[H, 52]], spaten: [WX(6.35), BODEN, 0] }); profHaltung(p, ["steht", { gesicht: "erschrocken" }]); sag("„Hier ist nur Erde.“"); await warte(700); if (alt()) return;
-  profHaltung(p, "erschrickt"); await zeit(600, u => { const k = u * u; mal({ loecher: [[5, 85, 52 * k]], haufen: [[H, 52 - 44 * k]], spaten: [WX(6.35), BODEN, 0], brocken: [0, 1, 2, 3, 4].map(i => [WX(H) + 20 + (X - WX(H) - 10) * Math.min(1, k + i * .08), BODEN - 24 + 40 * k * k - i * 5]) }); }, alt); if (alt()) return;
-  ende(); sag(letzt); await zeit(600, u => stelle(p, X, BODEN + 85, 1, 5 * Math.sin(u * 14) * (1 - u)), alt); if (alt()) return;
-  await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
-}
-
-/* ---------- 1 Die Brotdose ---------- */
-const LOCH5 = { loecher: [[5, 85, 52]], haufen: [[3.75, 8]], spaten: [WX(6.35), BODEN, 0] };
+/* ---------- 1 Haken: 3D-Film „Der Schmetterling“ ----------
+   Drehbuch: entwurf/drehbuecher/x-quadrat.md, Szene: entwurf/3d. Lässt er sich nicht abspielen, zeigt szeneFilm das Schlussbild. */
+const FILMTEXT = "Professor Daumen steht vor einem Gartenhaus. An der Wand ist eine Hakenleiste mit den Zahlen von minus 6 bis 6. Auf einem Zettel steht: Haken bei x, x² = 25. Er denkt: 5 mal 5 ist 25, und nimmt einen Haken bei 5. Beide Enden der Hängematte hängen an diesem Haken. Er sitzt darin wie in einem Kokon und trinkt Tee. Ein Kind mit Schmetterlingsnetz wartet, was da schlüpft. Dann steht auf einer Karte: 5 mal 5 ist 25, richtig. 1 Haken reicht, falsch. Am Schluss hängt ein Ende bei 5, das andere hält er in der Hand. Daneben steht ein Fragezeichen.";
 (() => {
-  const w = wiese($("l1")), r = $("stelle"), aus = $("stelle-text"); let da = false; profHaltung(w.p, "verlegen"); stelle(w.p, WX(5), BODEN + 85);
+  const w = wand($("l1")), r = $("stelle"), aus = $("stelle-text"); let da = false; profHaltung(w.p, "steht"); stelle(w.p, STEHT, BODEN, -1);
   const v = () => +r.value, satz = () => `Bei x = ${zahl(v())}: ${malSelbst(v())}.`;
-  const mal = () => { w.mal({ ...LOCH5, marke: v() }); r.setAttribute("aria-valuetext", `x = ${zahl(v())}`); };
-  const fund = t => { const u = weich(t, 300, 1200), k = weich(t, 1500, 800), hoch = 90 * Math.sin(Math.PI * k); w.mal({ ...LOCH5, loecher: [[5, 85, 52], [-5, 62 * u]], haufen: [[3.75, 8], [-6.05, 28 * u]], marke: t < 300 ? -5 : null, dose: t < 1300 ? null : [WX(-5), BODEN + 60 - 60 * k - hoch] }); if (k === 1) w.mal({ ...LOCH5, loecher: [[5, 85, 52], [-5, 62]], haufen: [[3.75, 8], [-6.05, 28]], dose: [WX(-5) + 46, BODEN - 5] }); };
+  const mal = () => { w.mal({ wahl: v(), matte: v() === 5 ? null : [5, v()], rolle: v() === 5 }); v() < -3 ? stelle(w.p, 686) : stelle(w.p, STEHT, BODEN, -1); /* nie unter dem Haken */ r.setAttribute("aria-valuetext", `x = ${zahl(v())}`); };
+  const fund = t => { const u = weich(t, 100, 1000); w.mal({ haken: [5, -5], matte: [5, -5] }); hinein(w.p, 5, u); };
   r.oninput = () => { if (da) return; mal(); aus.className = "meldung"; aus.textContent = satz(); };
   r.onchange = () => { if (da) return; const x = v();
-    if (x === -5) { da = true; r.disabled = true; aus.className = "meldung gut"; aus.textContent = "Gefunden. (−5) · (−5) = 25, denn minus mal minus ergibt plus. Zum Zettel passen zwei Stellen: 5 und −5."; fertigMit($("dose-1")); $("l1").setAttribute("aria-label", "Bei minus 5 ist jetzt ein Loch. Daneben steht die Brotdose."); const e = $("dose-1").querySelector(".ecke"); e.className = "film-ecke"; $("film-noch").hidden = true; bewegung($("l1"), 2400, fund, 78); return inSicht(aus); }
-    aus.textContent = x === 5 ? "Bei 5 hat der Professor schon gegraben. Welche andere Zahl ergibt mal sich selbst auch 25?" : `${satz()} ${x * x} ist zu ${Math.abs(x) === 6 ? "viel" : "wenig"}. Auf dem Zettel steht 25.`; inSicht(aus); };
-  mal(); aus.textContent = "Der Pfeil steht bei 0.";
+    if (x === -5) { da = true; r.disabled = true; aus.className = "meldung gut"; aus.textContent = "Gefunden. (−5) · (−5) = 25, denn minus mal minus ergibt plus. Zum Zettel passen zwei Stellen: 5 und −5."; fertigMit($("haken-1")); $("l1").setAttribute("aria-label", "Die Hängematte hängt an den Haken bei minus 5 und bei 5. Professor Daumen liegt darin."); bewegung($("l1"), 1700, fund, 78); return inSicht(aus); }
+    aus.textContent = x === 5 ? "Bei 5 ist schon ein Haken. Welche andere Zahl ergibt mal sich selbst auch 25?" : `${satz()} ${x * x} ist zu ${Math.abs(x) === 6 ? "viel" : "wenig"}. Auf dem Zettel steht 25.`; inSicht(aus); };
+  mal(); aus.textContent = "Der zweite Haken ist bei 0.";
 })();
-beimZeigen["dose-1"] = einmal(filmBuehne($("dose-1"), szeneDose));
+beimZeigen["haken-1"] = einmal(filmBuehne($("haken-1"), szeneFilm("x-quadrat-1", FILMTEXT)));
 
 /* ---------- Parabel mit waagrechter Linie ----------
    xm: x von −xm bis xm, y von yu bis yo (nicht maßstäblich zu x). h: Höhe der Linie, breit: wie weit sie gezeichnet ist (0 bis 1),
@@ -393,33 +378,29 @@ zahlen($("a-erwisch"), { frage: "Gib alle Lösungen von 2x² − 8 = 90 an.", so
   sonst: "Form um, bis x² allein steht:  zuerst plus 8, dann durch 2.", hilfen: ["Auf beiden Seiten plus 8: 2x² = 98.", "Auf beiden Seiten geteilt durch 2: x² = 49.", "7 · 7 = 49 und (−7) · (−7) = 49. Also 7 und −7."] });
 
 const NEU = "2x² − 3 = 29";
-{ const w = wiese($("g1")); w.mal({ zettel: NEU, spaten: [WX(2.1), BODEN, 0] }); stelle(w.p, WX(1.4), BODEN);
-zahlen($("a-zettel"), { frage: "An welchen Stellen kann die Dose liegen? Gib alle an.", soll: [4, -4],
-  dann: () => { $("g1").setAttribute("aria-label", "Bei 4 und bei minus 4 ist je ein Loch. Bei minus 4 steht die Brotdose."); bewegung($("g1"), 5000, t => { const a = weich(t, 300, 1100), hoch = weich(t, 1500, 300), geht = weich(t, 1700, 900), b = weich(t, 2600, 1100), k = weich(t, 3900, 800);
-    const x = WX(4 - 8 * geht), y = BODEN + 62 * (geht ? b : a * (1 - hoch)), graebt = (t > 300 && t < 1400) || (t > 2600 && t < 3700) ? Math.abs(Math.sin(t / 130)) : 0; stelle(w.p, x, y - 5 * graebt);
-    w.mal({ zettel: NEU, spaten: [x - 24, y + 4 - 18 * graebt, -14 * graebt], loecher: [[4, 62 * a], [-4, 62 * b]], haufen: [[5.3, 28 * a], [-5.3, 28 * b]], dose: t > 3900 ? [WX(-4) + 48 * k, BODEN + 58 - 63 * k - 80 * Math.sin(Math.PI * k)] : null }); }, 90); },
-  ok: "2x² = 32, dann x² = 16. Also x = ±4. Der Professor gräbt an beiden Stellen. Die Dose lag bei −4.",
+{ const w = wand($("g1")); w.mal({ zettel: NEU, haken: [], rolle: true }); stelle(w.p, STEHT, BODEN, -1);
+zahlen($("a-zettel"), { frage: "An welche Stellen kommen die Haken? Gib alle an.", soll: [4, -4],
+  dann: () => { $("g1").setAttribute("aria-label", "Die Hängematte hängt an den Haken bei minus 4 und bei 4."); bewegung($("g1"), 2400, t => w.mal({ zettel: NEU, haken: t < 300 ? [] : t < 900 ? [4] : [4, -4], rolle: t < 1500, matte: t < 1500 ? null : [4, -4] }), 90); },
+  ok: "2x² = 32, dann x² = 16. Also x = ±4. An beide Stellen kommt ein Haken.",
   fehler: [{ wert: 8, text: HALB + " 16 ergibt." }, { wert: 16, text: "16 ist x². Ein Schritt fehlt noch: die Wurzel." }, { wert: 5.66, tol: .06, text: "Du hast die Wurzel aus 32 gezogen. Links steht aber noch 2x². Teile zuerst durch 2." }, { wert: 2.83, tol: .05, text: "Du hast zuerst die Wurzel gezogen und dann durch 2 geteilt. Es muss andersherum sein." }, { wert: 3.61, tol: .05, text: "Du hast 3 abgezogen. Das Gegenteil von minus 3 ist plus 3." }, { wert: 5, text: "5 und −5 galten für den alten Zettel. Löse die neue Gleichung." }],
   sonst: "Form um, bis x² allein steht: zuerst plus 3, dann durch 2.", hilfen: ["Auf beiden Seiten plus 3: 2x² = 32.", "Auf beiden Seiten geteilt durch 2: x² = 16.", "4 · 4 = 16 und (−4) · (−4) = 16. Also bei 4 und bei −4."] }); }
 
-/* Schluss: Er trägt die Dose nach Hause und vergisst das Loch bei 4 */
-async function szeneEndeDose() {
-  const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Bei minus 4 und bei 4 sind Löcher. Professor Daumen steckt im Loch bei 4. Seine Brotdose sitzt auf seinem Kopf." })), { p, mal } = wiese(svg), b = $("blase-ende"), q = s => p.querySelector(s);
-  const G = { zettel: NEU, loecher: [[-4, 62], [4, 62]], haufen: [[-5.3, 28], [5.3, 28]] }, hand = (x, y) => [x + 32, y - 40];
-  const ende = () => { profHaltung(p, ["steht", { gesicht: "verlegen" }]); stelle(p, WX(4), BODEN + 60, -1); mal({ ...G, dose: [WX(4), BODEN - 28, -6] }); b.textContent = "Professor Daumen: „Das Loch bei 4 hatte ich vergessen.“"; b.hidden = false; };
-  if (ruhig) return ende();
-  profHaltung(p, ["steht", { arm: [62, 76] }]); stelle(p, WX(-2.8), BODEN, -1); mal({ ...G, dose: hand(WX(-2.8), BODEN) }); await warte(900); laufen(q, 2800);
-  await zeit(2800, u => { const x = WX(-2.8 + 6.5 * u); stelle(p, x, BODEN, -1); mal({ ...G, dose: hand(x, BODEN) }); });
-  profHaltung(p, "erschrickt"); await zeit(420, u => { stelle(p, WX(3.7 + .3 * u), BODEN + 60 * u * u, -1); mal({ ...G, dose: [WX(4) + 14 * (1 - u), BODEN - 40 - 90 * Math.sin(u * Math.PI / 2)] }); });
-  await zeit(450, u => mal({ ...G, dose: [WX(4), BODEN - 130 + 102 * u * u, -6 * u] })); ende();
+/* Schluss: Er liegt endlich in der Hängematte. Da kommt der Schmetterling und setzt sich auf sein Knie */
+async function szeneEnde() {
+  const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Die Hängematte hängt gerade zwischen den Haken bei minus 4 und bei 4. Professor Daumen liegt darin. Auf seinem Knie sitzt ein orangefarbener Schmetterling." })), { p, mal } = wand(svg), b = $("blase-ende");
+  const G = { zettel: NEU, haken: [4, -4], matte: [4, -4] }, knie = [320, HAKEN + tiefe(416) - HOCH - 52];
+  const ende = () => { mal({ ...G, falter: [...knie, .8] }); b.textContent = "Professor Daumen: „Pst. Der Schmetterling ist geschlüpft.“"; b.hidden = false; };
+  profHaltung(p, "steht"); if (ruhig) { hinein(p, 4, 1); return ende(); }
+  mal(G); stelle(p, STEHT, BODEN, -1); await warte(700); await zeit(1000, u => hinein(p, 4, u * u * (3 - 2 * u))); await warte(900);
+  await zeit(2600, u => { const k = 1 - u; mal({ ...G, falter: [knie[0] + 250 * k + 26 * Math.sin(u * 12) * k, knie[1] - 20 * k + 34 * Math.sin(u * 15) * k, .3 + .7 * Math.abs(Math.sin(u * 32))] }); }); ende();
 }
-beimZeigen.ende = einmal(szeneEndeDose);
+beimZeigen.ende = einmal(szeneEnde);
 /* Kurze Rechnungen nicht am Zeilenende trennen: feste Leerzeichen um die Rechenzeichen */
 const fest = wo => { const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode, t = n.data.replace(/ ([=≈·:+−]) (?=\S)/g, "\u00a0$1\u00a0"); if (t !== n.data) n.data = t; } };
 document.querySelectorAll("main p, main h1, main h2").forEach(fest);
 { const o = new MutationObserver(l => new Set(l.map(m => m.target)).forEach(fest)); document.querySelectorAll('main [id^="a-"], .meldung, .blase, #ueb-gegeben').forEach(e => o.observe(e, { childList: true, subtree: true })); }
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
 nachHilfe("a-plus", { seite: "links" });
-nachAntwort("a-minus", { satz: "„Keine Lösung. Dann grabe ich dort auch kein Loch.“" });
-nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„Bei 4,95 habe ich nur einen Regenwurm gefunden.“" });
+nachAntwort("a-minus", { satz: "„Keine Lösung. Dann brauche ich hier auch keinen Haken.“" });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„Und ich habe schon zwei Löcher für die Haken gebohrt.“" });
 starten();
