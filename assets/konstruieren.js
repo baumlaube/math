@@ -180,118 +180,6 @@ function wippe(svg, { bock = 250, kipp = 0, eimer = 0, nass = 0, prof = null, ha
   if (prof) { const g = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${prof[1]} ${B + 8}) scale(${prof[2] || 1} 1)` })); g.innerHTML = profBild(prof[0]); }
   const t = (x, y, s, f) => { const e = add(schrift([x, y], s)); e.style.fill = f; e.style.stroke = "#fff"; }; if (frage) t(bock, B + 38, "Mitte?", "#8a1660"); if (mitte) t(bock, B + 38, "Mitte", "#1d6b34");
 }
-/* ---------- Der Film: gezeichnet nach entwurf/drehbuecher/konstruieren.md, Bild 390 × 260 ----------
-   Jedes Bild ist eine Funktion (b, t): b(teil) zeichnet, t sind Millisekunden seit Bildanfang. */
-const FILM = (() => {
-  const FARBEN = ["#e2453b", "#f7c600", "#3f8fd2", "#4aa85a", "#e8730c", "#b04a9c"], RAND = "#3b2c21", KREIDE = "#fff", GELB = "#ffd84a", LILA = "#8a1660";
-  const gruppe = ({ "data-mass": _, ...attr }, ...teile) => { const g = el("g", attr); g.append(...teile.filter(Boolean)); return g; };
-  const flaeche = (d, fill, mehr = {}) => el("path", { d, fill, ...mehr });
-  const zug = (d, stroke = RAND, w = 2, mehr = {}) => el("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...mehr });
-  const zahlwert = (x, y, t, gr = 40, farbe = "#fff", mehr = {}) => el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central", style: `font:700 ${gr}px system-ui,sans-serif;fill:${farbe};stroke:none`, ...mehr }, t);
-  Object.assign(PROFFIGUR.GESICHT, (() => {
-    const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, br = d => s(d, "#8f8779", 2.6), a = x => `<ellipse cx="${x}" cy="-116.5" rx="4.3" ry="5" fill="#fff" stroke="${R}" stroke-width="1.1"/>`;
-    return {
-      augenhoch: a(-9.8) + a(3.8) + `<circle cx="-9.6" cy="-119.4" r="2"/><circle cx="4" cy="-119.4" r="2"/>` + br("M-13.6-124.6q3-2 6-.8M.6-125.2q4-2.4 7.2.4") + s("M-6-98H1.6", R, 1.7),
-      selig: `<path d="M-13.6-116h7.6a3.8 4.4 0 0 1-7.6 0zM-.2-116h7.8a3.9 4.4 0 0 1-7.8 0z" fill="#fff"/><path d="M-11.8-116h3.6a1.8 2 0 0 1-3.6 0zM1.6-116h3.6a1.8 2 0 0 1-3.6 0z" fill="#1d1a19"/>` + s("M-14-116H-5.6M-.6-116H8", R, 2.2) + br("M-13.6-122.4q3-2.6 6-1.2M.6-123.4q4-2.6 7.2 0") + s("M-8-99.6Q-2.6-94.6 3.6-100.6", R, 1.8),
-      staunt: a(-9.8) + a(3.8) + `<circle cx="-11" cy="-116" r="1.9"/><circle cx="2.6" cy="-116" r="1.9"/>` + br("M-14.6-127.6q3.4-3.4 6.8-1.4M.4-129q4-3 7.8 0") + s("M-6.4-97.6Q-2.8-99.6 1-97.6", R, 1.8),
-      mitleidig: a(-9.8) + `<circle cx="-11" cy="-116" r="1.9"/>` + s("M-.4-117.4Q3.4-113.4 7.4-117", R, 2) + br("M-14.4-121.6L-7.8-125.4M.4-126L7.8-121.6") + `<ellipse cx="-3.4" cy="-97.6" rx="2" ry="1.7" fill="#b5695a" stroke="${R}" stroke-width="1.1"/>` + s("M-7.4-99.4l1.4 1.2M.8-99.8l-1.4 1.4", R, 1)
-    };
-  })());
-  function professor({ x, y, gr = 160, haltung = "steht", gesicht, greift, greift2, spiegel = false, dreh = 0, um = [0, 0], mehr = {} }) {
-    const m = gr / 160, o = { ...(typeof haltung === "string" ? PROFFIGUR.HALTUNG[haltung] : haltung), ...mehr }; if (gesicht) o.gesicht = gesicht;
-    const arm = (ziel, sx) => { const r = dreh * Math.PI / 180, px = (ziel[0] - x) / m * (spiegel ? -1 : 1) - um[0], py = (ziel[1] - y) / m - um[1], qx = px * Math.cos(r) + py * Math.sin(r) + um[0], qy = -px * Math.sin(r) + py * Math.cos(r) + um[1], dx = qx - sx, dy = qy + 86, w = Math.atan2(-dx, dy) * 180 / Math.PI; return [w - 6, w + 6, Math.hypot(dx, dy) / 43.8]; };
-    if (greift) o.arm = arm(greift, -10); if (greift2) o.arm2 = arm(greift2, 12);
-    const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m}) rotate(${dreh} ${um[0]} ${um[1]})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(o); return g;
-  }
-  const HEMD = ["#2f9c57", "#e8730c", "#3f8fd2", "#b04a9c", "#d6402b", "#2a9a9a"], HAAR = ["#6d431a", "#2b211b", "#c98a2c", "#8b3a1c"];
-  function mensch({ x, y, gr = 100, nr = 0, helfer = false, ballon: f = null, br = 9, zeigt = false, schnur = 1.2, spiegel = false, mund = "froh", haelt = false }) {
-    const m = gr / (helfer ? 112 : 102), k = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m})`, "stroke-linecap": "round", "stroke-linejoin": "round", stroke: RAND, "stroke-width": Math.max(1.6, .55 / m) }), hoch = f != null;
-    k.append(zug("M-7 0V-34M7 0V-34", helfer ? "#37312e" : "#2f4870", 9), flaeche("M-14-36Q-14-68 0-70Q14-68 14-36Z", helfer ? "#f3f1ec" : HEMD[nr % 6]));
-    if (helfer) k.append(flaeche("M-14-36Q-14-66-5-69L-3-36ZM14-36Q14-66 5-69L3-36Z", "#ff7a1a"));
-    k.append(zug(`M-11-60L-${hoch ? "25-90" : haelt ? "2-46L34-54" : "24-42"}M11-60L${zeigt ? "36-84" : haelt ? "36-62" : "24-42"}`, "#f2c6a0", 7), el("circle", { cy: -84, r: 15, fill: "#f2c6a0" }));
-    k.append(helfer ? flaeche("M-15-88Q-14-108 0-108Q14-108 15-88H24Q25-83 18-83H-15Z", "#d6402b") : flaeche("M-15-86Q-14-103 0-102Q14-103 15-86Q0-95-15-86Z", HAAR[(nr * 7 + 1) % 4]));
-    for (const p of [-5, 5]) k.append(el("circle", { cx: p + (zeigt ? 2 : 0), cy: -82, r: 1.7, fill: "#1d1a19", stroke: "none" })); k.append(zug({ froh: "M-5-75.5Q0-72 5-75.5", ernst: "M-4-75H5", traurig: "M-5-74Q0-77.5 5-74", offen: "M-1-75.5a2.4 2.6 0 1 0 3 0z" }[mund], RAND, 1.6));
-    if (!hoch) return k;
-    const hx = x - 25 * m * (spiegel ? -1 : 1), hy = y - 90 * m; return gruppe({}, zug(`M${hx} ${hy}V${hy - br * schnur}`, "#625d55", Math.max(.7, br * .1)), k, ballon(hx, hy - br * (schnur + 1), br, f));
-  }
-  const ballon = (x, y, r = 15, f = 0, farbe) => gruppe({}, flaeche(`M${x} ${y + r * .92}l${-r * .2} ${r * .28}h${r * .4}z`, farbe || FARBEN[f % 6], { stroke: RAND, "stroke-width": Math.min(1.6, r * .11) }), el("ellipse", { cx: x, cy: y, rx: r * .9, ry: r, fill: farbe || FARBEN[f % 6], stroke: RAND, "stroke-width": Math.min(1.8, r * .12) }), el("circle", { cx: x - r * .3, cy: y - r * .35, r: r * .2, fill: "#fff", "fill-opacity": .7 }));
-  const boden = (y, himmel = "#dff1fb", gras = "#a5d089") => gruppe({}, el("rect", { width: 390, height: 260, fill: himmel }), el("rect", { y, width: 390, height: 260 - y, fill: gras }));
-  function denkblase({ x, y, b, h, kopf }, ...inhalt) { const g = el("g"), m = .5; gedankenblase(t => g.append(gruppe({ transform: `scale(${m})` }, t)), { x: x / m, y: y / m, b: b / m, h: h / m, kopf: kopf.map(v => v / m) }); g.append(...inhalt); return g; }
-  const striche = (farbe, w, ...d) => gruppe({}, ...d.map(p => zug(p, farbe, w)));
-  const schrift2 = (x, y, t, gr = 16, farbe = "#24221f", anker = "middle") => zahlwert(x, y, t, gr, farbe, { "text-anchor": anker }), kasten = (x, y, b, h, fill, mehr = {}) => el("rect", { x, y, width: b, height: h, fill, ...mehr });
-  Object.assign(PROFFIGUR.GESICHT, (() => { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, G = "#8f8779";
-    return { zuckt: `<ellipse cx="-10.4" cy="-116" rx="6.6" ry="8" fill="#fff" stroke="${R}" stroke-width="1.2"/><circle cx="-11" cy="-115.6" r="1.8" fill="#1d1a19"/><path d="M-1.4-115.4Q4.6-111 10.8-115.8Q9.6-109.6 4.6-109.6Q-.4-109.6-1.4-115.4Z" fill="#fff" stroke="${R}" stroke-width="1"/><circle cx="4" cy="-112.6" r="1.7" fill="#1d1a19"/><path d="M-2-115.4Q4.6-124 11.2-115.8Q4.6-111-2-115.4Z" fill="#e9b48c" stroke="${R}" stroke-width="1.2"/>` + s("M-17-127.6q4-3.6 9-1.4M0-122.4q5-1 10.6-4.4", G, 2.8) + s("M13.4-119l3.4-2M14-115.8h3.8M13.4-112.8l3.2 1.8", "#c22a22", 1.5) + `<path d="M-11.6-101.4Q-2-96.4 10.4-104Q7-90.4-1.8-90.6Q-9.6-91-11.6-101.4Z" fill="#fff" stroke="${R}" stroke-width="1.4"/>` + s("M-10-97.4Q-1.6-93.4 8.8-98.4", R, .9),
-      kuss: s("M-13.6-115.6q3.4 3 7 0M0-115.6q3.8 3.2 8 0", R, 2) + s("M-14-122.6q3-2.4 6.4-1M.4-123.6q4-2.6 7.6 0", G, 2.6) + `<path d="M-6.4-100.2q3-2.6 4.6.4q3-1.8 2.8 1.2q-.6 1.6-2 1.6q1.6 1.2.2 3q-2.4 1.6-4.4-.8z" fill="#c9675c" stroke="${R}" stroke-width="1"/>`,
-      ratlos: `<ellipse cx="-9.8" cy="-116" rx="4.6" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.1"/><circle cx="-11" cy="-114" r="2" fill="#1d1a19"/><ellipse cx="4" cy="-116" rx="4.6" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.1"/><circle cx="2.6" cy="-114" r="2" fill="#1d1a19"/>` + s("M-15-122.4l7-1.6M.4-128.4q4.4-3 8 .4", G, 2.6) + s("M-8.4-97.4q3-3 5.6-.6t5.6-1.6", R, 1.9) }; })());
-  const sternBahn = (r, k = .45) => "M" + Array.from({ length: 10 }, (_, i) => { const w = i * Math.PI / 5, q = i % 2 ? r * k : r; return (q * Math.sin(w)).toFixed(1) + " " + (-q * Math.cos(w)).toFixed(1); }).join("L") + "Z";
-  function los(x, y, art = "zu", m = 1, dreh = 0) {
-    const g = el("g", { class: "los", transform: `translate(${x} ${y}) rotate(${dreh}) scale(${m})`, "stroke-linejoin": "round" }), r = f => kasten(-15, -10.5, 30, 21, f, { rx: 2, stroke: art === "gewinn" ? "#8a5a00" : art === "niete" ? "#6f6a60" : "#8a6a3e", "stroke-width": 1.8 });
-    if (art === "zu") g.append(flaeche("M-15-10.5H15V-4a3.6 3.6 0 0 0 0 8V10.5H-15V4a3.6 3.6 0 0 0 0-8Z", "#ffe08a", { stroke: "#8a6a3e", "stroke-width": 1.8 }), schrift2(0, .6, "LOS", 10.5, "#8d2417"));
-    if (art === "niete") g.append(r("#cfccc4"), el("circle", { cx: -4, cy: -3, r: 1.5, fill: "#4f4a43" }), el("circle", { cx: 4, cy: -3, r: 1.5, fill: "#4f4a43" }), zug("M-5 5.5Q0 .5 5 5.5", "#4f4a43", 1.9));
-    if (art === "gewinn") g.append(r("#ffcf3a"), flaeche(sternBahn(8.4), "#fff7d0", { stroke: "#8a5a00", "stroke-width": 1.3 })); return g;
-  }
-  const SOCKENROT = "#d6402b", SOCKENGRUEN = "#2f9c57";
-  function socke({ x, y, m = 1, f = "R", dreh = 0, spiegel = false }) {
-    const g = el("g", { transform: `translate(${x} ${y}) rotate(${dreh}) scale(${spiegel ? -m : m} ${m})`, "data-mass": f === "R" ? "Socke rot" : "Socke grün" }), d = "M-7-40H7V-6Q7 1 0 1H-15Q-22 1-22-5Q-22-11-15-12Q-7-13-7-20Z", w = (p, b = 3.4) => zug(p, "#fff", b, { "stroke-linecap": "butt" });
-    g.append(flaeche(d, f === "R" ? SOCKENROT : SOCKENGRUEN)); if (f === "R") g.append(w("M-7-32H7M-7-24H7M-7-16H7"), w("M-15.6-12V1M-8-12.6L-6.6 1", 3)); else g.append(...[[-3, -34], [3.4, -28], [-3, -22], [3.4, -15], [-3, -9], [-10, -5], [-17, -6], [2.4, -4]].map(([a, b]) => el("circle", { cx: a, cy: b, r: 1.9, fill: "#fff" })));
-    g.append(flaeche(d, "none", { stroke: RAND, "stroke-width": 2, "stroke-linejoin": "round" })); return g;
-  }
-  function kind({ blick = [0, 0], socken, spiegel = false, ...o }) {
-    const m = (o.gr || 100) / 102, g = gruppe({ transform: `translate(${o.x} ${o.y}) scale(${spiegel ? -m : m} ${m})` });
-    for (const p of [-5.6, 5.6]) g.append(el("circle", { cx: p + (o.zeigt ? 1 : 0), cy: -83, r: 4.3, fill: "#fff", stroke: RAND, "stroke-width": 1 }), el("circle", { cx: p + (o.zeigt ? 1 : 0) + blick[0] * 2.4, cy: -83 + blick[1] * 2.4, r: 2, fill: "#1d1a19" }));
-    if (socken) g.append(socke({ x: -8, y: 1, m: .62, f: socken[0] }), socke({ x: 9, y: 1, m: .62, f: socken[1] })); else g.append(...[-7, 7].map(p => zug(`M${p}-2H${p - 6}`, "#37312e", 7)));
-    return gruppe({}, mensch({ ...o, spiegel }), g);
-  }
-  function wipport({ l, r, y, h, bock, kipp = 0 }, x) { const lang = kipp > 0 ? r - bock : bock - l, a = Math.asin(Math.min((h - 4) / lang, .9)) * kipp; return [bock + (x - bock) * Math.cos(a) + 9 * Math.sin(a), y - h + (x - bock) * Math.sin(a) - 9 * Math.cos(a), a * 180 / Math.PI]; }
-  const kreidekreuz = (x, y, r = 6, farbe = "#fff", w = 3.4) => zug(`M${x - r} ${y - r}l${2 * r} ${2 * r}M${x + r} ${y - r}l${-2 * r} ${2 * r}`, farbe, w);
-  const wippbock = (x, y, h, f = "#8b93a0") => flaeche(`M${x} ${y - h + 1}L${x - 19} ${y}H${x + 19}Z`, f, { stroke: "#3b4350", "stroke-width": 2.4, "stroke-linejoin": "round" });
-  const wippbrett = w => { const A = wipport(w, w.l); return gruppe({ transform: `translate(${A[0]} ${A[1]}) rotate(${A[2]})` }, kasten(0, 0, w.r - w.l, 9, "#c08a4e", { rx: 1.5, stroke: "#5c3f20", "stroke-width": 2 })); };
-  function wippkind({ x, y, gr = 78, nr = 0, dreh = 0, spiegel = false, blick = [0, 0], mund = "froh", hoch = false, beine = 0 }) {
-    const m = gr / 102, k = kind({ x: 0, y: 36 * m, gr, nr, blick, mund, spiegel }); k.querySelectorAll("path").forEach(e => { const d = e.getAttribute("d"); if (/^M-7 0V-34|^M-?7-2H/.test(d) || (hoch && /^M-11-60L/.test(d))) e.remove(); }); const s = spiegel ? -1 : 1;
-    return gruppe({ transform: `translate(${x} ${y}) rotate(${dreh})` }, gruppe({ transform: `scale(${s * m} ${m})` }, zug(`M4-2H-18L${-20 - beine} 20`, "#2f4870", 9), zug(`M${-20 - beine} 23h-8`, "#37312e", 7), hoch ? zug("M-11-24L-26-58M11-24L26-58", "#f2c6a0", 7) : ""), k);
-  }
-  const lauf = (t, ab, ms) => Math.min(Math.max((t - ab) / ms, 0), 1), weich = (t, ab, ms) => { const u = lauf(t, ab, ms); return u * u * (3 - 2 * u); }, von = (a, b, u) => a + (b - a) * u, blass = (op, ...teile) => gruppe({ opacity: op }, ...teile);
-  const male = (svg, f, t = 1e9) => { svg.replaceChildren(); f(e => e && svg.append(e), t); };
-  // Die Mitte liegt bei x = 195. Er rät 128, 254 und 172, jedes Mal daneben. Nie zu sehen: die richtige Mitte, ein Zirkel.
-  const W = (bock, kipp = 0) => ({ l: 55, r: 335, y: 216, h: 56, bock, kipp }), RATEN = [128, 254, 172];
-  const wiese = () => boden(200, "#cdeafc", "#8cc36c");
-  const kinder = (b, w, o1 = {}, o2 = {}) => { const A = wipport(w, w.l + 24), C = wipport(w, w.r - 24); b(wippkind({ x: A[0], y: A[1], dreh: A[2], nr: 1, spiegel: true, blick: [-.8, 0], ...o1 })); b(wippkind({ x: C[0], y: C[1], dreh: C[2], nr: 3, blick: [-.8, 0], ...o2 })); };
-  const kreuze = (w, n) => gruppe({}, ...RATEN.slice(0, n).map(x => { const [a, c, d] = wipport(w, x); return gruppe({ transform: `translate(${a} ${c}) rotate(${d})` }, kreidekreuz(0, 4.5, 6, "#fff", 5), kreidekreuz(0, 4.5, 5.4, "#d6402b", 2.8)); }));
-  const frage = (x, y, m = 1) => gruppe({ transform: `translate(${x} ${y}) scale(${m})` }, kasten(-92, 0, 184, 10, "#c08a4e", { rx: 1.5, stroke: "#5c3f20", "stroke-width": 2 }), wippbock(0, 46, 36), zug("M-92-8v-8H-3v8M3-8v-8H92v8", LILA, 3), schrift2(-47, -30, "gleich lang", 14.5, LILA), schrift2(47, -30, "gleich lang", 14.5, LILA));
-  /* Er schiebt den Bock von a nach c, das Brett ist waagrecht. Danach kippt es. halt: so lange bleibt es still */
-  const versuch = (a, c, n, { ab = 700, halt = 500, fall = 450 } = {}) => (b, t) => {
-    const x = von(a, c, weich(t, 0, ab)), r = c < 195 ? 1 : -1, k = lauf(t, ab + halt, fall) ** 2 * r, w = W(x, k), los = t > ab, unten = Math.abs(k) === 1; b(wiese());
-    b(professor({ x: x + (c > 195 ? -44 : 44), y: 214, gr: 142, gesicht: unten ? "erschrocken" : los ? "stolz" : "peilt", spiegel: c > 195, ...(los ? {} : { greift: [x + (c > 195 ? -6 : 6), 178], greift2: [x + (c > 195 ? -66 : 66), 158] }) })); b(wippbock(x, 216, 56)); b(wippbrett(w)); if (los) b(kreuze(w, n));
-    const oben = { mund: unten ? "offen" : "froh", beine: unten ? 8 * Math.sin(t / 60) : 0, hoch: unten }, tief = { mund: unten ? "ernst" : "froh" }; kinder(b, w, r > 0 ? oben : tief, r > 0 ? tief : oben); if (!los) b(el("circle", { cx: x + (c > 195 ? -66 : 66), cy: 157, r: 5.5, fill: "#f2c6a0", stroke: RAND, "stroke-width": 1.4 })); if (unten) { const X = r > 0 ? 344 : 46; b(striche("#24221f", 2.5, `M${X} 206l${8 * r}-8M${X + 2 * r} 214h${11 * r}`)); }
-  };
-  const BILDER = [
-    [3300, (b, t) => { // 1 Die Kinder wollen wippen. Wo muss der Bock hin?
-      const da = lauf(t, 600, 300); b(wiese()); b(kasten(150, 232, 224, 10, "#c08a4e", { rx: 1.5, stroke: "#5c3f20", "stroke-width": 2 })); b(kind({ x: 262, y: 226, gr: 84, nr: 1, blick: [-.8, -.2] })); b(kind({ x: 330, y: 226, gr: 84, nr: 3, blick: [-.8, -.2] })); b(professor({ x: 62, y: 248, gr: 150, spiegel: true, gesicht: da ? "augenhoch" : "freundlich", greift: [108, 200] })); b(wippbock(112, 240, 48)); if (da) b(blass(da, denkblase({ x: 126, y: 0, b: 256, h: 122, kopf: [92, 108] }, frage(254, 60, 1.06))));
-    }],
-    [2500, versuch(90, RATEN[0], 1, { ab: 1000 })], // 2 Er peilt mit dem Daumen: zu weit links, das Brett kippt nach rechts
-    [2300, versuch(RATEN[0], RATEN[1], 2, { halt: 400 })], // 3 Zu weit rechts, es kippt nach links
-    [3200, versuch(RATEN[1], RATEN[2], 3, { ab: 700, halt: 100, fall: 1700 })], // 4 Fast. Er lässt los, und es kippt ganz langsam doch
-    [2600, (b, t) => { // 5 Das obere Kind rutscht am Brett hinunter, und beide landen auf ihm
-      const w = W(RATEN[2], 1), u = lauf(t, 0, 800) ** 1.6, da = u === 1; b(wiese()); const P = wipport(w, von(w.l + 24, w.r - 56, u)), C = wipport(w, w.r - 24);
-      if (!da) b(professor({ x: 352, y: 232, gr: 120, gesicht: "erschrocken" })); b(wippbock(RATEN[2], 216, 56)); b(wippbrett(w)); b(kreuze(w, 3)); if (!da) { b(wippkind({ x: C[0], y: C[1], dreh: C[2], nr: 3, blick: [-1, 0], mund: "ernst" })); b(wippkind({ x: P[0], y: P[1], dreh: P[2], nr: 1, spiegel: true, blick: [-.8, 0], mund: "offen", hoch: true })); } else haufen(b, t);
-    }],
-    [600, b => ende(b)]
-  ];
-  const haufen = (b, t) => { const h = 3 * Math.abs(Math.sin(t / 130)); b(professor({ x: 330, y: 250, gr: 120, haltung: "sitzt", gesicht: "verlegen" })); b(wippkind({ x: 296, y: 226 - h, gr: 76, nr: 1, hoch: true, mund: "offen", blick: [0, -.4] })); b(wippkind({ x: 356, y: 222 - h, gr: 76, nr: 3, hoch: true, spiegel: true, mund: "offen", blick: [0, -.4] })); };
-  /* 6 Drei Kreuze auf dem Brett, keines in der Mitte */
-  function ende(b) {
-    const w = { l: 25, r: 365, y: 0, h: 0, bock: 0 }, X = x => 25 + (x - 55) / 280 * 340; b(wiese()); b(kasten(25, 96, 340, 24, "#c08a4e", { rx: 3, stroke: "#5c3f20", "stroke-width": 2.6 })); b(gruppe({}, ...RATEN.map(x => gruppe({}, kreidekreuz(X(x), 108, 9.5, "#fff", 8), kreidekreuz(X(x), 108, 9, "#d6402b", 4.6))))); b(schrift2(195, 34, "Wo ist die Mitte?", 27, LILA)); b(zug("M25 84v-14H365v14", LILA, 3.5));
-    b(professor({ x: 195, y: 250, gr: 126, gesicht: "ratlos" })); b(kind({ x: 80, y: 246, gr: 92, nr: 1, blick: [.6, -.8] })); b(kind({ x: 312, y: 246, gr: 92, nr: 3, blick: [-.6, -.8] }));
-  }
-  const TEXT = "Zwei Kinder wollen wippen. Professor Daumen will einen Bock genau unter die Mitte von einem Brett stellen und schätzt sie mit dem Daumen. Beim ersten Mal kippt das Brett nach rechts, beim zweiten Mal nach links. Beim dritten Mal kippt es ganz langsam, aber es kippt. Das obere Kind rutscht hinunter, und beide Kinder landen auf ihm. Auf dem Brett sind drei Kreuze, keines ist genau in der Mitte.";
-  async function szene(ziel, blase, fertig = () => {}) {
-    const nr = ++filmLauf, alt = () => nr !== filmLauf; blase.hidden = true; ziel.innerHTML = `<svg class="hell" viewBox="0 0 390 260" role="img" aria-label="${TEXT}"></svg>`;
-    const svg = ziel.firstChild; if (ruhig) { male(svg, ende); return fertig(); }
-    for (const [ms, f] of BILDER) { await new Promise(g => { let t = 0, vor = null; male(svg, f, 0); requestAnimationFrame(function s(jetzt) { if (alt()) return g(); if (vor !== null) t += Math.min(jetzt - vor, 100); vor = jetzt; male(svg, f, Math.min(t, ms)); t < ms ? requestAnimationFrame(s) : g(); }); }); if (alt()) return; }
-    male(svg, ende); fertig();
-  }
-  return { szene, male, ende };
-})();
 let bockFrei = true;
 const bockBild = x => wippe($("d1"), { ...x, bock: +$("bock").value });
 $("bock").oninput = () => { bockFrei = true; bockBild({ frage: true }); if (!$("bock-text").classList.contains("mit-pfeil")) { $("bock-text").className = "antwort"; $("bock-text").textContent = ""; } };
@@ -303,7 +191,7 @@ $("bock-los").onclick = () => {
   requestAnimationFrame(function s(t) { if (bockFrei) return; const u = Math.max(t - t0, 0), k = Math.min(u / 700, 1), e = Math.min(Math.max(u - 700, 0) / 1500, 1); bockBild({ kipp: k * k, eimer: e, nass: Math.min(e * 3, 1) }); u < 2200 ? requestAnimationFrame(s) : fertigB(); });
 };
 bockBild({ frage: true });
-const filmStart = filmBuehne($("wippe-1"), FILM.szene); beimZeigen["wippe-1"] = einmal(filmStart);
+beimZeigen["wippe-1"] = einmal(filmBuehne($("wippe-1"), szeneFilm("konstruieren-1", "Zwei Kinder wollen wippen. Professor Daumen will einen Bock genau unter die Mitte von einem Brett stellen und schätzt sie mit dem Daumen. Beim ersten Mal kippt das Brett nach rechts, beim zweiten Mal nach links. Beim dritten Mal kippt es ganz langsam, aber es kippt. Das obere Kind rutscht das Brett hinunter. Beide Kinder landen jubelnd neben dem Professor im Heu. Auf dem Brett sind drei rote Kreuze, keines ist genau in der Mitte.")));
 
 /* ---------- 2 Gleich weit ---------- */
 bau("a-k1", $("k1"), { kasten: [-5.4, 5.4, -3.7, 3.7], start: [Pt([0, 0], "M", [-1, -.6]), Pt([3, 0], "A", [1, .3], OR), St([0, 0], [3, 0], OR, { dash: "10 9" })], schritte: [
