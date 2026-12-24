@@ -1,0 +1,31 @@
+/* Lektion Einheitskreis und Sinuskurve. Durchgehend: Winkel lila, Sinus und Höhe orange, Kosinus und zur Seite blau. */
+.festhell{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--leise:#625d55}
+.t-h{fill:var(--gut)!important}
+#ueb-gegeben{font-size:1.25rem;line-height:1.5;font-weight:600}
+.story{font-size:1.2rem;line-height:1.4;font-weight:400;display:block;margin-bottom:.6rem}
+.antwort button.weiter{margin-top:.5rem}
+button.vz{min-width:3.2rem;font-size:1.4rem;line-height:1;font-weight:700}
+.auswahl button{font-size:1.2rem}
+.tippfeld{cursor:pointer}.tippfeld:focus{outline:none}.tippfeld:focus-visible path{stroke-width:8}
+.merke.satz{font-size:clamp(1.3rem,6vw,1.75rem)}
+.merke .klein{font-size:1.125rem;font-weight:400}
+.merke.formel{font-size:1.25rem}
+.heft b,.heft b span{font-size:1.3rem}.heft b{white-space:nowrap}
+.auswahl+.hilfe:not([hidden]){display:inline-flex;align-items:center;gap:.4rem;margin-top:.6rem}
+.frei{border-top:2px solid var(--linie);margin-top:1.2rem}.frei summary{font-weight:700}
+/* Erste Seite: Tafel unter dem Bild, das Endbild bleibt frei. Die Knöpfe liegen unten links. */
+#rad-1 .zwischen{position:static;background:#1c1a17}
+/* Das Bild läuft bis zum Boden, die Knöpfe stehen in einem Streifen darunter und verdecken nichts. */
+#rad-1.film .rahmen:not(:has(.zwischen:not([hidden]))){padding-bottom:3.6rem}
+#rad-1.film .ecke{top:auto;bottom:.3rem;right:auto;left:.3rem}
+#rad-1 .blase,#ende .blase{width:100%}
+@media (min-width:52rem){.rahmen:not(.wechsel)>svg:not(.symbol){max-width:34rem;margin:auto}}
+@media (min-width:561px){.rahmen svg text{font-size:28px}}
+/* Der Knopf zum Wiederholen sitzt unten in der Ecke: oben stehen Text oder der laufende Punkt */
+.rahmen:has(#b-viertel-1,#b-viertel-4,#b-zwei-1,#b-zwei-2,#b-kurve-1) .ecke{top:auto!important;bottom:.15rem}
+.rahmen:has(#b-rad-2):has(.ecke){padding-bottom:3.1rem}.rahmen:has(#b-rad-2) .ecke{top:auto!important;bottom:.15rem}
+/* Beim freiwilligen Teil klebt das Riesenrad nicht mehr oben */
+#ende:has(.frei[open]) .rahmen{position:static!important}
+/* Die Spitze der Sprechblase zeigt auf den Professor im Bild darüber */
+#rad-1 .blase.links:before{left:52%}#ende .blase.links:before{left:12%}
+@media (min-width:52rem){#ende .blase.links:before{left:22%}}
