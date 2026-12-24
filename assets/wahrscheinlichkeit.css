@@ -1,9 +1,5 @@
 /* Lektion Wahrscheinlichkeit. Günstig / Gewinn orange, alle blau, gesucht lila, Niete grau. */
-#los-1 .pfeil{right:auto;left:.4rem;top:.4rem;bottom:auto}
-#los-1 .ecke{left:auto;right:.3rem}
-/* Film: Oben stehen Denkblasen, alle Knöpfe kommen nach unten */
-#los-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:auto;bottom:.4rem}
-#los-1.film .ecke{top:auto;bottom:.4rem}
+#los-1 .pfeil:not(.nur-film){right:auto;left:.4rem;top:.4rem;bottom:auto}
 .ohne-prof #los-1 .ecke{position:absolute;padding:0}
 .formel p+p{margin-top:.5rem}
 .grenzen{list-style:none;padding:0;display:grid;gap:.4rem}
