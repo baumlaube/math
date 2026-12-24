@@ -155,72 +155,45 @@ function mass(add, a, b, t, f = TXT, g = 36, seite = 1) {
 /* ---------- Der Turm: 1 cm sind 1,1 Punkte, Boden bei y = 420 ---------- */
 const CM = 1.1, BODEN = 420, TX = 404, TB = 126, OBEN = BODEN - 200 * CM, BR = 8, TURM = BODEN - 3 * 40 * CM - 2 * BR, PG = 1.17; // Bretter sind 8 statt 1,1 Punkte dick, sonst sieht man sie nicht
 const brett = (add, y, dx = 0) => add(rechteck(TX - 6 + dx, y - BR + 1, TB + 12, BR - 1.5, { rx: 1, fill: "#d9a45f", stroke: "#3b2410", "stroke-width": 2 }));
-/* o: kisten, bretter, kopf: das Maß am Baumhaus zeigen, innen: Schrift auf den Kisten, leiter */
-function wald(add, { kisten = 3, bretter = 2, masse = false, innen = "40 cm", leiter = true } = {}) {
-  add(rechteck(0, 0, 720, 460, { fill: "#cdeafc" })); add(rechteck(0, BODEN, 720, 40, { fill: "#8cc36c" }));
-  add(el("path", { d: "M88 420Q104 300 98 60H146Q140 300 160 420Z", fill: "#7a4b2a" }));
-  for (const [x, y, r] of [[60, 44, 58], [122, 20, 70], [190, 46, 54]]) add(el("circle", { cx: x, cy: y, r, fill: "#2f7d46" }));
-  add(el("path", { d: `M140 ${OBEN + 70}L196 ${OBEN + 8}M106 ${OBEN + 92}L40 ${OBEN + 8}`, stroke: "#6b4720", "stroke-width": 9 }));
-  add(rechteck(14, OBEN, 380, 13, { fill: "#b98547", stroke: "#6b4720", "stroke-width": 3 }));
-  for (const x of [22, 70, 180, 228]) add(linie([x, OBEN - 2], [x, OBEN - 44], { stroke: "#6b4720", "stroke-width": 6 })); add(linie([18, OBEN - 44], [86, OBEN - 44], { stroke: "#6b4720", "stroke-width": 6 })); add(linie([160, OBEN - 44], [232, OBEN - 44], { stroke: "#6b4720", "stroke-width": 6 }));
-  const oben = BODEN - kisten * 40 * CM - bretter * BR;
-  if (leiter) { const p = [TX + TB + 8, oben + 30], q = [TX + TB + 70, BODEN]; for (const d of [0, 20]) add(linie([p[0] + d, p[1]], [q[0] + d, q[1]], { stroke: "#a8743c", "stroke-width": 6 })); for (let i = 1; i < 7; i++) { const u = i / 7, x = p[0] + (q[0] - p[0]) * u, y = p[1] + (q[1] - p[1]) * u; add(linie([x, y], [x + 20, y], { stroke: "#a8743c", "stroke-width": 5 })); } }
+/* Bild mit Luft nach oben: Mauer und Professor sind höher als 420 Punkte */
+const hochbild = svg => { const add = leeren(svg, 520); svg.setAttribute("viewBox", "0 -60 720 520"); return add; };
+const ZIEL = "#8a1660", MO = BODEN - 350 * CM, MB = 190, GROSS = 1.6; // Mauer 350 cm hoch. Mit 1,6 liegen seine Augen 165 cm über den Füßen
+/* Mauer, dahinter der Zirkus, davor der Turm. innen: Schrift auf den Kisten. Die lila Linie zeigt, wie hoch der Turm sein soll */
+function zirkus(add, { kisten = 3, bretter = 2, innen = "40 cm", hinten = () => {} } = {}) {
+  add(rechteck(0, -60, 720, 520, { fill: "#cdeafc" })); add(rechteck(0, BODEN, 720, 40, { fill: "#8cc36c" }));
+  add(el("path", { d: `M-40 ${MO}L70 -44L180 ${MO}Z`, fill: "#d8463a", stroke: "#7d1f18", "stroke-width": 3 })); for (const x of [-12, 44, 100]) add(el("path", { d: `M70 -44L${x} ${MO}h36Z`, fill: "#fff6e4" }));
+  hinten();
+  add(rechteck(-4, MO, MB + 4, BODEN - MO, { fill: "#c4795a", stroke: "#6b3422", "stroke-width": 3 }));
+  for (let i = 1; MO + i * 24 < BODEN + 1; i++) { add(linie([0, MO + i * 24], [MB, MO + i * 24], { stroke: "#96523a", "stroke-width": 2 })); for (let x = i % 2 ? 22 : 50; x < MB; x += 56) add(linie([x, MO + i * 24 - 24], [x, MO + i * 24], { stroke: "#96523a", "stroke-width": 2 })); }
+  add(rechteck(-4, MO - 10, MB + 12, 12, { fill: "#e0cdb4", stroke: "#6b3422", "stroke-width": 3 }));
+  add(linie([MB + 6, OBEN], [TX + TB + 26, OBEN], { stroke: ZIEL, "stroke-width": 4, "stroke-dasharray": "10 8" })); mass(add, [218, OBEN], [218, BODEN], "200 cm", ZIEL, 36);
   for (let i = 0; i < kisten; i++) kiste(add, TX, BODEN - i * 40 * CM, { b: TB, h: 40 * CM - 1, innen, px: 31 });
   for (let i = 0; i < bretter; i++) brett(add, BODEN - kisten * 40 * CM - i * BR, i ? 4 : -4);
-  if (masse) { mass(add, [214, OBEN], [214, BODEN], "200 cm", TXT, 36); }
-  return oben;
 }
-/* Torte: Ursprung unten in der Mitte vom Teller */
-function torte(add, x, y, w = 0, k = 1) {
-  const g = el("g", { transform: `translate(${x} ${y}) rotate(${w}) scale(${k})` }), r = (a, b, c, h, f) => g.append(rechteck(a, b, c, h, { rx: 4, fill: f, stroke: "#6b2c3d", "stroke-width": 2.5 }));
-  g.append(el("ellipse", { cx: 0, cy: -2, rx: 36, ry: 5, fill: "#fff", stroke: "#625d55", "stroke-width": 2.5 })); r(-28, -30, 56, 26, "#f7c6d3"); r(-22, -54, 44, 24, "#fff4dc"); r(-15, -76, 30, 22, "#f7c6d3"); g.append(el("circle", { cx: 0, cy: -81, r: 6, fill: "#c22a22", stroke: "#6b1d1d", "stroke-width": 2 })); return add(g);
-}
+const popcorn = (add, x, y) => { for (const [a, b] of [[-14, -46], [0, -54], [14, -46], [-7, -42], [8, -41]]) add(el("circle", { cx: x + a, cy: y + b, r: 10, fill: "#fff3c4", stroke: "#b5852a", "stroke-width": 2 })); add(el("path", { d: `M${x - 23} ${y - 40}h46l-8 42h-30Z`, fill: "#fff", stroke: "#7d1f18", "stroke-width": 3 })); for (const a of [-14, 5]) add(el("path", { d: `M${x + a} ${y - 40}h9l${a < 0 ? 2 : -2} 42h-7Z`, fill: "#d8463a" })); };
 function prof(add, x, y, h = "steht", { w = 0, k = PG, blick = 1 } = {}) { const g = el("g", { transform: `translate(${x} ${y}) rotate(${w}) scale(${k * blick} ${k})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(h); return add(g); }
-const TRAEGT = { arm: [52, 118, 1], arm2: [66, 112, 1], vorn: true }, mitTorte = (add, x, y, s) => { prof(add, x, y, ["steht", { ...TRAEGT, ...(s === undefined ? {} : { schritt: s }) }]); torte(add, x - 58, y - 88 * PG, 0, 1); };
-/* Endbild: Er steht vor der Kante, die Torte sitzt auf dem Kopf */
-function gestossen(add, w = 0) { prof(add, 407, TURM, ["steht", { arm: [40, 70], arm2: [-20, -4], gesicht: "verlegen" }], { w }); torte(add, 409 + 2 * w, TURM - 137 * PG, -7 + 3 * w, .92); add(el("path", { d: `M${383 + w} ${TURM - 134 * PG}q8 22 14 2q6 34 13 4q7 20 13 -2`, fill: "#fff4dc", stroke: "#6b2c3d", "stroke-width": 2 })); }
 const bretterText = add => { const x = TX + TB + 32; text(add, x, TURM - 32, "2 Bretter,", 30, "#24221f", "start"); text(add, x, TURM + 2, "je 1 cm", 30, "#24221f", "start"); add(el("path", { d: `M${x - 5} ${TURM + 5}H${TX + TB + 13}m9 -7l-9 7l9 7`, fill: "none", stroke: "#24221f", "stroke-width": 3 })); };
-const turmEnde = add => { wald(add, { masse: true }); gestossen(add); bretterText(add); };
-/* Denkblase: 3 Kisten und 2 Bretter. Wie hoch wird der Turm? */
-const TURM_BLASE = { x: 424, y: -166, b: 290, h: 254, kopf: [458, 146] };
-const wieHoch = g => {
-  for (const i of [0, 1, 2]) { g.append(rechteck(474, 6 - i * 46, 116, 44, { rx: 3, fill: "#f3d9a8", stroke: "#3b2410", "stroke-width": 5 })); denkText(g, 532, 29 - i * 46, "40", 34); }
-  for (const i of [0, 1]) g.append(rechteck(466, -98 - i * 12, 132, 10, { fill: "#d9a45f", stroke: "#3b2410", "stroke-width": 3 }));
-  g.append(el("path", { d: "M618 -110V50M608 -110H628M608 50H628", stroke: "#24221f", "stroke-width": 5 })); denkText(g, 658, -30, "?", 92, DENKFRAGE); };
-const allesKisten = g => { denkText(g, 569, -76, "3 + 2 = 5", 48); denkText(g, 569, 0, "5 · 40", 58, "#b84a00"); }; // sein Denkfehler: zählt Bretter wie Kisten
-async function szeneTurm(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = '<svg class="hell" role="img" aria-label="Neben einem Baumhaus in 200 cm Höhe stehen 3 Kisten übereinander, jede 40 cm hoch. Professor Daumen denkt an einen Turm aus 3 Kisten und 2 Brettern mit einem Fragezeichen: Wie hoch wird er? Dann denkt er: 3 plus 2 gleich 5, und 5 mal 40. Er legt 2 dünne Bretter auf die Kisten. Er steigt mit einer hohen Torte auf den Turm und geht los. Der Turm ist viel niedriger als das Baumhaus. Er stößt gegen die Kante, und die Torte landet auf seinem Kopf. In der Denkblase steht wieder die Frage."></svg>';
-  const svg = ziel.firstChild, bild = f => { f(leeren(svg, 460)); denkRaum(svg, 176, "#cdeafc"); }, zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); if (alt()) return g(); bild(add => f(add, u)); u < 1 ? requestAnimationFrame(s) : g(); })(t0); });
-  const schluss = "„Der Baum ist gewachsen!“";
-  if (ruhig) { bild(turmEnde); denkBlase(svg, TURM_BLASE, wieHoch); sag(schluss); return fertig(); }
-  const zeigArm = u => ["steht", { arm: [14 + 90 * Math.sin(u * Math.PI), 2 + 120 * Math.sin(u * Math.PI)] }];
-  bild(add => { wald(add, { bretter: 0, masse: true, leiter: false }); prof(add, 655, BODEN, ["steht", { arm: [40, 150] }]); for (const i of [0, 1]) brett(add, BODEN - i * BR, 128); }); await warte(700); if (alt()) return;
-  await denkAblauf(svg, alt, { ...TURM_BLASE, kopf: [646, 224] }, wieHoch, allesKisten); if (alt()) return;
-  sag("„5 mal 40 cm sind 200 cm. Das passt.“");
-  for (const n of [0, 1]) { await zeit(700, (add, u) => { wald(add, { bretter: n, masse: true, leiter: false }); if (!n) brett(add, BODEN, 128); prof(add, 655, BODEN, zeigArm(u)); const e = brett(add, 0), v = u * u * (3 - 2 * u); e.setAttribute("transform", `translate(${128 * (1 - v)} ${BODEN - (1 - n) * BR * (1 - v) - (3 * 40 * CM + n * BR) * v - 60 * Math.sin(v * Math.PI)})`); }); if (alt()) return; }
-  bild(add => { wald(add, { masse: true, leiter: false }); prof(add, 655, BODEN, "stolz"); }); await warte(500); if (alt()) return; blase.hidden = true;
-  const auf = [[655, BODEN], [610, BODEN], [540, TURM + 6], [512, TURM]];
-  await zeit(1300, (add, u) => { wald(add, { masse: true }); const i = u < .25 ? 0 : u < .85 ? 1 : 2, v = i === 0 ? u / .25 : i === 1 ? (u - .25) / .6 : (u - .85) / .15; const [x, y] = misch(auf[i], auf[i + 1], v); mitTorte(add, x, y, u * 22); }); if (alt()) return;
-  await zeit(800, (add, u) => { wald(add, { masse: true }); mitTorte(add, 512 - 105 * u, TURM, u * 12); }); if (alt()) return;
-  await zeit(650, (add, u) => { wald(add, { masse: true }); prof(add, 407, TURM, ["steht", { arm: [60 + 30 * u, 118], arm2: [-60, -100], gesicht: "erschrocken" }], { w: -9 * Math.sin(u * Math.PI) }); const v = u; torte(add, 349 + 60 * v, TURM - 88 * PG - 49 * PG * v - 26 * Math.sin(v * Math.PI), 353 * v, 1 - .08 * v); }); if (alt()) return;
-  await zeit(350, (add, u) => { wald(add, { masse: true }); gestossen(add, 5 * Math.sin(u * 9) * (1 - u)); }); if (alt()) return;
-  bild(turmEnde); sag(schluss); await denkBlende(denkBlase(svg, TURM_BLASE, wieHoch), 0, 1); await warte(1300); if (!alt()) fertig();
+/* Einstieg als 3D-Film. Drehbuch: entwurf/drehbuecher/terme.md, Szene: entwurf/3d. Lässt er sich nicht abspielen, zeigt szeneFilm das Schlussbild */
+const FILMTEXT = "Eine hohe Mauer aus Ziegeln, dahinter die Spitze von einem Zirkuszelt. Professor Daumen denkt an einen Turm: Er soll 200 cm hoch sein, dann kann er in den Zirkus schauen. Er stapelt 3 Kisten, jede 40 cm hoch, und legt 2 dünne Bretter darauf. Er rechnet: 3 plus 2 gleich 5, und 5 mal 40 gleich 200. Oben auf dem Turm sieht er nur die Mauer. Ein Elefant schaut herüber und holt sich mit dem Rüssel das Popcorn. Dann sieht man zwei Karten. Links: 3 Kisten und 2 Bretter. Rechts: 5 Kisten, 200 cm, der Turm ist viel höher. Das ist durchgestrichen, denn ein Brett ist viel dünner als eine Kiste. Zuletzt steht der Professor neben dem Turm. Wie hoch ist der Turm wirklich?";
+/* Der Elefant hinter der Mauer: Kopf und Ohren, der Rüssel hält die Tüte */
+function elefant(add) {
+  const u = { stroke: "#4c5566", "stroke-width": 3 }; for (const x of [28, 146]) add(el("ellipse", { cx: x, cy: 0, rx: 34, ry: 38, fill: "#7f8b9f", ...u }));
+  add(el("path", { d: `M38 ${MO}C32 -62 142 -62 136 ${MO}Z`, fill: "#98a3b5", ...u })); for (const x of [68, 106]) add(el("path", { d: `M${x - 9} 4q9 -13 18 0`, fill: "none", stroke: "#24221f", "stroke-width": 5, "stroke-linecap": "round" }));
 }
+const ruessel = add => { const d = `M100 ${MO - 12}C140 ${MO + 4} 188 20 206 -16`; for (const [f, b] of [["#4c5566", 33], ["#98a3b5", 27]]) add(el("path", { d, fill: "none", stroke: f, "stroke-width": b, "stroke-linecap": "round" })); add(el("path", { d, fill: "none", stroke: "#76829a", "stroke-width": 27, "stroke-dasharray": "3 13" })); };
 function szeneEndeTurm() {
-  const svg = $("szene-ende").appendChild(el("svg", { class: "hell", role: "img", "aria-label": "Jetzt stehen 5 Kisten übereinander, der Turm ist so hoch wie das Baumhaus. Professor Daumen steht stolz im Baumhaus. Unten auf der Wiese steht noch die neue Torte, eine Ente frisst davon." })), add = leeren(svg, 460);
-  wald(add, { kisten: 5, bretter: 0, masse: true }); prof(add, 318, OBEN, "stolz"); torte(add, 650, BODEN + 8, 0, .9);
-  const e = el("g", { transform: "translate(690 424) scale(1.3)" }); e.innerHTML = '<ellipse cx="0" cy="-8" rx="15" ry="9" fill="#f7c600"/><circle cx="-11" cy="-19" r="8" fill="#f7c600"/><path d="M-18-20l-9 2l9 4z" fill="#e8730c"/><circle cx="-13" cy="-21" r="1.6"/><path d="M-3 0v5M4 0v5" stroke="#e8730c" stroke-width="2.5"/>'; add(e);
-  $("blase-ende").textContent = "Professor Daumen: „5 Kisten, 200 cm. Jetzt passt es. Nur der Kuchen steht noch unten.“"; $("blase-ende").hidden = false;
+  const svg = $("szene-ende").appendChild(el("svg", { class: "hell", role: "img" })), add = hochbild(svg);
+  svg.setAttribute("aria-label", "Jetzt stehen 5 Kisten übereinander, der Turm ist 200 cm hoch. Professor Daumen steht stolz darauf und schaut über die Mauer. Dahinter schaut der Elefant herüber. Er hält die Popcorntüte im Rüssel.");
+  zirkus(add, { kisten: 5, bretter: 0, hinten: () => elefant(add) }); ruessel(add); popcorn(add, 214, 6); prof(add, 462, OBEN, "stolz", { k: GROSS });
+  $("blase-ende").textContent = "Professor Daumen: „5 Kisten, 200 cm. Jetzt sehe ich alles. Nur das Popcorn ist weg.“"; $("blase-ende").hidden = false;
 }
 
 /* ---------- 1 Der Turm ---------- */
-offen("b-turm-1", "Links ein Baumhaus in 200 cm Höhe. Daneben ein Turm aus 3 Kisten, jede 40 cm hoch, und 2 Brettern, jedes 1 cm dick. Der Professor steht darauf und stößt mit dem Bauch gegen die Kante. Die Torte sitzt auf seinem Kopf.", () => turmEnde(leeren($("b-turm-1"), 460)));
-folge($("a-turm-1"), [{ art: "wahl", frage: "Warum ist der Turm zu niedrig?", antworten: [
-  ["5 · 40 ist nicht 200.", false, "Doch, 5 · 40 = 200 stimmt. Schau, was er mit 40 cm malgenommen hat."],
-  ["Er hat die Bretter so gerechnet, als wären sie Kisten.", true, "Mit 5 · 40 cm rechnet er jedes Brett so hoch wie eine Kiste. Ein Brett ist aber nur 1 cm dick. Richtig ist 3 · 40 cm + 2 · 1 cm. Wie hoch das ist, rechnest du am Ende aus."],
-  ["Die Kisten sind verschieden hoch.", false, "Alle 3 Kisten sind 40 cm hoch. Das steht auch im Bild."]] }]);
-beimZeigen["turm-1"] = einmal(filmBuehne($("turm-1"), szeneTurm));
+offen("b-turm-1", "Links eine hohe Mauer, dahinter ein Zirkuszelt. Daneben ein Turm aus 3 Kisten, jede 40 cm hoch, und 2 Brettern, jedes 1 cm dick. Eine gestrichelte Linie zeigt, wie hoch der Turm sein sollte: 200 cm. Der Turm ist viel niedriger. Der Professor steht darauf und sieht nur die Mauer.", () => { const add = hochbild($("b-turm-1")); zirkus(add); prof(add, 462, TURM, ["steht", { gesicht: "verlegen" }], { k: GROSS }); bretterText(add); });
+folge($("a-turm-1"), [{ art: "zahl", frage: "Er hat 5 · 40 cm gerechnet. Wie viel cm hat er dabei für ein Brett genommen?", einheit: "cm", wert: 40, ok: "Er hat jedes Brett mit 40 cm gerechnet, so hoch wie eine Kiste. Das ist falsch: Ein Brett ist nur 1 cm dick.",
+  fehler: [F(1, "1 cm ist ein Brett wirklich dick. Gefragt ist, womit er gerechnet hat."), F(2, "2 cm sind beide Bretter wirklich dick. Gefragt ist, womit er gerechnet hat."), F(80, "80 cm hat er für beide Bretter zusammen genommen. Gefragt ist ein Brett."), F(200, "200 cm ist sein ganzes Ergebnis. Gefragt ist ein Brett."), F(5, "5 sind für ihn alle Teile: 3 Kisten und 2 Bretter. Wie viel cm nimmt er für jedes Teil?")],
+  sonst: "Er zählt 5 Teile: 3 Kisten und 2 Bretter. Womit nimmt er jedes Teil mal?", hilfen: ["Er zählt die 2 Bretter mit: 3 + 2 = 5 Teile.", "Jedes Teil nimmt er mit 40 cm, auch jedes Brett."] }]);
+beimZeigen["turm-1"] = einmal(filmBuehne($("turm-1"), szeneFilm("terme-1", FILMTEXT)));
 
 /* ---------- 2 Wozu x? ---------- */
 const preisBild = (p, s) => { const add = leeren($("b-preis"), 230); zettel(add, [["3 Pizzen", `je ${p} €`], ["Lieferung", "2 €"]], s, 230); };
@@ -477,12 +450,12 @@ folge($("a-erwisch-2"), [{ art: "term", frage: "Fass 8x + 5 − 3x − 2 richtig
 
 /* Der Turm vom Anfang. Stand 0: Term gesucht, 1: Höhe gesucht, 2: Lücke gesucht, 3: fertig */
 let turm = 0;
-const turmBild = () => { const add = leeren($("b-turm-2"), 460), n = turm; wald(add, { masse: true, innen: n ? "40 cm" : "x", leiter: false }); const o = TURM; mass(add, [TX + TB + 34, o], [TX + TB + 34, BODEN], n === 0 ? "?" : n === 1 ? "? cm" : "122 cm", "#8a1660", 38); if (n < 2) text(add, TX + TB / 2 + 24, o - 24, "2 Bretter, je 1 cm", 32, "#24221f"); if (n >= 2) { add(linie([TX - 12, OBEN], [TX + TB + 20, OBEN], { stroke: "#24221f", "stroke-width": 3, "stroke-dasharray": "8 7" })); mass(add, [TX + TB / 2, OBEN], [TX + TB / 2, o - 4], n === 2 ? "?" : "78 cm", "#b84a00", 38); } };
-offen("b-turm-2", "Der Turm aus 3 Kisten und 2 Brettern neben dem Baumhaus. Das Baumhaus ist 200 cm hoch.", turmBild);
+const turmBild = () => { const add = hochbild($("b-turm-2")), n = turm; zirkus(add, { innen: n ? "40 cm" : "x" }); const o = TURM; mass(add, [TX + TB + 34, o], [TX + TB + 34, BODEN], n === 0 ? "?" : n === 1 ? "? cm" : "122 cm", "#8a1660", 38); if (n < 2) text(add, TX + TB / 2 + 24, o - 24, "2 Bretter, je 1 cm", 32, "#24221f"); if (n >= 2) { mass(add, [TX + TB / 2, OBEN], [TX + TB / 2, o - 4], n === 2 ? "?" : "78 cm", "#b84a00", 38); } };
+offen("b-turm-2", "Der Turm aus 3 Kisten und 2 Brettern neben der Mauer. Eine gestrichelte Linie zeigt, wie hoch er sein sollte: 200 cm.", turmBild);
 folge($("a-turm-2"), [
   { art: "term", frage: "Tu so, als wäre die Kistenhöhe unbekannt: x cm. Wie hoch ist dann der ganze Turm in cm? Schreib einen Term.", soll: "3x+2", ok: "3 Kisten sind 3x, dazu 2 cm für die Bretter: 3x + 2. 3x + 2 ist nicht 5x: Kisten und Bretter darf man nicht zusammenzählen, so wie der Professor.", dann: () => { turm = 1; turmBild(); }, fehler: [["5x", "Das ist der Fehler vom Professor. 5x wären 5 Kisten. Ein Brett ist aber keine Kiste, sondern 1 cm dick."], ["3x", "Die 2 Bretter liegen noch obenauf."], ["3x+1", "Es sind 2 Bretter, jedes 1 cm dick."], ["x+2", "Es stehen 3 Kisten übereinander."], ["2x+3", "Es sind 3 Kisten und 2 Bretter, nicht umgekehrt."], ["x+5", "3 Kisten übereinander sind 3 mal x."], ["122", "122 cm stimmt, wenn eine Kiste 40 cm hoch ist. Hier suchst du zuerst den Term mit x."]], sonst: "Wie hoch sind 3 Kisten mit je x cm? Wie viel cm kommen für die Bretter dazu?", hilfen: ["3 Kisten mit je x cm: 3x.", "2 Bretter mit je 1 cm: 2 cm.", "3x + 2."] },
-  { art: "zahl", frage: "Jetzt mit der echten Höhe: Jede Kiste ist 40 cm hoch. Wie hoch ist der Turm wirklich?", einheit: "cm", wert: 122, ok: "3 · 40 + 2 = 122. Der Professor dachte, es sind 200 cm.", dann: () => { turm = 2; turmBild(); }, fehler: [F(200, "200 cm hat der Professor ausgerechnet: 5 · 40. Es sind aber nur 3 Kisten."), F(120, "120 cm sind die Kisten. Die 2 Bretter fehlen noch."), F(342, "3x heißt 3 · x, also 3 · 40."), F(45, "3x heißt 3 mal x, nicht 3 plus x."), F(126, "Punkt vor Strich: erst 3 · 40, dann + 2."), F(121, "Es sind 2 Bretter, jedes 1 cm dick."), F(78, "78 cm fehlen bis zum Baumhaus. Gefragt ist zuerst die Höhe vom Turm.")], sonst: "Setz 40 für x in 3x + 2 ein.", hilfen: ["Setz 40 für x ein: 3 · 40 + 2.", "3 · 40 = 120.", "120 + 2 = 122."] },
-  { art: "zahl", frage: "Das Baumhaus ist 200 cm hoch. Wie viel cm war der Turm zu niedrig?", einheit: "cm", wert: 78, ok: "200 − 122 = 78. So viel zu tief stand der Professor. Darum ist er gegen die Kante gelaufen.", dann: () => { turm = 3; turmBild(); }, fehler: [F(80, "Fast. Die 2 cm von den Brettern zählen auch zum Turm: 200 − 122."), F(82, "Prüf den Zehner: 200 − 122."), F(88, "Prüf den Zehner: 200 − 122."), F(322, "Zu niedrig heißt: Es fehlt etwas. Zieh ab."), F(122, "122 cm ist der Turm hoch. Wie viel fehlt bis 200 cm?")], sonst: "Wie viel fehlt von 122 cm bis 200 cm?", hilfen: ["Gesucht ist der Abstand von 122 bis 200.", "200 − 122 = 78."] }]);
+  { art: "zahl", frage: "Jetzt mit der echten Höhe: Jede Kiste ist 40 cm hoch. Wie hoch ist der Turm wirklich?", einheit: "cm", wert: 122, ok: "3 · 40 + 2 = 122. Der Professor dachte, es sind 200 cm.", dann: () => { turm = 2; turmBild(); }, fehler: [F(200, "200 cm hat der Professor ausgerechnet: 5 · 40. Es sind aber nur 3 Kisten."), F(120, "120 cm sind die Kisten. Die 2 Bretter fehlen noch."), F(342, "3x heißt 3 · x, also 3 · 40."), F(45, "3x heißt 3 mal x, nicht 3 plus x."), F(126, "Punkt vor Strich: erst 3 · 40, dann + 2."), F(121, "Es sind 2 Bretter, jedes 1 cm dick."), F(78, "78 cm fehlen bis 200 cm. Gefragt ist zuerst die Höhe vom Turm.")], sonst: "Setz 40 für x in 3x + 2 ein.", hilfen: ["Setz 40 für x ein: 3 · 40 + 2.", "3 · 40 = 120.", "120 + 2 = 122."] },
+  { art: "zahl", frage: "Der Turm sollte 200 cm hoch sein. Wie viel cm war er zu niedrig?", einheit: "cm", wert: 78, ok: "200 − 122 = 78. So viel zu tief stand der Professor. Darum hat er nur Steine gesehen.", dann: () => { turm = 3; turmBild(); }, fehler: [F(80, "Fast. Die 2 cm von den Brettern zählen auch zum Turm: 200 − 122."), F(82, "Prüf den Zehner: 200 − 122."), F(88, "Prüf den Zehner: 200 − 122."), F(322, "Zu niedrig heißt: Es fehlt etwas. Zieh ab."), F(122, "122 cm ist der Turm hoch. Wie viel fehlt bis 200 cm?")], sonst: "Wie viel fehlt von 122 cm bis 200 cm?", hilfen: ["Gesucht ist der Abstand von 122 bis 200.", "200 − 122 = 78."] }]);
 szeneEndeTurm();
 
 /* Terme brechen nicht mitten in der Zeile um, nur vor dem Gleichheitszeichen */
