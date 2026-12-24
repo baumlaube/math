@@ -103,51 +103,117 @@ $("kaese").oninput = () => {
 };
 $("kaese").oninput();
 
-/* Die Küche. zahlen = Anzeige am Automaten, fall = Käse fällt (Zeit in ms), haufen = 0 bis 1 auf der Pizza, flut = 0 bis 1 im ganzen Raum */
 const spricht = (blase, t) => { blase.innerHTML = `<small>Professor Daumen:</small> ${t}`; blase.hidden = false; };
-function kueche(svg, { zahlen = "?", fall = null, haufen = 0, flut = 0, px = 600, arm = 0, kipp = 0 }) {
-  const add = leer(svg, 440), X = 150;
-  add(rechteck(0, 0, 720, 440, { fill: "#fbe9d2" })); add(rechteck(0, 380, 720, 60, { fill: "#c99b6a" }));
-  // Tisch und Pizza, das Stück liegt vorne
-  for (const x of [40, 246]) add(rechteck(x, 336, 14, 80, { fill: "#8a5a34" })); add(vieleck([[34, 226], [266, 226], [296, 330], [4, 330]], { fill: "#bd8450" })); add(rechteck(4, 328, 292, 14, { rx: 4, fill: "#a87142" }));
-  add(el("ellipse", { cx: X, cy: 276, rx: 124, ry: 46, fill: "#d99b4e" })); add(el("ellipse", { cx: X, cy: 275, rx: 110, ry: 40, fill: "#d9573a" }));
-  const stueck = Array.from({ length: 13 }, (_, i) => { const w = (60 + i * 5) * GRAD; return [X + 122 * Math.cos(w), 276 + 45 * Math.sin(w)]; });
-  const umrandet = fill => add(vieleck([[X, 276], ...stueck], { fill, stroke: "#24221f", "stroke-width": 4, "stroke-dasharray": "9 6" })); umrandet(haufen ? "#ffd257" : "#f08a6e");
-  // Automat mit Rutsche
-  add(vieleck([[330, 66], [330, 122], [176, 158], [124, 158], [124, 128]], { fill: "#9aa5b1", stroke: "#5d6470", "stroke-width": 3 }));
-  add(rechteck(322, 26, 176, 362, { rx: 14, fill: "#c3ccd6", stroke: "#5d6470", "stroke-width": 4 }));
-  const s = (p, t, px2, f) => { const e = add(schrift(p, t)); e.style.cssText = `font-size:${px2}px;fill:${f};stroke:none`; };
-  s([410, 58], "KÄSE", 34, "#24221f"); add(rechteck(336, 84, 148, 74, { rx: 8, fill: "#1f2a24" })); s([410, 106], zahlen, 32, "#8ef0a0"); s([410, 141], "cm²", 26, "#8ef0a0");
-  for (let i = 0; i < 9; i++) add(rechteck(366 + i % 3 * 32, 176 + Math.floor(i / 3) * 30, 24, 22, { rx: 4, fill: "#f4f6f8", stroke: "#5d6470", "stroke-width": 2 }));
-  if (fall !== null) for (let i = 0; i < 34; i++) { const u = ((fall / 620 + i * .29) % 1), x = X - 24 + (i * 37) % 50, y = 158 + u * u * 150; add(linie([x, y], [x + 9 * Math.cos(i), y + 9 * Math.sin(i)], { stroke: i % 3 ? "#ffd257" : "#e0a818", "stroke-width": 6 })); }
-  const p = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${px} 418) rotate(${kipp}) scale(1.55)` }); p.innerHTML = profBild(arm ? ["steht", { arm: [104 + arm, 108 + arm] }] : flut === 1 ? ["steht", { arm: [118, 176, 1.3], gesicht: "verlegen" }] : flut ? "erschrickt" : haufen > .6 ? ["steht", { gesicht: "erschrocken" }] : "steht"); add(p);
-  if (haufen || flut) {
-    // Haufen auf der Pizza und Käse im Raum sind zwei Flächen, der Raum steht davor
-    const berg = x => 290 - 95 * haufen * Math.exp(-(((x - X) / (34 + 60 * haufen)) ** 2)), see = x => 442 - flut * (165 + 130 * Math.exp(-(((x - X) / 170) ** 2))) + 5 * Math.sin(x / 17), xs = Array.from({ length: 121 }, (_, i) => i * 6);
-    const decke = (hoch, von, bis, unten) => { add(vieleck([[von, unten], ...xs.filter(x => x >= von && x <= bis).map(x => [x, hoch(x)]), [bis, unten]], { fill: "#ffd257" }));
-      for (let i = 0; i < 520; i++) { const x = (i * 97.3) % 716, y = 120 + (i * 61.7) % 320; if (y > hoch(x) + 6 && y < unten - 3 && x > von + 5 && x < bis - 14) add(linie([x, y], [x + 12 * Math.cos(i * 1.7), y + 12 * Math.sin(i * 1.7)], { stroke: i % 3 ? "#e0a818" : "#fff0b0", "stroke-width": 5 })); } };
-    if (haufen) decke(berg, X - 108, X + 108, 292); if (flut) decke(see, 0, 720, 445);
-    // Pizza und Stück scheinen durch, sonst sieht man nicht mehr, worum es geht
-    add(el("ellipse", { cx: X, cy: 276, rx: 124, ry: 46, fill: "#d9573a", "fill-opacity": .25, stroke: "#9a5f1f", "stroke-width": 5 })); umrandet("#fff3c4");
+/* ---------- Film: Der Käsefaden ----------
+   Drehbuch: entwurf/drehbuecher/kreisteile.md. Gezeichnet in 390 × 314 Punkten, unten bleiben rund 58 für die Knöpfe frei.
+   Pizza mit 30 cm Radius: 2826 cm². 2826 · 60 = 169560 cm² sind rund 17 m², so groß wie der Küchenboden. 471 und „: 360“ kommen nie vor. */
+const kaeseFilm = (() => {
+  const R = "#3b2c21", D = "#24221f", LI = "#8a1660", m0 = 720 / 390, mix = (a, b, u) => a + (b - a) * u;
+  const G = (attr, ...t) => { const g = el("g", attr); g.append(...t); return g; }, F = (d, fill, a = {}) => el("path", { d, fill, ...a }), Z = (d, st = R, w = 2, a = {}) => el("path", { d, fill: "none", stroke: st, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...a });
+  const K = (x, y, b, h, fill, a = {}) => el("rect", { x, y, width: b, height: h, fill, ...a }), C = (cx, cy, r, fill, a = {}) => el("circle", { cx, cy, r, fill, ...a }), T = (x, y, t, gr, f = D, an = "middle") => { const e = el("text", { x, y, "text-anchor": an, "dominant-baseline": "central" }, t); e.style.cssText = `font-size:${gr}px;font-weight:700;fill:${f};stroke:none`; return e; };
+  /* Was sich nicht ändert, wird nur einmal gezeichnet. Das schont langsame Handys */
+  const lager = new Map(), einmalig = (k, f) => { if (!lager.has(k)) lager.set(k, f()); return lager.get(k); };
+  const wolke = ({ x, y, b, h, kopf }, op, ...inhalt) => { const g = G({ opacity: op }); gedankenblase(e => g.append(G({ transform: "scale(.5)" }, e)), { x: 2 * x, y: 2 * y, b: 2 * b, h: 2 * h, kopf: kopf.map(v => 2 * v) }); g.append(...inhalt); return g; };
+  /* Professor: hand, hand2 = Punkte für die vordere und hintere Hand, dreh um die Füße */
+  function prof({ x, y, gr = 150, spiegel = false, haltung = "steht", ge, hand, hand2, dreh = 0, schritt }) {
+    const m = gr / 160, o = { ...PROFFIGUR.HALTUNG[haltung] }; if (ge) { PROFFIGUR.GESICHT.film = PROFFIGUR.GESICHT[ge] || GE[ge]; o.gesicht = "film"; } if (schritt !== undefined) o.schritt = schritt;
+    const arm = (z, sx) => { const r = dreh * Math.PI / 180, p = z[0] - x, q = z[1] - y, dx = (p * Math.cos(r) + q * Math.sin(r)) / m * (spiegel ? -1 : 1) - sx, dy = (q * Math.cos(r) - p * Math.sin(r)) / m + 86, w = Math.atan2(-dx, dy) * 180 / Math.PI, l = Math.hypot(dx, dy) / 44, k = Math.acos(Math.min(1, l)) * 180 / Math.PI, s = sx < 0 ? 1 : -1; return [w - k * s, w + k * s, Math.max(1, l)]; };
+    if (hand) o.arm = arm(hand, -10); if (hand2) o.arm2 = arm(hand2, 12); const g = G({ class: "prof-figur", transform: `translate(${x} ${y}) rotate(${dreh}) scale(${spiegel ? -m : m} ${m})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(o); return g;
   }
-  if (flut === 1) add(schrift([X, 352], "nur dieses Stück"));
-  return add;
-}
+  function kind({ x, y, gr = 104, blick = [0, 0], mund = "ernst", hand, hand2, schritt = 0, vor = -1 }) {
+    const m = gr / 102, p = (z, w) => z ? [(z[0] - x) / m, (z[1] - y) / m] : w, g = G({ transform: `translate(${x} ${y}) scale(${m})`, "stroke-linecap": "round", "stroke-linejoin": "round", stroke: R, "stroke-width": 1.6 });
+    g.append(Z(`M-6-34L${-7 - schritt} 0M6-34L${7 + schritt} 0`, "#2f4870", 9), Z(`M${-7 - schritt}-2h${6 * vor}M${7 + schritt}-2h${6 * vor}`, "#37312e", 7), F("M-14-36Q-14-68 0-70Q14-68 14-36Z", HEMD), C(0, -84, 15, "#f2c6a0"), F("M-15-86Q-14-103 0-102Q14-103 15-86Q0-95-15-86Z", HAAR));
+    for (const q of [-5.6, 5.6]) g.append(C(q, -83, 4.3, "#fff", { "stroke-width": 1 }), C(q + blick[0] * 2.2, -83 + blick[1] * 2.2, 2, "#1d1a19", { stroke: "none" }));
+    g.append(Z({ froh: "M-5-75.5Q0-71 5-75.5", ernst: "M-4-75H5", offen: "M-2-75.5a2.2 2.4 0 1 0 4 0z" }[mund], R, 1.6), Z(`M-11-60L${p(hand, [-24, -42])}M11-60L${p(hand2, [24, -42])}`, "#f2c6a0", 7)); return g;
+  }
+  const HEMD = "#3f8fd2", HAAR = "#8b3a1c", KA = "#ffd257", KR = "#c98f12", E = 252;
+  const GE = (() => { const r = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, g = "#8f8779", a = (x, dx, dy, k = 1) => `<ellipse cx="${x}" cy="-116" rx="${5 * k}" ry="${6 * k}" fill="#fff" stroke="${r}" stroke-width="1.2"/><circle cx="${x + dx}" cy="${-116 + dy}" r="2.1" fill="#1d1a19"/>`;
+    return { denkt: a(-9.8, .4, -3.2) + a(3.8, .4, -3.2) + s("M-13.6-125.6q3-2 6-.8M.6-126.2q4-2.4 7.2.4", g, 2.6) + s("M-6-98H1.6", r, 1.7),
+      nickt: `<path d="M-16-115.6h11.4a5.7 6.4 0 0 1-11.4 0zM-1-115.6h11.4a5.7 6.4 0 0 1-11.4 0z" fill="#fff" stroke="${r}" stroke-width="1.1"/><circle cx="-10.8" cy="-112.8" r="2.1" fill="#1d1a19"/><circle cx="4.2" cy="-112.8" r="2.1" fill="#1d1a19"/>` + s("M-16.6-115.6H-4M-1.6-115.6H11", r, 2.6) + s("M-16.6-122.6q5-3.4 10.4-.8M-.4-123.8q5.6-3.4 11 .8", g, 3) + s("M-8.6-99.4Q-2.6-95.2 4.4-100.4", r, 2),
+      staunt: a(-10.2, -.6, 0, 1.2) + a(4.4, -.6, 0, 1.2) + s("M-16-128q4-3.4 8-1.4M.4-129.4q4-3 8.4 0", g, 2.6) + `<ellipse cx="-2.6" cy="-96.8" rx="2.8" ry="3" fill="#6b1d1d" stroke="${r}" stroke-width="1.1"/>`,
+      hoeflich: a(-10.2, -3.4, .6, 1.25) + a(4.6, -3.4, .6, 1.25) + s("M-17.4-124.6L-8-129M1.6-129.4L11-125", g, 2.8) + s("M-7.4-99Q-3-95.4 1.8-99.2M-8.6-100.2l1.6 1.4M2.8-100.4l-1.4 1.4", r, 1.9) }; })();
+  /* Stück mit 60°, Spitze bei x, y. k: Stauchung */
+  const keilbahn = (x, y, r, k = 1) => { const P = w => `${(x + r * Math.cos(w * Math.PI / 180)).toFixed(1)} ${(y + r * k * Math.sin(w * Math.PI / 180)).toFixed(1)}`; return `M${x} ${y}L${P(60)}A${r} ${r * k} 0 0 1 ${P(120)}Z`; };
+  const strichel = (x, y, r, k, w = 3) => G({}, Z(keilbahn(x, y, r, k), "#fff", w * 1.8), Z(keilbahn(x, y, r, k), D, w, { "stroke-dasharray": "7 5", "stroke-linecap": "butt" }));
+  /* kaese: 0 bis 1 auf der ganzen Pizza, ohne: das Stück fehlt */
+  function pizzaBild(x, y, r, k, { kaese = 0, ohne = false } = {}) { const e = (q, f, s) => el("ellipse", { cx: x, cy: y, rx: r * q, ry: r * q * k, fill: f, stroke: s, "stroke-width": Math.max(.8, r * .03) }), g = G({}, e(1, "#d99b4e", "#9a5f1f"), e(.88, "#d9573a", "#b8432a"));
+    for (let i = 0; i < 11; i++) { const w = i * 2.4 + .4, q = .22 + .52 * ((i * 7) % 10) / 10; g.append(el("ellipse", { cx: x + r * q * Math.cos(w), cy: y + r * q * k * Math.sin(w), rx: r * .09, ry: r * .09 * k, fill: "#a8322a" })); } if (kaese) g.append(e(.95 * kaese, KA, KR)); if (ohne) g.append(F(keilbahn(x, y, r * 1.03, k), "#a87142")); return g; }
+  /* Loses Stück von oben, x, y = Spitze. dreh um die Spitze */
+  const stueck = (x, y, r, { kaese = false, dreh = 0, strich = false } = {}) => { const g = G({ transform: `translate(${x} ${y}) rotate(${dreh})` }, F(keilbahn(0, 0, r), "#d99b4e", { stroke: "#9a5f1f", "stroke-width": 1.6 }), F(keilbahn(0, 0, r * .87), kaese ? KA : "#d9573a")); if (strich) g.append(Z(keilbahn(0, 0, r), D, 2.6, { "stroke-dasharray": "6 5", "stroke-linecap": "butt" })); return g; };
+  const kueche = (y = 180) => einmalig("kueche" + y, () => { const g = G({}, K(0, 0, 390, 316, "#fbe9d2")); for (let i = 0; i < 14; i++) g.append(K(i * 28, 0, 27, 27, i % 2 ? "#f3dcc0" : "#f8e4cb")); g.append(K(0, y, 390, 316 - y, "#d3a777"), Z(`M0 ${y}H390`, "#9a7248", 3)); return g; });
+  const tisch = (x, y, l, h) => G({}, ...[-l / 2 + 8, l / 2 - 8].map(d => K(x + d - 4, y - h, 8, h, "#8a5a34")), F(`M${x - l / 2 + 14} ${y - h - 26}H${x + l / 2 - 14}L${x + l / 2} ${y - h}H${x - l / 2}Z`, "#bd8450", { stroke: "#7a5230", "stroke-width": 1.8 }), K(x - l / 2, y - h, l, 7, "#a87142", { stroke: "#7a5230", "stroke-width": 1.8 }));
+  /* Automat, x = Mitte, y = Boden. z1: ganze Pizza, z2: ein Stück, weg: 0 bis 1, so weit ist die falsche Zahl durchgestrichen */
+  function automat(x, y, m, z1 = "", z2 = "", { taste = -1, weg = 0 } = {}) {
+    const g = G({ transform: `translate(${x} ${y}) scale(${m})` }, K(-68, -190, 136, 190, "#c3ccd6", { rx: 9, stroke: "#5d6470", "stroke-width": 3 }), T(0, -174, "Fläche in cm²", 16.5), K(-62, -160, 124, 72, "#1f2a24", { rx: 5 }), pizzaBild(-46, -142, 12, 1)); if (z1) g.append(T(56, -142, z1, 21, "#8ef0a0", "end")); g.append(stueck(-46, -117, 20)); if (z2) g.append(T(56, -107, z2, 21, "#8ef0a0", "end"));
+    if (weg) g.append(Z(`M-22-98L${mix(-22, 58, weg)} ${mix(-98, -116, weg)}`, "#ff8fd0", 4)); for (let i = 0; i < 9; i++) g.append(K(-28 + i % 3 * 20, -78 + Math.floor(i / 3) * 17, 16, 13, i === taste ? "#ffd84a" : "#f4f6f8", { rx: 2, stroke: "#5d6470", "stroke-width": 1.4 }));
+    g.append(K(-24, -22, 48, 13, "#4a5360", { rx: 3 }), F("M-9-11l12-7l8 7z", KA)); return g;
+  }
+  /* Käsefäden auf einer Fläche, xs und ys = Bereich */
+  const raspel = (a, b, c, e, n) => G({}, ...Array.from({ length: n }, (_, i) => { const X = a + (i * .7549 + .3) % 1 * (b - a), Y = c + (i * .5698 + .4) % 1 * (e - c); return Z(`M${X.toFixed(1)} ${Y.toFixed(1)}l${(9 * Math.cos(i * 1.7)).toFixed(1)} ${(4 * Math.sin(i * 1.7)).toFixed(1)}`, i % 3 ? "#e0a818" : "#fff0b0", 2.6); }));
+  const weichbahn = p => { const q = p.map((v, i) => { const w = p[(i + 1) % p.length]; return [(v[0] + w[0]) / 2, (v[1] + w[1]) / 2]; }); return `M${q[p.length - 1]}` + p.map((v, i) => `Q${v} ${q[i]}`).join("") + "Z"; };
+  /* Käse auf Tisch und Pizza, hängt in Zungen herunter. Mitte x, Tischkante y, l = Breite, tief: wie weit die Zungen reichen (0 bis 1) */
+  const TUCH = [[-.5, -22], [-.32, -32], [0, -36], [.34, -32], [.5, -22], [.55, 4], [.51, 42], [.45, 10], [.3, 6], [.22, 34], [.15, 6], [-.1, 8], [-.2, 6], [-.27, 46], [-.34, 6], [-.45, 8], [-.52, 30], [-.56, 2]];
+  const tuch = (x, y, l, tief, breit = 1) => F(weichbahn(TUCH.map(([a, b]) => [x + a * l * breit, y + (b > 10 ? mix(8, b, tief) : b)])), KA, { stroke: KR, "stroke-width": 2.4 });
+  const fuss = (x, y, m = 1) => F(`M${x - 26 * m} ${y + 3}q6-11 13-6q6-7 13-1q7-6 12 0q8-3 13 6l-7 6h-37z`, KA, { stroke: KR, "stroke-width": 1.6 });
+  const frage = (x, y, m = 1) => G({ transform: `translate(${x} ${y}) scale(${m})` }, stueck(-46, -28, 62, { strich: true }), T(-46, 8, "60°", 15, "#fff"), T(-4, 2, "=", 28), T(24, 2, "?", 38, LI), T(64, 4, "cm²", 24));
+  const ZAHL = "169560";
+  const TEIL = {
+    /* Das Kind zeigt auf ein Stück. Wie groß ist es? */
+    frage(add, t, ms) {
+      add(kueche()); add(einmalig("tisch1", () => G({}, tisch(214, E - 6, 150, 62), pizzaBild(214, 168, 54, .36)))); const an = weich(t, 100, 250); add(G({ opacity: an * (t < 700 ? .6 + .4 * Math.cos(t / 60) : 1) }, strichel(214, 168, 54, .36, 3)));
+      add(prof({ x: 66, y: E, gr: 146, spiegel: true, ge: "denkt" })); add(kind({ x: 330, y: E, gr: 116, blick: [-1, .6], mund: "froh", hand: [mix(300, 256, an), mix(200, 176, an)] })); add(wolke({ x: 110, y: 5, b: 206, h: 98, kopf: [94, 116] }, weich(t, 250, 250) * (1 - weich(t, ms - 180, 180)), frage(212, 52)));
+    },
+    /* So groß ist die ganze Pizza */
+    ganz(add, t) { const n = Math.min(4, Math.max(0, Math.floor((t - 350) / 150))); add(kueche()); add(automat(286, E, 1.24, "2826".slice(0, n))); if (t > 500) add(C(286 - 57, E - 176, 19 + 2 * Math.sin(t / 110), "none", { stroke: "#ffd84a", "stroke-width": 3 })); add(prof({ x: 124, y: E, gr: 166, spiegel: true, ge: "denkt" })); add(kind({ x: 44, y: E, gr: 110, blick: [1, -.5] })); },
+    /* Er holt die 60 aus 60° und nimmt mal */
+    tippt(add, t) {
+      const fz = weich(t, 150, 450), fw = weich(t, 700, 600), n = Math.min(6, Math.max(0, Math.floor((t - 1500) / 165))), fertigG = n === 6, taste = n && !fertigG ? [0, 5, 8, 4, 5, 7][n] : -1, tx = 286 + (-20 + Math.max(0, taste) % 3 * 20) * 1.24, ty = E - (72 - Math.floor(Math.max(0, taste) / 3) * 17) * 1.24;
+      add(kueche()); add(automat(286, E, 1.24, "2826", ZAHL.slice(0, n), { taste })); add(einmalig("tafel", () => G({}, K(8, 8, 188, 74, "#2c5446", { rx: 5, stroke: "#8a5a32", "stroke-width": 6 }), stueck(42, 18, 54, {}))));
+      const lila = "#ffd84a"; add(T(42, 49, "60°", 15, fz === 1 ? lila : "#fff")); if (fz) add(T(mix(330, 106, fz), mix(76, 46, fz), "2826", mix(24, 26, fz), fz < 1 ? "#4dbb66" : "#fff")); if (fz === 1) add(T(145, 45, "·", 28, "#fff")); if (fw) add(T(mix(39, 169, fw), 49 - 3 * fw + 20 * Math.sin(Math.PI * fw), "60", mix(15, 26, fw), lila));
+      const tipp = t > 1350, nick = fertigG ? Math.abs(Math.sin((t - 2500) / 140)) * 2 : 0; add(prof({ x: 124, y: E, gr: 166 - nick, spiegel: true, ge: fertigG ? "nickt" : "denkt", hand: tipp && !fertigG ? [tx - 4, ty + 6 * Math.abs(Math.sin(t / 52))] : null })); add(kind({ x: 44, y: E, gr: 110, blick: [1, -.6], mund: n > 4 ? "offen" : "ernst" }));
+    },
+    /* Käse auf dem Stück, auf der Pizza, auf dem Tisch */
+    regnet(add, t) {
+      const a = weich(t, 200, 420), b = weich(t, 550, 450), c = weich(t, 950, 750), x = 170, y = 154, st = Math.min(1, t / 200); add(kueche()); add(einmalig("tisch2", () => tisch(170, E, 206, 80))); add(pizzaBild(x, y, 66, .34, { kaese: b })); if (a) add(F(keilbahn(x, y, 62 * a, .34), KA));
+      if (c) add(G({}, tuch(170, E - 80, 206, weich(t, 1150, 650), mix(.55, 1, c)), G({ opacity: c }, einmalig("raspel2", () => raspel(84, 256, 142, 176, 34)))));
+      add(strichel(x, y - (c ? 6 : 0), 66, .34, 3)); const w = mix(9, 15, c); add(F(`M${x - w} 20H${x + w}L${x + w * 1.25} ${mix(20, y + 10, st)}H${x - w * 1.25}Z`, KA, { stroke: KR, "stroke-width": 2 })); for (let i = 0; i < 12; i++) { const v = ((t / 420 + i / 12) % 1) * st; add(Z(`M${x - w * .7 + (i * 7.3) % (w * 1.4)} ${20 + 138 * v}l3 7`, i % 3 ? "#e0a818" : "#fff0b0", 2.6)); }
+      add(K(x - 40, -4, 80, 26, "#9aa5b1", { stroke: "#5d6470", "stroke-width": 2.5 })); add(prof({ x: 346, y: E, gr: 154, ge: "nickt" })); add(kind({ x: 34, y: E, gr: 104, blick: [1, mix(-.4, .5, c)], mund: c > .3 ? "offen" : "froh" }));
+    },
+    /* Der ganze Küchenboden ist Käse, bis an jede Wand */
+    boden(add, t) {
+      const u = weich(t, 0, 1050), o = { cx: 200, cy: 214, rx: mix(60, 300, u), ry: mix(12, 168, u) }, flut = einmalig("flut", () => G({}, K(0, 129, 390, 190, KA), raspel(4, 384, 136, 310, 110))); add(kueche(128));
+      if (u < 1) { add(el("clipPath", { id: "kaeseflut" })).append(el("ellipse", o)); add(G({ "clip-path": "url(#kaeseflut)" }, flut)); } else add(flut);
+      add(einmalig("autom5", () => automat(330, 170, .68, "2826", ZAHL))); add(einmalig("tisch5", () => G({}, tisch(190, 214, 104, 44), tuch(190, 170, 104, .55), strichel(190, 153, 34, .34, 2.2)))); add(prof({ x: 74, y: 236, gr: 120, spiegel: true, ge: u > .4 ? "staunt" : "nickt" })); add(kind({ x: 284, y: 240, gr: 84, blick: [-.4, .9], mund: "offen" })); if (u > .4) { add(fuss(74, 235)); add(fuss(284, 239, .8)); }
+    },
+    /* Das Kind nimmt sein Stück vom Tisch und geht. Der Käse zieht alles mit */
+    zieht(add, t) {
+      const nimmt = weich(t, 200, 480), geht = weich(t, 720, 650), ab = 1180, zug = t > ab, los = Math.max(0, t - ab) / 2220, z = zug ? 14 * weich(t, ab, 120) + 50 * los + 250 * los * los : 0, kx = 244 + 52 * geht + z, tx = 160 + z, px = 48 + z, ruck = zug ? 2.4 * Math.sin(t / 55) : 0;
+      const hx = mix(188, kx + 6, nimmt), hy = mix(162, 192, nimmt) - 34 * Math.sin(Math.PI * nimmt), py = 168, L = z - 40; add(kueche(150));
+      add(F(`M${L} 151H400V320H${L + 8}Q${L - 14} 290 ${L + 6} 262Q${L + 20} 236 ${L - 4} 210Q${L - 16} 180 ${L} 151Z`, KA, { stroke: KR, "stroke-width": 2.6 })); add(G({ transform: `translate(${z - 30} 0)` }, einmalig("raspel6", () => raspel(12, 420, 160, 310, 110))));
+      add(prof({ x: px, y: 236 + ruck * .3, gr: 164, haltung: zug ? "sitzt" : "steht", spiegel: true, ge: zug ? "hoeflich" : "staunt", ...(zug ? { hand: [px + 34, 194], hand2: [px + 25, 197] } : {}) })); if (!zug) add(fuss(px, 236));
+      add(G({ transform: `translate(${z} 0) rotate(${ruck * .4} 160 236)` }, einmalig("tisch6" + (nimmt > 0), () => G({}, tisch(160, 238, 128, 52), tuch(160, 186, 128, 1), pizzaBild(160, py, 44, .34, { kaese: 1, ohne: nimmt > 0 }), ...(nimmt ? [] : [strichel(160, py, 44, .34, 2.6)])))));
+      add(kind({ x: kx, y: 248, gr: 116, vor: geht ? 1 : -1, blick: geht ? (zug ? [-1, .2] : [1, .3]) : [-1, .6], mund: zug && t > ab + 350 ? "offen" : "froh", hand: [hx - 12, hy + 16], hand2: nimmt > .6 ? [hx + 12, hy + 16] : null, schritt: geht ? 8 * Math.sin(t / 85) : 0 }));
+      if (nimmt) for (const [i, a] of [-13, -4, 5, 14].entries()) { const S = [hx + a * .8, hy + 26], Q = [tx + a * 1.3 + 4, py + 9], h = Math.max(0, 1 - Math.hypot(S[0] - Q[0], S[1] - Q[1]) / 190), d = `M${Q}Q${(S[0] + Q[0]) / 2} ${(S[1] + Q[1]) / 2 + 34 * h + i * 3} ${S}`; add(Z(d, KR, 5.6)); add(Z(d, KA, 3.4)); }
+      add(stueck(hx, hy - 6, 38, { kaese: true })); if (z > 24) add(Z(`M${px - 58} 172h-20M${px - 62} 190h-28M${px - 58} 208h-20`, D, 3));
+    },
+    /* Die Frage, jetzt genauer: Es müssen weniger als 2826 sein */
+    schluss(add, t, ms) {
+      add(kueche()); add(einmalig("boden7", () => G({}, K(0, 184, 390, 132, KA), Z("M0 184H390", KR, 3), raspel(4, 384, 192, 310, 80)))); add(automat(300, E, 1.2, "2826", ZAHL, { weg: ms ? weich(t, 150, 450) : 1 })); add(prof({ x: 82, y: E, gr: 120, spiegel: true, ge: "denkt" })); add(fuss(82, E));
+      add(wolke({ x: 2, y: 3, b: 212, h: 120, kopf: [104, 134] }, 1, frage(106, 48, .92), T(107, 99, "weniger als 2826", 17)));
+    }
+  };
+  return (svg, teil, t = 0, ms = 0) => { svg.setAttribute("viewBox", "0 0 720 580"); svg.replaceChildren(G({ transform: `scale(${m0})` })); const g = svg.firstChild; TEIL[teil](e => (g.append(e), e), t, ms); };
+})();
+const KAESETEXT = "Ein Kind möchte Käse auf einem einzigen Stück Pizza mit 60 Grad. Der Käse-Automat zeigt: ganze Pizza 2826 Quadratzentimeter. Professor Daumen rechnet 2826 mal 60 und tippt für das Stück 169560 ein. Der Käse bedeckt die Pizza, den Tisch und den ganzen Küchenboden. Das Kind nimmt sein Stück und geht weg, der Käse zieht Fäden und zieht Tisch und Professor mit. Am Ende ist 169560 durchgestrichen. Die Frage bleibt: Wie viele Quadratzentimeter hat das Stück? Es müssen weniger als 2826 sein.";
+const KAESEABLAUF = [["frage", 3050], ["ganz", 1500], ["tippt", 3300], ["regnet", 1950], ["boden", 1650], ["zieht", 3400], ["schluss", 1100]];
 async function szeneKaese(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht vor einem Käse-Automaten. Er tippt 169560 Quadratzentimeter ein, für ein einziges Stück Pizza. Der Käse fällt auf die Pizza, dann auf den Boden und füllt die ganze Küche. Am Ende schauen nur noch sein Kopf und eine Hand heraus."></svg>';
-  const svg = ziel.firstChild, Z = "169560", lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  if (ruhig) { kueche(svg, { zahlen: Z, haufen: 1, flut: 1, fall: 200, px: 610 }); sag("„Das Stück ist jetzt voll.“"); return fertig(); }
-  kueche(svg, {}); sag("„Die ganze Pizza hat 2826 cm². Das Stück hat 60 Grad.“"); await warte(3000); if (alt()) return;
-  sag("„Also 2826 mal 60.“");
-  await lauf(500, u => kueche(svg, { px: mix(600, 582, u), arm: -14 * u })); if (alt()) return;
-  await lauf(2100, u => kueche(svg, { zahlen: Z.slice(0, Math.min(6, Math.floor(u * 7))) || "?", px: 582, arm: -14 + 7 * Math.sin(u * 44) })); if (alt()) return;
-  await warte(500); if (alt()) return; sag("„Da kommt er schon.“");
-  await lauf(2000, (u, t) => kueche(svg, { zahlen: Z, fall: t, haufen: Math.max(.01, weich(u, .1, .9)), px: mix(582, 605, weich(u, 0, .4)) })); if (alt()) return;
-  blase.hidden = true;
-  await lauf(3600, (u, t) => kueche(svg, { zahlen: Z, fall: t + 2000, haufen: 1, flut: Math.max(.01, .3 * u + .7 * weich(u, .1, .9)), px: 605 + 5 * Math.sin(t / 90) * (u < .6 ? 1 : 0), kipp: 3 * Math.sin(t / 130) * (1 - u) })); if (alt()) return;
-  await lauf(900, (u, t) => kueche(svg, { zahlen: Z, fall: t + 5600, haufen: 1, flut: 1, px: 605 })); if (alt()) return;
-  sag("„Das Stück ist jetzt voll.“"); await lauf(1900, (u, t) => kueche(svg, { zahlen: Z, fall: t + 6500, haufen: 1, flut: 1, px: 605 })); if (!alt()) fertig();
+  const lauf = ++filmLauf, alt = () => lauf !== filmLauf; blase.hidden = true; ziel.innerHTML = `<svg role="img" aria-label="${KAESETEXT}"></svg>`; const svg = ziel.firstChild;
+  if (ruhig) { kaeseFilm(svg, "schluss"); return fertig(); }
+  for (const [teil, ms] of KAESEABLAUF) {
+    await new Promise(f => { const t0 = performance.now(); let vor = -99; (function s(jetzt) { const t = Math.min(Math.max(jetzt - t0, 0), ms); if (t - vor > 24 || t === ms) { kaeseFilm(svg, teil, t, ms); vor = t; } t < ms && !alt() ? requestAnimationFrame(s) : f(); })(t0); });
+    if (alt()) return;
+  }
+  fertig();
 }
 beimZeigen["kaese-1"] = einmal(filmBuehne($("kaese-1"), szeneKaese));
 

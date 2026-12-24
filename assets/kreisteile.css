@@ -9,12 +9,13 @@ svg.hell{background:#fff}
 @media (max-width:400px){.heft>li>b{font-size:1.15rem}}
 .blase small{display:block;font-size:.9rem;font-weight:400}
 @media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding-inline:.3rem;font-size:.92rem}}
-/* Erste Seite: Unten liegt der Käse, die Knöpfe kommen an den oberen Rand. Die Tafel steht unter dem Bild, das Endbild bleibt frei. */
+/* Erste Seite: Im Film stehen oben Denkblase und Tafel, die Knöpfe kommen nach unten in den Boden. Die Tafel mit der Frage steht unter dem Bild, das Endbild bleibt frei. */
 #kaese-1 .pfeil{top:.4rem;right:.4rem}
-#kaese-1 .pfeil.nur-film:not(.bereit){top:.4rem;bottom:auto;left:.4rem;right:auto}
+#kaese-1.film .ecke{top:auto;bottom:.4rem;left:.3rem;right:auto}
+#kaese-1 .pfeil.nur-film:not(.bereit){top:auto;bottom:.4rem;left:auto;right:.4rem}
 #kaese-1 .zwischen{position:static;background:#1c1a17}
 #kaese-1 .zwischen strong{margin:.2rem 0}
-#film-blase:before,#blase-ende:before{left:calc(80% - .5rem)}#film-blase,#blase-ende{width:100%}
+#blase-ende:before{left:calc(80% - .5rem)}#blase-ende{width:100%}
 /* Bewegung vor der Frage: Das Bild bleibt an seinem Platz */
 .rahmen.vorher{position:relative!important}
 /* Fläche oder Rand: je Zeile zwei Knöpfe */

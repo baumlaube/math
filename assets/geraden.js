@@ -122,36 +122,97 @@ function hebebuehne(svg, { hoch = 0, brille = "baum", nurA = false, wahl = "", a
 const HELL = "#9df29d", ROT = "#ff9a8a";
 const verlauf = (ms, f, alt) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
 const sanft = u => u * u * (3 - 2 * u);
-const bogen = (a, b, hoehe) => u => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u - 4 * hoehe * u * (1 - u)];
-/* ---------- Denkblase im Film: erst die Mathefrage, dann sein Denkfehler ---------- */
-/* Die Blase ist auch im Dunkelmodus weiß, darum stehen hier feste Farben. bild(g) zeichnet den Inhalt in die Gruppe g */
-const denkText = (g, x, y, t, px = 60, f = "#24221f") => { const e = schrift([x, y], t); e.style.cssText = `font-size:${px}px;font-weight:700;fill:${f};stroke:none`; g.append(e); };
-const denkBlase = (svg, kasten, bild) => { const g = gedankenblase(e => svg.append(e), kasten); bild(g); return g; };
-const denkBlende = (g, von, nach) => g.animate([{ opacity: von }, { opacity: nach }], { duration: von < nach ? 300 : 200, fill: "both" }).finished;
-async function denkAblauf(svg, alt, kasten, frage, irrtum) {
-  for (const [bild, ms] of [[frage, 2800], [irrtum, 1700]]) { const g = denkBlase(svg, kasten, bild); await denkBlende(g, 0, 1); await warte(ms); if (alt()) return; await denkBlende(g, 1, 0); g.remove(); }
+/* ---------- Die Hebebühne (Film) ----------
+   Gezeichnet in Bögen von 390 Punkten Breite. Türme maßstäblich, 8 Punkte je Euro: A = 10 € und 2 € je Minute, B = 4 € je Minute.
+   Er vergleicht nur 2 € mit 4 €. Nie zu lesen: 16 € und die 5 Minuten, bei denen beide gleich viel kosten. */
+const tarifefilm = (() => {
+  const RAND = "#3b2c21", LILA = "#8a1660", D = "#24221f", BLAU = "#1259a8", ROT = "#c22a22";
+  const gruppe = (attr, ...t) => { const g = el("g", attr); g.append(...t); return g; }, flaeche = (d, fill, a = {}) => el("path", { d, fill, ...a }), zug = (d, st = RAND, w = 2, a = {}) => el("path", { d, fill: "none", stroke: st, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...a });
+  const kasten = (x, y, b, h, fill, a = {}) => el("rect", { x, y, width: b, height: h, fill, ...a }), schrift2 = (x, y, t, gr = 16, f = D) => { const e = el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central" }, t); e.style.cssText = `font-size:${gr}px;font-weight:700;fill:${f};stroke:none`; return e; };
+  const striche = (farbe, w, ...d) => gruppe({}, ...d.map(p => zug(p, farbe, w)));
+  { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, G = "#8f8779", br = d => s(d, "#8f8779", 2.6), a = x => `<ellipse cx="${x}" cy="-116.5" rx="4.3" ry="5" fill="#fff" stroke="${R}" stroke-width="1.1"/>`; Object.assign(PROFFIGUR.GESICHT, { augenhoch: a(-9.8) + a(3.8) + `<circle cx="-9.6" cy="-119.4" r="2"/><circle cx="4" cy="-119.4" r="2"/>` + br("M-13.6-124.6q3-2 6-.8M.6-125.2q4-2.4 7.2.4") + s("M-6-98H1.6", R, 1.7), gruebelt: a(-10.2, -3.8, .4) + a(4.6, -3.8, .4) + s("M-17-122.6l9.4-1.4M.2-128.6q5.4-4.4 10.6-.4", G, 3) + s("M-8-97.4q3.4-2.6 6-.6t6-2.4", R, 2) }); }
+function professor({ x, y, gr = 160, haltung = "steht", gesicht, greift, greift2, spiegel = false, dreh = 0, um = [0, 0], mehr = {} }) {
+  const m = gr / 160, o = { ...(typeof haltung === "string" ? PROFFIGUR.HALTUNG[haltung] : haltung), ...mehr }; if (gesicht) o.gesicht = gesicht;
+  const arm = (ziel, sx) => { const r = dreh * Math.PI / 180, px = (ziel[0] - x) / m * (spiegel ? -1 : 1) - um[0], py = (ziel[1] - y) / m - um[1], qx = px * Math.cos(r) + py * Math.sin(r) + um[0], qy = -px * Math.sin(r) + py * Math.cos(r) + um[1], dx = qx - sx, dy = qy + 86, w = Math.atan2(-dx, dy) * 180 / Math.PI; return [w - 6, w + 6, Math.hypot(dx, dy) / 43.8]; };
+  if (greift) o.arm = arm(greift, -10); if (greift2) o.arm2 = arm(greift2, 12);
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m}) rotate(${dreh} ${um[0]} ${um[1]})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(o); return g;
 }
-const welcher = g => { // Mathefrage: Welcher Tarif kostet weniger, wenn die Zeit läuft?
-  for (const [x, t] of [[270, "A"], [482, "B"]]) { g.append(el("rect", { x: x - 56, y: -78, width: 112, height: 108, rx: 10, fill: "#fff", stroke: "#3d4a63", "stroke-width": 6 }), el("circle", { cx: x + 24, cy: -24, r: 22, fill: "#ffd23f", stroke: "#8a6a00", "stroke-width": 3 })); denkText(g, x - 25, -22, t, 56); denkText(g, x + 24, -22, "€", 30); }
-  denkText(g, 376, -46, "?", 80, "#8a1660"); g.append(el("circle", { cx: 376, cy: 24, r: 24, fill: "#fff", stroke: "#24221f", "stroke-width": 5 }), el("path", { d: "M376 8V24L387 31", fill: "none", stroke: "#24221f", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" })); };
-const nurMinute = g => { denkText(g, 268, -22, "2 €", 70, "#8a1660"); denkText(g, 376, -22, "<", 66); denkText(g, 484, -22, "4 €", 70, "#8a1660"); }; // sein Denkfehler: vergleicht nur den Preis je Minute
-const B_KASTEN = { x: 142, y: -122, b: 468, h: 196 };
+const HEMD = ["#2f9c57", "#e8730c", "#3f8fd2", "#b04a9c", "#d6402b", "#2a9a9a"], HAAR = ["#6d431a", "#2b211b", "#c98a2c", "#8b3a1c"];
+function mensch({ x, y, gr = 100, nr = 0, helfer = false, zeigt = false, spiegel = false, mund = "froh", haelt = false, arm }) {
+  const m = gr / (helfer ? 112 : 102), k = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m})`, "stroke-linecap": "round", "stroke-linejoin": "round", stroke: RAND, "stroke-width": Math.max(1.6, .55 / m) });
+  k.append(zug("M-7 0V-34M7 0V-34", helfer ? "#37312e" : "#2f4870", 9), flaeche("M-14-36Q-14-68 0-70Q14-68 14-36Z", helfer ? "#f3f1ec" : HEMD[nr % 6]));
+  if (helfer) k.append(flaeche("M-14-36Q-14-66-5-69L-3-36ZM14-36Q14-66 5-69L3-36Z", "#ff7a1a"));
+  k.append(zug(`M-11-60L${arm || (haelt ? "-2-46L34-54" : "-24-42")}M11-60L${zeigt ? "36-84" : haelt ? "36-62" : "24-42"}`, "#f2c6a0", 7), el("circle", { cy: -84, r: 15, fill: "#f2c6a0" }));
+  k.append(helfer ? flaeche("M-15-88Q-14-108 0-108Q14-108 15-88H24Q25-83 18-83H-15Z", "#d6402b") : flaeche("M-15-86Q-14-103 0-102Q14-103 15-86Q0-95-15-86Z", HAAR[(nr * 7 + 1) % 4]));
+  for (const p of [-5, 5]) k.append(el("circle", { cx: p + (zeigt ? 2 : 0), cy: -82, r: 1.7, fill: "#1d1a19", stroke: "none" })); k.append(zug({ froh: "M-5-75.5Q0-72 5-75.5", ernst: "M-4-75H5", traurig: "M-5-74Q0-77.5 5-74", offen: "M-1-75.5a2.4 2.6 0 1 0 3 0z" }[mund], RAND, 1.6));
+  return k;
+}
+function kind({ blick = [0, 0], spiegel = false, ...o }) {
+  const m = (o.gr || 100) / 102, g = gruppe({ transform: `translate(${o.x} ${o.y}) scale(${spiegel ? -m : m} ${m})` });
+  for (const p of [-5.6, 5.6]) g.append(el("circle", { cx: p + (o.zeigt ? 1 : 0), cy: -83, r: 4.3, fill: "#fff", stroke: RAND, "stroke-width": 1 }), el("circle", { cx: p + (o.zeigt ? 1 : 0) + blick[0] * 2.4, cy: -83 + blick[1] * 2.4, r: 2, fill: "#1d1a19" }));
+  g.append(...[-7, 7].map(p => zug(`M${p}-2H${p - 6}`, "#37312e", 7)));
+  return gruppe({}, mensch({ ...o, spiegel }), g);
+}
+const FARBEN = ["#e2453b"];
+const ballon = (x, y, r = 15, f = 0, farbe) => gruppe({}, flaeche(`M${x} ${y + r * .92}l${-r * .2} ${r * .28}h${r * .4}z`, farbe || FARBEN[f % 6], { stroke: RAND, "stroke-width": Math.min(1.6, r * .11) }), el("ellipse", { cx: x, cy: y, rx: r * .9, ry: r, fill: farbe || FARBEN[f % 6], stroke: RAND, "stroke-width": Math.min(1.8, r * .12) }), el("circle", { cx: x - r * .3, cy: y - r * .35, r: r * .2, fill: "#fff", "fill-opacity": .7 }));
+const vogel = (x, y, m = 1, kopf = false) => gruppe({ transform: `translate(${x} ${y}) scale(${m} ${kopf ? -m : m})` }, zug("M-2 0v-5M3 0v-5", "#7a4b2a", 1.8), flaeche("M-14-12Q-10-23 1-21Q10-20 12-10L20-12L13-5Q2 0-8-5Q-13-8-14-12Z", "#3f8fd2", { stroke: RAND, "stroke-width": 1.8 }), flaeche("M-14-14L-21-11L-13-9Z", "#f7a600", { stroke: RAND, "stroke-width": 1.2 }), el("circle", { cx: -8, cy: -15, r: 1.7, fill: "#1d1a19" }));
+  function denkblase({ x, y, b, h, kopf, op = 1 }, ...t) { const g = gruppe({ opacity: op }); gedankenblase(e => g.append(gruppe({ transform: "scale(.5)" }, e)), { x: 2 * x, y: 2 * y, b: 2 * b, h: 2 * h, kopf: kopf.map(v => 2 * v) }); g.append(...t); return g; }
+  const mix = (a, b, u) => a + (b - a) * u, blass = (op, ...t) => gruppe({ opacity: op }, ...t);
+  function buehne(svg) { svg.setAttribute("viewBox", "0 0 720 552"); const g = gruppe({ transform: `scale(${720 / 390})` }); svg.replaceChildren(g); return e => (g.append(e), e); }
+  Object.assign(PROFFIGUR.GESICHT, (() => { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, a = x => `<ellipse cx="${x}" cy="-116" rx="6.8" ry="8.6" fill="#fff" stroke="${R}" stroke-width="1.2"/><circle cx="${x + .3}" cy="-110.4" r="2.6" fill="#1d1a19"/>`;
+    return { gefroren: a(-10.4) + a(4.6) + s("M-17-128.6q4-3.6 9-1.6M1.4-129.8q5-3.2 10 .8", "#8f8779", 2.6) + `<path d="M-11.4-101.4Q-2-97.6 10-103.8Q8.6-90.6-1.6-90.6Q-10-91-11.4-101.4Z" fill="#fff" stroke="${R}" stroke-width="1.4"/>` + s("M-10-96.4Q-1.6-93.6 8.6-97.4M-6.4-99.8V-92.4M-1.6-99.4V-90.8M3.6-100.6V-91.4", R, .9) + `<path d="M-19-122q-3.6 5.6 0 7q3.8-1.4 0-7z" fill="#a9dcf5" stroke="#3f8fd2" stroke-width="1"/>` }; })());
+  const EU = 8, FA = "#e8730c", FB = "#2a8a52", BODEN = 238;
+  const wiese = () => gruppe({}, kasten(0, 0, 390, 300, "#cdeafc"), kasten(0, BODEN - 6, 390, 80, "#8cc36c"));
+  const brille = (x, y, w = 12) => gruppe({ transform: `translate(${x} ${y}) rotate(${w})` }, ...[-7, 7].map(p => el("circle", { cx: p, cy: 0, r: 6, fill: "#cfe8ff", stroke: D, "stroke-width": 2.4 })), zug("M-1 0h2M13-1l5-6", D, 2.4));
+  const er = ({ mit = false, ...o }) => { const g = professor(o); g.classList.add("prof-figur"); if (!mit) g.querySelectorAll('g[fill="#cfe8ff88"]').forEach(e => e.remove()); return g; };
+  /* Ast vom Rand herein. rechts: der Baum steht rechts */
+  const ast = (x, y, rechts) => gruppe({ transform: `translate(${x} ${y}) scale(${rechts ? -1 : 1} 1)` }, zug("M-90 14Q-40 8 0 0M-34 6l12 12M-14 3l10-10", "#7a4b2a", 6), ...[[-88, 4, 34], [-62, -10, 26], [-44, 4, 18], [-76, 26, 24]].map(([p, q, r]) => el("circle", { cx: p, cy: q, r, fill: "#2f7d46" })));
+  const preis = (x, y, T, start, minute, f, an) => gruppe({ transform: `translate(${x} ${y})` }, zug("M58 92V130", "#5d6470", 6), kasten(0, 0, 116, 94, "#fff", { rx: 7, stroke: f, "stroke-width": 4 }), kasten(0, 0, 116, 27, f, { rx: 5 }), schrift2(58, 14.5, "Tarif " + T, 18, "#fff"), schrift2(58, 45, "Start " + start, 18), an ? kasten(6, 58, 104, 29, "#ffe45c", { rx: 5 }) : "", schrift2(58, 73, "Minute " + minute, 18, an ? LILA : D));
+  /* Hebebühne, x = Mitte, y = Standfläche */
+  const heber = (x, y, T, f) => { const g = gruppe({}), u = BODEN - 10, h = (u - y) / 3, b = Math.sqrt(Math.max(0, 62 * 62 - h * h)) / 2; for (let i = 0; i < 3; i++) for (const s of [1, -1]) g.append(linie([x - s * b, u - i * h], [x + s * b, u - (i + 1) * h], { stroke: s > 0 ? "#e08a00" : "#b86f00", "stroke-width": 5 })); g.append(kasten(x - 38, u - 3, 76, 13, "#5d6470", { rx: 3 }), ...[-26, 26].map(p => el("circle", { cx: x + p, cy: u + 11, r: 6, fill: D })), kasten(x - 38, y - 3, 76, 7, "#e08a00", { rx: 2 }), el("circle", { cx: x, cy: u + 1, r: 11, fill: f, stroke: "#fff", "stroke-width": 2 }), schrift2(x, u + 1.5, T, 15, "#fff")); return g; };
+  const gelaender = (x, y) => zug(`M${x - 36} ${y}v-24h72v24M${x} ${y}v-24`, "#b86f00", 3.4);
+  /* Turm aus Beträgen. n: so viele Minuten, der letzte Block fällt gerade (Nachkommateil). start: 0 bis 1 */
+  const turm = (x, { t, m, n, start = 1, f, b = 54 }) => { const g = gruppe({}, kasten(x - b / 2 - 5, BODEN - 4, b + 10, 6, "#5d6470", { rx: 2 })); let y = BODEN - 4; const block = (w, u, stark) => { if (u <= 0) return; const h = w * EU, v = (1 - u * u) * -60; y -= h; g.append(gruppe({ opacity: Math.min(1, u * 3), transform: `translate(0 ${v})` }, kasten(x - b / 2, y, b, h - 1, stark ? f : "#fff", { rx: 2, stroke: f, "stroke-width": 2 }), schrift2(x, y + h / 2, w + " €", stark ? 21 : 14, stark ? "#fff" : D))); }; if (t) block(t, start, 1); for (let i = 0; i < Math.ceil(n); i++) block(m, Math.min(1, n - i), 0); return g; };
+  const zeit = (x, y, n, frage) => gruppe({}, el("circle", { cx: x, cy: y, r: 21, fill: "#fff", stroke: D, "stroke-width": 3 }), kasten(x - 4, y - 29, 8, 7, D, { rx: 2 }), frage ? schrift2(x, y + 1, "?", 30, LILA) : zug(`M${x} ${y}L${x + 14 * Math.sin(n * Math.PI / 3)} ${y - 14 * Math.cos(n * Math.PI / 3)}`, ROT, 3.4), frage ? "" : el("circle", { cx: x, cy: y, r: 3, fill: ROT }));
+  const minuten = (n, x = 195, y = 66) => schrift2(x, y, n + (n === 1 ? " Minute" : " Minuten"), 17);
+  const AX = 52, BX = 338, TA = 134, TB = 256, AST = 28, hoch = u => mix(206, 118, u);
+  const paar = (add, { ya, yb, a, b, geholt = 0, sack = 1, clock, prof = {}, kind1 = {} }) => { add(wiese()); add(ast(38, 30)); add(ast(352, 26, true)); if (!geholt) { add(brille(46, 38)); add(ballon(346, 60, 13, 0)); }
+    add(heber(AX, ya, "A", FA)); add(er({ x: AX, y: ya - 3, gr: 82, spiegel: true, mit: !!geholt, ...prof })); add(gelaender(AX, ya)); if (sack) { add(geldsack(AX + 24, ya - 12, .8)); } add(heber(BX, yb, "B", FB)); add(kind({ x: BX, y: yb - 3, gr: 68, nr: 0, blick: [-.6, -.4], ...kind1 })); if (geholt) add(ballon(BX - 20, yb - 82, 13, 0)), add(zug(`M${BX - 20} ${yb - 69}L${BX - 16} ${yb - 32}`, D, 1.4)); add(gelaender(BX, yb)); if (sack) add(geldsack(BX - 24, yb - 12, .8)); if (a) add(turm(TA, { t: 10, m: 2, f: FA, ...a })); if (b) add(turm(TB, { t: 0, m: 4, f: FB, ...b })); if (clock !== undefined) add(zeit(195, 34, clock)); };
+  const geldsack = (x, y, u = 1) => gruppe({ transform: `translate(${x} ${y}) scale(${u})` }, flaeche("M-14-18Q-32 14-18 18H18Q32 14 14-18Q0-12-14-18Z", "#d9a860", { stroke: RAND, "stroke-width": 2 }), zug("M-13-19Q0-13 13-19", RAND, 4), schrift2(0, 3, "12 €", 17));
+  const nest = (x, y, u = 1) => blass(Math.min(1, u * 2), flaeche(`M${x - 17} ${y - 6}Q${x} ${y + 14} ${x + 17} ${y - 6}Q${x} ${y + 1} ${x - 17} ${y - 6}Z`, "#a8743c", { stroke: "#5e3413", "stroke-width": 1.6 }), zug(`M${x - 19} ${y - 4}l9 4M${x + 19} ${y - 5}l-10 6M${x - 8} ${y + 5}l12-5M${x + 9} ${y + 4}l-9-6`, "#5e3413", 1.6));
+  return {
+    frage(svg, t) { // Die Brille hängt im Baum. Welcher Tarif kostet weniger?
+      const add = buehne(svg), op = weich(t, 600, 250); add(wiese()); add(ast(306, 26, true)); add(brille(300, 38)); add(preis(136, 108, "A", "10 €", "2 €", FA)); add(preis(264, 108, "B", "0 €", "4 €", FB)); add(er({ x: 62, y: 248, gr: 138, spiegel: true, gesicht: "augenhoch" })); if (op) add(denkblase({ x: 4, y: 8, b: 206, h: 84, kopf: [70, 108], op }, brille(40, 50), schrift2(84, 37, "A", 31, FA), schrift2(118, 38, "oder", 17), schrift2(152, 37, "B", 31, FB), schrift2(118, 65, "billiger?", 21, LILA)));
+    },
+    waehlt(svg, t) { // Er schaut nur auf den Preis je Minute
+      const add = buehne(svg), an = t > 250, op = weich(t, 500, 220); add(wiese()); add(ast(306, 26, true)); add(brille(300, 38)); add(preis(136, 108, "A", "10 €", "2 €", FA, an)); add(preis(264, 108, "B", "0 €", "4 €", FB, an)); add(er({ x: 62, y: 248, gr: 138, spiegel: true, gesicht: "stolz", greift: [138, 182] })); if (op) add(denkblase({ x: 22, y: 8, b: 170, h: 78, kopf: [70, 108], op }, schrift2(66, 47, "2 €", 30, LILA), schrift2(107, 47, "<", 28), schrift2(149, 47, "4 €", 30, LILA)));
+    },
+    start(svg, t) { // Bei A sind sofort 10 € fällig, noch bevor er fährt
+      const add = buehne(svg), u = Math.min(1, Math.max(0, (t - 500) / 330)), da = t > 830, z = da && t < 1250 ? Math.sin(t / 18) * 3 : 0; paar(add, { ya: 206 + z * .6, yb: 206, a: { n: 0, start: u }, b: { n: 0 }, clock: 0, prof: { gesicht: da ? "erschrocken" : "stolz" }, kind1: da ? { blick: [-1, .1] } : {} }); add(minuten(0)); if (da && t < 1350) add(striche(D, 3, `M${TA - 36} 234l-11-5`, `M${TA + 36} 234l11-5`, `M${TA - 33} 146l-10-7`, `M${TA + 33} 146l10-7`));
+    },
+    fahrt(svg, t) { // Jede Minute kommt bei beiden etwas dazu
+      const add = buehne(svg), n = Math.min(3, t / 900), z = Math.floor(n) + Math.max(0, (n % 1 - .6) / .4), y = hoch(weich(t, 100, 2200)); paar(add, { ya: y, yb: y, a: { n: z }, b: { n: z }, geholt: t > 2350, clock: n, prof: t > 2350 ? { gesicht: "stolz" } : { greift: [mix(66, 56, weich(t, 1200, 800)), y - 62 - 14 * weich(t, 1200, 800)] } }); add(minuten(Math.floor(n)));
+    },
+    zahlen(svg, t) { // Beide zahlen 12 €. Das Kind fährt hinunter, er bleibt oben
+      const add = buehne(svg), u = weich(t, 150, 550), runter = weich(t, 950, 900), y = hoch(1), zu = t > 850; paar(add, { ya: y, yb: mix(y, 206, runter), a: { n: 3 }, b: { n: 3 }, geholt: 1, sack: 0, prof: { gesicht: t > 1300 ? "erschrocken" : "stolz" }, kind1: { zeigt: runter > .1, blick: [-.9, runter > .2 ? -.6 : 0] } }); add(minuten(3, 195, 14));
+      for (const [x0, x1, y1, ok] of [[AX + 24, TA, 74, 0], [BX - 24, TB, 106, 1]]) { add(geldsack(mix(x0, x1, u), mix(y - 12, y1, u) - 20 * Math.sin(u * Math.PI), mix(.8, .92, u))); } if (zu) { add(kasten(TA - 44, 96 - 70, 88, 25, ROT, { rx: 6 })); add(schrift2(TA, 39.5, "zu wenig", 18, "#fff")); add(kasten(TB - 32, 58, 64, 25, FB, { rx: 6 })); add(schrift2(TB, 71.5, "reicht", 18, "#fff")); }
+    },
+    nisten(svg, t) { // Er sitzt fest. Ein Vogel baut in seinem Haar ein Nest
+      const add = buehne(svg), g = weich(t, 150, 750), da = t > 900, n = weich(t, 950, 500), k = Math.sin(t / 900) * 6; add(kasten(0, 0, 390, 300, "#cdeafc")); for (const [x, y, m] of [[330, 60, 1], [40, 150, .8], [350, 190, .7]]) add(flaeche("M-30 10q-14-10 4-18q12-18 28-6q16-12 28 4q18 2 12 20z", "#fff", { transform: `translate(${x + k} ${y}) scale(${m})` })); add(ast(50, 34)); add(gruppe({ transform: `translate(${195 - AX * 2.3} ${-6}) scale(2.3)` }, heber(AX, 100, "A", FA), er({ x: AX, y: 97, gr: 66, spiegel: true, mit: true, gesicht: da ? "gefroren" : "verlegen" }), gelaender(AX, 100))); const kx = 200, ky = 72; if (n) add(nest(kx, ky, n)); add(vogel(mix(360, kx + 2, g), mix(20, ky + 1, g) - 18 * Math.sin(g * Math.PI), 1.25)); if (g < 1) add(zug(`M${mix(360, kx + 2, g) - 28} ${mix(20, ky + 1, g) - 18 * Math.sin(g * Math.PI) - 13}l-14 6`, "#7a4b2a", 2.4));
+    },
+    schluss(svg, t = 9e3) { // Nach 3 Minuten ist A teurer. Ab wann ist A billiger?
+      const add = buehne(svg), op = weich(t, 350, 250), y = hoch(1); add(wiese()); add(heber(AX, y, "A", FA)); add(er({ x: AX, y: y - 3, gr: 82, spiegel: true, mit: true, gesicht: "gruebelt" })); add(gelaender(AX, y)); add(nest(AX + 3, y - 80)); add(vogel(AX + 4, y - 79, .8)); add(turm(TA + 6, { t: 10, m: 2, n: 3, f: FA })); add(turm(TB - 40, { t: 0, m: 4, n: 3, f: FB })); for (const [x, T, f] of [[TA + 6, "A", FA], [TB - 40, "B", FB]]) { const h = T === "A" ? 128 : 96; add(schrift2(x, BODEN - 4 - h - 16, T, 24, f)); } add(schrift2(178, 26, "nach 3 Minuten", 18));
+      if (op) add(blass(op, kasten(258, 52, 124, 150, "#fff", { rx: 10, stroke: LILA, "stroke-width": 3 }), schrift2(320, 74, "A billiger", 20, FA), schrift2(320, 97, "ab", 18), zeit(320, 139, 0, true), schrift2(320, 182, "Minuten", 19)));
+    }
+  };
+})();
 async function szeneBuehne(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
-  ziel.innerHTML = '<svg role="img" aria-label="Die Brille von Professor Daumen hängt im Baum. Er steht auf einer Hebebühne mit einem Münzautomaten. Er fragt sich: Welcher Tarif kostet weniger, A oder B? Er denkt: 2 Euro sind weniger als 4 Euro. Er wählt Tarif A und fährt nach oben. Nach 3 Minuten hat er die Brille. Er wirft sein ganzes Geld in den Automaten. Der Automat zeigt: zu wenig. Er spuckt die Münzen wieder aus und die Bühne bleibt oben. Er denkt wieder an seine Frage."></svg>';
-  const svg = ziel.firstChild, B = o => { hebebuehne(svg, o); svg.setAttribute("viewBox", "0 -126 720 610"); svg.prepend(el("rect", { y: -126, width: 720, height: 130, fill: "#cdeafc" })); }, frage = () => denkBlase(svg, { ...B_KASTEN, kopf: [306, 112] }, welcher), oben = { hoch: 1, brille: "kopf", wahl: "A" }, zw = ["ZU WENIG", ROT];
-  if (ruhig) { B({ ...oben, anzeige: zw, wie: "verlegen", muenzen: [[206, 440], [342, 444], [268, 448], [296, 452], [290, 456], [328, 460]] }); frage(); sag("„Der Automat kann nicht rechnen.“"); return fertig(); }
-  blase.hidden = true; B({ wie: ["steht", { arm: [40, 150] }] }); await warte(700); if (alt()) return;
-  await denkAblauf(svg, alt, { ...B_KASTEN, kopf: [306, 262] }, welcher, nurMinute); if (alt()) return;
-  B({ wahl: "A" }); sag("„Ich nehme Tarif A.“"); await warte(500); if (alt()) return;
-  await verlauf(1500, u => B({ wahl: "A", hoch: sanft(u), anzeige: [u < .4 ? "" : u < .8 ? "1 Minute" : "2 Minuten", HELL] }), alt); if (alt()) return;
-  B({ ...oben, anzeige: ["3 Minuten", HELL] }); sag("„3 mal 2 ist 6. Ich habe 12 €.“"); await warte(1400); if (alt()) return;
-  const hin = bogen([306, 176], [562, 434], 90), her = [[250, 118], [282, 106], [312, 130], [236, 150], [334, 160], [268, 128]].map((z, i) => bogen([562, 434], z, 150 + i * 14)), n = 6;
-  await verlauf(900, u => B({ ...oben, anzeige: ["12 €", HELL], wie: ["steht", { arm: [70, 96], arm2: [-84, -100] }], muenzen: her.map((_, i) => u * 1.6 - i * .11).filter(v => v > 0 && v < 1).map(hin) }), alt); if (alt()) return;
-  B({ ...oben, anzeige: zw, wie: ["steht", { gesicht: "erschrocken" }] }); await warte(300); if (alt()) return; blase.hidden = true;
-  // Die Münzen kommen zurück, treffen ihn und fallen herunter
-  await verlauf(1150, u => { const m = []; let w = 0; her.forEach((f, i) => { const v = u * 2.6 - i * .22; if (v > 0 && v < 1) m.push(f(v)); else if (v >= 1) { const [x, y] = f(1), q = v - 1; w = Math.max(w, 1 - q * 2); m.push([x + (i % 2 ? 50 : -34) * q, Math.min(440 + i * 4, y - 40 * q + 420 * q * q)]); } }); B({ ...oben, anzeige: zw, wie: "erschrickt", muenzen: m, kipp: w * 9 * Math.sin(u * 40), wackel: w * 5 * Math.sin(u * 34) }); }, alt); if (alt()) return;
-  B({ ...oben, anzeige: zw, wie: "verlegen", muenzen: her.map((_, i) => [her[i](1)[0] + (i % 2 ? 60 : -44), 440 + i * 4]) }); sag("„Der Automat kann nicht rechnen.“"); await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
+  const nr = ++filmLauf, alt = () => nr !== filmLauf; blase.hidden = true;
+  ziel.innerHTML = '<svg role="img" aria-label="Die Brille von Professor Daumen hängt im Baum. Er vergleicht Tarif A und Tarif B und schaut nur auf den Preis je Minute: 2 Euro sind weniger als 4 Euro. Er nimmt A, ein Kind nimmt B. Bei A fallen sofort 10 Euro an, dann kommen jede Minute 2 Euro dazu. Bei B sind es jede Minute 4 Euro. Nach 3 Minuten zahlen beide 12 Euro. Bei B reicht das, das Kind fährt hinunter. Bei A ist es zu wenig, der Professor bleibt oben, und ein Vogel baut ein Nest in seinem Haar. Die Frage bleibt offen, ab wann A billiger ist."></svg>'; const svg = ziel.firstChild;
+  if (ruhig) { tarifefilm.schluss(svg); return fertig(); }
+  const lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const v = Math.min(Math.max(t - t0, 0), ms); f(v); v < ms && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
+  for (const [ms, bild] of [[3400, "frage"], [2100, "waehlt"], [1700, "start"], [2900, "fahrt"], [2300, "zahlen"], [2200, "nisten"], [2200, "schluss"]]) { await lauf(ms, t => tarifefilm[bild](svg, t)); if (alt()) return; }
+  fertig();
 }
 
 /* ---------- 1 Die Hebebühne ---------- */

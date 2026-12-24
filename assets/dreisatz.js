@@ -106,8 +106,8 @@ const spricht = (blase, t) => { blase.textContent = t; blase.hidden = false; };
 
 /* ---------- 1 Brezen: der Stand ---------- */
 const BODEN = 392, PS = 1.36, BX = i => 292 + i * 62, BY = 226;
-/* n: so viele Brezen liegen da (3,5 = die vierte fällt gerade). kasse: [Betrag, Wort, Farbe]. kopf: 0 = steht, 1 = Kopfstand. geld: 0 bis 1, Münzen fallen. gruppen: 0 bis 1. weg: Brezen wandern an den Professor. */
-function stand(svg, { n = 7, kasse = null, haltung = "steht", kopf = 0, geld = 0, gruppen = 0, weg = 0, wackel = 0 }) {
+/* n: so viele Brezen liegen da. kasse: [Betrag, Wort, Farbe]. gruppen: 0 bis 1. weg: Brezen wandern an den Professor. */
+function stand(svg, { n = 7, kasse = null, haltung = "steht", gruppen = 0, weg = 0 }) {
   const add = leer(svg, 410); add(rechteck(0, 0, 720, 410, { fill: "#fbf1dc" })); add(rechteck(0, BODEN - 12, 720, 40, { fill: "#d8c7a4" }));
   // Stand: Pfosten, Theke, Markise
   for (const x of [262, 700]) add(rechteck(x - 6, 60, 12, 320, { fill: "#8a5a30" }));
@@ -117,44 +117,97 @@ function stand(svg, { n = 7, kasse = null, haltung = "steht", kopf = 0, geld = 0
   add(rechteck(516, 92, 172, 96, { fill: "#1d2320", stroke: "#625d55", "stroke-width": 5, rx: 8 })); if (kasse) { add(fest([602, 122], kasse[0], 38, "#fff")); add(fest([602, 163], kasse[1], 30, kasse[2])); } else add(fest([602, 141], "Kasse", 32, "#b9b2a6"));
   if (gruppen) { const o = gruppen; [[0, 2, "4,50" + NB + "€"], [3, 5, "4,50" + NB + "€"], [6, 6, "?"]].forEach(([a, b, t], i) => { const u = Math.min(Math.max(o * 3 - i, 0), 1); if (!u) return; const g = add(el("g", { opacity: u })), x1 = BX(a) - 26, x2 = BX(b) + 26, s = { stroke: "#fff", "stroke-width": 4 }; g.append(linie([x1, 276], [x2, 276], s), linie([x1, 266], [x1, 286], s), linie([x2, 266], [x2, 286], s), fest([(x1 + x2) / 2, 314], t, 36, "#fff")); }); }
   const px = 128;
-  if (geld) [[-74, 0, .1], [70, .15, .8], [-98, .3, .4], [92, .4, .2], [-54, .5, .6]].forEach(([dx, ab, w]) => { const u = Math.min(Math.max((geld - ab) / .5, 0), 1); if (u <= 0) return; add(el("ellipse", { cx: px + dx * u, cy: mix(BODEN - 150, BODEN - 3, u * u), rx: 12, ry: u === 1 ? 6 : 11 - 5 * w, fill: "#e8b923", stroke: "#8a6a10", "stroke-width": 2.5 })); });
-  const h = Math.sin(Math.min(kopf, 1) * Math.PI), arme = weg ? ["steht", { arm: [92, 92, 1.5], arm2: [-92, -92, 1.5], gesicht: weg === 1 ? "stolz" : "freundlich" }] : haltung;
+  const arme = weg ? ["steht", { arm: [92, 92, 1.5], arm2: [-92, -92, 1.5], gesicht: weg === 1 ? "stolz" : "freundlich" }] : haltung;
   const ZIEL = [[-24, -78], [-44, -78], [-64, -78], [26, -78], [46, -78], [66, -78], [0, -150]];
-  add(gruppe(`translate(${px + 26 * h} ${BODEN - 149 * PS * kopf * (1 - .12 * h)}) rotate(${180 * kopf + wackel}) scale(${PS})`, profBild(arme)));
+  add(gruppe(`translate(${px} ${BODEN}) scale(${PS})`, profBild(arme)));
   bis(Math.ceil(n)).forEach(i => { const u = i < Math.floor(n) ? 1 : n - i, v = weg ? weich(weg * 2400, i * 230, 700) : 0, z = [px + ZIEL[i][0] * PS, BODEN + ZIEL[i][1] * PS]; const x = mix(BX(i), z[0], v), y = mix(BY - 130 * (1 - u) * (1 - u), z[1], v) - 60 * Math.sin(v * Math.PI); add(breze(x, y, mix(1.28, .86, v))); });
 }
 const ZUWENIG = ["8,50" + NB + "€", "zu wenig", "#ff9a8a"];
-/* ---------- Denkblase im Film: erst die Mathefrage, dann sein Denkfehler ---------- */
-/* Die Blase ist auch im Dunkelmodus weiß, darum stehen hier feste Farben. bild(g) zeichnet den Inhalt in die Gruppe g */
-const denkText = (g, x, y, t, px = 60, f = "#24221f") => { const e = schrift([x, y], t); e.style.cssText = `font-size:${px}px;font-weight:700;fill:${f};stroke:none`; g.append(e); };
-const denkBlase = (svg, kasten, bild) => { const g = gedankenblase(e => svg.append(e), kasten); bild(g); return g; };
-const denkBlende = (g, von, nach) => g.animate([{ opacity: von }, { opacity: nach }], { duration: von < nach ? 300 : 200, fill: "both" }).finished;
-async function denkAblauf(svg, alt, kasten, frage, irrtum) {
-  for (const [bild, ms] of [[frage, 2800], [irrtum, 1700]]) { const g = denkBlase(svg, kasten, bild); await denkBlende(g, 0, 1); await warte(ms); if (alt()) return; await denkBlende(g, 1, 0); g.remove(); }
+/* ---------- 1 Für jede Breze 1 € (Film) ----------
+   Gezeichnet in Bögen von 390 Punkten Breite. Er legt für jede der vier Brezen mehr nur 1 €.
+   Eine Breze kostet 1,50 €: Die Verkäuferin beißt darum von jeder ein Drittel ab. Der richtige Preis ist nie zu lesen. */
+const brezenfilm = (() => {
+  const RAND = "#3b2c21", LILA = "#8a1660", D = "#24221f", BLAU = "#1259a8", ROT = "#c22a22";
+  const gruppe = (attr, ...t) => { const g = el("g", attr); g.append(...t); return g; }, flaeche = (d, fill, a = {}) => el("path", { d, fill, ...a }), zug = (d, st = RAND, w = 2, a = {}) => el("path", { d, fill: "none", stroke: st, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...a });
+  const kasten = (x, y, b, h, fill, a = {}) => el("rect", { x, y, width: b, height: h, fill, ...a }), schrift2 = (x, y, t, gr = 16, f = D) => { const e = el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central" }, t); e.style.cssText = `font-size:${gr}px;font-weight:700;fill:${f};stroke:none`; return e; };
+  const striche = (farbe, w, ...d) => gruppe({}, ...d.map(p => zug(p, farbe, w)));
+  { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, G = "#8f8779", br = d => s(d, "#8f8779", 2.6), a = x => `<ellipse cx="${x}" cy="-116.5" rx="4.3" ry="5" fill="#fff" stroke="${R}" stroke-width="1.1"/>`; Object.assign(PROFFIGUR.GESICHT, { augenhoch: a(-9.8) + a(3.8) + `<circle cx="-9.6" cy="-119.4" r="2"/><circle cx="4" cy="-119.4" r="2"/>` + br("M-13.6-124.6q3-2 6-.8M.6-125.2q4-2.4 7.2.4") + s("M-6-98H1.6", R, 1.7), ratlos: `<ellipse cx="-9.8" cy="-116" rx="4.6" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.1"/><circle cx="-11" cy="-114" r="2" fill="#1d1a19"/><ellipse cx="4" cy="-116" rx="4.6" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.1"/><circle cx="2.6" cy="-114" r="2" fill="#1d1a19"/>` + s("M-15-122.4l7-1.6M.4-128.4q4.4-3 8 .4", G, 2.6) + s("M-8.4-97.4q3-3 5.6-.6t5.6-1.6", R, 1.9) }); }
+function professor({ x, y, gr = 160, haltung = "steht", gesicht, greift, greift2, spiegel = false, dreh = 0, um = [0, 0], mehr = {} }) {
+  const m = gr / 160, o = { ...(typeof haltung === "string" ? PROFFIGUR.HALTUNG[haltung] : haltung), ...mehr }; if (gesicht) o.gesicht = gesicht;
+  const arm = (ziel, sx) => { const r = dreh * Math.PI / 180, px = (ziel[0] - x) / m * (spiegel ? -1 : 1) - um[0], py = (ziel[1] - y) / m - um[1], qx = px * Math.cos(r) + py * Math.sin(r) + um[0], qy = -px * Math.sin(r) + py * Math.cos(r) + um[1], dx = qx - sx, dy = qy + 86, w = Math.atan2(-dx, dy) * 180 / Math.PI; return [w - 6, w + 6, Math.hypot(dx, dy) / 43.8]; };
+  if (greift) o.arm = arm(greift, -10); if (greift2) o.arm2 = arm(greift2, 12);
+  const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m}) rotate(${dreh} ${um[0]} ${um[1]})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(o); return g;
 }
-const wasKosten = g => { // Mathefrage: 3 Brezen kosten 4,50 €. Was kosten 7?
-  denkText(g, 180, -136, "3", 60, "#b84a00"); g.append(breze(248, -136, 1.5)); denkText(g, 410, -136, "4,50" + NB + "€", 56, "#1259a8");
-  denkText(g, 180, -62, "7", 60, "#b84a00"); g.append(breze(248, -62, 1.5)); denkText(g, 384, -64, "?", 78, "#8a1660"); denkText(g, 446, -62, "€", 56, "#1259a8"); };
-const vierMehr = g => { denkText(g, 150, -98, "+ 4", 60, "#b84a00"); g.append(breze(246, -98, 1.5), el("path", { d: "M308 -98h46m-15 -13l15 13l-15 13", fill: "none", stroke: "#24221f", "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round" })); denkText(g, 448, -98, "+ 4" + NB + "€", 62, "#1259a8"); }; // sein Denkfehler: 4 mehr, also 4 € mehr
-const D_KASTEN = { x: 60, y: -204, b: 510, h: 208 };
+const HEMD = ["#2f9c57", "#e8730c", "#3f8fd2", "#b04a9c", "#d6402b", "#2a9a9a"], HAAR = ["#6d431a", "#2b211b", "#c98a2c", "#8b3a1c"];
+function mensch({ x, y, gr = 100, nr = 0, helfer = false, zeigt = false, spiegel = false, mund = "froh", haelt = false, arm }) {
+  const m = gr / (helfer ? 112 : 102), k = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m})`, "stroke-linecap": "round", "stroke-linejoin": "round", stroke: RAND, "stroke-width": Math.max(1.6, .55 / m) });
+  k.append(zug("M-7 0V-34M7 0V-34", helfer ? "#37312e" : "#2f4870", 9), flaeche("M-14-36Q-14-68 0-70Q14-68 14-36Z", helfer ? "#f3f1ec" : HEMD[nr % 6]));
+  if (helfer) k.append(flaeche("M-14-36Q-14-66-5-69L-3-36ZM14-36Q14-66 5-69L3-36Z", "#ff7a1a"));
+  k.append(zug(`M-11-60L${arm || (haelt ? "-2-46L34-54" : "-24-42")}M11-60L${zeigt ? "36-84" : haelt ? "36-62" : "24-42"}`, "#f2c6a0", 7), el("circle", { cy: -84, r: 15, fill: "#f2c6a0" }));
+  k.append(helfer ? flaeche("M-15-88Q-14-108 0-108Q14-108 15-88H24Q25-83 18-83H-15Z", "#d6402b") : flaeche("M-15-86Q-14-103 0-102Q14-103 15-86Q0-95-15-86Z", HAAR[(nr * 7 + 1) % 4]));
+  for (const p of [-5, 5]) k.append(el("circle", { cx: p + (zeigt ? 2 : 0), cy: -82, r: 1.7, fill: "#1d1a19", stroke: "none" })); k.append(zug({ froh: "M-5-75.5Q0-72 5-75.5", ernst: "M-4-75H5", traurig: "M-5-74Q0-77.5 5-74", offen: "M-1-75.5a2.4 2.6 0 1 0 3 0z" }[mund], RAND, 1.6));
+  return k;
+}
+function kind({ blick = [0, 0], spiegel = false, ...o }) {
+  const m = (o.gr || 100) / 102, g = gruppe({ transform: `translate(${o.x} ${o.y}) scale(${spiegel ? -m : m} ${m})` });
+  for (const p of [-5.6, 5.6]) g.append(el("circle", { cx: p + (o.zeigt ? 1 : 0), cy: -83, r: 4.3, fill: "#fff", stroke: RAND, "stroke-width": 1 }), el("circle", { cx: p + (o.zeigt ? 1 : 0) + blick[0] * 2.4, cy: -83 + blick[1] * 2.4, r: 2, fill: "#1d1a19" }));
+  g.append(...[-7, 7].map(p => zug(`M${p}-2H${p - 6}`, "#37312e", 7)));
+  return gruppe({}, mensch({ ...o, spiegel }), g);
+}
+  function denkblase({ x, y, b, h, kopf, op = 1 }, ...t) { const g = gruppe({ opacity: op }); gedankenblase(e => g.append(gruppe({ transform: "scale(.5)" }, e)), { x: 2 * x, y: 2 * y, b: 2 * b, h: 2 * h, kopf: kopf.map(v => 2 * v) }); g.append(...t); return g; }
+  const mix = (a, b, u) => a + (b - a) * u, blass = (op, ...t) => gruppe({ opacity: op }, ...t);
+  function buehne(svg) { svg.setAttribute("viewBox", "0 0 720 552"); const g = gruppe({ transform: `scale(${720 / 390})` }); svg.replaceChildren(g); return e => (g.append(e), e); }
+  const brot = breze, BX = i => 134 + i * 38, BY = 164, geld = (x, y, u = 1) => blass(Math.min(1, u * 3), el("circle", { cx: x, cy: y, r: 13.5, fill: "#f0c04a", stroke: "#8a6414", "stroke-width": 2 }), schrift2(x, y + .5, "1 €", 14, "#4a3206"));
+  /* Breze, von der rechts unten ein Drittel fehlt. biss: 0 bis 1 */
+  let nr = 0;
+  const stueck = (x, y, s, biss = 0, w = 0) => { if (biss <= 0) return brot(x, y, s, w); const id = "biss" + (nr = (nr + 1) % 90), m = el("mask", { id, maskUnits: "userSpaceOnUse", x: -40, y: -40, width: 80, height: 80 }); m.append(kasten(-40, -40, 80, 80, "#fff")); for (const [p, q, r] of [[24, 14, 13], [12, 25, 12], [27, 0, 10], [25, 26, 13]].slice(0, Math.ceil(biss * 4))) m.append(el("circle", { cx: p, cy: q, r, fill: "#000" })); return gruppe({ transform: `translate(${x} ${y}) scale(${s}) rotate(${w})` }, m, gruppe({ mask: `url(#${id})` }, brot(0, 0, 1))); };
+  const kruemel = (x, y, u) => gruppe({ opacity: 1 - u * .6 }, ...[[-14, 9, 2], [-6, 16, 2.6], [5, 12, 1.8], [13, 18, 2.4], [18, 7, 1.7], [-20, 19, 1.8]].map(([a, c, r]) => el("circle", { cx: x + a * (.5 + u), cy: y + c * u * 2.2, r, fill: "#b8702c" })));
+  const laden = () => { const g = gruppe({}, kasten(0, 0, 390, 300, "#fbf1dc"), kasten(0, 238, 390, 62, "#d8c7a4")); for (let i = 0; i < 7; i++) g.append(flaeche(`M${i * 56} 0h56v16q-28 14-56 0z`, i % 2 ? "#fff" : "#c8402f", { stroke: "#5e3413", "stroke-width": 1.4 })); return g; };
+  const theke = () => gruppe({}, kasten(114, 210, 276, 48, "#b98350", { stroke: "#5e3413", "stroke-width": 2 }), flaeche("M122 144H390V213H103Z", "#dcb07a", { stroke: "#5e3413", "stroke-width": 2 }));
+  /* Klammer unter den Brezen a bis b mit Preis */
+  const klammer = (a, b, t, f = D, gr = 21, y = 187) => gruppe({}, zug(`M${BX(a) - 16} ${y - 4}v5H${BX(b) + 16}v-5`, f, 2.6), schrift2((BX(a) + BX(b)) / 2, y + 13, t, gr, f));
+  /* Verkäuferin hinter der Theke. hand: [x, y] im Bild, backen: volle Backen */
+  const frau = ({ x = 306, blick = [0, .8], mund = "froh", hand, isst = 0, voll = 0 }) => { const m = 176 / 102, y = 252, g = gruppe({}, kind({ x, y, gr: 176, nr: 5, blick, mund, arm: hand ? "-11-60" : undefined })), o = gruppe({ transform: `translate(${x} ${y}) scale(${m})` }); o.append(flaeche("M-11-62L-9-36H9L11-62Q0-56-11-62Z", "#fff", { stroke: RAND, "stroke-width": 1.2 }), flaeche("M-13-98Q-20-112-6-113Q0-120 7-113Q20-111 13-98Q0-104-13-98Z", "#fff", { stroke: RAND, "stroke-width": 1.4 }));
+    if (voll) { const k = 1 + .14 * Math.sin(isst / 70); o.append(...[-8.5, 8.5].map(p => el("ellipse", { cx: p, cy: -76, rx: 5.4 * voll * k, ry: 5 * voll / k, fill: "#f2c6a0", stroke: "#8a5a3c", "stroke-width": .8 }))); }
+    g.append(o); return g; };
+  /* Ihr Arm liegt vor der Theke, damit man sieht, wer zugreift */
+  const greift = ([hx, hy], x = 306) => gruppe({}, zug(`M${x - 19} 150Q${mix(x - 19, hx, .4) - 14} ${Math.max(150, hy) + 6} ${hx} ${hy}`, RAND, 14), zug(`M${x - 19} 150Q${mix(x - 19, hx, .4) - 14} ${Math.max(150, hy) + 6} ${hx} ${hy}`, "#f2c6a0", 11));
+  const er = o => professor({ x: 58, y: 250, gr: 156, spiegel: true, ...o }), reihe = (n, bisse = []) => gruppe({}, ...Array.from({ length: n }, (_, i) => stueck(BX(i), BY, .68, bisse[i] || 0)));
+  return {
+    frage(svg, t) { // 3 Brezen kosten 4,50 €. Er will 7. Was kosten sie?
+      const add = buehne(svg), op = weich(t, 500, 250); add(laden()); add(frau({ blick: [-.9, .1] })); add(theke()); add(reihe(3)); add(klammer(0, 2, "4,50 €")); add(er({ gesicht: "augenhoch" }));
+      if (op) add(denkblase({ x: 4, y: 18, b: 214, h: 66, kopf: [66, 96], op }, schrift2(46, 51, "7", 34), brot(82, 51, .95), schrift2(118, 50, "=", 30), schrift2(168, 51, "? €", 34, LILA)));
+    },
+    legen(svg, t) { // Sie legt vier dazu. Er legt für jede 1 € hin
+      const add = buehne(svg), n = Math.min(4, t / 640), k = Math.floor(n), q = n - k, h = k < 4 ? weich(q, 0, .35) : 1, g = k < 4 ? weich(q, .45, .3) : 0, ziel = BX(3 + Math.min(k, 3)); add(laden()); add(frau({ blick: [-.2, .9], hand: k < 4 ? [mix(270, ziel, h), mix(130, BY - 8, h)] : undefined })); add(theke()); add(reihe(3 + k)); if (k < 4 && q > .02) { const hx = mix(270, ziel, h), hy = mix(132, BY, h); if (q < .5) add(greift([hx, hy - 8])); add(stueck(hx, hy, .68)); } add(klammer(0, 2, "4,50 €"));
+      for (let i = 0; i < k; i++) add(geld(BX(3 + i), 194)); if (g) add(geld(mix(120, ziel, g), mix(176, 194, g) - 26 * Math.sin(g * Math.PI), g)); add(er({ gesicht: "stolz", greift: [104 + 14 * Math.sin(g * Math.PI), 178] }));
+    },
+    still(svg, t) { // Sie schaut auf das Geld, dann auf ihn
+      const add = buehne(svg); add(laden()); add(frau({ blick: t < 650 ? [-.2 - .5 * Math.sin(t / 100), .95] : [-.95, .1], mund: "ernst" })); add(theke()); add(reihe(7)); add(klammer(0, 2, "4,50 €")); for (let i = 3; i < 7; i++) add(geld(BX(i), 194)); add(er({ gesicht: "stolz" }));
+    },
+    beissen(svg, t) { // Für 1 € gibt es nur ein Stück: Sie beißt von jeder ab
+      const add = buehne(svg), START = [0, 1500, 2400, 3050, 3600]; let k = 0; while (k < 4 && t >= START[k + 1]) k++; const d = k < 4 ? START[k + 1] - START[k] : 1, q = k < 4 ? (t - START[k]) / d : 1, X = BX(3 + Math.min(k, 3)), auf = weich(q, .05, .25) - weich(q, .72, .22), hx = mix(X, 292, auf), hy = mix(BY, 122, auf), biss = q > .42 ? 1 : 0, bisse = [0, 0, 0, ...[0, 1, 2, 3].map(i => i < k ? 1 : 0)];
+      add(laden()); add(frau({ blick: [-.8, k < 4 && auf > .5 ? .4 : .2], mund: k < 4 && auf > .7 && !biss ? "offen" : "ernst", hand: k < 4 ? [hx - 4, hy + 6] : undefined, isst: t, voll: Math.min(1, (k + biss) * .34) })); add(theke()); for (let i = 0; i < 7; i++) if (i !== 3 + k) add(stueck(BX(i), BY, .68, bisse[i])); if (k < 4) { add(greift([hx - 13, hy + 10])); add(stueck(hx, hy, mix(.68, .95, auf), biss)); add(zug(`M${hx - 15} ${hy + 8}l7 2`, "#f2c6a0", 7)); if (q > .42 && q < .8) add(kruemel(302, 126, (q - .42) / .38)); if (q > .42 && q < .62) add(striche("#e0a800", 3.5, "M330 100l10-8", "M334 114h12", "M282 96l-8-9")); }
+      add(klammer(0, 2, "4,50 €")); for (let i = 3; i < 7; i++) add(geld(BX(i), 194)); add(er({ gesicht: t < 550 ? "stolz" : "erschrocken" }));
+    },
+    vergleich(svg, t) { // Nah: Für 1 € bekommt er weniger als eine ganze Breze
+      const add = buehne(svg), w = 5 * Math.sin(t / 260); add(kasten(0, 0, 390, 300, "#fbf1dc")); add(kasten(0, 238, 390, 62, "#d8c7a4")); add(professor({ x: 82, y: 372, gr: 320, spiegel: true, gesicht: "ratlos", greift: [196, 166] })); add(stueck(222, 122, 2.1, 1, w)); add(geld(222, 200)); add(zug("M202 160l10 -3M201 168l11 0", "#f2c6a0", 12)); add(brot(334, 122, 2.1)); if (t < 500) add(kruemel(240, 150, t / 500));
+    },
+    schluss(svg, t = 9e3) { // Vier ganze Brezen kommen auf die Theke. Was kosten alle 7?
+      const add = buehne(svg), h = weich(t, 0, 500), op = weich(t, 650, 250); add(laden()); add(frau({ blick: [-.95, .1], voll: .8, isst: t < 2000 ? t : 0 })); add(theke()); add(reihe(3)); if (h < 1) { add(greift([BX(3) - 12, BY + 10 - 34 * (1 - h)])); add(kasten(BX(3) - 20, BY - 34 * (1 - h) - 16, 154, 32, "#f4ead6", { rx: 6, stroke: RAND, "stroke-width": 1.6 })); } for (let i = 3; i < 7; i++) add(brot(BX(i), BY - 34 * (1 - h), .68)); add(klammer(0, 2, "4,50 €", D, 21)); add(er({ gesicht: "verlegen", greift: [98, 150] })); add(stueck(100, 146, .68, 1, -10));
+      if (op) add(blass(op, zug(`M${BX(0) - 18} 140v-7H${BX(6) + 18}v7`, LILA, 4), gruppe({}, kasten(164, 84, 98, 42, "#fff", { rx: 8, stroke: LILA, "stroke-width": 3 }), schrift2(213, 106, "? €", 32, LILA)), zug("M213 126v7", LILA, 4)));
+    }
+  };
+})();
 async function szeneBrezen(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Ein Brezenstand. Auf der Tafel steht: 3 Brezen 4,50 Euro. Professor Daumen fragt sich: Was kosten 7 Brezen? Er denkt: 4 Brezen mehr, also 4 Euro mehr. Er kauft 7 Brezen und bezahlt 8,50 Euro. Die Kasse zeigt: zu wenig. Er macht einen Kopfstand, damit Münzen aus seiner Hosentasche fallen. Er denkt wieder an seine Frage."></svg>';
-  const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  const ENDE = { kasse: ZUWENIG, haltung: "kopfstand", kopf: 1, geld: 1 }, frage = () => denkBlase(svg, { ...D_KASTEN, kopf: [46, 330] }, wasKosten);
-  const bild = o => { stand(svg, o); svg.setAttribute("viewBox", "0 -210 720 620"); svg.prepend(rechteck(0, -210, 720, 214, { fill: "#fbf1dc" })); }; // oben Platz für die Denkblase
-  if (ruhig) { bild(ENDE); frage(); sag("„So findet man Kleingeld.“"); return fertig(); }
-  bild({ n: 0, haltung: ["steht", { arm: [40, 150] }] }); await warte(700); if (alt()) return;
-  await denkAblauf(svg, alt, { ...D_KASTEN, kopf: [150, 168] }, wasKosten, vierMehr); if (alt()) return;
-  sag("„Sieben Brezen, bitte.“"); await lauf(1300, u => bild({ n: 7 * u })); await warte(200); if (alt()) return;
-  blase.hidden = true; bild({ kasse: ["8,50" + NB + "€", "bezahlt", "#ffe08a"], haltung: "stolz" }); await warte(900); if (alt()) return;
-  bild({ kasse: ZUWENIG, haltung: "erschrickt" }); await warte(900); if (alt()) return;
-  sag("„In der Hose ist noch Kleingeld.“"); bild({ kasse: ZUWENIG }); await warte(700); if (alt()) return;
-  await lauf(700, u => bild({ kasse: ZUWENIG, haltung: "kopfstand", kopf: weich(u, 0, 1) })); if (alt()) return;
-  await lauf(1000, u => bild({ kasse: ZUWENIG, haltung: "kopfstand", kopf: 1, geld: u, wackel: 6 * Math.sin(u * 20) * (1 - u) })); if (alt()) return;
-  bild(ENDE); sag("„So findet man Kleingeld.“"); await denkBlende(frage(), 0, 1); await warte(1400); if (!alt()) fertig();
+  const nr = ++filmLauf, alt = () => nr !== filmLauf; blase.hidden = true;
+  ziel.innerHTML = '<svg role="img" aria-label="Auf der Theke liegen 3 Brezen für 4,50 Euro. Professor Daumen will 7 Brezen. Die Verkäuferin legt vier dazu, und er legt für jede davon nur 1 Euro hin. Sie schaut auf das Geld. Dann beißt sie von jeder dieser vier Brezen ein Stück ab. Er hält eine angebissene Breze neben eine ganze. Am Ende liegen 7 ganze Brezen da, der Preis hat ein Fragezeichen."></svg>'; const svg = ziel.firstChild;
+  if (ruhig) { brezenfilm.schluss(svg); return fertig(); }
+  const lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const v = Math.min(Math.max(t - t0, 0), ms); f(v); v < ms && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
+  for (const [ms, bild] of [[3400, "frage"], [2900, "legen"], [1300, "still"], [3500, "beissen"], [2100, "vergleich"], [2200, "schluss"]]) { await lauf(ms, t => brezenfilm[bild](svg, t)); if (alt()) return; }
+  fertig();
 }
-const NACHFILM = { kasse: ZUWENIG, haltung: "kopfstand", kopf: 1, geld: 1 };
+const NACHFILM = { kasse: ZUWENIG, haltung: "verlegen" };
 stand($("b1"), NACHFILM); beimZeigen["brezen-1"] = einmal(filmBuehne($("brezen-1"), szeneBrezen));
 auswahl($("a-b1"), { frage: "Kosten 7 Brezen mehr oder weniger als 9 €?", antworten: [
   ["weniger als 9 €", false, "3 Brezen kosten 4,50 €. Und noch einmal 3 Brezen kosten wieder 4,50 €. Wie viel ist das zusammen für 6 Brezen?"],
@@ -474,7 +527,7 @@ stand($("z1"), NACHFILM);
 schritte("a-z1", [
   { frage: "Was kostet 1 Breze?", einheit: "€", wert: 1.5, ok: "4,50 € : 3 = 1,50 €.", fehler: [F(1, "So hat der Professor gerechnet: für jede Breze mehr 1 €. Dann würden 3 Brezen aber nur 3 € kosten."), F(13.5, "Du hast mal genommen. 1 Breze kostet weniger als 3."), F(15, "Das Komma ist verrutscht. 3 Brezen kosten nur 4,50 €.")], sonst: "3 Brezen kosten 4,50 €. Von 3 zu 1 heißt: geteilt durch 3.", hilfen: ["Von 3 Brezen zu 1 Breze: geteilt durch 3. Beim Preis auch.", "4,50 : 3 = 1,50."] },
   { frage: "Was kosten 7 Brezen?", einheit: "€", wert: 10.5, ok: "7 · 1,50 € = 10,50 €. Bezahlt hat er 8,50 €. Es haben also 2 € gefehlt.", fehler: [F(8.5, "Das hat der Professor bezahlt. Er hat für 4 Brezen mehr nur 4 € dazugelegt."), F(31.5, "4,50 € kosten schon 3 Brezen. Nimm den Preis für eine mal 7."), F(9, "Das kosten 6 Brezen.")], sonst: "Eine Breze kostet 1,50 €. Er will 7 davon.", hilfen: ["Von 1 zu 7: mal 7. Beim Preis auch.", "1,50 · 7 = 10,50."],
-    dann: () => { $("ende-merke").hidden = false; const K = ["10,50" + NB + "€", "danke", "#9fe0ae"]; bewegung($("z1"), 4600, t => t < 1200 ? stand($("z1"), { kasse: t > 400 ? K : ZUWENIG, haltung: "kopfstand", kopf: 1 - weich(t, 400, 750), geld: t < 400 ? 1 : 0 }) : stand($("z1"), { kasse: K, weg: Math.min(1, Math.max(.001, (t - 1500) / 2900)) })); if (profAn) spricht($("blase-ende"), "„Alle sieben richtig bezahlt. Kann mir bitte jemand die Tür aufmachen?“"); } }], { sprung: true });
+    dann: () => { $("ende-merke").hidden = false; const K = ["10,50" + NB + "€", "danke", "#9fe0ae"]; bewegung($("z1"), 4600, t => t < 1200 ? stand($("z1"), { kasse: t > 400 ? K : ZUWENIG, haltung: t > 400 ? "stolz" : "verlegen" }) : stand($("z1"), { kasse: K, weg: Math.min(1, Math.max(.001, (t - 1500) / 2900)) })); if (profAn) spricht($("blase-ende"), "„Alle sieben richtig bezahlt. Kann mir bitte jemand die Tür aufmachen?“"); } }], { sprung: true });
 
 /* Besuche vom Professor */
 nachAntwort("a-r1-2", { gesicht: "verlegen", satz: "„Ich runde gern früh. Dann bin ich schneller falsch.“" });
