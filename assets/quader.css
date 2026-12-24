@@ -33,9 +33,6 @@
 /* Erste Seite: Die Tafel und „Überspringen“ stehen unter dem Bild, das Endbild bleibt frei */
 #sand-1 .zwischen{position:static;background:#1c1a17}
 #sand-1 .zwischen strong{margin:.2rem 0}
-#sand-1 .pfeil.nur-film,#sand-1 .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#sand-1.film .pfeil.nur-film:not(.bereit){height:2.75rem}
-#sand-1.film .ecke{top:auto;bottom:.4rem;left:.4rem;right:auto}
 #sand-1:not(.film) .ecke{top:.3rem;left:auto;right:.3rem}
 /* Wiederholknopf unten links, dort ist in allen Bildern Platz */
 .seite:not(#sand-1) .ecke{top:auto!important;bottom:.3rem;left:.3rem!important;right:auto}
@@ -44,3 +41,4 @@
 .weg svg{width:3.2rem;height:auto;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round}
 .weg .schnitt{stroke:var(--z);stroke-width:4.5;stroke-dasharray:7 5}
 .weg[aria-pressed=true] .schnitt{stroke:currentColor}
+#blase-ende:before{left:86%}

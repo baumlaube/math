@@ -146,52 +146,47 @@ function wuerfelNetz(felder) {
 }
 
 /* ---------- 1 Der Sandkasten ---------- */
-/* 1 m = 100. V: Sand im Kasten in m³, über 3 m³ liegt der Rest als Kegel darauf. haufen: Sand links daneben. Der Professor ist 1,80 m groß. */
+/* 1 m = 84. V: Sand im Kasten in m³, über 3 m³ liegt der Rest als breiter Haufen darauf und läuft über. haufen: Sand links daneben. Der Professor ist 1,80 m groß und steht rechts neben dem Kasten. */
 const SAND = "#e3c27a", SRAND = "#b08a3c", HOLZ = ["#b98550", "#d3a676", "#93653a"], KASTEN = { l: "3 m", b: "2 m", h: "0,5 m", g: 32 };
-const SP = Object.assign((x, y, z) => [282 + (x + KX * z) * 100, 392 - (y + KY * z) * 100], { m: 100 });
+const SM = 84, SP = Object.assign((x, y, z) => [262 + (x + KX * z) * SM, 392 - (y + KY * z) * SM], { m: SM });
 function huelle(ps) { const q = [...ps].sort((a, b) => a[0] - b[0] || a[1] - b[1]), k = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), halb = l => { const r = []; for (const p of l) { while (r.length > 1 && k(r[r.length - 2], r[r.length - 1], p) <= 0) r.pop(); r.push(p); } return r.slice(0, -1); }; return [...halb(q), ...halb(q.reverse())]; }
 function kegelBerg(add, V, [x, y, z], steil = .85) { if (V < .01) return; const r = Math.cbrt(3 * V / (steil * Math.PI)), rund = bis(40).map(i => { const q = i * Math.PI / 20; return SP(x + r * Math.cos(q), y, z + r * Math.sin(q)); }), o = SP(x, y + r * steil, z);
-  const h = huelle([...rund, [o[0] - 6, o[1] + 4], [o[0] + 6, o[1] + 4], [o[0], o[1] + 1]]); add(vieleck(h, { fill: SAND, stroke: SRAND, "stroke-width": 3 })); for (const [a, b] of [[-.3, .5], [.2, .35], [.05, .7], [-.12, .25], [.42, .72], [-.5, .8]]) add(el("circle", { cx: o[0] + a * r * 100, cy: o[1] + b * r * steil * 100 + 10, r: 2.6, fill: SRAND })); }
-/* Ein Hochkipper: Beim Kippen hebt eine Schere die Mulde an, damit der Sand auch auf den Berg fällt */
-const HUB = 130 / 28;
-function laster(add, x, kipp, rest) {
-  const hub = kipp * HUB; if (hub > 2) for (const [a, b] of [[-205, -95], [-95, -205]]) add(linie([x + a, 340], [x + b, 332 - hub - Math.sin(kipp * Math.PI / 180) * -b], { stroke: "#5d6470", "stroke-width": 10 }));
-  add(rechteck(x - 330, 338, 246, 16, { fill: "#5d6470" })); const g = add(el("g", { transform: `translate(0 ${-hub}) rotate(${kipp} ${x} 336)` }));
-  if (rest > .03) g.append(vieleck([[x - 280, 246], [x - 200, 246 - 30 * rest], [x - 90, 246 - 34 * rest], [x - 8, 246]], { fill: SAND, stroke: SRAND, "stroke-width": 3 }));
-  g.append(rechteck(x - 290, 241, 290, 95, { fill: "#d6402b", stroke: "#3b2c21", "stroke-width": 4, rx: 4 })); for (const i of bis(4)) g.append(linie([x - 232 + i * 58, 246], [x - 232 + i * 58, 332], { stroke: "#8f2417", "stroke-width": 4 }));
-  for (const d of [130, 236]) add(el("circle", { cx: x - d, cy: 366, r: 30, fill: "#37312e" })), add(el("circle", { cx: x - d, cy: 366, r: 12, fill: "#b9b2a6" }));
-}
-const STECKT = ["erschrickt", {}];
-function sandBild(svg, { V = 5.5, haufen = 0, prof = STECKT, px = 2.46, wagen = null, strahl = 0, m = true, burg = false, boden = false, frage = "", text = "" } = {}) {
-  const add = leer(svg, 450); add(rechteck(0, 0, 720, 450, { fill: "#cdeafc" })); add(rechteck(0, 312, 720, 138, { fill: "#8cc36c" })); add(el("circle", { cx: 664, cy: 48, r: 26, fill: "#ffd23f" }));
-  if (wagen) laster(add, wagen.x, wagen.kipp, wagen.rest);
-  if (haufen > .01) kegelBerg(add, haufen, [-1.4 - KX * .8, 0, .8]);
-  const y = Math.min(V, 3) / 6, b = { stroke: "#3b2c21", "stroke-width": 3 };
+  const h = huelle([...rund, [o[0] - 6, o[1] + 4], [o[0] + 6, o[1] + 4], [o[0], o[1] + 1]]); add(vieleck(h, { fill: SAND, stroke: SRAND, "stroke-width": 3 })); for (const [a, b] of [[-.3, .5], [.2, .35], [.05, .7], [-.12, .25], [.42, .72], [-.5, .8]]) add(el("circle", { cx: o[0] + a * r * SM, cy: o[1] + b * r * steil * SM + 10, r: 2.4, fill: SRAND })); }
+/* Sand über dem Rand als Höhenfeld wie im Film: V m³ mehr als in den Kasten passen. Böschung 0,85. Gut ein Drittel läuft auf die Wiese, der Rest liegt oben. Die Höhen sind so gewählt, dass der Rauminhalt stimmt. */
+const UEB = (() => { const S = .125, vj = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }, abst = (a, b) => Math.min(a, 3 - a, b, 2 - b);
+  const oben = (a, b) => { const d = .85 * Math.max(0, abst(a, b)), k = .8 + .06 * Math.sin(a * 2.6 + .5), w = .07; return Math.max(0, -w * Math.log(Math.exp(-d / w) + Math.exp(-k / w)) + w * Math.log(1 + Math.exp(-k / w))); };
+  const aussen = (a, b, st) => { const da = Math.max(-a, a - 3, 0), db = Math.max(-b, b - 2, 0), ecke = db > da ? Math.min(a, 3 - a) : Math.min(b, 2 - b); return Math.max(0, Math.min(.54, st * (.5 * (.25 + .75 * vj(ecke / .7)) + .15 * Math.sin(a * 4.3 + b * 3.1 + .6))) - .85 * Math.hypot(da, db)); };
+  const A = bis(40).map(i => -1 + S * i), B = bis(32).map(i => -1 + S * i), mitte = A.flatMap(a => B.map(b => [a + S / 2, b + S / 2])), drin = ([a, b]) => a > 0 && a < 3 && b > 0 && b < 2, IN = mitte.filter(drin), AUS = mitte.filter(q => !drin(q)), summe = (l, f) => l.reduce((n, q) => n + f(...q), 0) * S * S, vo = summe(IN, oben);
+  return { S, A, B, von(V) { let lo = 0, hi = 1.8; for (let i = 0; i < 12; i++) { const m = (lo + hi) / 2; summe(AUS, (a, b) => aussen(a, b, m)) < .38 * V ? lo = m : hi = m; } const k = (V - summe(AUS, (a, b) => aussen(a, b, lo))) / vo; return { oben: (a, b) => .5 + k * oben(a, b), aussen: (a, b) => aussen(a, b, lo) }; } }; })();
+const SANDTON = ["#c9a55c", "#d3b067", "#dcba70", "#e3c27a", "#ebcd89", "#f0d596"];
+/* teil: welche Felder jetzt drankommen (a nach rechts, b nach hinten), hoch: Höhe an einer Stelle */
+function sandfeld(add, teil, hoch) { const { S, A, B } = UEB, zellen = [];
+  for (const b of [...B].reverse()) { const farben = {}; for (const a of A) { if (!teil(a + S / 2, b + S / 2)) continue; const e = [[a, b], [a + S, b], [a + S, b + S], [a, b + S]].map(([x, z]) => [x, hoch(x, z), z]), h = e.map(q => q[1]); if (Math.max(...h) < .012) continue; const u = Math.max(-1, Math.min(1, ((h[0] - h[1]) * -.6 - (h[3] - h[0]) * .75) / S * .9)), t = SANDTON[Math.round((u + 1) * 2.5)]; farben[t] = (farben[t] || "") + "M" + e.map(q => SP(...q).map(v => v.toFixed(1)).join(" ")).join("L") + "Z"; } zellen.push(...Object.entries(farben)); }
+  add(pfad(zellen.map(z => z[1]).join(""), { fill: SRAND, stroke: SRAND, "stroke-width": 5 })); for (const [t, d] of zellen) add(pfad(d, { fill: t, stroke: t, "stroke-width": .9 })); }
+/* Der Professor aus Sand: dieselbe Figur, alle Farben werden zu Sandtönen */
+const sandton = html => html.replace(/#[0-9a-f]{3,8}\b/gi, f => { const h = f.length < 6 ? [...f.slice(1, 4)].map(c => c + c).join("") : f.slice(1, 7), [r, g, b] = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)), u = (r * .3 + g * .6 + b * .1) / 255; return `rgb(${[[150, 240], [112, 212], [48, 146]].map(([p, q]) => Math.round(p + (q - p) * u))})`; });
+const KINN = { arm: [38, 204, 1.12], arm2: [-14, 4] }, RATLOS = ["steht", { ...KINN, gesicht: "verlegen" }];
+function sandBild(svg, { V = 5.5, haufen = 0, prof = RATLOS, m = true, burg = false, boden = false, frage = "", text = "" } = {}) {
+  const add = leer(svg, 450); add(rechteck(0, 0, 720, 450, { fill: "#cdeafc" })); add(rechteck(0, 282, 720, 168, { fill: "#8cc36c" })); add(el("circle", { cx: 664, cy: 48, r: 26, fill: "#ffd23f" }));
+  const figur = Math.abs(V - 3) < 1e-6 && haufen > 2.4; if (haufen > .01) kegelBerg(add, haufen - (figur ? .3 : 0), [-1.65, 0, .9]);      // 0,3 m³ stecken im Professor aus Sand
+  if (figur && profAn) { const f = SP(-1.55, 0, -.25); add(el("ellipse", { cx: f[0], cy: f[1], rx: 40, ry: 9, fill: SAND, stroke: SRAND, "stroke-width": 2.5 })); const g = figurProf(add, f[0], f[1], .945, RATLOS); g.setAttribute("transform", `translate(${f[0]} ${f[1]}) scale(-.945 .945)`); g.innerHTML = sandton(g.innerHTML); }
+  const y = Math.min(V, 3) / 6, b = { stroke: "#3b2c21", "stroke-width": 3 }, zuviel = V > 3.001 ? UEB.von(V - 3) : null;
+  if (zuviel) sandfeld(add, (a, z) => z > 2 || (a < 0 && z > 0), zuviel.aussen);
   add(vieleck([SP(0, 0, 2), SP(3, 0, 2), SP(3, .5, 2), SP(0, .5, 2)], { fill: HOLZ[1], ...b })); add(vieleck([SP(0, 0, 0), SP(0, 0, 2), SP(0, .5, 2), SP(0, .5, 0)], { fill: HOLZ[0], ...b })); add(vieleck([SP(0, 0, 0), SP(3, 0, 0), SP(3, 0, 2), SP(0, 0, 2)], { fill: "#a4744a" }));
-  const flaeche = (z0, z1) => add(vieleck([SP(0, y, z0), SP(3, y, z0), SP(3, y, z1), SP(0, y, z1)], { fill: SAND }));
-  if (V > .02) flaeche(0, 2); if (profAn && prof) { const f = SP(px, burg ? .5 : 0, 1); figurProf(add, f[0], f[1], 1.125, prof); } if (V > .02 && !burg) flaeche(0, 1);
+  if (V > .02) add(vieleck([SP(0, y, 0), SP(3, y, 0), SP(3, y, 2), SP(0, y, 2)], { fill: SAND }));
   if (burg) for (const [x, h] of [[.35, .35], [.95, .5], [1.55, .35]]) { klotz(add, SP, [x, .5, .7], [.4, h, .4], { farbe: ["#d9b566", SAND, "#c29b4c"], rand: { stroke: SRAND, "stroke-width": 2.5 } }); }
   add(vieleck([SP(0, 0, 0), SP(3, 0, 0), SP(3, .5, 0), SP(0, .5, 0)], { fill: HOLZ[0], ...b })); add(vieleck([SP(3, 0, 0), SP(3, 0, 2), SP(3, .5, 2), SP(3, .5, 0)], { fill: HOLZ[2], ...b }));
-  if (V > 3) kegelBerg(add, V - 3, [1.5, .5, 1]);
-  if (strahl) { const o = SP(1.5, Math.max(y, .1) + (V > 3 ? .85 * Math.cbrt(3 * (V - 3) / (.85 * Math.PI)) : 0), 1); const y0 = 336 - wagen.kipp * HUB - 30; for (const [f, w] of [[SRAND, 40], [SAND, 35]]) add(pfad(`M${wagen.x + 8} ${y0}Q${o[0]} ${y0 - 14} ${o[0]} ${Math.min(Math.max(o[1] + 16, y0), 320)}`, { stroke: f, "stroke-width": w })); }
+  if (zuviel) { sandfeld(add, (a, z) => a > 0 && a < 3 && z > 0 && z < 2, zuviel.oben); sandfeld(add, (a, z) => (a > 3 && z < 2) || z < 0, zuviel.aussen); const d = `M${[SP(0, .5, 0), SP(3, .5, 0), SP(3, .5, 2), SP(0, .5, 2)].map(q => q.join(" ")).join("L")}Z`; add(pfad(d, { stroke: "#fff", "stroke-width": 7, "stroke-opacity": .85 })); add(pfad(d, { stroke: "#4e3018", "stroke-width": 3.5, "stroke-dasharray": "10 8" })); }
   if (boden) { add(vieleck([SP(0, 0, 0), SP(3, 0, 0), SP(3, 0, 2), SP(0, 0, 2)], { fill: "#f3d9ea", "fill-opacity": .8, stroke: LILA, "stroke-width": 4, "stroke-dasharray": "10 7" })); const f = SP(1.5, 0, 1); add(txt(f[0], f[1], "? m²", 34, LILA)); }
-  if (m) masse(add, SP, 3, .5, 2, KASTEN); if (frage) { const f = SP(1.5, .25, 0); add(txt(f[0], f[1] + 2, frage, 34, LILA)); } if (text) add(txt(300, 40, text, 40, LILA));
+  if (m) masse(add, SP, 3, .5, 2, KASTEN); if (frage) { const f = SP(1.5, .25, 0); add(txt(f[0], f[1] + 2, frage, 32, LILA)); } if (text) add(txt(300, 40, text, 40, LILA));
+  if (profAn && prof) { const f = SP(4.2, 0, 1.4); figurProf(add, f[0], f[1], .945, prof); }
 }
-async function szeneSand(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg class="hell" role="img" aria-label="Professor Daumen steht in einem leeren Sandkasten. Ein Lastwagen kippt Sand hinein. Es kommt immer mehr Sand, bis ein Berg auf dem Kasten liegt und der Professor bis zum Hals darin steckt."></svg>';
-  const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  const satz = "„3 + 2 + 0,5. Das macht 5,5 Kubikmeter.“", schluss = "„Ich glaube, das war eine Schaufel zu viel.“";
-  if (ruhig) { sandBild(svg); sag(schluss); return fertig(); }
-  const w = { x: 262, kipp: 0, rest: 1 }; sandBild(svg, { V: 0, prof: "steht", wagen: { ...w, x: -30 } }); sag(satz); await lauf(1700, u => sandBild(svg, { V: 0, prof: "steht", wagen: { ...w, x: mix(-30, 262, u * (2 - u)) } })); if (alt()) return; await warte(1100); if (alt()) return;
-  sag("„Bitte alles hinein.“"); await lauf(900, u => sandBild(svg, { V: 0, prof: "stolz", wagen: { ...w, kipp: 28 * u } })); if (alt()) return;
-  await lauf(3400, u => { const V = 5.5 * u; if (V > 2.4) blase.hidden = true; sandBild(svg, { V, strahl: u < 1, prof: V < 1.6 ? "stolz" : V < 2.8 ? ["steht", { gesicht: "erschrocken" }] : STECKT, wagen: { ...w, kipp: 28, rest: 1 - u } }); }); if (alt()) return;
-  await warte(500); if (alt()) return; await lauf(1300, u => sandBild(svg, { wagen: { x: mix(262, -60, u * u), kipp: 28 * (1 - Math.min(u * 2, 1)), rest: 0 } })); if (alt()) return;
-  sandBild(svg); sag(schluss); await warte(1600); if (!alt()) fertig();
-}
+/* Lässt sich der 3D-Film nicht abspielen, steht sein Schlussbild da */
+const FILMTEXT = "Zwei Kinder warten mit Schaufeln an einem leeren Sandkasten, 3 Meter lang, 2 Meter breit, 0,5 Meter hoch. Professor Daumen wirft drei Stäbe mit diesen Längen hintereinander und bestellt für jeden Meter einen Sack Sand. Der Kasten wird glatt voll. Es kommt immer mehr Sand, er läuft über den Rand auf die Wiese. Er stellt sich davor. Ein Kind baut aus dem Rest einen Professor aus Sand. Die Frage ist noch offen.";
+function schlussbild(ziel, blase, fertig = () => {}) { filmLauf++; blase.hidden = true; ziel.innerHTML = `<img class="film3d" src="../assets/filme/quader-1-ende.jpg" width="780" height="520" alt="${FILMTEXT}">`; fertig(); }
 ["s1", "e1", "e2"].forEach(i => $(i).classList.add("hell"));
-let imKasten = 5.5; const s1Bild = () => sandBild($("s1"), { V: imKasten, haufen: 5.5 - imKasten, prof: imKasten > 3.6 ? STECKT : imKasten > 3 ? ["steht", { gesicht: "verlegen" }] : "steht" });
-s1Bild(); beimZeigen["sand-1"] = einmal(filmBuehne($("sand-1"), szeneSand));
+let imKasten = 5.5; const s1Bild = () => sandBild($("s1"), { V: imKasten, haufen: 5.5 - imKasten, prof: imKasten > 3 ? RATLOS : imKasten === 3 ? "stolz" : "steht" });
+s1Bild(); beimZeigen["sand-1"] = einmal(filmBuehne($("sand-1"), szeneFilm("quader-1", FILMTEXT, schlussbild)));
 { const r = $("schaufel"), aus = $("schaufel-text"); let zu = false, nr = 0;
   r.oninput = () => { if (zu) { r.value = 3; return; } imKasten = +r.value; if (Math.abs(imKasten - 3) < .06) imKasten = 3; s1Bild(); };
   r.onchange = () => { if (zu) return; r.oninput(); if (imKasten === 3) { zu = true; r.value = 3; aus.className = "antwort nur-stab ok"; aus.innerHTML = "<p><strong>Richtig.</strong> Jetzt ist der Kasten genau voll. So viel Sand passt hinein, das ist sein Volumen. Wie viele m³ das sind, rechnest du am Ende selbst aus.</p>"; geloest(aus, aus); return inSicht(aus); }

@@ -4,13 +4,8 @@ svg .gl{font-size:44px;font-weight:700}
 .x{color:var(--z)}.k{color:var(--gross)}
 .um{color:var(--klein);margin-left:1.2rem;white-space:nowrap}
 .heft b,.nowrap{white-space:nowrap}
-#waage-1 .pfeil{top:.4rem;right:.4rem}
+#waage-1:not(.film) .pfeil{top:.4rem;right:.4rem}
 .griffe{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0}
 .griffe button{line-height:1.25;padding:.45rem .5rem}
 .griffe .war{border-color:var(--gut)}
 #zeilen-start{font-size:1.25rem;font-weight:700;margin:.5rem 0}
-/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
-#waage-1.film .zwischen{position:static;background:#1c1a17}
-#waage-1.film .pfeil.nur-film,#waage-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#waage-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
-@media (min-width:52rem){#waage-1.film .rahmen{max-width:clamp(22rem,calc((100vh - 29rem) * 1.14),32rem)}}
