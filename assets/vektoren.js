@@ -172,22 +172,26 @@ function schatzkarte(svg, { prof = null, strahl = 0, t = 0, grab = null, kiste: 
   if (k) kiste(add, ...P(3, 2), k);
   if (prof) { figurP(add, prof[0], prof[1], prof[2], .75, prof[3]); if (grab !== null) spaten(add, prof[1], prof[2], grab, prof[3]); }
 }
+/* Denkblase: Baum, 3 nach rechts, 2 nach oben, Kiste mit „?“. Am Schluss nur die Kiste */
+const denkWeg = (g, x, y, r, h, f = "#24221f") => { const st = { fill: "none", stroke: f, "stroke-width": 8, "stroke-linecap": "round", "stroke-linejoin": "round" }; denkText(g, x, y, r, 84, f); g.append(el("path", { d: `M${x + 40} ${y}h66m-16 -16l16 16l-16 16`, ...st })); denkText(g, x + 162, y, h, 84, f); g.append(el("path", { d: `M${x + 212} ${y + 34}v-68m-16 16l16 -16l16 16`, ...st })); };
+const woKiste = g => { baum(e => (g.append(e), e), 124, -44, .5); denkWeg(g, 204, -100, "3", "2"); kiste(e => (g.append(e), e), 532, -66, .5, 3); denkText(g, 620, -96, "?", 100, DENKFRAGE); };
+const vertauscht = g => denkWeg(g, 270, -100, "2", "3", "#b84a00"); // sein Denkfehler: falsch gemerkt
+const nurKiste = g => { kiste(e => (g.append(e), e), 366, -88, .5, 4.4); denkText(g, 498, -126, "?", 130, DENKFRAGE); };
 async function szeneKarte(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = s => { blase.textContent = s; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = '<svg class="hell" role="img" aria-label="Eine Schatzkarte. Auf einem Zettel steht: Vom Baum aus 3 nach rechts, 2 nach oben. Professor Daumen geht vom Baum los, gräbt ein Loch und trifft eine Wasserleitung. Der Wasserstrahl hebt ihn hoch."></svg>';
-  const svg = ziel.firstChild, { P } = SK, S = P(0, 0), E = P(2, 0), Z = P(2, 3), oben = t => 58 + 5 * Math.sin(t / 170), G = 34;
-  const nass = t => schatzkarte(svg, { loch1: 1, strahl: oben(t), t, prof: ["erschrickt", Z[0], Z[1] - oben(t) + 6, false] });
-  if (ruhig) { nass(300); sag("„Einen Schatz hatte ich mir trockener vorgestellt.“"); return fertig(); }
-  const lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  schatzkarte(svg, { prof: ["steht", S[0], S[1], true] }); sag("„Drei und zwei. Das merke ich mir.“"); await warte(2200); if (alt()) return;
-  blase.hidden = true;
-  await lauf(1300, (u, t) => schatzkarte(svg, { prof: [["steht", { schritt: t / 83 }], S[0] + (E[0] - G - S[0]) * u, S[1], true] })); if (alt()) return;
-  await lauf(1900, (u, t) => schatzkarte(svg, { prof: [["steht", { schritt: t / 83 }], E[0] - G, E[1] + (Z[1] - E[1]) * u, true] })); if (alt()) return;
-  sag("„Hier muss er sein.“");
-  await lauf(2000, (u, t) => schatzkarte(svg, { prof: [GRAEBT(t), Z[0] - G, Z[1], true], grab: t, loch1: u })); if (alt()) return;
-  blase.hidden = true;
-  await lauf(450, (u, t) => schatzkarte(svg, { loch1: 1, strahl: 58 * u, t, prof: ["erschrickt", Z[0] - G * (1 - u), Z[1] - 52 * u, false] })); if (alt()) return;
-  let ruf = false; await lauf(2600, (u, t) => { if (t > 700 && !ruf) { ruf = true; sag("„Einen Schatz hatte ich mir trockener vorgestellt.“"); } nass(t); }); if (!alt()) fertig();
+  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
+  blase.hidden = true; ziel.innerHTML = '<svg class="hell" role="img" aria-label="Eine Schatzkarte. Auf einem Zettel steht: Vom Baum aus 3 nach rechts, 2 nach oben. In der Denkblase von Professor Daumen sind ein Baum, 3 nach rechts, 2 nach oben und eine Schatzkiste mit Fragezeichen. Dann denkt er: 2 nach rechts, 3 nach oben. Er geht vom Baum los, gräbt ein Loch und trifft eine Wasserleitung. Der Wasserstrahl hebt ihn hoch. In der Denkblase ist jetzt nur noch die Kiste mit Fragezeichen."></svg>';
+  const svg = ziel.firstChild, { P } = SK, S = P(0, 0), E = P(2, 0), Z = P(2, 3), oben = t => 58 + 5 * Math.sin(t / 170), G = 34, letzt = "„Einen Schatz hatte ich mir trockener vorgestellt.“";
+  const bild = o => { schatzkarte(svg, o); denkRaum(svg, 226, "#dcebc4"); let d = ""; for (let x = -4; x <= 6; x++) d += `M${P(x, 0)[0]} -226V0`; for (let y = 6; y <= 8; y++) d += `M0 ${P(0, y)[1]}H720`; svg.firstChild.after(el("path", { d, stroke: "#6f8a52", "stroke-width": 2, opacity: .6 })); }, nass = t => bild({ loch1: 1, strahl: oben(t), t, prof: ["erschrickt", Z[0], Z[1] - oben(t) + 6, false] }), frage = () => denkBlase(svg, { x: 200, y: -218, b: 440, h: 200, kopf: [426, 24] }, nurKiste);
+  if (ruhig) { nass(300); frage(); sag(letzt); return fertig(); }
+  const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
+  bild({ prof: [["steht", { arm: [40, 150] }], S[0], S[1], true] }); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, { x: 40, y: -216, b: 660, h: 220, kopf: [300, 318] }, woKiste, vertauscht); if (alt()) return;
+  await zeit(800, (u, t) => bild({ prof: [["steht", { schritt: t / 83 }], S[0] + (E[0] - G - S[0]) * u, S[1], true] })); if (alt()) return;
+  await zeit(1100, (u, t) => bild({ prof: [["steht", { schritt: t / 83 }], E[0] - G, E[1] + (Z[1] - E[1]) * u, true] })); if (alt()) return;
+  sag("„Hier muss er sein.“"); await zeit(1300, (u, t) => bild({ prof: [GRAEBT(t), Z[0] - G, Z[1], true], grab: t, loch1: u })); if (alt()) return;
+  blase.hidden = true; await zeit(400, (u, t) => bild({ loch1: 1, strahl: 58 * u, t, prof: ["erschrickt", Z[0] - G * (1 - u), Z[1] - 52 * u, false] })); if (alt()) return;
+  sag(letzt); await zeit(1000, (u, t) => nass(t)); if (alt()) return;
+  nass(1000); await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
 }
 const nebenLoch = { loch1: 1, strahl: 40, t: 200, prof: ["verlegen", 340, 192, true] };
 stelle($("a-schatz"), { art: "tipp", frage: "Wo liegt der Schatz? Tipp auf die Stelle in der Karte.", soll: [3, 2], start: [0, 0], tasten: true, karte: () => { schatzkarte($("b-schatz"), nebenLoch); return { svg: $("b-schatz"), ...SK }; },

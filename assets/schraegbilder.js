@@ -165,22 +165,31 @@ function hockerszene(svg, { ding = null, k = 0, kipp = 0, plan = 1, schraegplan 
   if (prof) { const g = B.add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${prof[1]} ${prof[2]}) scale(1.36)` })); g.innerHTML = profBild(prof[0]); }
 }
 const AUFHOCKER = ["sitzt", { bein1: [80, 4, 0], bein2: [74, -4, 0], koerper: "translate(0 37)", gesicht: "stolz", arm: [20, 10], arm2: [-20, 0] }], AMBODEN = ["sitzt", { gesicht: "erschrocken" }], OBEN = HOCK.y - HOCK.m + 6;
+/* Denkblase: Würfel aus Holz, Pfeil, leeres Blatt mit „?“. Am Schluss: Wo geht die Kante nach hinten hin? */
+const holzWuerfel = (g, x, y, m) => { const K = quader(1, 1, 1), P = blick(x, y, m, 32, 24), T = { ABFE: "#d9a765", EFGH: "#edc78e", BCGF: "#b98445", DAEH: "#b98445" }; for (const n in K.e) K.e[n] = K.e[n].map(w => w - .5); const { vis } = sicht(P, K);
+  for (const f of K.f) if (vis[f]) g.append(el("polygon", { points: punkte([...f].map(n => P(K.e[n]))), fill: T[f], stroke: "#5b3d1d", "stroke-width": 4, "stroke-linejoin": "round" })); };
+const planBlatt = (g, x, y, b, h) => { let d = ""; for (let i = 25; i < b; i += 25) d += `M${x + i} ${y}V${y + h}`; for (let i = 25; i < h; i += 25) d += `M${x} ${y + i}H${x + b}`; g.append(el("path", { d, stroke: "#cbd8e4", "stroke-width": 1.5 }), el("rect", { x, y, width: b, height: h, fill: "none", stroke: "#8f6a43", "stroke-width": 6 })); };
+const VORN = { fill: "none", "stroke-width": 6, "stroke-linejoin": "round" };
+const wieZeichnen = g => { holzWuerfel(g, 208, -98, 92); denkPfeil(g, [312, -98], [398, -98]); planBlatt(g, 436, -174, 150, 150); denkText(g, 511, -96, "?", 110, DENKFRAGE); };
+const genauVorn = g => { holzWuerfel(g, 208, -98, 92); denkPfeil(g, [312, -98], [398, -98]); planBlatt(g, 436, -174, 150, 150); g.append(el("rect", { x: 466, y: -144, width: 90, height: 90, ...VORN, stroke: "#b84a00" })); }; // sein Denkfehler: nur die vordere Fläche
+const kanteFehlt = g => { planBlatt(g, 412, -168, 200, 200); g.append(el("rect", { x: 440, y: -88, width: 92, height: 92, ...VORN, stroke: "#24221f" })); for (const [x, y] of [[440, -88], [532, -88], [532, 4]]) g.append(el("path", { d: `M${x} ${y}l36 -36`, stroke: DENKFRAGE, "stroke-width": 5, "stroke-dasharray": "9 7" })); denkText(g, 586, -124, "?", 76, DENKFRAGE); };
 async function szeneBrett(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen zeichnet ein Quadrat auf einen Plan. Daneben steht sein Hocker, von vorn sieht er aus wie das Quadrat. Er setzt sich darauf. Der Hocker ist nur ein dünnes Brett, es kippt um, und er sitzt am Boden."></svg>';
-  const svg = ziel.firstChild, X = HOCK.x + HOCK.m / 2, ende = { ding: "brett", k: .5, kipp: 1, prof: [AMBODEN, X + 135, 404], frage: "?" };
-  if (ruhig) { hockerszene(svg, ende); sag("„Auf dem Plan war es ein Würfel.“"); return fertig(); }
-  const lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  sag("„Mein Hocker wird ein Würfel.“"); hockerszene(svg, { plan: 0, prof: ["steht", 340, 384] }); await warte(1300); if (alt()) return;
-  sag("„Ich zeichne ihn genau von vorn.“"); await lauf(2200, u => hockerszene(svg, { plan: u * .999, prof: [["steht", { arm: [96 + 14 * Math.sin(u * 14), 92 + 20 * Math.cos(u * 14)] }], 340, 384] })); if (alt()) return;
-  hockerszene(svg, { prof: ["stolz", 340, 384] }); await warte(900); if (alt()) return;
-  sag("„Gebaut. Genau wie auf dem Plan.“"); hockerszene(svg, { ding: "brett", prof: ["stolz", 340, 384] }); await warte(1900); if (alt()) return;
-  await lauf(900, (u, t) => hockerszene(svg, { ding: "brett", prof: [["steht", { schritt: t / 90 }], 340 + u * 60, 384] })); if (alt()) return;
-  await lauf(500, u => hockerszene(svg, { ding: "brett", prof: [AUFHOCKER, 400 + u * (X - 400), 384 + (OBEN - 384) * u - 50 * Math.sin(u * Math.PI)] })); if (alt()) return;
-  sag("„Sitzt gut.“"); await warte(1200); if (alt()) return; blase.hidden = true;
-  await lauf(1300, u => hockerszene(svg, { ding: "brett", k: .5 * weich(u, 0, 1), prof: [["sitzt", { ...AUFHOCKER[1], gesicht: u > .6 ? "erschrocken" : "stolz" }], X, OBEN] })); if (alt()) return; await warte(350); if (alt()) return;
-  await lauf(650, u => hockerszene(svg, { ding: "brett", k: .5, kipp: u * u, prof: [AMBODEN, X + 135 * u, OBEN + (404 - OBEN) * u * u] })); if (alt()) return;
-  hockerszene(svg, ende); sag("„Auf dem Plan war es ein Würfel.“"); await warte(2000); if (!alt()) fertig();
+  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
+  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht vor einem leeren Plan. In seiner Denkblase ist ein Würfel aus Holz, daneben ein leeres Blatt mit Fragezeichen: Wie zeichnet man das? Dann denkt er nur an ein Quadrat. Er zeichnet das Quadrat auf den Plan und baut danach einen Hocker. Von vorn sieht er richtig aus. Er setzt sich darauf. Der Hocker ist nur ein dünnes Brett, es kippt um, und er sitzt am Boden. In der Denkblase ist jetzt das Quadrat, von drei Ecken geht eine gestrichelte Linie weg, daneben ein Fragezeichen."></svg>';
+  const svg = ziel.firstChild, X = HOCK.x + HOCK.m / 2, letzt = "„Auf dem Plan war es ein Würfel.“", ende = { ding: "brett", k: .5, kipp: 1, prof: [AMBODEN, X + 135, 404], frage: "?" };
+  const bild = o => { hockerszene(svg, o); denkRaum(svg, 220, "#e9dfcf"); }, frage = () => denkBlase(svg, { x: 330, y: -206, b: 366, h: 276, kopf: [622, 236] }, kanteFehlt);
+  if (ruhig) { bild(ende); frage(); sag(letzt); return fertig(); }
+  const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
+  bild({ plan: 0, prof: [["steht", { arm: [40, 150] }], 340, 384] }); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, { x: 60, y: -210, b: 630, h: 226, kopf: [352, 162] }, wieZeichnen, genauVorn); if (alt()) return;
+  sag("„Ich zeichne ihn genau von vorn.“"); await zeit(1000, u => bild({ plan: u * .999, prof: [["steht", { arm: [96 + 14 * Math.sin(u * 14), 92 + 20 * Math.cos(u * 14)] }], 340, 384] })); if (alt()) return;
+  sag("„Gebaut. Genau wie auf dem Plan.“"); bild({ ding: "brett", prof: ["stolz", 340, 384] }); await warte(800); if (alt()) return;
+  await zeit(450, (u, t) => bild({ ding: "brett", prof: [["steht", { schritt: t / 90 }], 340 + u * 60, 384] })); if (alt()) return;
+  await zeit(400, u => bild({ ding: "brett", prof: [AUFHOCKER, 400 + u * (X - 400), 384 + (OBEN - 384) * u - 50 * Math.sin(u * Math.PI)] })); if (alt()) return;
+  await warte(250); if (alt()) return;
+  await zeit(900, u => bild({ ding: "brett", k: .5 * weich(u, 0, 1), prof: [["sitzt", { ...AUFHOCKER[1], gesicht: u > .6 ? "erschrocken" : "stolz" }], X, OBEN] })); if (alt()) return; await warte(250); if (alt()) return;
+  await zeit(550, u => bild({ ding: "brett", k: .5, kipp: u * u, prof: [AMBODEN, X + 135 * u, OBEN + (404 - OBEN) * u * u] })); if (alt()) return;
+  bild(ende); sag(letzt); await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
 }
 function szeneHocker() {
   const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Der Plan an der Wand ist jetzt ein Schrägbild. Der Professor sitzt auf einem richtigen Würfel aus Holz." }));

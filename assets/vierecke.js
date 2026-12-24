@@ -149,19 +149,28 @@ function hausszene(svg, { tuer = null, vogel = null, prof = null, masse = false,
   if (vogel) html(vogelBild(...vogel));
   if (masse) { const m = (P, Q, t, p, grund) => { html(`<path d="M${P}L${Q}" stroke="#24221f" stroke-width="3"/>`); const e = add(schrift(p, t)); e.style.cssText = "fill:#24221f;font-size:29px"; e.style.stroke = grund; }; m([x, boden + 16], [x + b, boden + 16], "80 cm", [MITTE, boden + 40], "#a8bd84"); m([x + b + 18, boden - 104], [x + b + 18, boden], "80 cm", [x + b + 66, boden - 52], "#f0dcb8"); }
 }
+/* Denkblase: Ist die quadratische Tür so etwas wie ein Rechteck? Am Schluss mit Maßen und Wort */
+const TUER_BLASE = { x: 50, y: -212, b: 650, h: 230, kopf: [404, 206] };
+const tuerIn = (g, x, unten, b) => { const t = el("g"); t.innerHTML = tuerBild(x, unten, b, b, true); g.append(t); };
+const gleicheForm = g => { tuerIn(g, 158, -50, 94); denkText(g, 344, -136, "?", 80, DENKFRAGE); denkText(g, 344, -74, "=", 80); g.append(el("rect", { x: 440, y: -178, width: 94, height: 160, fill: "#e8f1fb", stroke: "#1259a8", "stroke-width": 6 })); };
+const nurBreite = g => { for (const x of [212, 538]) { denkText(g, x, -78, "80 cm", 76, "#b84a00"); g.append(el("path", { d: `M${x - 90} -146H${x + 90}m-14 -13l14 13l-14 13M${x - 76} -159l-14 13l14 13`, fill: "none", stroke: "#b84a00", "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round" })); } denkText(g, 375, -80, "=", 76, "#b84a00"); }; // sein Denkfehler: Er schaut nur auf die Breite
+const istRechteck = g => { tuerIn(g, 142, -64, 110); denkText(g, 197, -36, "80", 44); denkText(g, 284, -118, "80", 44); denkText(g, 486, -100, "Rechteck?", 62, DENKFRAGE); };
 async function szeneTuer(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = (t, x) => { blase.textContent = t; blase.hidden = false; zeigAuf(blase, x); }; blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen trägt eine quadratische Tür zu seinem Haus und stellt sie in die Öffnung. Die Öffnung ist viel höher als die Tür. Er schließt ab. Ein Vogel fliegt einfach über die Tür ins Haus und setzt sich darauf. Auf dem Bestellzettel steht: 1 Tür, Rechteck, 80 cm breit."></svg>';
-  const svg = ziel.firstChild, ende = () => hausszene(svg, { tuer: [OEFF.x, OEFF.boden, 104], vogel: [MITTE, OEFF.boden - 106, 0], prof: [["verlegen", {}], 400], masse: true });
-  if (ruhig) { ende(); sag("„So breit wie hoch! Das ist kein Rechteck, die Tür geht zurück.“", 400); return fertig(); }
-  const lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), arm = [52, 84], hand = q => [q - 150, 396, 104];
-  hausszene(svg, { tuer: hand(610), prof: [["steht", { arm }], 610, 1] }); sag("„Meine neue Tür ist da: ein Rechteck, 80 cm breit.“", 610); await warte(2700); if (alt()) return;
-  await lauf(1900, (u, t) => { const q = 610 - 310 * u; zeigAuf(blase, q); hausszene(svg, { tuer: hand(q), prof: [["steht", { arm, schritt: u < 1 ? t / 83 : undefined }], q, 1] }); }); if (alt()) return;
-  await lauf(700, u => { const v = weich(u, 0, 1), a = hand(300); hausszene(svg, { tuer: [a[0] + (OEFF.x - a[0]) * v, a[1] + (OEFF.boden - a[1]) * v, 104], prof: [["steht", { arm: [52, 84 - 20 * v] }], 300] }); }); if (alt()) return;
-  await lauf(900, u => hausszene(svg, { tuer: [OEFF.x, OEFF.boden, 104], prof: [["steht", { arm: [50 + 6 * Math.sin(u * 26), 66 + 12 * Math.sin(u * 26)] }], 300] })); if (alt()) return;
-  sag("„Abgeschlossen.“", 310); hausszene(svg, { tuer: [OEFF.x, OEFF.boden, 104], prof: ["stolz", 310] }); await warte(1300); if (alt()) return;
-  await lauf(1700, u => { const v = weich(u, 0, 1), y = 212 + (OEFF.boden - 106 - 212) * weich(u, .55, .45) - 12 * Math.sin(Math.min(u / .6, 1) * Math.PI); hausszene(svg, { tuer: [OEFF.x, OEFF.boden, 104], prof: [u < .6 ? "stolz" : "erschrickt", 310 + 40 * weich(u, .6, .4)], vogel: [740 + (MITTE - 740) * v, y, u < 1 ? .5 + .5 * Math.sin(u * 55) : 0] }); }); if (alt()) return;
-  blase.hidden = true; await warte(700); if (alt()) return; ende(); sag("„So breit wie hoch! Das ist kein Rechteck, die Tür geht zurück.“", 400); await warte(1700); if (!alt()) fertig();
+  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = (t, x) => { blase.textContent = t; blase.hidden = false; zeigAuf(blase, x); };
+  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen trägt eine quadratische Tür. Auf dem Bestellzettel steht: 1 Tür, Rechteck, 80 cm breit. In seiner Denkblase sind die quadratische Tür und ein hohes Rechteck, dazwischen ein Gleichheitszeichen mit Fragezeichen. Dann denkt er nur an die Breite: 80 cm gleich 80 cm. Er stellt die Tür in die Öffnung vom Haus. Die Öffnung ist viel höher als die Tür. Er schließt ab. Ein Vogel fliegt einfach über die Tür und setzt sich darauf. In der Denkblase ist jetzt die Tür, 80 breit und 80 hoch, daneben steht: Rechteck, mit Fragezeichen."></svg>';
+  const svg = ziel.firstChild, letzt = "„So breit wie hoch! Ist das überhaupt ein Rechteck?“", da = [OEFF.x, OEFF.boden, 104], arm = [52, 84], hand = q => [q - 150, 396, 104];
+  const bild = o => { hausszene(svg, o); denkRaum(svg, 220, "#dceffa"); }, ende = () => { bild({ tuer: da, vogel: [MITTE, OEFF.boden - 106, 0], prof: ["verlegen", 400], masse: true }); return denkBlase(svg, TUER_BLASE, istRechteck); };
+  if (ruhig) { ende(); sag(letzt, 400); return fertig(); }
+  const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
+  bild({ tuer: hand(400), prof: [["steht", { arm }], 400, 1] }); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, TUER_BLASE, gleicheForm, nurBreite); if (alt()) return;
+  sag("„Die Breite passt.“", 370); await zeit(600, (u, t) => { const q = 400 - 100 * u; bild({ tuer: hand(q), prof: [["steht", { arm, schritt: u < 1 ? t / 83 : undefined }], q, 1] }); }); if (alt()) return;
+  await zeit(500, u => { const v = weich(u, 0, 1), a = hand(300); bild({ tuer: [a[0] + (OEFF.x - a[0]) * v, a[1] + (OEFF.boden - a[1]) * v, 104], prof: [["steht", { arm: [52, 84 - 20 * v] }], 300] }); }); if (alt()) return;
+  await zeit(600, u => bild({ tuer: da, prof: [["steht", { arm: [50 + 6 * Math.sin(u * 18), 66 + 12 * Math.sin(u * 18)] }], 300] })); if (alt()) return;
+  sag("„Abgeschlossen.“", 310); bild({ tuer: da, prof: ["stolz", 310] }); await warte(700); if (alt()) return;
+  await zeit(1500, u => { const v = weich(u, 0, 1), y = 212 + (OEFF.boden - 106 - 212) * weich(u, .55, .45) - 12 * Math.sin(Math.min(u / .6, 1) * Math.PI); bild({ tuer: da, prof: [u < .6 ? "stolz" : "erschrickt", 310 + 40 * weich(u, .6, .4)], vogel: [740 + (MITTE - 740) * v, y, u < 1 ? .5 + .5 * Math.sin(u * 55) : 0] }); }); if (alt()) return;
+  blase.hidden = true; await warte(500); if (alt()) return;
+  const g = ende(); sag(letzt, 400); await denkBlende(g, 0, 1); await warte(1300); if (!alt()) fertig();
 }
 { const svg = $("d1"), add = blatt(svg, 400), g = add(el("g")); g.innerHTML = tuerBild(40, 320, 220, 220, true); mass(add, [40, 344], [260, 344], "80 cm", [0, 30]); mass(add, [284, 100], [284, 320], "80 cm", [58, 0]); zettel(add, [408, 100, 290], ["Bestellung", "1 Tür: Rechteck,", "80 cm breit"], 50); }
 let geraten = "";

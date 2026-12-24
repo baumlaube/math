@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/lektion.css?v=54e3ff1db2">
-<link rel="stylesheet" href="../assets/sinus.css?v=e6ef3f8059">
+<link rel="stylesheet" href="../assets/sinus.css?v=3a1938fbde">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Formen und Räume","item":"https://mathe.herrseibert.de/formen/"},{"@type":"ListItem","position":3,"name":"Sinus, Kosinus, Tangens","item":"https://mathe.herrseibert.de/sinus/"}]}</script>
 <!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Sinus, Kosinus, Tangens: Seiten","alternateName":"Wie hoch ist der Turm?","description":"Sinus, Kosinus und Tangens verstehen: selbst entdecken, warum das Verhältnis immer gleich bleibt, und Seiten ausrechnen. Mit Übungen und Hilfen. Kostenlos, ohne Anmeldung.","url":"https://mathe.herrseibert.de/sinus/","image":"https://mathe.herrseibert.de/assets/teilen/sinus.jpg?v=7eef81c3","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT35M","about":{"@type":"Thing","name":"Sinus, Kosinus, Tangens: Seiten"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 9 bis 10","typicalAgeRange":"14-16"}</script><!-- /suche -->
 </head>
@@ -37,11 +37,11 @@
 <h1>Wie hoch ist der Turm, wenn ich nur den Winkel kenne?</h1>
 <div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
 <svg id="t1" class="nur-stab" role="img" aria-label="Links liegt ein Messgerät am Boden. Von dort geht ein roter Strahl schräg nach oben zum Turm. Rechts steht der Professor auf einer Hebebühne, viel höher als der Turm."></svg>
-<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Er hat die 35 Grad als 35 Meter eingetippt. Jetzt ist er viel zu weit oben.<strong>Hier lernst du, wie man aus dem Winkel die Höhe ausrechnet.</strong></p>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Er hat die 35 Grad als 35 Meter eingetippt.<strong>Wie hoch ist der Turm, wenn ich nur den Winkel kenne?</strong></p>
 <div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
 <div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
 <p class="blase links nur-film" id="film-blase" role="status" hidden></p>
-<p class="kern nur-film">Der Wetterhahn soll oben auf den Turm. Der Professor muss eintippen, wie viele Meter ihn die Hebebühne hochfahren soll.</p>
+<p class="kern nur-film">Der Wetterhahn soll oben auf den Turm. Der Professor muss eintippen, wie viele Meter ihn die Hebebühne hochfahren soll. Gemessen ist nur der Winkel: 35°.</p>
 <p class="kern nur-stab" id="film-auftrag" tabindex="-1">Stell den roten Strahl so ein, dass er genau die obere Ecke vom Turm trifft.</p>
 <label class="regler nur-stab"><span class="neben">Winkel zwischen Boden und Strahl</span><input type="range" id="peil" min="15" max="55" step="1" value="20"></label>
 <p class="meldung nur-stab" id="peil-text" role="status"></p>
@@ -240,6 +240,7 @@
 <script src="../assets/figuren.js?v=b357c52ff3"></script>
 <script src="../assets/professor.js?v=0f0b8c5f64"></script>
 <script src="../assets/bewegung.js?v=88708ae0c8"></script>
-<script src="../assets/sinus.js?v=baaf11d1a9"></script>
+<script src="../assets/blase.js?v=bdd54f67ce"></script>
+<script src="../assets/sinus.js?v=78a7b3c957"></script>
 </body>
 </html>

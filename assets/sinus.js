@@ -167,19 +167,24 @@ function turmSzene(svg, { lift = 0, strahl = null, winkelText = "", anzeige = nu
   kasten(add, x0 - 26, boden - 14, 30, 14, "#24221f");
 }
 const gleiten = (ms, f, alt = () => false) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u * u * (3 - 2 * u)); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
+/* Denkblase: Turm mit gesuchter Höhe, daneben der Winkel. Am Schluss: Wie wird aus 35° eine Höhe? */
+const wieHoch = g => { const u = 176, h = 126, x = 350, rot = FEST.winkel; zinnen(e => (g.append(e), e), x, u - h, 62, h);
+  g.append(el("path", { d: `M150 ${u}H${x + 62}`, stroke: "#24221f", "stroke-width": 4 }), el("path", { d: `M${x - 180} ${u}L${x} ${u - h}`, stroke: rot, "stroke-width": 5 }), el("path", { d: `M${x - 116} ${u}a64 64 0 0 0 -11.6 -36.7`, fill: "none", stroke: rot, "stroke-width": 4 }));
+  denkText(g, 208, 98, "35°", 46, rot); g.append(el("path", { d: `M446 ${u - h}V${u}m-12 -13l12 13l12 -13M434 ${u - h + 13}l12 -13l12 13`, fill: "none", stroke: DENKFRAGE, "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round" })); denkText(g, 524, u - h / 2 + 2, "? m", 66, DENKFRAGE); };
+const gradSindMeter = g => denkText(g, 370, 100, "35° = 35 m", 88, "#b84a00"); // sein Denkfehler
+const ausWinkelHoehe = g => { denkText(g, 104, 82, "35°", 62, FEST.winkel); denkPfeil(g, [164, 82], [222, 82]); denkText(g, 298, 82, "? m", 68, DENKFRAGE); };
 async function szeneLift(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
-  blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht mit einem Wetterhahn auf einer Hebebühne neben einem Turm. Sein Messgerät zeigt 35 Grad. Er tippt 35 ein. Die Hebebühne fährt 35 Meter hoch, weit am Turm vorbei."></svg>';
-  const svg = ziel.firstChild, bild = o => turmSzene(svg, o), M = { strahl: 35, winkelText: "35°" };
-  if (ruhig) { bild({ lift: 35, anzeige: "35 m", ...M }); sag("„Grad sind wohl keine Meter.“"); return fertig(); }
-  bild({ anzeige: "? m" }); sag("„Der Hahn muss oben auf den Turm.“"); await warte(2200); if (alt()) return;
-  bild({ anzeige: "? m", ...M }); sag("„Gemessen: 35 Grad.“"); await warte(2000); if (alt()) return;
-  bild({ anzeige: "35 m", ...M }); sag("„Also tippe ich 35 ein.“"); await warte(1900); if (alt()) return;
-  await gleiten(1700, u => bild({ lift: 14 * u, anzeige: "35 m", ...M }), alt); if (alt()) return;
-  sag("„Halt! Hier wäre es gewesen!“"); await gleiten(2400, u => bild({ lift: 14 + 21 * u, anzeige: "35 m", kippel: -9 * Math.sin(u * Math.PI), ...M }), alt); if (alt()) return;
-  await gleiten(900, u => bild({ lift: 35, anzeige: "35 m", kippel: Math.sin(u * 16) * 8 * (1 - u), ...M }), alt); if (alt()) return;
-  sag("„Grad sind wohl keine Meter.“"); await warte(2200); if (!alt()) fertig();
+  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht mit einem Wetterhahn auf einer Hebebühne neben einem Turm. Ein Messgerät am Boden zeigt mit einem Strahl auf die Spitze vom Turm, der Winkel ist 35 Grad. In seiner Denkblase ist der Turm mit einem Pfeil für die Höhe: Wie viele Meter? Dann denkt er: 35 Grad gleich 35 Meter. Er tippt 35 ein. Die Hebebühne fährt 35 Meter hoch, weit am Turm vorbei. In der Denkblase steht jetzt: 35 Grad, ein Pfeil und Fragezeichen Meter."></svg>';
+  const svg = ziel.firstChild, bild = o => turmSzene(svg, { strahl: 35, winkelText: "35°", ...o }), letzt = "„Grad sind wohl keine Meter.“", frage = () => denkBlase(svg, { x: 8, y: -28, b: 390, h: 220, kopf: [466, 52] }, ausWinkelHoehe);
+  if (ruhig) { bild({ lift: 35, anzeige: "35 m" }); frage(); sag(letzt); return fertig(); }
+  bild({ anzeige: "? m" }); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, { x: 60, y: -32, b: 620, h: 270, kopf: [552, 336] }, wieHoch, gradSindMeter); if (alt()) return;
+  bild({ anzeige: "35 m" }); sag("„Ich tippe 35 ein.“"); await warte(1000); if (alt()) return;
+  await gleiten(1000, u => bild({ lift: 14 * u, anzeige: "35 m" }), alt); if (alt()) return;
+  sag("„Halt! Hier wäre es gewesen!“"); await gleiten(1700, u => bild({ lift: 14 + 21 * u, anzeige: "35 m", kippel: -9 * Math.sin(u * Math.PI) }), alt); if (alt()) return;
+  await gleiten(800, u => bild({ lift: 35, anzeige: "35 m", kippel: Math.sin(u * 16) * 8 * (1 - u) }), alt); if (alt()) return;
+  bild({ lift: 35, anzeige: "35 m" }); sag(letzt); await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
 }
 async function szeneHahn() {
   $("szene-ende").innerHTML = '<svg role="img" aria-label="Die Hebebühne steht jetzt 14 Meter hoch, genau neben der Oberkante vom Turm. Der Wetterhahn sitzt auf dem Turm und trägt die Brille vom Professor."></svg>';

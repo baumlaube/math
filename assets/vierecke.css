@@ -25,7 +25,6 @@ svg .ziel:focus-visible{stroke:var(--z);stroke-width:6}
 @media (min-width:52rem){.sortiert{grid-template-columns:1fr 1fr 1fr}}
 /* Film: Nach dem Film bleibt das Endbild frei, die dunkle Tafel steht darunter */
 #tuer-1 .pfeil{right:auto;left:.4rem;top:.4rem;bottom:auto}
-#tuer-1 .pfeil.nur-film:not(.bereit){right:.4rem;left:auto;top:auto;bottom:.4rem}
 #tuer-1 .ecke{left:.3rem;right:auto}
 .ohne-prof #tuer-1 .ecke{position:absolute;padding:0}
 #tuer-1 .zwischen{position:static;background:#1c1a17}
@@ -37,3 +36,9 @@ svg .ziel:focus-visible{stroke:var(--z);stroke-width:6}
 #ueben .rahmen:not(.klebt){position:relative}
 #ueben .rahmen>.pfeil{position:absolute;right:.2rem;top:.3rem;margin:0}
 .hilfezeile{margin:.6rem 0 0}.hilfezeile .hilfe{display:inline-flex;align-items:center;gap:.45rem}
+/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
+#tuer-1.film .zwischen{position:static;background:#1c1a17}
+#tuer-1.film .pfeil.nur-film,#tuer-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#tuer-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem;padding:0;flex-direction:row}
+#tuer-1 #film-blase{min-width:14rem}
+@media (min-width:52rem){#tuer-1.film .rahmen{max-width:clamp(20rem,calc((100vh - 31rem) * 1.03),32rem)}#tuer-1.film .zwischen{padding:.5rem;gap:.4rem;font-size:.95rem;line-height:1.3}#tuer-1.film .zwischen strong{font-size:1.1rem;margin:.1rem 0}#tuer-1.film .zwischen p{margin:0}}
