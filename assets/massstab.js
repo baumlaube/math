@@ -73,14 +73,8 @@ function schritte(ziel, liste, i = 0, schon = false) {
 }
 const heft = (id, zeilen) => { $(id).innerHTML = heftSchritte(zeilen); };
 
-/* ---------- 1 Karte und Wanderung ---------- */
-function figurProf(add, x, y, s, haltung, { socken = false, loch = false, phase = null, links = false } = {}) {
-  const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${y}) scale(${links ? s : -s} ${s})` })); p.innerHTML = PROF; profHaltung(p, haltung);
-  const beine = [p.querySelector(".bein1"), p.querySelector(".bein2")]; if (phase !== null) beine.forEach((b, n) => PROFFIGUR.beinStellen(b, PROFFIGUR.schritt(phase * Math.PI, n), n));
-  if (socken) beine.forEach((b, n) => { const w = [...b.querySelectorAll("path")].pop(); w.setAttribute("stroke", n ? "#2f9c57" : "#d6402b"); if (loch) { const z = el("circle", { cx: (n ? 7 : -7) - 7.6, cy: -3.4, r: 2.6, fill: "#f2c6a0", stroke: "#3b2c21", "stroke-width": .8 }); z.setAttribute("transform", w.getAttribute("transform") || ""); b.append(z); } });
-  return p;
-}
-const schuhe = (add, x, y, s = 1) => { for (const d of [0, 34]) add(pfad(`M${x + d * s} ${y - 12 * s}v8q0 4 4 4h${20 * s}q0-${8 * s}-${12 * s}-${10 * s}l-2-6z`, { fill: "#37312e", stroke: "#231f1d", "stroke-width": 2 })); };
+/* ---------- 1 Karte und Seilbahn ---------- */
+const figurProf = (add, x, y, s, haltung) => { const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${y}) scale(${-s} ${s})` })); p.innerHTML = PROF; profHaltung(p, haltung); return p; };
 function huette2(add, x, y, s, licht) {
   const g = add(el("g", { transform: `translate(${x} ${y}) scale(${s})` })); g.append(kasten(-70, -70, 140, 70, { fill: "#9a6534", stroke: "#5b3a1c", "stroke-width": 4 })); g.append(vieleck([[-88, -66], [0, -128], [88, -66]], { fill: "#7a2f22", stroke: "#4c1b13", "stroke-width": 4 }));
   g.append(kasten(-14, -46, 30, 46, { fill: "#5b3a1c" })); for (const q of [-54, 34]) g.append(kasten(q, -50, 24, 24, { fill: licht ? "#ffd75e" : "#cfe6f3", stroke: "#4c1b13", "stroke-width": 3 })); g.append(kasten(38, -132, 16, 34, { fill: "#7d766c" }));
@@ -91,49 +85,34 @@ function wanderkarte(add, x, y, b, h, cm) {
   add(linie([x0, yw], [x0 + 20 * cm, yw], { stroke: "#c22a22", "stroke-width": 6, "stroke-dasharray": "12 9" })); for (const q of [x0, x0 + 20 * cm]) add(scheibe(q, yw, 9, { fill: "#c22a22", stroke: "#fff", "stroke-width": 3 }));
   return { x0, yw };
 }
-function zimmer(svg, { haltung = "steht", socken = false, mess = 1, wurf = 0 }) {
-  const add = leer(svg, 440); add(kasten(0, 0, 720, 440, { fill: "#f6ead2" })); add(kasten(0, 392, 720, 48, { fill: "#cda776" }));
-  const { x0, yw } = wanderkarte(add, 236, 46, 468, 290, 21); wort(add, 262, 84, VH(1, 25000), "", "start", 38); wort(add, x0 - 4, yw - 34, "Bahnhof", "", "start"); wort(add, x0 + 424, yw - 34, "Hütte", "", "end");
-  if (mess) { lineal(add, x0, yw + 24, 21, 20).setAttribute("opacity", mess); if (mess === 1) wort(add, x0 + 210, yw + 122, "20" + NB + "cm", "t-klein", "middle", 44); }
-  if (profAn) figurProf(add, 118, 424, 1.9, haltung, { socken }); if (socken) schuhe(add, mix(118, 250, wurf), 424 - 90 * Math.sin(wurf * Math.PI), 1.6);
+const bahnhof = (add, x, y, s) => { const g = add(el("g", { transform: `translate(${x} ${y}) scale(${s})` })); g.append(kasten(-70, -84, 140, 84, { fill: "#f0deb6", stroke: "#5f4a2a", "stroke-width": 4 }), vieleck([[-90, -78], [0, -150], [90, -78]], { fill: "#566693", stroke: "#2c3550", "stroke-width": 4 }), scheibe(0, -98, 19, { fill: "#fff", stroke: "#24221f", "stroke-width": 4 }), pfad("M0-98v-12M0-98h9", { stroke: "#24221f", "stroke-width": 3.5 }), kasten(-50, -52, 32, 52, { fill: "#6b4424" }), kasten(12, -58, 40, 28, { fill: "#cfe6f3", stroke: "#5f4a2a", "stroke-width": 3 })); };
+/* Das Kind mit dem blauen Hemd aus dem Film */
+const kind = (add, x, y, s) => { const g = add(el("g", { transform: `translate(${x} ${y}) scale(${s})` })); g.append(kasten(-13, -34, 10, 34, { fill: "#2f4a86" }), kasten(3, -34, 10, 34, { fill: "#2f4a86" }), kasten(-18, -74, 36, 46, { rx: 11, fill: "#2f7fd0", stroke: "#1c4f86", "stroke-width": 2 }), pfad("M14-64L34-88", { stroke: "#2f7fd0", "stroke-width": 10 }), scheibe(36, -91, 6, { fill: "#a86a3e" }), scheibe(-24, -90, 9, { fill: "#7a3a1e" }), scheibe(24, -90, 9, { fill: "#7a3a1e" }), scheibe(0, -96, 21, { fill: "#a86a3e", stroke: "#6b3f22", "stroke-width": 2 }), pfad("M-21-98A21 21 0 0 1 21-98Q0-112-21-98Z", { fill: "#7a3a1e" }), scheibe(-7, -96, 3, { fill: "#24221f" }), scheibe(9, -96, 3, { fill: "#24221f" }), pfad("M-6-86Q1-79 9-86", { stroke: "#24221f", "stroke-width": 2.5 })); };
+/* Gondel: x ist die Mitte, y der Boden, das Seil hängt 236 darüber. drin zeichnet, wer mitfährt */
+function gondel(add, x, y, drin) {
+  const g = add(el("g", { transform: `translate(${x} ${y})` })), a = e => (g.append(e), e), O = { fill: "#e07b1c", stroke: "#8a4508", "stroke-width": 3 }; a(linie([0, -206], [0, -236], { stroke: "#5b6472", "stroke-width": 7 })); for (const q of [-13, 13]) a(scheibe(q, -238, 10, { fill: "#f2b632", stroke: "#8a6a1c", "stroke-width": 3 }));
+  if (drin) drin(a); for (const q of [-62, 54]) a(kasten(q, -196, 8, 130, O)); a(vieleck([[-74, -190], [-56, -210], [56, -210], [74, -190]], O)); a(kasten(-62, -72, 124, 68, { ...O, rx: 5 })); a(kasten(-62, -46, 124, 12, { fill: "#f7f3e8" }));
 }
-/* weit: so weit ist er schon, abend 0 bis 1, da: 0 = Hütte fern am Berg, 1 = er steht davor */
-function wanderung(svg, { weit = 0, abend = 0, haltung = "verlegen", phase = null, da = 0, loch = false, karte = true, echt = "" }) {
-  const add = leer(svg, 440), rolle = weit * 900; add(kasten(0, 0, 720, 440, { fill: "#cdeafc" })); add(scheibe(mix(560, 500, abend), mix(70, 262, abend), 30, { fill: abend > .5 ? "#f58b3c" : "#f5b800" }));
-  add(kasten(0, 0, 720, 440, { fill: "#3c3f74", opacity: .5 * abend }));
-  const hoehe = (x, y, a, v, l) => y - a * Math.sin((x + rolle * v) / l) - a * .5 * Math.sin((x + rolle * v) / l * 2.3), huegel = (y, a, f, v, l) => add(pfad("M-10 440L-10 " + y + bis(38).map(i => `L${i * 20} ${hoehe(i * 20, y, a, v, l).toFixed(1)}`).join("") + "L740 440Z", { fill: f }));
-  huegel(300, 20, "#8fae9a", .12, 130); if (da < 1) { const g = add(el("g", { opacity: 1 - da })); huette2(e => (g.append(e), e), 640, Math.max(...[614, 640, 666].map(x => hoehe(x, 300, 20, .12, 130))) + 3, .34, abend > .4); }
-  huegel(338, 10, "#7da05f", .4, 170); add(kasten(0, 352, 720, 90, { fill: "#8cc36c" })); add(kasten(0, 392, 720, 32, { fill: "#d9bf8e" })); if (abend) add(kasten(0, 352, 720, 90, { fill: "#2c3060", opacity: .28 * abend }));
-  for (const i of bis(9)) { const x = i * 190 + 60 - rolle; if (x > -40 && x < 760) add(el("path", { d: `M${x} 388l-22 0l22-62l22 62z`, fill: "#2f7d46" })); }
-  if (da) huette2(add, mix(900, 566, da), 398, 1.7, true); if (rolle < 200) schuhe(add, 40 - rolle, 418, 1.2);
-  if (karte) { const { x0, yw } = wanderkarte(add, 14, 12, 440, 190, 19); wort(add, 30, 40, VH(1, 25000), "", "start", 34); wort(add, 440, 40, "20" + NB + "cm", "t-klein", "end", 34); wort(add, x0 - 8, yw - 24, "Bahnhof", "", "start", 27); wort(add, x0 + 388, yw - 24, "Hütte", "", "end", 27); lineal(add, x0, yw + 16, 19, 20, { h: 54 }); if (echt) { add(kasten(14, 202, 236, 44, { fill: "#fff", stroke: "#6d6a4f", "stroke-width": 4 })); wort(add, 132, 226, echt, "t-gross", "middle", 32); } }
-  if (profAn) figurProf(add, da ? mix(300, 330, da) : 300, 420, 1.15, haltung, { socken: true, loch, phase });
+/* Seilbahn: weit 0 = steht am Bahnhof und ist 20 cm lang, 1 = an der Hütte angekommen. Dazwischen zieht das Land vorbei. echt: Text am Weg, sonst das Fragezeichen */
+function seilbahn(svg, { weit = 0, echt = "" } = {}) {
+  const add = leer(svg, 440), rolle = weit * 1700, da = Math.min(Math.max((weit - .7) / .3, 0), 1), fort = Math.min(weit * 4, 1); add(kasten(0, 0, 720, 440, { fill: "#cdeafc" }));
+  add(pfad(`M-10 300Q${60 - 30 * weit} 222 190 236T430 214T740 206V440H-10Z`, { fill: "#a5cdb0" })); if (da < 1) { const g = add(el("g", { opacity: 1 - da })); huette2(e => (g.append(e), e), 640, 212, .4, true); }
+  add(kasten(0, 292, 720, 148, { fill: "#93c873" })); for (const i of bis(12)) { const x = i * 190 + 760 - rolle; if (x > -40 && x < 760 && i < 8) add(pfad(`M${x} 330l-22 0l22-62l22 62z`, { fill: "#2f7d46" })); }
+  const gx = mix(238, 300, fort), hx = 2280 - rolle; bahnhof(add, 88 - rolle, 384, 1.05); if (hx < 860) huette2(add, hx, 398, 1.75, true);
+  if (!weit) add(pfad("M322 366C460 362 590 318 636 222", { stroke: ZF, "stroke-width": 7, "stroke-dasharray": "15 11" }));
+  const enden = weit ? [168 - rolle, hx - 170] : [168, 316], sy = 176, stuetzen = weit ? bis(8).map(i => 168 - rolle + i * (hx - 170 - 168 + rolle) / 7) : enden; for (const x of stuetzen) if (x > -20 && x < 740) add(linie([x, 404], [x, sy - 8], { stroke: "#5b6472", "stroke-width": 10 }));
+  add(linie([Math.max(enden[0], -20), sy], [Math.min(enden[1], 740), sy], { stroke: "#24221f", "stroke-width": 5 }));
+  gondel(add, gx, sy + 238, weit ? a => { if (profAn) figurProf(a, -22, -9, 1.06, "stolz"); kind(a, profAn ? 28 : 0, -30, .88); } : null);
+  if (!weit) { if (profAn) figurProf(add, 392, 430, 1.35, "verlegen"); wort(add, 512, 286, "?", "t-z", "middle", 84); }
+  const { x0, yw } = wanderkarte(add, 14, 10, 440, 150, 19); wort(add, 30, 36, VH(1, 25000), "", "start", 32); wort(add, 440, 36, "20" + NB + "cm", "t-klein", "end", 34); wort(add, x0 - 8, yw - 24, "Bahnhof", "", "start", 27); wort(add, x0 + 388, yw - 24, "Hütte", "", "end", 27); wort(add, x0 + 190, yw + 34, "auf der Karte", "t-klein", "middle", 27);
+  if (echt) { add(kasten(474, 40, 232, 60, { fill: "#fff", stroke: "#6d6a4f", "stroke-width": 4 })); wort(add, 590, 71, echt, "t-gross", "middle", 34); }
 }
-const NACHHER = { weit: 1, abend: 1, loch: true };
 const spricht = (blase, t) => { blase.innerHTML = `<small>Professor Daumen:</small> ${t}`; blase.hidden = false; };
-/* Denkblase: 20 cm auf der Karte. Wie weit ist der echte Weg? */
-const WEG_BLASE = { x: 128, y: -188, b: 576, h: 214, kopf: [148, 116] }, WEG_ENDE = { ...WEG_BLASE, kopf: [326, 160] };
-const karteUndWeg = g => {
-  g.append(kasten(196, -140, 176, 112, { fill: "#eef3d6", stroke: "#6d6a4f", "stroke-width": 5 }), linie([220, -108], [348, -108], { stroke: "#c22a22", "stroke-width": 7, "stroke-dasharray": "13 9" })); for (const x of [220, 348]) g.append(scheibe(x, -108, 9, { fill: "#c22a22" })); denkText(g, 284, -62, "20" + NB + "cm", 44, "#b84a00");
-  g.append(el("path", { d: "M468 -44Q520 -92 560 -60T648 -84", fill: "none", stroke: "#b08d4e", "stroke-width": 13, "stroke-linecap": "round" })); huette2(e => (g.append(e), e), 652, -74, .42, false); };
-const wieWeitEcht = g => { karteUndWeg(g); denkPfeil(g, [392, -84], [444, -84]); denkText(g, 512, -122, "?" + NB + "km", 60, DENKFRAGE); };
-const genauso = g => { karteUndWeg(g); denkText(g, 418, -84, "=", 70); denkText(g, 510, -122, "20" + NB + "cm", 48, "#b84a00"); }; // sein Denkfehler: hält die Karte für den Weg
-async function szene(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen misst auf der Wanderkarte 20 Zentimeter vom Bahnhof bis zur Hütte. In seiner Denkblase zeigt ein Pfeil von der Karte zum echten Weg, dort steht ein Fragezeichen: Wie viele Kilometer? Dann denkt er: Der Weg ist 20 Zentimeter lang. Er zieht die Schuhe aus und läuft in Socken los. Er läuft, bis es Abend wird. Die Socken haben Löcher, und die Hütte ist immer noch weit weg. In der Denkblase steht wieder die Frage."></svg>';
-  const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), schluss = "„20" + NB + "cm können ganz schön lang sein.“";
-  const misch3 = u => `rgb(${[[205, 60], [234, 63], [252, 116]].map(([a, b]) => Math.round(mix(a, b, .5 * u))).join()})`; // Himmel wie in wanderung
-  const drin = o => { zimmer(svg, o); denkRaum(svg, 190, "#f6ead2"); }, weg = o => { wanderung(svg, o); denkRaum(svg, 190, misch3(o.abend || 0)); svg.append(svg.firstChild); }, ende = { ...NACHHER, karte: false }, frageAmEnde = () => { const g = denkBlase(svg, WEG_ENDE, wieWeitEcht); g.setAttribute("transform", "translate(0 66)"); return g; };
-  if (ruhig) { weg(ende); frageAmEnde(); sag(schluss); return fertig(); }
-  drin({ haltung: { arm: [40, 150] } }); await warte(700); if (alt()) return;
-  await denkAblauf(svg, alt, WEG_BLASE, wieWeitEcht, genauso); if (alt()) return;
-  sag("„Dafür ziehe ich keine Schuhe an.“"); await lauf(500, u => drin({ socken: true, wurf: u, haltung: "stolz" })); await warte(1000); if (alt()) return;
-  sag("„Gleich bin ich da.“"); await lauf(3200, u => weg({ weit: u, abend: Math.max(0, u * 1.5 - .5), haltung: "steht", phase: u * 11, loch: u > .6 })); if (alt()) return;
-  weg({ ...ende, haltung: "erschrickt" }); blase.hidden = true; await warte(500); if (alt()) return;
-  weg(ende); sag(schluss); await denkBlende(frageAmEnde(), 0, 1); await warte(1300); if (!alt()) fertig();
-}
-wanderung($("b-karte-1"), NACHHER); beimZeigen["karte-1"] = einmal(filmBuehne($("karte-1"), szene));
-wahl($("a-karte-1"), { frage: "Was ist hier 20" + NB + "cm lang?", antworten: [["der Weg durch die Landschaft", false, "20" + NB + "cm sind kürzer als ein Schuh von einem Erwachsenen. So weit ist er längst gelaufen. Schau, wo das Lineal liegt."], ["der Weg auf der Karte", true, "Das Lineal liegt auf der Karte. Die Karte zeigt alles viel kleiner, als es ist. Wie viel kleiner, sagt 1" + NB + ":" + NB + "25" + NB + "000. Wie weit er wirklich laufen muss, rechnest du am Ende aus."]] });
+/* Der Film kommt aus Blender. Drehbuch: entwurf/drehbuecher/massstab.md, Szene: entwurf/3d/szenen/massstab */
+const FILMTEXT = "Professor Daumen steht am Bahnhof. Die Hütte ist weit hinten zu sehen. Wie weit ist es bis dorthin? Auf der Wanderkarte im Maßstab 1 zu 25 000 misst er mit dem Lineal 20 Zentimeter. Er baut eine Seilbahn, die 20 Zentimeter weit fährt. Er steigt ein und winkt mit dem Taschentuch, ein Kind winkt zurück. Die Gondel ruckt und hält nach 20 Zentimetern wieder an. Er denkt, er ist da, und stellt stolz eine Fahne auf. Dann sieht er die Hütte weit hinten. „In echt 20 cm“ ist falsch: Die Karte zeigt alles kleiner. Wie weit ist es wirklich bis zur Hütte?";
+function schlussbild(ziel, blase, fertig = () => {}) { filmLauf++; blase.hidden = true; ziel.innerHTML = `<img class="film3d" src="../assets/filme/massstab-1-ende.jpg" width="780" height="520" alt="${FILMTEXT}">`; fertig(); }
+seilbahn($("b-karte-1")); beimZeigen["karte-1"] = einmal(filmBuehne($("karte-1"), szeneFilm("massstab-1", FILMTEXT, schlussbild)));
+wahl($("a-karte-1"), { frage: "Ein anderer Weg ist auf der Karte 10" + NB + "cm lang. Wie lang ist er in echt?", antworten: [["kürzer als 10" + NB + "cm", false, "Auf der Karte ist alles kleiner gezeichnet, als es ist. In echt ist der Weg also nicht kürzer."], ["auch 10" + NB + "cm", false, "Das hat der Professor auch gedacht. Seine Seilbahn fuhr 20" + NB + "cm weit, und die Hütte war noch weit weg."], ["viel länger als 10" + NB + "cm", true, "Die Karte zeigt alles viel kleiner, als es ist. Wie viel kleiner, sagt 1" + NB + ":" + NB + "25" + NB + "000."]] });
 
 /* ---------- 2 Mischen ---------- */
 /* Becher, voll mit Farbe. x: Mitte, y: Boden */
@@ -413,16 +392,16 @@ erwisch([["1" + cm + " auf der Karte sind 50" + NB + "000" + cm + " in echt.", "
 frag($("a-erwisch-2"), { frage: "Wie viele Kilometer sind es wirklich bis zur Insel?", einheit: "km", wert: 6, fehler: [F(.6, "Das hat auch der Professor. 600" + NB + "000" + cm + " geteilt durch 100 sind die Meter."), F(60, "Jetzt ist es 10‑mal so viel wie richtig. 600" + NB + "000" + cm + " sind 6000" + me + "."), F(6000, "6000 sind es in Metern. Gefragt sind Kilometer."), F(600000, "Das sind die Zentimeter. Rechne noch in Meter und dann in Kilometer um."), F(.5, "So lang ist 1" + cm + " auf der Karte. Es sind 12" + cm + "."), F(12, "12" + cm + " sind es auf der Karte. 1" + cm + " ist hier nur ein halber Kilometer.")], sonst: "Rechne 12 · 50" + NB + "000" + cm + ". Teile durch 100, dann hast du Meter. Teile durch 1000, dann hast du Kilometer.", hilfen: ["12 · 50" + NB + "000" + cm + " = 600" + NB + "000" + cm + ".", "Geteilt durch 100: 6000" + me + ".", "Geteilt durch 1000: 6" + km + "."], ok: "600" + NB + "000" + cm + " = 6000" + me + " = 6" + km + ". Das ist 10‑mal so weit, wie der Professor dachte.", dann: () => danach("b-erwisch-2", 1800, t => inselkarte("b-erwisch-2", t)) });
 
 /* ---------- 9 Hütte ---------- */
-wanderung($("b-ende"), NACHHER);
+seilbahn($("b-ende"));
 schritte($("a-ende"), [
   { frage: "1" + cm + " auf der Karte: Wie viele Meter sind das in echt?", einheit: "m", wert: 250, ok: "1" + cm + " auf der Karte sind 250" + me + " in echt.", fehler: [F(25, "Du hast durch 1000 geteilt. 1" + me + " hat 100" + cm + "."), F(2500, "Du hast durch 10 geteilt. 1" + me + " hat 100" + cm + "."), F(25000, "25" + NB + "000 sind es in Zentimetern.")], sonst: "1" + cm + " auf der Karte sind 25" + NB + "000" + cm + " in echt. Rechne das in Meter um.", hilfen: ["100" + cm + " sind 1" + me + ", also geteilt durch 100.", "25" + NB + "000 : 100 = 250."] },
-  { frage: "Auf der Karte sind es 20" + cm + ". Wie viele Kilometer sind es in echt?", einheit: "km", wert: 5, fehler: [F(5000, "5000 sind es in Metern. Gefragt sind Kilometer."), F(50, "Da ist eine Null zu viel. 5000" + me + " geteilt durch 1000."), F(.5, "500" + me + " sind schon 2" + cm + " auf der Karte. Prüf das Umrechnen."), F(500, "Rechne in Metern: 20 · 250. Teile dann durch 1000."), F(12.5, "Du hast 250 : 20 gerechnet. Jeder der 20" + cm + " steht für 250" + me + ", also mal.")], sonst: "Jeder der 20" + cm + " steht für 250" + me + ". Rechne das Ergebnis in Kilometer um.", hilfen: ["20 · 250" + me + " = 5000" + me + ".", "5000 : 1000 = 5."], ok: "20 · 250" + me + " = 5000" + me + " = 5" + km + ". Dafür braucht man mehr als eine Stunde, und Schuhe.",
-    dann: () => { $("ende-merke").hidden = false; danach("b-ende", 3600, t => { const u = weich(t, 300, 2700); if (t >= 3500 && profAn && $("blase-ende").hidden) spricht($("blase-ende"), "„5" + km + " in Socken. Meine Schuhe? Die stehen noch am Bahnhof.“"); wanderung($("b-ende"), { ...NACHHER, weit: 1 + u * .8, da: u, haltung: u < 1 ? "steht" : "stolz", phase: u > 0 && u < 1 ? u * 9 : null, echt: "5" + km + " in echt" }); }); } }]);
+  { frage: "Auf der Karte sind es 20" + cm + ". Wie viele Kilometer sind es in echt?", einheit: "km", wert: 5, fehler: [F(5000, "5000 sind es in Metern. Gefragt sind Kilometer."), F(50, "Da ist eine Null zu viel. 5000" + me + " geteilt durch 1000."), F(.5, "500" + me + " sind schon 2" + cm + " auf der Karte. Prüf das Umrechnen."), F(500, "Rechne in Metern: 20 · 250. Teile dann durch 1000."), F(12.5, "Du hast 250 : 20 gerechnet. Jeder der 20" + cm + " steht für 250" + me + ", also mal.")], sonst: "Jeder der 20" + cm + " steht für 250" + me + ". Rechne das Ergebnis in Kilometer um.", hilfen: ["20 · 250" + me + " = 5000" + me + ".", "5000 : 1000 = 5."], ok: "20 · 250" + me + " = 5000" + me + " = 5" + km + ". Zu Fuß dauert das mehr als eine Stunde.",
+    dann: () => { $("ende-merke").hidden = false; danach("b-ende", 4200, t => { const u = weich(t, 300, 3600); if (t >= 4100 && profAn && $("blase-ende").hidden) spricht($("blase-ende"), "„Diesmal hat sich das Winken gelohnt.“"); seilbahn($("b-ende"), { weit: u, echt: u === 1 ? "5" + km + " in echt" : "" }); }); } }]);
 
 /* Besuche vom Professor */
 nachAntwort("a-anteil-1", { gesicht: "verlegen", satz: "„Ich habe ein Drittel Sirup genommen. Seitdem kleben meine Zähne.“" });
 nachAntwort("a-regal-1", { gesicht: "verlegen", satz: "„Mein Regal ist 2,4" + cm + " lang geworden. Genau wie auf dem Plan.“" });
 nachAntwort("zeilen-text", { seite: "links", gesicht: "erschrocken", satz: "„Ich habe schon gewunken. Drüben hat keiner geantwortet.“" });
 starten();
-/* Professor aus- oder eingeblendet: beide Wanderbilder neu zeichnen */
-$("prof-aus").addEventListener("click", () => setTimeout(() => { wanderung($("b-karte-1"), NACHHER); wanderung($("b-ende"), $("a-ende").querySelector(".geloest") || $("a-ende").classList.contains("geloest") ? { ...NACHHER, weit: 1.8, da: 1, haltung: "stolz", echt: "5" + km + " in echt" } : NACHHER); if (!profAn) $("blase-ende").hidden = true; }));
+/* Professor aus- oder eingeblendet: beide Seilbahnbilder neu zeichnen */
+$("prof-aus").addEventListener("click", () => setTimeout(() => { seilbahn($("b-karte-1")); seilbahn($("b-ende"), $("a-ende").querySelector(".geloest") || $("a-ende").classList.contains("geloest") ? { weit: 1, echt: "5" + km + " in echt" } : {}); if (!profAn) $("blase-ende").hidden = true; }));

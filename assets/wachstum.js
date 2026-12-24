@@ -25,7 +25,7 @@ function tabellen(svg, tabs, t = 1e9) {
   for (const T of tabs) {
     const { titel, kopf, xs, ys, mal, lin, lang, rueck, neu = 99, ms = 700, ab = 400 } = T, f = lin ? GR : BL, kl = lin ? "t-gut" : "t-gross";
     const L = Math.max(...kopf.map(k => k.length)) * 19 + (xs.length > 6 ? 16 : 46), w = (712 - L) / xs.length, X = i => L + (i + .5) * w, da = i => i < neu ? 1 : (t - ab - (i - neu) * ms) / 250; let y0 = y;
-    if (titel) { add(schrift([104, y0 + 26], titel, kl, "start")).dataset.name = 1; y0 += 48; }
+    if (titel) { add(schrift([130, y0 + 26], titel, kl, "start")).dataset.name = 1; y0 += 48; }
     if (mal) { if (!titel) y0 += 16; mal.forEach((m, j) => { if (!m) return; bogen(X(j) + 12, X(j + 1) - 12, y0 + 68, 34, f, da(j + 1)); zeigt(add(wort([(X(j) + X(j + 1)) / 2, y0 + 22], m, m.includes("?") ? "t-z" : kl)), da(j + 1)).style.fontSize = m.includes("%") && w < 125 ? "27px" : ""; }); y0 += 76; } else y0 += 10;
     [xs, ys].forEach((r, k) => {
       const yy = y0 + k * 64; add(el("rect", { x: 8, y: yy, width: 704, height: 64, fill: k ? "none" : "var(--tipp)", stroke: "var(--leise)", "stroke-width": 3 })); add(schrift([20, yy + 34], kopf[k], "", "start"));
@@ -149,7 +149,7 @@ reihe($("a-zwei"), [
     ["Weil auch der neue Teig wieder mehr wird.", true, "Am Tag 1 wachsen nicht nur die 3 alten Gläser, sondern alle 6. Am Tag 2 wachsen alle 12."], ["Weil der Professor jeden Tag etwas mehr als das Doppelte daraus macht.", false, "Es ist jeden Tag genau das Doppelte. Aber das Doppelte wovon?"], ["Weil jeden Tag 3 Gläser mehr dazukommen als am Tag davor.", false, "Schau auf die Pfeile: + 3, + 6, + 12, + 24. Der Unterschied ist nicht immer 3."]] }]);
 
 { const T = [GED({ titel: "Lineares Wachstum", ys: L5, mal: voll(4, "+ 3") }), WIR({ titel: "Exponentielles Wachstum", ys: G5, mal: voll(4, "· 2") })], s = $("b3"); steht(s, () => tabellen(s, T));
-  beimZeigen.arten = einmal(() => { bewegung(s, 3400, t => { tabellen(s, T); if (t > 3300) return; const n = s.querySelectorAll("[data-name]"); nameFliegt(n[0], t, 200, [260, 150]); nameFliegt(n[1], t, 1700, [260, 400]); }); s.closest(".rahmen").classList.remove("klebt"); }); }
+  beimZeigen.arten = einmal(() => { bewegung(s, 3400, t => { tabellen(s, T); if (t > 3300) return; const n = s.querySelectorAll("[data-name]"); nameFliegt(n[0], t, 200, [300, 26]); nameFliegt(n[1], t, 1700, [280, 304]); }); s.closest(".rahmen").classList.remove("klebt"); }); }
 
 const XY = m => ({ kopf: ["x", "y"], xs: bis(3), mal: voll(3, "?"), ...m });
 reihe($("a-welche"), [

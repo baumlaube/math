@@ -68,5 +68,5 @@ async function los() {
   }
   plane(1.8); knopf.dataset.bereit = "";
 }
-if (platz && f) { const an = () => (window.requestIdleCallback || setTimeout)(los); document.readyState === "complete" ? an() : addEventListener("load", an); }
+if (platz && f) { const an = () => window.requestIdleCallback ? requestIdleCallback(los, { timeout: 1500 }) : setTimeout(los, 200); document.readyState === "complete" ? an() : addEventListener("load", an); }
 }
