@@ -5,8 +5,11 @@ sub,sup{font-size:.66em;line-height:0}
 .aufgabe+.aufgabe,[id^="a-"]+[id^="a-"]{margin-top:0}
 /* Im Film liegt unten der Boden: „Überspringen“ kommt an die Wand */
 #papier-1 .pfeil:not(.nur-film){top:.4rem}
-#papier-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
 /* Nach dem Film bleibt das Schlussbild sichtbar, die Tafel steht darunter */
-#papier-1 .zwischen{position:static}
 #ueb-gegeben:empty{display:none}
 #schaetzung:empty{display:none}
+/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
+#papier-1.film .zwischen{position:static;background:#1c1a17}
+#papier-1.film .pfeil.nur-film,#papier-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#papier-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
+@media (min-width:52rem){#papier-1.film .rahmen{max-width:clamp(20rem,calc((100vh - 29rem) * 1.5),36rem);margin-inline:auto}}

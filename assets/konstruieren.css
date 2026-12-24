@@ -14,10 +14,8 @@ svg .ziel:focus{outline:none}
 svg .ziel:focus-visible{stroke:var(--z);stroke-width:6}
 @media (prefers-reduced-motion:no-preference){svg .winkt{animation:winkt 1s ease-in-out infinite alternate}@keyframes winkt{from{stroke-width:4}to{stroke-width:11}}}
 .papierzeile{border-left:5px solid var(--akzent);padding:.1rem 0 .1rem .8rem}
-#wippe-1 .pfeil,#wippe-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:.4rem;bottom:auto}
-#wippe-1 .ecke{left:auto;right:.3rem}
+#wippe-1 .pfeil{right:auto;left:.4rem;top:.4rem;bottom:auto}
 .ohne-prof #wippe-1 .ecke{position:absolute;padding:0}
-#wippe-1 .zwischen{position:static;background:#1c1a17}
 #wippe-1 .zwischen strong{margin:.2rem 0}
 .zwischen p{max-width:24rem}
 #film-blase,#blase-ende{margin-left:auto;margin-right:1rem;min-width:13rem}
@@ -29,3 +27,8 @@ svg .ziel:focus-visible{stroke:var(--z);stroke-width:6}
 #ueben .rahmen{display:block}
 #ueben .rahmen>.pfeil{margin:.3rem .4rem .4rem auto}
 #ueben .rahmen>.pfeil:not(.bereit){display:none}
+/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
+#wippe-1.film .zwischen{position:static;background:#1c1a17}
+#wippe-1.film .pfeil.nur-film,#wippe-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#wippe-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
+@media (min-width:52rem){#wippe-1.film .rahmen{max-width:clamp(20rem,calc((100vh - 29rem) * 1.5),36rem);margin-inline:auto}}

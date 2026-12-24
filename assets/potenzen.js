@@ -63,46 +63,92 @@ function zimmer(add, { kipp = 0, stapel = 0, tasse = null, blatt = null }) {
   if (tasse) { const g = el("g", { transform: `translate(${tasse.x} ${tasse.y}) rotate(${tasse.w || 0})` }); g.append(el("path", { d: "M12 -20q14 0 12 9q-2 7 -13 6", fill: "none", stroke: "#b3261e", "stroke-width": 4 }), el("path", { d: "M-13 -26H13L10 0H-10Z", fill: "#d6402b" })); (tasse.frei ? { append: add } : k).append(g); }
   if (blatt) add(blatt);
 }
-/* Papier in der Hand: Bei jedem Falten halbiert sich abwechselnd Breite und Höhe */
-const zettel = (x, y, k, w = 0) => { const b = 150 / 2 ** Math.ceil(k / 2), h = 106 / 2 ** Math.floor(k / 2), d = Math.min(9, k * 1.3), g = el("g", { transform: `translate(${x} ${y}) rotate(${w})` }); g.append(el("rect", { x: -b / 2 + d / 2, y: -h / 2 - d / 2, width: b, height: h, fill: "#d9d4c8", stroke: "#77706a", "stroke-width": 2 }), el("rect", { x: -b / 2, y: -h / 2, width: b, height: h, fill: "#fff", stroke: "#77706a", "stroke-width": 2 })); return g; };
 function figur(svg, wie = "steht") { const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(wie); svg.append(g); return g; }
 const stelle = (g, x, y, w = 0, blick = -1) => g.setAttribute("transform", `translate(${x} ${y}) rotate(${w}) scale(${1.62 * blick} 1.62)`);
-const schild = (add, t) => { const e = add(schrift([360, 456], t)); e.style.fill = "#24221f"; e.style.stroke = "#fff"; return e; };
 
-async function szeneTisch(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; };
-  blase.hidden = true;
-  ziel.innerHTML = '<svg viewBox="0 0 720 480" role="img" aria-label="Ein Tisch wackelt. Professor Daumen faltet ein Blatt Papier 7‑mal. Dann ist es klein und dick und lässt sich nicht mehr falten. Er springt darauf. Das Papier springt auf und wirft ihn auf den Tisch. Jetzt liegt das Blatt auf seinem Kopf. Daneben sieht man ganz nah: Unter dem kurzen Bein fehlen 2 Millimeter. Wie dick ist das Papier nach 10‑mal falten?"><g></g><g></g><g></g></svg>';
-  const svg = ziel.firstChild, [hinten, fig, vorn] = svg.children, p = figur(fig), q = s => p.querySelector(s);
-  const raum = o => { hinten.replaceChildren(); zimmer(e => (hinten.append(e), e), o); }, vor = (...e) => vorn.replaceChildren(...e);
-  const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  const HAND = [286, 236], T0 = { x: 610, y: BODEN - 113 }, mal = k => { vor(zettel(...HAND, k)); if (k) schild(e => vorn.appendChild(e), `${k}‑mal gefaltet`); };
-  const lupe = () => { // ganz nah am kurzen Bein: die Lücke und das gefaltete Papier
-    const g = el("g"), add = e => (g.append(e), e), hell = e => { e.style.fill = "#24221f"; e.style.stroke = "#fff"; return e; };
-    g.style.cssText = "--z:#8a1660"; add(el("path", { d: "M300 400V446H606", fill: "none", stroke: "#24221f", "stroke-width": 4 })); add(el("circle", { cx: 638, cy: 420, r: 30, fill: "none", stroke: "#24221f", "stroke-width": 4 }));
-    add(el("rect", { x: 14, y: 98, width: 388, height: 304, rx: 14, fill: "#fff", stroke: "#24221f", "stroke-width": 4 })); add(el("path", { d: "M16 340H400V388a12 12 0 0 1 -12 12H28a12 12 0 0 1 -12 -12Z", fill: DIELE }));
-    add(el("rect", { x: 40, y: 100, width: 66, height: 220, fill: HOLZ })); hell(add(schrift([120, 292], "2 mm", "", "start"))); add(el("path", { d: "M74 322v16m-9 -16h18m-18 16h18", stroke: LILA, "stroke-width": 4 }));
-    offenesPapier(add, 300, 340, ["Wie dick?"]); hell(add(schrift([260, 372], "10‑mal gefaltet"))); return g; };
-  const FALTET = { arm: [107, 107], arm2: [102, 102, 1.43], hand: "faust" }, ENDE = () => { profHaltung(p, ["steht", { gesicht: "verlegen" }]); raum({ kipp: 1.6, tasse: { x: 690, y: BODEN, w: 90, frei: true } }); stelle(p, 535, BODEN - 112, 0, -1); const b = zettel(537, 91, 0, 4); b.lastChild.setAttribute("fill-opacity", .93); vor(b, lupe()); };
-  if (ruhig) { ENDE(); sag("„Er wackelt immer noch.“"); return fertig(); }
-  raum({ tasse: T0 }); stelle(p, 200, BODEN); vor();
-  sag("„Der Tisch wackelt. Unter dem Bein fehlen 2 mm.“");
-  await zeit(2400, u => raum({ kipp: .8 - .8 * Math.cos(u * 6 * Math.PI), tasse: { ...T0, x: 610 + 22 * u } })); if (alt()) return;
-  const T1 = { ...T0, x: 632 }; raum({ tasse: T1 });
-  profHaltung(p, ["steht", FALTET]); mal(0); sag("„Ich falte Papier. 10‑mal, dann passt es genau.“"); await warte(1900); if (alt()) return;
-  for (let k = 1; k <= 7; k++) { mal(k); stelle(p, 200, BODEN, k % 2 ? 1.5 : -1); await warte(k < 6 ? 420 : 800); if (alt()) return; }
-  profHaltung(p, ["steht", { ...FALTET, gesicht: "peilt" }]); sag("„8‑mal geht nicht. Es ist zu dick.“");
-  await zeit(1500, u => stelle(p, 200 + 3 * Math.sin(u * 60), BODEN, 2 * Math.sin(u * 40))); if (alt()) return;
-  // Er legt es auf den Boden und springt darauf
-  profHaltung(p, "steht"); await zeit(500, u => { vor(zettel(...misch(HAND, [300, BODEN - 8], u * u), 7)); stelle(p, 200, BODEN); }); if (alt()) return;
-  blase.hidden = true; await warte(400); if (alt()) return;
-  profHaltung(p, ["steht", { arm: [124, 150], arm2: [-124, -150], bein1: [44, -30, -10], bein2: [20, -44, -20] }]); await zeit(700, u => stelle(p, 200 + 100 * u, BODEN - 14 * u - 90 * Math.sin(Math.PI * u))); if (alt()) return;
-  // Das Papier springt auf und wirft ihn auf den Tisch
-  profHaltung(p, "erschrickt"); await zeit(900, u => { const h = Math.sin(Math.PI * u); stelle(p, 300 + 235 * u, BODEN - 14 - 98 * u - 40 * h, 18 * h); vor(zettel(...misch([300, BODEN - 40], [420, 60], u), Math.max(0, Math.round(7 - 14 * u)), 50 * h)); }); if (alt()) return;
-  await zeit(900, u => { stelle(p, 535, BODEN - 112, -4 * Math.sin(u * 3 * Math.PI) * (1 - u)); vor(zettel(...misch([420, 60], [537, 91], u), 0, 4 + 14 * Math.sin(u * 2 * Math.PI) * (1 - u)));
-    raum({ kipp: 1.6 * Math.abs(Math.cos(u * 3 * Math.PI)), tasse: { x: 632 + 58 * Math.min(1, u * 1.6), y: BODEN - 113 + 113 * Math.max(0, u * 1.6 - .6) ** 2, w: 90 * Math.min(1, u * 1.3), frei: true } }); }); if (alt()) return;
-  ENDE(); sag("„Er wackelt immer noch.“"); await warte(1800); if (!alt()) fertig();
-}
+/* ---------- Der Film: gezeichnet nach entwurf/drehbuecher/potenzen.md, Bild 390 × 260 ----------
+   Jedes Bild ist eine Funktion (b, t): b(teil) zeichnet, t sind Millisekunden seit Bildanfang. */
+const FILM = (() => {
+  const FARBEN = ["#e2453b", "#f7c600", "#3f8fd2", "#4aa85a", "#e8730c", "#b04a9c"], RAND = "#3b2c21", KREIDE = "#fff", GELB = "#ffd84a", LILA = "#8a1660";
+  const gruppe = ({ "data-mass": _, ...attr }, ...teile) => { const g = el("g", attr); g.append(...teile.filter(Boolean)); return g; };
+  const flaeche = (d, fill, mehr = {}) => el("path", { d, fill, ...mehr });
+  const zug = (d, stroke = RAND, w = 2, mehr = {}) => el("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...mehr });
+  const zahlwert = (x, y, t, gr = 40, farbe = "#fff", mehr = {}) => el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "central", style: `font:700 ${gr}px system-ui,sans-serif;fill:${farbe};stroke:none`, ...mehr }, t);
+  Object.assign(PROFFIGUR.GESICHT, (() => {
+    const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, br = d => s(d, "#8f8779", 2.6), a = x => `<ellipse cx="${x}" cy="-116.5" rx="4.3" ry="5" fill="#fff" stroke="${R}" stroke-width="1.1"/>`;
+    return {
+      augenhoch: a(-9.8) + a(3.8) + `<circle cx="-9.6" cy="-119.4" r="2"/><circle cx="4" cy="-119.4" r="2"/>` + br("M-13.6-124.6q3-2 6-.8M.6-125.2q4-2.4 7.2.4") + s("M-6-98H1.6", R, 1.7),
+      selig: `<path d="M-13.6-116h7.6a3.8 4.4 0 0 1-7.6 0zM-.2-116h7.8a3.9 4.4 0 0 1-7.8 0z" fill="#fff"/><path d="M-11.8-116h3.6a1.8 2 0 0 1-3.6 0zM1.6-116h3.6a1.8 2 0 0 1-3.6 0z" fill="#1d1a19"/>` + s("M-14-116H-5.6M-.6-116H8", R, 2.2) + br("M-13.6-122.4q3-2.6 6-1.2M.6-123.4q4-2.6 7.2 0") + s("M-8-99.6Q-2.6-94.6 3.6-100.6", R, 1.8),
+      staunt: a(-9.8) + a(3.8) + `<circle cx="-11" cy="-116" r="1.9"/><circle cx="2.6" cy="-116" r="1.9"/>` + br("M-14.6-127.6q3.4-3.4 6.8-1.4M.4-129q4-3 7.8 0") + s("M-6.4-97.6Q-2.8-99.6 1-97.6", R, 1.8),
+      mitleidig: a(-9.8) + `<circle cx="-11" cy="-116" r="1.9"/>` + s("M-.4-117.4Q3.4-113.4 7.4-117", R, 2) + br("M-14.4-121.6L-7.8-125.4M.4-126L7.8-121.6") + `<ellipse cx="-3.4" cy="-97.6" rx="2" ry="1.7" fill="#b5695a" stroke="${R}" stroke-width="1.1"/>` + s("M-7.4-99.4l1.4 1.2M.8-99.8l-1.4 1.4", R, 1)
+    };
+  })());
+  function professor({ x, y, gr = 160, haltung = "steht", gesicht, greift, greift2, spiegel = false, dreh = 0, um = [0, 0], mehr = {} }) {
+    const m = gr / 160, o = { ...(typeof haltung === "string" ? PROFFIGUR.HALTUNG[haltung] : haltung), ...mehr }; if (gesicht) o.gesicht = gesicht;
+    const arm = (ziel, sx) => { const r = dreh * Math.PI / 180, px = (ziel[0] - x) / m * (spiegel ? -1 : 1) - um[0], py = (ziel[1] - y) / m - um[1], qx = px * Math.cos(r) + py * Math.sin(r) + um[0], qy = -px * Math.sin(r) + py * Math.cos(r) + um[1], dx = qx - sx, dy = qy + 86, w = Math.atan2(-dx, dy) * 180 / Math.PI; return [w - 6, w + 6, Math.hypot(dx, dy) / 43.8]; };
+    if (greift) o.arm = arm(greift, -10); if (greift2) o.arm2 = arm(greift2, 12);
+    const g = el("g", { transform: `translate(${x} ${y}) scale(${spiegel ? -m : m} ${m}) rotate(${dreh} ${um[0]} ${um[1]})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(o); return g;
+  }
+  function denkblase({ x, y, b, h, kopf }, ...inhalt) { const g = el("g"), m = .5; gedankenblase(t => g.append(gruppe({ transform: `scale(${m})` }, t)), { x: x / m, y: y / m, b: b / m, h: h / m, kopf: kopf.map(v => v / m) }); g.append(...inhalt); return g; }
+  const schrift2 = (x, y, t, gr = 16, farbe = "#24221f", anker = "middle") => zahlwert(x, y, t, gr, farbe, { "text-anchor": anker }), kasten = (x, y, b, h, fill, mehr = {}) => el("rect", { x, y, width: b, height: h, fill, ...mehr });
+  Object.assign(PROFFIGUR.GESICHT, (() => { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, G = "#8f8779";
+    return { zuckt: `<ellipse cx="-10.4" cy="-116" rx="6.6" ry="8" fill="#fff" stroke="${R}" stroke-width="1.2"/><circle cx="-11" cy="-115.6" r="1.8" fill="#1d1a19"/><path d="M-1.4-115.4Q4.6-111 10.8-115.8Q9.6-109.6 4.6-109.6Q-.4-109.6-1.4-115.4Z" fill="#fff" stroke="${R}" stroke-width="1"/><circle cx="4" cy="-112.6" r="1.7" fill="#1d1a19"/><path d="M-2-115.4Q4.6-124 11.2-115.8Q4.6-111-2-115.4Z" fill="#e9b48c" stroke="${R}" stroke-width="1.2"/>` + s("M-17-127.6q4-3.6 9-1.4M0-122.4q5-1 10.6-4.4", G, 2.8) + s("M13.4-119l3.4-2M14-115.8h3.8M13.4-112.8l3.2 1.8", "#c22a22", 1.5) + `<path d="M-11.6-101.4Q-2-96.4 10.4-104Q7-90.4-1.8-90.6Q-9.6-91-11.6-101.4Z" fill="#fff" stroke="${R}" stroke-width="1.4"/>` + s("M-10-97.4Q-1.6-93.4 8.8-98.4", R, .9),
+      kuss: s("M-13.6-115.6q3.4 3 7 0M0-115.6q3.8 3.2 8 0", R, 2) + s("M-14-122.6q3-2.4 6.4-1M.4-123.6q4-2.6 7.6 0", G, 2.6) + `<path d="M-6.4-100.2q3-2.6 4.6.4q3-1.8 2.8 1.2q-.6 1.6-2 1.6q1.6 1.2.2 3q-2.4 1.6-4.4-.8z" fill="#c9675c" stroke="${R}" stroke-width="1"/>`,
+      ratlos: `<ellipse cx="-9.8" cy="-116" rx="4.6" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.1"/><circle cx="-11" cy="-114" r="2" fill="#1d1a19"/><ellipse cx="4" cy="-116" rx="4.6" ry="5.6" fill="#fff" stroke="${R}" stroke-width="1.1"/><circle cx="2.6" cy="-114" r="2" fill="#1d1a19"/>` + s("M-15-122.4l7-1.6M.4-128.4q4.4-3 8 .4", G, 2.6) + s("M-8.4-97.4q3-3 5.6-.6t5.6-1.6", R, 1.9) }; })());
+  Object.assign(PROFFIGUR.GESICHT, (() => { const R = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, G = "#8f8779", a = x => `<ellipse cx="${x}" cy="-116" rx="6.4" ry="7.8" fill="#fff" stroke="${R}" stroke-width="1.2"/><circle cx="${x - 4}" cy="-115.4" r="2.2" fill="#1d1a19"/>`;
+    return { hoeflich: a(-10.2) + a(4.6) + s("M-17.4-124.2L-8-129M1.6-129.4L11-124.8", G, 2.8) + s("M-6.6-98.6Q-3-95.8 1-98.8M-7.6-99.6l1.4 1.4M1.8-99.8l-1.2 1.4", R, 1.8) + `<path d="M12.6-126q-3.4 5.4 0 6.8q3.6-1.4 0-6.8z" fill="#a9dcf5" stroke="#3f8fd2" stroke-width="1"/>`,
+      angestrengt: s("M-14-118l6 2.4l-6 2.4M9-118.4l-7 2.6l7 2.4", R, 2) + s("M-15-121.6l8 2M.4-119.8l9-2.4", G, 2.8) + `<path d="M-9.4-101.4H5.4V-94.6H-9.4Z" fill="#fff" stroke="${R}" stroke-width="1.3" stroke-linejoin="round"/>` + s("M-9-98H5M-5.6-101.2V-94.8M-2-101.2V-94.8M1.8-101.2V-94.8", R, .9) }; })());
+  const schweiss = (...p) => gruppe({}, ...p.map(([x, y, m = 1, w = 0]) => flaeche("M0-8Q7 2 0 6Q-7 2 0-8Z", "#a9dcf5", { transform: `translate(${x} ${y}) rotate(${w}) scale(${m})`, stroke: "#3f8fd2", "stroke-width": 1.4 })));
+  const papierzimmer = (y = 214) => gruppe({}, kasten(0, 0, 390, 260, "#e9e2f3"), kasten(0, y, 390, 260 - y, "#c9a27a"), linie([0, y], [390, y], { stroke: "#a37c55", "stroke-width": 3 }));
+  const wackeltisch = ({ x, y, b = 170, h = 74, luecke = 6, kipp = 0 }, ...inhalt) => gruppe({ transform: `rotate(${kipp} ${x + 14} ${y})` }, kasten(x + 9, y - h, 10, h, "#9a6a3c", { stroke: "#5f3f20", "stroke-width": 1.6 }), kasten(x + b - 19, y - h, 10, h - luecke, "#9a6a3c", { stroke: "#5f3f20", "stroke-width": 1.6 }), kasten(x, y - h - 8, b, 9, "#b9834d", { rx: 2, stroke: "#5f3f20", "stroke-width": 2 }), ...inhalt);
+  const teetasse = (x, y, m = 1, dreh = 0, voll = true) => gruppe({ transform: `translate(${x} ${y}) rotate(${dreh}) scale(${m})` }, zug("M10-18q13 0 11 8q-2 7-13 5", "#b3261e", 3.6), flaeche("M-13-24H13L10 0H-10Z", "#d6402b", { stroke: "#6b1610", "stroke-width": 1.8 }), voll && el("ellipse", { cy: -24, rx: 12, ry: 2.8, fill: "#8a4a1c" }));
+  const papierdick = (x, y, d, b = 60) => gruppe({}, kasten(x - b / 2, y - d, b, d, "#fff", { stroke: "#55504a", "stroke-width": Math.min(2, d) }), ...Array.from({ length: Math.max(0, Math.floor(d / 4) - 1) }, (_, i) => linie([x - b / 2 + 2, y - (i + 1) * 4], [x + b / 2 - 2, y - (i + 1) * 4], { stroke: "#cfc9bd", "stroke-width": 1 })));
+  const faltblatt = (x, y, k, m = 1, dreh = 0) => { const b = 92 / 2 ** Math.ceil(k / 2) * m, h = 66 / 2 ** Math.floor(k / 2) * m, d = Math.min(7, k) * m; return gruppe({ transform: `translate(${x} ${y}) rotate(${dreh})` }, kasten(-b / 2 + d, -h / 2 - d, b, h, "#d9d4c8", { stroke: "#77706a", "stroke-width": 1.4 }), kasten(-b / 2, -h / 2, b, h, "#fff", { stroke: "#77706a", "stroke-width": 1.6 })); };
+  const lauf = (t, ab, ms) => Math.min(Math.max((t - ab) / ms, 0), 1), weich = (t, ab, ms) => { const u = lauf(t, ab, ms); return u * u * (3 - 2 * u); }, von = (a, b, u) => a + (b - a) * u, blass = (op, ...teile) => gruppe({ opacity: op }, ...teile);
+  const male = (svg, f, t = 1e9) => { svg.replaceChildren(); f(e => e && svg.append(e), t); };
+  // Maßstab in der Nahaufnahme: 0,1 mm = 0,8 Punkte, also 2 mm = 16 Punkte und 7-mal gefaltet = 102 Punkte. Nie zu sehen: Zahl der Lagen, Dicke nach 7-mal oder 10-mal.
+  const D = k => .8 * 2 ** k, TI = { x: 196, y: 226, b: 176, h: 78, luecke: 12 }, ZWEI = "2 mm";
+  /* Sein Plan: Jedes Falten macht es gleich viel dicker, nach 10-mal sind es 2 mm */
+  const plan = (x, y, n) => gruppe({}, ...Array.from({ length: n }, (_, i) => papierdick(x + i * 17, y, (i + 1) * 4.1, 14)), linie([x - 12, y - 41], [x + 168, y - 41], { stroke: LILA, "stroke-width": 2.6, "stroke-dasharray": "6 4" }), schrift2(x + 30, y - 54, ZWEI, 20, LILA), schrift2(x + 76, y + 15, "10-mal falten", 18));
+  /* Nahaufnahme von der Seite: Papier auf dem Boden, Linie bei 2 mm */
+  const nah = (d, k, u = 0) => { const g = gruppe({}, kasten(206, 14, 172, 196, "#fff", { rx: 8, stroke: "#24221f", "stroke-width": 2.6 }), kasten(207.5, 176, 169, 32, "#c9a27a"), linie([207, 176], [377, 176], { stroke: "#a37c55", "stroke-width": 2 })), B = 78, X = 268; 
+    if (u) g.append(papierdick(X - B / 4, 176, d, B / 2), gruppe({ transform: `rotate(${-180 * u} ${X} ${176 - d})` }, papierdick(X + B / 4, 176, d, B / 2))); else g.append(papierdick(X, 176, d, k ? B / 2 + 14 : B));
+    g.append(linie([212, 160], [324, 160], { stroke: LILA, "stroke-width": 2.6, "stroke-dasharray": "6 4" }), schrift2(350, 160, ZWEI, 19, LILA), schrift2(292, 32, "vergrößert", 16, "#625d55")); return g; };
+  const zaehler = (k, x = 292, y = 192) => schrift2(x, y, k + "-mal gefaltet", 18);
+  const raum = () => papierzimmer(226);
+  const BILDER = [
+    [3700, (b, t) => { // 1 Der Tisch wackelt, am Bein fehlen 2 mm. Sein Plan: 10-mal falten
+      const da = lauf(t, 1500, 300), k = t < 1257 ? 2.3 - 2.3 * Math.cos(t / 100) : 0; b(raum()); b(wackeltisch({ ...TI, kipp: k }, teetasse(300, 140, .9))); if (t >= 1257) b(gruppe({}, zug("M342 214.5h12M342 225h12M348 214v11", LILA, 3), schrift2(309, 215, ZWEI, 20, LILA))); b(professor({ x: 72, y: 246, gr: 146, spiegel: true, gesicht: da ? "augenhoch" : "ratlos" })); if (da) b(blass(da, denkblase({ x: 122, y: 0, b: 246, h: 116, kopf: [98, 112] }, plan(170, 76, Math.max(1, Math.ceil(10 * lauf(t, 1900, 1100)))))));
+    }],
+    [3000, (b, t) => { // 2 Er faltet. Von der Seite: jedes Mal doppelt so dick
+      const n = Math.min(2, Math.floor(t / 1000)), u = weich(t - n * 1000, 250, 550); b(raum()); b(professor({ x: 96, y: 252, gr: 176, spiegel: true, greift: [150, 152], greift2: [158, 160] })); b(faltblatt(160, 150, u > .5 ? n + 1 : n, .9)); b(u > 0 && u < 1 ? nah(D(n), n, u) : nah(D(u === 1 ? n + 1 : n), u === 1 ? n + 1 : n)); b(zaehler(u === 1 ? n + 1 : n));
+    }],
+    [2600, (b, t) => { // 3 Er zählt nur weiter. Das Papier ist längst höher als die Linie
+      const k = 3 + Math.min(4, Math.floor(t / 420)), z = k === 7 ? 2 * Math.sin(t / 22) : 0; b(raum()); b(professor({ x: 96 + z / 2, y: 252, gr: 176, spiegel: true, gesicht: k > 5 ? "angestrengt" : "freundlich", greift: [148 + z, 152], greift2: [160 - z, 158] })); b(faltblatt(156 + z, 150, k, .9)); if (k === 7) b(schweiss([142, 84 - (t % 500) / 40, 1, 40], [152, 102 - (t % 400) / 40, .9, 60])); b(nah(D(k), k)); b(zaehler(k));
+    }],
+    [1700, (b, t) => { // 4 8-mal geht nicht. Er schiebt es trotzdem unter das kurze Bein
+      const u = weich(t, 300, 800), k = von(4.6, -9, weich(t, 850, 300)); b(raum()); b(wackeltisch({ ...TI, x: 60, kipp: k }, teetasse(150, 140, .9))); const px = von(300, 226, u); b(papierdick(px, 226, 35, 34)); b(professor({ x: 312, y: 250, gr: 128, haltung: { ...PROFFIGUR.HALTUNG.geht }, gesicht: "freundlich", greift: [px + 14, 214], dreh: -14 }));
+    }],
+    [2900, (b, t) => { // 5 Jetzt ist es zu dick: Die Tasse rutscht den Tisch hinunter auf seine Schuhe
+      const u = lauf(t, 900, 700) ** 1.7, f = lauf(t, 1600, 300) ** 2, da = f === 1; b(raum()); const T = { ...TI, x: 120, kipp: -9 }, a = -9 * Math.PI / 180, P = x => [T.x + 14 + (x - T.x - 14) * Math.cos(a) + 86 * Math.sin(a), 226 + (x - T.x - 14) * Math.sin(a) - 86 * Math.cos(a)], q = P(von(220, 116, u));
+      if (da) b(el("ellipse", { cx: 72, cy: 248, rx: 44, ry: 7, fill: "#8a4a1c", opacity: .75 })); b(papierdick(286, 226, 35, 34)); b(wackeltisch(T)); b(professor({ x: 56, y: 248, gr: 138, spiegel: true, gesicht: da ? "erschrocken" : u > 0 ? "ratlos" : "stolz" })); b(da ? teetasse(96, 246, .9, -96, false) : teetasse(q[0] - 10 * f, q[1] + 84 * f, .9, -9 - 85 * f));
+    }],
+    [600, b => ende(b)]
+  ];
+  /* 6 7-mal gefaltet ist schon viel dicker als 2 mm. Und 10-mal? */
+  function ende(b) {
+    b(kasten(0, 0, 390, 260, "#fff")); b(kasten(0, 206, 390, 54, "#c9a27a")); b(linie([0, 206], [390, 206], { stroke: "#a37c55", "stroke-width": 3 })); const m = D(7) * .9; b(papierdick(150, 206, m, 74)); b(linie([96, 206 - 14.4], [214, 206 - 14.4], { stroke: LILA, "stroke-width": 3, "stroke-dasharray": "6 4" })); b(schrift2(58, 191, ZWEI, 21, LILA)); b(schrift2(150, 230, "7-mal gefaltet", 19));
+    b(flaeche("M276 206V96l9-7 9 8 9-8 10 7 9-8 9 8 9-7 9 7V206Z", "#fff")); b(zug("M276 206V96M349 206V96", "#55504a", 2)); for (let y = 200; y > 100; y -= 6) b(linie([278, y], [347, y], { stroke: "#cfc9bd", "stroke-width": 1.2 })); b(zug("M276 96l9-7 9 8 9-8 10 7 9-8 9 8 9-7 9 7", LILA, 3)); b(schrift2(312, 230, "10-mal gefaltet", 19)); b(schrift2(312, 46, "Wie dick?", 28, LILA));
+  }
+  const TEXT = "Ein Tisch wackelt, unter einem Bein fehlen 2 Millimeter. Professor Daumen denkt: Wenn ich Papier 10-mal falte, ist es genau so dick. Er faltet. Von der Seite sieht man: Das Papier wird jedes Mal doppelt so dick. Bald ist es höher als 2 Millimeter, aber er faltet weiter. Nach 7-mal geht es nicht mehr. Er schiebt es unter das Bein. Der Tisch steht schief, und die Tasse rutscht ihm auf die Schuhe. Gefragt ist, wie dick das Papier nach 10-mal falten wäre.";
+  async function szene(ziel, blase, fertig = () => {}) {
+    const nr = ++filmLauf, alt = () => nr !== filmLauf; blase.hidden = true; ziel.innerHTML = `<svg class="hell" viewBox="0 0 390 260" role="img" aria-label="${TEXT}"></svg>`;
+    const svg = ziel.firstChild; if (ruhig) { male(svg, ende); return fertig(); }
+    for (const [ms, f] of BILDER) { await new Promise(g => { let t = 0, vor = null; male(svg, f, 0); requestAnimationFrame(function s(jetzt) { if (alt()) return g(); if (vor !== null) t += Math.min(jetzt - vor, 100); vor = jetzt; male(svg, f, Math.min(t, ms)); t < ms ? requestAnimationFrame(s) : g(); }); }); if (alt()) return; }
+    male(svg, ende); fertig();
+  }
+  return { szene, male, ende };
+})();
 
 /* ---------- Der Fuß vom Tisch, ganz nah: 2,4 Pixel je mm ----------
    k: so oft ist gefaltet (null = unbekannt, dann steht dort ein Fragezeichen) */
@@ -128,7 +174,7 @@ const FUSS = "Ein Tischbein ganz nah. Bis zum Boden fehlen 2 Millimeter. Daneben
 
 /* ---------- 1 Das Papier ---------- */
 $("p1").setAttribute("aria-label", FUSS); fuss($("p1"));
-beimZeigen["papier-1"] = einmal(filmBuehne($("papier-1"), szeneTisch));
+beimZeigen["papier-1"] = einmal(filmBuehne($("papier-1"), FILM.szene));
 let tipp = "";
 { const ziel = $("a-tipp"); ziel.innerHTML = '<div class="aufgabe"><p>Was schätzt du: Wie dick wäre das Papier, wenn man es 10‑mal in der Mitte falten könnte?</p><div class="auswahl"></div><div class="antwort" role="status"></div></div>'; const aus = ziel.querySelector(".antwort");
   ["genau 2 mm", "ungefähr 1 cm", "ungefähr 10 cm", "ungefähr 1 m"].forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t[0].toUpperCase() + t.slice(1);
@@ -432,7 +478,7 @@ beimZeigen.ende = () => { const o = $("schaetzung"); if (tipp && o) o.textConten
   svg.append(el("path", { d: `M500 ${y}V${y - 98}m-9 0h18m-18 98h18M676 ${BODEN}V${y}m-8 0h16m-16 15h16`, fill: "none", stroke: "#24221f", "stroke-width": 3 })); hell([514, y - 46], "75 cm", "start"); hell([696, BODEN + 34], "Stapel: 102,4 mm", "end");
   $("blase-ende").textContent = "Professor Daumen: „Vier Stapel. Er wackelt wie vorher.“"; $("blase-ende").hidden = false; }
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
-nachAntwort("a-lagen3", { satz: "„3-mal geht leicht. Nach 7-mal musste ich springen.“" });
+nachAntwort("a-lagen3", { satz: "„3-mal geht leicht. Ab 7-mal wird es Sport.“" });
 nachHilfe("a-minus1", { seite: "links" });
 nachAntwort("zeilen-text", { gesicht: "verlegen" });
 starten();

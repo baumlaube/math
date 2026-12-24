@@ -28,10 +28,7 @@ button.hilfe{display:inline-flex;align-items:center;gap:.45rem}
 .sorten .ja{background:var(--gutbg);border-color:var(--gut);font-weight:700}
 .sorten .nein{border-style:dashed;color:var(--leise)}
 /* Erste Seite: rechts steht der Professor, links oben ist Himmel. Die Tafel steht unter dem Bild, das Endbild bleibt frei. */
-#hang-1 .ecke{left:auto;right:.3rem}
-#hang-1 .zwischen{position:static;background:#1c1a17}
 #hang-1 .zwischen strong{margin:.2rem 0}
-#hang-1 .pfeil.nur-film:not(.bereit){top:.4rem;left:.4rem;bottom:auto;right:auto}
 .ohne-prof #ende .bild{display:block}
 #blase-ende{position:absolute;left:3.4rem;top:.4rem;max-width:52%;margin:0;padding:.4rem .7rem;font-size:1rem;line-height:1.25;background:#fff;color:#24221f;border-color:#24221f}
 #blase-ende:before{top:auto;bottom:-.6rem;border-width:0 2px 2px 0;right:12%}
@@ -42,3 +39,8 @@ button.hilfe{display:inline-flex;align-items:center;gap:.45rem}
 @media (min-width:52rem){.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:28rem;margin:auto}.rahmen.wechsel svg:not(.symbol),.rahmen.szene svg:not(.symbol){max-width:38rem;margin:auto}}
 @media (max-width:420px){.heft>li>b{font-size:1.12rem}.tafel{padding-inline:.5rem}}
 .film-ecke{position:absolute;top:.3rem;right:.3rem}.ohne-prof .film-ecke{display:none}
+/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
+#hang-1.film .zwischen{position:static;background:#1c1a17}
+#hang-1.film .pfeil.nur-film,#hang-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#hang-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
+@media (min-width:52rem){#hang-1.film .rahmen{max-width:clamp(20rem,calc((100vh - 29rem) * 1.5),36rem);margin-inline:auto}}
