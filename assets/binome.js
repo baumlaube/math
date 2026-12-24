@@ -70,35 +70,6 @@ function acker(svg, { netze = [], weg = 0, huehner = [], masse = true }) {
 }
 function figur(svg, wie = "steht") { const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(wie); svg.append(g); return g; }
 const stelle = (g, p, gr, blick = 1) => g.setAttribute("transform", `translate(${p[0]} ${p[1]}) scale(${gr * blick} ${gr})`);
-const FRISST = [[6.4, 4.3, 1], [2.4, 5.7, -1], [4, 6.2, 1], [6.3, .5, 1]], KOMMT = [[9.6, 4.3], [-2.6, 5.7], [-3.8, 6.2], [9.8, .5]], BEIDE = [[0, 0, 5, 0], [5, 5, 2, 0]];
-/* Denkblase: zwei Netze, ein großes Beet. Reicht das? */
-const NETZ_BLASE = { x: 62, y: -174, b: 640, h: 286, kopf: [566, 300] }, NETZ_ENDE = { ...NETZ_BLASE, kopf: [470, 238] };
-const reichtDas = g => {
-  const netz = (x, y, a) => { let d = ""; for (let i = 11; i < a; i += 11) d += `M${x + i} ${y}v${a}M${x} ${y + i}h${a}`; g.append(rechteck(x, y, a, a, { fill: "#dbe9f7" }), el("path", { d, ...NETZ, opacity: .5 }), rechteck(x, y, a, a, { fill: "none", stroke: "#1f4f86", "stroke-width": 5 })); };
-  netz(140, -86, 110); denkText(g, 195, -30, "5²", 62); denkText(g, 282, -30, "+", 60); netz(312, -53, 44); denkText(g, 334, 24, "2²", 48);
-  denkPfeil(g, [380, -30], [424, -30]); g.append(rechteck(448, -107, 154, 154, { fill: "#7a5436", stroke: "#4c3010", "stroke-width": 4 })); for (let i = 0; i < 49; i++) salat(e => g.append(e), [459 + i % 7 * 22, -94 + Math.floor(i / 7) * 22], 9);
-  denkText(g, 640, -30, "?", 96, DENKFRAGE); };
-const nurQuadrate = g => denkText(g, 382, -30, "5² + 2² = 29", 84, "#b84a00"); // sein Denkfehler: vergisst die Streifen
-async function szeneBeet(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; };
-  blase.hidden = true;
-  ziel.innerHTML = '<svg viewBox="0 0 720 510" role="img" aria-label="Ein Salatbeet, 7 Meter lang und 7 Meter breit. In der Denkblase von Professor Daumen sind ein großes Netz, 5 hoch 2, und ein kleines, 2 hoch 2. Ein Pfeil zeigt auf das ganze Beet, daneben steht ein Fragezeichen: Reicht das? Dann denkt er: 5 hoch 2 plus 2 hoch 2 gleich 29. Er legt beide Netze auf das Beet. Zwei Streifen bleiben frei. Genau dort fressen Hühner den Salat. Eines setzt sich auf seinen Kopf. In der Denkblase steht wieder die Frage."><svg width="720" height="510"></svg><g></g></svg>';
-  const aussen = ziel.firstChild, hinten = aussen.firstChild, vorn = aussen.lastChild, p = figur(vorn), q = s => p.querySelector(s), gr = .66; denkRaum(aussen, 180, "#cdeafc");
-  const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  const aufKopf = () => { const g = el("g", { transform: "translate(0 -128) scale(1.3)", "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = HUHN; p.append(g); };
-  const schluss = "„Woher wissen die, wo kein Netz liegt?“", steht = ORT(6, 1.7), frage = () => denkBlase(aussen, NETZ_ENDE, reichtDas);
-  if (ruhig) { acker(hinten, { netze: BEIDE, weg: 16, huehner: FRISST.slice(0, 3) }); stelle(p, steht, gr); profGesicht(p, "verlegen"); aufKopf(); frage(); sag(schluss); return fertig(); }
-  acker(hinten, {}); stelle(p, ORT(8.2, .6), gr); profHaltung(p, ["steht", { arm: [40, 150] }]); await warte(700); if (alt()) return;
-  await denkAblauf(aussen, alt, NETZ_BLASE, reichtDas, nurQuadrate); if (alt()) return;
-  sag("„Ich brauche 29 m² Netz.“"); profHaltung(p, ["steht", { arm: [78, 104], arm2: [66, 98] }]); await zeit(700, u => acker(hinten, { netze: [[0, 0, 5, 170 * (1 - u * u)]] })); if (alt()) return;
-  await zeit(500, u => acker(hinten, { netze: [[0, 0, 5, 0], [5, 5, 2, 120 * (1 - u * u)]] })); if (alt()) return;
-  profHaltung(p, "stolz"); sag("„Fertig. Kein Huhn kommt an meinen Salat.“"); await warte(700); if (alt()) return;
-  await zeit(1100, u => acker(hinten, { netze: BEIDE, huehner: FRISST.map(([X, Y, b], i) => [KOMMT[i][0] + (X - KOMMT[i][0]) * u, Y, b, Math.abs(Math.sin(u * 14 + i)) * 9 * (u < 1)]) })); if (alt()) return; blase.hidden = true;
-  profHaltung(p, "erschrickt"); await zeit(1100, u => acker(hinten, { netze: BEIDE, weg: 16 * u, huehner: FRISST.map(([X, Y, b], i) => [X, Y - .12 * Math.max(0, Math.sin(u * 16 + i)), b]) })); if (alt()) return;
-  profHaltung(p, ["steht", { gesicht: "erschrocken" }]); laufen(q, 600); await zeit(600, u => stelle(p, misch(ORT(8.2, .6), steht, u), gr)); if (alt()) return;
-  await zeit(450, u => { const o = misch(ORT(FRISST[3][0], FRISST[3][1]), [steht[0], steht[1] - 128 * gr], u); acker(hinten, { netze: BEIDE, weg: 16, huehner: FRISST.slice(0, 3) }); huhn(e => (hinten.append(e), e), [o[0], o[1] - 60 * Math.sin(u * Math.PI)], .95); }); if (alt()) return;
-  acker(hinten, { netze: BEIDE, weg: 16, huehner: FRISST.slice(0, 3) }); aufKopf(); profGesicht(p, "verlegen"); sag(schluss); await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
-}
 function szeneNetz() {
   const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Das ganze Beet liegt unter dem Netz. Professor Daumen steht mitten im Beet, auch er ist unter dem Netz. Drei Hühner stehen davor und schauen zu." })), add = acker(svg, { netze: [[0, 0, 7, 0]] });
   const o = ORT(3.6, 2.6), g = .8, k = o[1] - 150 * g, zelt = `M${o[0] - 120} ${o[1] + 6}Q${o[0] - 34} ${o[1] - 30} ${o[0] - 30} ${k + 8}Q${o[0]} ${k - 14} ${o[0] + 30} ${k + 8}Q${o[0] + 34} ${o[1] - 30} ${o[0] + 120} ${o[1] + 6}Z`;
@@ -136,7 +107,8 @@ function tippFeld(i) {
   inSicht(t);
 }
 vonOben($("b1"));
-beimZeigen["beet-1"] = einmal(filmBuehne($("beet-1"), szeneBeet));
+const FILMTEXT = "Ein Salatbeet, 5 Meter und 2 Meter lang, ebenso breit. Professor Daumen fragt sich, wie viele Quadratmeter Netz das ganze Beet braucht. Er rechnet 5 hoch 2 plus 2 hoch 2 gleich 29 und holt ein großes und ein kleines Netz. Am Abend legt er beide auf das Beet, Ecke an Ecke. Zwei Streifen bleiben frei. Am Morgen sitzen genau dort Hühner, der Salat ist fast weg. Der Professor kommt gähnend mit einem Korb. Er schläft noch halb, denkt an einen Salatkopf und legt zwei Hühner in den Korb. Zwei Karten zeigen das Beet von oben. Ganzes Beet gleich 5 hoch 2 plus 2 hoch 2 ist falsch, denn zwei Streifen fehlen. Die Frage ist noch offen.";
+beimZeigen["beet-1"] = einmal(filmBuehne($("beet-1"), szeneFilm("binome-1", FILMTEXT)));
 
 const M52 = { w: [5, 2], px: 44, unten: ["5 m", "2 m"] };
 teile($("b2"), { ...M52, op: { A: .1, R: .1, T: .1, E: .1 }, linien: false, ganz: "?" }).add(rechteck(190, 16, 308, 308, { fill: "none", stroke: "var(--text)", "stroke-width": 4 }));
