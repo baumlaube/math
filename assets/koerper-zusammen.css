@@ -12,8 +12,7 @@ svg.hell{background:#fff}
 /* Erste Seite: Knöpfe am oberen Rand, die Tafel nach dem Film unter dem Bild. Das Schlussbild bleibt frei. */
 .filmecke{position:absolute;top:.3rem;right:.3rem;display:flex;gap:.3rem;z-index:1}
 .ohne-prof #film-noch{display:none}
-#silo-1 .pfeil.nur-film:not(.bereit){top:.4rem;bottom:auto;left:.4rem;right:auto}
-#silo-1 .zwischen{position:static}
+
 @media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding-inline:.3rem;font-size:.92rem}}
 /* Schätzen: vier Knöpfe nebeneinander */
 .auswahl.schaetzen{grid-template-columns:repeat(4,1fr)}.auswahl.schaetzen button{text-align:center;padding-inline:.2rem}
@@ -36,3 +35,10 @@ svg.hell{background:#fff}
 .auftrag{display:block;font-size:1.2rem}
 /* Bewegung vor der Frage: Das Bild bleibt an seinem Platz */
 .rahmen.vorher{position:relative!important}
+/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
+#silo-1.film .zwischen{position:static;background:#1c1a17}
+#silo-1.film .pfeil.nur-film,#silo-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#silo-1.film .filmecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
+@media (min-width:52rem){#silo-1.film .rahmen{max-width:clamp(20rem,calc((100vh - 29rem) * 1.1),36rem);margin-inline:auto}}
+@media (min-width:52rem){#silo-1.film #film-blase{width:max-content;max-width:100%;box-sizing:border-box;margin-inline:auto}#silo-1.film #film-blase:before{left:45%}}
+@media (min-width:52rem){#silo-1.film .rahmen svg text{font-size:36px}}

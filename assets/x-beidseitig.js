@@ -160,19 +160,27 @@ function wippe(svg, { w = 0, prof = { d: 187 }, paketL = 0, r = 4, sack = true, 
 const zeit = (ms, f, alt = () => false) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = ruhig ? 1 : Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
 /* Aufprall: beschleunigt nach unten, dann zweimal kleines Nachfedern */
 const aufprall = u => u < .55 ? (u / .55) ** 2 : 1 - .16 * Math.abs(Math.sin((u - .55) / .45 * 2 * Math.PI)) * (1 - u) / .45;
+/* Denkblase: Wie schwer ist ein Paket? Am Schluss: links ein Paket weg, was muss rechts weg? */
+const denkPaket = (g, x, y) => { const p = el("g", { transform: `translate(${x} ${y}) scale(1.3)` }); g.append(p); paket(e => (p.append(e), e), 0, 0, 62, 50, "x"); };
+const wieSchwer = g => { denkPaket(g, 172, -114); denkText(g, 322, -82, "=", 84); denkText(g, 474, -82, "? kg", 92, DENKFRAGE); };
+const nurMeins = g => { denkText(g, 262, -84, "−", 110, "#b84a00"); denkPaket(g, 324, -114); }; // sein Denkfehler: nur links etwas wegnehmen
+const wasRechts = g => { g.append(el("path", { d: "M330 -26L358 18L302 18Z", fill: "#5d6b7d" }), el("rect", { x: 120, y: -36, width: 420, height: 11, rx: 5, fill: "#d6402b" })); denkText(g, 146, -74, "−", 84); denkPaket(g, 190, -106); denkText(g, 412, -74, "−", 84); denkText(g, 482, -86, "?", 104, DENKFRAGE); };
 async function szeneWippe(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
-  blase.hidden = true; ziel.innerHTML = '<svg role="img"></svg>'; const svg = ziel.firstChild, fest = "„Und wie komme ich jetzt wieder herunter?“";
-  if (ruhig) { wippe(svg, { oben: -50, w: KIPP, paketL: 1 }); sag(fest); return fertig(); }
-  wippe(svg, { oben: -50 }); await warte(900); if (alt()) return;
-  sag("„Gerade! Und jetzt will ich wissen, was ein Paket wiegt.“"); await warte(2700); if (alt()) return;
-  sag("„Meins hier stört. Weg damit!“"); await warte(1500); if (alt()) return;
-  await zeit(260, u => wippe(svg, { oben: -50, prof: { d: 187, bein: 24 * u, dreh: 3 * u } }), alt); if (alt()) return;
-  await zeit(420, u => wippe(svg, { oben: -50, paketL: .45 * u * u, prof: { d: 187, bein: 24 + 26 * u, dreh: 3 } }), alt); if (alt()) return;
+  blase.hidden = true; ziel.innerHTML = '<svg role="img"></svg>'; const svg = ziel.firstChild, letzt = "„Und wie komme ich jetzt wieder herunter?“", LINKS = { d: 187 };
+  const bild = o => { wippe(svg, { oben: -206, ...o }); svg.prepend(el("rect", { x: -60, y: -206, width: 780, height: 200, fill: "#cdeafc" })); svg.setAttribute("aria-label", "Eine Wippe steht gerade. Links stehen Professor Daumen, 70 kg, und ein Paket x. Rechts liegen 4 Pakete x und ein Sack Mehl mit 10 kg. In seiner Denkblase ist ein Paket: Wie viele kg? Dann denkt er: mein Paket weg. Er schiebt sein Paket von der Wippe. Jetzt kippt sie, die rechte Seite ist unten, der Professor ist oben. In der Denkblase ist eine gerade Wippe, links minus ein Paket, rechts minus Fragezeichen."); };
+  const frage = () => denkBlase(svg, { x: 6, y: -200, b: 650, h: 250, kopf: [196, 104] }, wasRechts), ende = { w: KIPP, paketL: 1 };
+  if (ruhig) { bild(ende); frage(); sag(letzt); return fertig(); }
+  bild({ prof: { ...LINKS, wie: ["steht", { arm: [40, 150] }] } }); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, { x: 6, y: -200, b: 650, h: 236, kopf: [186, 146] }, wieSchwer, nurMeins); if (alt()) return;
+  bild({}); sag("„Meins hier stört. Weg damit!“"); await warte(700); if (alt()) return;
+  await zeit(260, u => bild({ prof: { d: 187, bein: 24 * u, dreh: 3 * u } }), alt); if (alt()) return;
+  await zeit(420, u => bild({ paketL: .45 * u * u, prof: { d: 187, bein: 24 + 26 * u, dreh: 3 } }), alt); if (alt()) return;
   // Das Paket fällt, seine Seite wird leichter: Er schießt nach oben
-  await zeit(900, u => { const w = KIPP * aufprall(Math.max(0, (u - .12) / .88)); wippe(svg, { oben: -50, w, paketL: .45 + .55 * Math.min(u * 1.7, 1), prof: { d: 187, bein: 50 * (1 - Math.min(u * 2, 1)), dreh: 3 + 12 * Math.sin(u * Math.PI), hub: 26 * Math.sin(Math.min(Math.max((u - .5) / .4, 0), 1) * Math.PI) } }); }, alt); if (alt()) return;
-  sag("„Huch!“"); await zeit(1500, u => wippe(svg, { oben: -50, w: KIPP, paketL: 1, prof: { d: 187, dreh: 7 + 13 * Math.sin(u * 16) * (1 - u) } }), alt); if (alt()) return;
-  sag(fest); await warte(1700); if (!alt()) fertig();
+  await zeit(900, u => { const w = KIPP * aufprall(Math.max(0, (u - .12) / .88)); bild({ w, paketL: .45 + .55 * Math.min(u * 1.7, 1), prof: { d: 187, bein: 50 * (1 - Math.min(u * 2, 1)), dreh: 3 + 12 * Math.sin(u * Math.PI), hub: 26 * Math.sin(Math.min(Math.max((u - .5) / .4, 0), 1) * Math.PI) } }); }, alt); if (alt()) return;
+  sag("„Huch!“"); await zeit(1400, u => bild({ ...ende, prof: { d: 187, dreh: 7 + 13 * Math.sin(u * 16) * (1 - u) } }), alt); if (alt()) return;
+  bild(ende); sag(letzt); await warte(500); if (alt()) return;
+  await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
 }
 /* Schluss: Er steigt ab, links fehlen 70 kg, rechts nicht. Der Mehlsack staubt */
 let endeLauf = 0;

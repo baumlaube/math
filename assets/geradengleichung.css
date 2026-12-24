@@ -11,11 +11,9 @@
 button.hilfe{display:inline-flex;align-items:center;gap:.45rem}
 .wahl-hilfe{margin-top:.6rem}
 /* Film: Unten ist Boden, dort sitzen die Knöpfe. Die Tafel steht unter dem Bild, das Endbild bleibt frei. */
-#rinne-1.film .ecke{top:auto;bottom:.3rem;left:auto;right:.3rem;z-index:1}
 #rinne-1:not(.film) .ecke{left:auto;right:.3rem}
 #rinne-1 .zwischen{position:static;background:#1c1a17}
 #rinne-1 .zwischen strong{margin:.2rem 0}
-#rinne-1 .pfeil.nur-film:not(.bereit){top:auto;bottom:.4rem;left:.4rem;right:auto}
 .ohne-prof #ende .bild{display:block}
 /* Die Spitze der Blase zeigt auf den Professor: im Film links, am Ende rechts in der Tonne */
 #film-blase,#blase-ende{width:100%;margin-inline:auto}#film-blase:before{left:8%}#blase-ende:before{left:92%}
@@ -29,3 +27,10 @@ button.hilfe{display:inline-flex;align-items:center;gap:.45rem}
 #recht-1 .rahmen.klebt{position:relative;top:0}
 .tasten{display:flex;gap:.4rem}
 .tasten button{min-width:2.9rem;padding:.3rem .7rem;font-size:1.25rem;font-weight:700}
+/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
+#rinne-1.film .zwischen{position:static;background:#1c1a17}
+#rinne-1.film .pfeil.nur-film,#rinne-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
+#rinne-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
+@media (min-width:52rem){#rinne-1.film .rahmen{max-width:clamp(20rem,calc((100vh - 29rem) * 0.95),36rem);margin-inline:auto}}
+@media (min-width:52rem){#rinne-1.film #film-blase{width:max-content;max-width:100%;box-sizing:border-box;margin-inline:auto}#rinne-1.film #film-blase:before{left:45%}}
+@media (min-width:52rem) and (max-height:56rem){#rinne-1.film h1{font-size:2.1rem;margin-block:.5rem}#rinne-1.film .rahmen{max-width:19rem}#rinne-1.film .kern{display:none}#rinne-1.film .zwischen{padding-block:.5rem}#rinne-1.film .zwischen strong{font-size:1.15rem}}

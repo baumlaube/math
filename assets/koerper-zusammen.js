@@ -103,7 +103,7 @@ function haufen(add, x, w) { if (w <= .001) return; const f = Math.cbrt(w), r = 
   for (let i = 0; i < 70; i++) { const a = ((i * 37) % 71) / 71 * 2 - 1, c = ((i * 53) % 67) / 67; add(ellipse(x + a * r * .86, b + 8 - (h * (1 - Math.abs(a)) * .88 + 6) * c, 3.4, { fill: "#c98a10" }, .7)); } }
 function korn(add, pfad, t, dick = 16) { add(el("path", { d: pfad, fill: "none", stroke: MAIS, "stroke-width": dick, "stroke-linecap": "round" })); add(el("path", { d: pfad, fill: "none", stroke: "#c98a10", "stroke-width": dick * .55, "stroke-dasharray": "5 13", "stroke-dashoffset": -t * .4 })); }
 /* v = Mais im Silo, w = Haufen draußen (0 bis 1), geist = gedachter Zylinder über die ganze Höhe, rinnt = Zeit, solange Mais kommt, p = Professor [x, y, Drehung] */
-function silobild(svg, { v = 0, w = 0, geist = false, rinnt = null, ueber = false, p = null, vorn = true, masse = [], frage = null, rad = null, zyl = "3 m", hx = PX, lauf = 0, wie = ueber ? "erschrickt" : w >= 1 && vorn ? ["steht", { gesicht: "verlegen" }] : "steht" }) { const add = leer(svg, 580); svg.setAttribute("viewBox", "0 -70 720 650"); const { x, m, tip, fuge, oben, bod } = S, R = m;
+function silobild(svg, { v = 0, w = 0, geist = false, fehlt = false, rinnt = null, ueber = false, p = null, vorn = true, masse = [], frage = null, rad = null, zyl = "3 m", hx = PX, lauf = 0, wie = ueber ? "erschrickt" : w >= 1 && vorn ? ["steht", { gesicht: "verlegen" }] : "steht" }) { const add = leer(svg, 580); svg.setAttribute("viewBox", "0 -70 720 650"); const { x, m, tip, fuge, oben, bod } = S, R = m;
   add(el("rect", { y: -70, width: 720, height: 570, fill: "#e6eef2" })); add(el("rect", { y: 500, width: 720, height: 80, fill: "#b9cfa0" }));
   for (const s of [-1, 1]) { add(linie([x + s * 62, fuge + 10], [x + s * 62, bod - 14], { stroke: "#a3abb5", "stroke-width": 7 })); }
   add(el("path", { d: `M${x - R} ${oben}V${fuge}L${x} ${tip}L${x + R} ${fuge}V${oben}Z`, fill: "#fff", "fill-opacity": .75 }));
@@ -112,21 +112,33 @@ function silobild(svg, { v = 0, w = 0, geist = false, rinnt = null, ueber = fals
   if (rinnt !== null) korn(add, `M${x} 40V${v < .5 ? tip - 20 : fuge - (v - .5) * m * CN}`, rinnt); if (rinnt !== null || ueber) add(el("path", { d: `M${x - 26} -70V46H${x + 26}V-70`, fill: "#7d8794", stroke: TEXT, "stroke-width": 4 }));
   stapel(add, { x, y: tip, m, r: 1, teile: [["kegelab", 1.5], ["zyl", 3]], deck: .12, farben: ["#7d8794", "#7d8794"] });
   if (geist) { const g = { fill: "none", stroke: "#c01f3c", "stroke-width": 5, "stroke-dasharray": "13 9" }; add(el("path", { d: `M${x - R} ${oben}V${tip}M${x + R} ${oben}V${tip}`, ...g })); add(ellipse(x, tip, R, g)); }
+  if (fehlt) for (const s of [-1, 1]) { add(el("path", { d: `M${x + s * R} ${fuge}V${tip}H${x + s * 4}Z`, fill: "#c01f3c", "fill-opacity": .22 })); }
+  if (fehlt) denkText({ append: add }, x, tip + 52, "fehlt", 34, "#c01f3c"); // Dieser Platz fehlt neben der Spitze
   const mann = () => { if (!p) return; const g = el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${p[0]} ${p[1]}) rotate(${p[2] || 0})` }); g.innerHTML = profBild(lauf ? ["steht", { schritt: lauf }] : wie); svg.append(g); };
   if (vorn) mann(); if (ueber) korn(add, `M${x + R - 8} ${oben + 4}Q${PX - 20} ${oben - 6} ${PX} ${S.bod - Math.max(150, 88 * Math.cbrt(w))}`, rinnt || 0, 13); haufen(add, hx, w); if (!vorn) mann();
   if (masse.includes("h")) hoch(add, x, R, tip, oben, "4,50 m", -1, 30, [tip], "", TEXT); if (masse.includes("d")) { const y = 230; mass(add, [x - R + 4, y], [x + R - 4, y], "2 m", [0, -.01], "t-gross", BLAU); }
   if (masse.includes("k")) hoch(add, x, R, tip, fuge, "1,50 m", 1, 22, [tip]); if (masse.includes("z")) hoch(add, x, R, fuge, oben, zyl, 1, 22);
   if (rad) { const y = masse.includes("d") ? 285 : 230; add(linie([x, y], [x + R - 4, y], { stroke: RAD, "stroke-width": 7 })); add(el("circle", { cx: x, cy: y, r: 6, fill: TEXT })); add(schrift([x + R / 2, y - 27], rad, "t-klein")); } if (frage) add(schrift([x, 306], frage)); return add; }
+/* Denkblase: Wie viel passt in ein Silo mit Spitze? Danach sein Denkfehler: gerade bis unten */
+const SILO_BLASE = { x: 366, y: -64, b: 348, h: 330, kopf: [PX, 352] };
+const kleinesSilo = (g, spitz) => { const [X, R, o, f, u] = [478, 36, 24, 134, 188]; g.append(el("path", { d: spitz ? `M${X - R} ${o}V${f}L${X} ${u}L${X + R} ${f}V${o}Z` : `M${X - R} ${o}V${u}A${R} 10 0 0 0 ${X + R} ${u}V${o}Z`, fill: MAIS, stroke: "#24221f", "stroke-width": 4, "stroke-linejoin": "round" }), el("ellipse", { cx: X, cy: o, rx: R, ry: 10, fill: "#ffd76a", stroke: "#24221f", "stroke-width": 4 })); };
+const wieVielMais = g => { kleinesSilo(g, true); denkText(g, 594, 100, "? m³", 58, DENKFRAGE); };
+const wieEinZylinder = g => { kleinesSilo(g, false); denkText(g, 596, 100, "14 m³", 52, "#b84a00"); };
 async function szeneSilo(ziel, blase, fertig = () => {}) { const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Ein Silo steht auf Stützen. Oben ist es ein Zylinder, unten läuft es spitz zu. Professor Daumen steht daneben. Um das Silo erscheint ein gestrichelter Zylinder, der bis ganz nach unten reicht. Mais fließt aus einem Rohr hinein. Das Silo wird voll, aber es kommt immer mehr Mais. Er läuft über und schüttet den Professor bis zum Hals zu."></svg>';
-  const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), da = [PX, S.bod], M = ["h", "d"], ENDE = { v: 3.5, w: 1, p: da, masse: M };
+  ziel.innerHTML = '<svg role="img" aria-label="Ein Silo steht auf Stützen, 2 Meter breit und 4,50 Meter hoch. Oben ist es ein Zylinder, unten läuft es spitz zu. Professor Daumen steht daneben. In seiner Denkblase steht das Silo mit der Frage: Wie viel Kubikmeter? Dann denkt er an einen Zylinder, der bis ganz nach unten gerade ist: 14 Kubikmeter. Mais fließt aus einem Rohr hinein. Das Silo wird voll, aber es kommt immer mehr Mais. Er läuft über und schüttet den Professor bis zum Hals zu. Ein letztes Korn fällt ihm auf den Kopf. Am Ende zeigt ein roter Zylinder um das Silo, welcher Platz neben der Spitze fehlt. Im Silo steht: Wie viel Kubikmeter?"></svg>';
+  const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), da = [PX, S.bod], M = ["h", "d"], VOLL = { v: 3.5, w: 1, p: da }, ENDE = { ...VOLL, masse: [...M, "k"], geist: true, fehlt: true, frage: "? m³" };
   if (ruhig) { silobild(svg, ENDE); sag("„Ich habe doch nur 14 Kubikmeter bestellt.“"); return fertig(); }
-  silobild(svg, { p: da, masse: M }); sag("„4,50 Meter hoch, 2 Meter breit.“"); await warte(2400); if (alt()) return;
-  silobild(svg, { p: da, masse: M, geist: true }); sag("„Fast ein Zylinder. Da passen 14 Kubikmeter hinein.“"); await warte(3000); if (alt()) return;
-  sag("„14 Kubikmeter Mais, bitte!“"); await warte(900); if (alt()) return; await lauf(3600, u => silobild(svg, { v: 3.5 * u, rinnt: u * 3600, p: da })); if (alt()) return;
-  sag("„Voll. Das ging aber schnell.“"); await lauf(1500, u => silobild(svg, { v: 3.5, rinnt: u * 1500, p: da })); if (alt()) return;
-  blase.hidden = true; await lauf(3200, u => silobild(svg, { v: 3.5, w: u, rinnt: u * 3200, ueber: true, p: [PX, S.bod, Math.sin(u * 40) * 3] })); if (alt()) return;
-  silobild(svg, ENDE); sag("„Ich habe doch nur 14 Kubikmeter bestellt.“"); await warte(2200); if (!alt()) fertig(); }
+  silobild(svg, { p: da, masse: M }); await warte(500); if (alt()) return;
+  await denkAblauf(svg, alt, SILO_BLASE, wieVielMais, wieEinZylinder); if (alt()) return;
+  silobild(svg, { p: da, geist: true }); sag("„14 Kubikmeter Mais, bitte!“"); await warte(1100); if (alt()) return; await lauf(2400, u => silobild(svg, { v: 3.5 * u, geist: true, rinnt: u * 2400, p: da })); if (alt()) return;
+  blase.hidden = true; await lauf(700, u => silobild(svg, { v: 3.5, geist: true, rinnt: u * 700, p: da })); if (alt()) return;
+  await lauf(2500, u => silobild(svg, { v: 3.5, w: u, geist: true, rinnt: u * 2500, ueber: true, p: [PX, S.bod, Math.sin(u * 32) * 3] })); if (alt()) return;
+  silobild(svg, VOLL); await warte(700); if (alt()) return;
+  // Stille, dann fällt noch ein letztes Korn auf seinen Kopf
+  const kx = S.x + S.m, oben = S.bod - 160; await lauf(550, u => { silobild(svg, VOLL); svg.append(el("ellipse", { cx: mix(kx, PX, u), cy: mix(S.oben, oben, u * u) - 60 * Math.sin(Math.PI * u) * (1 - u), rx: 11, ry: 8, fill: MAIS, stroke: "#a87408", "stroke-width": 3 })); }); if (alt()) return;
+  await lauf(350, u => { silobild(svg, VOLL); svg.append(el("ellipse", { cx: PX + 46 * u, cy: oben - 34 * Math.sin(Math.PI * u) + 60 * u * u, rx: 11, ry: 8, fill: MAIS, stroke: "#a87408", "stroke-width": 3 })); }); if (alt()) return;
+  silobild(svg, VOLL); await warte(500); if (alt()) return;
+  silobild(svg, ENDE); sag("„Ich habe doch nur 14 Kubikmeter bestellt.“"); await warte(2000); if (!alt()) fertig(); }
 beimZeigen["silo-1"] = einmal(filmBuehne($("silo-1"), szeneSilo));
 silobild($("t1"), { v: 3.5, w: 1, geist: true, masse: ["h", "d", "k"], frage: "? m³" });
 schaetzen($("a-t1"), "Schätz: Wie viel Mais passt wirklich in das Silo mit Spitze?", ["6 m³", "9 m³", "11 m³", "13 m³"], n => `Du hast ${n} geschätzt. Ob das stimmt, rechnest du am Ende der Lektion aus.`);

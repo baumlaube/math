@@ -162,7 +162,10 @@ const FILM = { m: 112, fuss: 420, boden: 372 };
 const RAMPE_BLASE = { x: 10, y: -208, b: 560, h: 256, kopf: [196, 148] }, RAMPE_ENDE = { ...RAMPE_BLASE, kopf: [112, 214] };
 const kleineRampe = g => g.append(el("path", { d: "M170 -50H370V-170Z", fill: "#e9c79b", stroke: "none" }), linie([170, -50], [370, -50], { stroke: FEST.an, "stroke-width": 8 }), linie([370, -50], [370, -170], { stroke: FEST.gegen, "stroke-width": 8 }), linie([170, -50], [370, -170], { stroke: "#6f431b", "stroke-width": 10, "stroke-linecap": "round" }));
 const wieSteil = g => { kleineRampe(g); g.append(el("path", { d: `M248 -50A78 78 0 0 0 ${170 + 78 * F.cos(31)} ${-50 - 78 * F.sin(31)}`, fill: "none", stroke: DENKFRAGE, "stroke-width": 6 })); denkText(g, 140, -100, "? °", 60, DENKFRAGE); denkText(g, 270, -20, "1 m", 40, FEST.an); denkText(g, 432, -104, "0,6 m", 40, FEST.gegen); };
-const kurzUndGut = g => { kleineRampe(g); g.append(el("path", { d: "M176 -92L312 -174m-24 -4l24 4l-8 23", fill: "none", stroke: "#1d6b34", "stroke-width": 9, "stroke-linecap": "round", "stroke-linejoin": "round" })); denkText(g, 270, -18, "kurz = schnell oben", 40, "#b84a00"); };
+const kurzUndGut = g => { // Gleich hoch, zwei Wege: Der kurze gefällt ihm, der lange ist blass
+  const weg = (x, b, farbe, breit, deck) => { const w = Math.atan2(100, b) * 180 / Math.PI, l = Math.hypot(b, 100), t = el("g", { opacity: deck }); g.append(t);
+    t.append(el("path", { d: `M${x} -40H${x + b}V-140Z`, fill: "#e9c79b", stroke: "#6f431b", "stroke-width": 6, "stroke-linejoin": "round" }), el("path", { transform: `translate(${x} -40) rotate(${-w})`, d: `M4 -20H${l - 6}m-20 -14l20 14l-20 14`, fill: "none", stroke: farbe, "stroke-width": breit, "stroke-linecap": "round", "stroke-linejoin": "round" })); };
+  weg(110, 90, "#1d6b34", 12, 1); weg(236, 224, "#6b655c", 7, .5); };
 /* aylin: [x, Neigung]. Sie wartet unten vor dem Haus und schaut nach links zu ihm */
 function rampenFilm(svg, { x, prof = "schiebt", schief = 0, blatt = 0, aylin = 610, nick = 0 }) {
   const { m, fuss, boden } = FILM, kante = fuss + m, h = q => q <= fuss ? boden : q >= kante ? boden - TUER * m : boden - (q - fuss) * TUER;

@@ -112,18 +112,28 @@ function kueche(svg, { sag = "", tafel = true } = {}) {
   return { g, p, setz, notiert: n => svg.querySelectorAll(".zeile").forEach((e, i) => { e.style.display = i < n ? "" : "none"; }), tag: n => { svg.querySelector(".tag").textContent = n; } };
 }
 const WINKT = ["steht", { arm: [112, 168, 1.35], gesicht: "erschrocken" }], STECKT = "„Im Rezept steht: jeden Tag füttern.“", FEST = "Eine Küche am Tag 4. Das Regal ist voll mit Gläsern. Daneben stapeln sich Gläser, nur der Kopf und eine Hand vom Professor schauen heraus. Auf der Tafel steht: Tag 0: 3 Gläser, Tag 1: 6 Gläser, Tag 7: gesucht.";
+/* Denkblase: 3 Gläser, 6 Gläser, dann „?“. Am Schluss: Wie viele am Tag 7? */
+const denkKalender = (g, x, y, wort, n) => { g.append(el("rect", { x: x - 52, y: y - 62, width: 104, height: 124, rx: 6, fill: "#fff", stroke: "#24221f", "stroke-width": 4 }), el("path", { d: `M${x - 50} ${y - 56}a4 4 0 0 1 4 -4h92a4 4 0 0 1 4 4v36h-100z`, fill: "#d6402b" })); denkText(g, x, y - 39, wort, 32, "#fff"); denkText(g, x, y + 24, n, 62); };
+const denkGlas = (g, x, y, s) => { const e = el("g", { transform: `translate(${x} ${y + 14 * s}) scale(${s})`, "stroke-linejoin": "round" }); e.innerHTML = GLAS; g.append(e); };
+const wieWeiter = g => { denkText(g, 256, -56, "3", 74); denkGlas(g, 303, -56, 2); denkPfeil(g, [341, -56], [373, -56]); denkText(g, 412, -56, "6", 74); denkGlas(g, 459, -56, 2); denkPfeil(g, [497, -56], [529, -56]); denkText(g, 590, -56, "?", 110, DENKFRAGE); };
+const immerDrei = g => denkText(g, 451, -56, "+3   +3   +3", 78, "#b84a00"); // sein Denkfehler: jeden Tag gleich viel dazu
+const amTagSieben = g => { denkKalender(g, 318, -56, "Tag", "7"); denkPfeil(g, [396, -56], [450, -56]); denkText(g, 510, -56, "?", 120, DENKFRAGE); denkGlas(g, 592, -56, 2.7); };
 async function szeneTeig(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; }; blase.hidden = true; const rahmen = ziel.closest(".rahmen"); rahmen.after(blase);
-  const steckt = () => { $("zwischen").before(blase); sag(STECKT); }; // Am Ende rückt die Blase zwischen Bild und Tafel, damit sie auf den Professor zeigt
-  ziel.innerHTML = "<svg></svg>"; const z = kueche(ziel.firstChild, { sag: FEST });
-  if (ruhig) { z.tag(4); z.setz(48); profHaltung(z.p, WINKT); steckt(); return fertig(); }
-  const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  const neu = async d => { z.tag(d); await zeit(500 + d * 250, u => z.setz(3 * 2 ** d, u, 3 * 2 ** (d - 1))); };
-  z.notiert(1); z.setz(3); sag("„3 Gläser Sauerteig. Jeden Tag füttern, dann wird es mehr.“"); await warte(2800); if (alt()) return;
-  await neu(1); if (alt()) return; z.notiert(2); sag("„Jetzt sind es 6. Also kommen jeden Tag 3 dazu.“"); await warte(2700); if (alt()) return;
-  sag("„18 Plätze im Regal. Das reicht bis Tag 5.“"); await warte(2700); if (alt()) return; blase.hidden = true;
-  for (const d of [2, 3, 4]) { if (d === 4) profGesicht(z.p, "erschrocken"); await neu(d); if (alt()) return; await warte(d === 4 ? 300 : 900); if (alt()) return; }
-  z.notiert(3); profHaltung(z.p, WINKT); sag(STECKT); await warte(2300); if (alt()) return; steckt(); fertig();
+  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
+  blase.hidden = true; ziel.innerHTML = "<svg></svg>";
+  const svg = ziel.firstChild, letzt = "„Im Rezept steht: jeden Tag füttern.“", z = kueche(svg, { tafel: false, sag: "Eine Küche mit einem Regal. Am Tag 0 stehen 3 Gläser Sauerteig darin, am Tag 1 sind es 6. In der Denkblase von Professor Daumen sind 3 Gläser, dann 6 Gläser, dann ein Fragezeichen. Dann denkt er: jeden Tag 3 dazu. Am Tag 2 sind es 12 Gläser, am Tag 3 sind es 24. Am Tag 4 ist das Regal voll, und die Gläser stapeln sich um den Professor, nur sein Kopf und eine Hand schauen heraus. In der Denkblase stehen jetzt der Tag 7 und ein Glas mit Fragezeichen." });
+  denkRaum(svg, 200, "#e6f0ea"); svg.querySelector(".tag").parentNode.setAttribute("transform", "translate(-187 0)"); // Der Kalender rückt über das Regal, sonst liegt die Blase darauf
+  const frage = () => denkBlase(svg, { x: 200, y: -192, b: 506, h: 272, kopf: [556, 196] }, amTagSieben);
+  if (ruhig) { z.tag(4); z.setz(48); profHaltung(z.p, WINKT); frage(); sag(letzt); return fertig(); }
+  const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
+  const neu = async (d, ms) => { z.tag(d); await zeit(ms, u => z.setz(3 * 2 ** d, u, 3 * 2 ** (d - 1))); };
+  z.setz(3); profHaltung(z.p, ["steht", { arm: [40, 150] }]); await warte(700); if (alt()) return;
+  await neu(1, 500); if (alt()) return; await warte(150); if (alt()) return;
+  await denkAblauf(svg, alt, { x: 200, y: -192, b: 506, h: 272, kopf: [502, 196] }, wieWeiter, immerDrei); if (alt()) return;
+  profHaltung(z.p, "steht"); sag("„Das Regal reicht bis Tag 5.“");
+  for (const [d, ms] of [[2, 700], [3, 900], [4, 1100]]) { if (d === 4) { blase.hidden = true; profGesicht(z.p, "erschrocken"); } await neu(d, ms); if (alt()) return; await warte(d === 4 ? 150 : 350); if (alt()) return; }
+  profHaltung(z.p, WINKT); sag(letzt); await warte(450); if (alt()) return;
+  await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
 }
 
 /* ---------- 1 Der Teig ---------- */

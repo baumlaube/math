@@ -4,7 +4,6 @@
 /* Nach dem Film bleibt das Schlussbild sichtbar, die Tafel steht darunter */
 #ballon-1 .zwischen{position:static}
 #ballon-1:not(.film) .ecke{left:auto;right:.3rem}
-#ballon-1 .pfeil.nur-film:not(.bereit){bottom:auto;top:.3rem;right:6.6rem}
 #film-blase,#blase-ende{width:100%}
 #film-blase:before,#blase-ende:before{left:calc(var(--spitze,60%) - .5rem)}
 .antwort button.weiter{margin-top:.5rem}

@@ -143,7 +143,7 @@ const sauber = (alle, ...l) => alle.filter((f, i) => Number.isFinite(f.wert) && 
    w: Drehung in Grad (26,57 = rechtes Ende bei B, −8 = linkes Ende liegt auf seinem Kopf), wasser: { rohr, rinne, ende } je 0 bis 1, so weit ist das Wasser, nach: "l" | "r",
    schraube2: zweite Schraube sitzt, prof: "links" | "tonne" | "", masse: Punkte und Zahlen, frage: Text an der Stelle x = 10, nass: Pfütze */
 const RX = x => 100 + 44 * x, RY = y => 470 - 44 * y, SOLL = Math.atan(.5) * 180 / Math.PI, AUF = -8, LANG = 295, WA = "#3f93cf";
-function rinne(svg, { w = SOLL, wasser = {}, nach = "r", schraube2 = false, prof = "links", px = -.55, masse = false, frage = "", nass = 0, kipp = 0 } = {}) {
+function rinne(svg, { w = SOLL, wasser = {}, nach = "r", schraube2 = false, prof = "links", px = -.55, masse = false, frage = "", nass = 0, kipp = 0, lagen = [] } = {}) {
   svg.classList.add("hell"); const add = leeren(svg, 540), [cx, cy] = [RX(6), RY(5)], r = w * Math.PI / 180, spitze = s => [cx + s * LANG * Math.cos(r), cy + s * LANG * Math.sin(r)];
   add(rechteck(0, 0, 720, 540, { fill: "#c3ced8" })); add(rechteck(0, 470, 720, 70, { fill: "#b9b3a6" }));
   add(rechteck(0, 40, RX(11), 430, { fill: "#f3ead6" })); const fuge = { stroke: "#d5c7a8", "stroke-width": 2.5 };
@@ -161,6 +161,7 @@ function rinne(svg, { w = SOLL, wasser = {}, nach = "r", schraube2 = false, prof
   if (!prof || prof === "links") add(el("ellipse", { cx: 652, cy: 396, rx: 40, ry: 8, fill: "#1f3f2d", stroke: "#28543b", "stroke-width": 4 }));
   // Rohr: Das Wasser fällt senkrecht in die Rinne
   const trifft = cy + (RX(.6) - cx) * Math.tan(r) - 6; if (wasser.rohr) add(linie([RX(.6), 90], [RX(.6), 90 + (trifft - 90) * wasser.rohr], { stroke: WA, "stroke-width": 11 }));
+  for (const l of lagen) add(el("g", { transform: `translate(${cx} ${cy}) rotate(${l})`, opacity: .4 })).append(rechteck(-LANG, -9, 2 * LANG, 20, { rx: 5, fill: "#b9c3cd", stroke: "#4f5863", "stroke-width": 3 })); // blass: So lag sie vorher
   const g = add(el("g", { transform: `translate(${cx} ${cy}) rotate(${w})` })); g.append(rechteck(-LANG, -9, 2 * LANG, 20, { rx: 5, fill: "#8d99a5", stroke: "#4f5863", "stroke-width": 3 }));
   if (wasser.rinne) { const s = (RX(.6) - cx) / Math.cos(r), e = nach === "r" ? LANG : -LANG; g.append(linie([s, -7], [s + (e - s) * wasser.rinne, -7], { stroke: WA, "stroke-width": 7 })); }
   if (wasser.ende) { const [x, y] = spitze(nach === "r" ? 1 : -1), tief = nach === "r" ? 392 : 486, d = nach === "r" ? 14 : -14; add(el("path", { d: `M${x} ${y - 4}q${d} 4 ${d} ${(tief - y) * wasser.ende}`, fill: "none", stroke: WA, "stroke-width": 13, "stroke-linecap": "round", opacity: .85 })); if (nach === "l" && wasser.ende > .3) add(el("path", { d: `M${x + 6} ${y + 4}q22 6 24 ${(tief - y) * wasser.ende * .9}`, fill: "none", stroke: WA, "stroke-width": 8, "stroke-linecap": "round", opacity: .7 })); }
@@ -176,18 +177,28 @@ function rinne(svg, { w = SOLL, wasser = {}, nach = "r", schraube2 = false, prof
 }
 const verlauf = (ms, f, alt = () => false) => new Promise(g => { if (ruhig) { f(1, 0); return g(); } const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, t); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
 const sanft = u => u * u * (3 - 2 * u), NASS = { w: AUF, nach: "l", wasser: { rohr: 1, rinne: 1, ende: 1, regen: .2 }, nass: 1 };
+/* Denkblase: Rinne zur Tonne, wie viele Schrauben? Danach sein Denkfehler: eine reicht. Am Schluss nur noch die Frage */
+const RINNE_BLASE = { x: 14, y: -210, b: 620, h: 252, kopf: [84, 276] }, RINNE_ENDE = { ...RINNE_BLASE, b: 380 };
+const schraube = (g, x, y, r) => g.append(el("circle", { cx: x, cy: y, r, fill: "#f7c600", stroke: "#24221f", "stroke-width": 4 }), linie([x - r * .5, y - r * .5], [x + r * .5, y + r * .5], { stroke: "#24221f", "stroke-width": r * .24 }));
+const kleineRinne = g => g.append(el("path", { d: "M322 -82l7 58h44l7-58z", fill: "#3f7f5a", stroke: "#28543b", "stroke-width": 4 }), linie([118, -150], [336, -92], { stroke: "#4f5863", "stroke-width": 20 }), linie([120, -149.5], [334, -92.5], { stroke: "#8d99a5", "stroke-width": 13 }));
+const wieVieleSchrauben = g => { kleineRinne(g); denkText(g, 440, -92, "?", 100, DENKFRAGE); schraube(g, 510, -92, 30); };
+const eineReicht = g => { kleineRinne(g); schraube(g, 227, -121, 15); denkText(g, 440, -92, "1", 90, "#b84a00"); schraube(g, 510, -92, 30); };
+const nurSchrauben = g => { denkText(g, 164, -84, "?", 130, DENKFRAGE); schraube(g, 252, -84, 40); };
 async function szeneRinne(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = !t; }, ende = "„Die Schraube hält. Nur die Rinne nicht.“";
-  ziel.innerHTML = '<svg role="img" aria-label="An einer Hauswand hängt eine gerade Rinne an einer einzigen Schraube in der Mitte. Ihr rechtes Ende liegt über einer Regentonne. Links steht Professor Daumen unter dem Dach. Es regnet, aus dem Fallrohr läuft Wasser in das linke Ende der Rinne. Das Ende wird schwer, die Rinne dreht sich um die Schraube und senkt sich auf seinen Kopf. Das ganze Wasser läuft über ihn."></svg>';
-  const svg = ziel.firstChild, R = o => rinne(svg, o), takt = t => (t / 1000) % 1;
-  if (ruhig) { R(NASS); sag(ende); return fertig(); }
-  R({}); sag("„Eine Schraube reicht. Die Rinne hängt genau richtig.“"); await warte(2600); if (alt()) return;
-  sag("„Es regnet! Hier unter dem Dach bleibe ich trocken.“"); await verlauf(2300, (u, t) => R({ wasser: { regen: takt(t) + .01 } }), alt); if (alt()) return;
+  ziel.innerHTML = '<svg role="img" aria-label="An einer Hauswand hängt eine gerade Rinne an einer einzigen Schraube in der Mitte. Ihr rechtes Ende liegt über einer Regentonne. Links steht Professor Daumen. In seiner Denkblase führt eine Rinne zur Tonne: Wie viele Schrauben braucht sie? Er denkt: eine. Es regnet, aus dem Fallrohr läuft Wasser in das linke Ende der Rinne. Die Rinne dreht sich um die Schraube und senkt sich auf seinen Kopf. Das ganze Wasser läuft über ihn. Blass sieht man noch, wie die Rinne vorher lag. Alle Lagen gehen durch dieselbe Schraube. In der Denkblase steht jetzt nur noch: Wie viele Schrauben?"></svg>';
+  const svg = ziel.firstChild, LAGEN = [SOLL, 15, 3], R = o => { rinne(svg, o); denkRaum(svg, 216, "#c3ced8"); }, takt = t => (t / 1000) % 1, schluss = () => { R({ ...NASS, lagen: LAGEN }); return denkBlase(svg, RINNE_ENDE, nurSchrauben); }; blase.hidden = true;
+  if (ruhig) { schluss(); sag(ende); return fertig(); }
+  R({}); await warte(500); if (alt()) return;
+  await denkAblauf(svg, alt, RINNE_BLASE, wieVieleSchrauben, eineReicht); if (alt()) return;
+  sag("„Eine Schraube reicht.“"); await verlauf(1500, (u, t) => R({ wasser: { regen: takt(t) + .01 } }), alt); if (alt()) return;
   await verlauf(500, (u, t) => R({ wasser: { regen: takt(t) + .01, rohr: u } }), alt); if (alt()) return;
   await verlauf(450, (u, t) => R({ wasser: { regen: takt(t) + .01, rohr: 1, rinne: .22 * u } }), alt); if (alt()) return; blase.hidden = true;
-  await verlauf(1500, (u, t) => R({ w: SOLL + (AUF - SOLL) * u * u, nach: u > .8 ? "l" : "r", wasser: { regen: takt(t) + .01, rohr: 1, rinne: u > .8 ? (u - .8) * 5 : .22 } }), alt); if (alt()) return;
-  await verlauf(500, (u, t) => R({ ...NASS, kipp: 4 * Math.sin(u * Math.PI * 3) * (1 - u), nass: u, wasser: { regen: takt(t) + .01, rohr: 1, rinne: 1, ende: u } }), alt); if (alt()) return;
-  sag(ende); await verlauf(2600, (u, t) => R({ ...NASS, wasser: { ...NASS.wasser, regen: takt(t) + .01 } }), alt); if (!alt()) fertig();
+  // Sie dreht sich langsam. Jede Lage bleibt blass stehen, alle gehen durch dieselbe Schraube
+  await verlauf(1900, (u, t) => { const w = SOLL + (AUF - SOLL) * u * u; R({ w, lagen: LAGEN.filter(l => l > w + 1), nach: u > .8 ? "l" : "r", wasser: { regen: takt(t) + .01, rohr: 1, rinne: u > .8 ? (u - .8) * 5 : .22 } }); }, alt); if (alt()) return;
+  const N = { ...NASS, lagen: LAGEN }; await verlauf(500, (u, t) => R({ ...N, kipp: 4 * Math.sin(u * Math.PI * 3) * (1 - u), nass: u, wasser: { regen: takt(t) + .01, rohr: 1, rinne: 1, ende: u } }), alt); if (alt()) return;
+  await verlauf(1600, (u, t) => R({ ...N, wasser: { ...NASS.wasser, regen: takt(t) + .01 } }), alt); if (alt()) return;
+  sag(ende); await denkBlende(schluss(), 0, 1); await warte(1500); if (!alt()) fertig();
 }
 
 /* ---------- 1 Rinne ---------- */

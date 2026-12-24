@@ -96,23 +96,28 @@ const PG = .6, stelle = (p, x, y = BODEN, blick = 1, dreh = 0) => p.setAttribute
 const zeit = (ms, f, alt = () => false) => new Promise(g => { if (ruhig) { f(1); return g(); } const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
 
 /* Film: Er gräbt bei 5, findet nichts, und die Erde rutscht zurück ins Loch */
+/* Denkblase: x · x = 25, wo ist die Brotdose? Am Schluss: 5 war es nicht, welches x noch? */
+const denkDose = (g, x, y, s) => { const e = el("g", { transform: `translate(${x} ${y + 9 * s}) scale(${s})` }); e.innerHTML = DOSE; g.append(e); };
+const woDose = g => { denkText(g, 268, -98, "x · x = 25", 76); denkDose(g, 508, -98, 3.2); denkText(g, 592, -98, "?", 108, DENKFRAGE); };
+const nurFuenf = g => denkText(g, 372, -98, "x = 5", 100, "#b84a00"); // sein Denkfehler: nur eine Stelle
+const welchesNoch = g => { denkText(g, 440, -134, "x · x = 25", 70); denkText(g, 332, -52, "x = 5", 66); denkText(g, 550, -52, "x = ?", 76, DENKFRAGE); };
 async function szeneDose(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen liest auf einem Zettel x² = 25. Er geht auf dem Zahlenstrahl zur 5 und gräbt ein tiefes Loch. Die Brotdose ist nicht da. Dann rutscht der Erdhaufen zurück ins Loch, und er steckt bis zur Brust in der Erde."></svg>';
-  const svg = ziel.firstChild, { p, mal } = wiese(svg), q = s => p.querySelector(s), X = WX(5), H = 3.75;
-  const ende = () => { mal({ loecher: [[5, 85, 52]], haufen: [[H, 8]], spaten: [WX(6.35), BODEN, 0] }); profHaltung(p, "verlegen"); stelle(p, X, BODEN + 85); };
-  if (ruhig) { ende(); sag("„Die Erde ist wieder da. Die Dose nicht.“"); return fertig(); }
-  mal(); stelle(p, WX(1.4), BODEN, -1); sag("„x mal x ist 25. Die Wurzel aus 25 ist 5.“"); await warte(2600); if (alt()) return;
-  sag("„Also liegt meine Brotdose bei 5.“"); laufen(q, 1700); await zeit(1700, u => stelle(p, WX(1.4 + 3.6 * u), BODEN, -1), alt); if (alt()) return;
-  await warte(500); if (alt()) return; blase.hidden = true;
-  profHaltung(p, ["steht", { arm: [60, 130], arm2: [50, 110, 1.3], hand: "faust" }]); await zeit(3600, u => { // sechs Stiche: Das Loch wird tiefer, die Erde fliegt auf den Haufen links
-    const d = 85 * u, s = u * 6 % 1, w = Math.sin(s * Math.PI); stelle(p, X, BODEN + d - 5 * w, 1);
-    const flug = [0, .14, .28].map(k => (s - k) / .7).filter(k => k > 0 && k < 1).map(k => [X - 20 - (X - WX(H) - 20) * k, BODEN - 10 - (1 - k) * 0 - 330 * k * (1 - k) * .6]);
-    mal({ loecher: [[5, d]], haufen: [[H, 52 * u]], brocken: flug, spaten: [X - 24, BODEN + d + 4 - 24 * w, -18 * w] }); if (u > .45 && u < .97) sag("„Gleich habe ich sie.“"); }, alt); if (alt()) return;
-  mal({ loecher: [[5, 85]], haufen: [[H, 52]], spaten: [WX(6.35), BODEN, 0] }); profHaltung(p, ["steht", { gesicht: "erschrocken" }]); sag("„Hier ist nur Erde.“"); await warte(1700); if (alt()) return; blase.hidden = true;
-  profHaltung(p, "erschrickt"); await zeit(650, u => { const k = u * u; mal({ loecher: [[5, 85, 52 * k]], haufen: [[H, 52 - 44 * k]], spaten: [WX(6.35), BODEN, 0], brocken: [0, 1, 2, 3, 4].map(i => [WX(H) + 20 + (X - WX(H) - 10) * Math.min(1, k + i * .08), BODEN - 24 + 40 * k * k - i * 5]) }); }, alt); if (alt()) return;
-  ende(); await warte(500); if (alt()) return;
-  sag("„Die Erde ist wieder da. Die Dose nicht.“"); await zeit(1000, u => stelle(p, X, BODEN + 85, 1, 5 * Math.sin(u * 14) * (1 - u)), alt); await warte(1300); if (!alt()) fertig();
+  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; };
+  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht auf einer Wiese mit Zahlenstrahl, auf einem Zettel steht x² = 25. In seiner Denkblase steht x mal x gleich 25, daneben eine Brotdose mit Fragezeichen. Dann denkt er: x gleich 5. Er geht auf dem Zahlenstrahl zur 5 und gräbt ein tiefes Loch. Die Brotdose ist nicht da. Dann rutscht der Erdhaufen zurück ins Loch, und er steckt bis zur Brust in der Erde. In der Denkblase steht jetzt: x mal x gleich 25, x gleich 5, x gleich Fragezeichen."></svg>';
+  const svg = ziel.firstChild, { p, mal } = wiese(svg), q = s => p.querySelector(s), X = WX(5), H = 3.75, letzt = "„Die Erde ist wieder da. Die Dose nicht.“"; denkRaum(svg, 216, "#cdeafc");
+  const ende = () => { mal({ loecher: [[5, 85, 52]], haufen: [[H, 8]], spaten: [WX(6.35), BODEN, 0] }); profHaltung(p, "verlegen"); stelle(p, X, BODEN + 85); }, frage = () => denkBlase(svg, { x: 190, y: -208, b: 506, h: 226, kopf: [622, 268] }, welchesNoch);
+  if (ruhig) { ende(); frage(); sag(letzt); return fertig(); }
+  mal(); profHaltung(p, ["steht", { arm: [40, 150] }]); stelle(p, WX(1.4), BODEN, -1); await warte(700); if (alt()) return;
+  await denkAblauf(svg, alt, { x: 40, y: -206, b: 650, h: 216, kopf: [424, 194] }, woDose, nurFuenf); if (alt()) return;
+  profHaltung(p, "steht"); sag("„Also liegt meine Brotdose bei 5.“"); laufen(q, 1000); await zeit(1000, u => stelle(p, WX(1.4 + 3.6 * u), BODEN, -1), alt); if (alt()) return;
+  profHaltung(p, ["steht", { arm: [60, 130], arm2: [50, 110, 1.3], hand: "faust" }]); await zeit(2000, u => { // vier Stiche: Das Loch wird tiefer, die Erde fliegt auf den Haufen links
+    const d = 85 * u, s = u * 4 % 1, w = Math.sin(s * Math.PI); stelle(p, X, BODEN + d - 5 * w, 1);
+    const flug = [0, .14, .28].map(k => (s - k) / .7).filter(k => k > 0 && k < 1).map(k => [X - 20 - (X - WX(H) - 20) * k, BODEN - 10 - 330 * k * (1 - k) * .6]);
+    mal({ loecher: [[5, d]], haufen: [[H, 52 * u]], brocken: flug, spaten: [X - 24, BODEN + d + 4 - 24 * w, -18 * w] }); }, alt); if (alt()) return;
+  mal({ loecher: [[5, 85]], haufen: [[H, 52]], spaten: [WX(6.35), BODEN, 0] }); profHaltung(p, ["steht", { gesicht: "erschrocken" }]); sag("„Hier ist nur Erde.“"); await warte(700); if (alt()) return;
+  profHaltung(p, "erschrickt"); await zeit(600, u => { const k = u * u; mal({ loecher: [[5, 85, 52 * k]], haufen: [[H, 52 - 44 * k]], spaten: [WX(6.35), BODEN, 0], brocken: [0, 1, 2, 3, 4].map(i => [WX(H) + 20 + (X - WX(H) - 10) * Math.min(1, k + i * .08), BODEN - 24 + 40 * k * k - i * 5]) }); }, alt); if (alt()) return;
+  ende(); sag(letzt); await zeit(600, u => stelle(p, X, BODEN + 85, 1, 5 * Math.sin(u * 14) * (1 - u)), alt); if (alt()) return;
+  await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
 }
 
 /* ---------- 1 Die Brotdose ---------- */

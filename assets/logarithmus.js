@@ -142,20 +142,37 @@ function kammer(svg, { sag = "", nacht = false } = {}) {
 const SAEGE = '<path d="M-19-156L-31-232L-10-228L-13-156Z" fill="#c9ced6" stroke="#4a4f58" stroke-width="2"/><path d="M-31-232l5 6l-3 7l5 5l-3 8l5 5l-3 8l5 5l-3 8l5 5l-3 8l4 5" fill="none" stroke="#4a4f58" stroke-width="2"/>', HOCH = ["steht", { arm: [168, 178, 1.72], hand: "faust", gesicht: "peilt" }];
 const SCHIRM = '<path d="M-22-106V-190" stroke="#24221f" stroke-width="3.5" fill="none"/><path d="M-84-180Q-76-226-16-228Q44-226 52-180Q40-190 26-180Q12-190-2-180Q-16-190-30-180Q-44-190-58-180Q-70-190-84-180Z" fill="#c22a22" stroke="#6b1410" stroke-width="2.5"/>', IMREGEN = ["steht", { arm: [150, 176], arm2: [-14, 4], hand: "faust", gesicht: "verlegen" }];
 const endbild = z => { z.jahr(2); z.spar("zu wenig"); z.grau(); z.deckel.style.transform = ort(646, 300, -82); z.kiste.remove(); profHaltung(z.p, IMREGEN); z.inHand(SCHIRM); z.stell(505, 370); };
-const NASS = "„2 Jahre um. Für das Fernrohr reicht es immer noch nicht.“";
+const NASS = "„2 Jahre um. Es reicht immer noch nicht.“";
+/* Denkblase: Aus 1000 € sollen 2000 € werden, wie viele Jahre? Danach sein Denkfehler */
+const GELD_BLASE = { x: 14, y: -274, b: 660, h: 250, kopf: [505, 122] };
+const wieVieleJahre = g => { g.append(el("ellipse", { cx: 158, cy: -176, rx: 42, ry: 29, fill: "#f2a5b5", stroke: "#8c4356", "stroke-width": 4 }), el("path", { d: "M132 -150v12M182 -150v12M126 -198l-4-15 18 8M150 -205h18", fill: "none", stroke: "#8c4356", "stroke-width": 6, "stroke-linecap": "round" }), el("circle", { cx: 131, cy: -183, r: 4, fill: "#24221f" })); denkText(g, 160, -108, "1000 €", 42);
+  denkText(g, 336, -202, "? Jahre", 50, DENKFRAGE); denkPfeil(g, [236, -160], [436, -160]); denkText(g, 336, -124, "+ 5 % im Jahr", 32);
+  g.append(el("path", { d: "M478 -160l72-30 8 20-72 30zM550 -196l28-11 12 28-28 11z", fill: "#2f6f9f", stroke: "#1d3f5c", "stroke-width": 4 })); denkText(g, 528, -108, "2000 €", 42, "#b84a00"); };
+const zweiJahre = g => { denkText(g, 344, -184, "2 : 1,05 ≈ 2", 56); denkText(g, 344, -112, "also 2 Jahre", 50, "#b84a00"); };
+/* Balken im freien Himmel: So wächst das Geld, dort ist das Ziel. jahre: bis zu dieser Zahl von Jahren, auch dazwischen */
+function geldbalken(svg, jahre, frage) {
+  svg.querySelector(".balken")?.remove(); const g = el("g", { class: "balken" }), X = v => 156 + .225 * v; svg.append(g);
+  g.append(el("rect", { x: 24, y: -272, width: 672, height: 196, rx: 14, fill: "#fff", stroke: "#24221f", "stroke-width": 4 })); g.append(linie([X(2000), -226], [X(2000), -86], { stroke: "#b84a00", "stroke-width": 7 })); denkText(g, X(2000), -248, "2000 €", 38, "#b84a00");
+  for (let j = 0; j <= Math.ceil(jahre); j++) { const y = -208 + j * 46, v = 1000 * 1.05 ** Math.min(j, jahre); g.append(el("rect", { x: X(0), y: y - 17, width: X(v) - X(0), height: 34, fill: "#f2a5b5", stroke: "#8c4356", "stroke-width": 3 })); denkText(g, 90, y, `Jahr ${j}`, 34); if (j <= jahre) denkText(g, X(500), y, `${[1000, 1050, 1102][j]} €`, 32); }
+  if (frage) denkText(g, (X(1102) + X(2000)) / 2, -156, "? Jahre", 46, DENKFRAGE);
+}
 async function szeneLoch(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = "<svg></svg>"; const z = kammer(ziel.firstChild, { sag: "Professor Daumen steht in seiner Dachkammer. Im Sparschwein sind 1000 Euro. An der Wand hängt ein Bild von einem Fernrohr für 2000 Euro. Er sägt schon ein Loch für das Fernrohr ins Dach. 2 Jahre später regnet es hinein, und das Geld reicht nicht." });
-  if (ruhig) { endbild(z); sag(NASS); return fertig(); }
-  z.stell(505, 318); sag("„Ich habe 1000 €. Das Fernrohr kostet 2000 €.“"); await warte(2700); if (alt()) return;
-  sag("„Doppelt so viel also. Bei 5 % Zinsen rechne ich 2 : 1,05. Das sind ungefähr 2 Jahre.“"); await warte(4300); if (alt()) return;
-  sag("„Dann säge ich das Loch dafür schon mal.“"); profHaltung(z.p, HOCH); const s = z.inHand(SAEGE);
-  await new Promise(f => { const t0 = performance.now(); (function r(t) { const u = Math.max(t - t0, 0); s.setAttribute("transform", `translate(0 ${Math.sin(u / 90) * 9})`); u < 2300 && !alt() ? requestAnimationFrame(r) : f(); })(t0); }); if (alt()) return;
+  ziel.innerHTML = "<svg></svg>"; const svg = ziel.firstChild, z = kammer(svg, { sag: "Professor Daumen steht in seiner Dachkammer. In seiner Denkblase sollen aus 1000 Euro im Sparschwein 2000 Euro für ein Fernrohr werden, mit 5 Prozent mehr in jedem Jahr. Wie viele Jahre dauert das? Er denkt: 2 geteilt durch 1,05 ist ungefähr 2, also 2 Jahre. Er sägt schon ein Loch für das Fernrohr ins Dach. Balken zeigen das Geld: Nach 2 Jahren ist es kaum mehr als am Anfang, bis 2000 Euro fehlt noch fast die Hälfte. Dort steht: Wie viele Jahre? Es regnet durch das Loch." });
+  svg.setAttribute("viewBox", "0 -280 720 680"); z.q(".luft").setAttribute("y", -280); z.q(".luft").setAttribute("height", 390);
+  if (ruhig) { endbild(z); geldbalken(svg, 2, true); sag(NASS); return fertig(); }
+  const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, t - t0); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
+  z.stell(505, 318); await warte(500); if (alt()) return;
+  await denkAblauf(svg, alt, GELD_BLASE, wieVieleJahre, zweiJahre); if (alt()) return;
+  sag("„Dann säge ich das Loch schon mal.“"); profHaltung(z.p, HOCH); const s = z.inHand(SAEGE);
+  await zeit(1700, (_, t) => s.setAttribute("transform", `translate(0 ${Math.sin(t / 90) * 9})`)); if (alt()) return;
   blase.hidden = true; s.remove(); profHaltung(z.p, "erschrickt");
-  await bewege(z.deckel, [{ transform: ort(502, 93) }, { transform: ort(610, 190, 60) }, { transform: ort(646, 300, -82) }], 700, { easing: "ease-in" }); z.deckel.style.transform = ort(646, 300, -82); await warte(700); if (alt()) return;
+  await bewege(z.deckel, [{ transform: ort(502, 93) }, { transform: ort(610, 190, 60) }, { transform: ort(646, 300, -82) }], 600, { easing: "ease-in" }); z.deckel.style.transform = ort(646, 300, -82); if (alt()) return;
+  geldbalken(svg, 0); await warte(900); if (alt()) return;
   z.jahr(1); z.spar("zu wenig"); z.grau(); z.kiste.remove(); z.stell(505, 370); const tropfen = z.regen.animate([{ transform: "translate(4px,-14px)" }, { transform: "translate(-4px,14px)" }], { duration: 260, iterations: Infinity });
-  await warte(1100); if (alt()) return; profHaltung(z.p, IMREGEN); z.inHand(SCHIRM); await warte(1200); if (alt()) return;
-  z.jahr(2); sag(NASS); await warte(2600); tropfen.cancel(); if (!alt()) fertig();
+  await zeit(700, u => geldbalken(svg, Math.max(u, .01))); if (alt()) return; await warte(500); if (alt()) return; profHaltung(z.p, IMREGEN); z.inHand(SCHIRM); await warte(700); if (alt()) return;
+  z.jahr(2); await zeit(700, u => geldbalken(svg, 1.01 + .99 * u)); if (alt()) return; await warte(1000); if (alt()) return;
+  sag(NASS); geldbalken(svg, 2, true); await warte(2000); tropfen.cancel(); if (!alt()) fertig();
 }
 
 /* ---------- 1 Das Loch im Dach ---------- */
