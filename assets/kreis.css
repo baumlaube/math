@@ -23,3 +23,4 @@
 #torte-1.film .pfeil.nur-film,#torte-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
 #torte-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
 @media (min-width:52rem){#torte-1.film .rahmen{max-width:32rem}}
+@media (min-width:52rem){#torte-1.film .rahmen{margin-inline:auto}#torte-1.film #film-blase{width:max-content;max-width:100%;box-sizing:border-box;margin-inline:auto}#torte-1.film #film-blase:before{left:45%}}

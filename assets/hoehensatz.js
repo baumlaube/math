@@ -55,7 +55,7 @@ function trifft(x, dach) {
   return y;
 }
 /* laenge: Stütze in m. Bis 3 m liegt das Dach am Boden, danach hebt sie es hoch. regen: Uhr in ms. prof: [Haltung, x]. text: an der Stütze */
-function dachszene(svg, { laenge = 6.5, regen = null, prof = null, text = "", masse = true, nass = 0, sonne = false, oben: ueber = "" }) {
+function dachszene(svg, { laenge = 6.5, regen = null, prof = null, text = "", masse = true, nass = 0, sonne = false, oben: ueber = "", film = false }) {
   const { m, A, B, C, boden } = DACH, add = blatt(svg, 530), hoch = Math.max(laenge - DACH.h, 0) * m, a = [A, boden - hoch], b = [B, boden - hoch], c = [C, boden - DACH.h * m - hoch], oben = boden - laenge * m;
   add(el("rect", { width: 720, height: boden, fill: regen === null ? "#cdeafc" : "#b4c6d3" })); add(el("rect", { y: boden, width: 720, height: 90, fill: "#8cc36c" }));
   if (sonne) add(el("circle", { cx: 90, cy: 70, r: 34, fill: "#ffd23f" }));
@@ -68,28 +68,38 @@ function dachszene(svg, { laenge = 6.5, regen = null, prof = null, text = "", ma
   const u = einsV(c, a), v = einsV(c, b), c2 = plusV(c, [0, 1], 13), r = 24; add(el("path", { d: `M${plusV(c2, u, r)}L${plusV(plusV(c2, u, r), v, r)}L${plusV(c2, v, r)}`, fill: "none", stroke: "#24221f", "stroke-width": 3 }));
   if (regen !== null) { let d = ""; for (let i = 0, x = -640; x < 720; x += 31, i++) { const y1 = trifft(x, [[a, c], [c, b]]); for (let y = (regen * .55 + i * 53) % 96 - 96; y < y1; y += 96) { const s = Math.max(y, 0), e = Math.min(y + 26, y1); if (e > s) d += `M${(x + s * DACH.wind).toFixed(0)} ${s.toFixed(0)}L${(x + e * DACH.wind).toFixed(0)} ${e.toFixed(0)}`; } } add(el("path", { d, stroke: "#2f6f9f", "stroke-width": 3, "stroke-linecap": "round", opacity: .75 })); }
   const t = (x, y, s, f, an) => { const e = add(schrift([x, y], s, "", an)); e.style.fill = f; e.style.stroke = "#fff"; };
-  if (masse) { const s = { stroke: "#24221f", "stroke-width": 3 }; add(linie([A, boden + 24], [B, boden + 24], s)); for (const x of [A, C, B]) add(linie([x, boden + 14], [x, boden + 34], s)); t((A + C) / 2, boden + 58, "2\u00a0m", "#8a1660"); t((C + B) / 2, boden + 58, "4,5\u00a0m", "#b84a00"); }
+  if (masse) { const s = { stroke: "#24221f", "stroke-width": 3 }; add(linie([A, boden + 24], [B, boden + 24], s)); for (const x of [A, C, B]) add(linie([x, boden + 14], [x, boden + 34], s)); t((A + C) / 2, boden + 58, "2\u00a0m", film ? LINKS : "#8a1660"); t((C + B) / 2, boden + 58, "4,5\u00a0m", "#b84a00"); }
   if (ueber) t(C, c[1] - 34, ueber, "#1d6b34");
-  [].concat(text || []).forEach((z, i) => t(C + 22, boden - Math.max(laenge * m * .55, 98) + i * 38, z, "#1d6b34", "start"));
+  [].concat(text || []).forEach((z, i) => t(C + 22, boden - Math.max(laenge * m * .55, 98) + i * (film ? 46 : 38), z, film ? "#b3261e" : "#1d6b34", "start"));
+  if (film) svg.querySelectorAll("text").forEach(e => { e.style.fontSize = "42px"; });
 }
-const FALSCH = ["6,5\u00a0m", "ist falsch"];
+const FALSCH = ["6,5\u00a0m", "zu lang"];
+/* Denkblase: das Dach am Boden, wie lang ist die Stütze? Danach sein Denkfehler: beide Strecken übereinander. Am Schluss nur noch Dach und Stütze */
+const DACH_BLASE = { x: 40, y: 2, b: 560, h: 244, kopf: [474, 344] }, DACH_ENDE = { x: 4, y: 14, b: 276, h: 216, kopf: [462, 346] };
+const dachLinie = (g, x, y, m) => g.append(el("path", { d: `M${x} ${y}L${x + 2 * m} ${y - 3 * m}L${x + 6.5 * m} ${y}`, fill: "none", stroke: "#c9623a", "stroke-width": 11, "stroke-linejoin": "miter" }), linie([x + 2 * m, y], [x + 2 * m, y - 3 * m + 12], { stroke: DENKFRAGE, "stroke-width": 9 }));
+const strecke = (g, p, q, f) => g.append(linie(p, q, { stroke: f, "stroke-width": 11 }));
+const LINKS = "#1259a8", RECHTS = "#b84a00";
+const wieLang = g => { dachLinie(g, 178, 170, 40); strecke(g, [178, 178], [257, 178], LINKS); strecke(g, [259, 178], [438, 178], RECHTS); denkText(g, 218, 208, "2 m", 38, LINKS); denkText(g, 348, 208, "4,5 m", 38, RECHTS); denkText(g, 316, 134, "? m", 44, DENKFRAGE); };
+const aufeinander = g => { strecke(g, [220, 212], [220, 166], LINKS); strecke(g, [220, 164], [220, 40], RECHTS); denkText(g, 282, 190, "2 m", 42, LINKS); denkText(g, 296, 102, "4,5 m", 42, RECHTS); denkText(g, 446, 126, "6,5 m", 60); };
+const nurDieStuetze = g => { dachLinie(g, 62, 168, 24); denkText(g, 178, 72, "? m", 58, DENKFRAGE); };
 const KURBELT = w => ["steht", { arm: [80 + 14 * Math.sin(w), 96 + 22 * Math.cos(w)], arm2: [52 + 12 * Math.sin(w), 100 + 20 * Math.cos(w)] }];
 async function szeneDach(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
   blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht unter einem Dach, das am Boden steht. Oben am Dach ist ein rechter Winkel. Er kurbelt eine Stütze aus. Sie wird immer länger und hebt das ganze Dach in die Luft. Es fängt an zu regnen, der Regen weht unter das Dach, und er wird nass."></svg>';
-  const svg = ziel.firstChild, ende = t => dachszene(svg, { regen: t, prof: [["verlegen", { gesicht: "erschrocken" }], DACH.C + 58], nass: 1, text: FALSCH });
+  ziel.innerHTML = '<svg class="hell" role="img" aria-label="Professor Daumen steht unter einem Dach, das am Boden steht. In seiner Denkblase ist das Dach mit einer Stütze unter der Spitze. Links von der Stütze sind es 2 Meter, rechts 4,5 Meter. Wie lang ist die Stütze? Dann stellt er in Gedanken beide Strecken aufeinander: 6,5 Meter. Er kurbelt die Stütze aus. Sie wird immer länger und hebt das ganze Dach in die Luft. Es fängt an zu regnen, der Regen weht unter das Dach, und er wird nass. An der Stütze steht: 6,5 Meter, zu lang. In der Denkblase steht das Dach am Boden, und an der Stütze ist ein Fragezeichen."></svg>';
+  const svg = ziel.firstChild, bild = o => dachszene(svg, { film: true, ...o }), X = DACH.C + 58, NASS = ["verlegen", { gesicht: "erschrocken" }];
+  const ende = t => { bild({ regen: t, prof: [NASS, X], nass: 1, text: FALSCH }); return denkBlase(svg, DACH_ENDE, nurDieStuetze); };
   if (ruhig) { ende(300); sag("„Eben war es hier noch trocken.“"); return fertig(); }
   const lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  dachszene(svg, { laenge: 1, prof: ["steht", DACH.C + 58] });
-  sag("„Links 2\u00a0m, rechts 4,5\u00a0m. Also 6,5\u00a0m Stütze.“"); await warte(2600); if (alt()) return;
-  sag("„Ich kurble.“");
-  await lauf(4200, (u, t) => dachszene(svg, { laenge: 1 + 5.5 * u, prof: [KURBELT(t / 110), DACH.C + 58] })); if (alt()) return;
-  dachszene(svg, { prof: ["stolz", DACH.C + 58], text: "6,5\u00a0m" }); sag("„6,5\u00a0m. Fertig.“"); await warte(1300); if (alt()) return;
+  bild({ laenge: 1, prof: ["steht", X] }); await warte(500); if (alt()) return;
+  await denkAblauf(svg, alt, DACH_BLASE, wieLang, aufeinander); if (alt()) return;
+  await lauf(3300, (u, t) => bild({ laenge: 1 + 5.5 * u, prof: [KURBELT(t / 110), X] })); if (alt()) return;
+  bild({ prof: ["stolz", X], text: "6,5\u00a0m" }); sag("„6,5\u00a0m. Fertig.“"); await warte(1100); if (alt()) return;
   blase.hidden = true;
-  await lauf(1500, (u, t) => dachszene(svg, { regen: t, prof: [["steht", { gesicht: "freundlich" }], DACH.C + 58], nass: u * .5, text: "6,5\u00a0m" })); if (alt()) return;
+  await lauf(1300, (u, t) => bild({ regen: t, prof: [["steht", { gesicht: "freundlich" }], X], nass: u * .5, text: "6,5\u00a0m" })); if (alt()) return;
   sag("„Eben war es hier noch trocken.“");
-  await lauf(2600, (u, t) => dachszene(svg, { regen: 1500 + t, prof: [["verlegen", { gesicht: "erschrocken" }], DACH.C + 58], nass: .5 + u * .5, text: u < .5 ? "6,5\u00a0m" : FALSCH })); if (!alt()) fertig();
+  await lauf(2000, (u, t) => bild({ regen: 1300 + t, prof: [NASS, X], nass: .5 + u * .5, text: "6,5\u00a0m" })); if (alt()) return;
+  await denkBlende(ende(3300), 0, 1); await warte(1300); if (!alt()) fertig();
 }
 function szeneTrocken() {
   const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Das Dach steht am Boden, die Stütze ist 3 Meter lang und passt genau darunter. Der Professor steht trocken darunter. Draußen scheint die Sonne." }));

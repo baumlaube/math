@@ -79,27 +79,42 @@ function fluss(svg, { bx = 200, lang = 490, leute = [], prof = null, spagat = nu
   for (let x = -40; x < 720; x += 90) add(el("path", { d: `M${x + 20 * Math.sin(u)} 392q12-9 24 0t24 0`, fill: "none", stroke: "#d6eefb", "stroke-width": 4 }));
 }
 const PREISE = n => ["Boot: 120 € zusammen", "Weste: 3 € für jeden", n === null ? "" : n === "?" ? "? Leute: jeder 15 €" : n === 0 ? "0 Leute: jeder ? €" : n === 1 ? "1 Person: 123 €" : `${n} Leute: jeder ${120 / n + 3} €`].filter(Boolean);
+/* ---------- Film: Je weniger Leute, desto teurer für jeden ---------- */
+const kopfMitWeste = (g, x, y, s = 1) => g.append(el("path", { d: `M${x - 17 * s} ${y + 27 * s}q0-22 ${17 * s}-22t${17 * s} 22z`, fill: "#f08a1d", stroke: "#a8560a", "stroke-width": 2.5 }), el("circle", { cx: x, cy: y - 5 * s, r: 12 * s, fill: "#f2c6a0", stroke: "#3b2c21", "stroke-width": 2.5 }));
+const BOOT_BLASE = { x: 14, y: -212, b: 640, h: 262, kopf: [262, 158] };
+/* Denkblase: ein Boot für alle, eine Weste für jeden. Wie viel zahlt jeder? Danach sein Denkfehler: weniger Leute, weniger Geld */
+const wasZahltJeder = g => { g.append(el("path", { d: "M130 -142H290L268 -108H152Z", fill: "#b5713a", stroke: "#6b4423", "stroke-width": 4, "stroke-linejoin": "round" })); denkText(g, 212, -70, "120 €", 46); denkText(g, 336, -112, "+", 60);
+  g.append(el("path", { d: "M384 -156l16-5l14 22l14-22l16 5l5 56h-70z", fill: "#f08a1d", stroke: "#a8560a", "stroke-width": 4, "stroke-linejoin": "round" })); denkText(g, 416, -70, "je 3 €", 46); denkText(g, 334, -16, "jeder ? €", 50, DENKFRAGE); };
+const wenigerIstBilliger = g => { for (const [y, k, m] of [[-136, 6, 3], [-56, 3, 1]]) { for (let i = 0; i < k; i++) kopfMitWeste(g, 118 + i * 42, y, 1.1); denkPfeil(g, [380, y], [436, y]); for (let i = 0; i < m; i++) { g.append(el("circle", { cx: 482 + i * 42, cy: y, r: 23, fill: "#f7c948", stroke: "#8a6200", "stroke-width": 4 })); denkText(g, 482 + i * 42, y + 1, "€", 28, "#5c4100"); } } };
+/* Köpfe und Preis nebeneinander. frage: Am Schluss kommt die offene Zeile dazu */
+function preisliste(svg, reihen, frage) {
+  const g = el("g"), h = frage ? 50 : 62; svg.append(g); g.append(el("rect", { x: 30, y: -214, width: 660, height: 208, rx: 14, fill: "#fff", stroke: "#24221f", "stroke-width": 4 }));
+  reihen.forEach((n, i) => { const y = -214 + 8 + h * (i + .5); for (let k = 0; k < n; k++) kopfMitWeste(g, 74 + k * 46, y - 4, frage ? .95 : 1.15); denkText(g, 540, y, `jeder ${120 / n + 3} €`, frage ? 38 : 46, "#b84a00"); });
+  if (frage) { g.append(el("rect", { x: 34, y: -58, width: 652, height: 48, rx: 10, fill: "#f3dcea" })); denkText(g, 186, -33, "? Leute", 44, DENKFRAGE); denkText(g, 540, -33, "jeder 15 €", 44, DENKFRAGE); }
+}
 async function szeneBoot(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = !t; };
   sag("");
-  ziel.innerHTML = '<svg role="img" aria-label="Sechs Leute sitzen im Boot, auch Professor Daumen. Jeder zahlt 23 Euro. Er schickt Leute weg, bei drei Leuten zahlt jeder 43 Euro, allein zahlt er 123 Euro. Er steigt selbst aus, das Boot treibt weg, und er hängt mit einem Fuß am Steg und mit einem im Boot."></svg>';
+  ziel.innerHTML = '<svg class="hell" role="img" aria-label="Sechs Leute sitzen im Boot, auch Professor Daumen. In seiner Denkblase kostet das Boot 120 Euro für alle und jede Weste 3 Euro. Wie viel zahlt jeder? Er denkt: weniger Leute, weniger Geld. Bei sechs Leuten zahlt jeder 23 Euro. Er schickt Leute weg, bei drei Leuten zahlt jeder 43 Euro, allein zahlt er 123 Euro. Er steigt selbst aus, das Boot treibt weg, und er hängt mit einem Fuß am Steg und mit einem im Boot. Unter den drei Preisen steht jetzt die Frage: Bei wie vielen Leuten zahlt jeder 15 Euro?"></svg>';
   const svg = ziel.firstChild, PL = i => ({ x: 350 + i * 68, i }), P = { x: 262 }, ende = "„0 Leute. Und wer zahlt jetzt?“";
-  const schluss = (g, n = 0) => fluss(svg, { bx: 200 + 150 * g, leute: [], spagat: [165, 235 + 150 * g], tafel: PREISE(n), u: g * 6 });
-  if (ruhig) { schluss(1, "?"); sag(ende); return fertig(); }
+  const bild = (o, reihen = [], frage = false) => { fluss(svg, o); denkRaum(svg, 222, "#cdeafc"); if (reihen.length) preisliste(svg, reihen, frage); };
+  const schluss = (g, frage = false) => bild({ bx: 200 + 150 * g, spagat: [165, 235 + 150 * g], u: g * 6 }, [6, 3, 1], frage);
+  if (ruhig) { schluss(1, true); sag(ende); return fertig(); }
   const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, t - t0); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
   /* Die Letzten in der Reihe steigen nacheinander aus und gehen über den Steg davon */
-  const gehen = (von, bis, n) => zeit(1500 + (von - bis) * 350, (_, t) => { const da = []; for (let i = 0; i < von; i++) { if (i < bis) { da.push(PL(i)); continue; }
-    const v = Math.max(0, t - (von - 1 - i) * 350) / 1500, x = PL(i).x - v * (PL(i).x + 60); if (x > -50) da.push({ x, i, y: 336 - (v ? 10 * Math.abs(Math.sin(v * 22)) + (x < 215 ? 8 : 0) : 0) }); } fluss(svg, { leute: da, prof: P, tafel: PREISE(n) }); });
-  fluss(svg, { leute: [0, 1, 2, 3, 4].map(PL), prof: P, tafel: PREISE(null) }); sag("„Ich habe 15 € dabei. Das reicht bestimmt.“"); await warte(3000); if (alt()) return;
-  fluss(svg, { leute: [0, 1, 2, 3, 4].map(PL), prof: P, tafel: PREISE(6) }); sag("„23 €? Weniger Leute, weniger Geld!“"); await warte(3000); if (alt()) return;
-  await gehen(5, 2, null); if (alt()) return;
-  fluss(svg, { leute: [0, 1].map(PL), prof: { ...P, g: "erschrocken" }, tafel: PREISE(3) }); sag("„43 €? Es sind immer noch zu viele.“"); await warte(3000); if (alt()) return;
-  await gehen(2, 0, null); if (alt()) return;
-  fluss(svg, { prof: { ...P, g: "erschrocken" }, tafel: PREISE(1) }); sag("„123 €? Dann bin ich auch einer zu viel.“"); await warte(3200); if (alt()) return;
-  sag(""); await zeit(700, u => fluss(svg, { prof: { x: 262 - 42 * u, y: 372 - 12 * Math.sin(u * 3.14) }, tafel: PREISE(1) })); if (alt()) return;
-  schluss(0); await warte(600); if (alt()) return;
-  await zeit(2300, u => schluss(u * u * (3 - 2 * u))); if (alt()) return;
-  sag(ende); await zeit(1800, u => schluss(1 + .05 * Math.sin(u * 19) * (1 - u))); if (!alt()) { schluss(1, "?"); fertig(); }
+  const gehen = (von, bis, reihen) => zeit(1000 + (von - bis) * 180, (_, t) => { const da = []; for (let i = 0; i < von; i++) { if (i < bis) { da.push(PL(i)); continue; }
+    const v = Math.max(0, t - (von - 1 - i) * 180) / 1000, x = PL(i).x - v * (PL(i).x + 60); if (x > -50) da.push({ x, i, y: 336 - (v ? 10 * Math.abs(Math.sin(v * 22)) + (x < 215 ? 8 : 0) : 0) }); } bild({ leute: da, prof: P }, reihen); });
+  const alle = [0, 1, 2, 3, 4].map(PL); bild({ leute: alle, prof: P }); await warte(400); if (alt()) return;
+  await denkAblauf(svg, alt, BOOT_BLASE, wasZahltJeder, wenigerIstBilliger); if (alt()) return;
+  bild({ leute: alle, prof: P }, [6]); sag("„23 €? Weniger Leute, weniger Geld!“"); await warte(1200); if (alt()) return;
+  await gehen(5, 2, [6]); if (alt()) return;
+  bild({ leute: [0, 1].map(PL), prof: { ...P, g: "erschrocken" } }, [6, 3]); sag("„43 €? Noch zu viele Leute.“"); await warte(1200); if (alt()) return;
+  await gehen(2, 0, [6, 3]); if (alt()) return;
+  bild({ prof: { ...P, g: "erschrocken" } }, [6, 3, 1]); sag("„123 €? Dann gehe ich auch.“"); await warte(1300); if (alt()) return;
+  sag(""); await zeit(500, u => bild({ prof: { x: 262 - 42 * u, y: 372 - 12 * Math.sin(u * 3.14) } }, [6, 3, 1])); if (alt()) return;
+  schluss(0); await warte(300); if (alt()) return;
+  await zeit(1500, u => schluss(u * u * (3 - 2 * u))); if (alt()) return; await zeit(900, u => schluss(1 + .05 * Math.sin(u * 14) * (1 - u))); if (alt()) return;
+  schluss(1, true); sag(ende); await warte(1200); if (!alt()) fertig();
 }
 function szeneFertig() {
   const svg = $("szene-ende").appendChild(el("svg", { role: "img", "aria-label": "Zehn Leute sitzen im großen Boot, auch Professor Daumen. Jeder zahlt 15 Euro. Das Boot hat abgelegt. Die Paddel liegen noch auf dem Steg." }));
