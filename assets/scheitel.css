@@ -23,11 +23,9 @@ button.hilfe{display:inline-flex;align-items:center;gap:.45rem}
 .sorten button{padding:.3rem}
 .sorten .ja{background:var(--gutbg);border-color:var(--gut);font-weight:700}
 .sorten .nein{border-style:dashed;color:var(--leise)}
-/* Erste Seite: Im Film stehen oben Denkblase und Zettel, die Knöpfe sitzen unten in der Wiese. Danach rechts oben. Die Tafel steht unter dem Bild */
+/* Erste Seite: Im Film sitzen die Knöpfe unten (lektion.css). Danach rechts oben. Die Tafel steht unter dem Bild */
 #strahl-1 .ecke{left:auto;right:.3rem}
 #strahl-1.film .ecke{top:auto;bottom:.4rem;left:.3rem;right:auto}
-#strahl-1 .zwischen{position:static;background:#1c1a17}
-#strahl-1 .pfeil.nur-film:not(.bereit){top:auto;bottom:.4rem;left:auto;right:.4rem}
 #mitte-2 .ecke{top:auto!important;bottom:.2rem}
 .ohne-prof #ende .bild{display:block}
 #blase-ende{position:absolute;right:.4rem;top:.5rem;max-width:44%;margin:0;padding:.4rem .7rem;font-size:1rem;line-height:1.25;background:#fff;color:#24221f;border-color:#24221f}

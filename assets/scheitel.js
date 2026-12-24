@@ -185,101 +185,26 @@ function garten(svg, { spur = 0, prof = null, hoch = 0, kipp = 0, trifft = null,
 }
 const verlauf = (ms, f, alt = () => false) => new Promise(g => { if (ruhig) { f(1, 0); return g(); } const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, t); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
 /* ---------- Film: Das Foto ----------
-   Drehbuch: entwurf/drehbuecher/scheitel.md. Gezeichnet in 390 × 314 Punkten, unten bleiben rund 54 für die Knöpfe frei.
-   Das Wasser fliegt genau auf y = −x² + 2x + 1, 1 m = 80 Punkte, der Professor ist 1,80 m groß. 1 m und die Höhe 2 m kommen nie vor, dort steht auch niemand. */
-const strahlFilm = (() => {
-  const R = "#3b2c21", D = "#24221f", LI = "#8a1660", m0 = 720 / 390, mix = (a, b, u) => a + (b - a) * u;
+   Drehbuch: entwurf/drehbuecher/scheitel.md, 3D-Szene: entwurf/3d/szenen/scheitel. Hier steht nur noch das gezeichnete Kind mit Kamera für die Schlussseite */
+const fotokind = (() => {
+  const R = "#3b2c21", D = "#24221f", LI = "#8a1660", mix = (a, b, u) => a + (b - a) * u;
   const G = (attr, ...t) => { const g = el("g", attr); g.append(...t); return g; }, F = (d, fill, a = {}) => el("path", { d, fill, ...a }), Z = (d, st = R, w = 2, a = {}) => el("path", { d, fill: "none", stroke: st, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...a });
   const K = (x, y, b, h, fill, a = {}) => el("rect", { x, y, width: b, height: h, fill, ...a }), C = (cx, cy, r, fill, a = {}) => el("circle", { cx, cy, r, fill, ...a }), T = (x, y, t, gr, f = D, an = "middle") => { const e = el("text", { x, y, "text-anchor": an, "dominant-baseline": "central" }, t); e.style.cssText = `font-size:${gr}px;font-weight:700;fill:${f};stroke:none`; return e; };
-  /* Was sich nicht ändert, wird nur einmal gezeichnet. Das schont langsame Handys */
-  const lager = new Map(), einmalig = (k, f) => { if (!lager.has(k)) lager.set(k, f()); return lager.get(k); };
-  const wolke = ({ x, y, b, h, kopf }, op, ...inhalt) => { const g = G({ opacity: op }); gedankenblase(e => g.append(G({ transform: "scale(.5)" }, e)), { x: 2 * x, y: 2 * y, b: 2 * b, h: 2 * h, kopf: kopf.map(v => 2 * v) }); g.append(...inhalt); return g; };
-  /* Professor: hand, hand2 = Punkte für die vordere und hintere Hand, dreh um die Füße */
-  function prof({ x, y, gr = 150, spiegel = false, haltung = "steht", ge, hand, hand2, dreh = 0, schritt }) {
-    const m = gr / 160, o = { ...PROFFIGUR.HALTUNG[haltung] }; if (ge) { PROFFIGUR.GESICHT.film = PROFFIGUR.GESICHT[ge] || GE[ge]; o.gesicht = "film"; } if (schritt !== undefined) o.schritt = schritt;
-    const arm = (z, sx) => { const r = dreh * Math.PI / 180, p = z[0] - x, q = z[1] - y, dx = (p * Math.cos(r) + q * Math.sin(r)) / m * (spiegel ? -1 : 1) - sx, dy = (q * Math.cos(r) - p * Math.sin(r)) / m + 86, w = Math.atan2(-dx, dy) * 180 / Math.PI, l = Math.hypot(dx, dy) / 44, k = Math.acos(Math.min(1, l)) * 180 / Math.PI, s = sx < 0 ? 1 : -1; return [w - k * s, w + k * s, Math.max(1, l)]; };
-    if (hand) o.arm = arm(hand, -10); if (hand2) o.arm2 = arm(hand2, 12); const g = G({ class: "prof-figur", transform: `translate(${x} ${y}) rotate(${dreh}) scale(${spiegel ? -m : m} ${m})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); g.innerHTML = profBild(o); return g;
-  }
   function kind({ x, y, gr = 104, blick = [0, 0], mund = "ernst", hand, hand2, schritt = 0, vor = -1 }) {
     const m = gr / 102, p = (z, w) => z ? [(z[0] - x) / m, (z[1] - y) / m] : w, g = G({ transform: `translate(${x} ${y}) scale(${m})`, "stroke-linecap": "round", "stroke-linejoin": "round", stroke: R, "stroke-width": 1.6 });
     g.append(Z(`M-6-34L${-7 - schritt} 0M6-34L${7 + schritt} 0`, "#2f4870", 9), Z(`M${-7 - schritt}-2h${6 * vor}M${7 + schritt}-2h${6 * vor}`, "#37312e", 7), F("M-14-36Q-14-68 0-70Q14-68 14-36Z", HEMD), C(0, -84, 15, "#f2c6a0"), F("M-15-86Q-14-103 0-102Q14-103 15-86Q0-95-15-86Z", HAAR));
     for (const q of [-5.6, 5.6]) g.append(C(q, -83, 4.3, "#fff", { "stroke-width": 1 }), C(q + blick[0] * 2.2, -83 + blick[1] * 2.2, 2, "#1d1a19", { stroke: "none" }));
     g.append(Z({ froh: "M-5-75.5Q0-71 5-75.5", ernst: "M-4-75H5", offen: "M-2-75.5a2.2 2.4 0 1 0 4 0z" }[mund], R, 1.6), Z(`M-11-60L${p(hand, [-24, -42])}M11-60L${p(hand2, [24, -42])}`, "#f2c6a0", 7)); return g;
   }
-  const HEMD = "#e8730c", HAAR = "#6b4320", B = "#2f86c4", O = { x: 52, y: 232, m: 80 }, X2 = O.x + 2 * O.m, GR = 1.8 * O.m, KX = 356;
-  const GE = (() => { const r = PROFFIGUR.PF.rand, s = PROFFIGUR.strich, g = "#8f8779", a = (x, dx, dy, k = 1) => `<ellipse cx="${x}" cy="-116" rx="${5 * k}" ry="${6 * k}" fill="#fff" stroke="${r}" stroke-width="1.2"/><circle cx="${x + dx}" cy="${-116 + dy}" r="2.1" fill="#1d1a19"/>`;
-    return { schaut: a(-9.8, .2, -3.2) + a(3.8, .2, -3.2) + s("M-13.6-125.6q3-2 6-.8M.6-126.2q4-2.4 7.2.4", g, 2.6) + s("M-6-98H1.6", r, 1.7),
-      stolz: s("M-15-115q4.6-5 9.4 0M-.6-115q4.6-5 9.4 0", r, 2.2) + s("M-15.6-124q4.6-3.4 9-1M0-125q4.6-3 9.6.4", g, 2.6) + s("M-9.4-100.6Q-2.6-94 4.8-101.4", r, 2),
-      selig: s("M-15-116q4.6 4.6 9.4 0M-.6-116q4.6 4.6 9.4 0", r, 2.2) + s("M-15.6-125q4.6-3.4 9-1M0-126q4.6-3 9.6.4", g, 2.6) + s("M-8.6-100Q-2.6-95 4-100.6", r, 2),
-      platsch: s("M-15.4-118.6l7 2.8-7 2.8M9.4-118.6l-7 2.8 7 2.8", r, 2.2) + s("M-16-126l8 2M10-126.4l-8 2.4", g, 2.6) + `<ellipse cx="-2.6" cy="-97.6" rx="3.4" ry="3" fill="#6b1d1d" stroke="${r}" stroke-width="1.1"/>`,
-      erschrickt: a(-10.2, -1.6, .6, 1.2) + a(4.4, -1.6, .6, 1.2) + s("M-16-128q4-3.4 8-1.4M.4-129.4q4-3 8.4 0", g, 2.6) + `<ellipse cx="-2.6" cy="-96.8" rx="2.8" ry="3.2" fill="#6b1d1d" stroke="${r}" stroke-width="1.1"/>` }; })();
-  const hoch = x => -x * x + 2 * x + 1, ort2 = (o, x, h = hoch(x)) => [o.x + x * o.m, o.y - h * o.m], LAND = 1 + Math.SQRT2;
-  const wasserbahn = (o, bis, dick = 7, t = 0) => { const d = "M" + Array.from({ length: 41 }, (_, i) => ort2(o, bis * i / 40).map(v => v.toFixed(1)).join(" ")).join("L"); return G({}, Z(d, B, dick), Z(d, "#bfe4fb", dick * .32, { "stroke-dasharray": `${dick * 1.6} ${dick * 1.2}`, "stroke-dashoffset": (-t / 9).toFixed(1) })); };
-  const schlauch = (o, von = -10) => { const { x, y, m } = o; return G({}, Z(`M${von} ${y + 12}H${x - m * .2}Q${x - m * .08} ${y + 10} ${x - m * .08} ${y - m * .5}V${y - m * .9}`, "#2f7d46", m * .075), Z(`M${x + 1} ${y + 2}L${x - m * .03} ${y - m * .86}`, "#6b4a2c", m * .06), Z(`M${x - m * .1} ${y - m * .8}L${x} ${y - m * .99}`, "#d6402b", m * .12, { "stroke-linecap": "butt" })); };
-  const garten = () => einmalig("garten", () => { const g = G({}, K(0, 0, 390, 316, "#cdeafc"), K(0, 218, 390, 98, "#8cc36c")); for (const [x, y] of [[24, 292], [150, 282], [276, 270], [368, 262], [120, 226], [292, 226]]) g.append(Z(`M${x} ${y}l-4-7M${x} ${y}v-9M${x} ${y}l4-7`, "#5f9444", 1.8)); return g; });
-  /* Maßband vom Schlauch bis zu ihm. u: 0 bis 1 ausgerollt. Das Schild hängt am Ende, nicht in der Mitte */
-  const band = (u, schild = u === 1) => { const y = O.y + 13, x = O.x + 2 * O.m * u, g = G({}, Z(`M${O.x} ${y - 6}v12`, LI, 3), Z(`M${O.x} ${y}H${x}`, "#fff", 7, { "stroke-linecap": "butt" }), Z(`M${O.x} ${y}H${x}`, LI, 2.6, { "stroke-linecap": "butt" }), Z(`M${x} ${y - 6}v12`, LI, 3)); if (schild) g.append(K(x - 48, y - 11, 42, 22, "#fff", { rx: 4, stroke: LI, "stroke-width": 2 }), T(x - 27, y, "2 m", 16, LI)); return g; };
-  const platz = () => el("ellipse", { cx: X2, cy: O.y + 1, rx: 27, ry: 6, fill: "#fff", stroke: LI, "stroke-width": 2.6 });
-  const tropfenform = (x, y, m, w = 0, o = 1) => F("M0-8Q7 2 0 6Q-7 2 0-8Z", "#a9dcf5", { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${w}) scale(${m})`, stroke: "#3f8fd2", "stroke-width": 1.4, opacity: o });
-  /* Spritzer rund um die Stelle, an der das Wasser trifft */
-  const spritzt = (x, y, t, m = 1) => G({}, ...Array.from({ length: 9 }, (_, i) => { const f = (t / 480 + i * .29) % 1, w = (i * 47 % 170 + 5) * Math.PI / 180, r = (9 + 34 * f) * m; return tropfenform(x + Math.cos(w) * r, y - Math.sin(w) * r + 34 * f * f * m, (1.05 - .4 * f) * m, Math.cos(w) * 60, 1 - .7 * f); }));
-  const tropft = (x, y, m, t) => G({ class: "prof-figur" }, ...[[-26, -84], [28, -92], [-22, -46], [23, -50], [-32, -108], [32, -66]].map(([a, b], i) => { const f = (t / 900 + i * .37) % 1; return tropfenform(x + a * m, y + (b + 26 * f) * m, .85 * m, 0, 1 - .7 * f); }));
-  /* Regenschirm, x, y = Griff. dreh -90: quer nach links */
-  const schirm = (x, y, m, dreh) => G({ class: "prof-figur", transform: `translate(${x} ${y}) rotate(${dreh}) scale(${m})` }, Z("M0-74V2q0 9-8 7", "#4a3a2c", 3.4), F("M-50-52Q-42-88 0-88Q42-88 50-52Q42-58 33-52Q25-58 17-52Q8-58 0-52Q-8-58-17-52Q-25-58-33-52Q-42-58-50-52Z", "#f7c600", { stroke: R, "stroke-width": 2.2 }), Z("M-17-52Q-14-80 0-88Q14-80 17-52M0-88v-7", R, 1.6));
+  const HEMD = "#e8730c", HAAR = "#6b4320";
   const kamera = (x, y, m) => G({ transform: `translate(${x} ${y}) scale(${m})` }, K(-13, -9, 26, 18, "#37424f", { rx: 3, stroke: "#15171c", "stroke-width": 1.8 }), K(-6, -13, 10, 5, "#37424f", { stroke: "#15171c", "stroke-width": 1.4 }), C(0, 0, 6.5, "#8fc7ea", { stroke: "#15171c", "stroke-width": 2 }));
-  /* Kind mit Kamera. auge: 0 vor dem Bauch, 1 am Auge */
-  const fotokind = (x, y, gr, { auge = 0, blick = [-1, -.2], mund = "froh" } = {}) => { const m = gr / 104, kx = x - mix(34, 19, auge) * m, ky = y - mix(62, 83, auge) * m; return G({}, kind({ x, y, gr, blick, mund, hand: [kx - 7 * m, ky + 7 * m], hand2: [kx + 9 * m, ky + 8 * m] }), kamera(kx, ky, 1.05 * m)); };
-  /* Denkblase: Wo unten am Boden liegt der höchste Punkt? mass: mit Abstand vom Schlauch */
-  const wo = (x, y, m, mass) => { const q = { x: x - 1.2 * m, y, m }, s = ort2(q, 1), g = G({}, Z(`M${q.x - 8} ${y}H${q.x + 2.8 * m}`, "#5f9444", 3), wasserbahn(q, LAND, 5), schlauch(q, q.x - 11)); g.append(Z(`M${s[0]} ${s[1] + 6}V${mass ? y : y - 23}`, LI, 2.4, { "stroke-dasharray": "4 5" }), C(...s, 4.6, LI));
-    if (mass) g.append(Z(`M${q.x} ${y + 10}H${s[0]}M${q.x} ${y + 5}v10M${s[0]} ${y + 5}v10`, LI, 2.6), T(s[0] + 26, y + 14, "? m", 21, LI)); else g.append(T(s[0], y - 12, "?", 24, LI)); return g; };
-  const steht = (ge, o = {}) => prof({ x: X2, y: O.y + 3, gr: GR, ge, ...o }), wasser = (bis, t) => wasserbahn(O, bis, 8, t);
-  /* Der Zettel, die 2 steht als eigenes Stück darin */
-  const breit = (e, b) => { e.setAttribute("textLength", b); return e; }, zettel = () => G({}, K(8, 10, 215, 48, "#fff", { stroke: D, "stroke-width": 2, rx: 2 }), breit(T(20, 35, "y = −x² +", 25, D, "start"), 101), T(139, 35, "2", 25), breit(T(147, 35, "x + 1", 25, D, "start"), 56));
-  const TEIL = {
-    /* Ein Foto unter dem Wasserbogen: Wo ist er am höchsten? */
-    frage(add, t, ms) { add(garten()); add(schlauch(O)); add(fotokind(KX, 244, 112)); add(prof({ x: 262, y: O.y + 3, gr: GR, ge: "schaut" })); add(wolke({ x: 72, y: 5, b: 160, h: 118, kopf: [238, 108] }, weich(t, 100, 250) * (1 - weich(t, ms - 180, 180)), wo(152, 96, 36))); },
-    /* Er nimmt die 2 aus der Gleichung und misst 2 m vom Schlauch ab */
-    misst(add, t) {
-      const kreis = weich(t, 250, 350), flug = weich(t, 750, 1200), roll = weich(t, 1300, 700), geh = weich(t, 1650, 750); add(garten()); if (roll === 1) add(platz()); if (roll) add(band(roll)); add(schlauch(O)); add(fotokind(KX, 244, 112)); add(zettel());
-      if (kreis) add(C(139, 35, mix(24, 13, kreis), "none", { stroke: LI, "stroke-width": 3.4, opacity: kreis }));
-      add(prof({ x: mix(262, X2, geh), y: O.y + 3, gr: GR, ge: geh === 1 ? "stolz" : "schaut", ...(geh > 0 && geh < 1 ? { schritt: t / 90 } : {}) })); if (flug && roll < 1) add(T(mix(139, X2 - 34, flug), mix(35, O.y + 13, flug), "2", mix(25, 18, flug) + 12 * Math.sin(Math.PI * flug), LI));
-    },
-    /* Wasser an, mitten ins Gesicht */
-    nass(add, t) { const u = Math.min(1, t / 480), trifft = u === 1; add(garten()); add(platz()); add(band(1)); add(fotokind(KX, 244, 112, { mund: trifft ? "offen" : "froh" })); add(steht(trifft ? "platsch" : "stolz", { dreh: trifft ? 2.4 * Math.sin(t / 45) : 0 })); add(wasser(1.86 * u, t)); add(schlauch(O)); if (trifft) { const p = ort2(O, 1.86); add(spritzt(p[0] + 3, p[1], t, .9)); add(tropft(X2, O.y, .95, t)); } },
-    /* Mit Schirm. Das Wasser kommt darunter durch, er ist zufrieden */
-    schirm(add, t) { const h = [X2 + 27, 116 + 1.6 * Math.sin(t / 260)], p = ort2(O, 1.9), auf = weich(t, 0, 300); add(garten()); add(platz()); add(band(1)); add(fotokind(KX, 244, 112, { mund: "offen" })); add(schirm(h[0], h[1], 1.1 * mix(.6, 1, auf), -9)); add(steht("selig", { hand2: h })); add(wasser(1.9, t)); add(schlauch(O)); add(spritzt(p[0] + 3, p[1], t, .85)); add(tropft(X2, O.y, .95, t)); },
-    /* Schirm quer: Der Strahl schiebt ihn aus dem Bild. Das Kind drückt ab */
-    schiebt(add, t) {
-      const dreh = weich(t, 150, 350), s = Math.max(0, t - 480) / 1350, weg = 56 * dreh + 24 * Math.min(1, s * 2) + 160 * s * s, x = X2 + weg, h = [mix(X2 + 27, x - 20, dreh), mix(116, 140, dreh)], spitze = (h[0] - 88 * .8 - O.x) / O.m, bis = dreh < 1 ? mix(1.9, spitze + .06, dreh) : (spitze > 2.05 ? LAND : spitze + .06), p = ort2(O, bis), blitz = t > 1420 && t < 1560;
-      add(garten()); add(platz()); add(band(1)); if (weg > 45) add(Z(`M${X2 + 32} ${O.y + 3}H${x - 6}M${X2 + 38} ${O.y + 8}H${x + 4}`, "#6b4a2c", 3)); add(prof({ x, y: O.y + 3, gr: GR, ge: "erschrickt", dreh: 11 * dreh, [dreh > .5 ? "hand" : "hand2"]: h })); add(schirm(h[0], h[1], mix(1.1, .8, dreh), mix(-9, -80, dreh))); add(wasser(bis, t)); add(schlauch(O)); if (bis < LAND - .02) add(spritzt(p[0] - 3, p[1], t, .95));
-      if (weg > 45) add(Z(`M${x - 34} 190h-22M${x - 30} 204h-32M${x - 26} 218h-20`, D, 3)); add(fotokind(KX, 246, 114, { auge: weich(t, 700, 350), mund: "ernst" })); if (t > 1420) { add(C(KX - 20, 153, 15, "#fff", { opacity: 1 - weich(t, 1500, 300) })); add(T(KX - 26, 66, "Klick!", 24)); } if (blitz) add(K(0, 0, 390, 316, "#fff", { opacity: .75 }));
-    },
-    /* Das Foto: ein schöner Bogen, am Rand ein Schuh und eine rote Socke */
-    foto(add, t) {
-      const u = weich(t, 0, 320); add(einmalig("wiese", () => K(0, 0, 390, 316, "#b9dca0"))); add(G({ transform: `translate(195 ${mix(300, 132, u)}) rotate(${mix(12, -3, u)}) scale(1.12) translate(-183 -122)` }, einmalig("foto", () => { const q = { x: 104, y: 168, m: 58 }, clip = el("clipPath", { id: "fotorand" }); clip.append(K(66, 32, 234, 154, "#fff"));
-        return G({}, clip, K(52, 18, 262, 208, "#fff", { stroke: "#8d8573", "stroke-width": 2.5 }), G({ "clip-path": "url(#fotorand)" }, K(66, 32, 234, 154, "#cdeafc"), K(66, 158, 234, 28, "#8cc36c"), wasserbahn(q, LAND, 6), schlauch(q, 60), G({ class: "prof-figur" }, F("M306 124L276 135L281 151L306 144Z", "#d6402b", { stroke: R, "stroke-width": 1.8 }), F("M281 133L271 117Q261 114 263 124L272 151Q277 157 284 152Z", "#37312e", { stroke: R, "stroke-width": 1.8 })))); })));
-      add(Z(`M356 330L${mix(340, 322, u)} ${mix(330, 236, u)}`, "#f2c6a0", 20)); if (t > 700) add(C(195 + 92 * 1.12, 134, 27 + 2 * Math.sin(t / 110), "none", { stroke: LI, "stroke-width": 3.4, opacity: weich(t, 700, 200), class: "prof-figur" }));
-    },
-    /* Bei 2 m war es falsch. Wie weit weg vom Schlauch ist die richtige Stelle? */
-    schluss(add, t) { add(garten()); add(platz()); add(band(1)); add(wasser(LAND, t)); add(schlauch(O)); add(prof({ x: 330, y: O.y + 3, gr: 118, ge: "schaut" })); add(tropft(330, O.y + 3, .8, t)); add(wolke({ x: 222, y: 3, b: 166, h: 104, kopf: [330, 118] }, 1, wo(296, 74, 27, true))); }
-  };
-  return { fotokind, bild: (svg, teil, t = 0, ms = 0) => { svg.setAttribute("viewBox", "0 0 720 580"); svg.replaceChildren(G({ transform: `scale(${m0})` })); const g = svg.firstChild; TEIL[teil](e => (g.append(e), e), t, ms); } };
+  return (x, y, gr, { auge = 0, blick = [-1, -.2], mund = "froh" } = {}) => { const m = gr / 104, kx = x - mix(34, 19, auge) * m, ky = y - mix(62, 83, auge) * m; return G({}, kind({ x, y, gr, blick, mund, hand: [kx - 7 * m, ky + 7 * m], hand2: [kx + 9 * m, ky + 8 * m] }), kamera(kx, ky, 1.05 * m)); };
 })();
-const FOTOTEXT = "Ein Kind möchte Professor Daumen unter einem Wasserbogen fotografieren. Auf einem Zettel steht y = −x² + 2x + 1. Er nimmt die 2 aus + 2x, misst 2 Meter vom Schlauch ab und stellt sich dort hin. Das Wasser trifft ihn im Gesicht. Mit Regenschirm trifft es ihn darunter. Als er den Schirm quer hält, schiebt ihn der Strahl aus dem Bild, und das Kind drückt ab. Auf dem Foto sieht man nur den Bogen, einen Schuh und eine Socke. Die Frage ist noch offen: Wie weit weg vom Schlauch ist die Stelle, über der das Wasser am höchsten ist?";
-const FOTOABLAUF = [["frage", 2950], ["misst", 3000], ["nass", 1750], ["schirm", 2300], ["schiebt", 2050], ["foto", 2200], ["schluss", 1400]];
-async function szeneFoto(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf; blase.hidden = true; ziel.innerHTML = `<svg role="img" aria-label="${FOTOTEXT}"></svg>`; const svg = ziel.firstChild;
-  if (ruhig) { strahlFilm.bild(svg, "schluss"); return fertig(); }
-  for (const [teil, ms] of FOTOABLAUF) {
-    await new Promise(f => { const t0 = performance.now(); let vor = -99; (function s(jetzt) { const t = Math.min(Math.max(jetzt - t0, 0), ms); if (t - vor > 24 || t === ms) { strahlFilm.bild(svg, teil, t, ms); vor = t; } t < ms && !alt() ? requestAnimationFrame(s) : f(); })(t0); });
-    if (alt()) return;
-  }
-  fertig();
-}
+const FOTOTEXT = "Ein Kind möchte Professor Daumen unter einem Wasserbogen fotografieren. Auf einem Zettel steht y = −x² + 2x + 1. Er nimmt die 2 aus + 2x, misst 2 Meter vom Schlauch ab und stellt sich dort hin. Das Wasser trifft ihn im Gesicht. Mit Regenschirm trifft es ihn darunter. Als er den Schirm quer hält, schiebt ihn der Strahl weg, der Schirm fliegt davon, und das Kind drückt ab. Auf dem Foto sieht man nur den Bogen, sein Bein und einen Zipfel vom Schirm. Die Frage ist noch offen: Wie weit weg vom Schlauch ist die Stelle, über der das Wasser am höchsten ist?";
 
 /* ---------- 1 Der Wasserstrahl ---------- */
 const L1 = o => garten($("l1"), { spur: LANDE, prof: 2.98, nass: true, marken: true, ...o }); L1();
-beimZeigen["strahl-1"] = einmal(filmBuehne($("strahl-1"), szeneFoto));
+beimZeigen["strahl-1"] = einmal(filmBuehne($("strahl-1"), szeneFilm("scheitel-1", FOTOTEXT)));
 auswahl($("a-film"), { frage: "Über welcher Stelle ist das Wasser am höchsten: A, B oder C?", antworten: [
   ["A", false, "Über A steigt das Wasser noch. Es wird danach noch höher."],
   ["B", true, "Über B ist der höchste Punkt. Der Strahl beginnt am Schlauch in 1 m Höhe. Dort, wo der Professor stand, ist er wieder 1 m hoch. B liegt genau in der Mitte dazwischen."],
@@ -583,7 +508,7 @@ felder($("a-erwisch"), punktFeld({ frage: "Rechne von hier aus richtig weiter. W
   hilfen: ["Vorne: Die Klammer (x − 1)² ist 0 für x = 1.", "Die − 1 kommt aus der Klammer heraus und wird mal 3 genommen: −3.", "Hinten: −3 + 5 = 2. Also S(1|2)."] }));
 
 /* Jetzt gelingt das Foto. kind: 0 bis 1, so weit ist das Kind mit der Kamera ins Bild gekommen, auge: Kamera am Auge */
-const SZ = ({ kind = 0, auge = 0, blitz = false, nach, ...o }) => garten($("sz"), { zettel: false, ...o, nach: add => { nach?.(add); if (kind) add(strahlFilm.fotokind(790 - 142 * kind, 536, 262, { auge, mund: auge ? "ernst" : "froh" })); if (blitz) add(rechteck(0, 0, 720, 600, { fill: "#fff", opacity: .7 })); } });
+const SZ = ({ kind = 0, auge = 0, blitz = false, nach, ...o }) => garten($("sz"), { zettel: false, ...o, nach: add => { nach?.(add); if (kind) add(fotokind(790 - 142 * kind, 536, 262, { auge, mund: auge ? "ernst" : "froh" })); if (blitz) add(rechteck(0, 0, 720, 600, { fill: "#fff", opacity: .7 })); } });
 SZ({ prof: 2.95, nach: add => { add(imBild([GX(1), GY(1.35)], "?", "#8a1660", 90)); const x = GX(2.08), m = { stroke: "#24221f", "stroke-width": 4 }; add(linie([x, GY(0)], [x, GY(1.8)], m)); for (const y of [0, 1.8]) add(linie([x - 12, GY(y)], [x + 12, GY(y)], m)); add(imBild([x - 16, GY(.7)], "1,80 m", undefined, 36, "end")); } });
 const massE = (add, u) => { if (u <= 0) return; const x = GX(1.62), s = { stroke: "#8a1660", "stroke-width": 5 }; add(linie([x, GY(0)], [x, GY(2 * u)], s)); if (u === 1) { add(linie([GX(1), GY(2)], [x + 12, GY(2)], { stroke: "#8a1660", "stroke-width": 4, "stroke-dasharray": "8 10" })); add(imBild([x + 16, GY(.62)], "2 m", "#8a1660", 38, "start")); } };
 let endLauf = 0;
