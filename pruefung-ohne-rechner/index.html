@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathe-Abschlussprüfung ohne Taschenrechner üben (Teil A)</title>
+<meta name="description" content="Gemischte kurze Aufgaben wie im Teil A der Abschlussprüfung in Bayern, Mittelschule (M10) und Realschule. Immer neue Zahlen, mit Hilfen bis zur Lösung. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://mathe.herrseibert.de/pruefung-ohne-rechner/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Mathe-Abschlussprüfung ohne Taschenrechner üben (Teil A)">
+<meta property="og:description" content="Gemischte kurze Aufgaben wie im Teil A der Abschlussprüfung in Bayern, Mittelschule (M10) und Realschule. Immer neue Zahlen, mit Hilfen bis zur Lösung. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://mathe.herrseibert.de/pruefung-ohne-rechner/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=5670748256">
+<link rel="stylesheet" href="../assets/pruefung-ohne-rechner.css?v=9ef91f10ed">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Prüfung ohne Taschenrechner","item":"https://mathe.herrseibert.de/pruefung-ohne-rechner/"}]}</script>
+</head>
+<body>
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="./">Prüfung ohne Taschenrechner</a></li><li aria-current="page" id="pfad-hier" hidden></li></ol></nav>
+</header>
+
+<main>
+<section id="wahl">
+<h1>Üb für die Prüfung ohne Taschenrechner</h1>
+<p>Du bekommst acht kurze Aufgaben, wie sie in Teil A der Abschlussprüfung in Bayern vorkommen. Die Zahlen sind jedes Mal neu.</p>
+<p>Leg Papier und Stift bereit und den Taschenrechner weg. Du hast so viel Zeit, wie du brauchst.</p>
+<h2>Welche Prüfung schreibst du?</h2>
+<div class="zweige">
+<button type="button" data-zweig="mittelschule"><b>Mittelschule</b>10. Klasse, M‑Zug. Teil A dauert 30 Minuten, ohne Formelsammlung.</button>
+<button type="button" data-zweig="realschule-2"><b>Realschule, Gruppe II und III</b>Alle Zweige außer dem Mathe‑Zweig. Teil A dauert 35 Minuten, mit Formelsammlung.</button>
+<button type="button" data-zweig="realschule-1"><b>Realschule, Gruppe I</b>Der Mathe‑Zweig. Teil A dauert 35 Minuten, mit Formelsammlung.</button>
+</div>
+<p>Welche Themen bringen die meisten Punkte? <a href="../pruefung-mittelschule/">Übersicht Mittelschule</a> · <a href="../pruefung-realschule/">Übersicht Realschule</a></p>
+<p class="neben">Die Aufgaben sind selbst ausgedacht, keine stammt aus einer echten Prüfung. Zeichnen und Begründen gehören auch zu Teil A. Das übst du besser auf Papier.</p>
+</section>
+
+<section id="runde" hidden>
+<div class="punkte" id="balken" aria-hidden="true"></div>
+<h2 class="nr" id="nr"></h2>
+<div class="text" id="text"></div>
+<p class="gross" id="gross"></p>
+<div class="rahmen" id="bild"></div>
+<div id="a-runde"></div>
+<p class="fuss-knoepfe"><button type="button" class="haupt" id="weiter" data-symbol="arrow-right" hidden><span>Nächste Aufgabe</span></button><button type="button" id="weg" data-symbol="skip-forward"><span>Überspringen</span></button></p>
+<p class="zurueck"><button type="button" class="zur-wahl" data-symbol="arrow-left">Andere Prüfung wählen</button></p>
+</section>
+
+<section id="ergebnis" hidden>
+<h2 id="e-titel"></h2>
+<div id="wacklig"><h3>Das übst du noch</h3>
+<p>Hier hast du Hilfe geholt, mehrmals probiert oder übersprungen. In der Lektion geht es Schritt für Schritt.</p>
+<ul class="ergebnis-liste" id="wacklig-liste"></ul></div>
+<div id="sass"><h3>Das saß sofort</h3><ul class="ergebnis-liste" id="sass-liste"></ul></div>
+<p class="fuss-knoepfe"><button type="button" class="haupt" id="nochmal">Diese noch einmal mit neuen Zahlen</button><button type="button" id="neu">Acht neue Aufgaben</button></p>
+<p class="neben">Dein Ergebnis wird nicht gespeichert und nicht verschickt.</p>
+<p class="zurueck"><button type="button" class="zur-wahl" data-symbol="arrow-left">Andere Prüfung wählen</button></p>
+</section>
+<noscript><p>Diese Seite braucht JavaScript für die Aufgaben.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=737c4bae85"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=ca979e7045"></script>
+<script src="../assets/pruefung-ohne-rechner-typen.js?v=7b01059a3a"></script>
+<script src="../assets/pruefung-ohne-rechner.js?v=4c80dcb4f3"></script>
+</body>
+</html>

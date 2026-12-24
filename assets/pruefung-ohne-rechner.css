@@ -1,0 +1,49 @@
+/* Prüfung üben ohne Taschenrechner */
+.zweige{display:grid;gap:.7rem;margin:1rem 0}
+.zweige button{text-align:left;padding:.8rem 1rem}
+.zweige b{display:block;font-size:1.35rem;line-height:1.3}
+#balken{margin:0 0 1rem;justify-content:flex-start}
+.nr{margin:.2rem 0;font-size:1rem;font-weight:700;color:var(--leise)}
+.nr:focus{outline:none}
+.text{font-size:1.2rem;margin:.4rem 0}
+.gross{font-size:1.7rem;text-align:center;margin:1rem 0}
+.gross .bruch{font-size:.85em}
+.nw{white-space:nowrap}
+.lila{color:var(--z)}
+.aufgabe small{display:block;font-size:1rem;font-weight:400;color:var(--leise)}
+.auswahl button:has(.bruch){padding-block:.6rem}
+.auswahl .richtig{border-color:var(--gut);background:var(--gutbg)}
+.auswahl .war{border-style:dashed;color:var(--leise)}
+.auswahl button:disabled{color:var(--leise);cursor:default}
+.fuss-knoepfe{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+#weg{border-color:transparent;background:none;color:var(--leise)}
+.ergebnis-liste{list-style:none;margin:.4rem 0 1.4rem;padding:0}
+.ergebnis-liste li{display:grid;grid-template-columns:1.4rem 1fr;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--linie)}
+.ergebnis-liste .symbol{margin-top:.2em}
+.ergebnis-liste a{font-weight:700;display:inline-block;padding:.3rem 0}
+#sass .symbol{fill:var(--gut)}
+.wt{border-collapse:collapse;margin:.3rem 0}.wt th,.wt td{border:2px solid var(--linie);padding:.35rem min(.7rem,2.2vw);text-align:center}.wt th{text-align:left}
+.vek{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;padding:0 .35em;border:solid;border-width:0 2px;border-radius:.6em}.vek i{font-style:normal}
+/* Bilder */
+#bild{display:block;padding:.4rem}
+#bild svg{max-width:30rem;margin:auto}
+#bild text{font-size:17px;stroke-width:4px}
+#bild .zahl{font-size:13px;font-weight:400;stroke-width:3px}
+#bild .klein{font-size:15px;stroke-width:3px}
+#bild .lila{fill:var(--z);font-weight:800}
+#bild line,#bild path{fill:none;stroke:var(--text);stroke-width:2.5}
+#bild line.karo{stroke:var(--karo);stroke-width:1.2}
+#bild line.achse{stroke-width:2}
+#bild .duenn{stroke-width:1.6}
+#bild .dick{stroke-width:5;stroke:var(--gross)}
+#bild .kurve{stroke:var(--gross);stroke-width:3.5}
+#bild .lilalinie{stroke:var(--z);stroke-width:2}
+#bild .flaeche{fill:var(--gross);fill-opacity:.16;stroke:var(--gross);stroke-width:2.5;stroke-linejoin:round}
+#bild .punkt{fill:var(--z);stroke:var(--papier);stroke-width:1.5}
+#bild .punktt{fill:var(--text)}
+#bild .weiss,#bild .fenster{fill:var(--papier)}
+#bild .zeiger{fill:var(--klein)}
+#bild .bau{fill:var(--gross);fill-opacity:.25}
+#bild .tuer{fill:var(--klein);stroke:var(--text);stroke-width:1.5}
+.nw .bruch,.gross .bruch{margin:0 .12em}
+.auswahl.zwei{grid-template-columns:1fr 1fr}.auswahl.zwei button{text-align:center}
