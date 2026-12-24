@@ -18,7 +18,7 @@ function imFenster(sorte, denken) {
   ueben(); const vorher = stand.textContent;
   let hilfe = 0, daneben = 0, zu = false, zeigt = false;
   addEventListener("click", e => { if (!zeigt && e.target.closest?.(".hilfe")) hilfe++; }, true);
-  addEventListener("submit", () => { const w = ziel().querySelector("input")?.value; setTimeout(() => { if (!zeigt && !zu && !isNaN(lies(w || "")) && ziel().querySelector(".antwort.hinweis")) daneben++; }); }, true);
+  addEventListener("submit", () => { const w = ziel().querySelector("input")?.value; setTimeout(() => { if (!zeigt && !zu && !isNaN(lies(w || "")) && ziel().querySelector(".antwort.hinweis:not(.runden)")) daneben++; }); }, true);
   addEventListener("click", e => { if (e.target.closest?.(".auswahl > .daneben")) daneben++; });
   const ende = art => { if (zu) return; zu = true; melde.fertig({ allein: art !== "gezeigt" && !hilfe && daneben < 2, hilfe: hilfe > 0, gezeigt: art === "gezeigt" }); };
   new MutationObserver(() => { if (!zeigt && stand.textContent !== vorher) ende(); }).observe(stand, { childList: true, characterData: true, subtree: true });

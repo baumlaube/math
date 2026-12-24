@@ -63,7 +63,7 @@ function rechnen(ziel, schritt, gemerkt) {
   let falsch = 0;
   aufgabe(ziel, { sonst: () => falsch >= 2 ? "Das passt noch nicht. Vergleich deine Rechnung mit den Schritten." : ziel.querySelector(".hilfe").hidden ? `Das passt noch nicht. Rechne die Schritte auf deinem Blatt mit:</p>${schritt.hilfen.map(x => `<p>${x}</p>`).join("")}<p>` : "Das passt noch nicht. Rechne noch einmal nach oder hol dir mit „Hilf mir“ einen Tipp.",
     ...schritt, auch: schritt.auch ?? schritt.wert, offen: true, dann: (versuche, stufe) => { gemerkt(versuche || stufe); geschafft(); } });
-  ziel.firstChild.addEventListener("submit", () => { if (!isNaN(lies(ziel.querySelector("input").value))) falsch++; }, true); // zählt vor der Rückmeldung mit
+  ziel.firstChild.addEventListener("submit", () => { if (!isNaN(lies(ziel.querySelector("input").value)) && !ziel.querySelector(".antwort.runden")) falsch++; }, true); // zählt vor der Rückmeldung mit. Fehlte nur das Runden, war der Versuch davor keiner
 }
 const lektionLink = ([ordner, seite, name]) => `Lektion dazu: <a href="../${ordner}/#${seite}">${name}</a>`;
 function loesung() {

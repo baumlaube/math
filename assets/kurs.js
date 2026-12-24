@@ -82,15 +82,29 @@ const nahe = (a, b, tol) => Math.abs(a - b) <= tol + 1e-9;
 
 /* Gilt eine Antwort nur dank der Toleranz, sagt ein kurzer Satz, wie es genauer heißt. Im Zweifel kommt kein Satz.
    Die verlangte Genauigkeit steht im Feld stellen, sonst in der Frage („Runde auf …“). Steht dort nichts, zählt ein glatter Wert ganz und sonst so viele Stellen, wie jemand getippt hat. */
-const genauerSatz = (() => {
+const [genauerSatz, nochRunden] = (() => {
 const runde = (x, d) => { const [a, b = 0] = String(Math.abs(x)).split("e"); return Math.sign(x) * +(Math.round(+(a + "e" + (+b + d))) + "e-" + d); };
 function rundeAuf(t) { // Stellen nach dem Komma. undefined: davon steht nichts da. null: nicht sicher zu erkennen
   const WORT = { ein: 1, eine: 1, zwei: 2, drei: 3, vier: 4, cent: 2, zehntel: 1, hundertstel: 2, tausendstel: 3 }, da = new Set();
-  for (const [, m, z] of t.matchAll(/\brund(?:e|en|est)\b([^.?!:]*?)\bauf\s+([^.?!]*)/gi)) { if (/nicht/i.test(m)) continue; const w = z.match(/^(\d+|ein|eine|zwei|drei|vier)\s+(?:Stellen?|Nachkommastellen?|Dezimalstellen?)\b|^(Cent|Zehntel|Hundertstel|Tausendstel|ganze)\b/i), k = (w?.[1] || w?.[2] || "").toLowerCase(); da.add(!w ? null : k === "ganze" ? 0 : WORT[k] ?? +k); }
+  for (const [, m, z] of t.matchAll(/\brund(?:e|en|est)\b([^.?!:]*?)\bauf\s+([^.?!]*)/gi)) { if (/nicht/i.test(m)) continue; const w = z.match(/^(\d+|ein|eine|zwei|drei|vier)\s+(?:Stellen?|Nachkommastellen?|Dezimalstellen?)\b|^(?:eine\s+)?(Cent|Zehntel|Hundertstel|Tausendstel|ganze)\b/i), k = (w?.[1] || w?.[2] || "").toLowerCase(); da.add(!w ? null : k === "ganze" ? 0 : WORT[k] ?? +k); }
   return da.size ? da.size === 1 ? [...da][0] : null : undefined;
 }
-return function (roh, n, { frage, ok, wert, auch, tol, stellen, umfeld = "", alsText }) {
-  const nackt = t => String(t ?? "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " "), gleich = (a, b) => Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(a)); frage = nackt(frage); ok = nackt(ok); wert = +wert; auch = +auch;
+const nackt = t => String(t ?? "").replace(/<[^>]*>/g, " ").replace(/&nbsp;|\u00a0/g, " "), gleich = (a, b) => Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(a));
+/* Richtig gerechnet, nur nicht gerundet: Dann fehlt ein Schritt, falsch ist nichts. Gibt den Satz dafür, sonst "". Nur wo die Aufgabe das Runden verlangt.
+   Ist das Runden selbst die Aufgabe („Runde 2,37 auf Zehntel“), gilt das nicht. Steht in ok oder hilfen eine genauere Zahl, muss die Antwort dazu passen. */
+function nochRunden(roh, n, { frage, ok, hilfen = [], wert, auch, stellen, umfeld = "", alsText }, gilt = false) {
+  const verlangt = t => { const a = nackt(t).replace(/\b(rund(?:e|en|est))\b([^.?!:]*?)(?=\s+auf\b)/gi, (g, r, m) => /\d|\b(?:deine|die|diese) Zahl/.test(m) ? "" : g); return [rundeAuf(a), a]; };
+  let [d, t] = verlangt(frage); if (d === undefined) [d, t] = verlangt(umfeld); d = stellen ?? d; if (d === undefined || d === null) return "";
+  const k = (roh.match(/[.,](\d+)/)?.[1] || "").length, w = [+wert, +auch].find(w => gleich(runde(w, d), runde(n, d))); if (k <= d || w === undefined) return "";
+  const genau = (nackt([ok, ...hilfen].join(" ")).replace(/(\d)[\s\u202f](?=\d{3}(?!\d))/g, "$1").replace(/−/g, "-").match(/-?\d+,\d+/g) || []).map(z => [+z.replace(",", "."), z.split(",")[1].length]).filter(([z, s]) => s > d && Math.abs(z - w) <= .51 * 10 ** -d);
+  if (!gleich(w, runde(w, d))) genau.push([w, 9]);
+  if (genau.length ? !genau.some(([z, s]) => nahe(n, z, 10 ** -Math.min(k, s))) : .5 * 10 ** -d > .02 * Math.abs(w)) return "";
+  const ganze = t.match(/\bauf\s+(ganze\s+[a-zäöüß²³°]+)/i)?.[1];
+  const x = runde(w, d), auf = `auf ${d === 0 ? ganze || "eine ganze Zahl" : d === 2 && /\bauf Cent\b/i.test(t) ? "Cent" : `${["", "eine Stelle", "zwei Stellen", "drei Stellen", "vier Stellen"][d]} nach dem Komma`}`;
+  return gilt ? `Gerundet ${auf}: ${alsText ? alsText(x) : x.toFixed(d).replace(".", ",").replace("-", "−")}.` : `<strong>Richtig gerechnet.</strong> Jetzt noch runden: ${auf}.`; // gilt: Die Antwort zählt schon, der Satz sagt nur noch die gerundete Zahl dazu
+}
+return [function (roh, n, { frage, ok, wert, auch, tol, stellen, umfeld = "", alsText }) {
+  frage = nackt(frage); ok = nackt(ok); wert = +wert; auch = +auch;
   if (/\bmiss\b|zeichnung|schätz|ungefähr|überschl|\betwa\b|\blies\b|\bablesen\b/i.test(frage) || n === wert || n === auch) return ""; // Messen und Schätzen darf abweichen
   const nah = [wert, auch].filter((w, i) => nahe(n, w, i ? .006 : tol)), glatt = w => [0, 1, 2, 3].find(d => gleich(runde(w, d), w)), k = /\//.test(roh) ? 9 : (roh.match(/[.,](\d+)/)?.[1] || "").length; if (!nah.length) return "";
   let d = stellen ?? rundeAuf(frage) ?? (rundeAuf(frage) === null ? null : rundeAuf(umfeld)); if (d === null) return ""; if (!nahe(n, wert, tol) && !nahe(wert, auch, tol)) d = undefined; // schon das Ergebnis vom nächsten Schritt
@@ -104,7 +118,7 @@ return function (roh, n, { frage, ok, wert, auch, tol, stellen, umfeld = "", als
   if (drin.some(z => gleich(z, n)) || drin.length && !drin.some(z => gleich(z, x) || gleich(z, w))) return "";
   const t = alsText ? alsText(x) : (glatt(x) === undefined || d === undefined ? String(x) : x.toFixed(m)).replace(".", ",").replace("-", "−"), verlangt = d !== undefined;
   return `Genauer sind es ${t}.` + (!verlangt || stellen !== undefined && glattD || /%/.test(t) ? "" : k < m ? ` Runde auf ${m === 2 && /\bauf Cent\b/i.test(frage) ? "Cent." : ["", "eine Stelle", "zwei Stellen", "drei Stellen", "vier Stellen"][m] + " nach dem Komma."}` : " Runde erst am Ende.");
-}
+}, nochRunden];
 })();
 
 /* Zahl eintippen. fehler: [{ wert, text }] erkennt typische Irrwege, hilfen: Schritt für Schritt bis zur Lösung. aufgabe.durchgang: andere Überschrift darüber (Prüfungsseiten). */
@@ -114,6 +128,7 @@ function aufgabe(ziel, { frage, einheit = "m", wert, auch = wert, tol = .05, ok,
     <button class="haupt">${symbol("check")}Prüfen</button><button type="button" class="hilfe">${symbol("lightbulb")}<span>Hilf mir</span></button></form><div class="antwort" role="status"></div></div>`;
   const box = ziel.firstChild, feld = box.querySelector("input"), aus = box.querySelector(".antwort"), h = box.querySelector(".hilfe");
   let versuche = 0, stufe = 0, zu = false;
+  const umfeld = () => [...(ziel.closest(".seite")?.children || [])].filter(e => !e.contains(ziel) && !e.hidden).map(e => e.textContent).join(" . ");
   const zeig = (html, art) => { aus.className = "antwort " + art; aus.innerHTML = html; inSicht(aus); };
   const hilfeText = () => hilfen.slice(0, stufe).map(t => `<p>${t}</p>`).join("");
   h.onclick = () => { stufe = Math.min(stufe + 1, hilfen.length); zeig(hilfeText(), "hinweis"); if (stufe === hilfen.length) h.hidden = true; else h.lastChild.textContent = "Noch ein Schritt"; };
@@ -125,14 +140,15 @@ function aufgabe(ziel, { frage, einheit = "m", wert, auch = wert, tol = .05, ok,
       zu = true; feld.readOnly = true; box.classList.add("geloest");
       box.querySelector(".haupt").hidden = true; h.hidden = true;
       zeig(`<p><strong>Richtig.</strong> ${ok}</p>`, "ok"); if (!offen) geloest(ziel, aus);
-      let satz = ""; try { satz = genauerSatz(feld.value, n, { frage, ok, wert, auch, tol, stellen, alsText, umfeld: [...(ziel.closest(".seite")?.children || [])].filter(e => !e.contains(ziel) && !e.hidden).map(e => e.textContent).join(" . ") }); } catch { } // der Zusatz darf eine richtige Antwort nie aufhalten
+      let satz = ""; try { satz = genauerSatz(feld.value, n, { frage, ok, wert, auch, tol, stellen, alsText, umfeld: umfeld() }) || nochRunden(feld.value, n, { frage, ok, hilfen, wert, auch, stellen, alsText }, true); } catch { } // der Zusatz darf eine richtige Antwort nie aufhalten
       const html = satz && `<div class="genauer">${satz}</div>`;
       if (html) { aus.insertAdjacentHTML("beforeend", html); ziel._notiz = html.replace(">", ">Zum Schritt davor: "); } dann && dann(versuche, stufe); delete ziel._notiz; // zeigt die Lektion sofort den nächsten Schritt, steht der Satz dort
       if (html && aus.isConnected && !aus.querySelector(".genauer") && /\bok\b/.test(aus.className)) aus.insertAdjacentHTML("beforeend", html); // die Lektion hat den Text ausgetauscht
       return;
     }
+    const f = fehler.find(x => nahe(n, x.wert, x.tol ?? tol)), rundung = f && nahe(n, f.wert, 1e-6) && !/^(Fast|Das stimmt schon fast)\b/.test(f.text) ? "" : nochRunden(feld.value, n, { frage, ok, hilfen, wert, auch, stellen, umfeld: umfeld() });
+    if (rundung) { zeig(`<p>${rundung}</p>${hilfeText()}`, "hinweis runden"); return feld.select(); } // kein Fehlversuch
     versuche++;
-    const f = fehler.find(x => nahe(n, x.wert, x.tol ?? tol));
     let t = `<p>${f ? f.text : typeof sonst === "function" ? sonst(n) : sonst}</p>`;
     if ((versuche >= 2 || stufe) && hilfen.length) {
       stufe = Math.min(stufe + 1, hilfen.length);

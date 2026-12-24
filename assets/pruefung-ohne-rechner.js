@@ -36,7 +36,7 @@ function stelleAufgabe() {
   let falsch = 0;
   if (a.antworten) waehlen(ziel, { ...a, frage, dann });
   else { aufgabe(ziel, { einheit: "", tol: .001, sonst: () => falsch >= 2 ? "Das passt noch nicht. Vergleich deine Rechnung mit den Schritten." : ziel.querySelector(".hilfe").hidden ? `${SCHRITTE}</p>${a.hilfen.map(x => `<p>${x}</p>`).join("")}<p>` : "Das passt noch nicht. Rechne noch einmal nach oder hol dir mit „Hilf mir“ einen Tipp.", ...a, auch: a.wert, fehler: a.fehler.map(([wert, text, tol]) => ({ wert, text, tol })), frage, offen: true, dann });
-    ziel.firstChild.addEventListener("submit", () => { if (!isNaN(lies(ziel.querySelector("input").value))) falsch++; }, true); // zählt vor der Rückmeldung mit
+    ziel.firstChild.addEventListener("submit", () => { if (!isNaN(lies(ziel.querySelector("input").value)) && !ziel.querySelector(".antwort.runden")) falsch++; }, true); // zählt vor der Rückmeldung mit. Fehlte nur das Runden, war der Versuch davor keiner
     ziel.querySelector("input").inputMode = "text"; } // Minus und Bruchstrich fehlen auf mancher Zifferntastatur
   leisteZeigen(); teil("runde");
 }

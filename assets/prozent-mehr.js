@@ -381,7 +381,7 @@ window.pruefLoesung = () => fig.erst ? fig.f : fig.l; // für tools/pruefen.mjs
 
 /* ---------- 6 Erwisch ihn ---------- */
 const RA = (a, m = {}) => ({ p: 80, alt: a, neu: "120 €", stueck: ["", "− 20 %"], ...m });
-preis($("e1"), RA("144 €?")); preis($("e2"), RA("?"));
+preis($("e1"), RA("144 € ✗ falsch")); preis($("e2"), RA("?"));
 erwisch([["Der alte Preis ist 100 %. Davon sind 20 % weggefallen.", "Diese Zeile stimmt. So steht es in der Aufgabe."], ["120 € sind also 80 % vom alten Preis.", "Diese Zeile stimmt: 100 % − 20 % = 80 %."], ["Weggefallen sind 20 % von 120 €, also 24 €.", null], ["Der alte Preis war 120 € + 24 € = 144 €.", "Falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
   { richtig: { 3: "Weggefallen sind 20 % vom alten Preis, nicht von 120 €. Ich rechne rückwärts: 120 € : 0,8.", 4: "" }, tipp: "Prozent wovon? Prüf in jeder Zeile, welcher Preis das Ganze ist.", ok: "Die 20 % wurden vom alten Preis weggenommen, nicht von 120 €. Probe: 144 € · 0,8 = 115,20 €, nicht 120 €." });
 $("zeilen").children[2].addEventListener("click", () => { if (!$("e1").dataset.probe) { $("e1").dataset.probe = 1; bewegt($("e1"), { p: 80, alt: "144 €", neu: "115,20 €", nachT: "Probe", stueck: ["", "− 20 %"], hin: "· 0,8" }); } });

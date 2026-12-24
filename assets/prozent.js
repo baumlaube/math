@@ -222,7 +222,7 @@ reihe($("a-gesucht"), [
   wasFehlt("ganz", "20 % einer Klasse kommen mit dem Rad. Das sind 6 Kinder. Wie viele Kinder sind in der Klasse?", "6 Kinder sind der Teil, das sind 20 %. Die ganze Klasse fehlt.", { name: "Kinder", fuell: 20, marken: [{ p: 20, oben: "6", unten: "20 %" }, { p: 100, oben: "?", unten: "100 %" }] }),
   wasFehlt("teil", "75 % von einem Film sind vorbei. Der ganze Film dauert 120 Minuten. Wie viele Minuten sind vorbei?", "Das Ganze sind 120 Minuten, dazu kennst du 75 %. Der Teil fehlt.", { name: "Minuten", fuell: 75, marken: [{ p: 75, oben: "?", unten: "75 %" }, { p: 100, oben: "120", unten: "100 %" }] })]);
 const GANZ = (oben, name, sag) => () => balken($("g3"), { name, marken: [{ p: 100, oben: "Ganzes: " + oben, unten: "100 %" }], sag });
-const wovon = (text, antworten, danach, name) => ({ text, frage: "Was ist hier das Ganze, also 100 %?", vor: GANZ("?", name, "Leerer Balken. Unten rechts steht 100 %, darüber ein Fragezeichen."), nach: GANZ(danach, name, `Balken. 100 % sind: ${danach}.`), antworten });
+const wovon = (text, antworten, danach, name) => ({ text, frage: "Was ist hier das Ganze, also 100 %?", vor: GANZ("?", "", "Leerer Balken. Unten rechts steht 100 %, darüber ein Fragezeichen."), nach: GANZ(danach, name, `Balken. 100 % sind: ${danach}.`), antworten });
 reihe($("a-ganzes"), [
   wovon("Zum Schulfest kamen 300 Leute. Dort gab es 40 Lose. 10 davon haben gewonnen. Wie viel Prozent der Lose haben gewonnen?", [
     ["300 Leute", false, "300 ist die größte Zahl. Gefragt ist aber nach Prozent der Lose, nicht der Leute."], ["40 Lose", true, "Es geht um Prozent der Lose. Alle Lose zusammen sind das Ganze."], ["10 Lose", false, "10 Lose haben gewonnen. Das ist nur ein Teil von allen Losen."]], "40 Lose", "Lose"),
