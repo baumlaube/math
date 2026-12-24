@@ -1,5 +1,5 @@
 "use strict";
-/* Lektion Parabeln: Wurfmaschine und Koordinatensystem. Gerüst in kurs.js, Grundformen in figuren.js, Professor in professor.js.
+/* Lektion Parabeln: Knödelfilm, Wurfmaschine am Ende und Koordinatensystem. Gerüst in kurs.js, Grundformen in figuren.js, Professor in professor.js.
    Farben durchgehend: d lila, e orange, Kurve blau. */
 const OR = "var(--klein)", LI = "var(--z)", BL = "var(--gross)", GR = "var(--gut)", TX = "var(--text)";
 const gross = (p, t, kl = "", anker = "middle", px = 38) => { const e = schrift(p, t, kl, anker); e.style.fontSize = px + "px"; return e; };
@@ -168,53 +168,28 @@ function wurfszene(svg, { ball = [], spur = 0, von = 0, kx = 2, kopf = 0, kipp =
 }
 const verlauf = (ms, f, alt) => new Promise(g => { if (ruhig) { f(1); return g(); } const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
 const sanft = u => u * u * (3 - 2 * u);
-/* Denkblase: Der Ball ist oben. Wo kommt er herunter? Danach sein Denkfehler: gerade nach unten */
-const WURF_BLASE = { x: 96, y: 14, b: 610, h: 344, kopf: [372, 410] };
-const halberBogen = g => { const q = []; for (let i = 0; i <= 20; i++) q.push([222 + i * 7, 104 + 190 * (1 - i / 20) ** 2]); g.append(linie([190, 304], [610, 304], { stroke: "#4f8f33", "stroke-width": 9, "stroke-linecap": "round" }), el("polyline", { points: punkte(q), fill: "none", stroke: "#1259a8", "stroke-width": 8, "stroke-linecap": "round" })); };
-const denkBall = (g, x, y) => { const b = el("g", { transform: `translate(${x} ${y})` }); b.innerHTML = '<circle r="24" fill="#e8781e" stroke="#24221f" stroke-width="4"/><path d="M-24 0H24M0-24V24M-16-17Q0 0-16 17M16-17Q0 0 16 17" fill="none" stroke="#24221f" stroke-width="3"/>'; g.append(b); };
-const woHerunter = g => { halberBogen(g); denkBall(g, 362, 104); denkText(g, 484, 200, "?", 130, DENKFRAGE); };
-const geradeHerunter = g => { halberBogen(g); const k = el("g", { transform: "translate(362 226) scale(.82)" }); k.innerHTML = KORB; g.append(k, el("path", { d: "M362 140V206M346 190l16 18l16-18", fill: "none", stroke: "#8a1660", "stroke-width": 8, "stroke-linecap": "round", "stroke-linejoin": "round" })); denkBall(g, 362, 104); };
-/* Schlussbild: seine gerade Linie und die echte Kurve */
-const vergleich = add => { gipfel(add); for (const [t, x, y, f, px] of [["ganz oben", 2, 5.42, "#24221f", 34], ["?", 4.35, 3.5, "#1259a8", 110]]) { const e = schrift([SX(x), SY(y)], t); e.style.cssText = `font-size:${px}px;font-weight:700;fill:${f};stroke:#fff`; add(e); } };
-const gipfel = add => { add(linie([SX(2), SY(5)], [SX(2), SY(1) - 12], { stroke: "#8a1660", "stroke-width": 5, "stroke-dasharray": "4 14" })); };
-async function szeneWurf(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
-  ziel.innerHTML = '<svg role="img" aria-label="Neben einer Wurfmaschine steht Professor Daumen mit einem Papierkorb. In seiner Denkblase ist ein Ball ganz oben. Wo kommt er herunter? Er denkt: gerade nach unten. Die Maschine schießt einen Ball. 2 Meter weiter ist er ganz oben, genau über dem Papierkorb. Dann fliegt er im Bogen über den Professor hinweg, prallt am Boden und an der Mauer ab und trifft ihn von hinten. Der Papierkorb landet auf seinem Kopf. Ein zweiter Ball fliegt genauso und trifft ihn noch einmal. Am Ende sieht man seine gerade Linie und die echte Kurve mit einem Fragezeichen."></svg>';
-  const svg = ziel.firstChild, W = o => wurfszene(svg, o), ende = Math.sqrt(5) + 2, schluss = () => W({ spur: ende, kopf: 1, ball: [[ende, .21]], vor: vergleich }); blase.hidden = true;
-  if (ruhig) { schluss(); return fertig(); }
-  W({}); await warte(500); if (alt()) return;
-  await denkAblauf(svg, alt, WURF_BLASE, woHerunter, geradeHerunter); if (alt()) return;
-  await verlauf(900, u => W({ spur: 2 * u, ball: [[2 * u, hoehe(2 * u)]] }), alt); if (alt()) return;
-  W({ spur: 2, ball: [[2, 5]], vor: gipfel }); sag("„Hier fällt er herunter.“"); await warte(1500); if (alt()) return; blase.hidden = true;
-  // vom Boden an die Mauer, von der Mauer an seinen Hinterkopf
-  const bg = (a, b, h) => u => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u + 4 * h * u * (1 - u)], b1 = bg([ende, .21], [6.08, 1.6], .5), b2 = bg([6.08, 1.6], [3.28, 1.35], .45), b3 = bg([3.28, 1.35], [ende, .21], .3);
-  const s = { spur: ende, vor: gipfel }, flugAb = x0 => u => { const x = x0 + (ende - .05 - x0) * u; return [x, Math.max(.21, hoehe(x))]; };
-  await verlauf(1000, u => { const b = flugAb(2)(u); W({ ...s, spur: b[0], ball: [b] }); }, alt); if (alt()) return;
-  await verlauf(520, u => W({ ...s, ball: [b1(u)] }), alt); if (alt()) return;
-  await verlauf(620, u => W({ ...s, ball: [b2(u)] }), alt); if (alt()) return;
-  await verlauf(900, u => W({ ...s, ball: [b3(Math.min(1, u * 1.3))], kopf: Math.max(.001, sanft(u)), kipp: -9 * Math.sin(Math.PI * u) }), alt); if (alt()) return;
-  W({ ...s, kopf: 1, ball: [[ende, .21]] }); await warte(900); if (alt()) return;
-  // Die Maschine wirft jeden Ball gleich: Der zweite trifft ihn genauso. Der erste rollt vorher weg
-  await verlauf(1300, u => W({ ...s, kopf: 1, ball: [flugAb(0)(u), [ende + 3 * u, .21]] }), alt); if (alt()) return;
-  await verlauf(420, u => W({ ...s, kopf: 1, ball: [b1(u)] }), alt); if (alt()) return;
-  await verlauf(480, u => W({ ...s, kopf: 1, ball: [b2(u)] }), alt); if (alt()) return;
-  await verlauf(900, u => W({ ...s, kopf: 1, ball: [b3(Math.min(1, u * 1.3))], kipp: -8 * Math.sin(u * 9) * (1 - u) }), alt); if (alt()) return;
-  await warte(400); if (alt()) return; schluss(); await warte(1000); if (!alt()) fertig();
+/* ---------- 1 Der Knödel (Film) ---------- */
+const FILMTEXT = "Eine Küche mit gekachelter Wand. Ein Knödel fällt von einer Rutsche. Bei 1 Kachel weit ist er 1 Kachel tief. Professor Daumen denkt: Doppelt so weit, also doppelt so tief. Er hält einen Teller bei 2 weit und 2 tief hin. Der Knödel ist dort schon tiefer und fällt am Teller vorbei. Hinter der Theke fängt ein Hund alle Knödel und legt dem Professor einen auf den Teller. „2 tief“ ist falsch: Der Knödel fällt immer schneller. 1 weit, 1 tief. Und bei 2 weit: Wie tief ist er da?";
+/* Die Wand ohne Theke: Tiefe = Weite · Weite, in Kacheln. a: so weit ist der Knödel, fertig: Endbild mit beiden Tiefen */
+function kachelwand(svg, a, fertig = false) {
+  const U = 112, X = x => 190 + x * U, Y = y => 74 + y * U; svg.setAttribute("viewBox", "0 0 720 590"); svg.replaceChildren(); svg.classList.add("hell"); const add = e => (svg.append(e), e), W = "#1259a8", O = "#b84a00", F = "#8a1660";
+  const text = (x, y, t, f, px = 36, anker = "middle") => { const e = add(gross([x, y], t, "", anker, px)); e.style.fill = f; e.style.stroke = "#fff"; return e; };
+  add(el("rect", { width: 720, height: 590, fill: "#d3e3e7" })); for (let i = -1; i <= 4; i++) add(linie([X(i), 0], [X(i), 590], { stroke: "#94aeb6", "stroke-width": 3 })); for (let j = 0; j <= 4; j++) add(linie([0, Y(j)], [720, Y(j)], { stroke: "#94aeb6", "stroke-width": 3 }));
+  add(el("path", { d: `M0 ${Y(0) - 26}Q70 ${Y(0) + 22} ${X(0)} ${Y(0) + 26}V${Y(0) + 48}Q60 ${Y(0) + 46} 0 ${Y(0)}Z`, fill: "#b98350", stroke: "#5e3413", "stroke-width": 4, "stroke-linejoin": "round" }));
+  add(linie([X(2), Y(0)], [X(2), 580], { stroke: F, "stroke-width": 5, "stroke-dasharray": "14 12" }));
+  const q = []; for (let i = 0; i <= 40; i++) { const x = a * i / 40; q.push([X(x), Y(x * x)]); } add(el("polyline", { points: punkte(q), fill: "none", stroke: W, "stroke-width": 7, "stroke-linecap": "round" }));
+  add(linie([X(0), Y(0)], [X(1), Y(0)], { stroke: O, "stroke-width": 7 })); add(linie([X(1), Y(0)], [X(1), Y(1)], { stroke: W, "stroke-width": 7 })); text(X(.5), Y(0) - 30, "1 weit", O); text(X(1) + 14, Y(.45), "1 tief", W, 32, "start"); text(X(2), Y(0) - 30, "2 weit", O);
+  const k = add(el("g", { transform: `translate(${X(a)} ${Y(a * a)}) rotate(${a * 90})` })); k.innerHTML = '<circle r="25" fill="#ecd6a0" stroke="#8a6f3a" stroke-width="4"/><g fill="#5d8a3a"><circle cx="-9" cy="-9" r="3"/><circle cx="8" cy="-12" r="3"/><circle cx="12" cy="6" r="3"/><circle cx="-6" cy="11" r="3"/><circle cx="1" cy="0" r="3"/></g>';
+  if (fertig) { const x = X(2) + 58, s = { stroke: W, "stroke-width": 6 }; add(linie([x, Y(0) + 4], [x, Y(4) - 4], s)); for (const j of [0, 1, 2, 3, 4]) add(linie([x - 13, Y(j)], [x + 13, Y(j)], s)); text(x + 26, Y(2.5), "4 tief", W, 46, "start"); }
+  else text(X(2) + 40, Y(3.05), "? tief", F, 46, "start");
 }
-
-/* ---------- 1 Der Wurf ---------- */
-const wege = nur => add => {
-  const s = { "stroke-width": 7, "stroke-dasharray": "5 15", fill: "none", "stroke-linecap": "round" }, q = []; for (let i = 0; i <= 40; i++) { const x = 2 + Math.sqrt(5) * i / 40; q.push([SX(x), SY(hoehe(x))]); }
-  if (!nur) add(linie([SX(2), SY(5) + 26], [SX(2), SY(0)], { ...s, stroke: "#8a1660" })); add(el("polyline", { points: punkte(q.slice(nur ? 0 : 3)), ...s, stroke: "#1259a8", ...(nur ? { "stroke-dasharray": "none" } : {}) })); if (!nur) add(linie([SX(2) + 28, SY(4.72)], [SX(5.6), SY(0)], { ...s, stroke: "#b84a00" }));
-  for (const [t, x, y, f] of nur ? [["B", 3.85, 2.5, "#1259a8"]] : [["A", 1.72, 2.3, "#8a1660"], ["B", 3.12, 2.9, "#1259a8"], ["C", 4.75, 1.9, "#b84a00"]]) { const e = gross([SX(x), SY(y)], t, "", "middle", 50); e.style.fill = f; e.style.stroke = "#fff"; add(e); }
-};
-const L1 = () => wurfszene($("l1"), { spur: 2, ball: [[2, 5]], prof: false, korb: false, nach: wege(false) });
-L1(); beimZeigen["wurf-1"] = einmal(filmBuehne($("wurf-1"), szeneWurf));
-const flug = () => bewegung($("l1"), 2200, t => { const b = Math.sqrt(5) + 2, x = 2 + (b - 2) * Math.min(1, t / 1900); wurfszene($("l1"), { spur: x, ball: [[x, Math.max(.21, hoehe(x))]], prof: false, korb: false, nach: t < 1900 ? wege(false) : wege(true) }); });
-auswahl($("a-film"), { frage: "Der Ball ist gerade ganz oben. Welche Kurve fliegt er von hier aus weiter: A, B oder C?", antworten: [
-  ["A: gerade nach unten", false, "So hat es sich der Professor gedacht. Der Ball bewegt sich aber auch ganz oben noch nach vorn."],
-  ["B: im Bogen nach unten", true, "Der Ball fliegt weiter nach vorn und wird dabei nach unten immer schneller. (Die Luft bremst ihn ein wenig, das lassen wir weg.)"],
-  ["C: schräg auf einer geraden Linie", false, "Der Ball fällt nicht gleichmäßig. Oben sinkt er langsam, weiter unten immer schneller."]], dann: flug });
+kachelwand($("l1"), 1); beimZeigen["wurf-1"] = einmal(filmBuehne($("wurf-1"), szeneFilm("parabeln-1", FILMTEXT)));
+/* Schätzen: Jede Schätzung ist in Ordnung, danach fällt der Knödel weiter */
+{ const ziel = $("a-film"); ziel.innerHTML = '<div class="aufgabe"><p>Schätz zuerst: Wie viele Kacheln tief ist der Knödel, wenn er 2 Kacheln weit ist?</p><div class="auswahl schaetzen"></div><div class="antwort" role="status"></div></div>';
+  const box = ziel.firstChild, aus = box.querySelector(".antwort"), faellt = () => bewegung($("l1"), 2400, t => { const a = 1 + Math.min(1, Math.max(0, t - 400) / 1500); kachelwand($("l1"), a, a === 2); });
+  [3, 4, 5, 6].forEach(n => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; box.querySelector(".auswahl").append(b);
+    b.onclick = () => { if (box.classList.contains("geloest")) return; box.classList.add("geloest"); b.setAttribute("aria-pressed", "true"); b.classList.add("gewaehlt"); aus.className = "antwort ok";
+      aus.innerHTML = `<p>Du hast ${n} geschätzt. Schau ins Bild: Bei 2 weit ist er <strong>4 tief</strong>.${n === 4 ? " Gut geschätzt!" : ""} Von 0 bis 1 weit fällt er 1 Kachel. Von 1 bis 2 weit fällt er 3 Kacheln.</p>`; $("l1").setAttribute("aria-label", "Kachelwand mit der Bahn vom Knödel. Bei 1 Kachel weit ist er 1 Kachel tief, bei 2 Kacheln weit ist er 4 Kacheln tief."); geloest(ziel, aus); inSicht(aus); faellt(); }; }); }
 
 /* ---------- 2 y = x² ---------- */
 const Q = (a, b, o) => tabelle($("q1"), ["x", "y = x²"], [-2, -1, 0, 1, 2, 3], [b, 1, 0, 1, 4, a], o);
@@ -229,7 +204,7 @@ tippen($("a-kurve"), $("q2"), { x: [-3, 3], y: [0, 5], punkte: [[-1, 1], [0, 0],
   fehler: [[-2, 0, "x = −2 stimmt. Jetzt fehlt y. Rechne (−2)² und geh so weit nach oben."], [-2, 2, "x = −2 stimmt. Hoch 2 heißt aber: die Zahl mal sich selbst, (−2) · (−2)."], [2, 4, "Das ist der Punkt für x = 2. Den gibt es schon. Minus 2 liegt links von der 0."], [-3, 5, "Du bist bei x = −3. Gesucht ist x = −2."]],
   sonst: (x, y) => x !== -2 ? "Such zuerst auf der x-Achse die Stelle −2. Sie liegt links von der 0." : "Rechne y aus: (−2)² = (−2) · (−2). So weit geht es nach oben.",
   hilfen: ["Geh auf der x-Achse 2 nach links.", "(−2)² = 4. Geh von dort 4 nach oben und tipp hin."],
-  ok: "So eine Kurve heißt <strong>Parabel</strong>. Diese hier, y = x², ist die einfachste. Sie heißt <strong>Normalparabel</strong>. Auch der Ball fliegt eine Parabel, nur andersherum.",
+  ok: "So eine Kurve heißt <strong>Parabel</strong>. Diese hier, y = x², ist die einfachste. Sie heißt <strong>Normalparabel</strong>. Auch der Knödel fällt auf einer Parabel. Bei ihm zählen wir nach unten, darum steht sie dort auf dem Kopf.",
   schluss: () => bewegung($("q2"), 4400, t => { const b = blink(t, 3400); koord($("q2"), { x: [-3, 3], y: [0, 5], kurven: t > 300 ? [{ bis: -2.35 + 4.7 * stufe(t, 300, 2300), breite: 6 + 8 * b }] : [], punkte: [[-2, 4], [-1, 1], [0, 0], [1, 1], [2, 4]], nach: (add, P) => name(add, $("q2"), "Normalparabel", P(.92, .42), stufe(t, 2500, 3300), BL, "start", 30) }); }) }]);
 
 const SA = { x: [-2, 4], y: [0, 7] }, SK = [{ d: 1, e: 2 }];

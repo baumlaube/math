@@ -4,8 +4,9 @@
 .tippbar{cursor:crosshair;touch-action:manipulation}
 .heft b,.nowrap{white-space:nowrap}
 .gleichung{font-size:1.6rem;text-align:center;white-space:nowrap}
-/* Erste Seite: links steht die Wurfmaschine, rechts oben ist Himmel */
-#wurf-1:not(.film) .ecke{left:auto;right:.3rem}
+/* Nach dem Film: Knöpfe unter dem Bild, sonst verdecken sie ein Schild */
+#wurf-1:not(.film) .ecke{position:static;margin:.6rem .3rem .3rem}
+.auswahl.schaetzen{grid-template-columns:repeat(4,1fr)}.auswahl.schaetzen button{text-align:center;padding-inline:.3rem}
 /* Am PC kleiner, damit Bild und Aufgabe zusammen zu sehen sind */
 @media (min-width:52rem){.rahmen:not(.wechsel):not(.szene)>svg:not(.symbol){max-width:27rem;margin:auto}.rahmen.wechsel svg:not(.symbol),.rahmen.szene svg:not(.symbol){max-width:36rem;margin:auto}}
 /* Am Ende bleibt das Bild auch ohne Professor stehen: Es zeigt die Aufgabe. */
@@ -22,9 +23,4 @@
 /* Sprechblase im Himmel über dem Professor, damit sie beim Lesen der Rückmeldung zu sehen bleibt */
 #blase-ende{position:absolute;right:.4rem;top:3.4rem;max-width:38%;margin:0;padding:.4rem .7rem;font-size:1rem;line-height:1.25;background:#fff;color:#24221f;border-color:#24221f}
 #blase-ende:before{top:auto;bottom:-.6rem;border-width:0 2px 2px 0;right:30%}
-/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
-#wurf-1.film .zwischen{position:static;background:#1c1a17}
-#wurf-1.film .pfeil.nur-film,#wurf-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#wurf-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem}
-@media (min-width:52rem){#wurf-1.film .rahmen{max-width:clamp(20rem,calc((100vh - 29rem) * 1.05),36rem);margin-inline:auto}}
-@media (min-width:52rem){#wurf-1.film #film-blase{width:max-content;max-width:100%;box-sizing:border-box;margin-inline:auto}#wurf-1.film #film-blase:before{left:45%}}
+@media (min-width:52rem){.rahmen.wechsel #l1#l1{max-width:27rem}}
