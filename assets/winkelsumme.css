@@ -18,20 +18,11 @@ svg.drehbar{touch-action:pan-y;cursor:grab}
 .heft .offen{color:var(--leise);font-weight:400}
 .heft .grund{color:var(--gut);font-weight:700}
 @media (min-width:52rem){.arten{grid-template-columns:1fr 1fr 1fr}}
-/* Film: Nach dem Film bleibt das Endbild frei, die dunkle Tafel steht darunter */
-#tisch-1:not(.film) .pfeil{right:auto;left:.4rem;top:.4rem;bottom:auto}
-#tisch-1 .ecke{left:auto;right:.3rem}
-#tisch-1.film .ecke{top:auto;bottom:.4rem;left:auto;right:.3rem}
-#tisch-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:auto;bottom:.4rem}
-.ohne-prof #tisch-1 .ecke{position:absolute;padding:0}
-#tisch-1 .zwischen{position:static;background:#1c1a17}
-#tisch-1 .zwischen strong{margin:.2rem 0}
 .zwischen p{max-width:24rem}
-#film-blase:before,#blase-ende:before{right:auto;left:calc(var(--spitze,50%) - .5rem)}
+#blase-ende:before{right:auto;left:calc(var(--spitze,50%) - .5rem)}
 /* Üben: Das Bild bekommt die ganze Breite, der Pfeil liegt oben rechts darüber */
 #ueben .rahmen{display:block}
 #ueben .rahmen:not(.klebt){position:relative}
 #ueben .rahmen>.pfeil{position:absolute;right:.2rem;top:.3rem;margin:0}
 .hilfezeile{margin:.6rem 0 0}.hilfezeile .hilfe{display:inline-flex;align-items:center;gap:.45rem}
 .auswahl .mini{width:3.4rem;height:2.1rem;vertical-align:middle;margin-right:.7rem}
-@media (min-width:52rem){#tisch-1.film .rahmen{max-width:clamp(24rem,calc((100vh - 25rem) * 1.3),34rem)}}

@@ -20,30 +20,30 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="stylesheet" href="../assets/lektion.css?v=81fa0ad593">
-<link rel="stylesheet" href="../assets/winkelsumme.css?v=64b604c665">
+<link rel="stylesheet" href="../assets/winkelsumme.css?v=6de7a53ff6">
 <!-- blatt:stil --><link rel="stylesheet" href="../assets/arbeitsblatt.css?v=8e12bf6565"><!-- /blatt:stil -->
 <!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Winkel berechnen","alternateName":"Was ergeben drei abgerissene Ecken?","description":"Winkel schätzen und mit dem Geodreieck messen, Nebenwinkel, Stufenwinkel, Winkelsumme im Dreieck und Viereck. Mit Übungen, kostenlos.","url":"https://mathe.herrseibert.de/winkelsumme/","image":"https://mathe.herrseibert.de/assets/teilen/winkelsumme.jpg","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT45M","about":{"@type":"Thing","name":"Winkel berechnen"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 5 bis 7","typicalAgeRange":"10-13"}</script><!-- /suche -->
 </head>
 <body class="anfang">
 <header class="kopf">
-<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Winkel messen und Winkelsumme</a></li><li aria-current="page" id="pfad-hier">Der Tisch</li></ol></nav>
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="../formen/">Formen und Räume</a></li><li><a href="./" id="pfad-lektion">Winkel messen und Winkelsumme</a></li><li aria-current="page" id="pfad-hier">Das Dach</li></ol></nav>
 <nav class="schritte" aria-label="Schritte"><ol id="nav"></ol></nav>
 <div class="punkte" id="punkte" role="img"></div>
 </header>
 
 <main>
-<section data-titel="Der Tisch" hidden>
-<article class="seite film" id="tisch-1" data-aufgabe>
+<section data-titel="Das Dach" hidden>
+<article class="seite film film3d-seite" id="dach-1" data-aufgabe>
 <h1>Was ergeben drei abgerissene Ecken?</h1>
-<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
-<svg id="d1" class="nur-stab" role="img" aria-label="Links ein Dreieck aus Pappe, dem die drei Ecken fehlen. Die abgerissenen Ecken liegen daneben. Rechts ein leerer runder Tisch von oben mit einem Fragezeichen."></svg>
-<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Die drei Ecken füllen nicht den ganzen Tisch. Ist das bei jedem Dreieck so?<strong>Was ergeben drei abgerissene Ecken?</strong>Gleich findest du es heraus.</p>
+<div class="rahmen wechsel"><div class="bild nur-film hell" id="film-bild"></div>
+<svg id="d1" class="nur-stab" role="img" aria-label="Links ein Dreieck aus Pappe, dem die drei Ecken fehlen. Die abgerissenen Ecken liegen daneben. Rechts ein leeres rundes Dach von oben mit einem Fragezeichen."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="Wie geht es weiter?" hidden><p>Die drei Ecken reichen nicht für ein rundes Dach. Ist das bei jedem Dreieck so?<strong>Was ergeben drei abgerissene Ecken?</strong>Gleich findest du es heraus.</p>
 <div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Noch mal</button><button type="button" id="film-weiter" data-symbol="arrow-right">Weiter</button></div></div>
 <div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Noch mal ansehen" title="Noch mal ansehen"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Professor ausblenden" title="Professor ausblenden"></button></div></div>
-<p class="blase nur-film" id="film-blase" role="status" hidden></p>
-<p class="kern nur-film">Der Professor baut einen runden Tisch aus Pappe. Er reißt von einem Dreieck die drei Ecken ab und legt sie auf den Tisch, alle Spitzen in die Mitte. Das Tuch kommt darüber.</p>
-<p class="nur-stab" id="film-auftrag" tabindex="-1">Bei seinem Dreieck haben die drei Ecken nicht für den ganzen Tisch gereicht: Die Teekanne ist durch die Lücke gefallen. Jetzt nimmt der Professor ein anderes Dreieck und reißt wieder alle drei Ecken ab.</p>
-<div id="a-tisch" class="nur-stab"></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Es schneit. Der Professor will aus den drei Ecken von einem Dreieck ein rundes Dach bauen.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Beim Professor haben die drei Ecken nicht für ein rundes Dach gereicht, auch nicht vom großen Dreieck. Jetzt nimmt er ein Dreieck mit einer anderen Form und reißt wieder alle drei Ecken ab.</p>
+<div id="a-dach" class="nur-stab"></div>
 </article>
 </section>
 
@@ -222,9 +222,9 @@
 <div id="a-f1" hidden></div>
 </article>
 <article class="seite" id="ende" data-aufgabe>
-<h2>Wie viele Dreiecke braucht er für den ganzen Tisch?</h2>
-<div class="rahmen"><svg id="z1" role="img" aria-label="Der runde Tisch von oben. Die drei Ecken von einem Dreieck füllen genau eine Hälfte. Die andere Hälfte ist leer."></svg></div>
-<p>Die drei Ecken von einem Dreieck liegen schon auf dem runden Tisch. Die Hälfte ist noch leer, dort ist die Teekanne durchgefallen.</p>
+<h2>Wie viele Dreiecke braucht er für das ganze Dach?</h2>
+<div class="rahmen"><svg id="z1" role="img" aria-label="Das runde Dach von oben. Die drei Ecken von einem Dreieck füllen genau eine Hälfte. Die andere Hälfte ist leer."></svg></div>
+<p>Die drei Ecken von einem Dreieck liegen schon auf dem runden Dach. Die Hälfte ist noch leer, dort hat es auf den Professor geschneit.</p>
 <div id="a-z1"></div>
 <div id="z-danach" hidden>
 <div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
@@ -272,9 +272,9 @@
 <footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
 <script src="../assets/kurs.js?v=a3fb0e4d55"></script>
 <script src="../assets/figuren.js?v=b357c52ff3"></script>
-<script src="../assets/professor.js?v=2c85ef8673"></script>
+<script src="../assets/professor.js?v=ed846e52ee"></script>
 <script src="../assets/bewegung.js?v=ae7d7270c7"></script>
-<script src="../assets/winkelsumme.js?v=7bf8f3ec55"></script>
+<script src="../assets/winkelsumme.js?v=1cea1249b4"></script>
 <!-- blatt:skript --><script src="../assets/arbeitsblatt.js?v=ef3184b9b8"></script><!-- /blatt:skript -->
 </body>
 </html>
