@@ -262,9 +262,10 @@ const brotbild = (x, y, m = 1) => gruppe({ transform: `translate(${x} ${y}) scal
     }
   };
 })();
+const KINOTEXT = "Professor Daumen steht vor einer großen quadratischen Leinwand mit 50 Quadratmetern, ihre untere Kante flattert. Ein kleines Tuch mit 2 Quadratmetern hängt glatt an einer Stange. Er rechnet 50 geteilt durch 2 und steckt 25 Stangen hintereinander, durch die Hecke, unter dem Hund des Nachbarn hindurch bis auf dessen Terrasse. Der Nachbar trinkt in Ruhe seinen Kaffee. Die Frage ist noch offen.";
 async function szeneKino(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf; blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht vor einer großen quadratischen Leinwand mit 50 Quadratmetern, ihre untere Kante flattert. Ein kleines Tuch mit 2 Quadratmetern hängt glatt an einer Stange. Er rechnet 50 geteilt durch 2 und steckt 25 Stangen hintereinander, durch die Hecke, unter dem Hund des Nachbarn hindurch bis auf dessen Terrasse. Der Nachbar trinkt in Ruhe seinen Kaffee. Die Frage ist noch offen."></svg>'; const svg = ziel.firstChild;
+  ziel.innerHTML = `<svg role="img" aria-label="${KINOTEXT}"></svg>`; const svg = ziel.firstChild;
   if (ruhig) { garten.schluss(svg); return fertig(); }
   const lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const v = Math.min(Math.max(t - t0, 0), ms); f(v); v < ms && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
   for (const [ms, bild] of [[3500, "frage"], [2100, "teilen"], [2000, "leinwandlang"], [1600, "durchHecke"], [1800, "unterHund"], [1800, "klick"], [2700, "gutenMorgen"], [1600, "schluss"]]) { await lauf(ms, t => garten[bild](svg, t)); if (alt()) return; }
@@ -306,7 +307,7 @@ function ziehen(ziel, s) {
 folge($("a-leinwand-1"), [{ frage: "Leg Stangen an die untere Seite der Leinwand, bis sie genau passen. Zieh dazu am lila Griff oder nimm die Knöpfe.", bau: ziehen, svg: S1, start: 1, grenzen: [1, 7], knoepfe: ["− 1 Stange", "+ 1 Stange"], lage: x => (x - X1) / K1, bild: anlegenBild,
   sagt: k => k < 5 ? "Rechts fehlt noch ein Stück. Die Leinwand ist breiter." : k > 5 ? "Die Stangen stehen rechts über. Das sind zu viele." : "", ok: "5 Stangen passen genau. Der Professor hatte 25. Was er mit 50 : 2 = 25 wirklich ausgerechnet hat, siehst du auf der nächsten Seite.", hilfen: ["Schau auf die rechte untere Ecke der Leinwand. Dort muss die letzte Stange enden.", "Es sind 5 Stangen."] }], { zeig: i => i && spiel(S1, 1900, t => anlegenBild(5, false, t)) });
 
-beimZeigen["leinwand-1"] = einmal(filmBuehne($("leinwand-1"), szeneKino));
+beimZeigen["leinwand-1"] = einmal(filmBuehne($("leinwand-1"), szeneFilm("wurzeln-rechnen-1", KINOTEXT)));
 
 const S2 = $("b-leinwand-2");
 function fuellen(i, t = 9e3) {

@@ -20,8 +20,6 @@ svg.haken{position:absolute;left:0;top:0;width:.56em!important;height:100%!impor
 .griff{cursor:grab;touch-action:none}
 /* Unter dem Film steht die Tafel, das Schlussbild bleibt frei */
 #leinwand-1 .zwischen{position:static;background:#1c1a17}
-#leinwand-1.film .ecke{top:auto;bottom:.4rem;left:auto;right:.3rem}
-#leinwand-1 .pfeil.nur-film:not(.bereit){right:auto;left:.4rem;top:auto;bottom:.4rem}
 .ohne-prof #leinwand-1 .ecke{position:absolute}
 @media (max-width:420px){.heft>li>b{font-size:1.25rem}.merke.satz{font-size:1.65rem}}
 @media (min-width:52rem){.rahmen:not(.wechsel)>svg:not(.symbol){max-width:34rem;margin:auto}#ende .rahmen>svg:not(.symbol){max-width:none}}
