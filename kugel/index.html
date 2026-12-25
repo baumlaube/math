@@ -122,6 +122,21 @@
 <div class="rahmen"><svg id="k1" class="hell" role="img" aria-label="Eine Sternwarte. Auf einem runden Gebäude sitzt eine Kuppel in Form einer halben Kugel. Sie ist unten 12 Meter breit."></svg></div>
 <p>Eine Sternwarte ist ein Haus mit einem großen Fernrohr. Ihr Dach ist eine halbe Kugel. Man nennt es Kuppel. Unten ist sie 12 m breit. Nur die Kuppel wird außen mit Blech gedeckt.</p><div id="a-k1"></div><p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
 </article>
+<article class="seite" id="hohl-1" data-aufgabe>
+<h2>Wie viel Schokolade steckt in der Hohlkugel?</h2>
+<div class="rahmen"><svg id="z1" class="hell" role="img" aria-label="Eine Hohlkugel aus Schokolade, in der Mitte durchgeschnitten. Der Radius ist außen 5 Zentimeter. Die Wand ist 1 Zentimeter dick. Der Radius innen ist gesucht."></svg></div>
+<p>Eine Kugel aus Schokolade ist innen leer. So eine Kugel heißt <strong>Hohlkugel</strong>. Im Bild ist sie durchgeschnitten. Der Radius ist außen 5 cm, die Wand ist überall 1 cm dick.</p><div id="a-z1"></div><p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
+<article class="seite" id="hohl-2" data-aufgabe>
+<h2>Wie schwer ist die Schokolade?</h2>
+<div class="rahmen"><svg id="z2" class="hell" role="img" aria-label="Links ein Würfel aus Schokolade mit 1 Kubikzentimeter, er wiegt 1,3 Gramm. Rechts die Hohlkugel mit 255 Kubikzentimeter Schokolade. Ihr Gewicht ist gesucht."></svg></div>
+<p>In der Hohlkugel stecken ungefähr 255 cm³ Schokolade. 1 cm³ Schokolade wiegt 1,3 g. In Aufgaben steht das oft so: <strong>Dichte</strong> <span class="nowrap">1,3 <span class="bruch"><i>g</i><i>cm³</i></span>.</span></p><div id="a-z2"></div>
+</article>
+<article class="seite" id="hohl-3" data-aufgabe>
+<h2>Wie schwer ist die Hohlkugel aus Stahl?</h2>
+<div class="rahmen"><svg id="z3" class="hell" role="img" aria-label="Eine Hohlkugel aus Stahl, in der Mitte durchgeschnitten. Sie ist außen 20 Zentimeter breit. Die Wand ist 2 Zentimeter dick."></svg></div>
+<p>Eine Hohlkugel aus Stahl ist außen 20 cm breit. Die Wand ist überall 2 cm dick. 1 cm³ Stahl wiegt 7,9 g.</p><div id="a-z3"></div><p class="neben">Rechne mit 3,14 oder mit der π-Taste. Beides ist richtig.</p>
+</article>
 </section>
 <section data-titel="Rückwärts" hidden>
 <article class="seite" id="rueck-1">
@@ -187,6 +202,8 @@
 </section>
 
 <!-- fragen --><p class="pruefung">Kam in der Abschlussprüfung dran: <a href="../pruefung-mittelschule/">Mittelschule</a></p><details class="haeufig"><summary>Häufige Fragen</summary>
+<h3>Wie berechnet man das Volumen einer Hohlkugel?</h3>
+<p>Große Kugel minus kleine Kugel. Außen 3 cm Radius, innen 2 cm: ungefähr 113 − 33 = 80 cm³. Zieh nie die Radien voneinander ab, sondern immer die beiden Volumen. <a href="#hohl-1">Schritt für Schritt</a></p>
 <h3>Wie berechnet man die Oberfläche von einer Kugel?</h3>
 <p>O = 4 · π · r². Bei einem Radius von 5 cm sind es 4 · 3,14 · 25 = 314 cm². Kennst du den Durchmesser, halbierst du ihn zuerst. <a href="#regel-o">Schritt für Schritt</a></p>
 <h3>Warum steht bei der Kugeloberfläche eine 4 in der Formel?</h3>
@@ -200,7 +217,7 @@
 </details><!-- /fragen -->
 <p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
 <!-- blatt:lehrkraft --><details class="lehrkraft" id="lehrkraefte"><summary>Für Lehrkräfte</summary>
-<p><strong>Ziel:</strong> Oberfläche und Volumen von Kugel und Halbkugel ausrechnen, den Radius aus der Oberfläche bestimmen. Mittelschule (M&#8209;Zug) Klasse 10 und Realschule Klasse 9/10, ungefähr 35 Minuten.</p>
+<p><strong>Ziel:</strong> Oberfläche und Volumen von Kugel und Halbkugel ausrechnen, den Radius aus der Oberfläche bestimmen. Volumen und Masse einer Hohlkugel berechnen. Mittelschule (M&#8209;Zug) Klasse 10 und Realschule Klasse 9/10, ungefähr 35 Minuten.</p>
 <div class="lk-code"><img src="kugel-qr.svg" width="180" height="180" loading="lazy" alt="QR-Code zu dieser Lektion">
 <div><p><strong>QR-Code für den eigenen Unterricht</strong><br><a href="kugel-qr.png" download>als PNG</a> <a href="kugel-qr.svg" download>als SVG</a></p>
 <p><span class="lk-adresse">https://mathe.herrseibert.de/kugel/</span><br><button type="button" id="lk-kopieren" data-adresse="https://mathe.herrseibert.de/kugel/">Adresse kopieren</button></p></div></div>
@@ -215,7 +232,7 @@
 <script src="../assets/figuren.js?v=b357c52ff3"></script>
 <script src="../assets/professor.js?v=971a67ecf5"></script>
 <script src="../assets/bewegung.js?v=ae7d7270c7"></script>
-<script src="../assets/kugel.js?v=07da5c9b45"></script>
+<script src="../assets/kugel.js?v=40e238503b"></script>
 <!-- blatt:skript --><script src="../assets/arbeitsblatt.js?v=ef3184b9b8"></script><!-- /blatt:skript -->
 </body>
 </html>
