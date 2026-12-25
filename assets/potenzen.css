@@ -9,3 +9,4 @@ sub,sup{font-size:.66em;line-height:0}
 #ueb-gegeben:empty{display:none}
 #schaetzung:empty{display:none}
 @media (min-width:52rem){#papier-1.film .rahmen{max-width:32rem}}
+.aufgabe .schon{display:block;font-size:1.125rem;font-weight:400;background:var(--gutbg);border-radius:.6rem;padding:.5rem .8rem;margin-bottom:.7rem}

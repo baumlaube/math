@@ -278,7 +278,86 @@ rechne($("a-eins"), { frage: "Wie viel ist 2^{−1}? Du darfst eine Kommazahl ei
   fehler: [HF(-2, "Du hast 2 · (−1) gerechnet. Die Hochzahl ist aber keine Zahl zum Malnehmen. Schau auf das Muster 8, 4, 2, 1."), HF(-1, "Im Muster wird nichts abgezogen. 8, 4, 2, 1: Was wird jedes Mal gerechnet?"), HF(0, "Von 2 zu 1 sieht es aus wie „1 weniger“. Von 8 zu 4 sind es aber 4 weniger. Was wird wirklich gerechnet?"), HF(-.5, "Die Zahl ist fast richtig. Wird aus 1 etwas mit Minus, wenn du halbierst?"), HF(.25, "Das ist eine Zeile zu weit. Was kommt direkt nach der 1?")],
   sonst: "Schau auf die Ergebnisse: 8, 4, 2, 1. Was wird von Zeile zu Zeile gerechnet?", hilfen: ["Von 8 zu 4, von 4 zu 2 und von 2 zu 1: Jedes Mal wird durch 2 geteilt.", "Die nächste Zeile ist 1 : 2.", "1 : 2 = 0,5. Das ist ein Halb."] });
 
-/* ---------- 6 Im Alltag ---------- */
+/* ---------- 6 Mit Buchstaben ---------- */
+/* Mehrere Schritte an derselben Stelle, das Richtige vom Schritt davor steht darüber. fehler: [Zahl, Text] */
+function folge(ziel, schritte, i = 0, schon = "") {
+  const s = schritte[i], letzter = i === schritte.length - 1, kopf = `${schon ? `<span class="schon"><strong>Richtig.</strong> ${schon}</span>` : ""}Schritt ${i + 1} von ${schritte.length}: `;
+  const dann = () => { s.dann?.(); if (letzter) return; folge(ziel, schritte, i + 1, s.ok || s.antworten.find(a => a[1])[2]); ziel.querySelector("input")?.focus({ preventScroll: true }); inSicht(ziel.firstChild); };
+  if (s.antworten) return waehle(ziel, { frage: kopf + s.frage, antworten: s.antworten, dann, weiter: !letzter, hilfe: s.hilfe });
+  rechne(ziel, { ...s, frage: kopf + s.frage, einheit: "", tol: .01, zeichen: true, offen: !letzter, fehler: treffer(s.fehler, s.wert), dann });
+}
+/* Ein Denkfehler zählt nur, wenn er nicht zufällig richtig ist oder schon dasteht */
+const treffer = (alle, l) => alle.filter((f, i) => Math.abs(f[0] - l) > .002 && !alle.slice(0, i).some(g => g[0] === f[0])).map(([w, t]) => HF(w, t));
+const br = (o, u) => `<span class="bruch"><i>${o}</i><i>${u}</i></span>`, MZ = n => String(n).replace("-", "−"), kl = n => n < 0 ? `(${MZ(n)})` : MZ(n);
+/* Bruch links, dahinter „= …“ */
+function bruchBild(id, o, u, rechts) {
+  const add = leeren($(id), 210), g = 56; add(term([210, 58], o, { g, farbig: false })); add(linie([50, 106], [370, 106], { stroke: TXT, "stroke-width": 5 })); add(term([210, 162], u, { g, farbig: false })); add(term([400, 108], "= " + rechts, { g: Math.min(g, 560 / rechts.replace(/[\^{}]/g, "").length), anker: "start", farbig: false }));
+}
+
+function sortiert(t) {
+  const add = leeren($("b1"), 250), u = t < 0 ? 0 : weich(t, 300, 1300), y = 170, teile = ["3", "x", "x", "4", "x", "x", "x", "x", "x"], platz = [0, 2, 3, 1, 4, 5, 6, 7, 8], X = verteilt(9, 77);
+  add(term([360, 50], t > 1700 ? "3x^2 · 4x^5 = 12x^7" : "3x^2 · 4x^5 = ?x^?", { g: 56, farbig: false }));
+  teile.forEach((s, i) => { const x = X(i) + (X(platz[i]) - X(i)) * u, zahl = i % 3 === 0 && i < 4; add(faktor(x, y - (i === 3 ? Math.sin(Math.PI * u) * 66 : 0), s, { b: 54, farbe: zahl ? LILA : GRUND, kl: zahl ? "t-z" : "t-klein" })); if (i && (!u || u === 1)) add(punkt(X(i) - 38.5, y)); });
+}
+offen("b1", "3 x hoch 2 mal 4 x hoch 5. Ausgeschrieben: 3 mal x mal x mal 4 mal x mal x mal x mal x mal x.", sortiert);
+folge($("a-buch1"), [
+  { frage: "3x^2 · 4x^5<br>Nimm zuerst nur die Zahlen mal. Was kommt heraus?", wert: 12, ok: "3 · 4 = 12.", fehler: [[7, "Du hast 3 + 4 gerechnet. Zwischen ihnen steht aber ein Malzeichen."]], sonst: "Die Zahlen sind 3 und 4. Nimm sie mal.", hilfen: ["Die Zahlen vor den Buchstaben sind 3 und 4.", "3 · 4 = 12."] },
+  { frage: "3x^2 · 4x^5 = 12x^{?}<br>" + HOCHFRAGE, wert: 7, dann: laeuft("b1", 2000, sortiert, "Die Zahlen stehen vorne, dahinter siebenmal x: 12 x hoch 7"), ok: "2 + 5 = 7. Also ist 3x^2 · 4x^5 = 12x^7. Zahlen nimmst du mal, Hochzahlen von gleichen Buchstaben zählst du zusammen.", fehler: [[10, "Du hast 2 · 5 gerechnet. Zähl im Bild: Wie oft steht x da?"], [12, "12 ist die Zahl vorne. Gefragt ist, wie oft x dasteht."]], sonst: "Zähl im Bild, wie oft x dasteht.", hilfen: ["Bei 3x^2 steht x 2‑mal, bei 4x^5 steht es 5‑mal.", "2 + 5 = 7."] }]);
+
+function unten(t) {
+  const add = leeren($("b2"), 250), X = i => 176 + i * 68, Y = 60, Z = 168; add(linie([138, 114], [486, 114], { stroke: TXT, "stroke-width": 5 }));
+  for (let i = 0; i < 5; i++) for (const y of i < 3 ? [Y, Z] : [Z]) { const u = t < 0 || i > 2 ? 0 : weich(t, 300 + i * 400, 400); add(faktor(X(i), y, "x", { b: 50, op: 1 - .65 * u })); if (u) add(linie([X(i) - 27, y + 28], [X(i) - 27 + 54 * u, y + 28 - 56 * u], { stroke: LILA, "stroke-width": 6 })); if (i) add(punkt(X(i) - 34, y)); }
+  if (t > 1700) { add(term([530, 116], "=", { g: 50 })); add(term([620, 74], "1", { g: 50 })); add(linie([570, 114], [670, 114], { stroke: TXT, "stroke-width": 5 })); add(term([620, 168], "x^2", { g: 50, farbig: false })); }
+}
+offen("b2", "x hoch 3 geteilt durch x hoch 5 als Bruch: oben dreimal x, unten fünfmal x.", unten);
+folge($("a-buch2"), [
+  { frage: "Nimm die Regel fürs Teilen: x^3 : x^5 = x^{?}<br>" + HOCHFRAGE, wert: -2, ok: "3 − 5 = −2, also x^{−2}. Was das bedeutet, siehst du gleich am Bruch.", fehler: [[2, "Zieh die zweite Hochzahl von der ersten ab: 3 − 5. Das ist kleiner als 0."], [8, "Du hast die Hochzahlen zusammengezählt. Das passt beim Malnehmen. Hier wird geteilt."]], sonst: "Beim Teilen ziehst du die Hochzahlen ab: erste minus zweite.", hilfen: ["Erste Hochzahl minus zweite Hochzahl.", "3 − 5 = −2."] },
+  { frage: "Schau auf den Bruch im Bild. Du streichst immer ein x oben und ein x unten zusammen weg. Was bleibt übrig?", hilfe: "Oben stehen 3 x, unten 5. Drei Paare fallen weg. Jedes Paar ergibt 1.", dann: laeuft("b2", 2300, unten, "Drei Paare sind gekürzt. Oben bleibt 1, unten x hoch 2."), antworten: [
+    [br(1, "x^2"), true, `Oben bleibt 1, unten bleiben 2 x. x^{−2} und ${br(1, "x^2")} sind also dasselbe. Das gilt für jede Grundzahl a außer 0: <span class="regel">a<sup>−n</sup> = ${br(1, "a<sup>n</sup>")}</span>`], ["x^2", false, "2 x bleiben übrig, das stimmt. Sie stehen aber unten im Bruch."], ["−x^2", false, "Beim Kürzen entsteht kein Minus. Schau, wo die 2 x übrig bleiben: oben oder unten?"]] }]);
+
+function klammerBuch(t) { const add = leeren($("b3"), 200); add(term([360, 56], t < 0 ? "(5x^3)^2 = ?x^?" : "(5x^3)^2 = 25x^6", { g: 60, farbig: false })); add(term([360, 146], "(5 · x · x · x) · (5 · x · x · x)", { g: 42, farbig: false })); }
+offen("b3", "5 x hoch 3 in Klammern, hoch 2. Darunter zwei Klammern: 5 mal x mal x mal x, mal 5 mal x mal x mal x.", klammerBuch);
+folge($("a-buch3"), [
+  { frage: "(5x^3)^2<br>Welche Zahl steht am Ende vor dem x?", wert: 25, ok: "Auch die 5 steht in der Klammer, also 5 · 5 = 25.", fehler: [[5, "„Hoch 2“ gilt für die ganze Klammer, auch für die 5."], [10, "Du hast 5 · 2 gerechnet. 5^2 heißt 5 · 5."]], sonst: "Schau im Bild: Die 5 steht 2‑mal da, mit Malzeichen dazwischen.", hilfen: ["In jeder Klammer steht eine 5.", "5 · 5 = 25."] },
+  { frage: "(5x^3)^2 = 25x^{?}<br>" + HOCHFRAGE, wert: 6, ok: "3 · 2 = 6. Also ist (5x^3)^2 = 25x^6.", dann: laeuft("b3", 300, klammerBuch, "5 x hoch 3 in Klammern, hoch 2, gleich 25 x hoch 6"), fehler: [[5, "Du hast 3 + 2 gerechnet. Es sind 2 Klammern mit je 3 x."], [9, "Du hast 3 · 3 gerechnet. Es sind aber 2 Klammern mit je 3 x."]], sonst: "Zähl alle x in den beiden Klammern.", hilfen: ["In jeder Klammer steht x 3‑mal.", "Es sind 2 Klammern: 3 · 2 = 6."] }]);
+
+bruchBild("b4", "12x^5y^2", "4x^2y^{−3}", "?"); $("b4").setAttribute("aria-label", "Bruch: oben 12 x hoch 5 y hoch 2, unten 4 x hoch 2 y hoch minus 3");
+$("heft-2").innerHTML = heftSchritte([["Teil den Bruch auf: Zahlen, x und y bekommen je einen eigenen Bruch.", `${br("12x^5y^2", "4x^2y^{−3}")} = ${br("12", "4")} · ${br("x^5", "x^2")} · ${br("y^2", "y^{−3}")}`], ["Teile die Zahlen.", "12 : 4 = 3"], ["Bei x: Zieh die Hochzahlen ab, oben minus unten.", "5 − 2 = 3, also x^3"], ["Bei y genauso. Unten steht −3, also ziehst du −3 ab. Minus minus wird plus.", "2 − (−3) = 2 + 3 = 5, also y^5"], ["Schreib alles zusammen.", '<span class="t2">= 3x^3y^5</span>']].map(z => z.map(H)));
+
+const B5 = ["15x^4y^{−1}", "5x^{−2}y^2"]; bruchBild("b5", ...B5, "?"); $("b5").setAttribute("aria-label", "Bruch: oben 15 x hoch 4 y hoch minus 1, unten 5 x hoch minus 2 y hoch 2");
+folge($("a-buch4"), [
+  { frage: "Teile die Zahlen. Was steht vorne?", wert: 3, ok: "15 : 5 = 3.", dann: () => bruchBild("b5", ...B5, "3x^?y^?"), fehler: [[10, "Du hast 15 − 5 gerechnet. Der Bruchstrich heißt aber geteilt."]], sonst: "Vor den Buchstaben stehen 15 und 5. Rechne 15 : 5.", hilfen: ["Oben steht 15, unten 5.", "15 : 5 = 3."] },
+  { frage: "Welche Hochzahl bekommt x?", wert: 6, ok: "4 − (−2) = 4 + 2 = 6.", dann: () => bruchBild("b5", ...B5, "3x^6y^?"), fehler: [[2, "Unten steht −2, nicht 2. Rechne 4 − (−2)."], [-8, "Beim Teilen ziehst du die Hochzahlen ab, du nimmst sie nicht mal."], [-2, "Das ist nur die Hochzahl von unten. Rechne oben minus unten."]], sonst: "Oben minus unten: 4 − (−2).", hilfen: ["Oben steht x^4, unten x^{−2}.", "4 − (−2): Minus minus wird plus.", "4 + 2 = 6."] },
+  { frage: "Welche Hochzahl bekommt y?", wert: -3, ok: `−1 − 2 = −3. Der Bruch ist also 3x^6y^{−3}. Du kannst auch ${br("3x^6", "y^3")} schreiben, das ist dasselbe.`, dann: () => { bruchBild("b5", ...B5, "3x^6y^{−3}"); $("b5").setAttribute("aria-label", "Der Bruch ist gleich 3 x hoch 6 y hoch minus 3"); }, fehler: [[1, "Du hast −1 + 2 gerechnet. Du ziehst 2 aber ab."], [3, "−1 − 2 ist kleiner als 0."], [-2, "Du hast −1 · 2 gerechnet. Beim Teilen ziehst du die Hochzahlen ab."]], sonst: "Oben minus unten: −1 − 2.", hilfen: ["Oben steht y^{−1}, unten y^2.", "−1 − 2 = −3."] }]);
+
+/* Eigenes Üben für diesen Abschnitt: Wer noch keine Buchstaben kennt, bekommt sie beim Üben am Ende nicht */
+const BARTEN = ["mal", "bruch", "klammer"], von = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), hz = n => `^{${MZ(n)}}`, tn = (v, n) => n === 1 ? v : v + hz(n);
+let bNr = 0, bRichtig = 0, bAlt = "";
+/* o, u: oben und unten im Bruch. q: Zeile statt Bruch, r: rechte Seite mit „?“, voll: rechte Seite fertig */
+function buchAufgabe(art) {
+  if (art === "mal") { const a = von(2, 7), b = von(2, 7), m = von(2, 6), n = wuerfel([-4, -3, -2, 2, 3, 4, 5]), vorn = Math.random() < .35, e = m + n; if (!e || e === 1) return buchAufgabe(art);
+    return { q: `${a}x${hz(m)} · ${b}x${hz(n)}`, r: vorn ? `?x${hz(e)}` : `${a * b}x^?`, voll: `${a * b}x${hz(e)}`, l: vorn ? a * b : e, ok: vorn ? `${a} · ${b} = ${a * b}.` : `${m} + ${kl(n)} = ${MZ(e)}.`, sonst: vorn ? "Nimm die Zahlen vor den Buchstaben mal." : "Zähl die Hochzahlen von x zusammen.", hilfen: vorn ? [`Die Zahlen vorne sind ${a} und ${b}.`, `${a} · ${b} = ${a * b}.`] : [`Die Hochzahlen sind ${m} und ${MZ(n)}.`, `${m} + ${kl(n)} = ${MZ(e)}.`],
+      fehler: vorn ? [[a + b, `Du hast ${a} + ${b} gerechnet. Hier wird malgenommen.`]] : [[m * n, "Du hast die Hochzahlen malgenommen. Beim Malnehmen von Potenzen zählst du sie zusammen."], [m - n, n < 0 ? "Achte auf das Minus in der zweiten Hochzahl." : "Abziehen passt beim Teilen. Hier wird malgenommen."], [-e, "Achte auf das Vorzeichen."]] }; }
+  if (art === "klammer") { const a = von(2, 5), m = wuerfel([-3, -2, 2, 3, 4, 5]), n = a < 4 ? wuerfel([2, 3]) : 2, vorn = Math.random() < .5, w = a ** n, e = m * n;
+    return { q: `(${a}x${hz(m)})^${n}`, r: vorn ? `?x${hz(e)}` : `${w}x^?`, voll: `${w}x${hz(e)}`, l: vorn ? w : e, ok: vorn ? `Auch die ${a} steht in der Klammer: ${a}^${n} = ${w}.` : `${MZ(m)} · ${n} = ${MZ(e)}.`, sonst: vorn ? `„Hoch ${n}“ gilt auch für die ${a}.` : "Bei „hoch und noch einmal hoch“ nimmst du die Hochzahlen mal.", hilfen: vorn ? [`Schreib die Klammer ${n}‑mal hin. Dann steht auch die ${a} ${n}‑mal da.`, `${Array(n).fill(a).join(" · ")} = ${w}.`] : [`Die Hochzahlen sind ${MZ(m)} und ${n}.`, `${MZ(m)} · ${n} = ${MZ(e)}.`],
+      fehler: vorn ? [[a, `„Hoch ${n}“ gilt für die ganze Klammer, auch für die ${a}.`], [a * n, `Du hast ${a} · ${n} gerechnet. ${a}^${n} heißt ${Array(n).fill(a).join(" · ")}.`]] : [[m + n, "Du hast die Hochzahlen zusammengezählt. Das passt beim Malnehmen zweier Potenzen."], [m, `Schreib die Klammer ${n}‑mal hin. Dann zählt die Hochzahl ${MZ(m)} auch ${n}‑mal.`], [-e, "Achte auf das Vorzeichen."]] }; }
+  let c, d, m, n, p, q; do { c = von(2, 6); d = von(2, 6); m = von(2, 7); n = wuerfel([-3, -2, -1, 2, 3, 4]); p = wuerfel([-3, -2, -1, 2, 3, 4]); q = wuerfel([-4, -3, -2, 2, 3, 5]); } while ([0, 1].includes(m - n) || [0, 1].includes(p - q));
+  const wo = von(0, 2), ex = m - n, ey = p - q, l = [c, ex, ey][wo], [h, k] = wo === 1 ? [m, n] : [p, q], v = "xy"[wo - 1];
+  return { o: `${c * d}${tn("x", m)}${tn("y", p)}`, u: `${d}${tn("x", n)}${tn("y", q)}`, r: `${wo ? c : "?"}x${wo === 1 ? "^?" : hz(ex)}y${wo === 2 ? "^?" : hz(ey)}`, voll: `${c}x${hz(ex)}y${hz(ey)}`, l,
+    ok: wo ? `Bei ${v}: ${MZ(h)} − ${kl(k)} = ${MZ(l)}.` : `${c * d} : ${d} = ${c}.`, sonst: wo ? `Schau nur auf ${v}. Rechne: Hochzahl oben minus Hochzahl unten.` : "Teile nur die Zahlen vor den Buchstaben.", hilfen: wo ? [`Oben hat ${v} die Hochzahl ${MZ(h)}, unten ${MZ(k)}.`, `${MZ(h)} − ${kl(k)} = ${MZ(l)}.`] : [`Oben steht ${c * d}, unten ${d}.`, `${c * d} : ${d} = ${c}.`],
+    fehler: wo ? [[h + k, k < 0 ? `Unten steht ein Minus in der Hochzahl. Rechne ${MZ(h)} − ${kl(k)}.` : "Du hast die Hochzahlen zusammengezählt. Beim Teilen ziehst du sie ab."], [k - h, "Rechne oben minus unten, nicht umgekehrt."], [h * k, "Beim Teilen ziehst du die Hochzahlen ab, du nimmst sie nicht mal."]] : [[c * d - d, "Der Bruchstrich heißt geteilt, nicht minus."], [c * d, `Teile noch durch die ${d} von unten.`]] };
+}
+function buchUeben() {
+  const art = BARTEN[bNr] || wuerfel(["mal", "bruch", "bruch", "klammer"]); bNr++; let a; do a = buchAufgabe(art); while ((a.q || a.o + a.u) === bAlt || a.fehler.some(f => f[0] === a.l)); bAlt = a.q || a.o + a.u;
+  const bild = r => { if (a.o) bruchBild("b6", a.o, a.u, r); else { const add = leeren($("b6"), 150), s = `${a.q} = ${r}`; add(term([360, 80], s, { g: Math.min(66, 1250 / s.replace(/[\^{}]/g, "").length), farbig: false })); } $("b6").setAttribute("aria-label", alsText((a.o ? `Bruch: oben ${a.o}, unten ${a.u}` : a.q) + ` = ${r}`)); };
+  bild(a.r); $("buch-neu").classList.remove("haupt");
+  rechne($("a-buch5"), { frage: `${a.o ? br(a.o, a.u) : a.q} = ${a.r.replace("^?", "^{?}")}<br>Welche Zahl steht statt „?“`, einheit: "", zeichen: true, offen: true, wert: a.l, tol: .01, ok: a.ok + ` Das Ergebnis ist ${a.voll}.`, sonst: a.sonst, hilfen: a.hilfen, fehler: treffer(a.fehler, a.l), dann: (v, stufe) => {
+    bild(a.voll); if (stufe >= a.hilfen.length) { $("buch-neu").classList.add("haupt"); $("buch-stand").textContent = `Diese stand schon in der Hilfe. Probier noch eine. ${bRichtig} von 3 Aufgaben richtig.`; return; }
+    bRichtig++; $("buch-stand").textContent = bRichtig >= 3 ? `${bRichtig} richtig. Das reicht. Wenn du magst, mach noch weiter.` : `${bRichtig} von 3 Aufgaben richtig.`; if (bRichtig >= 3) fertigMit($("buch-ueben")); else $("buch-neu").classList.add("haupt"); } });
+}
+$("buch-neu").onclick = () => { buchUeben(); $("b6").scrollIntoView({ block: "center" }); };
+
+/* ---------- 7 Im Alltag ---------- */
 /* Eine Reihe mit n Leuten, je mehr, desto kleiner */
 function leute(add, y, n, u = 1, farbe = GRUND) { const s = 400 / n, r = Math.max(.6, Math.min(11, s * .38)), g = el("g", { fill: farbe }); for (let i = 0; i < n; i++) g.append(n > 100 ? el("rect", { x: 170 + i * s, y: y - 12, width: s * .6, height: 24 }) : el("circle", { cx: 170 + (i + .5) * s, cy: y, r })); return zeigt(add(g), u); }
 function runden(t) {
@@ -308,7 +387,7 @@ rechne($("a-turnier2"), { frage: "Schritt 2 von 2: Wie viele Runden hat das Turn
   sonst: "Verdopple so lange, bis du bei 32 bist. Zähl mit.", hilfen: ["Verdopple: 2, 4, 8 …", "2, 4, 8, 16, 32. Zähl, wie viele Zahlen das sind.", "Es sind 5 Zahlen, also 2^5 = 32."] });
 $("a-turnier2").hidden = true;
 
-/* ---------- 7 Üben ---------- */
+/* ---------- 8 Üben ---------- */
 const PLAN = ["wert", "rueck", "mal"], ARTEN = ["wert", "rueck", "mal", "geteilt", "hoch", "minus", "minus", "null", "basis", "summe"];
 const WERTE = [[2, 3], [2, 4], [2, 5], [2, 6], [3, 3], [3, 4], [4, 3], [5, 3], [6, 3], [10, 3], [10, 4]];
 let richtig = 0, nr = 0, fig = {};
@@ -366,10 +445,10 @@ function ueben() {
     $("ueb-gegeben").innerHTML = `<strong>Richtig.</strong> ${H(v.ok)}`; ganz("Schritt 2 von 2: "); $("a-ueben").querySelector("input").focus({ preventScroll: true }); } });
 }
 $("ueb-neu").onclick = () => { ueben(); $("s7").scrollIntoView({ block: "center" }); };
-beimZeigen.ueben = einmal(ueben);
+beimZeigen.ueben = einmal(ueben); beimZeigen["buch-ueben"] = einmal(buchUeben);
 window.pruefLoesung = () => fig.l; // für tools/pruefen.mjs
 
-/* ---------- 8 Erwisch ihn ---------- */
+/* ---------- 9 Erwisch ihn ---------- */
 fuss($("e1"), null, "", ["Wo steckt", "der Fehler?"]); $("e1").setAttribute("aria-label", "Ein Tischbein ganz nah. Bis zum Boden fehlen 2 Millimeter. Daneben liegt gefaltetes Papier. Wo steckt der Fehler in der Rechnung?");
 fuss($("e2"), null, "", ["Wie viele", "Lagen?"]); $("e2").setAttribute("aria-label", "Ein Tischbein ganz nah. Daneben liegt Papier, 10‑mal gefaltet. Wie viele Lagen sind es?");
 erwisch([["Nach 1‑mal falten sind es 2 Lagen.", "Diese Zeile stimmt. Jede Lage liegt danach zweimal da."], ["Nach 2‑mal falten sind es 2 · 2 = 4 Lagen.", "Diese Zeile stimmt. Aus 2 Lagen werden 4."], ["Nach 10‑mal falten sind es 2 · 10 = 20 Lagen.", null], ["20 Lagen sind 20 · 0,1 mm = 2 mm dick.", "2 mm ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
