@@ -18,6 +18,7 @@ button.vz{min-width:3.2rem;font-size:1.4rem;line-height:1;font-weight:700}
 /* Das Bild läuft bis zum Boden, die Knöpfe stehen in einem Streifen darunter und verdecken nichts. */
 #rad-1.film .rahmen:not(:has(.zwischen:not([hidden]))){padding-bottom:3.6rem}
 #rad-1.film .ecke{top:auto;bottom:.3rem;right:auto;left:.3rem}
+@media (min-width:52rem){#rad-1.film .rahmen:has(.film-satz){max-width:clamp(24rem,calc((100vh - 25rem) * 1.41),46rem);margin-inline:auto}}
 #rad-1 .blase,#ende .blase{width:100%}
 @media (min-width:52rem){.rahmen:not(.wechsel)>svg:not(.symbol){max-width:34rem;margin:auto}}
 @media (min-width:561px){.rahmen svg text{font-size:28px}}
