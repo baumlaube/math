@@ -117,8 +117,8 @@ function giraffe(add, u, voll) {
 }
 /* w: gedreht um; frage, irr: Deckkraft der Blasen; urteil 0 bis 1: Haken an „30° → 2 m“, rotes ✗ neben „60° → 4 m“; arm: wie weit der zweite Halter ausgefahren ist; w1, w2: Watte am Halter; haar: Watte im Haar; giraffe 0 bis 1; mass: zeigt "?" an seiner Höhe */
 function riesenrad(svg, { w = 0, gesicht = "freundlich", frage = 0, irr = 0, urteil = 0, arm = 0, w1 = 1, w2 = 1, haar = 0, gir = 0, girVoll = false, geleckt = 0, bogen = true, mass = 0, wert = "? m", stangen = null, winkel = null, gondeln = 6, alpha = 0 } = {}) {
-  const add = leeren(svg, 512), D = "#24221f"; svg.classList.add("festhell");
-  add(el("rect", { width: 720, height: 512, fill: "#d3edfb" })); 
+  b3Neu(svg); const add = leeren(svg, 512), D = "#24221f", d3 = B3.da.rad && profAn, R3 = (n, q, mehr) => b3(svg, add, "rad", n, q, mehr); svg.classList.add("festhell");      // d3: 3D-Bilder aus standbilder.js, sonst die alte Zeichnung
+  add(el("rect", { width: 720, height: 512, fill: "#d3edfb" })); if (d3) R3("huegel", [360, 474]);
   /* Messlatte: 0 m ist die Höhe vom Einstieg */
   const LX = 590;
   add(el("rect", { x: LX, y: hoeheY(4) - 16, width: 16, height: 452 - hoeheY(4) + 16, fill: "#fff", stroke: D, "stroke-width": 3 }));
@@ -126,25 +126,30 @@ function riesenrad(svg, { w = 0, gesicht = "freundlich", frage = 0, irr = 0, urt
   for (const m of [0, 2, 4]) px(add(schrift([LX + 26, hoeheY(m)], m + " m", "t-klein", "start")), 32);
   add(linie([FC[0], FC[1]], [LX, FC[1]], { stroke: D, "stroke-width": 3, "stroke-dasharray": "3 9" }));
   /* Rad */
-  for (const s of [-1, 1]) add(linie(FC, [FC[0] + s * 44, 470], { stroke: "#5d7685", "stroke-width": 11 }));
-  add(el("circle", { cx: FC[0], cy: FC[1], r: FR, fill: "none", stroke: "#3f6f9c", "stroke-width": 8 }));
-  for (let i = 0; i < gondeln; i++) add(linie(FC, amRad(w + i * 360 / gondeln), { stroke: "#7ba3c6", "stroke-width": 5 }));
-  add(el("circle", { cx: FC[0], cy: FC[1], r: 12, fill: "#3f6f9c" }));
+  if (d3) { for (const [f, b] of [["#4f7ea8", 6], ["#a9cbe6", 2.5]]) for (let i = 0; i < gondeln; i++) add(linie(FC, amRad(w + i * 360 / gondeln), { stroke: f, "stroke-width": b })); R3("rad", FC); }
+  else {
+    for (const s of [-1, 1]) add(linie(FC, [FC[0] + s * 44, 470], { stroke: "#5d7685", "stroke-width": 11 }));
+    add(el("circle", { cx: FC[0], cy: FC[1], r: FR, fill: "none", stroke: "#3f6f9c", "stroke-width": 8 }));
+    for (let i = 0; i < gondeln; i++) add(linie(FC, amRad(w + i * 360 / gondeln), { stroke: "#7ba3c6", "stroke-width": 5 }));
+    add(el("circle", { cx: FC[0], cy: FC[1], r: 12, fill: "#3f6f9c" }));
+  }
   if (bogen && w > 4) { const b = amRad(w, 100), a = amRad(0, 100); add(el("path", { d: `M${FC[0]} ${FC[1]}L${a}A100 100 0 0 0 ${b}Z`, fill: ZLILA, "fill-opacity": .2, stroke: ZLILA, "stroke-width": 4 })); add(linie(FC, amRad(w), { stroke: ZLILA, "stroke-width": 6 })); const t = amRad(w / 2, w < 45 ? 142 : 134); px(add(schrift([t[0] + 2, t[1]], winkel ?? Math.round(w) + "°", "t-z")), 34); }
   if (alpha) { const b = amRad(alpha, 100), a = amRad(0, 100), t = amRad(alpha / 2, 132); add(el("path", { d: `M${FC[0]} ${FC[1]}L${a}A100 100 0 0 0 ${b}Z`, fill: ZLILA, "fill-opacity": .2, stroke: ZLILA, "stroke-width": 4 })); add(linie(FC, amRad(alpha), { stroke: ZLILA, "stroke-width": 5, "stroke-dasharray": "12 8" })); px(add(schrift(t, "α", "t-z")), 38); }
   /* Halter mit Zuckerwatte, von der Messlatte aus waagrecht */
-  const halter = (m, wi, ausgefahren, da) => { if (!ausgefahren) return; const z = [LX + (amRad(wi)[0] - LX) * ausgefahren, hoeheY(m)]; add(linie([LX, z[1]], z, { stroke: "#a86b32", "stroke-width": 7 })); if (da) watte(add, z[0], z[1], 24); else add(linie([z[0], z[1] - 9], [z[0], z[1] + 9], { stroke: "#a86b32", "stroke-width": 7 })); };
-  for (let i = 1; i < gondeln; i++) { const [x, y] = amRad(w + i * 360 / gondeln); add(el("path", { d: `M${x - 24} ${y + 8}h48l-7 32h-34z`, fill: ["#f0c04a", "#4aa85a", "#e8730c", "#3f8fd2", "#b04a9c"][i - 1], stroke: D, "stroke-width": 3, "stroke-linejoin": "round" })); add(linie([x, y], [x, y + 8], { stroke: D, "stroke-width": 4 })); }
+  const flausch = (x, y, r) => d3 ? R3("watte", [x, y], { s: r / 24 }) : watte(add, x, y, r);
+  const halter = (m, wi, ausgefahren, da) => { if (!ausgefahren) return; const z = [LX + (amRad(wi)[0] - LX) * ausgefahren, hoeheY(m)]; add(linie([LX, z[1]], z, { stroke: "#a86b32", "stroke-width": 7 })); if (d3) add(linie([LX, z[1] - 1.5], [z[0], z[1] - 1.5], { stroke: "#d99a5b", "stroke-width": 2 })); if (da) flausch(z[0], z[1], 24); else add(linie([z[0], z[1] - 9], [z[0], z[1] + 9], { stroke: "#a86b32", "stroke-width": 7 })); };
+  for (let i = 1; i < gondeln; i++) { const [x, y] = amRad(w + i * 360 / gondeln); if (d3) { R3("gondel" + (i - 1), [x, y]); continue; } add(el("path", { d: `M${x - 24} ${y + 8}h48l-7 32h-34z`, fill: ["#f0c04a", "#4aa85a", "#e8730c", "#3f8fd2", "#b04a9c"][i - 1], stroke: D, "stroke-width": 3, "stroke-linejoin": "round" })); add(linie([x, y], [x, y + 8], { stroke: D, "stroke-width": 4 })); }
   if (stangen) for (const [m, wi] of stangen) halter(m, wi, 1, false); else halter(2, 30, 1, !!w1);
   /* Gondel mit Professor. Sein Mund ist der Punkt auf dem Rad. */
   const [x, y] = amRad(w), p = [x + 3 * FG, y + 98 * FG];
-  if (typeof profAn === "undefined" || profAn) { const e = el("g", { transform: `translate(${p[0]} ${p[1]}) scale(${FG})`, "stroke-linecap": "round", "stroke-linejoin": "round" }), eigen = { maul: MUND, kaut: KAUT }[gesicht]; e.innerHTML = profBild(["steht", { gesicht: eigen ? "stolz" : gesicht, arm: [34, 60, .8], arm2: [-34, -60, .8] }]); if (eigen) e.querySelector(".gesicht").innerHTML = eigen; if (geleckt) e.querySelector(".kopf path").setAttribute("transform", `translate(0 -118) skewX(${-38 * geleckt}) scale(1 ${1 + .12 * geleckt}) translate(0 118)`); add(e); }
-  if (haar) watte(add, x + 2, y - 56, 25);
-  add(el("path", { d: `M${x - 46} ${y + 36}h92l-11 46h-70z`, fill: "#d6402b", stroke: D, "stroke-width": 3.5, "stroke-linejoin": "round" }));
-  if (stangen) { for (const [m, wi, da] of stangen) if (da) watte(add, amRad(wi)[0], hoeheY(m), 24); } else halter(4, 60, arm, w2);
+  if (d3) R3(gesicht, [x, y]); else if (typeof profAn === "undefined" || profAn) { const e = el("g", { transform: `translate(${p[0]} ${p[1]}) scale(${FG})`, "stroke-linecap": "round", "stroke-linejoin": "round" }), eigen = { maul: MUND, kaut: KAUT }[gesicht]; e.innerHTML = profBild(["steht", { gesicht: eigen ? "stolz" : gesicht, arm: [34, 60, .8], arm2: [-34, -60, .8] }]); if (eigen) e.querySelector(".gesicht").innerHTML = eigen; if (geleckt) e.querySelector(".kopf path").setAttribute("transform", `translate(0 -118) skewX(${-38 * geleckt}) scale(1 ${1 + .12 * geleckt}) translate(0 118)`); add(e); }
+  if (haar) flausch(x + 2, y - (d3 ? 52 : 56), 25); if (d3 && gesicht === "kaut") flausch(x + 9, y + 3, 8);
+  if (!d3) add(el("path", { d: `M${x - 46} ${y + 36}h92l-11 46h-70z`, fill: "#d6402b", stroke: D, "stroke-width": 3.5, "stroke-linejoin": "round" }));
+  if (stangen) { for (const [m, wi, da] of stangen) if (da) flausch(amRad(wi)[0], hoeheY(m), 24); } else if (d3 && haar) for (const [f, b, d] of [["#a86b32", 7, 0], ["#d99a5b", 2, -1.5]]) add(linie([LX, hoeheY(4) + d], [x + 24, hoeheY(4) + d], { stroke: f, "stroke-width": b }));      /* Die Watte ist ab: Die Stange endet an seinem Haar, nicht vor dem Gesicht */ else halter(4, 60, arm, w2);
   /* Steg zum Einsteigen: verdeckt die untere Hälfte vom Rad */
+  if (d3) R3("steg", [360, 461]); else {
   for (let i = 0; i < 12; i++) add(el("rect", { x: i * 60, y: 474, width: 60, height: 44, fill: i % 2 ? "#b57d40" : "#bd8547", stroke: "#6b4720", "stroke-width": 2 }));
-  add(el("rect", { x: -4, y: 462, width: 728, height: 17, fill: "#d9a566", stroke: "#6b4720", "stroke-width": 3 }));
+  add(el("rect", { x: -4, y: 462, width: 728, height: 17, fill: "#d9a566", stroke: "#6b4720", "stroke-width": 3 })); }
   giraffe(add, gir, girVoll);
   if (mass) { add(linie([x + 6, y], [LX, y], { stroke: ZLILA, "stroke-width": 5, "stroke-dasharray": "9 7", opacity: mass })); add(el("circle", { cx: x, cy: y, r: 7, fill: ZLILA, stroke: "#fff", "stroke-width": 2, opacity: mass })); add(el("path", { d: `M${LX + 2} ${y}l-16 -9v18z`, fill: ZLILA, opacity: mass })); px(zeigt(add(schrift([LX - 14, y + (w > 40 && w < 140 ? 30 : -26)], wert, "t-z", "end")), mass), 36); }
   const wolke = (op, inhalt) => { const g = gedankenblase(add, { x: 4, y: 2, b: 340, h: 156, kopf: [x - 48, y - 30], op }); inhalt(e => (g.append(e), e)); };
@@ -159,6 +164,7 @@ async function szeneRad(ziel, blase, fertig = () => {}) {
   const svg = ziel.firstChild, B = o => riesenrad(svg, o), ab = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), w = u => u * u * (3 - 2 * u);
   const satz = document.createElement("p"), sage = t => { satz.textContent = t; satz.classList.remove("neu"); void satz.offsetWidth; if (t) satz.classList.add("neu"); }; satz.className = "film-satz"; satz.setAttribute("aria-hidden", "true"); ziel.append(satz);
   const FRAGE = "Noch einmal: Wie hoch ist sein Mund nach 60°?";
+  svg.setAttribute("viewBox", "0 0 720 512"); svg.style.background = "#d3edfb"; await b3Laden("rad"); if (alt()) return;
   if (ruhig) { B(FILM.ENDE); sage(FRAGE); return fertig(); }
   /* 1 Frage */
   B({}); await warte(400); if (alt()) return;
@@ -183,7 +189,7 @@ let radOk = false;
 function radbild(w) { const h = 4 * si(w); riesenrad($("b-rad-1"), { w, stangen: [], mass: 1, wert: w < 10 ? "" : `${z(h, 1)} m`, gesicht: w === 90 ? "stolz" : "freundlich" }); sagt($("b-rad-1"), `Riesenrad mit Messlatte. Um ${w} Grad gedreht ist der Mund vom Professor ${z(h, 1)} Meter hoch.`); }
 $("dreh").oninput = () => { if (radOk) return; const w = +$("dreh").value, h = 4 * si(w); radbild(w); $("dreh-text").textContent = w ? `${w}° gedreht: ${Math.abs(h * 10 - Math.round(h * 10)) < 1e-6 ? "" : "ungefähr "}${z(h, 1)} m hoch.` : "Noch nicht gedreht: 0 m."; };
 $("dreh").onchange = () => { const w = +$("dreh").value; if (radOk || w !== 90) return; radOk = true; $("dreh").disabled = true; const m = $("dreh-text"); m.className = "antwort ok"; m.innerHTML = "<p><strong>Richtig, erst bei 90°.</strong> Bei 30° waren es 2 m. Für doppelt so hoch musst du dreimal so weit drehen, nicht doppelt so weit.</p>"; geloest($("dreh"), m); inSicht(m); };
-$("dreh").oninput(); beimZeigen["rad-1"] = einmal(filmBuehne($("rad-1"), szeneRad));
+$("dreh").oninput(); b3Laden("rad").then(() => { const w = +$("dreh").value; radbild(w); }); beimZeigen["rad-1"] = einmal(filmBuehne($("rad-1"), szeneRad));
 
 /* Drei gleiche Drehungen, drei verschiedene Stücke nach oben. da: so viele Stücke sind schon benannt */
 function profKlein(add, x, y, s) {
@@ -398,7 +404,7 @@ beimZeigen.ueben = einmal(ueben);
 window.pruefLoesung = () => fig.soll; // für tools/pruefen.mjs
 
 /* ---------- 10 Erwisch ihn, Schluss ---------- */
-riesenrad($("b-erwisch-1"), { w: 60, w1: 0, w2: 0, arm: 1, haar: 1, mass: 1, wert: "", gesicht: "verlegen" }); sagt($("b-erwisch-1"), "Professor Daumen im Riesenrad, um 60 Grad gedreht. Die Zuckerwatte aus 4 Meter Höhe klebt in seinen Haaren.");
+riesenrad($("b-erwisch-1"), { w: 60, w1: 0, w2: 0, arm: 1, haar: 1, mass: 1, wert: "", gesicht: "verlegen" }); b3Laden("rad").then(() => riesenrad($("b-erwisch-1"), { w: 60, w1: 0, w2: 0, arm: 1, haar: 1, mass: 1, wert: "", gesicht: "verlegen" })); sagt($("b-erwisch-1"), "Professor Daumen im Riesenrad, um 60 Grad gedreht. Die Zuckerwatte aus 4 Meter Höhe klebt in seinen Haaren.");
 erwisch([["Mein Rad hat den Radius 4 m.", "Diese Zeile stimmt."], ["sin 30° = 0,5. Nach 30° bin ich 4 · 0,5 = 2 m hoch.", "Diese Zeile stimmt. Bei 2 m hat er die erste Zuckerwatte erwischt."], ["60° ist doppelt so viel wie 30°.", "Das stimmt. Es ist nur die Frage, was er daraus macht."], ["Also ist sin 60° doppelt so groß wie sin 30°, nämlich 1.", null], ["4 · 1 = 4. Nach 60° bin ich 4 m hoch.", "Das Ergebnis ist falsch, ja. Aber der Fehler steckt schon in einer Zeile davor."]],
   { richtig: { 4: "sin 60° ≈ 0,87. Das ist nicht doppelt so groß wie sin 30°.", 5: "4 · 0,87 ≈ 3,5. Nach 60° bin ich rund 3,5 m hoch." }, tipp: "Rechne jede Zeile mit dem Taschenrechner nach.", ok: "Doppelter Winkel heißt nicht doppelter Sinus. sin 60° ≈ 0,87. Den Wert 1 gibt es erst bei 90°. Nach 60° ist er 4 · 0,87 ≈ 3,5 m hoch, nicht 4 m." });
 const W75 = Math.asin(.75) * 180 / Math.PI, ENDW = [[3, W75, 1], [3, 180 - W75, 1]];
