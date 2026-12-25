@@ -131,60 +131,37 @@ function kette(ziel, schritte) {
 const ein = ({ wert, auch, tol, fehler, sonst, einheit, vor, ...o }) => ({ ...o, felder: [{ wert, auch, tol, fehler, sonst, einheit, vor }] });
 const sauber = (alle, ...l) => alle.filter((f, i) => Number.isFinite(f.wert) && !l.some(s => Math.abs(f.wert - s) < .03) && !alle.slice(0, i).some(g => Math.abs(g.wert - f.wert) < 1e-6));
 
-/* ---------- Der Copyshop ----------
-   n: so viele Kopien liegen da (jedes Blatt eine Kopie), karte: Tarif mit Karte ist gewählt, zeilen: Anzeige am Kopierer [[Text, Farbe]], flug: [0 bis 1, …] Blätter in der Luft, gesicht: ein Blatt klebt am Kopf, kipp: Neigung */
-const HELL = "#9df29d", BLAU = "#a9d3ff", WEISS = "#fff", BODEN = 432, PX = 366;
-const wirr = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
-const PLATZ = [...Array(58)].map((_, i) => { const r = (wirr(i) + wirr(i + 100)) / 2, x = 120 + r * 330, h = Math.max(0, 1 - Math.abs(x - 285) / 175) * Math.sqrt(i / 58) * 84; return [x, BODEN + 16 - h + wirr(i + 200) * 14, wirr(i + 300) * 70 - 35]; });
-const blatt = (add, x, y, w, k = 1) => { const g = add(el("g", { transform: `translate(${x} ${y}) rotate(${w}) scale(${k})` })); g.innerHTML = '<rect x="-24" y="-17" width="48" height="34" fill="#fff" stroke="#7d776b" stroke-width="2"/><path d="M-16 -8H14M-16 0H16M-16 8H4" stroke="#9aa0ab" stroke-width="3"/>'; };
-function kopierer(svg, { n = 0, karte = false, zeilen = [], flug = [], gesicht = false, kipp = 0, hoch = 0, wie } = {}) {
-  svg.classList.add("hell"); const add = leeren(svg, 540), txt = (p, t, f, px = 32, a = "start") => { const e = add(gross(p, t, "", a, px)); e.style.fill = f; e.style.stroke = "none"; return e; };
-  add(rechteck(0, 0, 720, BODEN, { fill: "#f3e9d2" })); add(rechteck(0, BODEN, 720, 540 - BODEN, { fill: "#b9a68a" })); add(rechteck(0, BODEN - 10, 720, 10, { fill: "#d9c7a5" }));
-  const tafel = (y, h, f, an, zz) => { add(rechteck(12, y, 336, h, { rx: 10, fill: an ? "#ffe9a8" : "#fff", stroke: f, "stroke-width": an ? 9 : 5 })); zz.forEach((t, i) => txt([28, y + 28 + i * 38], t, i ? "#24221f" : f, i ? 32 : 34)); };
-  tafel(12, 96, "#1259a8", false, ["Ohne Karte", "jede Kopie 10 Cent"]); tafel(120, 134, "#1d6b34", karte, ["Mit Karte", "Karte einmal 4 €", "jede Kopie 3 Cent"]);
-  // Kopierer: Anzeige oben, Deckel, Kasten, links kommen die Blätter heraus
-  add(rechteck(560, 214, 40, 70, { fill: "#6d7480" })); add(rechteck(436, 12, 276, 206, { rx: 12, fill: "#3d4a63" })); add(rechteck(446, 22, 256, 186, { rx: 6, fill: "#10151c" }));
-  zeilen.forEach(([t, f], i) => txt([574, 22 + 186 / 2 + 2 + (i - (zeilen.length - 1) / 2) * 52], t, f || WEISS, 36, "middle"));
-  add(rechteck(456, 296, 250, 140, { rx: 8, fill: "#8d95a3" })); add(rechteck(446, 278, 266, 24, { rx: 8, fill: "#5d6470" })); add(rechteck(500, 340, 176, 32, { rx: 4, fill: "#a9b0bc" })); add(rechteck(500, 384, 176, 32, { rx: 4, fill: "#a9b0bc" }));
-  add(rechteck(434, 330, 30, 9, { fill: "#3d4a63" })); add(el("circle", { cx: 456, cy: 290, r: 9, fill: "#d6402b" }));
-  PLATZ.slice(0, n).forEach((p, i) => { if (i % 2) blatt(add, ...p); });
-  const p = add(el("g", { class: "prof-figur", "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${PX} ${BODEN + 6 - hoch}) rotate(${kipp}) scale(-1.2 1.2)` })); p.innerHTML = profBild(wie || (gesicht ? ["steht", { arm: [60, 100], arm2: [40, 90] }] : flug.length ? ["steht", { arm: [78, 96], arm2: [66, 92], gesicht: kipp ? "erschrocken" : "freundlich" }] : "steht"));
-  if (gesicht) { const g = el("g"); p.append(g); blatt(e => (g.append(e), e), -8, -112, 14, .95); }
-  PLATZ.slice(0, n).forEach((p, i) => { if (!(i % 2)) blatt(add, ...p); });
-  flug.forEach((u, i) => { const [zx, zy, w] = PLATZ[(n + i) % 58]; blatt(add, 440 + (zx - 440) * u, 334 + (zy - 334) * u - 420 * u * (1 - u), w + 300 * u * (i % 2 ? 1 : -1)); });
+/* ---------- Der Weg: Professor und Ente ----------
+   m: Meter vom Start. er, ente: wo sie sind. breze: "ente", "er" (in seiner Hand). lauf: Zeit für die Beine, 0 = steht. dreh: Ente schaut zurück */
+const WX = m => 70 + m * 18.4, WB = 330;
+const BREZE = "M-14 16C2 8 22 -6 17 -17C12 -27 -1 -19 0 -8C1 -19 -12 -27 -17 -17C-22 -6 -2 8 14 16";
+const breze = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${BREZE}" stroke="#5e3413" stroke-width="9"/><path d="${BREZE}" stroke="#b8702c" stroke-width="6"/><path d="M-14-15h.1M13-15h.1M-15 2h.1M15 2h.1" stroke="#fff" stroke-width="2.6"/></g>`;
+const enteBild = (mit, s) => `<g stroke-linecap="round" stroke-linejoin="round"><path d="M-4 -9L${-9 + 5 * s} 0h7M5 -9L${10 - 5 * s} 0h7" fill="none" stroke="#c75f06" stroke-width="3"/><g fill="#f7c600" stroke="#8a6a00" stroke-width="1.8"><ellipse cy="-18" rx="19" ry="12"/><path d="M-15 -22L-28 -31L-20 -13Z"/><circle cx="14" cy="-35" r="10.5"/><path d="M-10 -20Q4 -26 9 -18Q2 -9 -8 -13Z" fill="#e0ab00"/></g><circle cx="17" cy="-38" r="1.9" fill="#111"/><path d="M23 -38l12 4l-12 4Z" fill="#e8730c"/>${mit ? breze(38, -26, .7) : ""}</g>`;
+function weg(svg, { er = 0, ente = 20, hat = "ente", lauf = 0, wie, uhr = "", nach = false } = {}) {
+  svg.classList.add("hell"); const add = leeren(svg, 430);
+  add(rechteck(0, 0, 720, 240, { fill: "#dff1fb" })); add(rechteck(0, 240, 720, 190, { fill: "#a5d089" })); add(rechteck(0, WB - 22, 720, 40, { fill: "#e2c894" }));
+  add(el("path", { d: `M720 ${WB - 26}H${WX(30) + 14}Q${WX(30) - 12} ${WB - 2} ${WX(30) + 14} ${WB + 22}H720Z`, fill: "#6fb8dc", stroke: "#3d86ab", "stroke-width": 3 }));
+  for (const m of [0, 10, 20, 30]) { add(linie([WX(m), WB + 18], [WX(m), WB + 38], { stroke: "#7a4b2a", "stroke-width": 7 })); add(rechteck(WX(m) - 46, WB + 38, 92, 46, { rx: 8, fill: "#fff", stroke: "#3b2c21", "stroke-width": 3 })); add(gross([WX(m), WB + 62], `${m} m`, "", "middle", 32)); }
+  const p = add(el("g", { class: "prof-figur", "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${WX(er)} ${WB - 6}) scale(-1.2 1.2)` })); p.innerHTML = profBild(wie || (lauf ? ["steht", { schritt: lauf * 7, arm: [30 * Math.sin(lauf * 14), 30 + 30 * Math.sin(lauf * 14)] }] : "steht"));
+  if (hat === "er") add(el("g", { transform: `translate(${WX(er) + 62} ${WB - 128})` })).innerHTML = breze(0, 0, 1.3);
+  const e = add(el("g", { transform: `translate(${WX(ente)} ${WB + 14}) scale(1.35)` })); e.innerHTML = enteBild(hat === "ente", lauf ? Math.sin(lauf * 16) : 0);
+  if (uhr) { add(el("rect", { x: 596, y: 8, width: 16, height: 16, fill: "#5d6573" })); add(el("circle", { cx: 604, cy: 74, r: 52, fill: "#fff", stroke: "#24221f", "stroke-width": 7 })); add(gross([604, 77], uhr, "", "middle", 38)); }
 }
 const verlauf = (ms, f, alt = () => false) => new Promise(g => { if (ruhig) { f(1, 0); return g(); } const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, t); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-/* von a bis b Kopien: Blätter fliegen heraus, der Zähler läuft, der Professor wackelt */
-const druckt = (svg, a, b, ms, alt, extra = () => ({}), wand = "") => verlauf(ms, (u, t) => { const n = Math.floor(a + (b - a) * u), v = (a + (b - a) * u) % 1; kopierer(svg, { n, karte: true, flug: u < 1 ? [.35, .7, 1].map((k, i) => (v / 3 + i / 3)) : [], kipp: u < 1 ? 5 * Math.sin(t / 60) : 0, zeilen: [[`${n} Kopien`]], ...extra(n) }); if (wand) denkRaum(svg, 234, wand); }, alt);
-/* Denkblase: Die Kosten wachsen, ohne Karte und mit Karte. Ab wie vielen Blättern lohnt sie sich? */
-const KOPIE_BLASE = { x: 24, y: -226, b: 672, h: 222, kopf: [392, 236] };
-const abWann = g => {
-  const saeulen = (x, hoehen, f, fuss) => hoehen.forEach((h, i) => { g.append(rechteck(x + i * 30, -46 - h, 22, h, { fill: f })); if (fuss) g.append(rechteck(x + i * 30, -46 - fuss, 22, fuss, { fill: "#1d6b34" })); });
-  denkText(g, 170, -152, "10 ct", 42, "#1259a8"); saeulen(114, [14, 28, 42, 56], "#1259a8"); denkText(g, 378, -152, "4 € + 3 ct", 42, "#1d6b34"); saeulen(322, [56, 61, 66, 71], "#7fc08d", 50);
-  g.append(rechteck(540, -156, 86, 112, { fill: "#fff", stroke: "#24221f", "stroke-width": 5 })); denkText(g, 583, -98, "?", 92, DENKFRAGE); };
-const nurCent = g => { denkText(g, 222, -104, "3 ct", 84, "#1d6b34"); denkText(g, 356, -104, "<", 84); denkText(g, 508, -104, "10 ct", 84, "#1259a8"); }; // sein Denkfehler: vergisst die 4 € für die Karte
-async function szeneKopierer(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = !t; }; blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht im Copyshop. Ohne Karte kostet jede Kopie 10 Cent. Mit Karte: Die Karte kostet 4 Euro, jede Kopie 3 Cent. In seiner Denkblase wachsen die Kosten ohne und mit Karte, daneben ein Blatt mit Fragezeichen: Ab wie vielen Kopien lohnt sich die Karte? Dann denkt er: 3 Cent sind weniger als 10 Cent. Er nimmt den Tarif mit Karte und macht 5 Kopien. Das kostet 4,15 Euro, ohne Karte wären es 50 Cent gewesen. Darum kopiert er immer weiter. Die Blätter fliegen ihm um die Ohren, eines klebt ihm im Gesicht. Bei 40 Kopien hält er an. In der Denkblase steht wieder die Frage."></svg>';
-  const svg = ziel.firstChild, fuenf = [["5 Kopien"], ["mit: 4,15 €", HELL], ["ohne: 0,50 €", BLAU]], schluss = "„Wer hat das Licht ausgemacht?“", WAND = "#f3e9d2";
-  const bild = o => { kopierer(svg, o); denkRaum(svg, 234, WAND); }, frage = () => denkBlase(svg, KOPIE_BLASE, abWann), ende = { n: 40, karte: true, gesicht: true, zeilen: [["40 Kopien"]] };
-  if (ruhig) { bild(ende); frage(); sag(schluss); return fertig(); }
-  bild({ zeilen: [["0 Kopien"]] }); await warte(700); if (alt()) return;
-  await denkAblauf(svg, alt, KOPIE_BLASE, abWann, nurCent); if (alt()) return;
-  sag("„5 Kopien, bitte. Mit Karte!“"); await druckt(svg, 0, 5, 1100, alt, () => ({}), WAND); if (alt()) return;
-  bild({ n: 5, karte: true, zeilen: fuenf, wie: ["steht", { gesicht: "erschrocken" }] }); sag("„4,15 €? Ohne Karte wären es 50 Cent!“"); await warte(1500); if (alt()) return;
-  sag("„Dann kopiere ich weiter, bis sich die Karte lohnt.“"); await druckt(svg, 5, 40, 2500, alt, n => ({ gesicht: n > 24 }), WAND); if (alt()) return;
-  bild(ende); sag(schluss); await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
-}
 
-/* ---------- 1 Kopierer ---------- */
-const L1 = z => kopierer($("l1"), { n: 40, karte: true, zeilen: z }); L1([["40 Kopien"], ["günstiger: ?", "#ffc7ea"]]);
-beimZeigen["kopierer-1"] = einmal(filmBuehne($("kopierer-1"), szeneKopierer));
-wahl($("a-film"), { frage: "Der Professor hat jetzt 40 Kopien. Was ist für 40 Kopien zusammen günstiger?", hilfen: ["Ohne Karte: 40 · 10 Cent = 400 Cent, das sind 4 €.", "Mit Karte: 40 · 3 Cent = 120 Cent, das sind 1,20 €. Dazu 4 € für die Karte: 5,20 €."],
-  dann: () => L1([["40 Kopien"], ["mit: 5,20 €", HELL], ["ohne: 4,00 €", BLAU]]), antworten: [
-  ["Mit Karte, denn 3 Cent sind weniger als 10 Cent", false, "So denkt der Professor auch. Aber die Karte selbst kostet auch 4 €. Rechne alles zusammen."],
-  ["Beides kostet gleich viel, nämlich 4 €", false, "4 € kostet schon die Karte allein. Die 40 Kopien mit Karte kommen noch dazu."],
-  ["Ohne Karte", true, "Ohne Karte kosten 40 Kopien 4 €. Mit Karte sind es 4 € + 1,20 € = 5,20 €. Die Karte lohnt sich noch nicht. Ab wann sie sich lohnt, findest du am Ende heraus."]] });
+/* ---------- 1 Ente ---------- */
+const FILMTEXT = "Eine Ente trägt die Breze von Professor Daumen im Schnabel. Er steht bei 0 Metern, sie bei 12 Metern. Er fragt sich, wo er sie fangen kann, und denkt: Nur der Ort zählt. Er rennt zu 12 Metern. Als er nach 4 Sekunden dort ist, ist die Ente schon bei 16 Metern. Er ist 4 Sekunden zu spät. „Nur der Ort zählt“ wird durchgestrichen. Am Schluss stehen beide wieder am Start, die Ente beißt von der Breze ab. Der Professor läuft 3 Meter in 1 Sekunde, die Ente geht 1 Meter in 1 Sekunde. Gefragt ist: Nach wie vielen Sekunden und bei wie viel Metern sind beide gleichzeitig am selben Ort?";
+beimZeigen["ente-1"] = einmal(filmBuehne($("ente-1"), szeneFilm("geraden-treffen-1", FILMTEXT)));
+const ER = [0, 3, 6, 9, 12, 15, 18, 21], EN = [12, 13, 14, 15, 16, 17, 18, 19];
+const T0 = (von, bis, luecke = [], o = {}) => { const xs = ER.map((_, i) => i).slice(von, bis), z = l => xs.map(i => luecke.includes(i) ? "?" : l[i]); tabelle($("l1"), { kopf: ["Sekunden", "Professor", "Ente"], xs, a: z(ER), b: z(EN), titel: `Tabelle. Sekunden ${xs.join(", ")}. Professor in Metern: ${z(ER).join(", ")}. Ente in Metern: ${z(EN).join(", ")}.`.replaceAll("?", "gesucht"), ...o }); };
+kette($("a-film"), [
+  { frage: "Bei wie viel Metern sind die beiden nach 3 Sekunden?", bild: () => T0(0, 4, [3]), ok: "Nach 3 Sekunden ist der Professor bei 9 m und die Ente bei 15 m.", felder: [
+    { vor: "Professor:", einheit: "m", wert: 9, fehler: [{ wert: 7, text: "Der Professor läuft in jeder Sekunde 3 m, nicht 1 m." }, { wert: 21, text: "Der Professor startet bei 0 m. Die 12 m gehören zur Ente." }], sonst: "Nach 2 Sekunden ist er bei 6 m. In jeder Sekunde kommen 3 m dazu." },
+    { vor: "Ente:", einheit: "m", wert: 15, fehler: [{ wert: 3, text: "3 m ist sie gegangen. Gestartet ist sie aber bei 12 m." }, { wert: 17, text: "Die Ente geht in jeder Sekunde nur 1 m." }], sonst: "Nach 2 Sekunden ist sie bei 14 m. In jeder Sekunde kommt 1 m dazu." }],
+    hilfen: ["Schau, wie viel in jeder Zeile von Spalte zu Spalte dazukommt.", "Professor: 6 + 3 = 9. Ente: 14 + 1 = 15."] },
+  ein({ frage: "Rechne weiter. Nach wie vielen Sekunden sind beide am selben Ort?", bild: () => T0(3, 8, [5, 6, 7]), einheit: "Sekunden", wert: 6, ok: "Nach 6 Sekunden steht in beiden Zeilen dieselbe Zahl.", fehler: [{ wert: 4, text: "Nach 4 Sekunden ist er bei 12 m. Die Ente ist dann schon bei 16 m." }, { wert: 10, text: "Nach 10 Sekunden ist er bei 30 m, die Ente erst bei 22 m. Da ist er schon vorbei." }, { wert: 18, text: "18 sind die Meter. Gefragt sind die Sekunden, sie stehen oben." }, { wert: 5, text: "Nach 5 Sekunden ist er bei 15 m, die Ente bei 17 m. Es fehlt noch ein Stück." }, { wert: 7, text: "Nach 7 Sekunden ist er bei 21 m, die Ente bei 19 m. Da ist er schon vorbei." }, { wert: 3, text: "Nach 3 Sekunden ist er bei 9 m, die Ente bei 15 m." }], sonst: "Setz beide Zeilen fort, bis in beiden dieselbe Zahl steht.", hilfen: ["Der Professor: 12, 15, … Es kommen immer 3 dazu.", "Die Ente: 16, 17, … Es kommt immer 1 dazu.", "Nach 6 Sekunden: Professor 15 + 3 = 18, Ente 17 + 1 = 18."] }),
+  ein({ frage: "Bei wie viel Metern sind beide nach 6 Sekunden?", bild: () => T0(3, 8, [6, 7]), einheit: "m", wert: 18, ok: "Nach 6 Sekunden sind beide bei 18 m. Zeit und Ort passen zugleich. Davor liegt die Ente vorn, danach der Professor.", fehler: [{ wert: 6, text: "6 sind die Sekunden. Gefragt sind die Meter." }, { wert: 12, text: "Bei 12 m war die Ente am Anfang." }, { wert: 30, text: "Bei 30 m ist der Professor erst nach 10 Sekunden. Da ist er längst an der Ente vorbei." }], sonst: "Nach 5 Sekunden ist er bei 15 m. In jeder Sekunde kommen 3 m dazu.", hilfen: ["Der Professor läuft in 6 Sekunden 6 · 3 m.", "Die Ente: 12 + 6. Beides ist 18."],
+    dann: () => spiel($("l1"), 1900, t => T0(3, 8, [], { hell: 3, text: t > 900 ? "beide bei 18 m" : " ", t })) })]);
 
 /* ---------- 2 Zwei Tarife ---------- */
 const TA = [9, 11, 13, 15, 17, 19], TB = (a, b) => [3, 7, 11, a, b, 23], T1 = (a, b, o = {}) => tabelle($("t1"), { kopf: ["Stunden", "Tarif A in €", "Tarif B in €"], xs: [0, 1, 2, 3, 4, 5], a: TA, b: TB(a, b), titel: `Tabelle. Stunden 0 bis 5. Tarif A: ${TA.join(", ")} Euro. Tarif B: ${TB(a, b).join(", ")} Euro.`.replaceAll("?", "gesucht"), ...o });
@@ -431,26 +408,26 @@ const F2 = f => TARIF("f2", 12, 2, 2, 4, "jede Stunde", f);
 kette($("a-erwisch"), [ein({ frage: "Was kosten 3 Stunden im günstigeren Tarif?", bild: () => F2("3 Stunden, günstiger: ? €"), einheit: "€", wert: 14, ok: "Tarif A: 2 · 3 + 12 = 18. Tarif B: 4 · 3 + 2 = 14. B ist 4 € günstiger.", fehler: [{ wert: 18, text: "18 € kosten 3 Stunden mit Tarif A. Rechne auch Tarif B aus und vergleich." }, { wert: 12, text: "Der Startbetrag von 2 € fehlt noch." }, { wert: 22, text: "22 € kosten 5 Stunden. Er braucht nur 3." }, { wert: 4, text: "4 € spart er. Gefragt ist, was er bezahlt." }], sonst: "Rechne beide Tarife für 3 Stunden aus und vergleich.", hilfen: ["Rechne beide Tarife für 3 Stunden aus und vergleich.", "Tarif A: 2 · 3 + 12 = 18.", "Tarif B: 4 · 3 + 2 = 14. Das ist weniger."],
   dann: () => loesung("f2", { xm: 8, ym: 30, dy: 5, zy: 76, xn: "x: Stunden", yn: "y: Preis in €", geraden: [{ m: 2, t: 12, name: ["A", 7.6, 0, 44] }, { m: 4, t: 2, farbe: GR, name: ["B", 1.2, 36, 14] }], S: [5, 22, "S(5|22)", 18, 38], punkte: [[3, 18], [3, 14, GR]], zonen: [[0, 5, GR, "B ist günstiger", 27.5], [5, 8, BL, "A ist\ngünstiger", 7]], titel: "Zwei Geraden. Sie schneiden sich in S(5|22). Bei 3 Stunden liegt B tiefer." }) })]);
 
-const SZ = o => kopierer($("sz"), { karte: true, n: 40, ...o }); SZ({ zeilen: [["Bisher:"], ["40 Kopien"]] });
+const SZ = o => weg($("sz"), o); SZ({});
 let endLauf = 0;
-async function lohntSich() {
-  const n = ++endLauf, alt = () => n !== endLauf || !$("sz").getBoundingClientRect().height, sag = t => { $("blase-ende").textContent = t; $("blase-ende").hidden = !t; }, r = $("sz").closest(".rahmen"), schluss = "„6 Cent gespart!“", z = k => [[`${k} Kopien`], [`mit: ${eur(rund(4 + .03 * k))}`, HELL], [`ohne: ${eur(rund(.1 * k))}`, BLAU]];
-  $("ende-titel").textContent = "Die Karte hat sich gelohnt."; $("ende-lage").hidden = true; $("ende-rest").hidden = false; r.classList.add("klebt"); $("sz").setAttribute("aria-label", "Der Kopierer druckt weiter bis 58 Kopien. Mit Karte kostet das 5,74 Euro, ohne Karte wären es 5,80 Euro. Der Professor steht im Papier und freut sich.");
-  if (!ruhig && !r.querySelector(".ecke")) { r.insertAdjacentHTML("beforeend", `<div class="ecke"><button type="button" class="rund" aria-label="Noch mal ansehen" title="Noch mal ansehen">${symbol("arrow-clockwise")}</button></div>`); r.querySelector(".ecke button").onclick = lohntSich; }
-  if (ruhig) { SZ({ n: 58, wie: "stolz", zeilen: z(58) }); return sag(schluss); }
-  sag(""); SZ({ zeilen: z(40) }); await warte(1200); if (alt()) return;
-  await druckt($("sz"), 40, 57, 3600, alt, k => ({ zeilen: z(k), gesicht: k > 48 })); if (alt()) return;
-  SZ({ n: 57, gesicht: true, zeilen: z(57) }); sag("„Bei 57 fehlt noch 1 Cent!“"); await warte(2200); if (alt()) return; sag("");
-  await druckt($("sz"), 57, 58, 900, alt, k => ({ zeilen: z(k), gesicht: true })); if (alt()) return;
-  await verlauf(1500, u => SZ({ n: 58, wie: "stolz", zeilen: z(58), hoch: 26 * Math.abs(Math.sin(u * 3 * Math.PI)) * (1 - u) }), alt); if (alt()) return; SZ({ n: 58, wie: "stolz", zeilen: z(58) }); sag(schluss);
+async function eingeholt() {
+  const n = ++endLauf, alt = () => n !== endLauf || !$("sz").getBoundingClientRect().height, sag = t => { $("blase-ende").textContent = t; $("blase-ende").hidden = !t; }, r = $("sz").closest(".rahmen"), schluss = "„Pünktlich!“", da = { er: 25, ente: 25, hat: "er", uhr: "5 s", wie: ["steht", { arm: [62, 96], gesicht: "stolz" }] };
+  $("ende-titel").textContent = "Er hat seine Breze wieder."; $("ende-lage").hidden = true; $("ende-rest").hidden = false; r.classList.add("klebt"); $("sz").setAttribute("aria-label", "Nach 5 Sekunden sind Professor und Ente beide bei 25 Metern, noch vor dem Teich. Der Professor hält die Breze.");
+  if (!ruhig && !r.querySelector(".ecke")) { r.insertAdjacentHTML("beforeend", `<div class="ecke"><button type="button" class="rund" aria-label="Noch mal ansehen" title="Noch mal ansehen">${symbol("arrow-clockwise")}</button></div>`); r.querySelector(".ecke button").onclick = eingeholt; }
+  if (ruhig) { SZ(da); return sag(schluss); }
+  sag(""); SZ({ uhr: "0 s" }); await warte(900); if (alt()) return;
+  await verlauf(4200, u => SZ({ er: 25 * u, ente: 20 + 5 * u, lauf: u * 4.2 + .01, uhr: `${Math.floor(5 * u + 1e-9)} s` }), alt); if (alt()) return;
+  SZ(da); sag(schluss);
 }
 kette($("a-ende"), [
-  { frage: "x ist die Anzahl der Kopien, y der Preis in Cent. Welche Gleichungen passen?", hilfen: ["Rechne alles in Cent: 4 € sind 400 Cent.", "Ohne Karte gibt es keinen Startbetrag: 10 Cent mal x.", "Mit Karte: 3 Cent mal x, dazu einmal 400 Cent."], antworten: [
-    ["ohne: y = 10x, mit: y = 3x + 4", false, "4 sind Euro, 3 sind Cent. Die 4 € musst du auch in Cent schreiben."], ["ohne: y = 10x, mit: y = 400x + 3", false, "Dann würde er für jede Kopie eine neue Karte kaufen."], ["ohne: y = 10x, mit: y = 3x + 400", true, "Jede Kopie kostet ohne Karte 10 Cent. Mit Karte sind es 3 Cent, dazu einmal 400 Cent."], ["ohne: y = 10x, mit: y = 3x", false, "Hier fehlt der Preis für die Karte."]] },
-  ein({ frage: "Setz gleich: 10x = 3x + 400. Wie groß ist x? Runde auf eine Stelle nach dem Komma, noch nicht auf ganze Kopien.", vor: "x ≈", wert: 57.1, tol: .06, auch: 58, ok: "Auf beiden Seiten 3x weg: 7x = 400. Also x = 400 : 7 ≈ 57,1.", fehler: [{ wert: 400 / 13, tol: .1, text: "Du hast 10x und 3x zusammengezählt. Zieh auf beiden Seiten 3x ab." }, { wert: 40, text: "Bei 40 Kopien kosten die Kopien ohne Karte so viel wie die Karte allein. Mit Karte kommen aber noch 3 Cent pro Kopie dazu." }, { wert: 400, text: "7x = 400 stimmt. Teile noch durch 7." }, { wert: 57, tol: .03, text: "Fast. Runde auf eine Stelle nach dem Komma." }, { wert: 400 / 3, tol: .1, text: "Zieh zuerst auf beiden Seiten 3x ab. Dann steht links 7x." }], sonst: "Zieh auf beiden Seiten 3x ab. Teile dann.", hilfen: ["Auf beiden Seiten 3x weg: 7x = 400.", "400 : 7 = 57,14…, gerundet 57,1."] }),
-  ein({ frage: "Bei welcher Kopienzahl insgesamt lohnt sich die Karte zum ersten Mal?", einheit: "Kopien", wert: 58, ok: "57 Kopien: mit Karte 5,71 €, ohne 5,70 €. 58 Kopien: mit Karte 5,74 €, ohne 5,80 €.", fehler: [{ wert: 57, text: "57 liegt noch vor 57,1. Mit Karte: 57 · 3 + 400 = 571 Cent. Ohne: 570 Cent." }, { wert: 57.1, tol: .06, text: "Es gibt nur ganze Kopien. Welche ganze Zahl kommt danach?" }, { wert: 18, text: "18 Kopien fehlen ihm noch. Gefragt ist, wie viele es insgesamt sind." }, { wert: 59, text: "Bei 59 ist die Karte günstiger. Aber gilt das vorher auch schon?" }], sonst: "Welche ganze Zahl kommt gleich nach 57,1?", hilfen: ["Vor 57,1 ist die Karte noch teurer, danach günstiger.", "Die erste ganze Zahl nach 57,1 ist 58."], dann: lohntSich })]);
+  { frage: "x sind die Sekunden, y sind die Meter vom Start. Welche Gleichungen passen?", hilfen: ["Der Professor startet bei 0 m. Es kommen 5 m in jeder Sekunde dazu.", "Die Ente startet bei 20 m. Es kommt 1 m in jeder Sekunde dazu."], antworten: [
+    ["Professor: y = 5x, Ente: y = 20x + 1", false, "Dann würde die Ente bei 1 m starten und 20 m in jeder Sekunde schaffen."], ["Professor: y = 5x, Ente: y = x + 20", true, "Der Professor startet bei 0 m, die Ente bei 20 m."], ["Professor: y = 5x + 20, Ente: y = x", false, "Die 20 m Vorsprung hat die Ente, nicht der Professor."], ["Professor: y = 5x, Ente: y = x", false, "Hier fehlt der Vorsprung der Ente."]] },
+  ein({ frage: "Setz gleich: 5x = x + 20. Wie groß ist x?", vor: "x =", einheit: "Sekunden", wert: 5, ok: "Auf beiden Seiten x weg: 4x = 20. Also x = 5.", fehler: [{ wert: 4, text: "x ist dasselbe wie 1x. Zieh auf beiden Seiten 1x ab: 5x − x = 4x." }, { wert: 20 / 6, tol: .04, text: "Du hast 5x und x zusammengezählt. Zieh auf beiden Seiten x ab." }, { wert: 20, text: "4x = 20 stimmt. Teile noch durch 4." }, { wert: 25, text: "25 sind die Meter. Gefragt sind die Sekunden." }], sonst: "Zieh auf beiden Seiten x ab. Teile dann.", hilfen: ["Auf beiden Seiten x weg: 4x = 20.", "Beide Seiten durch 4: x = 5."] }),
+  ein({ frage: "Bei wie viel Metern sind beide nach 5 Sekunden?", vor: "y =", einheit: "m", wert: 25, ok: "Professor: 5 · 5 = 25. Ente: 5 + 20 = 25 ✓.", fehler: [{ wert: 5, text: "5 sind die Sekunden. Gefragt sind die Meter." }, { wert: 20, text: "Bei 20 m startet die Ente. In 5 Sekunden geht sie noch weiter." }, { wert: 10, text: "5x heißt 5 mal x, nicht 5 plus x." }], sonst: "Setz 5 für x in eine der beiden Gleichungen ein.", hilfen: ["Nimm den Professor: y = 5 · 5."] }),
+  { frage: "Der Teich beginnt bei 30 m. Holt er die Ente vorher ein?", hilfen: ["Vergleich die 25 m mit den 30 m."], dann: eingeholt, antworten: [
+    ["Ja, 5 m vor dem Teich", true, "Bei 25 m sind beide zur gleichen Zeit. Bis zum Teich fehlen der Ente noch 5 m."], ["Ja, genau am Rand vom Teich", false, "Der Teich beginnt bei 30 m. Wo treffen sie sich?"], ["Nein, sie schwimmt schon", false, "Dafür müsste die Ente bei 30 m sein. Wo ist sie nach 5 Sekunden?"]] }]);
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
-nachAntwort("a-film", { satz: "„Noch nicht gelohnt. Aber Schmierpapier habe ich jetzt genug.“" });
+nachAntwort("a-film", { satz: "„18 Meter? Da habe ich doch noch gegrüßt!“" });
 nachHilfe("a-einholen", { seite: "links" });
 nachAntwort("a-erwisch", { gesicht: "verlegen" });
 starten();

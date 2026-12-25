@@ -226,10 +226,10 @@ function paare(liste, aus, Z, knopf, nach = () => {}) {
 
 /* ---------- Der Strand von oben ----------
    Das Seil ist 24 m lang. L: Länge nach rechts, B: Breite, M: Punkte je Meter, X: linker Rand, My: Mitte.
-   prof: [x, y der Füße, Haltung, Größe, Drehung], tuch: [Mitte x, y, liegt quer], krabbe: [x, y], see: y der Wasserlinie, flut: y, bis wohin das Wasser über alles läuft.
+   prof: [x, y der Füße, Haltung, Größe, Drehung], tuch: [Mitte x, y, liegt quer], flamingo: [Mitte x, y], drei Meter breit, see: y der Wasserlinie, flut: y, bis wohin das Wasser über alles läuft.
    drei: Die untere Seite liegt am Wasser und hat kein Seil. gitter: Quadratmeter einzeichnen, vorher: [L, B] gestrichelt */
 const SAND = "#f3e2b8", MEER = "#8cc8ea";
-function strand(svg, { L, B, M = 50, X = 80, My = 215, b = 760, hoehe = 400, prof = null, tuch = null, krabbe = null, see = 0, flut = 0, drei = false, gitter = false, vorher = null, lang = "", breitT = "", links = "", unten = false, abst = 24, innen = "", inX = .5, ente = false, welle = 0 }) {
+function strand(svg, { L, B, M = 50, X = 80, My = 215, b = 760, hoehe = 400, prof = null, tuch = null, flamingo = null, see = 0, flut = 0, drei = false, gitter = false, vorher = null, lang = "", breitT = "", links = "", unten = false, abst = 24, innen = "", inX = .5, ente = false, welle = 0 }) {
   const add = neuBild(svg, hoehe, b), w = L * M, h = B * M, y0 = My - h / 2, y1 = My + h / 2; svg.classList.add("hell");
   const wasser = (y, o) => { let d = `M-600 ${y}`; for (let x = -600; x < b + 600; x += 40) d += `q10 ${-7 - 3 * Math.sin(welle + x)} 20 0t20 0`; add(el("path", { d: d + `V${hoehe + 10}H-600Z`, fill: MEER, stroke: "#fff", "stroke-width": 4, "fill-opacity": o })); };
   svg.style.overflow = "visible"; svg.parentNode.style.overflow = "hidden"; add(kasten(-600, 0, b + 1200, hoehe, { fill: SAND })); for (let i = 0; i < 46; i++) add(el("circle", { cx: (i * 167) % b, cy: (i * 97 + 31) % hoehe, r: 2.2, fill: "#d9bf86" }));
@@ -239,48 +239,29 @@ function strand(svg, { L, B, M = 50, X = 80, My = 215, b = 760, hoehe = 400, pro
   if (gitter) { const g = { stroke: FF, "stroke-width": 1.5, opacity: .55 }; for (let i = 1; i < L - .01; i++) add(linie([X + i * M, y0], [X + i * M, y1], g)); for (let j = 1; j < B - .01; j++) add(linie([X, y0 + j * M], [X + w, y0 + j * M], g)); }
   for (const [f, s, d] of [["#6b4a1c", 9, ""], ["#e0b45a", 5, "9 5"]]) add(el("path", { d: `M${X} ${y1}V${y0}H${X + w}V${y1}${drei ? "" : "Z"}`, fill: "none", stroke: f, "stroke-width": s, "stroke-linejoin": "round", ...(d ? { "stroke-dasharray": d } : {}) }));
   for (const x of [X, X + w]) for (const y of [y0, y1]) add(el("circle", { cx: x, cy: y, r: 7, fill: "#8a5a26", stroke: "#4c3010", "stroke-width": 2 }));
+  if (flamingo) { // aufblasbar, rund, von oben. Der Hals liegt nach links hinten
+    const g = add(el("g", { transform: `translate(${flamingo[0]} ${flamingo[1]}) scale(${M / 50})`, "stroke-linecap": "round", "stroke-linejoin": "round" })), hals = "M-50 -28C-78 -48 -40 -74 -62 -98";
+    g.innerHTML = `<ellipse cx="72" cy="6" rx="17" ry="11" fill="#e8397f" stroke="#8f1d4e" stroke-width="2.5"/><path d="M-75 0a75 75 0 1 0 150 0a75 75 0 1 0-150 0M-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0" fill="#f88bb8" fill-rule="evenodd" stroke="#8f1d4e" stroke-width="2.5"/><path d="M-8 60Q30 58 50 32" fill="none" stroke="#fff" stroke-width="5" opacity=".7"/><path d="${hals}" fill="none" stroke="#8f1d4e" stroke-width="27"/><path d="${hals}" fill="none" stroke="#f88bb8" stroke-width="22"/><path d="M-76 -106L-98 -98L-94 -84L-86 -88L-72 -92Z" fill="#fff" stroke="#24221f" stroke-width="2"/><path d="M-98 -98L-94 -84L-88 -92Z" fill="#24221f"/><circle cx="-64" cy="-102" r="15" fill="#f88bb8" stroke="#8f1d4e" stroke-width="2.5"/><circle cx="-68" cy="-105" r="4.5" fill="#fff"/><circle cx="-69" cy="-105" r="2.4" fill="#24221f"/>`; }
   if (!document.body.classList.contains("ohne-prof")) {
     if (tuch) { const [tx, ty, q, s = .6] = tuch, k = s / .6, tb = (q ? 56 : 112) * k, th = (q ? 112 : 56) * k; add(kasten(tx - tb / 2, ty - th / 2, tb, th, { rx: 4, fill: "#d9534a", stroke: "#8f2d26", "stroke-width": 2 })); for (let i = 1; i < 6; i += 2) add(q ? kasten(tx - tb / 2 + 2, ty - th / 2 + i * th / 7, tb - 4, th / 7, { fill: "#fff" }) : kasten(tx - tb / 2 + i * tb / 7, ty - th / 2 + 2, tb / 7, th - 4, { fill: "#fff" })); }
     if (prof) { const [px, py, haltung, s = .6, dreh = 0] = prof, g = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${px} ${py}) rotate(${dreh}) scale(${s})` })); g.innerHTML = profBild(haltung); socken(g); if (ente) g.querySelector(".ente")?.setAttribute("opacity", 1); }
   }
-  if (krabbe) { const g = add(el("g", { transform: `translate(${krabbe[0]} ${krabbe[1]})`, stroke: "#7d1f12", "stroke-width": 2.5, "stroke-linecap": "round" })); g.innerHTML = `<path d="M-10 6l-9 8M-4 9l-5 9M10 6l9 8M4 9l5 9M-13-4l-9-8M13-4l9-8" fill="none"/><circle cx="-24" cy="-14" r="6" fill="#e2563c"/><circle cx="24" cy="-14" r="6" fill="#e2563c"/><ellipse rx="16" ry="11" fill="#e2563c"/><path d="M-5-10v-7M5-10v-7" fill="none"/><circle cx="-5" cy="-18" r="2.5" fill="#fff"/><circle cx="5" cy="-18" r="2.5" fill="#fff"/>`; }
   if (flut) wasser(flut, .82);
   if (lang) mass(add, [X, unten ? y1 + abst : y0 - abst], [X + w, unten ? y1 + abst : y0 - abst], lang, unten ? {} : { ueber: 28 });
   if (breitT) mass(add, [X + w + 22, y0], [X + w + 22, y1], breitT, { rechts: true }); if (links) mass(add, [X - 22, y0], [X - 22, y1], links);
   if (innen) add(gr(schrift([X + w * inX, My], innen, farbig(innen, FF)), istFrage(innen) ? 50 : 38));
   return add;
 }
-const LIEGT = ["steht", { gesicht: "freundlich", arm: [28, 34], arm2: [-28, -34] }], QUER = { x: 280, y: 263 };
-const FILM = { L: 8, B: 4, prof: [QUER.x, QUER.y, LIEGT], tuch: [QUER.x, 215, true] };
-/* Denkblase: zwei Plätze aus demselben Seil. Wo ist mehr Platz? */
-const NB_M = "\u00a0m", SEIL_BLASE = { x: 112, y: -226, b: 580, h: 250, kopf: [324, 168] }, SEIL_ENDE = { ...SEIL_BLASE, kopf: [268, 168] };
-const mehrPlatz = g => {
-  for (const [x, y, b, h] of [[186, -122, 136, 68], [440, -100, 187, 17]]) { g.append(kasten(x, y, b, h, { fill: "#d3e2c4", stroke: "#6b4a1c", "stroke-width": 9 }), kasten(x, y, b, h, { fill: "none", stroke: "#e0b45a", "stroke-width": 5, "stroke-dasharray": "9 5" })); denkText(g, x + b / 2, -154, "24" + NB_M, 44, "#6b4a1c"); }
-  denkText(g, 384, -88, "?", 100, DENKFRAGE); };
-const laengerIstMehr = g => denkText(g, 402, -96, "11" + NB_M + " > 8" + NB_M, 80, "#b84a00"); // sein Denkfehler: schaut nur auf die Länge
-async function szeneSeil(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; };
-  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Ein Strand von oben. Professor Daumen liegt auf seinem Handtuch in einem Rechteck aus Seil, 8 Meter lang und 4 Meter breit. In seiner Denkblase sind zwei Rechtecke, beide aus 24 Meter Seil, dazwischen ein Fragezeichen: Wo ist mehr Platz? Dann denkt er: 11 Meter sind mehr als 8 Meter. Er zieht das Seil auf 11 Meter Länge. Jetzt ist es nur noch 1 Meter breit. Kopf und Füße liegen draußen, und eine Krabbe sitzt an seinen Füßen. In der Denkblase steht wieder die Frage."></svg>';
-  const svg = ziel.firstChild, letzt = "„Kopf und Füße liegen jetzt draußen.“", schmal = { L: 11, B: 1, lang: "11 m", abst: 48, breitT: "1 m", tuch: FILM.tuch }, K = [QUER.x + 44, 286], ende = { ...schmal, prof: [QUER.x, QUER.y, ["steht", { gesicht: "erschrocken", arm: [28, 34], arm2: [-28, -34] }]], krabbe: K };
-  const bild = o => { strand(svg, o); denkRaum(svg, 234, SAND); }, frage = () => denkBlase(svg, SEIL_ENDE, mehrPlatz);
-  if (ruhig) { bild(ende); frage(); sag(letzt); return fertig(); }
-  bild({ ...FILM, lang: "8 m", breitT: "4 m" }); await warte(700); if (alt()) return;
-  await denkAblauf(svg, alt, SEIL_BLASE, mehrPlatz, laengerIstMehr); if (alt()) return;
-  sag("„Ich will mehr Platz. Also ziehe ich ihn länger.“");
-  await zeitSpanne(700, alt, u => bild({ ...FILM, prof: [QUER.x + 230 * u, QUER.y, ["steht", { schritt: u * 3 * Math.PI, gesicht: "freundlich" }], .6] })); if (alt()) return;
-  await zeitSpanne(1500, alt, u => { const v = weich(u, 0, 1), L = 8 + 3 * v; bild({ L, B: 12 - L, tuch: FILM.tuch, prof: [80 + L * 50 + 30, QUER.y, ["steht", { schritt: -u * 6 * Math.PI, gesicht: "stolz", arm: [78, 88], arm2: [58, 84] }]] }); }); if (alt()) return;
-  bild({ ...schmal, breitT: "", prof: [660, QUER.y, "stolz"] }); sag("„11 m! So lang ist hier kein anderer Platz.“"); await warte(900); if (alt()) return;
-  await zeitSpanne(900, alt, u => bild({ ...schmal, prof: [660 - 380 * u, QUER.y, ["steht", { schritt: u * 6 * Math.PI, gesicht: "freundlich" }]] })); if (alt()) return;
-  const liegt = { ...schmal, prof: [QUER.x, QUER.y, LIEGT] }; await zeitSpanne(1100, alt, u => bild({ ...liegt, krabbe: [90 + (K[0] - 90) * u, 360 - 74 * u + 4 * Math.sin(u * 30)] })); if (alt()) return;
-  bild(ende); sag(letzt); await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
-}
+const LIEGT = ["steht", { gesicht: "freundlich", arm: [28, 34], arm2: [-28, -34] }];
 
 /* ---------- 1 Das Seil ---------- */
-{ const svg = $("b-seil-1"), LOS = "Rechne Länge mal Breite.", P1 = { L: 8, B: 4, prof: [170, 263, LIEGT], tuch: [170, 215, true] }, P2 = { ...P1, L: 11, B: 1 };
-beimZeigen["seil-1"] = einmal(filmBuehne($("seil-1"), szeneSeil));
+{ const svg = $("b-seil-1"), LOS = "Rechne Länge mal Breite.", P1 = { L: 8, B: 4, prof: [420, 298, "steht"], flamingo: [165, 215] }, P2 = { ...P1, L: 11, B: 1, prof: [560, 226, "erschrickt"] };
+/* Einstiegsfilm „Der Flamingo passt nicht“. Drehbuch: entwurf/drehbuecher/extremwerte.md, Szene: entwurf/3d. Lässt er sich nicht abspielen, zeigt szeneFilm das Schlussbild. */
+const FILMTEXT = "Ein Strand, schräg von oben. Ein Rechteck aus Seil liegt im Sand, 8 Meter lang und 4 Meter breit. Das Seil ist 24 Meter lang. Darin liegt ein großer runder Flamingo zum Aufblasen, daneben steht Professor Daumen. Er denkt an ein Rechteck mit Fragezeichen: Wie bekommt sein Flamingo am meisten Platz? Dann denkt er an einen Platz, 11 Meter lang und 4 Meter breit. Er zieht am rechten Ende. Der Platz wird 11 Meter lang, aber nur 1 Meter breit. Er ist stolz. Hinter ihm hängt der Flamingo vorn und hinten heraus. Zwei Kinder setzen sich auf die Teile, die draußen liegen. Er dreht sich um und erschrickt. Der Professor fasst sich an den Kopf. Neben 11 Meter und 4 Meter steht ein rotes Kreuz: Dafür reicht das Seil nicht. Am Ende denkt er an den langen schmalen Platz mit rotem Kreuz und ein Fragezeichen. Bei welcher Länge hat der Flamingo am meisten Platz?";
+beimZeigen["seil-1"] = einmal(filmBuehne($("seil-1"), szeneFilm("extremwerte-1", FILMTEXT)));
 folge($("a-seil-1"), [
   { frage: "Erst war der Platz 8 m lang und 4 m breit. Wie groß war er?", einheit: "m²", wert: 32, ok: "8 · 4 = 32 m².", fehler: [{ wert: 24, text: "24 m ist das Seil, also der Rand. Gesucht ist die Fläche: Länge mal Breite." }, { wert: 12, text: "Du hast zusammengezählt. Fläche ist Länge mal Breite." }], sonst: LOS, hilfen: ["Fläche ist Länge mal Breite.", "8 · 4 = 32."] },
-  { frage: "Jetzt ist er 11 m lang und 1 m breit. Wie groß ist er jetzt?", einheit: "m²", wert: 11, ok: "11 · 1 = 11 m². Das ist viel weniger als vorher. Der längste Platz ist also nicht der größte.", fehler: [{ wert: 24, text: "24 m ist das Seil, also der Rand. Gesucht ist die Fläche: Länge mal Breite." }, { wert: 12, text: "Du hast zusammengezählt. Fläche ist Länge mal Breite." }, { wert: 44, text: "Der Platz ist auch schmaler geworden: nur noch 1 m breit." }], sonst: LOS, hilfen: ["Fläche ist Länge mal Breite.", "11 · 1 = 11."] }],
+  { frage: "Dann war er 11 m lang und 1 m breit. Wie groß war er da?", einheit: "m²", wert: 11, ok: "11 · 1 = 11 m². Das ist viel weniger als vorher. Der längste Platz ist also nicht der größte.", fehler: [{ wert: 24, text: "24 m ist das Seil, also der Rand. Gesucht ist die Fläche: Länge mal Breite." }, { wert: 12, text: "Du hast zusammengezählt. Fläche ist Länge mal Breite." }, { wert: 44, text: "Der Platz ist auch schmaler geworden: nur noch 1 m breit." }], sonst: LOS, hilfen: ["Fläche ist Länge mal Breite.", "11 · 1 = 11."] }],
   { zeig: i => i === 0 ? strand(svg, { ...P1, lang: "8 m", breitT: "4 m", innen: "?", inX: .65 }) : i === 1 ? strand(svg, { ...P2, lang: "11 m", abst: 48, breitT: "1 m", innen: "?", inX: .65 }) : spiel(svg, 3000, t => { const v = weich(t, 700, 1500), L = 8 + 3 * v; strand(svg, { L, B: 12 - L, gitter: true, vorher: [8, 4], lang: v === 1 ? "" : v ? "" : "8 m", innen: v === 1 ? "11 m²" : v ? "" : "32 m²" }); }) }); }
 { const svg = $("b-regler"), GR = x => { const M = 33, B = 12 - x, mitte = [150 + x * M / 2, 400 - B * M / 2], q = x < 3; return strand(svg, { L: x, B, M, X: 150, My: mitte[1], b: 720, hoehe: 482, lang: x + " m", unten: true, links: B + " m", tuch: [mitte[0], mitte[1], q, .4], prof: q ? [mitte[0], mitte[1] + 32, x < 3 ? ["steht", { gesicht: "verlegen", arm: [8, 4], arm2: [-8, -4] }] : LIEGT, .4] : [mitte[0] + 32, mitte[1], ["steht", { gesicht: B < 2 ? "erschrocken" : "freundlich", arm: [28, 34], arm2: [-28, -34] }], .4, -90] }); };
 const r = regler($("r-regler"), { min: 1, max: 11, wert: 8, svg, zeile: x => [["Länge", "x =", x + " m"], ["Breite", "", 12 - x + " m"], ["Fläche", `${x} · ${12 - x} =`, x * (12 - x) + " m²"]], zeichne: GR });
@@ -476,7 +457,7 @@ const ARTEN = {
       { frage: `Wie groß ist y dann?`, minus: true, wert: e, ok: `Der ${gro ? "größte" : "kleinste"} Wert ist ${e}, bei x = ${zahl(d)}.`, fehler: sauber([zweite(d, "von y"), { wert: a * d * d + e, text: `Das ist y bei x = 0. Setz x = ${zahl(d)} ein, dann ist die Klammer 0.` }], e), sonst: "Die Klammer ist 0. Was bleibt stehen?", hilfen: [`Die Klammer ist 0. Es bleibt ${e}.`] }] };
   },
   seil() { // rückwärts: vom größten Rechteck zum Seil
-    let s; do s = zw(5, 12); while (s === 6); const A = s * s;
+    let s; do s = zw(5, 12); while (s === 6 || s === 8); const A = s * s;
     return { was: `Aus einem Seil legt der Professor Rechtecke. Das größte davon ist ${A} m² groß. Es ist ein Quadrat.`, zeig: i => { const add = neuBild(SU, 330), q = 220; add(kasten(250, 30, q, q, { fill: FF, "fill-opacity": .16, stroke: FD, "stroke-width": 8 })); add(gr(schrift([360, 140], `${A} m²`, "t-gross"), 40)); add(gr(schrift([360, 294], i ? `4 · ${s} m = ${4 * s} m` : "Seil ringsum: ?", i ? "t-klein" : "t-z"), 38)); }, schritte: [
       { frage: "Wie lang ist das Seil?", einheit: "m", wert: 4 * s, ok: `Eine Seite ist ${s} m lang, denn ${s} · ${s} = ${A}. Das Seil liegt an vier Seiten: 4 · ${s} = ${4 * s} m.`, fehler: sauber([{ wert: s, text: `${s} m ist eine Seite. Das Seil geht um alle vier.` }, { wert: 2 * s, text: "Das sind nur zwei Seiten. Das Seil geht um alle vier." }, { wert: A, text: `${A} m² ist die Fläche. Gesucht ist die Länge vom Seil.` }, { wert: A / 4, text: "Teile die Fläche nicht durch 4. Such zuerst die Seite: Welche Zahl mal sich selbst ergibt die Fläche?" }, { wert: A / 2, text: "Halbier die Fläche nicht. Welche Zahl mal sich selbst ergibt sie?" }], 4 * s), sonst: `Welche Zahl mal sich selbst ist ${A}? Das ist eine Seite.`, hilfen: [`${s} · ${s} = ${A}. Eine Seite ist also ${s} m lang.`, `Vier Seiten: 4 · ${s} = ${4 * s}.`] }] };
   },
@@ -488,13 +469,13 @@ const ARTEN = {
       { frage: "Wie groß ist die größte Fläche?", einheit: "cm²", wert: s * s, ok: `${s} · ${s} = ${s * s}. Das größte Rechteck ist ein Quadrat.`, fehler: sauber([zweite(s, "der Fläche"), { wert: h * s, text: `Die andere Seite ist ${h} − ${s} lang.` }, { wert: 2 * s, text: "Fläche ist Seite mal Seite, nicht plus." }], s * s), sonst: `Setz x = ${s} ein.`, hilfen: [`Die andere Seite: ${h} − ${s} = ${s}.`, `${s} · ${s} = ${s * s}.`] }] };
   },
   ergaenzen() {
-    let a, b; do { a = zw(1, 9); b = a + 2 * zw(1, 6); } while ((a === 3 && b === 13) || (a === 2 && b === 8)); const m = b - a, d = m / 2, c = a * b, e = c + d * d, T = `−x² + ${m}x + ${c}`, Z = [`A(x) = ${T}`];
+    let a, b; do { a = zw(1, 9); b = a + 2 * zw(2, 6); } while ((a === 3 && b === 13) || (a === 2 && b === 8)); const m = b - a, d = m / 2, c = a * b, e = c + d * d, T = `−x² + ${m}x + ${c}`, Z = [`A(x) = ${T}`];
     return { was: `Ein Rechteck hat die Fläche A(x) = ${T} (in cm²).`, zeig: i => i === 0 ? leiter(SU, [...Z, `= −(x − {?})² + …`], { hoch: 3 }) : leiter(SU, [...Z, `= −[(x − ${d})² − ${d * d}] + ${c}`, `= −(x − ${d})² + ${i === 1 ? "{?}" : e}`], { hoch: 3 }), schritte: [
       { frage: "Für welches x ist die Fläche am größten?", minus: true, wert: d, ok: `−(x² − ${m}x) + ${c}, die Hälfte von ${m} ist ${d}: In der Klammer steht x − ${d}.`, fehler: sauber([{ wert: -d, text: `Beim Ausklammern vom Minus wird aus +${m}x ein −${m}x. In der Klammer steht dann x − ${d}.` }, { wert: m, text: `Nimm von ${m} noch die Hälfte.` }, { wert: d * d, text: `${d * d} ist die ergänzte Zahl. Gesucht ist das x.` }, { wert: e, text: `${e} ist die Fläche. Gesucht ist das x.` }], d), sonst: `Klammere zuerst das Minus aus: −(x² − ${m}x) + ${c}.`, hilfen: [`Minus ausklammern: −(x² − ${m}x) + ${c}.`, `Die Hälfte von ${m} ist ${d}. Also (x − ${d})² und x = ${d}.`] },
       { frage: "Wie groß ist die größte Fläche?", einheit: "cm²", wert: e, ok: `${d * d} + ${c} = ${e}, bei x = ${d}.`, fehler: sauber([zweite(d, "der Fläche"), { wert: c - d * d, text: `Vor der eckigen Klammer steht ein Minus: −(−${d * d}) ist +${d * d}.` }, { wert: c, text: "Aus der eckigen Klammer kommt noch etwas dazu." }, { wert: d * d, text: `Die ${c} kommt noch dazu.` }], e), sonst: `Rechne −(−${d * d}) + ${c}.`, hilfen: [`−(−${d * d}) ist +${d * d}.`, `${d * d} + ${c} = ${e}.`] }] };
   },
   mitte() {
-    let a, b; do { a = zw(1, 7); b = a + 2 * zw(1, 5); } while (a === 2 && b === 8 || a === 3 && b === 13); const d = (b - a) / 2, e = (a + d) * (b - d), R = { a, b, x: Math.max(1, d * .6), xm: d };
+    let a, b; do { a = zw(1, 7); b = a + 2 * zw(1, 5); } while (a === 2 && b === 8 || a === 3 && b === 13 || a + b === 4); const d = (b - a) / 2, e = (a + d) * (b - d), R = { a, b, x: Math.max(1, d * .6), xm: d };
     return { was: `Ein Rechteck ist ${a} cm lang und ${b} cm hoch. Es wird um x cm länger und um x cm niedriger: A(x) = (${a} + x) · (${b} − x).`, zeig: i => i < 4 ? rechteck(SU, { ...R, t: { lang: `${a} + x`, hoch: `${b} − x`, innen: i === 3 ? "?" : "A(x)" } }) : rechteck(SU, { ...R, x: d, t: { lang: `${a + d} cm`, hoch: `${b - d} cm`, innen: `${e} cm²` } }), schritte: [
       { frage: `Für welches x ist die zweite Klammer ${b} − x gleich 0?`, wert: b, ok: `${b} − ${b} = 0.`, fehler: [{ wert: -b, text: `${b} − (−${b}) ist nicht 0.` }], sonst: `${b} minus wie viel ist 0?`, hilfen: [`${b} − ${b} = 0.`] },
       { frage: `Für welches x ist die erste Klammer ${a} + x gleich 0?`, minus: true, wert: -a, ok: `${a} + (−${a}) = 0.`, fehler: [{ wert: a, text: `${a} + ${a} = ${2 * a}. Es soll 0 herauskommen.` }], sonst: `${a} plus wie viel ist 0? Die Zahl ist negativ.`, hilfen: [`${a} + (−${a}) = 0. Also x = −${a}.`] },
@@ -573,7 +554,7 @@ async function szeneFlut() {
 }
 beimZeigen.ende = szeneFlut;
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
-nachAntwort("a-regler", { gesicht: "verlegen", satz: "„6 m. Ich habe in die falsche Richtung gezogen.“" });
+nachAntwort("a-regler", { gesicht: "verlegen", satz: "„6 m. Meiner war erst zu lang und dann zu kurz.“" });
 nachHilfe("a-selbst-2", { seite: "links" });
 nachAntwort("zeilen-text", { gesicht: "verlegen", satz: "„23 cm² als Größtes. Dabei waren es am Anfang schon 48.“" });
 starten();

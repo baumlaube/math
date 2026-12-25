@@ -49,7 +49,7 @@ const eck = (ps, a) => el("polygon", { points: punkte(ps), "stroke-linejoin": "r
 function steht(id, f) { const svg = $(id), r = svg.closest(".rahmen"); laeufe.set(svg, (laeufe.get(svg) || 0) + 1); r.classList.remove("klebt"); r.querySelector(".ecke")?.remove(); f(svg, 1e9); }
 const laeuft = (id, ms, f, links = 93) => bewegung($(id), ms, t => f($(id), t), links);
 /* Kasten räumlich. x, y = Ecke vorne links unten, b = Breite und Tiefe, h = Höhe. n, nh: so viele kleine Würfel in der Breite und in der Höhe. farbe: vorne, rechts, oben */
-const TIEF = [.42, .3], ORANGE = [WERT, WERT, WERT], SCHOKO = ["#7b4526", "#5f331b", "#96592f"];
+const TIEF = [.42, .3], ORANGE = [WERT, WERT, WERT], WASSER = ["#4fb3e6", "#3a9acb", "#8fd3f3"], RAND = "#1d5f86";
 function kubus(add, x, y, b, { h = b, n = 1, nh = n, farbe = ORANGE, deck = [.22, .38, .12], rand = TXT, dick = 3.5, op = 1 } = {}) {
   const g = add(el("g", { opacity: op })), dx = b * TIEF[0], dy = b * TIEF[1], P = (u, v, w) => [x + u * b + w * dx, y - v * h - w * dy];
   [[P(0, 0, 0), P(1, 0, 0), P(1, 1, 0), P(0, 1, 0)], [P(1, 0, 0), P(1, 0, 1), P(1, 1, 1), P(1, 1, 0)], [P(0, 1, 0), P(1, 1, 0), P(1, 1, 1), P(0, 1, 1)]].forEach((f, i) => { if (deck[i] < 1) g.append(eck(f, { fill: PAP })); g.append(eck(f, { fill: farbe[i], "fill-opacity": deck[i], stroke: rand, "stroke-width": dick })); });
@@ -58,18 +58,20 @@ function kubus(add, x, y, b, { h = b, n = 1, nh = n, farbe = ORANGE, deck = [.22
   for (let i = 1; i < nh; i++) { const v = i / nh; L(P(0, v, 0), P(1, v, 0)); L(P(1, v, 0), P(1, v, 1)); }
   return g;
 }
-/* Offene Form aus Glas, darin steht Schokolade bis zur Höhe voll (0 bis 1) */
-function form(add, x, y, b, voll) {
+/* Offenes Becken aus Glas, darin steht Wasser bis zur Höhe voll (0 bis 1) */
+function becken(add, x, y, b, voll) {
   const dx = b * TIEF[0], dy = b * TIEF[1], h = { stroke: LEISE, "stroke-width": 2.5, "stroke-dasharray": "8 7" }, v = { stroke: TXT, "stroke-width": 4 };
   add(eck([[x, y], [x + b, y], [x + b + dx, y - dy], [x + b + dx, y - dy - b], [x + dx, y - dy - b], [x, y - b]], { fill: "#9cc9e6", "fill-opacity": .22 }));
   add(linie([x, y], [x + dx, y - dy], h)); add(linie([x + dx, y - dy], [x + b + dx, y - dy], h)); add(linie([x + dx, y - dy], [x + dx, y - dy - b], h));
-  if (voll > 0) kubus(add, x, y, b, { h: b * voll, farbe: SCHOKO, deck: [1, 1, 1], rand: "#3f2010", dick: 2 });
+  if (voll > 0) kubus(add, x, y, b, { h: b * voll, farbe: WASSER, deck: [1, 1, 1], rand: RAND, dick: 2 });
   add(eck([[x, y - b], [x + b, y - b], [x + b + dx, y - b - dy], [x + dx, y - b - dy]], { fill: "none", ...v })); for (const [p, q] of [[[x, y], [x, y - b]], [[x + b, y], [x + b, y - b]], [[x + b + dx, y - dy], [x + b + dx, y - dy - b]], [[x, y], [x + b, y]], [[x + b, y], [x + b + dx, y - dy]]]) add(linie(p, q, v));
 }
-/* Kanne mit Schokolade. x, y = Mitte vom Boden, dreh in Grad um die Mitte, voll 0 bis 1 */
-function kanne(add, x, y, { voll = 1, dreh = 0 } = {}) {
-  const g = add(el("g", { transform: `translate(${x} ${y}) rotate(${dreh} 0 -45)`, "stroke-linejoin": "round", "stroke-linecap": "round" })), s = { stroke: "#3b2c21", "stroke-width": 3.5 };
-  g.append(el("path", { d: "M-30 -70C-70 -76 -70 -18 -34 -24", fill: "none", stroke: "#8a7768", "stroke-width": 9 }), el("path", { d: "M-32 -88L-38 -6Q0 8 38 -6L32 -84L46 -94Z", fill: "#f3f1ec", ...s }), el("path", { d: "M-32 -88Q0 -74 46 -94Q0 -104 -32 -88Z", fill: voll > .02 ? "#7b4526" : "#cfc9bd", ...s }));
+/* Tankwagen, 170 breit. x = links, y = Boden, voll 0 bis 1, gr = Größe */
+function wagen(add, x, y, { voll = 1, gr = 1 } = {}) {
+  const g = add(el("g", { transform: `translate(${x} ${y}) scale(${gr})`, "stroke-linejoin": "round", "stroke-linecap": "round" })), r = (x, y, width, height, rx, fill, a) => g.append(el("rect", { x, y, width, height, rx, fill, ...a })), s = { stroke: "#2b3f4a", "stroke-width": 3.5 };
+  r(4, -26, 160, 10, 3, "#59656c"); r(120, -76, 46, 56, 8, "#e8842c", s); r(134, -68, 26, 22, 4, "#d9eef6", { stroke: "#2b3f4a", "stroke-width": 2.5 });
+  r(4, -96, 112, 70, 14, "#eef7fa"); const h = 70 * voll; if (h > 1) g.append(el("path", { d: `M4 ${-26 - h}H116V-40Q116 -26 102 -26H18Q4 -26 4 -40Z`, fill: WASSER[0], ...(voll > .8 ? { d: "M18 -96H102Q116 -96 116 -82V-40Q116 -26 102 -26H18Q4 -26 4 -40V-82Q4 -96 18 -96Z" } : h < 14 ? { d: `M8 ${-26 - h}H112L102 -26H18Z` } : {}) })); r(4, -96, 112, 70, 14, "none", s);
+  for (const c of [26, 56, 142]) g.append(el("circle", { cx: c, cy: -13, r: 13, fill: "#2b3f4a" }), el("circle", { cx: c, cy: -13, r: 5, fill: "#c3ccd1" }));
   return g;
 }
 /* Maßlinie unter einer Kante mit Beschriftung */
@@ -161,59 +163,25 @@ const malkette = (b, n) => bis(n).map(() => b < 0 ? `(${z(b)})` : z(b)).join(" �
 /* Probe mit der eingetippten Zahl */
 const probe = (n, a) => e => Math.abs(e) > 1e4 ? "Das ist viel zu viel. Mach die Probe: Nimm deine Zahl so oft mal sich selbst, wie die Hochzahl sagt." : `Mach die Probe: ${malkette(rund(e, 3), n)} ${Number.isInteger(e) ? "=" : "≈"} ${z(rund(rund(e, 3) ** n, 3))}. Es sollen ${z(a)} sein.`;
 
-/* ---------- 1 Film: Aus 27 cm³ Schokolade soll ein Würfel werden. Geteilt durch 3 gibt eine viel zu breite Form, heraus kommt eine Tafel. Danach steht die leere Form neben der Tafel. Maßstab: 1 cm = 16. ---------- */
-const TISCH = 352, FX = 150, FR = 352, CM = 16, KRUG = [80, TISCH, 0];
+/* ---------- 1 Einstieg als 3D-Film. Drehbuch: entwurf/drehbuecher/hoehere-wurzeln.md, Szene: entwurf/3d. Lässt er sich nicht abspielen, zeigt szeneFilm das Schlussbild ---------- */
+const FILMTEXT = "Ein Tankwagen bringt 27 Kubikmeter Wasser. Professor Daumen trägt Badekappe und Taucherbrille und denkt an einen Würfel aus dem ganzen Wasser: Wie lang ist eine Kante? Er rechnet 27 geteilt durch 3 gleich 9 und nimmt ein Becken mit 9 Meter Kante. Das ganze Wasser läuft hinein und bedeckt nur den Boden. Er klettert mit dicken Backen hinunter, hält sich die Nase zu und steht nicht einmal bis zum Knie im Wasser. Die Ente neben ihm taucht. 9 Meter und der Rechenweg 27 geteilt durch 3 sind durchgestrichen. Offen bleibt, wie lang eine Kante sein muss.";
 function prof(add, x, y, g, h) { if (!profAn) return; const e = el("g", { transform: `translate(${x} ${y}) scale(${g})`, "stroke-linecap": "round", "stroke-linejoin": "round" }); e.innerHTML = profBild(h); add(e); }
-function raum(svg, haltung, py = 398) {
-  const add = leeren(svg, 440); svg.classList.add("kueche"); add(el("rect", { width: 720, height: 440, fill: "#e4eef0" })); for (const y of [70, 140, 210, 280]) add(linie([0, y], [720, y], { stroke: "#d2e0e3", "stroke-width": 3 })); for (const i of bis(10)) add(linie([36 + i * 72, 0], [36 + i * 72, 330], { stroke: "#d2e0e3", "stroke-width": 3 }));
-  prof(add, 626, py, 1.5, haltung); add(el("rect", { y: 316, width: 720, height: 124, fill: "#c08a55" })); add(el("rect", { y: 372, width: 720, height: 68, fill: "#a87443" })); add(linie([0, 372], [720, 372], { stroke: "#8f6035", "stroke-width": 4 })); return add;
+let beckenOk = false;
+/* Becken zum Einstellen. 1 m = 27. Was nicht hineinpasst, bleibt im Tankwagen. */
+function beckenbild(k) {
+  const svg = $("b-becken-1"), add = leeren(svg, 440), M = 27, v = Math.min(27, k ** 3); becken(add, 240, 372, k * M, v / k ** 3); mass(add, 240, 240 + k * M, 394, `${k} m`);
+  wagen(add, 14, 372, { voll: 1 - v / 27, gr: 1.15 }); add(schrift([18, 196], v < 27 ? "übrig:" : "Tank:", "", "start")); add(schrift([18, 236], v < 27 ? `${27 - v} m³` : "leer", v < 27 ? "t-klein" : "", "start")); sagt(svg, `Würfelbecken mit ${k} m Kante. ${v < 27 ? `Es ist voll, ${27 - v} m³ Wasser bleiben übrig.` : k === 3 ? "Es ist genau voll." : "Das Wasser füllt es nicht."}`);
 }
-function szene(svg, { haltung = "steht", frage = 0, irr = 0, formY = null, guss = 0, kan = KRUG, tafel = false, weg = 0 } = {}) {
-  const add = raum(svg, haltung), wolke = op => gedankenblase(add, { x: 104, y: 4, b: 430, h: 154, kopf: [578, 158], op });
-  if (frage > 0) { const g = wolke(frage), in_ = e => (g.append(e), e); kubus(in_, 212, 104, 62, { farbe: SCHOKO, deck: [1, 1, 1], rand: "#3f2010" }); in_(linie([212, 115], [274, 115], { stroke: "#1259a8", "stroke-width": 5 })); for (const x of [212, 274]) in_(linie([x, 107], [x, 123], { stroke: "#1259a8", "stroke-width": 5 })); px(in_(schrift([243, 139], "?", "t-gross")), 36); px(in_(schrift([412, 80], "27 cm³", "t-klein")), 40); }
-  if (irr > 0) { const g = wolke(irr); Z(e => (g.append(e), e), [319, 82], "27 : 3 = 9", 58); }
-  if (tafel) { kubus(add, FX, TISCH, 9 * CM, { h: 27 / 81 * CM, farbe: SCHOKO, deck: [1, 1, 1], rand: "#3f2010", dick: 2 }); }
-  if (tafel) { const w = weich(weg, .3, .4); form(add, FX + (FR - FX) * w, TISCH - 130 * (weich(weg, 0, .3) - weich(weg, .7, .3)), 9 * CM, 0); if (weg === 1) mass(add, FR, FR + 9 * CM, 384, "9 cm", 33); }
-  else if (formY !== null) form(add, FX, TISCH - formY, 9 * CM, guss * 27 / 729);
-  if (formY === 0 && (guss === 1 || !guss) && kan[1] > TISCH - 5) { const d = 9 * CM * TIEF[0]; mass(add, FX + d, FX + d + 9 * CM, 146, ""); px(add(schrift([FX + d + 72, 114], "9 cm breit", "t-gross")), 36); }
-  if (formY === 0 || tafel) { if (tafel) mass(add, FX, FX + 9 * CM, 384, "9 cm", 33); if (guss === 1) px(add(schrift([FX + 100, tafel ? 270 : 246], "27 cm³", "t-klein")), 36); }
-  const [kx, ky, kd] = kan; if (kd > 60 && guss < 1) add(el("path", { d: `M${kx + 62} ${ky - 22}Q${kx + 74} ${ky + 20} ${kx + 74} ${TISCH - 24}`, fill: "none", stroke: "#7b4526", "stroke-width": 9, "stroke-linecap": "round" }));
-  kanne(add, kx, ky, { voll: 1 - guss, dreh: kd }); if (guss === 0 && !tafel && !kd && ky > TISCH - 20) px(add(schrift([kx - 6, ky - 122], "27 cm³", "t-klein")), 36);
-}
-async function szeneSchoko(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf, spricht = t => { blase.textContent = t; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht am Tisch, neben ihm eine Kanne mit 27 Kubikzentimeter Schokolade. Er denkt an einen Würfel und fragt sich, wie lang die Kante ist. Dann denkt er: 27 geteilt durch 3 gleich 9. Er stellt eine Form mit 9 Zentimeter Kante auf und gießt die Schokolade hinein. Sie bedeckt nur den Boden. Heraus kommt eine dünne Tafel, 9 Zentimeter breit. Die leere Form steht daneben."></svg>';
-  const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); }), w = u => u * u * (3 - 2 * u);
-  const ENDE = { tafel: true, weg: 1, guss: 1, haltung: "verlegen", frage: 1 }, DENKT = ["steht", { arm: [40, 150] }], SATZ = "„Das ist eine Tafel. Ich wollte einen Würfel.“", OBEN = [182, 128, 78];
-  if (ruhig) { szene(svg, ENDE); spricht(SATZ); return fertig(); }
-  szene(svg); await warte(600); if (alt()) return;
-  await lauf(300, u => szene(svg, { haltung: DENKT, frage: u })); await warte(2800); if (alt()) return;
-  await lauf(250, u => szene(svg, { haltung: DENKT, frage: 1 - u })); await lauf(250, u => szene(svg, { haltung: DENKT, irr: u })); await warte(1900); if (alt()) return;
-  await lauf(200, u => szene(svg, { haltung: DENKT, irr: 1 - u })); await lauf(700, u => szene(svg, { formY: 360 * (1 - u * u) })); if (alt()) return;
-  szene(svg, { formY: 0, haltung: "stolz" }); await warte(1800); if (alt()) return;
-  const gibt = ["steht", { arm: [100, 96, 1.2] }]; await lauf(800, u => szene(svg, { formY: 0, haltung: gibt, kan: KRUG.map((v, i) => v + (OBEN[i] - v) * w(i === 2 ? Math.max(0, u * 2 - 1) : u)) })); if (alt()) return;
-  await lauf(1700, u => szene(svg, { formY: 0, haltung: gibt, kan: OBEN, guss: Math.max(u, .001) })); if (alt()) return;
-  await lauf(600, u => szene(svg, { formY: 0, haltung: "steht", guss: 1, kan: OBEN.map((v, i) => v + (KRUG[i] - v) * w(u)) })); if (alt()) return;
-  szene(svg, { formY: 0, guss: 1, haltung: "erschrickt" }); await warte(1200); if (alt()) return;
-  await lauf(1500, u => szene(svg, { weg: u, tafel: true, guss: 1, haltung: ["steht", { gesicht: "erschrocken" }] })); if (alt()) return;
-  spricht(SATZ); await lauf(300, u => szene(svg, { ...ENDE, frage: u })); await warte(1700); if (!alt()) fertig();
-}
-let formOk = false;
-/* Form zum Einstellen. 1 cm = 27. Was nicht hineinpasst, bleibt in der Kanne. */
-function formbild(k) {
-  const svg = $("b-schoko-1"), add = leeren(svg, 440), M = 27, v = Math.min(27, k ** 3); form(add, 230, 372, k * M, v / k ** 3); mass(add, 230, 230 + k * M, 394, `${k} cm`);
-  kanne(add, 90, 372, { voll: 1 - v / 27 }); add(schrift([14, 200], v < 27 ? "übrig:" : "Kanne:", "", "start")); add(schrift([14, 240], v < 27 ? `${27 - v} cm³` : "leer", v < 27 ? "t-klein" : "", "start")); sagt(svg, `Würfelform mit ${k} cm Kante. ${v < 27 ? `Sie ist voll, ${27 - v} cm³ Schokolade bleiben übrig.` : k === 3 ? "Sie ist genau voll." : "Die Schokolade füllt sie nicht."}`);
-}
-$("kante").oninput = () => { if (formOk) return; const k = +$("kante").value; formbild(k); $("kante-text").textContent = k > 3 ? `Kante ${k} cm: Die Form wird nicht voll.` : k < 3 ? `Kante ${k} cm: Die Form ist zu klein, Schokolade bleibt übrig.` : "Kante 3 cm: Die Form ist genau voll."; };
-$("kante").onchange = () => { if (formOk || +$("kante").value !== 3) return; formOk = true; $("kante").disabled = true; const m = $("kante-text"); m.className = "antwort ok"; m.innerHTML = "<p><strong>Richtig, 3 cm.</strong> Denn 3 · 3 · 3 = 27. Du hast probiert. Wie man die Kante ausrechnet, kommt gleich.</p>"; geloest($("kante"), m); inSicht(m); };
-$("kante").oninput(); beimZeigen["schoko-1"] = einmal(filmBuehne($("schoko-1"), szeneSchoko));
+$("kante").oninput = () => { if (beckenOk) return; const k = +$("kante").value; beckenbild(k); $("kante-text").textContent = k > 3 ? `Kante ${k} m: Das Becken wird nicht voll.` : k < 3 ? `Kante ${k} m: Das Becken ist zu klein, Wasser bleibt übrig.` : "Kante 3 m: Das Becken ist genau voll."; };
+$("kante").onchange = () => { if (beckenOk || +$("kante").value !== 3) return; beckenOk = true; $("kante").disabled = true; const m = $("kante-text"); m.className = "antwort ok"; m.innerHTML = "<p><strong>Richtig, 3 m.</strong> Denn 3 · 3 · 3 = 27. Du hast probiert. Wie man die Kante ausrechnet, kommt gleich.</p>"; geloest($("kante"), m); inSicht(m); };
+$("kante").oninput(); beimZeigen["becken-1"] = einmal(filmBuehne($("becken-1"), szeneFilm("hoehere-wurzeln-1", FILMTEXT)));
 
 /* 3 · 3 · 3 kleine Würfel, die obere und die mittlere Schicht heben sich ab */
-function schichten(svg, t = 0) { const add = leeren(svg, 440), u = weich(t, 300, 1100), b = 186; bis(3).forEach(i => kubus(add, 150, 370 - i * b / 3 - i * 34 * u, b, { h: b / 3, n: 3, nh: 1, farbe: ORANGE, deck: u && i === 2 ? [.55, .7, .4] : undefined })); mass(add, 150, 150 + b, 386, "3 cm"); const o = [472, 376 - 2 * b / 3 - 68 * u - 30]; if (u) zeigt(add(schrift([440, 134], "9 kleine Würfel", "t-klein", "start")), u); else add(schrift([440, 134], "27 cm³", "t-klein", "start")); sagt(svg, "Ein Würfel mit 3 cm Kante aus 27 kleinen Würfeln, 3 Schichten übereinander." + (u ? " In einer Schicht liegen 9." : "")); }
-reihe($("a-schoko-2"), [
-  { text: "Der Professor dachte: Ein Würfel hat 3 Richtungen, also teile ich durch 3. Er rechnete 27 : 3 = 9 und baute eine Würfelform mit 9 cm Kante.", frage: "Wie viel Schokolade passt in seine Form, wenn sie ganz voll ist?", einheit: "cm³", wert: 729, vor: () => steht("b-schoko-2", s => wuerfelbild(s, { v: "? cm³", k: "9 cm", sag: "Würfelform mit 9 cm Kante, Volumen gesucht" })), nach: () => steht("b-schoko-2", s => wuerfelbild(s, { v: "729 cm³", k: "9 cm", sag: "Würfel mit 9 cm Kante, Volumen 729 Kubikzentimeter" })), ok: "9 · 9 · 9 = 729. Er hat aber nur 27 cm³.",
-    fehler: [{ wert: 27, text: "27 cm³ hat er in der Kanne. Gefragt ist, wie viel hineinpassen würde: Kante mal Kante mal Kante." }, { wert: 81, text: "9 · 9 = 81 ist nur der Boden. Nimm noch einmal mal 9 für die Höhe." }, { wert: 486, text: "Das ist die Oberfläche. Gefragt ist das Volumen: 9 · 9 · 9." }], sonst: "Volumen vom Würfel: Kante · Kante · Kante.", hilfen: ["Länge, Breite und Höhe sind alle 9 cm lang.", "Volumen = 9 · 9 · 9.", "9 · 9 = 81 und 81 · 9 = 729."] },
-  { text: "Das ist der richtige Würfel. Jeder kleine Würfel darin hat 1 cm³.", frage: "27 : 3 = 9 stimmt. Wofür steht die 9 hier?", vor: () => { $("t-schoko-2").textContent = "Wofür steht die 9 wirklich?"; steht("b-schoko-2", s => schichten(s, 0)); }, nach: () => laeuft("b-schoko-2", 1700, schichten), antworten: [["für die kleinen Würfel in einer Schicht", true, "Der Würfel hat 3 Schichten. 27 : 3 = 9 sagt, wie viele kleine Würfel in einer Schicht liegen. Eine Kante bekommst du so nicht."], ["für die Länge einer Kante in cm", false, "Eine Kante ist hier 3 cm lang. Du siehst vorne 3 kleine Würfel nebeneinander."], ["für alle kleinen Würfel zusammen", false, "Zusammen sind es 27. Schau, was entsteht, wenn du sie auf die 3 Schichten verteilst."]] }]);
+function schichten(svg, t = 0) { const add = leeren(svg, 440), u = weich(t, 300, 1100), b = 186; bis(3).forEach(i => kubus(add, 150, 370 - i * b / 3 - i * 34 * u, b, { h: b / 3, n: 3, nh: 1, farbe: ORANGE, deck: u && i === 2 ? [.55, .7, .4] : undefined })); mass(add, 150, 150 + b, 386, "3 m"); const o = [472, 376 - 2 * b / 3 - 68 * u - 30]; if (u) zeigt(add(schrift([440, 134], "9 kleine Würfel", "t-klein", "start")), u); else add(schrift([440, 134], "27 m³", "t-klein", "start")); sagt(svg, "Ein Würfel mit 3 m Kante aus 27 kleinen Würfeln, 3 Schichten übereinander." + (u ? " In einer Schicht liegen 9." : "")); }
+reihe($("a-becken-2"), [
+  { text: "Der Professor dachte: Ein Würfel hat 3 Richtungen, also teile ich durch 3. Er rechnete 27 : 3 = 9 und baute ein Becken mit 9 m Kante.", frage: "Wie viel Wasser passt in sein Becken, wenn es ganz voll ist?", einheit: "m³", wert: 729, vor: () => steht("b-becken-2", s => wuerfelbild(s, { v: "? m³", k: "9 m", sag: "Würfelbecken mit 9 m Kante, Volumen gesucht" })), nach: () => steht("b-becken-2", s => wuerfelbild(s, { v: "729 m³", k: "9 m", sag: "Würfel mit 9 m Kante, Volumen 729 Kubikmeter" })), ok: "9 · 9 · 9 = 729. Er hat aber nur 27 m³.",
+    fehler: [{ wert: 27, text: "27 m³ bringt der Tankwagen. Gefragt ist, wie viel hineinpassen würde: Kante mal Kante mal Kante." }, { wert: 81, text: "9 · 9 = 81 ist nur der Boden. Nimm noch einmal mal 9 für die Höhe." }, { wert: 486, text: "Das ist die Oberfläche. Gefragt ist das Volumen: 9 · 9 · 9." }], sonst: "Volumen vom Würfel: Kante · Kante · Kante.", hilfen: ["Länge, Breite und Höhe sind alle 9 m lang.", "Volumen = 9 · 9 · 9.", "9 · 9 = 81 und 81 · 9 = 729."] },
+  { text: "Das ist der richtige Würfel. Jeder kleine Würfel darin hat 1 m³.", frage: "27 : 3 = 9 stimmt. Wofür steht die 9 hier?", vor: () => { $("t-becken-2").textContent = "Wofür steht die 9 wirklich?"; steht("b-becken-2", s => schichten(s, 0)); }, nach: () => laeuft("b-becken-2", 1700, schichten), antworten: [["für die kleinen Würfel in einer Schicht", true, "Der Würfel hat 3 Schichten. 27 : 3 = 9 sagt, wie viele kleine Würfel in einer Schicht liegen. Eine Kante bekommst du so nicht."], ["für die Länge einer Kante in m", false, "Eine Kante ist hier 3 m lang. Du siehst vorne 3 kleine Würfel nebeneinander."], ["für alle kleinen Würfel zusammen", false, "Zusammen sind es 27. Schau, was entsteht, wenn du sie auf die 3 Schichten verteilst."]] }]);
 
 /* ---------- 2 Dritte Wurzel ---------- */
 reihe($("a-wurzel-1"), [{ frage: "? · ? · ? = 64. In jeder Lücke steht dieselbe Zahl, die Kante. Wie lang ist sie?", einheit: "cm", wert: 4, vor: () => steht("b-wurzel-1", s => wuerfelbild(s, { v: "64 cm³", k: "? cm", sag: "Ein Würfel mit 64 Kubikzentimeter. Die Kante ist gesucht." })), nach: () => wuerfelLaeuft("b-wurzel-1", { v: "4 · 4 · 4 = 64 cm³", k: "4 cm", teile: 4, sag: "Ein Würfel aus 4 Schichten mit je 16 kleinen Würfeln. Die Kante ist 4 cm lang." }), ok: "4 · 4 · 4 = 64. Eine Schicht hat 4 · 4 = 16 kleine Würfel, und 4 Schichten liegen übereinander.",
@@ -337,25 +305,30 @@ beimZeigen.ueben = einmal(ueben);
 window.pruefLoesung = () => fig.soll; // für tools/pruefen.mjs
 
 /* ---------- 9 Erwisch ihn ---------- */
-{ const svg = $("b-erwisch-1"), add = leeren(svg, 346); form(add, 150, 276, 180, 27 / 729); mass(add, 150, 330, 294, "9 cm"); add(schrift([450, 110], "27 cm³", "t-klein", "start")); add(schrift([450, 152], "Schokolade", "", "start")); sagt(svg, "Die Form vom Professor mit 9 cm Kante. Die 27 Kubikzentimeter Schokolade bedecken nur den Boden."); }
-erwisch([["Mein Würfel soll 27 cm³ haben.", "Diese Zeile stimmt: So viel Schokolade hat er."], ["Kante · Kante · Kante = 27", "Diese Zeile stimmt: So rechnet man das Volumen vom Würfel."], ["Das mache ich rückgängig mit 27 : 3.", null], ["27 : 3 = 9", "Das ist richtig gerechnet. Aber gehört diese Rechnung überhaupt hierher?"], ["Also baue ich eine Form mit 9 cm Kante.", "Die Form ist zu groß, ja. Aber schon vorher stimmt eine Zeile nicht."]],
-  { richtig: { 3: "Das mache ich mit der dritten Wurzel rückgängig: ³√27 = 3, denn 3 · 3 · 3 = 27.", 4: 0, 5: "Also baue ich eine Form mit 3 cm Kante." }, tipp: "Er will Kante · Kante · Kante rückgängig machen. Welche Rechnung passt dazu?", ok: "Geteilt durch 3 wäre richtig bei Kante + Kante + Kante. Hier steht aber mal dazwischen. Rückgängig macht das die dritte Wurzel: Die Kante ist 3 cm lang." });
-/* Schluss: aus 8 Tafeln wird ein Würfel mit 6 cm Kante. Alles im selben Maßstab: 1 cm = 18. */
-const CE = 18;
-function schluss(stufe) { const svg = $("b-ende"), fertig = stufe === 2, add = raum(svg, fertig ? "stolz" : "steht"); if (fertig) { kubus(add, 262, TISCH, 6 * CE, { farbe: SCHOKO, deck: [1, 1, 1], rand: "#3f2010", dick: 3 }); mass(add, 262, 262 + 6 * CE, 384, "6 cm", 33); px(add(schrift([338, 176], "216 cm³", "t-klein")), 40); }
-  else { bis(8).forEach(i => kubus(add, 40, TISCH - i * 27 / 81 * CE, 9 * CE, { h: 27 / 81 * CE, farbe: SCHOKO, deck: [1, 1, 1], rand: "#3f2010", dick: 2 })); px(add(schrift([168, 212], "8 Tafeln", "")), 34); px(add(schrift([168, 160], stufe ? "216 cm³" : "jede 27 cm³", "t-klein")), 36); add(linie([302, 290], [362, 290], { stroke: TXT, "stroke-width": 5 })); add(linie([346, 276], [364, 290], { stroke: TXT, "stroke-width": 5 })); add(linie([346, 304], [364, 290], { stroke: TXT, "stroke-width": 5 })); kubus(add, 396, TISCH, 6 * CE, { farbe: SCHOKO, deck: [.12, .2, .08], rand: "#3f2010" }); mass(add, 396, 396 + 6 * CE, 384, "? cm", 33); if (!stufe) px(add(schrift([472, 184], "? cm³", "t-klein")), 34); }
-  sagt(svg, fertig ? "Professor Daumen steht stolz am Tisch. Darauf steht ein Schokoladenwürfel mit 6 cm Kante und 216 Kubikzentimeter." : "Auf dem Tisch liegen 8 flache Tafeln Schokolade übereinander, jede hat 27 Kubikzentimeter. Daraus soll ein Würfel werden."); }
+{ const svg = $("b-erwisch-1"), add = leeren(svg, 346); becken(add, 150, 276, 180, 27 / 729); mass(add, 150, 330, 294, "9 m"); add(schrift([450, 110], "27 m³", "t-klein", "start")); add(schrift([450, 152], "Wasser", "", "start")); sagt(svg, "Das Becken vom Professor mit 9 m Kante. Die 27 Kubikmeter Wasser bedecken nur den Boden."); }
+erwisch([["Mein Würfel soll 27 m³ haben.", "Diese Zeile stimmt: So viel Wasser hat er."], ["Kante · Kante · Kante = 27", "Diese Zeile stimmt: So rechnet man das Volumen vom Würfel."], ["Das mache ich rückgängig mit 27 : 3.", null], ["27 : 3 = 9", "Das ist richtig gerechnet. Aber gehört diese Rechnung überhaupt hierher?"], ["Also baue ich ein Becken mit 9 m Kante.", "Das Becken ist zu groß, ja. Aber schon vorher stimmt eine Zeile nicht."]],
+  { richtig: { 3: "Das mache ich mit der dritten Wurzel rückgängig: ³√27 = 3, denn 3 · 3 · 3 = 27.", 4: 0, 5: "Also baue ich ein Becken mit 3 m Kante." }, tipp: "Er will Kante · Kante · Kante rückgängig machen. Welche Rechnung passt dazu?", ok: "Geteilt durch 3 wäre richtig bei Kante + Kante + Kante. Hier steht aber mal dazwischen. Rückgängig macht das die dritte Wurzel: Die Kante ist 3 m lang." });
+/* Schluss: 8 Tankwagen füllen ein Würfelbecken mit 6 m Kante. Becken und Professor im selben Maßstab: 1 m = 36. Die Wagen sind kleiner gezeichnet, damit alle 8 zu sehen sind. */
+const ME = 36, UFER = 352;
+function schluss(stufe) {
+  const svg = $("b-ende"), fertig = stufe === 2, add = leeren(svg, 440), b = 6 * ME, x = fertig ? 170 : 374; svg.classList.add("kueche"); add(el("rect", { width: 720, height: 440, fill: "#d8edf7" })); add(el("path", { d: "M0 236Q170 176 360 226T720 206V440H0Z", fill: "#a9cfa0" })); add(el("path", { d: "M0 292Q300 268 720 290V440H0Z", fill: "#8bbd72" }));
+  if (!fertig) { bis(8).forEach(i => wagen(add, 16 + i % 2 * 158, 142 + (i >> 1) * 74, { gr: .68 })); px(add(schrift([172, 46], stufe ? "216 m³" : "8 · 27 m³", "t-klein")), 40); add(linie([310, 262], [354, 262], { stroke: TXT, "stroke-width": 5 })); add(linie([340, 248], [356, 262], { stroke: TXT, "stroke-width": 5 })); add(linie([340, 276], [356, 262], { stroke: TXT, "stroke-width": 5 })); }
+  becken(add, x, UFER, b, fertig ? 1 : 0); mass(add, x, x + b, 376, fertig ? "6 m" : "? m", 33);
+  if (fertig) px(add(schrift([x + b / 2, UFER - b / 2], "216 m³", "")), 42).style.fill = "#0f3350"; else px(add(schrift([x + b / 2, UFER - b / 2], stufe ? "216 m³" : "? m³", "t-klein")), 40);
+  prof(add, fertig ? 600 : 700, fertig ? 366 : 372, .45, fertig ? "stolz" : "steht");
+  sagt(svg, fertig ? "Ein Würfelbecken mit 6 Meter Kante, randvoll mit 216 Kubikmeter Wasser. Professor Daumen steht klein daneben." : "8 Tankwagen mit je 27 Kubikmeter Wasser. Daneben ein leeres Becken, so lang wie breit wie hoch. Die Kante ist gesucht.");
+}
 let standE = 0; schluss(0); beimZeigen.ende = () => schluss(standE); const zeichneE = n => { standE = n; schluss(n); };
 reihe($("a-ende"), [
-  { frage: "Wie viel Schokolade ist das zusammen?", einheit: "cm³", wert: 216, auch: 6, nach: () => zeichneE(1), ok: "8 · 27 = 216. Beim Schmelzen geht nichts verloren.", fehler: [{ wert: 35, text: "Es sind 8 Tafeln mit je 27 cm³. Also malnehmen." }, { wert: 27, text: "27 cm³ hat eine einzige Tafel." }], sonst: "8 Tafeln, jede hat 27 cm³.", hilfen: ["Jede Tafel hat 27 cm³.", "Es sind 8 Tafeln: 8 · 27.", "8 · 27 = 216."] },
-  { text: "Der neue Würfel hat 216 cm³.", frage: "Wie lang wird eine Kante?", einheit: "cm", wert: 6, nach: () => { zeichneE(2); $("schluss").hidden = false; $("blase-ende").textContent = "„Und wo ist meine Tafel?“"; $("blase-ende").hidden = false; }, ok: "√3{216} = 6, denn 6 · 6 · 6 = 216. Es ist 8-mal so viel Schokolade wie bei 3 cm Kante, die Kante ist aber nur doppelt so lang.", fehler: [{ wert: 72, text: "Du hast 216 : 3 gerechnet. Genau das ist dem Professor passiert." }, { wert: 24, text: "8 · 3 = 24. So viel länger wird die Kante nicht. Mach die Probe: 24 · 24 · 24 = 13 824." }, { wert: 14.7, text: "Das ist die Quadratwurzel. Hier brauchst du die dritte Wurzel.", tol: .05 }, { wert: 36, text: "36 = 216 : 6. Mach die Probe: 36 · 36 · 36 ist viel mehr als 216." }], sonst: probe(3, 216), hilfen: ["Kante · Kante · Kante = 216. Gesucht ist √3{216}.", "5 · 5 · 5 = 125 ist zu wenig.", "6 · 6 · 6 = 216. Also 6 cm."] }]);
+  { frage: "Wie viel Wasser ist das zusammen?", einheit: "m³", wert: 216, auch: 6, nach: () => zeichneE(1), ok: "8 · 27 = 216. So viel Wasser kommt ins neue Becken.", fehler: [{ wert: 35, text: "Es sind 8 Tankwagen mit je 27 m³. Also malnehmen." }, { wert: 27, text: "27 m³ bringt ein einziger Tankwagen." }], sonst: "8 Tankwagen, jeder bringt 27 m³.", hilfen: ["Jeder Tankwagen bringt 27 m³.", "Es sind 8 Tankwagen: 8 · 27.", "8 · 27 = 216."] },
+  { text: "Im neuen Becken sind 216 m³ Wasser. Es ist ein Würfel und genau voll.", frage: "Wie lang wird eine Kante?", einheit: "m", wert: 6, nach: () => { zeichneE(2); $("schluss").hidden = false; $("blase-ende").textContent = "„Jetzt lohnt sich das Luftanhalten.“"; $("blase-ende").hidden = false; }, ok: "√3{216} = 6, denn 6 · 6 · 6 = 216. Es ist 8-mal so viel Wasser wie bei 3 m Kante, die Kante ist aber nur doppelt so lang.", fehler: [{ wert: 72, text: "Du hast 216 : 3 gerechnet. Genau das ist dem Professor passiert." }, { wert: 24, text: "8 · 3 = 24. So viel länger wird die Kante nicht. Mach die Probe: 24 · 24 · 24 = 13 824." }, { wert: 14.7, text: "Das ist die Quadratwurzel. Hier brauchst du die dritte Wurzel.", tol: .05 }, { wert: 36, text: "36 = 216 : 6. Mach die Probe: 36 · 36 · 36 ist viel mehr als 216." }], sonst: probe(3, 216), hilfen: ["Kante · Kante · Kante = 216. Gesucht ist √3{216}.", "5 · 5 · 5 = 125 ist zu wenig.", "6 · 6 · 6 = 216. Also 6 m."] }]);
 
 /* Rechnungen und Einheiten brechen nicht mitten in der Zeile um */
-const fest = wo => { wo.querySelectorAll?.('input[aria-label="Deine Antwort in "]').forEach(e => e.setAttribute("aria-label", "Deine Antwort")); const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { const n = t.data.replace(/([\d%πqxr?)³]) ([+−·:=≈]) (?=[\d?(√πqxr−])/g, "$1\u00a0$2\u00a0").replace(/([\d?]) (?=cm|dm|%|l\b|Liter|Jahre)/g, "$1\u00a0").replace(/ ([=≈]) $/, "\u00a0$1\u00a0").replace(/-mal/g, "\u2011mal").replace(/n-te/g, "n\u2011te"); if (n !== t.data) t.data = n; } };
+const fest = wo => { wo.querySelectorAll?.('input[aria-label="Deine Antwort in "]').forEach(e => e.setAttribute("aria-label", "Deine Antwort")); const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEXT); for (let t; (t = w.nextNode());) { const n = t.data.replace(/([\d%πqxr?)³]) ([+−·:=≈]) (?=[\d?(√πqxr−])/g, "$1\u00a0$2\u00a0").replace(/([\d?]) (?=cm|dm|m³|m\b|%|l\b|Liter|Jahre)/g, "$1\u00a0").replace(/ ([=≈]) $/, "\u00a0$1\u00a0").replace(/-mal/g, "\u2011mal").replace(/n-te/g, "n\u2011te"); if (n !== t.data) t.data = n; } };
 new MutationObserver(l => l.forEach(m => m.target.closest?.("svg") || fest(m.target))).observe(document.querySelector("main"), { childList: true, subtree: true });
 fest(document.querySelector("main"));
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
-nachAntwort("a-schoko-2", { gesicht: "verlegen", satz: "„729 cm³. Mir fehlten also nur 702 cm³ Schokolade.“" });
+nachAntwort("a-becken-2", { gesicht: "verlegen", satz: "„729 m³. Mir fehlten also nur 702 m³ Wasser.“" });
 nachHilfe("a-kugel", { seite: "links" });
 nachAntwort("a-verein", { gesicht: "erschrocken", satz: "„Ich hätte 72,8 durch 3 geteilt. Schon wieder durch 3.“" });
 
