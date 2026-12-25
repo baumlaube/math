@@ -57,7 +57,6 @@ function wahl(ziel, { frage, antworten, fertig }) {
 /* Knopf „Hilf mir“, der Schritt für Schritt bis zur Lösung führt */
 function hilfeKnopf(h, aus, hilfen) { let stufe = 0; h.onclick = () => { stufe = Math.min(stufe + 1, hilfen.length); aus.className = "antwort hinweis"; aus.innerHTML = hilfen.slice(0, stufe).map(t => `<p>${t}</p>`).join(""); if (stufe === hilfen.length) h.hidden = true; else h.lastChild.textContent = "Noch ein Schritt"; inSicht(aus); }; return () => stufe; }
 const HILFE = `<button type="button" class="hilfe">${symbol("lightbulb")}<span>Hilf mir</span></button>`, PRUEFEN = `<button type="button" class="haupt">${symbol("check")}Prüfen</button>`;
-const zeitlauf = alt => (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
 
 /* ---------- Die Treppe ----------
    zeilen: [{ n: Name, v: Wert, t: Text }], t mit „?“ = gesucht, t leer = noch offen. schritte: [{ n, t, f }] stehen zwischen den Zeilen (f = Farbe).
@@ -152,15 +151,7 @@ const malen = (add, html, attr = {}) => { const g = add(el("g", attr)); g.innerH
 const PULLI = f => `<path d="M-24 0L-52 18L-66 74L-44 80L-34 44V104H34V44L44 80L66 74L52 18L24 0Q0 16 -24 0Z" fill="${f}" stroke="${RAND}" stroke-width="3"/><path d="M-34 60H34M-34 76H34" stroke="#f3e2b8" stroke-width="7"/><path d="M-24 0Q0 16 24 0" fill="none" stroke="#f3e2b8" stroke-width="6"/>`;
 const KUNDIN = `<path d="M-14-52V-6M14-52V-6" stroke="#2f4870" stroke-width="17"/><path d="M-24-3H-6M4-3H22" stroke="#24221f" stroke-width="9"/><path d="M-26-50V-108Q-26-124 0-124Q26-124 26-108V-50Z" fill="#7a4fa3" stroke="${RAND}" stroke-width="3"/><path d="M22-110L44-78" stroke="#7a4fa3" stroke-width="13"/><circle cx="46" cy="-75" r="7" fill="#e2ad82" stroke="${RAND}" stroke-width="2"/><circle cx="0" cy="-146" r="21" fill="#e2ad82" stroke="${RAND}" stroke-width="3"/><path d="M-22-142Q-26-172 0-171Q26-172 22-144Q14-158 0-158Q-14-158-20-122Q-30-124-22-142Z" fill="#3b2415" stroke="${RAND}" stroke-width="2"/><circle cx="4" cy="-146" r="2.4"/><circle cx="16" cy="-146" r="2.4"/><path d="M5-135q6 4 11 0" fill="none" stroke="${RAND}" stroke-width="2.4"/>`;
 const ZETTEL = [["Einkauf", `<path d="M6 16H54V52H6Z" fill="#d9ae72" stroke="${RAND}" stroke-width="3"/><path d="M6 16L14 6H46L54 16M30 16V30" fill="#e9c795" stroke="${RAND}" stroke-width="3"/>`], ["Miete, Strom", `<path d="M10 54V28L30 8L50 28V54Z" fill="#c8583f" stroke="${RAND}" stroke-width="3"/><path d="M24 54V36H36V54" fill="#f3e2b8" stroke="${RAND}" stroke-width="3"/>`], ["Steuer", `<path d="M4 22L30 6L56 22Z" fill="#d9c08a" stroke="${RAND}" stroke-width="3"/><path d="M13 24V46M30 24V46M47 24V46" stroke="#a88e55" stroke-width="7"/><path d="M4 52H56" stroke="${RAND}" stroke-width="7"/>`]], AERMEL = ["#b07a35", "#a8432e", "#5d6b7a"];
-const beutel = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="${RAND}" stroke-width="3"><path d="M-38-22H38Q44-22 44-14V22Q44 30 36 30H-36Q-44 30-44 22V-14Q-44-22-38-22Z" fill="#9a5b33"/><path d="M-42-10H42" fill="none"/></g>`;
-function denkblase(add, u, preis) {
-  if (u <= 0) return; const g = add(el("g", { opacity: u })), a = e => (g.append(e), e), K = [[52, 74, 40], [112, 50, 38], [184, 42, 36], [256, 50, 38], [306, 88, 40], [270, 132, 38], [196, 146, 36], [122, 144, 38], [60, 122, 38]];
-  for (const [f, w] of [[RAND, 4], ["#fff", 0]]) { K.forEach(([x, y, r]) => a(el("circle", { cx: x, cy: y, r: r + w, fill: f }))); a(kasten(48, 46, 254, 98, { fill: f })); }
-  [[322, 158, 9], [340, 180, 6]].forEach(([x, y, r]) => a(el("circle", { cx: x, cy: y, r, fill: "#fff", stroke: RAND, "stroke-width": 3 })));
-  malen(a, `<g transform="translate(82 34) scale(.72)">${PULLI("#3f8f7d")}</g>`); text(a, 88, 134, preis, 30);
-  a(el("path", { d: "M152 84H196M184 71l13 13l-13 13", fill: "none", stroke: RAND, "stroke-width": 6, ...FIG })); malen(a, beutel(258, 100, 1.05)); text(a, 258, 52, "? €", 44, "t-z");
-}
-function laden(svg, { preis = "49,98 €", teile = [25, 15, 7.98, 2], px = 5, hoch = 1, zug = [0, 0, 0], fall = [0, 0, 0], zettel = [1, 1, 1], arm = null, prof = {}, pulli = 0, kunde = 0, muenzen = null, blase = 0, rest = "", betraege = teile.map(geld) } = {}) {
+function laden(svg, { preis = "49,98 €", teile = [25, 15, 7.98, 2], px = 5, hoch = 1, zug = [0, 0, 0], fall = [0, 0, 0], zettel = [1, 1, 1], arm = null, prof = {}, pulli = 0, kunde = 0, muenzen = null, rest = "", betraege = teile.map(geld) } = {}) {
   svg.classList.add("hell"); svg.setAttribute("viewBox", "0 0 720 440"); svg.replaceChildren(); const add = e => (svg.append(e), e);
   add(kasten(0, 0, 720, 440, { fill: "#f6ecd6" })); add(kasten(0, BODEN, 720, 40, { fill: "#c9a877" })); add(linie([0, BODEN], [720, BODEN], { stroke: "#8a6a3e", "stroke-width": 4 }));
   // Ständer mit Pulli und Preisschild
@@ -177,32 +168,18 @@ function laden(svg, { preis = "49,98 €", teile = [25, 15, 7.98, 2], px = 5, ho
   if (prof) { const { wie = "steht", rechts = false, dy = 0, x = SX } = prof; malen(add, profBild(wie), { transform: `translate(${x} ${y + dy}) scale(${rechts ? -.86 : .86} .86)`, ...FIG }); }
   if (muenzen !== null) reihe(9).forEach(k => { const u = (muenzen * 1.6 - k * .07); if (u <= 0 || u >= 1) return; const [x, q] = misch([124, 322], [SX - 20 + k * 5, y + 4], u); add(el("circle", { cx: x, cy: q - 90 * Math.sin(Math.PI * u), r: 9, fill: hell, stroke: RAND, "stroke-width": 2.5 })); });
   if (rest) text(add, 590, 372, rest, 40, frag(rest) || "");
-  denkblase(add, blase, preis); return y;
+  return y;
 }
 const SITZT = g => ["sitzt", { gesicht: g }], LINKSAB = "Drei Zettel: Einkauf 25 Euro, Miete und Strom 15 Euro, Steuer 7,98 Euro.";
-const FILMTEXT = "Professor Daumen steht neben einem Pulli für 49,98 Euro. Er überlegt, wie viel Geld ihm davon bleibt. Eine Kundin kauft den Pulli. Das Geld wächst unter seinen Füßen zu einem hohen Stapel, er steht stolz darauf. Dann ziehen drei Hände unten Stücke heraus: für den Einkauf 25 Euro, für Miete und Strom 15 Euro, für die Steuer 7,98 Euro. Jedes Mal sackt er tiefer. Am Ende sitzt er fast am Boden und fragt sich wieder, wie viel ihm bleibt.";
-async function szenePulli(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; }, zeit = zeitlauf(alt), letzt = "„Eben war ich noch reich.“";
-  blase.hidden = true; ziel.innerHTML = `<svg role="img" aria-label="${FILMTEXT}"></svg>`; const svg = ziel.firstChild, ganz = [1, 1, 1], leer = [0, 0, 0], bild = o => laden(svg, o), ende = b => bild({ pulli: 1, kunde: 1, zug: ganz, fall: ganz, prof: { wie: SITZT("verlegen") }, blase: b });
-  if (ruhig) { sag(letzt); ende(1); return fertig(); }
-  const vor = { hoch: 0, zettel: leer }; bild(vor); await warte(1000); if (alt()) return;
-  await zeit(300, u => bild({ ...vor, blase: u })); if (alt()) return; await warte(2600); if (alt()) return;
-  await zeit(700, u => bild({ ...vor, pulli: Math.max(u, .001), blase: 1 - Math.min(u * 4, 1) })); if (alt()) return;
-  sag("„Verkauft! Das ist alles für mich.“");
-  await zeit(1500, u => bild({ zettel: leer, pulli: 1, kunde: weich(u, .55, .45), hoch: weich(u, .15, .8), muenzen: u, prof: { wie: u > .4 ? "stolz" : "steht" } })); if (alt()) return;
-  bild({ zettel: leer, pulli: 1, kunde: 1, prof: { wie: "stolz" } }); await warte(900); if (alt()) return;
-  for (const i of [0, 1, 2]) {
-    if (i === 1) sag("„Halt, darauf stehe ich noch.“");
-    await zeit(1350, u => { const z = weich(u, .3, .32), f = kleinst((u - .66) / .16, 0, 1), an = k => k < i ? 1 : k > i ? 0 : z; bild({ pulli: 1, kunde: 1, zettel: [0, 1, 2].map(k => k < i ? 1 : k > i ? 0 : weich(u, .02, .2)), zug: [0, 1, 2].map(an), fall: [0, 1, 2].map(k => k < i ? 1 : k > i ? 0 : f * f), arm: [i, weich(u, 0, .28)], prof: { wie: u > .3 ? "erschrickt" : i ? "erschrickt" : "stolz" } }); }); if (alt()) return;
-  }
-  sag(letzt); await zeit(400, u => ende(u)); if (alt()) return; ende(1); await warte(800); if (!alt()) fertig();
-}
+/* Einstiegsfilm „Der Prachthut“. Drehbuch: entwurf/drehbuecher/preise.md, Szene: entwurf/3d/szenen/preise. Lässt er sich nicht abspielen, zeigt szeneFilm das Schlussbild. */
+const FILMTEXT = "Professor Daumen verkauft in seinem Laden einen Pulli für 49,98 Euro. Er denkt an einen riesigen Hut für 49 Euro und setzt ihn auf. Dann kommen drei Leute mit Rechnungen und nehmen Geld mit: 25 Euro für den Einkauf, 15 Euro für Miete und Strom, 7,98 Euro Steuer. Jedes Mal wird sein Hut kleiner, er schaut trotzdem stolz. Der letzte ist winzig und rutscht ihm in die Haare. Über dem Rest vom Geld steht: Fragezeichen Euro.";
 
 /* ---------- 1 Der Pulli ---------- */
-beimZeigen["pulli-1"] = einmal(filmBuehne($("pulli-1"), szenePulli));
-const S1 = $("b-pulli-1"), LEER = { pulli: 1, kunde: 1, zug: [1, 1, 1], fall: [1, 1, 1] };
-const rest1 = t => { const da = t > 700; laden(S1, { ...LEER, prof: { wie: SITZT(da ? "erschrocken" : "verlegen") }, rest: da ? "bleiben: 2 €" : "bleiben: ? €" }); name(S1, `Professor Daumen sitzt auf einem winzigen Rest vom Geldstapel. ${LINKSAB} Es bleiben ${da ? "2 Euro" : "Fragezeichen Euro"}.`); };
-folge($("a-pulli-1"), [{ frage: "Wie viel Euro bleiben dem Professor von den 49,98 €?", einheit: "€", wert: 2, ok: "49,98 € − 25 € − 15 € − 7,98 € = 2 €. Das ist sein Gewinn an diesem Pulli. Wie so ein Preis entsteht, rechnest du gleich selbst nach.", fehler: [[24.98, "Du hast nur den Einkauf abgezogen. Miete, Strom und Steuer gehen auch noch weg."], [9.98, "Die Steuer fehlt noch: 7,98 € gehen auch weg."], [17, "Miete und Strom fehlen noch: 15 € gehen auch weg."], [47.98, "So viel geht weg. Gefragt ist, was von den 49,98 € übrig bleibt."], [27, "Der Einkauf fehlt noch: 25 € gehen auch weg."]], sonst: "Zieh von 49,98 € alle drei Beträge ab, die auf den Zetteln stehen.", hilfen: ["Zähl zusammen, was weggeht: 25 € + 15 € + 7,98 € = 47,98 €.", "49,98 € − 47,98 € = 2 €."] }], { zeig: i => rest1(i * 1e3) });
+beimZeigen["pulli-1"] = einmal(filmBuehne($("pulli-1"), szeneFilm("preise-1", FILMTEXT)));
+/* Schlussbild vom Film. Nach der Antwort liegt „2 €“ über dem Schild „? €“ */
+const S1 = $("b-pulli-1"); S1.setAttribute("viewBox", "0 0 780 520"); S1.append(el("image", { href: "../assets/filme/preise-1-ende.jpg", width: 780, height: 520 }));
+const rest1 = da => { S1.querySelector("g")?.remove(); if (da) { const g = el("g"); g.append(kasten(172, 247, 128, 72, { rx: 8, fill: "#fff", stroke: "#1d6b34", "stroke-width": 5 })); text(e => (g.append(e), e), 236, 283, "2 €", 50).style.fill = "#1d6b34"; S1.append(g); } name(S1, `Professor Daumen hinter der Theke, sein winziger Hut steckt in den Haaren. ${LINKSAB} Über dem Rest vom Geld steht: ${da ? "2 Euro" : "Fragezeichen Euro"}.`); };
+folge($("a-pulli-1"), [{ frage: "Wie viel Euro bleiben dem Professor von den 49,98 €?", einheit: "€", wert: 2, ok: "49,98 € − 25 € − 15 € − 7,98 € = 2 €. Das ist sein Gewinn an diesem Pulli. Wie so ein Preis entsteht, rechnest du gleich selbst nach.", fehler: [[24.98, "Du hast nur den Einkauf abgezogen. Miete, Strom und Steuer gehen auch noch weg."], [9.98, "Die Steuer fehlt noch: 7,98 € gehen auch weg."], [17, "Miete und Strom fehlen noch: 15 € gehen auch weg."], [47.98, "So viel geht weg. Gefragt ist, was von den 49,98 € übrig bleibt."], [27, "Der Einkauf fehlt noch: 25 € gehen auch weg."]], sonst: "Zieh von 49,98 € alle drei Beträge ab, die auf den Zetteln stehen.", hilfen: ["Zähl zusammen, was weggeht: 25 € + 15 € + 7,98 € = 47,98 €.", "49,98 € − 47,98 € = 2 €."] }], { zeig: i => rest1(i > 0) });
 
 /* ---------- 2 Umsatz und Gewinn ---------- */
 const S2 = $("b-umsatz-1"), U2 = (g, e, n = 4) => ({ ganz: ["eingenommen", g], teile: [{ n: "Einkauf", v: 250, t: "250 €", f: KL }, { n: "Miete, Strom", v: 150, t: "150 €", f: GR }, { n: "Steuer", v: 79.8, t: "79,80 €", f: ST }, { n: "bleibt übrig", v: 20, t: e, f: GUT }].slice(0, n) });
@@ -433,7 +410,7 @@ const SE = $("b-ende"), NEU = { preis: "59,50 €", teile: [25, 15, 9.5, 10], px
 function schlussFilm(t) {
   const i = kleinst(Math.floor((t - 1500) / 1200), 0, 3), u = t < 1500 ? 0 : (t - 1500) / 1200 - i, w = k => k < i ? 1 : k > i || i > 2 ? 0 : weich(u, .3, .32), f = k => k < i ? 1 : k > i || i > 2 ? 0 : kleinst((u - .66) / .16, 0, 1) ** 2, aus = t > 5100;
   laden(SE, { ...NEU, pulli: aus ? 0 : 1, kunde: weich(t, 500, 700), hoch: weich(t, 200, 1100), zug: [0, 1, 2].map(w), fall: [0, 1, 2].map(f), zettel: [0, 1, 2].map(k => k < i ? 1 : t > 1500 && k === i ? weich(u, .02, .2) : 0), arm: !aus && t > 1500 && i < 3 ? [i, weich(u, 0, .28)] : null, prof: { wie: aus ? ["sitzt", { gesicht: "stolz" }] : t > 1500 && u > .3 ? "erschrickt" : "steht" }, rest: aus ? "bleiben: 10 €" : "" });
-  $("blase-ende").hidden = !profAn || t < 5600; name(SE, "Der Professor verkauft den Pulli jetzt für 59,50 Euro. Wieder ziehen drei Hände Geld aus dem Stapel: 25 Euro, 15 Euro und 9,50 Euro. Diesmal bleiben 10 Euro, und er sitzt höher als beim ersten Mal.");
+  $("blase-ende").hidden = !profAn || t < 5600; name(SE, "Der Professor verkauft den Pulli jetzt für 59,50 Euro. Wieder ziehen drei Hände Geld aus dem Stapel: 25 Euro, 15 Euro und 9,50 Euro. Diesmal bleiben 10 Euro.");
 }
 folge($("a-ende"), [
   { frage: "Wie hoch sind die Selbstkosten?", einheit: "€", wert: 40, ok: "60 % von 25 € sind 15 €. 25 € + 15 € = 40 €.", fehler: [[15, "Das sind nur die Geschäftskosten. Zähl den Einkaufspreis dazu."], [85, "60 % sind nicht 60 €."]], sonst: "Rechne 60 % von 25 € aus und zähl sie dazu.", hilfen: ["60 % von 25 €: 25 € · 0,6 = 15 €.", "25 € + 15 € = 40 €."] },

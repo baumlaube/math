@@ -85,65 +85,38 @@ function kind(x, y, s, i) {
 const profDazu = (add, x, y, s, h = "steht", links = false) => { const p = add(el("g", { class: "prof-da", "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${y}) scale(${links ? s : -s} ${s})` })); p.innerHTML = profBild(h); return p; };
 
 /* ---------- 1 Die Wurfbude ---------- */
-const FILMWURF = [3, 1, 4, 4, 2, 5], MITSCHIRM = { arm: [130, 175], arm2: [-14, 4], hand: "faust" };
-const SCHIRMAUF = `<path d="M-28.5-112L-14-206" stroke="#3b2c21" stroke-width="3"/><path d="M-82-160Q-78-206-14-210Q50-206 54-160Q43-170 32-162Q21-172 9-163Q-3-173-14-163Q-26-173-37-163Q-49-172-60-162Q-71-170-82-160Z" fill="#c22a22" stroke="#6b1512" stroke-width="2"/><path d="M-37-163Q-34-196-14-210Q4-196 9-163M-14-210V-217" fill="none" stroke="#6b1512" stroke-width="2"/>`;
-const SCHIRMZU = `<path d="M-16-46V4" stroke="#3b2c21" stroke-width="3"/><path d="M-20-38L-12-38L-15.4 0H-16.6Z" fill="#c22a22" stroke="#6b1512" stroke-width="1.5"/>`;
-/* wuerfe: Zahlen auf dem Streifen unten. schirm: auf | zu. nass, gesicht. offen: das nächste Feld zeigt ein Fragezeichen */
-function bude(svg, { wuerfe = [], schirm = "auf", nass = false, gesicht = "freundlich", offen = false, absetzen = false } = {}) {
-  svg.classList.add("hell"); const add = malen(svg, 450), t = (x, y, s, f) => { const e = schrift([x, y], s); e.style.cssText = `fill:${f};stroke:#fff;font-size:33px`; return add(e); };
+const MITSCHIRM = { arm: [130, 175], arm2: [-14, 4], hand: "faust" };
+const SCHIRMAUF = `<path d="M-28.5-112L-14-206" stroke="#3b2c21" stroke-width="3"/><path d="M-82-160Q-78-206-14-210Q50-206 54-160Q43-170 32-162Q21-172 9-163Q-3-173-14-163Q-26-173-37-163Q-49-172-60-162Q-71-170-82-160Z" fill="#f4c430" stroke="#7a5200" stroke-width="2"/><path d="M-37-163Q-34-196-14-210Q4-196 9-163M-14-210V-217" fill="none" stroke="#7a5200" stroke-width="2"/>`;
+const SCHIRMZU = `<path d="M-16-46V4" stroke="#3b2c21" stroke-width="3"/><path d="M-20-38L-12-38L-15.4 0H-16.6Z" fill="#f4c430" stroke="#7a5200" stroke-width="1.5"/>`;
+/* Dieselbe Bude wie im Film. wuerfe: Zahlen auf dem Streifen unten. schirm: auf | zu. offen: das nächste Feld zeigt ein Fragezeichen. absetzen: Strich vor dem sechsten Wurf */
+function bude(svg, { wuerfe = [], schirm = "auf", gesicht = "freundlich", offen = false, absetzen = false } = {}) {
+  svg.classList.add("hell"); const add = malen(svg, 450), t = (z, x, y, s) => { const e = schrift([x, y], s); e.style.cssText = "fill:#24221f;stroke:none;font-size:33px"; z.append(e); };
+  const HOLZ = { fill: "#b07a45", stroke: "#5f3d1f", "stroke-width": 3 }, seil = (z, x, y0, y1) => z.append(linie([x, y0], [x, y1], { stroke: "#5b4a38", "stroke-width": 4 }));
   add(kasten(0, 0, 720, 340, { fill: "#cdeafc" })); add(kasten(0, 330, 720, 120, { fill: "#8cc36c" }));
-  add(el("path", { d: "M36 366V26H300", fill: "none", stroke: "#7a4b2a", "stroke-width": 12, "stroke-linejoin": "round" })); // Pfosten mit Balken
-  add(linie([186, 30], [186, 44], { stroke: "#444", "stroke-width": 4 }));
-  const eimer = add(el("g")); eimer.style.transformOrigin = "186px 50px"; eimer.append(el("path", { d: "M152 46H220L212 104H160Z", fill: "#8f9aa5", stroke: "#3f474f", "stroke-width": 4, "stroke-linejoin": "round" }), el("path", { d: "M155 64H217M157 88H215", stroke: "#5f6a75", "stroke-width": 3 }), el("ellipse", { cx: 186, cy: 46, rx: 34, ry: 7, fill: nass ? "#3f474f" : "#3f95d1", stroke: "#3f474f", "stroke-width": 3 }));
-  if (nass) eimer.style.transform = "rotate(110deg)"; // umgekippt und leer
-  if (nass) add(el("ellipse", { cx: 172, cy: 366, rx: 92, ry: 14, fill: "#4a9ad0" }));
-  add(el("path", { d: "M352 304V366M462 304V366", stroke: "#7a4b2a", "stroke-width": 10 })); add(kasten(326, 292, 162, 16, { fill: "#c98f56", stroke: "#7a4b2a", "stroke-width": 3 }));
-  const w = wuerfe[wuerfe.length - 1], stein = wuerfelBild(add, 407, 250, 78, offen ? "?" : w || "?", {}); stein.style.transformOrigin = "407px 250px";
-  add(kasten(506, 96, 200, 196, { rx: 8, fill: "#fff", stroke: "#24221f", "stroke-width": 3 })); add(linie([606, 292], [606, 366], { stroke: "#7a4b2a", "stroke-width": 10 }));
-  t(606, 126, "Sechs:", "#24221f"); t(606, 166, "1 Eis", "#1d6b34"); t(606, 222, "sonst:", "#24221f"); t(606, 262, "Wasser", "#1259a8");
+  for (const x of [28, 678]) add(kasten(x, 24, 14, 342, HOLZ));
+  mal(5, i => add(kasten(404, 24 + i * 26, 72, 26, { fill: i % 2 ? "#f6ecd2" : "#5f86a8", stroke: "#34526b", "stroke-width": 2 }))); // Schacht, aus dem der Würfel fällt
+  const w = wuerfe[wuerfe.length - 1], oben = add(el("g"));
+  if (w !== 6) { seil(oben, 186, 20, 40); oben.append(el("path", { d: "M170 62V76M202 62V76", stroke: "#5b4a38", "stroke-width": 3 }), kreis(186, 50, 19, { fill: "#ffb3c8", stroke: "#d46a8c", "stroke-width": 3 }), kasten(167, 72, 38, 36, { rx: 4, fill: "#fff", stroke: "#24221f", "stroke-width": 3 })); t(oben, 186, 91, "6"); }
+  for (const x of [352, 528]) seil(add(el("g")), x, 20, 56);
+  const eimer = add(el("g")); eimer.style.transformOrigin = "440px 56px"; eimer.append(el("ellipse", { cx: 440, cy: 56, rx: 106, ry: 9, fill: "#3f95d1", stroke: "#3f474f", "stroke-width": 3 }), el("path", { d: "M332 56Q440 72 548 56L530 118H350Z", fill: "#8f9aa5", stroke: "#3f474f", "stroke-width": 4, "stroke-linejoin": "round" }), kasten(358, 72, 164, 38, { rx: 4, fill: "#fff", stroke: "#24221f", "stroke-width": 3 })); t(eimer, 440, 92, "1 2 3 4 5");
+  mal(9, i => add(el("path", { d: `M${i * 80} 0H${i * 80 + 80}V16Q${i * 80 + 40} 44 ${i * 80} 16Z`, fill: i % 2 ? "#f6ecd2" : "#3c9a94", stroke: "#24221f", "stroke-width": 2 }))); // Markise
+  add(el("path", { d: "M385 304V366M535 304V366", stroke: "#5f3d1f", "stroke-width": 10 })); add(kasten(359, 292, 202, 16, HOLZ));
+  const stein = wuerfelBild(add, 440, 250, 78, offen ? "?" : w || "?", {}); stein.style.transformOrigin = "440px 250px";
   const auf = schirm === "auf", p = add(el("g", { class: "prof-da", "stroke-linecap": "round", "stroke-linejoin": "round", transform: "translate(170 362) scale(-1.15 1.15)" }));
-  let bild = profBild(["steht", { ...(auf ? MITSCHIRM : {}), gesicht }]); if (nass) bild = bild.replaceAll("#f3f1ec", "#a9cfe8").replaceAll("#8d6538", "#5f4a35").replaceAll("#9a7040", "#6b533b");
-  p.innerHTML = bild + `<g class="schirm">${auf ? SCHIRMAUF : SCHIRMZU}</g>`;
-  if (nass) for (const [x, y] of [[132, 240], [210, 252], [150, 300], [196, 312], [118, 200], [222, 206], [168, 268]]) add(TROPFEN(x, y, 6));
+  p.innerHTML = profBild(["steht", { ...(auf ? MITSCHIRM : {}), gesicht }]) + `<g class="schirm">${auf ? SCHIRMAUF : SCHIRMZU}</g>`;
   if (absetzen) add(linie([313, 390], [313, 436], { stroke: "#24221f", "stroke-width": 4 })); // fünf Würfe, dann der sechste
   mal(6, i => wuerfelBild(add, 40 + i * 58 + (absetzen && i === 5 ? 26 : 0), 412, 48, i < wuerfe.length ? wuerfe[i] : offen && i === wuerfe.length ? "?" : "", { mark: wuerfe[i] === 6 }));
-  if (svg.dataset.hoch) denkRaum(svg, +svg.dataset.hoch, "#cdeafc"); // im Film: Platz für die Denkblase
   return { p, eimer, stein, add };
 }
-/* Der Stein rollt, dann ist die neue Zahl da. Danach Wasser oder Eis. */
-async function wurfZeigen(svg, vorher, neu, { schirm = "auf", alt = () => false, gesicht = "freundlich", absetzen = false, nachher = () => {} } = {}) {
-  if (!ruhig) {
-    const { stein } = bude(svg, { wuerfe: vorher, schirm, gesicht, absetzen }); await stein.animate([{ transform: "none" }, { transform: "translateY(-70px) rotate(200deg)" }, { transform: "rotate(360deg)" }], { duration: 420, easing: "ease-in-out" }).finished; if (alt()) return;
-  }
-  const alle = [...vorher, neu], trocken = schirm === "auf" || neu === 6, b = bude(svg, { wuerfe: alle, schirm, gesicht, absetzen });
-  if (neu === 6) { b.add(el("path", { d: "M392 172L422 172L407 214Z", fill: "#d99a4e", stroke: "#8a5a22", "stroke-width": 3 })); b.add(kreis(407, 162, 19, { fill: "#ffb3c8", stroke: "#d46a8c", "stroke-width": 3 })); return; }
-  if (ruhig) { if (!trocken) { bude(svg, { wuerfe: alle, schirm, nass: true, gesicht: "erschrocken", absetzen }); nachher(); } return; }
-  b.eimer.animate([{ transform: "none" }, { transform: "rotate(110deg)", offset: .3 }, { transform: "rotate(110deg)", offset: .7 }, { transform: "none" }], { duration: 620 });
-  const tr = mal(16, i => { const x = 156 + i * 4, d = b.add(TROPFEN(x, 108, 7)), y = schirm === "auf" ? 24 + Math.abs(i - 7.5) * 3 : 60, seite = (i - 7.5) * 14; d.setAttribute("opacity", 0);
-    return d.animate([{ opacity: 1, transform: "none" }, { opacity: 1, transform: `translate(0,${y}px)`, offset: .35 }, { opacity: 1, transform: `translate(${schirm === "auf" ? seite : seite * .3}px,${schirm === "auf" ? y + 60 : 220}px)` }], { duration: 480, delay: 130 + (i % 4) * 40, easing: "ease-in" }).finished; });
-  await warte(330); if (alt()) return;
-  if (!trocken) { bude(svg, { wuerfe: alle, schirm, nass: true, gesicht: "erschrocken", absetzen }); return nachher(); }
-  await Promise.all(tr);
-}
-/* Denkblase: fünf Würfe ohne Sechs, was kommt jetzt? Am Schluss: Kommt die Sechs jetzt eher? */
-const denkReihe = (g, sechster, mehr = {}) => { FILMWURF.slice(0, 5).forEach((w, i) => wuerfelBild(e => (g.append(e), e), 126 + i * 74, -108, 60, w, {})); wuerfelBild(e => (g.append(e), e), 548, -108, 104, sechster, mehr); };
-const wasKommt = g => denkReihe(g, "?");
-const jetztSechs = g => { denkReihe(g, 6); g.append(el("rect", { x: 486, y: -170, width: 124, height: 124, rx: 22, fill: "none", stroke: "#b84a00", "stroke-width": 9 })); }; // sein Denkfehler: Die Sechs ist dran
-const jetztEher = g => { wuerfelBild(e => (g.append(e), e), 214, -108, 116, 6, {}); denkText(g, 450, -106, "eher?", 100, DENKFRAGE); };
-async function szeneBude(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; };
-  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht unter einem Eimer mit Wasser und hält einen Schirm. Er würfelt fünfmal, nie kommt eine Sechs. In seiner Denkblase sind die fünf Würfe, dann ein Würfel mit Fragezeichen. Dann denkt er: Jetzt kommt die Sechs. Er macht den Schirm zu. Beim sechsten Wurf kommt eine Fünf. Der Eimer kippt, und er ist nass. In der Denkblase ist jetzt ein Würfel mit Sechs, daneben steht: eher, mit Fragezeichen."></svg>';
-  const svg = ziel.firstChild, NASS = "„Der Würfel hat wohl nicht mitgezählt.“", absetzen = true, fuenf = FILMWURF.slice(0, 5), KASTEN = { x: 30, y: -208, b: 650, h: 200 }; svg.dataset.hoch = 214;
-  const frage = () => denkBlase(svg, { ...KASTEN, kopf: [250, 210] }, jetztEher);
-  if (ruhig) { bude(svg, { wuerfe: FILMWURF, schirm: "zu", nass: true, gesicht: "erschrocken", absetzen }); frage(); sag(NASS); return fertig(); }
-  bude(svg, { absetzen }); await warte(400); if (alt()) return;
-  await wurfZeigen(svg, [], fuenf[0], { alt, absetzen }); if (alt()) return;
-  for (let i = 2; i <= 5; i++) { bude(svg, { wuerfe: fuenf.slice(0, i), absetzen }); await warte(260); if (alt()) return; }
-  await denkAblauf(svg, alt, { ...KASTEN, kopf: [282, 212] }, wasKommt, jetztSechs); if (alt()) return;
-  bude(svg, { wuerfe: fuenf, schirm: "zu", gesicht: "stolz", absetzen }); sag("„Den Schirm brauche ich nicht mehr.“"); await warte(1000); if (alt()) return;
-  await wurfZeigen(svg, fuenf, 5, { schirm: "zu", alt, gesicht: "stolz", absetzen, nachher: () => sag(NASS) }); if (alt()) return;
-  await warte(900); if (alt()) return;
-  await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
+/* Der Würfel fällt aus dem Schacht. Danach Wasser oder Eis, der Schirm ist auf. */
+async function wurfZeigen(svg, vorher, neu) {
+  if (!ruhig) { const { stein } = bude(svg, { wuerfe: vorher }); await stein.animate([{ transform: "translateY(-70px) rotate(-50deg)", easing: "ease-in" }, { transform: "none", offset: .6 }, { transform: "translateY(-12px)", offset: .8 }, { transform: "none" }], { duration: 480 }).finished; }
+  const b = bude(svg, { wuerfe: [...vorher, neu] });
+  if (neu === 6) { b.add(el("path", { d: "M509 250L541 250L525 292Z", fill: "#d99a4e", stroke: "#8a5a22", "stroke-width": 3 })); b.add(kreis(525, 240, 18, { fill: "#ffb3c8", stroke: "#d46a8c", "stroke-width": 3 })); return; }
+  if (ruhig) return;
+  b.eimer.animate([{ transform: "none" }, { transform: "rotate(-26deg)", offset: .3 }, { transform: "rotate(-26deg)", offset: .7 }, { transform: "none" }], { duration: 700 });
+  await Promise.all(mal(18, i => { const x = 342 + i * 3, zu = 112 + i * 8.6, y = 122 + Math.abs(i - 8.5) * 3, d = b.add(TROPFEN(x, 104, 8)), seite = (i - 8.5) * 5; d.setAttribute("opacity", 0);
+    return d.animate([{ opacity: 1, transform: "none" }, { opacity: 1, transform: `translate(${zu - x}px,${y - 112}px)`, offset: .55 }, { opacity: 1, transform: `translate(${zu - x + seite}px,${y - 30}px)` }], { duration: 620, delay: 150 + (i % 5) * 45, easing: "ease-in" }).finished; }));
 }
 let meine = [], rollt = false; bude($("b1"));
 $("b1-los").onclick = async () => {
@@ -153,7 +126,8 @@ $("b1-los").onclick = async () => {
   $("b1-text").textContent = n < 6 ? `Wurf ${n}: eine ${neu}. ${neu === 6 ? "Ein Eis!" : "Wasser, aber der Schirm ist auf."}` : `6 Würfe, ${s === 0 ? "keine Sechs" : s === 1 ? "eine Sechs" : s + " Sechsen"}. Beim nächsten Mal sieht es anders aus. Sechs Würfe sind zu wenig, um etwas über den Würfel zu lernen.`;
   $("b1-los").textContent = n === 6 ? "Noch einmal 6 Würfe" : "Würfeln"; if (n === 6) { fertigMit($("bude-1")); inSicht($("b1-text")); }
 };
-beimZeigen["bude-1"] = einmal(filmBuehne($("bude-1"), szeneBude));
+const FILMTEXT = "Eine Bude. Unter einer Eiskugel hängt ein Schild mit der 6, auf einer Wanne voll Wasser steht 1 2 3 4 5. Professor Daumen steht darunter, mit offenem Schirm und leerer Waffel. Vor ihm liegen vier Würfel: 3, 1, 4, 4. Er fragt sich, ob die 6 kommt. Aus einem Schacht fällt der nächste Würfel: eine 2. Die Wanne kippt, der Schirm hält ihn trocken. Er denkt: Nach fünf Würfen ohne 6 muss jetzt die 6 kommen. Er macht den Schirm zu und hält die Waffel hoch. Ein Kind mit offenem Schirm und eigener Waffel stellt sich dazu. Der nächste Wurf gilt für beide. Es kommt eine 5, das Wasser fällt über beide. Das Kind bleibt trocken, der Professor ist nass. In seiner Waffel ist Wasser, er nimmt einen Schluck. Neben seinem Gedanken, dass jetzt die 6 kommen muss, steht ein rotes Kreuz. Am Ende denken beide an die 6, mit Fragezeichen. Noch ein Wurf für beide: Hat er mehr Glück als das Kind?";
+beimZeigen["bude-1"] = einmal(filmBuehne($("bude-1"), szeneFilm("zufall-zaehlen-1", FILMTEXT)));
 
 /* ---------- 2 Kein Gedächtnis ---------- */
 (() => {
@@ -198,7 +172,7 @@ $("g1-los").onclick = () => {
   if ($("a-g1").hidden) wahl($("a-g1"), { frage: "Was zeigen die Säulen? Kommt die Sechs nach fünf Würfen ohne Sechs viel öfter als die anderen Zahlen?", antworten: [
     ["Ja, sie war ja lange nicht da", false, "Vergleich die orange Säule der Sechs mit den anderen fünf. Ist sie viel höher?"],
     ["Nein, sie kommt viel seltener", false, "Vergleich die orange Säule der Sechs mit den anderen fünf. Ist sie viel niedriger?"],
-    ["Nein, alle sechs Zahlen kommen ungefähr gleich oft", true, "Der Würfel hat kein Gedächtnis. Er weiß nicht, was vorher kam. Jede Zahl kommt so leicht wie immer. Kleine Unterschiede zwischen den Säulen sind Zufall. Probier es noch einmal aus: Dann ist eine andere Säule vorn."]] });
+    ["Nein, alle sechs Zahlen kommen ungefähr gleich oft", true, "Der Würfel hat kein Gedächtnis. Er weiß nicht, was vorher kam. Jede Zahl kommt so leicht wie immer. Der Professor hat beim nächsten Wurf also nicht mehr Glück als das Kind. Kleine Unterschiede zwischen den Säulen sind Zufall. Probier es noch einmal aus: Dann ist eine andere Säule vorn."]] });
 };
 
 /* 30 Würfe in drei Reihen. paare: gleiche Nachbarn orange */
@@ -510,7 +484,7 @@ const NIMM = {
       { frage: q, wert: w, ok: `${N} : ${n} = ${f}. Also ${f} · ${k} = ${w}. Das ist eine Schätzung.`, fehler: [{ wert: k, text: `${k} waren es bei ${n}. Insgesamt sind es aber ${N}.` }, { wert: N - w, text: "Das sind die anderen." }, { wert: f, text: `${f} stimmt als Zwischenschritt: So oft passt die Gruppe hinein. Nimm jetzt mal ${k}.` }, { wert: N - n + k, text: "Du hast die Lücke dazugezählt. Der Anteil bleibt gleich, also mal." }], sonst: `Wie oft passt ${n} in ${N}?`, hilfen: [`${N} : ${n} = ${f}. So oft passt die Gruppe hinein.`, `In jeder Gruppe sind ungefähr ${k}.`, `${f} · ${k} = ${w}.`] }] };
   },
   code() {
-    const k = wuerfel([3, 4, 5, 6]), r = wuerfel([2, 3]), w = k ** r;
+    const [k, r] = wuerfel([[3, 2], [5, 2], [6, 2], [7, 2], [4, 3], [5, 3], [6, 3]]), w = k ** r;
     return { zahl: [k, r], bild: s => { const add = malen(s, 170); mal(r, i => { add(kasten(290 - (r - 2) * 50 + i * 100 - 40, 20, 80, 90, { rx: 10, fill: PA, stroke: TX, "stroke-width": 4 })); add(gross([290 - (r - 2) * 50 + i * 100, 67], "?", "t-z")); }); add(schrift([360, 144], `Ziffern: ${mal(k, i => i + 1).join(", ")}`, "t-gross")); }, label: `${r} leere Felder. Ziffern 1 bis ${k}.`, text: `Eine Geheimzahl hat ${r} Stellen, im Bild die Fragezeichen. Erlaubt sind nur die Ziffern 1 bis ${k}. Dieselbe Ziffer darf mehrmals vorkommen.`, teile: [
       { frage: "Wie viele Geheimzahlen sind möglich?", wert: w, ok: `Bei jeder Stelle hast du wieder alle ${k} Ziffern zur Wahl: ${mal(r, () => k).join(" · ")} = ${w}.`, fehler: [{ wert: k * r, text: `Du hast ${k} · ${r} gerechnet. Zu jeder ersten Ziffer passen aber wieder alle ${k} Ziffern.` }, { wert: prod(k, r), text: "So wäre es, wenn jede Ziffer nur einmal vorkommen darf. Hier darf sie mehrmals." }, { wert: r ** k, text: `Andersherum: Es sind ${r} Stellen, und jede hat ${k} Ziffern zur Wahl.` }], sonst: `Wie viele Ziffern hast du für die erste Stelle zur Wahl? Und für die zweite?`, hilfen: [`Erste Stelle: ${k} Ziffern zur Wahl.`, `Zweite Stelle: wieder ${k}, denn Ziffern dürfen mehrmals vorkommen.`, `${mal(r, () => k).join(" · ")} = ${w}.`] }] };
   },
@@ -559,7 +533,7 @@ const FUENF = [1, 5, 2, 2, 4]; bude($("z1"), { wuerfe: FUENF, schirm: "zu", offe
 /* Er macht den Schirm auf. Dann kommt eine Sechs, und das Eis fällt auf den Schirm. */
 function schluss(t) {
   const an = t > 700, da = t > 1900, { add } = bude($("z1"), { wuerfe: da ? [...FUENF, 6] : FUENF, schirm: an ? "auf" : "zu", offen: !da, absetzen: true, gesicht: t > 2900 ? "erschrocken" : "freundlich" });
-  if (!da) return; const u = weich(t, 2200, 600), y = 78 + u * 54; if (t > 2100) { add(el("path", { d: u < 1 ? `M170 ${y - 26}L202 ${y - 26}L186 ${y - 62}Z` : "M194 106L214 122L238 84Z", fill: "#d99a4e", stroke: "#8a5a22", "stroke-width": 3 })); add(el("path", { d: u < 1 ? `M164 ${y - 14}a22 20 0 1 0 44 0a22 20 0 1 0-44 0` : `M150 ${y + 8}Q160 ${y - 30} 186 ${y - 28}Q214 ${y - 30} 222 ${y + 10}Q212 ${y + 24} 204 ${y + 4}Q196 ${y + 30} 184 ${y + 2}Q172 ${y + 22} 166 ${y + 2}Q156 ${y + 18} 150 ${y + 8}Z`, fill: "#ffb3c8", stroke: "#d46a8c", "stroke-width": 3 })); }
+  if (!da) return; const u = weich(t, 2200, 600), y = 64 + u * 66; add(el("path", { d: u < 1 ? `M167 ${y - 14}a19 19 0 1 0 38 0a19 19 0 1 0-38 0` : `M150 ${y + 8}Q160 ${y - 30} 186 ${y - 28}Q214 ${y - 30} 222 ${y + 10}Q212 ${y + 24} 204 ${y + 4}Q196 ${y + 30} 184 ${y + 2}Q172 ${y + 22} 166 ${y + 2}Q156 ${y + 18} 150 ${y + 8}Z`, fill: "#ffb3c8", stroke: "#d46a8c", "stroke-width": 3 }));
 }
 wahl($("a-z1"), { frage: "Der Professor will trocken bleiben. Was rätst du ihm vor dem nächsten Wurf?", antworten: [
   ["Schirm auf. Fünf Zahlen bringen Wasser, nur eine bringt Eis.", true, "So ist es bei jedem Wurf, egal was vorher kam. Diesmal kam die Sechs doch. Dein Rat war trotzdem gut: Vorher konnte das niemand wissen."],

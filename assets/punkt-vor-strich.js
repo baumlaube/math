@@ -130,82 +130,52 @@ function regler(ziel, { frage, regler: [von, bis, je, start], einheit, passt, so
   box.querySelector(".haupt").onclick = () => { if (box.classList.contains("geloest")) return; const v = +r.value; if (!bewegt) return sag(false, "Schieb zuerst den Regler."); if (!passt(v)) return sag(false, sonst(v)); r.disabled = true; merken(v); box.classList.add("geloest"); box.querySelector(".haupt").hidden = true; sag(true, typeof ok === "function" ? ok(v) : ok); fertig(aus); };
 }
 
-/* ---------- Stühle ----------
-   Ein Stuhl von der Seite, er schaut nach links. (x, y): links unten, s: Größe. 28 breit, 58 hoch, im Stapel je 11 höher. */
+/* Ein Stuhl von der Seite, er schaut nach links. (x, y): links unten, s: Größe. 28 breit, 58 hoch. Für den Keller */
 const BLAU = "#3b78b5", ORANGE = "#d9772b", RAND = "#3b2c21";
 function stuhl(add, x, y, s = 1, f = BLAU, geist = false) {
   const g = add(el("g", { transform: `translate(${x} ${y}) scale(${s})`, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" })), d = "M4-24L1 0M23-24L27 0M2-24H24L28-57";
   if (geist) g.append(el("path", { d, stroke: ZZ, "stroke-width": 4, "stroke-dasharray": "6 5" })); else g.append(el("path", { d, stroke: RAND, "stroke-width": 6.4 }), el("path", { d, stroke: f, "stroke-width": 3.8 })); return g;
 }
-const stapel = (add, x, y, n, s, f) => reihe(n).forEach(i => stuhl(add, x, y - i * 11 * s, s, f));
-/* 2 einzelne Stühle und 3 Stapel mit je n. t: aus den Stapeln wird eine Reihe. Gibt für jeden Stuhl [x, y, s] zurück. */
-const START = (n, s, X) => [[X[0], 0], [X[1], 0], ...X.slice(2).flatMap(x => reihe(n).map(i => [x, -i * 11 * s]))].map(([x, y]) => [x, y, s]);
-const X1 = [40, 130, 290, 440, 590], PL = i => 12 + i * 46 + (i < 2 ? 0 : 1 + Math.floor((i - 2) / 4)) * 18;
-function stuehleBild(t) {
-  const svg = $("b-stuhl-1"), add = neuBild(svg, 350), b = 268, von = START(4, 1.8, X1);
-  von.forEach((p, i) => { const q = [PL(i), 0, 1.4], u = t < 0 ? 0 : weich(t, 500 + i * 130, 900), [x, y, s] = misch(p, q, u); stuhl(add, x, b + y - 60 * Math.sin(u * Math.PI), s, i < 2 ? BLAU : ORANGE); });
-  if (t < 500) { spanne(add, 34, 186, 288, "2 einzelne", { px: 34 }); spanne(add, 280, 650, 288, "3 Stapel mit je 4", { px: 34 }); }
-  else { const u = weich(t, 3300, 400); spanne(add, PL(0), PL(1) + 40, 288, "2", { farbe: GR, kl: "t-gross", px: 40, u }); for (const g of [0, 1, 2]) spanne(add, PL(2 + g * 4), PL(5 + g * 4) + 40, 288, "4", { farbe: KL, kl: "t-klein", px: 40, u }); sicht(text(add, 270, 70, "2 + 3 · 4", 46), weich(t, 3900, 400)); sicht(text(add, 270, 134, "= 14 Stühle", 50, "t-z"), weich(t, 3900, 400)); }
-  svg.setAttribute("aria-label", t < 0 ? "2 einzelne Stühle und 3 Stapel mit je 4 Stühlen" : "Alle Stühle in einer Reihe: 2 einzelne, dann 3 Gruppen mit je 4, zusammen 14 Stühle");
+/* ---------- Wäscheklammern ----------
+   (x, y): Mitte, s: Größe. 16 breit, 52 hoch. geist: gestrichelt, die gibt es nicht */
+function wk(add, x, y, s = 1, f = BLAU, geist = false) {
+  const g = add(el("g", { transform: `translate(${x} ${y}) scale(${s})`, "stroke-linejoin": "round" })), d = "M-7-26H7L8 0L5 26H-5L-8 0Z";
+  if (geist) g.append(el("path", { d, fill: "none", stroke: ZZ, "stroke-width": 2.6, "stroke-dasharray": "5 4" })); else g.append(el("path", { d, fill: f, stroke: RAND, "stroke-width": 2 }), el("path", { d: "M-9-3H9V3H-9Z", fill: "#b9c0c6", stroke: RAND, "stroke-width": 1.6 })); return g;
 }
-stuehleBild(-1);
-folge($("a-stuhl-1"), [{ frage: "Wie viele Stühle sind es wirklich?", einheit: "Stühle", wert: 14, ok: "3 Stapel mit je 4 sind 12 Stühle. Dazu die 2 einzelnen: 2 + 12 = 14.",
-  fehler: [[20, "So hat der Professor gerechnet. Zähl die Stühle in den Stapeln und dann die einzelnen dazu."], [12, "Das sind die Stühle in den Stapeln. Die 2 einzelnen fehlen noch."], [9, "4 ist die Zahl der Stühle in einem Stapel. Es sind aber 3 Stapel."], [6, "So viele stehen in keinem Stapel und in einem Stapel. Es gibt aber 3 Stapel."], [24, "Du hast alles malgenommen. Die 2 einzelnen Stühle kommen nur dazu."]],
-  sonst: "Rechne zuerst nur die Stapel. Zähl dann die einzelnen Stühle dazu.", hilfen: ["3 Stapel mit je 4 Stühlen: 3 · 4 = 12.", "Dazu die 2 einzelnen: 2 + 12 = 14."] }], { zeig: i => i ? spiel($("b-stuhl-1"), 4400, stuehleBild) : 0 });
+/* Fünf Felder nebeneinander: zwei für die einzelnen, drei für die Packungen. SITZ(k, i): Platz i in Feld k */
+const FELD = k => 4 + k * 144, SITZ = (k, i) => FELD(k) + 27.5 + i * 27, WY = 100, WS = 1.4, bunt = i => i < 2 ? BLAU : ORANGE;
+const packung = (add, k, attr = {}) => add(kasten(FELD(k), WY - 52, 136, 104, { rx: 10, fill: "#fff8e6", stroke: RAND, "stroke-width": 3, ...attr }));
+const VORRAT = [[SITZ(0, 1), WY], [SITZ(1, 1), WY], ...[2, 3, 4].flatMap(k => reihe(4).map(i => [SITZ(k, i), WY]))], PL = i => 32 + i * 46 + (i < 2 ? 0 : 1 + Math.floor((i - 2) / 4)) * 18;
+function unterschrift(add, u = 1) { spanne(add, SITZ(0, 1) - 20, SITZ(1, 1) + 20, WY + 72, "2 einzelne", { px: 34, u }); spanne(add, FELD(2), FELD(4) + 136, WY + 72, "3 Packungen mit je 4", { px: 34, u }); }
+/* Rückt alles tiefer, damit die runden Knöpfe oben am Handy nichts verdecken */
+const tiefer = (add, dy) => { const g = add(el("g", { transform: `translate(0 ${dy})` })); return e => (g.append(e), e); };
+/* Aus den Packungen wird eine Reihe */
+function klammerBild(t) {
+  const svg = $("b-leine-1"), alles = neuBild(svg, 350), add = tiefer(alles, 96), weg = t < 0 ? 0 : weich(t, 0, 400);
+  if (weg < 1) unterschrift(add, 1 - weg); const zu = t < 0 ? 0 : weich(t, 2600, 500); if (zu < 1) [2, 3, 4].forEach(k => sicht(packung(add, k), 1 - zu));
+  VORRAT.forEach((p, i) => { const u = t < 0 ? 0 : weich(t, 500 + i * 130, 900), [x, y] = misch(p, [PL(i), 140], u); wk(add, x, y - 40 * Math.sin(u * Math.PI), WS, bunt(i)); });
+  if (t >= 0) { const u = weich(t, 3300, 400); spanne(alles, PL(0) - 18, PL(1) + 18, 292, "2", { farbe: GR, kl: "t-gross", px: 40, u }); for (const g of [0, 1, 2]) spanne(alles, PL(2 + g * 4) - 18, PL(5 + g * 4) + 18, 292, "4", { farbe: KL, kl: "t-klein", px: 40, u }); sicht(text(alles, 360, 60, "2 + 3 · 4", 46), weich(t, 3900, 400)); sicht(text(alles, 360, 126, "= 14 Wäscheklammern", 46, "t-z"), weich(t, 3900, 400)); }
+  svg.setAttribute("aria-label", t < 0 ? "2 einzelne Wäscheklammern und 3 Packungen mit je 4 Wäscheklammern" : "Alle Wäscheklammern in einer Reihe: 2 einzelne, dann 3 Gruppen mit je 4, zusammen 14");
+}
+klammerBild(-1);
+folge($("a-leine-1"), [{ frage: "Wie viele Wäscheklammern sind es wirklich?", einheit: "Wäscheklammern", wert: 14, ok: "3 Packungen mit je 4 sind 12 Wäscheklammern. Dazu die 2 einzelnen: 2 + 12 = 14.",
+  fehler: [[20, "So hat der Professor gerechnet. Zähl zuerst, was in den Packungen ist. Dann kommen die einzelnen dazu."], [12, "Das sind die Wäscheklammern in den Packungen. Die 2 einzelnen fehlen noch."], [9, "4 ist die Zahl der Wäscheklammern in einer Packung. Es sind aber 3 Packungen."], [6, "2 einzelne und eine Packung wären 6. Es gibt aber 3 Packungen."], [24, "Du hast alles malgenommen. Die 2 einzelnen Wäscheklammern kommen nur dazu."]],
+  sonst: "Rechne zuerst nur die Packungen. Zähl dann die einzelnen Wäscheklammern dazu.", hilfen: ["3 Packungen mit je 4 Wäscheklammern: 3 · 4 = 12.", "Dazu die 2 einzelnen: 2 + 12 = 14."] }], { zeig: i => i ? spiel($("b-leine-1"), 4400, klammerBild) : 0 });
 
-/* Der Saal im Film: Wand, Tafel, Boden */
-const BODEN = 316;
-function saal(svg, { stuehle = [], tafel = [], wandtafel = true, prof = null, stern = 0, n = 0, gu = 1 }) {
-  svg.setAttribute("viewBox", "0 0 720 430"); svg.replaceChildren(); svg.classList.add("hell"); const add = e => (svg.append(e), e);
-  add(kasten(0, 0, 720, 430, { fill: "#f4e8d2" })); add(kasten(0, 290, 720, 140, { fill: "#cda878" })); add(linie([0, 290], [720, 290], { stroke: "#a98455", "stroke-width": 4 }));
-  if (wandtafel) add(kasten(196, 34, 300, 122, { rx: 6, fill: "#2f5747", stroke: "#8a6a3e", "stroke-width": 9 }));
-  tafel.forEach((t, i) => { const e = text(add, 346, 68 + i * 54, t, 42); e.style.fill = "#fff"; e.style.stroke = "none"; });
-  stuehle.forEach(([x, y, s, f]) => stuhl(add, x, BODEN + y, s, f));
-  if (n && gu) { spanne(add, platz(0, n)[0], platz(1, n)[0] + 29, 336, "2", { farbe: GR, kl: "t-gross", px: 38, u: gu }); for (const k of [0, 1, 2]) spanne(add, platz(2 + k * n, n)[0], platz(1 + (k + 1) * n, n)[0] + 29, 336, n + "", { farbe: KL, kl: "t-klein", px: 38, u: gu }); }
-  if (prof) svg.closest(".seite")?.querySelector(".blase")?.style.setProperty("--sp", prof.x / 7.2 + "%");
-  if (prof) { const g = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${prof.x} ${prof.y ?? BODEN + 4}) rotate(${prof.dreh || 0}) scale(${(prof.blick || 1) * .95} .95)` })); g.innerHTML = profBild(prof.wie || "steht"); }
-  if (stern) for (const i of reihe(5)) { const w = (i - 2) * .6 - Math.PI / 2, r = 34 + 40 * stern; add(sicht(linie([prof.x + Math.cos(w) * r, 330 + Math.sin(w) * r * .5], [prof.x + Math.cos(w) * (r + 16), 330 + Math.sin(w) * (r + 16) * .5], { stroke: "#7a5a30", "stroke-width": 5 }), 1 - stern)); }
-  return add;
-}
-const FS = 1.2, FX = [16, 62, 130, 200, 270], platz = (i, n) => [6 + i * 32 + (i < 2 ? 0 : 1 + Math.floor((i - 2) / n)) * 12, 0, 1.05], bunt = i => i < 2 ? BLAU : ORANGE, SITZT = { bein1: [86, 2, 0, 1.12], bein2: [80, 6, 0, 1.12], arm: [22, 40], arm2: [6, 30], koerper: "translate(0 0)" };
-const zeitlauf = alt => (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-const wandern = (n, t) => START(n, FS, FX).map((p, i) => { const u = weich(t, i * 90, 700), q = misch(p, platz(i, n), u); return [q[0], q[1] - 40 * Math.sin(u * Math.PI), q[2], bunt(i)]; });
-/* Denkblase: 2 Stühle und 3 Stapel mit je 4. Wie viele Stühle sind das? */
-const STUHL_BLASE = { x: 170, y: -114, b: 544, h: 254, kopf: [572, 162] };
-const wieVieleStuehle = g => { const add = e => (g.append(e), e); for (const x of [222, 272]) stuhl(add, x, 78, 1.45, BLAU); denkText(g, 344, 34, "+", 62); for (const x of [376, 438, 500]) stapel(add, x, 78, 4, 1.45, ORANGE); denkText(g, 581, 34, "=", 62); denkText(g, 640, 36, "?", 100, DENKFRAGE); };
-const erstPlus = g => { denkText(g, 442, -16, "2 + 3 = 5", 66); denkText(g, 442, 66, "5 · 4 = 20", 66, "#b84a00"); }; // sein Denkfehler: rechnet erst plus
-async function szeneStuhl(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; }, zeit = zeitlauf(alt), P20 = 662;
-  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen braucht 20 Stühle. Er hat 2 einzelne Stühle und 3 Stapel mit je 4. In seiner Denkblase stehen die 2 Stühle plus die 3 Stapel, dahinter ein Fragezeichen: Wie viele sind das? Dann denkt er: 2 plus 3 gleich 5, 5 mal 4 gleich 20. Er stellt alle Stühle in eine Reihe und setzt sich auf Platz 20. Dort steht kein Stuhl. Er landet auf dem Boden. In der Denkblase steht wieder die Frage."></svg>';
-  const svg = ziel.firstChild, S0 = wandern(4, 0), S1 = wandern(4, 1e6), boden = ["sitzt", { gesicht: "verlegen" }], aus = "„Stuhl 20 ist sehr niedrig.“";
-  const bild = o => { saal(svg, { wandtafel: false, ...o }); denkRaum(svg, 124, "#f4e8d2"); }, frageAmEnde = () => denkBlase(svg, { ...STUHL_BLASE, kopf: [664, 212] }, wieVieleStuehle), ende = { stuehle: S1, n: 4, prof: { x: P20, wie: boden } };
-  if (ruhig) { bild(ende); frageAmEnde(); sag(aus); return fertig(); }
-  bild({ stuehle: S0, prof: { x: 560, wie: ["steht", { arm: [40, 150] }] } }); await warte(700); if (alt()) return;
-  await denkAblauf(svg, alt, STUHL_BLASE, wieVieleStuehle, erstPlus); if (alt()) return;
-  bild({ stuehle: S0, prof: { x: 560, wie: "stolz" } }); sag("„20 Stühle. Das passt genau.“"); await warte(500); if (alt()) return;
-  await zeit(1500, u => bild({ stuehle: wandern(4, u * 2100), prof: { x: 560 } })); if (alt()) return;
-  sag("„Ich nehme Stuhl 20, ganz am Ende.“"); await warte(400); if (alt()) return;
-  await zeit(1000, u => bild({ stuehle: S1, prof: { x: 560 + (P20 - 560) * u, blick: -1, wie: ["steht", { schritt: u * 3 * Math.PI }] } })); if (alt()) return;
-  bild({ stuehle: S1, prof: { x: P20, wie: "steht" } }); await warte(300); if (alt()) return;
-  await zeit(400, u => bild({ stuehle: S1, prof: { x: P20, y: BODEN + 4 + 8 * u, wie: ["steht", SITZT] } })); if (alt()) return; blase.hidden = true;
-  bild({ stuehle: S1, prof: { x: P20, y: BODEN + 12, wie: ["erschrickt", { bein1: SITZT.bein1, bein2: SITZT.bein2 }] } }); await warte(400); if (alt()) return;
-  await zeit(220, u => bild({ stuehle: S1, prof: { x: P20, y: BODEN - 24 + 28 * u * u, wie: ["sitzt", { gesicht: "erschrocken" }] } })); if (alt()) return;
-  await zeit(450, u => bild({ stuehle: S1, stern: Math.max(u, .01), prof: { x: P20, wie: ["sitzt", { gesicht: "erschrocken" }] } })); if (alt()) return;
-  bild(ende); sag(aus); await denkBlende(frageAmEnde(), 0, 1); await warte(1300); if (!alt()) fertig();
-}
-beimZeigen["stuhl-1"] = einmal(filmBuehne($("stuhl-1"), szeneStuhl));
+/* Einstieg als 3D-Film. Drehbuch: entwurf/drehbuecher/punkt-vor-strich.md, Szene: entwurf/3d. Lässt er sich nicht abspielen, zeigt szeneFilm das Schlussbild */
+const FILMTEXT = "Professor Daumen steht am Strand neben einer Leine mit 5 Handtüchern. Er denkt: 5 Handtücher mit je 4 Wäscheklammern, das sind 20. Vor ihm liegen 2 einzelne Wäscheklammern und 3 Packungen mit je 4. Er rechnet 2 plus 3 gleich 5, dann 5 mal 4 gleich 20. Er lässt eine Wäscheklammer zuschnappen, eine Krabbe schnappt mit der Schere zurück. Dann hängen alle Wäscheklammern: Drei Handtücher sind fest, das vierte hängt nur an 2 Wäscheklammern schief, das fünfte liegt im Sand. Zum Schluss halten 6 Krabben das vierte und fünfte Handtuch mit ihren Scheren an der Leine fest. In der Denkblase steht: 2 plus 3 mal 4 gleich 20. Die 20 ist rot durchgestrichen. Darunter steht: Warum?";
+beimZeigen["leine-1"] = einmal(filmBuehne($("leine-1"), szeneFilm("punkt-vor-strich-1", FILMTEXT)));
 
-/* Wann wären es 20? Auf die einzelnen Stühle fallen die erfundenen */
+/* Wann wären es 20? Um jede einzelne Wäscheklammer entsteht eine erfundene Packung */
 function erfunden(t) {
-  const svg = $("b-zwanzig"), add = neuBild(svg, 290), b = 214, s = 1.8;
-  START(4, s, X1).forEach(([x, y], i) => stuhl(add, x, b + y, s, i < 2 ? BLAU : ORANGE));
-  if (t < 0) { spanne(add, 34, 186, 234, "2 einzelne", { px: 34 }); spanne(add, 280, 650, 234, "3 Stapel mit je 4", { px: 34 }); }
-  else { for (const j of [0, 1]) for (const i of [1, 2, 3]) { const u = weich(t, 400 + (j * 3 + i) * 320, 450); if (u) sicht(stuhl(add, X1[j], b - i * 11 * s - 70 * (1 - u), s, "", true), u); } sicht(spanne(add, 34, 650, 234, "5 Stapel mit je 4 wären 20", { px: 34, farbe: ZZ, kl: "t-z" }), weich(t, 2900, 400)); }
-  svg.setAttribute("aria-label", t < 0 ? "2 einzelne Stühle und 3 Stapel mit je 4 Stühlen" : "Auf den 2 einzelnen Stühlen liegen je 3 gestrichelte, erfundene Stühle. So wären es 5 Stapel mit je 4.");
+  const svg = $("b-zwanzig"), add = tiefer(neuBild(svg, 306), 70); [2, 3, 4].forEach(k => packung(add, k)); VORRAT.forEach(([x, y], i) => wk(add, x, y, WS, bunt(i)));
+  if (t < 0) unterschrift(add);
+  else { for (const j of [0, 1]) { const a = weich(t, 400 + j * 1100, 300); if (a) sicht(packung(add, j, { fill: "none", stroke: ZZ, "stroke-dasharray": "9 7" }), a); [0, 2, 3].forEach((i, q) => { const u = weich(t, 700 + j * 1100 + q * 250, 350); if (u) sicht(wk(add, SITZ(j, i), WY - 40 * (1 - u), WS, "", true), u); }); } sicht(spanne(add, FELD(0), FELD(4) + 136, WY + 72, "5 Packungen mit je 4 wären 20", { px: 34, farbe: ZZ, kl: "t-z" }), weich(t, 2900, 400)); }
+  svg.setAttribute("aria-label", t < 0 ? "2 einzelne Wäscheklammern und 3 Packungen mit je 4 Wäscheklammern" : "Zu jeder der 2 einzelnen Wäscheklammern kommen 3 gestrichelte, erfundene. So wären es 5 Packungen mit je 4.");
 }
 folge($("a-zwanzig"), [
-  { frage: "Was müsste im Raum stehen, damit 5 · 4 zu den Stühlen passt?", antworten: [["5 einzelne Stühle und 4 Stapel", false, "5 · 4 heißt: 5-mal gleich viele, nämlich 4. Was steht dann 5-mal da?"], ["2 einzelne Stühle und 3 Stapel mit je 4", false, "Das steht wirklich da, und das sind 14."], ["5 Stapel mit je 4 Stühlen", true, "5 · 4 zählt 5 volle Stapel. Die 2 einzelnen Stühle hat er also mitgezählt, als wären sie auch Stapel."]] },
-  { frage: "Wie viele Stühle hat er damit dazuerfunden?", einheit: "Stühle", wert: 6, ok: "20 − 14 = 6. Auf jedem einzelnen Stuhl fehlen 3 bis zum vollen Stapel. Mal gehört zur Gruppe: 2 + 3 · 4 heißt 2 + 4 + 4 + 4. Darum rechnest du hier zuerst 3 · 4.", fehler: [[14, "14 sind wirklich da. Gefragt ist, wie viele es zu 20 nicht gibt."], [3, "3 fehlen auf einem einzelnen Stuhl bis zum vollen Stapel. Es sind aber 2 einzelne."], [20, "20 ist sein Ergebnis. Wie viele davon gibt es nicht?"]], sonst: "Er kommt auf 20, wirklich da sind 14.", hilfen: ["Sein Ergebnis ist 20, richtig ist 14.", "20 − 14 = 6."] }],
+  { frage: "Was müsste er haben, damit es wirklich 5 · 4 Wäscheklammern sind?", antworten: [["5 einzelne Wäscheklammern und 4 Packungen", false, "5 · 4 heißt: 5-mal gleich viele, nämlich 4. Was ist dann 5-mal da?"], ["2 einzelne Wäscheklammern und 3 Packungen mit je 4", false, "Das hat er wirklich, und das sind 14."], ["5 Packungen mit je 4 Wäscheklammern", true, "5 · 4 zählt 5 volle Packungen. Die 2 einzelnen Wäscheklammern hat er also mitgezählt, als wären sie auch Packungen."]] },
+  { frage: "Wie viele Wäscheklammern hat er damit dazuerfunden?", einheit: "Wäscheklammern", wert: 6, ok: "20 − 14 = 6. So viele fehlen an der Leine. Bei jeder einzelnen fehlen 3 bis zur vollen Packung. 3 · 4 zählt nur die Packungen: 2 + 3 · 4 heißt 2 + 4 + 4 + 4. Darum rechnest du hier zuerst 3 · 4.", fehler: [[14, "14 sind wirklich da. Gefragt ist, wie viele es zu 20 nicht gibt."], [3, "3 fehlen bei einer einzelnen bis zur vollen Packung. Es sind aber 2 einzelne."], [20, "20 ist sein Ergebnis. Wie viele davon gibt es nicht?"]], sonst: "Er kommt auf 20, wirklich da sind 14.", hilfen: ["Sein Ergebnis ist 20, richtig ist 14.", "20 − 14 = 6."] }],
   { zeig: i => { if (i < 2) erfunden(-1); else { spiel($("b-zwanzig"), 3400, erfunden); } } });
 
 /* ---------- 2 Was kommt zuerst? ---------- */
@@ -564,20 +534,34 @@ erwisch([["Zuerst die Klammer: 7 − 2 = 5. Dann steht da 36 − 4 · 5 + 6.", "
 folge($("a-erwisch-2"), [{ frage: "Wie viele Stühle sind am Ende im Keller?", einheit: "Stühle", wert: 22, ok: "36 − 4 · 5 + 6 = 36 − 20 + 6 = 16 + 6 = 22. Mit den 6 zurückgebrachten Stühlen sind es 6 mehr als 16.", fehler: [[10, "Das ist sein Ergebnis. Die 6 Stühle kommen in den Keller zurück, also werden es mehr."], [16, "So viele sind es, bevor er die 6 zurückbringt."], [166, "Du hast zuerst 36 − 4 gerechnet. Mehr als 36 Stühle waren nie im Keller."], [14, "Du hast 4 · 7 gerechnet. In jeder Reihe stehen aber schon 2 Stühle."], [20, "So viele holt er heraus. Wie viele sind am Ende im Keller?"]], sonst: "Klammer, dann mal, dann von links nach rechts.", hilfen: ["Klammer: 7 − 2 = 5. Mal: 4 · 5 = 20.", "Von links: 36 − 20 = 16.", "16 + 6 = 22."] }],
   { zeig: i => i ? spiel($("b-erwisch-2"), 3300, t => keller($("b-erwisch-2"), t)) : keller($("b-erwisch-2"), -1) });
 
-/* Schluss: 3 Stapel mit je 6. Er zählt, prüft Stuhl 20 und setzt sich. */
-function endeFrage() { const svg = $("b-ende"), add = neuBild(svg, 300), b = 214, s = 1.8; for (const x of X1.slice(0, 2)) stuhl(add, x, b, s, BLAU); for (const x of X1.slice(2)) { stuhl(add, x, b, s, ORANGE); add(el("path", { d: `M${x - 8} 36H${x + 62}V184q-12 -14 -24 0t-23 0t-23 0Z`, fill: "#cfd8e3", stroke: RAND, "stroke-width": 4, "stroke-linejoin": "round" })); add(el("path", { d: `M${x + 72} 36h12V${b}h-12`, fill: "none", stroke: ZZ, "stroke-width": 4 })); text(add, x + 106, 126, "?", 50, "t-z"); } spanne(add, 34, 186, 234, "2 einzelne", { px: 34 }); spanne(add, 280, 676, 234, "3 Stapel mit je ?", { px: 34 }); svg.setAttribute("aria-label", "2 einzelne Stühle und 3 zugedeckte Stapel. Wie viele Stühle in jedem Stapel sind, ist gesucht."); }
-async function szeneEndlich() {
-  const svg = $("b-ende"), blase = $("blase-ende"), nr = (laeufe.get(svg) || 0) + 1; laeufe.set(svg, nr); const alt = () => laeufe.get(svg) !== nr || !svg.getBoundingClientRect().height, zeit = zeitlauf(alt), T = ["2 + 3 · 6", "= 2 + 18 = 20"], N = 6, S1 = wandern(6, 1e6), x20 = platz(19, 6)[0] + 14, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = !profAn; };
-  svg.setAttribute("aria-label", "Professor Daumen prüft Stuhl 20 und setzt sich darauf. Diesmal steht dort ein Stuhl."); const rahmen = svg.closest(".rahmen"); rahmen.classList.add("klebt");
-  const P = p => profAn ? p : null, SITZ = { x: x20 - 1, y: BODEN + 12, wie: ["stolz", { ...SITZT, hals: "translate(0 0)" }] };
-  if (!ruhig) {
-    await warte(700); if (alt()) return; await zeit(2500, u => saal(svg, { stuehle: wandern(6, u * 2500), tafel: T, prof: P({ x: 690 }) })); if (alt()) return;
-    saal(svg, { stuehle: S1, n: N, tafel: T, prof: P({ x: 690, wie: ["steht", { arm: [40, 60], gesicht: "peilt" }] }) }); sag("„18, 19, 20. Der hier ist echt.“"); await warte(2300); if (alt()) return;
-    await zeit(500, u => saal(svg, { stuehle: S1, n: N, tafel: T, prof: P({ x: 690 + (SITZ.x - 690) * u, y: BODEN + 4 + 8 * u, wie: ["steht", SITZT] }) })); if (alt()) return;
-  }
-  saal(svg, { stuehle: S1, n: N, tafel: T, prof: P(SITZ) }); sag("„Den Vortrag halte ich heute im Sitzen. Sicher ist sicher.“");
+/* Schluss: 3 Packungen mit je 6. Alle Handtücher hängen, die Krabben haben frei */
+function endeFrage() { const svg = $("b-ende"), add = neuBild(svg, 236); for (const i of [0, 1]) wk(add, ...VORRAT[i], WS, BLAU); for (const k of [2, 3, 4]) { packung(add, k, { fill: "#f0d9b0" }); text(add, FELD(k) + 68, WY + 2, "?", 62, "t-z").style.fill = "#8a1660"; } spanne(add, SITZ(0, 1) - 20, SITZ(1, 1) + 20, WY + 72, "2 einzelne", { px: 34 }); spanne(add, FELD(2), FELD(4) + 136, WY + 72, "3 Packungen mit je ?", { px: 34 }); svg.setAttribute("aria-label", "2 einzelne Wäscheklammern und 3 geschlossene Packungen. Wie viele Wäscheklammern in jeder Packung sind, ist gesucht."); }
+/* Krabbe, die sich ausruht: Augen zu, Scheren unten */
+function krabbe(add, x, y, k) {
+  const g = add(el("g", { transform: `translate(${x} ${y}) scale(${k})`, "stroke-linecap": "round", "stroke-linejoin": "round" })), z = (d, f, b) => g.append(el("path", { d, fill: "none", stroke: f, "stroke-width": b })), R = { fill: "#e0523a", stroke: RAND, "stroke-width": 1.5 };
+  z("M-9 5l-7 6M-6 8l-5 7M9 5l7 6M6 8l5 7", "#a83420", 2.4); z("M-10 1L-19 5M10 1L19 5M-4-5V-11M4-5V-11", "#a83420", 2.6);
+  g.append(el("path", { d: "M-18 3q-9-2-9 6l6-2l-3 7q9-2 8-9zM18 3q9-2 9 6l-6-2l3 7q-9-2-8-9z", ...R }), el("ellipse", { cx: 0, cy: 2, rx: 12, ry: 8, ...R })); for (const s of [-4, 4]) g.append(el("circle", { cx: s, cy: -13, r: 3.6, fill: "#f3a27c", stroke: RAND, "stroke-width": 1 })); z("M-7-12.5H-1M1-12.5H7M-3 4q3 3 6 0", RAND, 1.4);
 }
-folge($("a-ende"), [{ frage: "Es sollen genau 20 Stühle sein: 2 + 3 · ? = 20. Wie viele Stühle gehören in jeden Stapel?", einheit: "Stühle", wert: 6, ok: "2 + 3 · 6 = 2 + 18 = 20.", fehler: [[4, "Mit 4 Stühlen je Stapel waren es nur 14. So ist er am Anfang auf dem Boden gelandet."], [18, "18 Stühle sind in allen 3 Stapeln zusammen. Wie viele sind in einem?"], [5, "Dann wären es 2 + 15 = 17 Stühle."]], sonst: k => `Rechne nach: 2 + 3 · ${zahl(k)} = ${zahl(2 + 3 * k)}. Gesucht ist 20.`, hilfen: ["Ohne die 2 einzelnen Stühle bleiben 20 − 2 = 18 für die Stapel.", "18 : 3 = 6 Stühle in jedem Stapel."] }],
+const BODEN = 316, LEINE = 104, TUCH = ["#f4cf4a", "#86cdbd", "#f09db0", "#b7a2dd", "#a6d089"], zeitlauf = alt => (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
+/* Strand mit fünf Handtüchern. n: so viele von 20 Wäscheklammern hängen schon */
+function strand(svg, n, prof) {
+  svg.setAttribute("viewBox", "0 0 720 430"); svg.replaceChildren(); svg.classList.add("hell"); const add = e => (svg.append(e), e);
+  add(kasten(0, 0, 720, 430, { fill: "#cdeafa" })); add(kasten(0, 226, 720, 52, { fill: "#5fb0d8" })); add(kasten(0, 276, 720, 154, { fill: "#f0dcae" }));
+  const e = text(add, 420, 38, "2 + 3 · 6 = 2 + 18 = 20", 40); e.style.fill = "#24221f"; e.style.stroke = "none";
+  for (const x of [168, 708]) add(linie([x, LEINE - 14], [x, 306], { stroke: "#8a5a34", "stroke-width": 9, "stroke-linecap": "round" })); add(linie([168, LEINE], [708, LEINE], { stroke: "#5b534a", "stroke-width": 4 }));
+  TUCH.forEach((f, k) => { const x = 178 + k * 105; add(el("path", { d: `M${x} ${LEINE}H${x + 98}V${LEINE + 128}q-24 8-49 0t-49 0Z`, fill: f, stroke: RAND, "stroke-width": 3, "stroke-linejoin": "round" })); add(el("path", { d: `M${x + 3} ${LEINE + 100}q24 8 46 0t46 0`, fill: "none", stroke: "#fff", "stroke-width": 9 })); });
+  reihe(n).forEach(i => wk(add, 178 + Math.floor(i / 4) * 105 + 13 + (i % 4) * 24, LEINE, .95, bunt(i)));
+  add(el("ellipse", { cx: 480, cy: 396, rx: 226, ry: 26, fill: "#cfb67f" })); add(linie([480, 400], [480, 290], { stroke: "#8a5a34", "stroke-width": 7 })); add(el("path", { d: "M330 316Q480 226 630 316Q600 302 555 316Q520 300 480 316Q440 300 405 316Q360 302 330 316Z", fill: "#e8604c", stroke: RAND, "stroke-width": 3, "stroke-linejoin": "round" }));
+  reihe(6).forEach(i => krabbe(add, 312 + i * 67, 384 + (i % 2) * 8, 1.2));
+  if (prof) { svg.closest(".seite").querySelector(".blase").style.setProperty("--sp", "11%"); const g = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(78 ${BODEN + 60}) scale(.95)` })); g.innerHTML = profBild(prof); }
+}
+async function szeneEndlich() {
+  const svg = $("b-ende"), blase = $("blase-ende"), nr = (laeufe.get(svg) || 0) + 1; laeufe.set(svg, nr); const alt = () => laeufe.get(svg) !== nr || !svg.getBoundingClientRect().height, zeit = zeitlauf(alt), sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = !profAn; }, P = w => profAn ? w : null;
+  svg.setAttribute("aria-label", "5 Handtücher hängen an der Leine, jedes an 4 Wäscheklammern: 2 blaue und 18 orange, zusammen 20. Sechs Krabben ruhen sich unter einem Sonnenschirm aus."); svg.closest(".rahmen").classList.add("klebt");
+  if (!ruhig) { strand(svg, 0, P("steht")); await warte(700); if (alt()) return; await zeit(3000, u => strand(svg, Math.round(20 * u), P("steht"))); if (alt()) return; sag("„18, 19, 20. Diesmal reicht es.“"); await warte(2300); if (alt()) return; }
+  strand(svg, 20, P("stolz")); sag("„Heute haben die Krabben frei.“");
+}
+folge($("a-ende"), [{ frage: "Es sollen genau 20 Wäscheklammern sein: 2 + 3 · ? = 20. Wie viele gehören in jede Packung?", einheit: "Wäscheklammern", wert: 6, ok: "2 + 3 · 6 = 2 + 18 = 20.", fehler: [[4, "Mit 4 in jeder Packung waren es nur 14. Das hat am Anfang nicht gereicht."], [18, "18 sind in allen 3 Packungen zusammen. Wie viele sind in einer?"], [5, "Dann wären es 2 + 15 = 17 Wäscheklammern."]], sonst: k => `Rechne nach: 2 + 3 · ${zahl(k)} = ${zahl(2 + 3 * k)}. Gesucht ist 20.`, hilfen: ["Ohne die 2 einzelnen bleiben 20 − 2 = 18 für die Packungen.", "18 : 3 = 6 Wäscheklammern in jeder Packung."] }],
   { zeig: i => { if (i) { $("schluss").hidden = false; szeneEndlich(); } else endeFrage(); } });
 
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */

@@ -190,30 +190,10 @@ function stube(svg, { sag = "", lampe = true } = {}) {
   const stand = (euro, text = "", hops = 0) => { const h = euro * ST.m, y = ST.boden - h; q(".s").setAttribute("y", y); q(".s").setAttribute("height", h); q(".w").setAttribute("y", y + 27); q(".z").setAttribute("y", y + 63); q(".z").textContent = text; q(".z").style.fill = text.includes("?") ? "#8a1660" : "#b84a00"; p.style.transform = ort(ST.x, y - 2 - hops); };
   return { p, lam, stapel, stand, q, jahr: n => { q(".jahr").textContent = n; }, wackel: w => { lam.style.transform = ort(l, 56, w); } };
 }
-const STECKT = "„Wer hat die Lampe tiefer gehängt?“";
-/* Denkblase: 1000 € heute, wie viel nach 10 Jahren? Am Schluss: Die Stufen wachsen, wie hoch ist die letzte? */
-const denkKalender = (g, x, y, wort, n) => { g.append(el("rect", { x: x - 52, y: y - 62, width: 104, height: 124, rx: 6, fill: "#fff", stroke: "#24221f", "stroke-width": 4 }), el("path", { d: `M${x - 50} ${y - 56}a4 4 0 0 1 4 -4h92a4 4 0 0 1 4 4v36h-100z`, fill: "#d6402b" })); denkText(g, x, y - 39, wort, 32, "#fff"); denkText(g, x, y + 24, n, 62); };
-const denkStufen = (g, hoehe, f, rand) => { for (let i = 0; i <= 10; i++) g.append(el("rect", { x: 104 + i * 27, y: -58 - hoehe(i), width: 27, height: hoehe(i), fill: f, stroke: rand, "stroke-width": 3 })); };
-const nachZehn = g => { denkText(g, 176, -130, "1000 €", 66); denkPfeil(g, [288, -130], [330, -130]); denkKalender(g, 396, -130, "Jahr", "10"); denkPfeil(g, [462, -130], [504, -130]); denkText(g, 580, -130, "? €", 78, DENKFRAGE); };
-const gleicheStufen = g => { denkStufen(g, i => 62 + i * 6.2, "#f3b27a", "#b84a00"); denkText(g, 528, -124, "2000 €", 66, "#b84a00"); }; // sein Denkfehler: jedes Jahr 100 €
-const wachsendeStufen = g => { denkStufen(g, i => 54 * 1.1 ** i, "#ecd9e6", DENKFRAGE); denkText(g, 510, -136, "? €", 100, DENKFRAGE); };
-async function szeneStapel(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
-  blase.hidden = true; ziel.innerHTML = "<svg></svg>";
-  const svg = ziel.firstChild, z = stube(svg, { sag: "Professor Daumen steht auf einem Stapel Schulden, 1000 €. Über ihm hängt eine Lampe. In seiner Denkblase steht: 1000 €, dann das Jahr 10, dann Fragezeichen Euro. Dann denkt er an lauter gleich hohe Stufen bis 2000 €. Der Kalender zählt 10 Jahre. Der Stapel wächst jedes Jahr schneller, bis der Kopf vom Professor in der Lampe steckt. In der Denkblase sind jetzt Stufen, die immer höher werden, daneben Fragezeichen Euro." }), KASTEN = { x: 30, y: -238, b: 660, h: 222 }, letzt = "„Wer hat die Lampe tiefer gehängt?“";
-  denkRaum(svg, 246, "#f6ecd6"); z.lam.prepend(el("path", { d: "M0-302V-138", stroke: "#3a3a3a", "stroke-width": 5 })); const frage = () => denkBlase(svg, { ...KASTEN, kopf: [524, 60] }, wachsendeStufen);
-  if (ruhig) { z.jahr(10); profHaltung(z.p, "erschrickt"); z.stand(KN10, "? €"); frage(); sag(letzt); return fertig(); }
-  const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  z.stand(1000, "1000 €"); profHaltung(z.p, ["steht", { arm: [40, 150] }]); await warte(700); if (alt()) return;
-  await denkAblauf(svg, alt, { ...KASTEN, kopf: [532, 186] }, nachZehn, gleicheStufen); if (alt()) return;
-  profHaltung(z.p, "steht"); sag("„Bei 2000 € passt mein Kopf genau unter die Lampe.“");
-  for (let j = 1; j <= 10; j++) { z.jahr(j); if (j === 9) { blase.hidden = true; profHaltung(z.p, "erschrickt"); } const a = 1000 * 1.1 ** (j - 1), b = 1000 * 1.1 ** j; await zeit(380, u => { const v = Math.min(u * 1.5, 1); z.stand(a + (b - a) * v * v * (3 - 2 * v), "? €", Math.sin(v * Math.PI) * 5); if (j > 8) z.wackel(Math.sin(u * 8) * 4 * (1 - u)); }); if (alt()) return; }
-  sag(letzt); await zeit(800, u => z.wackel(Math.sin(u * 18) * 7 * (1 - u))); if (alt()) return;
-  await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
-}
-
 /* ---------- 1 Der Stapel ---------- */
-beimZeigen["stapel-1"] = einmal(filmBuehne($("stapel-1"), szeneStapel));
+/* Film: Die Vorlesestunde, 3D. Drehbuch: entwurf/drehbuecher/zinseszins.md, Szene: entwurf/3d. Lässt er sich nicht abspielen, zeigt szeneFilm das Schlussbild. */
+const FILMTEXT = "Professor Daumen liest 9 Mäusen vor. Sie sitzen in 3 Reihen auf Kissen. Auf einem Plakat steht: 3 Mäuse, plus 1 Maus. Er fragt sich: Wie viele Mäuse sind es am Tag 10? Am Tag 2 bringt jede Reihe 1 neue Maus mit. Die 3 neuen tragen rote Mützen und bilden eine eigene Reihe. Er denkt: Jeden Tag kommen 3 dazu, und legt 3 Kissen hin. Am Tag 3 bringen die alten Reihen 3 neue Mäuse mit, und auch die rote Reihe bringt eine mit. Für sie ist kein Kissen da. Sie springt ihm in die Haare. Am Tag 8 öffnet er stolz die Tür, mit 3 Kissen in der Hand. Vor ihm stehen 16 neue Mäuse. Eine Karte zeigt: „jeden Tag plus 3“ ist falsch, am Tag 3 waren es plus 4, denn auch die neuen bringen Mäuse mit. Am Schluss ist das Zimmer voll, und er fragt sich wieder: Wie viele Mäuse sind es am Tag 10?";
+beimZeigen["stapel-1"] = einmal(filmBuehne($("stapel-1"), szeneFilm("zinseszins-1", FILMTEXT)));
 { const z = stube($("b1"), { sag: "Jahr 10. Professor Daumen steht auf dem Stapel Schulden. Sein Kopf steckt in der Lampe. Wie hoch die Schulden sind, steht nicht da." }); z.jahr(10); profHaltung(z.p, "erschrickt"); z.stand(KN10, "? €"); }
 let tipp = "";
 { const ziel = $("a-tipp"); ziel.innerHTML = `<div class="aufgabe"><p>Was vermutest du: Wie hoch sind die Schulden nach 10 Jahren?</p><div class="auswahl"></div><div class="antwort" role="status"></div></div>`;

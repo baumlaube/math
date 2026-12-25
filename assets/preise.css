@@ -10,14 +10,9 @@
 .griff:focus-visible{outline:none}.griff:focus-visible .rand{stroke:var(--z);stroke-width:6}
 #ueb-gegeben{font-size:1.2rem;line-height:1.45;font-weight:600}
 .tafel{font-size:1.15rem}
-#pulli-1 .blase:before{left:calc(55% - .5rem)}#ende .blase:before{left:calc(55% - .5rem)}
+#ende .blase:before{left:calc(55% - .5rem)}
 /* Wiederholknopf bekommt eine eigene Zeile unter dem Bild, er verdeckt nichts */
 .rahmen:not(.wechsel)>.ecke{position:static;grid-column:1/-1;justify-self:end;padding:0 .3rem .3rem}
-/* Unter dem Film steht die Tafel, das Schlussbild bleibt frei */
-#pulli-1 .zwischen{position:static;background:#1c1a17}
-#pulli-1.film .rahmen{padding-bottom:3.6rem}
-#pulli-1.film .rahmen:has(.zwischen:not([hidden])){padding-bottom:0}
-#pulli-1.film .ecke{top:auto;bottom:.4rem;left:.4rem;right:auto}
 #pulli-1:not(.film) .rahmen{padding-bottom:3.3rem}
 #pulli-1:not(.film) .ecke{top:auto;bottom:.3rem;left:.3rem;right:auto}
 .ohne-prof #pulli-1 .ecke{position:absolute}

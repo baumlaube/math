@@ -2,14 +2,8 @@
 .hell{--text:#24221f;--papier:#fff;--klein:#b84a00;--gross:#1259a8;--z:#8a1660;--gut:#1d6b34;--linie:#d9d2c5;--leise:#625d55}
 svg.hell{background:#fff}
 svg .gr{font-size:46px;font-weight:800}
-/* Erste Seite: Nach dem Film bleibt das Endbild frei, die Tafel steht darunter */
-#bude-1 .zwischen{position:static;background:#1c1a17}
-#bude-1 .zwischen strong{margin:.2rem 0}
-#bude-1 .pfeil{top:.4rem;right:.4rem;bottom:auto}
-/* Knöpfe in den freien Himmel zwischen Schirm und Schild */
-#bude-1 .ecke{top:14%;left:43%;right:auto;bottom:auto}
-.ohne-prof #bude-1 .ecke{position:absolute;padding:0}
-#bude-1 .blase:before,#ende .blase:before{left:22%}
+#bude-1:not(.film) .ecke{left:auto;right:.3rem;top:.2rem}
+#ende .blase:before{left:22%}
 .ohne-prof .prof-da{display:none}
 /* Drei Antworten je Zeile */
 .zeilenwahl{display:grid;gap:.9rem}
@@ -30,9 +24,5 @@ svg .gr{font-size:46px;font-weight:800}
 /* Seiten ohne Aufgabe: Pfeil unter das Bild */
 #heft-1-seite .rahmen,#heft-2-seite .rahmen{grid-template-columns:minmax(0,1fr)}
 #heft-1-seite .rahmen>.pfeil,#heft-2-seite .rahmen>.pfeil{justify-self:end;margin:0 .6rem .6rem}
-/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
-#bude-1.film .zwischen{position:static;background:#1c1a17}
-#bude-1.film .pfeil.nur-film,#bude-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#bude-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem;padding:0;flex-direction:row}
 #bude-1 #film-blase{min-width:14rem}
 @media (min-width:52rem){#bude-1.film .rahmen{max-width:clamp(20rem,calc((100vh - 31rem) * 1.08),32rem)}#bude-1.film .zwischen{padding:.5rem;gap:.4rem;font-size:.95rem;line-height:1.3}#bude-1.film .zwischen strong{font-size:1.1rem;margin:.1rem 0}#bude-1.film .zwischen p{margin:0}}

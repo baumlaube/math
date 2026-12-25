@@ -1,6 +1,6 @@
 "use strict";
 /* Lektion Ungleichungen. Gerüst in kurs.js, Grundformen in figuren.js, Professor in professor.js, Bewegung in bewegung.js. Bausteine wie in geteilt.js.
-   Farben: Blau = Lösungen auf der Zahlengeraden, Orange = was man auf beiden Seiten tut, Lila = gesucht, Rot = die Grenze am Aufzug. */
+   Farben: Blau = Lösungen auf der Zahlengeraden, Orange = was man auf beiden Seiten tut, Lila = gesucht, Rot = die Grenze an der Brücke. */
 const GR = "var(--gross)", KL = "var(--klein)", ZZ = "var(--z)", LEISE = "var(--leise)", GUT = "var(--gut)", TX = "var(--text)", RAND = "#3b2c21", ROT = "#c22a22";
 const reihe = n => Array.from({ length: n }, (_, i) => i), zw = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), kleinst = (v, a, b) => Math.min(Math.max(v, a), b);
 const neuBild = (svg, h) => { svg.setAttribute("viewBox", `0 0 720 ${Math.round(h)}`); svg.replaceChildren(); return e => (svg.append(e), e); };
@@ -158,73 +158,42 @@ function strahlBau(ziel, s) {
   mal();
 }
 
-/* ---------- Der Aufzug ----------
-   Rechts die Kabine mit der Waage darüber, links der Stapel. Boden bei y = 400. 12 Kisten zu je 25 kg, der Professor wiegt 75 kg. */
-const BODEN = 400, KB = 50, KH = 42, VOR = 262, DRIN = 428;
-const vomStapel = (k, h = 4) => [16 + (2 - k % 3) * KB, BODEN - (h - Math.floor(k / 3)) * KH], imAufzug = k => [642 - Math.floor(k / 3) * KB, BODEN - (k % 3 + 1) * KH];
+/* ---------- Die Brücke ----------
+   Dasselbe Bild wie im Film: Schild und Stapel links, die Waage im Weg, dahinter die Schranke und die Brücke, rechts die Anzeige. Boden bei y = 420. 12 Kisten zu je 25 kg, der Professor wiegt 75 kg. */
+const BODEN = 420, KB = 50, KH = 42, VOR = 226, DRIN = 366;
+const vomStapel = (k, h = 4) => [16 + (2 - k % 3) * KB, BODEN - (h - Math.floor(k / 3)) * KH], aufWaage = k => [574 - Math.floor(k / 3) * KB, BODEN - (k % 3 + 1) * KH];
 const kiste = (x, y, b = 48, h = 41) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" stroke="${RAND}" stroke-width="2"><rect width="${b}" height="${h}" fill="#d9ae72"/><path d="M0 ${h * .3}H${b}M0 ${h * .7}H${b}" stroke="#a87f48"/><rect width="${b}" height="${h}" fill="none"/></g>`;
 const gruppe2 = (add, html, attr = {}) => { const g = add(el("g", attr)); g.innerHTML = html; return g; };
 const figur2 = (add, x, y, s, wie, rechts) => gruppe2(add, profBild(wie), { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${rechts ? -s : s} ${s})`, "stroke-linecap": "round", "stroke-linejoin": "round" });
-/* Waage: Balken bis zur roten Marke bei 300 kg. lampe: 1 gut, -1 zu schwer, 0 aus */
-function waage(add, kg, { x = 384, y = 78, lampe = 0, unten = "", kl = "" } = {}) {
-  add(kasten(x - 18, y - 60, 340, 124, { rx: 10, fill: "#f7f3ea", stroke: RAND, "stroke-width": 3 })); text(add, x + 152, y - 32, "höchstens 300 kg", 32);
-  add(kasten(x, y, 270, 24, { fill: "#fff", stroke: RAND, "stroke-width": 2.5 })); add(kasten(x + 1, y + 1.5, Math.max(kleinst(kg, 0, 385) * .7 - 1, 0), 21, { fill: kg > 300 ? ROT : "#3b78b5" })); add(linie([x + 210, y - 9], [x + 210, y + 33], { stroke: ROT, "stroke-width": 7 }));
-  add(el("circle", { cx: x + 296, cy: y + 12, r: 17, fill: lampe > 0 ? "#2f9c57" : lampe < 0 ? ROT : "#cfc9bd", stroke: RAND, "stroke-width": 2.5 })); if (lampe) add(el("path", { d: lampe > 0 ? `M${x + 288} ${y + 12}l6 7l11-13` : `M${x + 289} ${y + 5}l14 14m0-14l-14 14`, fill: "none", stroke: "#fff", "stroke-width": 4, "stroke-linecap": "round" }));
-  if (unten) text(add, x + 135, y + 46, unten, 32, kl);
-}
-/* Denkblase ohne Worte: Er und wie viele Kisten zusammen reichen genau bis zur roten Marke? */
-function denkblase(add, u) {
-  if (u <= 0) return; const g = add(el("g", { opacity: u })), a = e => (g.append(e), e), K = [[64, 62, 46], [130, 48, 40], [200, 50, 42], [272, 58, 46], [292, 112, 44], [226, 138, 40], [150, 142, 38], [76, 128, 46]];
-  for (const [f, w] of [[RAND, 4], ["#fff", 0]]) { K.forEach(([x, y, r]) => a(el("circle", { cx: x, cy: y, r: r + w, fill: f }))); a(kasten(60, 40, 220, 110, { fill: f })); }
-  [[246, 192, 9], [254, 211, 6]].forEach(([x, y, r]) => a(el("circle", { cx: x, cy: y, r, fill: "#fff", stroke: RAND, "stroke-width": 3 })));
-  figur2(a, 68, 154, .72, "steht", true); text(a, 119, 112, "+", 44); gruppe2(a, kiste(142, 104, 56, 48)); text(a, 170, 72, "?", 58, "t-z");
-  a(el("path", { d: "M212 104H242M232 93l11 11l-11 11", fill: "none", stroke: RAND, "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }));
-  a(kasten(264, 36, 30, 118, { fill: "#fff", stroke: RAND, "stroke-width": 3 })); a(kasten(265.5, 68, 27, 84.5, { fill: "#3b78b5" })); a(linie([254, 68], [304, 68], { stroke: ROT, "stroke-width": 7 }));
-}
-/* da(k): 0 = Kiste k liegt im Stapel, 1 = im Aufzug, dazwischen fliegt sie. prof: { x, wie, rechts }. tuer, fahrt: 0 bis 1 */
-function aufzug(svg, { n = 12, da = () => 0, prof = null, tuer = 0, fahrt = 0, kg = null, lampe = 0, tief = 0, blase = 0, unten = "", kl = "", masse = true, links = [], stapel = true, viele = false, fliege = null } = {}) {
-  svg.setAttribute("viewBox", "0 0 720 456"); svg.replaceChildren(); svg.classList.add("hell"); const add = e => (svg.append(e), e);
-  add(kasten(0, 0, 720, 456, { fill: "#e3ebf0" })); add(kasten(0, BODEN, 720, 56, { fill: "#cbb694" })); add(linie([0, BODEN], [720, BODEN], { stroke: "#927a5e", "stroke-width": 4 }));
-  add(kasten(366, 146, 340, 254, { fill: "#6b6f78", stroke: RAND, "stroke-width": 3 })); const innen = add(el("g", { transform: `translate(0 ${tief})` })), rein = e => (innen.append(e), e);
-  rein(kasten(376, 154, 320, 246, { fill: "#f2e3b8" })); const L = reihe(n).map(da), liegen = L.filter(u => u >= 1).length;
-  if (!fahrt) gruppe2(rein, L.map((u, k) => u >= 1 ? kiste(...imAufzug(k)) : "").join("")); const drin = prof && prof.x > 360 && tuer < 1; if (drin) figur2(rein, prof.x, BODEN, 1.22, prof.wie, prof.rechts);
-  if (tief) add(kasten(366, BODEN + 1, 340, tief + 2, { fill: "#6b6f78" }));
-  if (tuer > 0) for (const s of [0, 1]) { const b = 160 * tuer, x = s ? 696 - b : 376; add(kasten(x, 152, b, 248, { fill: "#a9b4bd", stroke: RAND, "stroke-width": 2.5 })); if (tuer > .8) { const fx = s ? x + 34 : x + b - 74; add(kasten(fx, 186, 40, 110, { fill: "#2f3338", stroke: RAND, "stroke-width": 2.5 })); if (fahrt < 1) add(kasten(fx + 2, 188, 36, 106 * (1 - fahrt), { fill: "#f2e3b8" })); } }
-  if (fahrt > 0) { add(el("path", { d: `M536 ${330 - 16 * (fahrt % 1)}l-26 30h52z`, fill: "#2f9c57", stroke: RAND, "stroke-width": 2.5 })); }
-  waage(add, kg ?? 25 * liegen + (drin ? 75 : 0), { lampe, unten, kl });
+const LAND = `<rect width="720" height="474" fill="#dcedf6"/><path d="M0 92Q130 40 300 84T720 62V474H0Z" fill="#a9d097"/><path d="M462 108H500L520 70H478Z" fill="#dccb9f"/><rect y="150" width="720" height="62" fill="#6db6de"/><path d="M30 168h46M150 196h40M250 172h36M560 170h30M600 198h44" stroke="#c9e6f4" stroke-width="4" stroke-linecap="round"/><path d="M398 212H562L690 474H190Z" fill="#dccb9f"/><path d="M396 222L446 108H514L564 222Z" fill="#c08a4c" stroke="#6b4320" stroke-width="3"/><path d="M439 124H521M431 142H529M423 160H537M415 180H545M406 201H554" stroke="#6b4320" stroke-width="2"/><path d="M394 222V178L444 84M566 222V178L516 84" fill="none" stroke="#6b4320" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><rect x="104" y="100" width="10" height="130" fill="#7a4b2a"/><rect x="12" y="10" width="194" height="96" rx="9" fill="#fff" stroke="${ROT}" stroke-width="6"/><path d="M268 404H616L640 432H244Z" fill="#8e96a2" stroke="${RAND}" stroke-width="2.5"/><path d="M244 432H640V441H244Z" fill="#5b636e" stroke="${RAND}" stroke-width="2.5"/>`;
+/* da(k): 0 = Kiste k liegt im Stapel, 1 = auf der Waage, dazwischen fliegt sie. prof: { x, wie, rechts }. geht: 0 bis 1, er schiebt die Kisten über die Brücke.
+   kg: was die Anzeige zeigt, auch als Text. auf: 0 bis 1, so weit ist die Schranke offen */
+function bruecke(svg, { n = 12, da = () => 0, prof = null, geht = 0, kg = null, auf = 0, zeichen = true, kl = "", masse = true, links = [], oben = "", stapel = true, viele = false, fliege = null } = {}) {
+  svg.setAttribute("viewBox", "0 0 720 474"); svg.replaceChildren(); svg.classList.add("hell"); const add = e => (svg.append(e), e); gruppe2(add, LAND);
+  text(add, 109, 38, "höchstens", 32); text(add, 109, 76, "300 kg", 38);
+  // Schranke: Drehpunkt rechts, dahinter die Brücke
+  add(kasten(640, 250, 20, 96, { fill: "#4a5563", stroke: RAND, "stroke-width": 2 })); gruppe2(add, `<rect x="250" y="253" width="400" height="14" rx="7" fill="#fff" stroke="${RAND}" stroke-width="2"/>${reihe(5).map(i => `<rect x="${256 + i * 80}" y="254" width="40" height="12" fill="${ROT}"/>`).join("")}<circle cx="650" cy="260" r="10" fill="${RAND}"/>`, { transform: `rotate(${(68 * auf).toFixed(1)} 650 260)` });
+  // Anzeige: Gewicht, darunter auf oder zu. Das Wort sagt es auch ohne Farbe
+  const L = reihe(n).map(da), liegen = L.filter(u => u >= 1).length, drin = prof && prof.x > 300, z = kg ?? 25 * liegen + (drin ? 75 : 0), zahl = typeof z === "number", w = !zeichen || !zahl && kl || z === 0 ? 0 : zahl && z <= 300 ? 1 : -1;
   const vom = k => vomStapel(k, viele ? 5 : 4); if (stapel) gruppe2(add, (viele ? reihe(6).map(k => kiste(16 - KB, BODEN - (k + 1) * KH)).join("") : "") + reihe(viele ? 15 : 12).reverse().map(k => (L[k] ?? 0) <= 0 ? kiste(...vom(k)) : "").join("")); // viele: Der Stapel geht links aus dem Bild
-  gruppe2(add, L.map((u, k) => u > 0 && u < 1 ? kiste(misch(vom(k), imAufzug(k), u)[0], misch(vom(k), imAufzug(k), u)[1] - 60 * Math.sin(Math.PI * u)) : "").join(""));
-  if (prof && !drin && prof.x <= 360) figur2(add, prof.x, BODEN, 1.22, prof.wie, prof.rechts);
-  if (masse) { if (stapel && L.some(u => u <= 0)) text(add, viele === "frage" ? 174 : 90, 430, viele === "frage" ? "viele Kisten, je 25 kg" : "je 25 kg", 32); else if (liegen && tuer < 1) text(add, 600, 430, "je 25 kg", 32); if (prof && tuer < 1 || prof && prof.x < 360) text(add, prof.x, 430, "75 kg", 32); }
-  links.forEach(([t, k = "", u = 1], i) => sicht(text(add, 180, 132 + i * 52, t, 34, k), u));
+  const s = 1 - .72 * geht, g = add(el("g", { transform: `translate(${(470 - 14 * geht - 470 * s).toFixed(1)} ${(BODEN - 290 * geht - BODEN * s).toFixed(1)}) scale(${s.toFixed(3)})`, opacity: geht > .9 ? (1 - geht) * 10 : 1 })), rein = e => (g.append(e), e); if (geht < 1) { gruppe2(rein, L.map((u, k) => u >= 1 ? kiste(...aufWaage(k)) : "").join("")); if (drin) figur2(rein, prof.x, BODEN, 1.22, prof.wie, prof.rechts); }
+  add(kasten(690, 230, 8, 116, { fill: "#4a5563" })); add(kasten(556, 128, 158, 104, { rx: 9, fill: "#1d2430", stroke: "#4a5563", "stroke-width": 5 })); const a = text(add, 635, 156, zahl ? `${Math.round(z)} kg` : z, String(z).length > 6 ? 22 : 34); a.style.cssText += `;stroke:none;fill:${kl ? "#f3b6e2" : "#fff"}`;
+  if (w) { add(kasten(578, 182, 114, 40, { rx: 8, fill: w > 0 ? "#5fe08a" : "#a8170f", stroke: "#fff", "stroke-width": 2.5 })); text(add, 635, 202, w > 0 ? "auf" : "zu", 32).style.cssText += `;stroke:none;fill:${w > 0 ? "#06210f" : "#fff"}`; }
+  gruppe2(add, L.map((u, k) => u > 0 && u < 1 ? kiste(misch(vom(k), aufWaage(k), u)[0], misch(vom(k), aufWaage(k), u)[1] - 60 * Math.sin(Math.PI * u)) : "").join(""));
+  if (prof && !drin) figur2(add, prof.x, BODEN, 1.22, prof.wie, prof.rechts);
+  if (masse) { if (stapel && L.some(u => u <= 0)) text(add, viele === "frage" ? 160 : 90, 456, viele === "frage" ? "viele Kisten, je 25 kg" : "je 25 kg", 30); else if (liegen && !geht) text(add, 530, 458, "je 25 kg", 30); if (prof && !geht) text(add, viele === "frage" ? DRIN + 40 : prof.x, 458, "75 kg", 30); }
+  links.forEach(([t, k = "", u = 1], i) => sicht(text(add, 146, 262 + i * 44, t, 30, k), u)); if (oben) text(add, 380, 42, oben, 38, "t-z");
   if (fliege) gruppe2(add, `<g transform="translate(${fliege[0]} ${fliege[1]})"><ellipse cx="-6" cy="-7" rx="9" ry="5" fill="#dfe9f2" stroke="${RAND}" stroke-width="1.5" transform="rotate(30 -6 -7)"/><ellipse cx="6" cy="-7" rx="9" ry="5" fill="#dfe9f2" stroke="${RAND}" stroke-width="1.5" transform="rotate(-30 6 -7)"/><ellipse rx="8" ry="6" fill="#26221f"/></g>`);
-  denkblase(add, blase);
 }
 const WIRFT = u => ["steht", { arm: [40 + 70 * u, 70 + 70 * u, 1.1], gesicht: "freundlich" }];
-async function szeneAufzug(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; }, zeit = zeitlauf(alt), voll = () => 1, letzt = "„Beim nächsten Mal will ich mitfahren.“";
-  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht mit 12 Kisten vor einem Aufzug. Er überlegt, wie viele Kisten er mitnehmen kann. Dann lädt er alle 12 ein, die Waage im Aufzug steht genau auf der roten Marke. Er steigt dazu, die Waage geht über die Marke, die Lampe wird rot. Er steigt wieder aus. Die Tür schließt, und die Kisten fahren ohne ihn nach oben. Die Frage ist noch offen."></svg>';
-  const svg = ziel.firstChild, steht = (wie, mehr = {}) => ({ prof: { x: VOR, wie, rechts: true }, ...mehr }), ende = b => aufzug(svg, steht("verlegen", { da: voll, tuer: 1, fahrt: 1, kg: 0, blase: b }));
-  if (ruhig) { sag(letzt); ende(1); return fertig(); }
-  aufzug(svg, steht("steht")); await warte(1000); if (alt()) return;
-  await zeit(350, u => aufzug(svg, steht("steht", { blase: u }))); if (alt()) return; await warte(2600); if (alt()) return;
-  sag("„Jede Kiste wiegt 25 kg. 300 : 25 = 12.“");
-  await zeit(3000, u => { const t = u * 3000, da = k => kleinst((t - k * 220) / 480, 0, 1), n = reihe(12).filter(k => da(k) >= 1).length; aufzug(svg, steht(u < .9 ? WIRFT(Math.abs(Math.sin(t / 140))) : "steht", { da, lampe: n === 12 ? 1 : 0 })); }); if (alt()) return;
-  sag("„12 Kisten. Genau 300 kg.“"); aufzug(svg, steht("stolz", { da: voll, lampe: 1 })); await warte(1200); if (alt()) return;
-  await zeit(900, u => aufzug(svg, { da: voll, lampe: VOR + (DRIN - VOR) * u > 360 ? -1 : 1, kg: 300 + 75 * weich(u, .55, .4), prof: { x: VOR + (DRIN - VOR) * u, wie: ["steht", { schritt: u * 3 * Math.PI }], rechts: true } })); if (alt()) return;
-  sag("„Ohne mich hat es noch gepasst.“");
-  await zeit(1500, u => aufzug(svg, { da: voll, lampe: Math.floor(u * 6) % 2 ? 0 : -1, kg: 375, tief: 7 * weich(u, 0, .12), prof: { x: DRIN, wie: "erschrickt", rechts: true } })); if (alt()) return;
-  await zeit(800, u => { const x = DRIN + (VOR - DRIN) * u; aufzug(svg, { da: voll, lampe: x > 360 ? -1 : 1, kg: 375 - 75 * weich(u, .3, .3), prof: { x, wie: ["steht", { schritt: u * 3 * Math.PI, gesicht: "verlegen" }], rechts: false } }); }); if (alt()) return;
-  await zeit(500, u => aufzug(svg, steht("steht", { da: voll, lampe: 1, tuer: u }))); if (alt()) return; blase.hidden = true;
-  await zeit(800, u => aufzug(svg, steht("erschrickt", { da: voll, lampe: 1, kg: 300, tuer: 1, fahrt: Math.max(u * .999, .001) }))); if (alt()) return;
-  sag(letzt); await zeit(350, u => ende(u)); if (alt()) return; ende(1); await warte(700); if (!alt()) fertig();
-}
+/* Der Film selbst ist gerechnet: assets/filme/ungleichungen-1, Quelle entwurf/3d/szenen/ungleichungen */
+const FILMTEXT = "Vor einer Holzbrücke steht ein Schild: höchstens 300 kg. Im Weg liegt eine Waage, dahinter ist eine Schranke. Professor Daumen denkt: Es müssen genau 300 kg sein. Mit 1 Kiste zeigt die Waage 25 kg, und die Schranke geht auf. Bei 5 Kisten, 125 kg, drückt er die Schranke wieder zu. Mit 12 Kisten und einem Huhn sind es 301 kg, die Schranke bleibt zu. Das Huhn springt herunter. Jetzt sind es genau 300 kg, und die Schranke geht auf. Der Professor hält sie noch fest und wird mit hochgezogen. Das Huhn geht unter ihm durch über die Brücke. Nur genau 300 kg ist falsch: 25 kg, 125 kg und 300 kg sind erlaubt. Mehr als 300 kg ist zu schwer. Jetzt will er selbst mit, er wiegt 75 kg. Wie viele Kisten darf er höchstens mitnehmen?";
 
-/* ---------- 1 Der Aufzug ---------- */
-const S1 = $("b-aufzug-1"), VOLL12 = { da: () => 1, stapel: false, masse: true };
-const nachgerechnet = (t, ganz = t < 0) => { const u = ganz ? 0 : weich(t, 500, 1500); aufzug(S1, { ...VOLL12, prof: { x: DRIN, wie: ganz ? "steht" : t > 1900 ? "erschrickt" : "steht", rechts: true }, kg: 375 * u, lampe: t > 1700 ? -1 : 0, unten: ganz ? "? kg" : `${Math.round(375 * u / 25) * 25} kg`, kl: ganz ? "t-z" : "", links: [["12 Kisten,"], ["je 25 kg"], ["und der Professor"], ["mit 75 kg"]] }); name(S1, `Der Aufzug mit 12 Kisten und dem Professor. Auf dem Schild steht: höchstens 300 kg. ${ganz ? "Das Gewicht ist gesucht." : "Die Waage zeigt 375 kg, die Lampe ist rot."}`); };
-folge($("a-aufzug-1"), [{ frage: "Wie viel kg waren im Aufzug, als der Professor dazugestiegen war?", einheit: "kg", wert: 375, ok: "12 · 25 = 300 und 300 + 75 = 375. Das ist mehr als 300 kg. Er hat nur die Kisten gerechnet und sich selbst vergessen.", fehler: [[300, "So viel wiegen die 12 Kisten allein. Der Professor steht aber auch im Aufzug."], [75, "Das ist nur der Professor. Dazu kommen 12 Kisten."], [100, "Das wäre eine Kiste und der Professor. Es sind aber 12 Kisten."], [225, "Du hast die 75 kg abgezogen. Der Professor kommt aber dazu."], [325, "Du hast nur 25 kg dazugezählt. Der Professor wiegt 75 kg."], [1200, "Du hast (25 + 75) · 12 gerechnet. Der Professor ist aber nur einmal da."]], sonst: "Rechne zuerst, wie viel die 12 Kisten wiegen. Zähl dann den Professor dazu.", hilfen: ["12 Kisten wiegen 12 · 25 = 300 kg.", "Dazu der Professor: 300 + 75 = 375 kg."] }], { zeig: i => i ? spiel(S1, 2600, nachgerechnet) : nachgerechnet(-1) });
-beimZeigen["aufzug-1"] = einmal(filmBuehne($("aufzug-1"), szeneAufzug));
+/* ---------- 1 Die Brücke ---------- */
+const S1 = $("b-bruecke-1"), VOLL12 = { da: () => 1, stapel: false, masse: true };
+const nachgerechnet = (t, ganz = t < 0) => { const u = ganz ? 0 : weich(t, 500, 1500); bruecke(S1, { ...VOLL12, prof: { x: DRIN - 6, wie: ganz ? "steht" : t > 2100 ? "erschrickt" : "steht", rechts: true }, kg: ganz ? "? kg" : Math.round(375 * u / 25) * 25, zeichen: t > 2000, kl: ganz ? "t-z" : "", links: [["12 Kisten,"], ["je 25 kg"], ["und der Professor"], ["mit 75 kg"]] }); name(S1, `Der Professor steht mit 12 Kisten auf der Waage vor der Brücke. Auf dem Schild steht: höchstens 300 kg. ${ganz ? "Das Gewicht ist gesucht." : "Die Anzeige zeigt 375 kg und zu. Die Schranke bleibt unten."}`); };
+folge($("a-bruecke-1"), [{ frage: "Der Professor stellt sich zu den 12 Kisten auf die Waage. Wie viel kg zeigt sie?", einheit: "kg", wert: 375, ok: "12 · 25 = 300 und 300 + 75 = 375. Das ist mehr als 300 kg, die Schranke bleibt zu. 12 Kisten sind also zu viele, wenn er mitgeht.", fehler: [[300, "So viel wiegen die 12 Kisten allein. Der Professor steht aber auch auf der Waage."], [75, "Das ist nur der Professor. Dazu kommen 12 Kisten."], [100, "Das wäre eine Kiste und der Professor. Es sind aber 12 Kisten."], [225, "Du hast die 75 kg abgezogen. Der Professor kommt aber dazu."], [325, "Du hast nur 25 kg dazugezählt. Der Professor wiegt 75 kg."], [1200, "Du hast (25 + 75) · 12 gerechnet. Der Professor ist aber nur einmal da."]], sonst: "Rechne zuerst, wie viel die 12 Kisten wiegen. Zähl dann den Professor dazu.", hilfen: ["12 Kisten wiegen 12 · 25 = 300 kg.", "Dazu der Professor: 300 + 75 = 375 kg."] }], { zeig: i => i ? spiel(S1, 2800, nachgerechnet) : nachgerechnet(-1) });
+beimZeigen["bruecke-1"] = einmal(filmBuehne($("bruecke-1"), szeneFilm("ungleichungen-1", FILMTEXT)));
 
 /* ---------- 2 Höchstens ---------- */
 const S2 = $("b-hoechstens");
@@ -235,8 +204,8 @@ function schild(i, t = 9e3) {
 }
 function svgHell(s) { s.classList.add("hell"); }
 folge($("a-hoechstens"), [
-  { frage: "Der Aufzug misst das Gewicht. Tipp alle Gewichte in kg an, die erlaubt sind.", bau: (z, s) => mehrfach(z, { ...s, zahlen: [120, 299, 300, 301, 375, 50], ist: n => n <= 300, warum: n => `${n} kg ist mehr als 300 kg. Das ist zu schwer.`, fehlt: l => l.includes(300) ? "Denk an die Grenze: Genau 300 kg sind noch nicht zu viel." : "Ist weniger als 300 kg auch erlaubt?" }), ok: "50, 120, 299 und 300 kg sind erlaubt. Genau 300 kg gehört auch dazu.", hilfen: ["„Höchstens 300“ heißt: 300 oder weniger.", "Erlaubt sind 50, 120, 299 und 300 kg."] },
-  { frage: "x ist das Gewicht in kg. „Kleiner oder gleich“ schreibt man mit ≤. Der Strich unter dem Zeichen steht für „oder gleich“. Wie schreibst du: höchstens 300 kg?", antworten: [["x < 300", false, "Dann wäre genau 300 kg verboten. Der Aufzug trägt aber auch genau 300 kg."], ["x = 300", false, "Dann wäre nur genau 300 kg erlaubt. Leichter darf der Aufzug aber auch sein."], ["x ≤ 300", true, "Lies: x ist kleiner oder gleich 300. So ein Satz mit &lt;, &gt;, ≤ oder ≥ heißt <strong>Ungleichung</strong>."], ["x ≥ 300", false, "Das heißt: größer oder gleich 300. Dann müsste der Aufzug mindestens so schwer sein."]] }],
+  { frage: "Die Waage misst das Gewicht. Tipp alle Gewichte in kg an, die erlaubt sind.", bau: (z, s) => mehrfach(z, { ...s, zahlen: [120, 299, 300, 301, 375, 50], ist: n => n <= 300, warum: n => `${n} kg ist mehr als 300 kg. Das ist zu schwer.`, fehlt: l => l.includes(300) ? "Denk an die Grenze: Genau 300 kg sind noch nicht zu viel." : "Ist weniger als 300 kg auch erlaubt?" }), ok: "50, 120, 299 und 300 kg sind erlaubt. Genau 300 kg gehört auch dazu.", hilfen: ["„Höchstens 300“ heißt: 300 oder weniger.", "Erlaubt sind 50, 120, 299 und 300 kg."] },
+  { frage: "x ist das Gewicht in kg. „Kleiner oder gleich“ schreibt man mit ≤. Der Strich unter dem Zeichen steht für „oder gleich“. Wie schreibst du: höchstens 300 kg?", antworten: [["x < 300", false, "Dann wäre genau 300 kg verboten. Die Brücke trägt aber auch genau 300 kg."], ["x = 300", false, "Dann wäre nur genau 300 kg erlaubt. Weniger ist aber auch erlaubt."], ["x ≤ 300", true, "Lies: x ist kleiner oder gleich 300. So ein Satz mit &lt;, &gt;, ≤ oder ≥ heißt <strong>Ungleichung</strong>."], ["x ≥ 300", false, "Das heißt: größer oder gleich 300. Dann müssten es mindestens 300 kg sein."]] }],
   { zeig: i => i === 1 ? spiel(S2, 1700, t => schild(1, t)) : (i && still(S2), schild(i)) });
 
 /* ---------- 3 Die Zeichen ---------- */
@@ -481,18 +450,19 @@ folge($("a-erwisch-2"), [
 
 /* ---------- 24 Schluss ---------- */
 const SE = $("b-ende"), ZIEL = "9 · 25 + 75 = 300";
-function schlussFilm(t) { // 9 Kisten, er steigt ein, eine Fliege setzt sich dazu, dann geht es los
-  const da = k => k < 9 ? kleinst((t - k * 220) / 480, 0, 1) : 0, geht = weich(t, 2500, 900), x = VOR + (DRIN - VOR) * geht, fu = t < 4300 ? 0 : t < 5200 ? weich(t, 4300, 900) : t < 6400 ? 1 : 1 + weich(t, 6400, 800), sitzt = fu === 1, tuer = weich(t, 7300, 500), fahrt = tuer < 1 ? 0 : kleinst((t - 7800) / 900, .001, 1);
-  const f = fu <= 0 ? null : fu <= 1 ? [330 + (567 - 330) * fu + 10 * Math.sin(t / 60) * (1 - fu), 180 + 88 * fu + 14 * Math.sin(t / 90) * (1 - fu)] : [567 + (42 - 567) * (fu - 1), 268 + (309 - 268) * (fu - 1) - 120 * Math.sin(Math.PI * (fu - 1))];
-  aufzug(SE, { viele: true, da, tuer, fahrt, fliege: f, kg: fahrt ? (fahrt < 1 ? 300 : 0) : 25 * reihe(9).filter(k => da(k) >= 1).length + 75 * weich(t, 2900, 400) + (sitzt ? 8 : 0), lampe: fahrt ? 0 : geht < 1 ? 0 : sitzt ? (Math.floor(t / 160) % 2 ? -1 : 0) : 1, prof: fahrt ? null : { x, wie: t < 2300 ? WIRFT(Math.abs(Math.sin(t / 140))) : geht < 1 && t > 2500 ? ["steht", { schritt: geht * 3 * Math.PI }] : sitzt ? "erschrickt" : t > 3400 ? "stolz" : "steht", rechts: true }, unten: "", links: geht === 1 ? [[ZIEL, "t-z"]] : [] });
+function schlussFilm(t) { // 9 Kisten, er stellt sich dazu, eine Fliege setzt sich darauf, dann geht er hinüber
+  const da = k => k < 9 ? kleinst((t - k * 220) / 480, 0, 1) : 0, zu = weich(t, 2500, 900), x = VOR + (DRIN + 20 - VOR) * zu, fu = t < 4300 ? 0 : t < 5200 ? weich(t, 4300, 900) : t < 6400 ? 1 : 1 + weich(t, 6400, 800), sitzt = fu === 1, geht = weich(t, 7400, 1250);
+  const f = fu <= 0 ? null : fu <= 1 ? [330 + (560 - 330) * fu + 10 * Math.sin(t / 60) * (1 - fu), 180 + 108 * fu + 14 * Math.sin(t / 90) * (1 - fu)] : [560 + (42 - 560) * (fu - 1), 288 + (329 - 288) * (fu - 1) - 120 * Math.sin(Math.PI * (fu - 1))];
+  const auf = weich(t, 550, 500) * (1 - weich(t, 5230, 260) + weich(t, 6500, 500)) * (1 - weich(t, 8600, 300));
+  bruecke(SE, { viele: true, da, geht, auf, fliege: f, kg: geht > .35 ? 0 : sitzt ? "über 300 kg" : 25 * reihe(9).filter(k => da(k) >= 1).length + (x > 300 ? 75 : 0), prof: { x, wie: t < 2300 ? WIRFT(Math.abs(Math.sin(t / 140))) : zu < 1 && t > 2500 ? ["steht", { schritt: zu * 3 * Math.PI }] : sitzt ? "erschrickt" : geht ? ["steht", { schritt: geht * 5 * Math.PI, arm: [80, 80, 1] }] : t > 3400 ? "stolz" : "steht", rechts: true }, oben: zu === 1 ? ZIEL : "" });
   $("blase-ende").hidden = !profAn || t < 5400;
-  name(SE, "9 Kisten und der Professor sind im Aufzug, zusammen genau 300 kg. Eine Fliege setzt sich dazu, die Lampe wird rot. Dann fliegt sie weg, und der Aufzug fährt nach oben. Die übrigen Kisten bleiben unten.");
+  name(SE, "9 Kisten und der Professor sind auf der Waage, zusammen genau 300 kg, die Schranke ist offen. Eine Fliege setzt sich dazu, die Anzeige zeigt über 300 kg, und die Schranke geht zu. Dann fliegt sie weg, die Schranke geht wieder auf. Der Professor schiebt seine 9 Kisten über die Brücke. Die übrigen Kisten bleiben da.");
 }
-const endeFrage = i => { aufzug(SE, { viele: "frage", prof: { x: DRIN, wie: "steht", rechts: true }, lampe: 0, kg: 75 }); const add = e => (SE.append(e), e); text(add, 600, 300, "?", 90, "t-z"); text(add, 180, 90, ["", "25x + 75 ≤ 300", "25x ≤ 225"][i], 42, "t-z"); name(SE, "Der Professor steht im Aufzug, daneben ein Fragezeichen. Die Waage zeigt 75 kg. Draußen stehen viele Kisten zu je 25 kg. Höchstens 300 kg sind erlaubt."); };
+const endeFrage = i => { bruecke(SE, { viele: "frage", prof: { x: DRIN, wie: "steht", rechts: true }, kg: 75, auf: 1, oben: ["", "25x + 75 ≤ 300", "25x ≤ 225"][i] }); const add = e => (SE.append(e), e); text(add, 520, 360, "?", 90, "t-z"); name(SE, "Der Professor steht auf der Waage, daneben ein Fragezeichen. Die Anzeige zeigt 75 kg, die Schranke ist offen. Links stehen viele Kisten zu je 25 kg. Höchstens 300 kg sind erlaubt."); };
 folge($("a-ende"), [
-  { frage: "Welche Ungleichung passt?", antworten: [["25x ≤ 300", false, "So hat der Professor gerechnet. Wer fährt außer den Kisten noch mit?"], ["75x + 25 ≤ 300", false, "Dann würde jede Kiste 75 kg wiegen."], ["25x + 75 ≤ 300", true, "x Kisten wiegen 25x kg, dazu 75 kg für den Professor. Zusammen höchstens 300 kg."], ["25x + 75 ≥ 300", false, "Das hieße: mindestens 300 kg. So schwer darf der Aufzug aber höchstens sein."]] },
+  { frage: "Welche Ungleichung passt?", antworten: [["25x ≤ 300", false, "Das sind nur die Kisten. Wer geht außer den Kisten noch über die Brücke?"], ["75x + 25 ≤ 300", false, "Dann würde jede Kiste 75 kg wiegen."], ["25x + 75 ≤ 300", true, "x Kisten wiegen 25x kg, dazu 75 kg für den Professor. Zusammen höchstens 300 kg."], ["25x + 75 ≥ 300", false, "Das hieße: mindestens 300 kg. Es dürfen aber höchstens 300 kg sein."]] },
   { frage: "Rechne auf beiden Seiten − 75. Dann steht da 25x ≤ …?", wert: 225, ok: "300 − 75 = 225. So viel bleibt für die Kisten.", fehler: [[375, "Du hast + 75 gerechnet. Die + 75 geht mit − 75 weg."], [300, "Rechts musst du auch 75 abziehen."]], sonst: "Rechne 300 − 75.", hilfen: ["300 − 70 = 230.", "230 − 5 = 225."] },
-  { frage: "25x ≤ 225. Wie viele Kisten darf der Professor höchstens mitnehmen?", einheit: "Kisten", wert: 9, ok: "225 : 25 = 9, also x ≤ 9. Genau 300 kg sind erlaubt. Die übrigen Kisten kommen bei der nächsten Fahrt dran.", fehler: [[12, "12 Kisten waren es ohne den Professor. Jetzt fährt er mit."], [8, "8 Kisten gehen. Aber auch genau 300 kg sind erlaubt."], [200, "25x heißt 25 mal x. Teile durch 25."], [10, "10 · 25 = 250. Das ist mehr als 225."]], sonst: "Teile 225 durch 25.", hilfen: ["4 Kisten wiegen 100 kg, 8 Kisten wiegen 200 kg.", "Dann passt noch eine: 9 · 25 = 225."] }],
+  { frage: "25x ≤ 225. Wie viele Kisten darf der Professor höchstens mitnehmen?", einheit: "Kisten", wert: 9, ok: "225 : 25 = 9, also x ≤ 9. Genau 300 kg sind erlaubt. Die übrigen Kisten holt er später.", fehler: [[12, "12 Kisten gehen nur ohne den Professor. Jetzt geht er mit."], [8, "8 Kisten gehen. Aber auch genau 300 kg sind erlaubt."], [200, "25x heißt 25 mal x. Teile durch 25."], [10, "10 · 25 = 250. Das ist mehr als 225."]], sonst: "Teile 225 durch 25.", hilfen: ["4 Kisten wiegen 100 kg, 8 Kisten wiegen 200 kg.", "Dann passt noch eine: 9 · 25 = 225."] }],
   { zeig: i => { const b = $("blase-ende"); if (i < 3) return endeFrage(i); $("schluss").hidden = false; $("ende-titel").textContent = "Geschafft. 9 Kisten und der Professor."; $("ende-text").hidden = true; spiel(SE, 8900, schlussFilm); b.textContent = "Professor Daumen: „300 kg und eine Fliege sind mehr als 300 kg.“"; } });
 
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
