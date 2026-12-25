@@ -96,69 +96,44 @@ function feld(add, { x = 20, y = 20, b = 410, h = 220, n, z, m = 1, k = 0, u = 1
 }
 const text = (add, x, y, t, kl = "", anker = "start") => add(schrift([x, y], t, kl, anker));
 
-/* ---------- 1 Das Fass ---------- */
-const SAFT = "#e8a63a", HOLZ = "#8a5a34";
+/* ---------- 1 Die Schlange ---------- */
+const HOLZ = "#8a5a34", SGELB = "#ecbf3c", SRAND = "#7a5a10", TINTE = "#24221f";
 /* Prof an der Stelle x, y (Füße), Blick nach links. ohneSchuh: Der vordere Fuß steht in der roten Socke da */
 function figurProf(add, x, y, s, haltung, ohneSchuh = false) { const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${y}) scale(${s})` })); p.innerHTML = PROF; profHaltung(p, haltung);
   if (ohneSchuh) { const b = p.querySelector(".bein1"); b.lastElementChild.remove(); b.append(el("ellipse", { cx: -11, cy: -4.5, rx: 8, ry: 4, fill: "#d6402b", stroke: "#3b2c21", "stroke-width": 1.2 })); } return p; }
-/* Seine vordere Hand: Schulter bei -10|-86, dann Oberarm und Unterarm wie in professor.js */
-const hand = (x, y, s, [a, b, l = 1]) => [x + s * (-10 - 22 * l * (Math.sin(a * GRAD) + Math.sin(b * GRAD))), y + s * (-86 + 22 * l * (Math.cos(a * GRAD) + Math.cos(b * GRAD)))];
-const griff = (add, x, y) => { add(linie([x, y + 18], [x, y - 4], { stroke: "#5d6470", "stroke-width": 7 })); add(linie([x - 14, y - 6], [x + 14, y - 6], { stroke: "#c22a22", "stroke-width": 11 })); };
-/* Fass auf dem Tisch, von vorne durchsichtig. liter: 0 bis 6. strahl: bis zu dieser Höhe läuft der Saft */
-function fassBild(add, { liter, dran = true, strahl = null }) {
-  const Y = 84, H = 178, rand = t => 40 * t * (1 - t), seite = (a, b) => { const l = bis(13).map(i => a + (b - a) * i / 12); return [...l.map(t => [50 - rand(t), Y + H * t]), ...l.reverse().map(t => [200 + rand(t), Y + H * t])]; };
-  add(rechteck(18, 262, 206, 16, { rx: 4, fill: HOLZ })); for (const x of [34, 194]) add(rechteck(x, 278, 14, 124, { fill: "#6f4526" }));
-  add(vieleck(seite(0, 1), { fill: "#fff" })); if (liter > 0) add(vieleck(seite(1 - .94 * liter / 6, 1), { fill: SAFT })); add(vieleck(seite(0, 1), { fill: "none", stroke: HOLZ, "stroke-width": 8 })); for (const t of [.16, .84]) add(linie([50 - rand(t), Y + H * t], [200 + rand(t), Y + H * t], { stroke: "#5d6470", "stroke-width": 7 }));
-  if (strahl) add(rechteck(239, 258, 10, strahl - 258, { rx: 4, fill: SAFT })); add(rechteck(204, 232, 46, 14, { rx: 4, fill: "#8f99a5", stroke: "#4a5563", "stroke-width": 2.5 })); add(rechteck(236, 240, 16, 22, { rx: 3, fill: "#8f99a5", stroke: "#4a5563", "stroke-width": 2.5 })); if (dran) griff(add, 226, 216);
-}
-/* Flasche: x Mitte, y Boden, voll 0 bis 1 */
-function flasche(add, x, y, voll, s = 1, farbe = SAFT) {
+/* Flasche: x Mitte, y Boden, voll 0 bis 1, s: Größe */
+function flasche(add, x, y, voll, s, farbe) {
   const p = [[-17, 0], [-17, -56], [-6, -74], [-6, -92], [6, -92], [6, -74], [17, -56], [17, 0]].map(([a, b]) => [x + a * s, y + b * s]), h = 76 * voll; add(vieleck(p, { fill: "#f4fbff" }));
   if (voll > 0) add(vieleck((h <= 56 ? [[-17, 0], [-17, -h], [17, -h], [17, 0]] : [[-17, 0], [-17, -56], [-17 + 11 * (h - 56) / 20, -h], [17 - 11 * (h - 56) / 20, -h], [17, -56], [17, 0]]).map(([a, b]) => [x + a * s, y + b * s]), { fill: farbe }));
   add(vieleck(p, { fill: "none", stroke: "#4a7a5c", "stroke-width": 3.5 }));
 }
-function schuhBild(add, x, y, voll) { if (voll > .05) add(el("ellipse", { cx: x - 8, cy: y - 45, rx: 22, ry: 7, fill: SAFT })); add(el("path", { d: `M${x - 32} ${y}H${x + 44}Q${x + 48} ${y - 20} ${x + 24} ${y - 25}L${x + 14} ${y - 30}V${y - 44}Q${x - 8} ${y - 34} ${x - 32} ${y - 44}Z`, fill: "#37312e", stroke: "#1b1715", "stroke-width": 3, "stroke-linejoin": "round" })); if (voll >= 1) for (const [a, l] of [[-26, 30], [8, 22]]) add(linie([x + a, y - 41], [x + a, y - 41 + l], { stroke: SAFT, "stroke-width": 7 })); }
-const raum = (add, H = 440) => { add(rechteck(0, 0, 720, H, { fill: "#f7ecd9" })); add(rechteck(0, 392, 720, H - 392, { fill: "#cfa878" })); };
-const PLATZ = [456, 512, 568], DREHT = { arm: [125, 125, 1.55], arm2: [-14, 4], hand: "faust", gesicht: "freundlich" }, RATLOS = { arm: [30, 60], arm2: [-14, 4], hand: "faust", gesicht: "verlegen" };
-/* Szene vom Film. flaschen: [[x, voll], …] */
-function keller(svg, { liter = 6, flaschen = PLATZ.map(x => [x, 0]), strahl = null, dran = true, lache = 0, schuh = null, prof = DREHT, px = 326, ohneSchuh = false }) {
-  const add = leer(svg, 440); raum(add); liter < 6 ? text(add, 12, 40, "Anfang: 6 Liter") : text(add, 125, 40, "6 Liter", "", "middle");
-  if (lache) add(el("ellipse", { cx: 262, cy: 410, rx: 46 + 170 * lache, ry: 10 + 14 * lache, fill: SAFT, opacity: .9 })); fassBild(add, { liter, dran, strahl });
-  if (profAn) { figurProf(add, px, 412, 1.5, prof, ohneSchuh); const arm = Array.isArray(prof) ? null : prof.arm; if (!dran && arm) griff(add, ...hand(px, 412, 1.5, arm)); }
-  if (schuh !== null) schuhBild(add, 252, 410, schuh); for (const [x, v] of flaschen) flasche(add, x, 408, v);
-  text(add, 512, 276, "je", "", "end"); zBruch(add, [540, 276], 1, 2, { g: 32, farbig: false }); text(add, 564, 276, "Liter"); return add;
+/* Zimmer im Zoo bei Nacht. boden: ab dieser Höhe */
+const raum = (add, H, boden) => { add(rechteck(0, 0, 720, H, { fill: "#dcd6ea" })); add(rechteck(0, boden, 720, H - boden, { fill: "#d8c19c" })); };
+const pfad = (d, attr) => el("path", { d, "stroke-linecap": "round", "stroke-linejoin": "round", ...attr });
+/* Die Schlange liegt gerade. x: Schwanzspitze, y: Mitte, m: so lang ist 1 Meter. Bis zum Hals sind es 6 Meter, der Kopf zählt nicht mit. hoch: So weit liegt der Kopf höher */
+function schlangeBild(add, { x, y, m, decken = 0, zittert = false, laechelt = false, schlaeft = false, hoch = 0 }) {
+  const g = add(el("g", { transform: `translate(${x} ${y}) scale(${m / 50})` })), k = el("g", { transform: `translate(312 ${-1 - hoch})` }), rand = { fill: SGELB, stroke: SRAND, "stroke-width": 2 };
+  g.append(pfad(`M0 8Q12-10 34-11H282Q296-11 304 ${-11 - hoch}V${11 - hoch * .8}Q292 11 280 11H30Q10 12 0 8Z`, rand), k);
+  k.append(pfad("M-12-10Q4-17 20-13Q36-9 36 2Q34 13 14 13Q-6 12-12 10Z", rand));
+  for (const a of [8, 22]) schlaeft ? k.append(pfad(`M${a - 6}-9q6 6 12 0`, { fill: "none", stroke: TINTE, "stroke-width": 2 })) : k.append(scheibe(a, -13, 7.5, { fill: "#fff", stroke: SRAND, "stroke-width": 1.5 }), scheibe(a - 2, -13, 4.2, { fill: TINTE }), scheibe(a - 3.3, -14.8, 1.3, { fill: "#fff" }));
+  k.append(pfad(laechelt || schlaeft ? "M13 4q8 5 16-1" : "M15 6q6-3 12 0", { fill: "none", stroke: TINTE, "stroke-width": 2 }));
+  if (zittert) for (let i = Math.max(1.4, decken / 2 + .5); i < 5.8; i += 1) g.append(pfad(`M${i * 50 - 8}-19q4-4 8 0t8 0`, { fill: "none", stroke: "#1f4f8c", "stroke-width": 2.2 }));
+  bis(Math.min(12, Math.ceil(decken))).forEach(i => decke(e => g.append(e), i * 25, -60 * (1 - Math.min(1, decken - i)))); return g;
 }
-const spricht = (blase, t) => { blase.innerHTML = `<small>Professor Daumen:</small> ${br(t)}`; blase.hidden = false; };
-const VOLL3 = PLATZ.map(x => [x, 1]), ERSCHRICKT = { ...PROFFIGUR.HALTUNG.erschrickt }, ENDBILD = { liter: 4, flaschen: VOLL3, strahl: 372, dran: false, lache: 1, schuh: 1, prof: RATLOS, px: 366, ohneSchuh: true };
-/* Denkblase: Der Saft aus dem Fass kommt in Flaschen. Wie viele? */
-const FASS_BLASE = { x: 240, y: -184, b: 472, h: 232, kopf: [384, 178] };
-const wieVieleFlaschen = g => {
-  g.append(el("path", { d: "M296 -132H390Q410 -70 390 -8H296Q276 -70 296 -132Z", fill: SAFT, stroke: HOLZ, "stroke-width": 8 }), el("path", { d: "M289 -110H397M289 -30H397", stroke: "#5d6470", "stroke-width": 7 })); denkText(g, 343, -69, "6 L", 50);
-  denkPfeil(g, [426, -70], [474, -70]); denkText(g, 522, -66, "?", 104, DENKFRAGE); flasche(e => g.append(e), 614, 4, 0, 1.6); denkBruch(g, 614, -50, "1", "2", 40); };
-const geteiltIstWeniger = g => { denkText(g, 360, -68, "6 :", 78); denkBruch(g, 458, -68, "1", "2", 62); denkText(g, 570, -68, "= 3", 78, "#b84a00"); };
-async function szeneFass(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf, sag = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht an einem Fass mit 6 Litern Apfelsaft. In seiner Denkblase wird Saft aus dem Fass in Flaschen mit je einem halben Liter gefüllt, daneben steht ein Fragezeichen: Wie viele Flaschen? Dann denkt er: 6 geteilt durch ein halb gleich 3. Er füllt drei Flaschen. Der Griff vom Hahn bricht ab, und der Saft läuft weiter. Er stellt seinen Schuh darunter. Der Schuh läuft über, das Fass ist noch mehr als halb voll. In der Denkblase steht wieder die Frage."></svg>';
-  const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  const bild = o => { keller(svg, o); denkRaum(svg, 194, "#f7ecd9"); }, schluss = "„In den Schuh passt auch etwas.“", steht = { ...RATLOS, gesicht: "freundlich" };
-  if (ruhig) { bild(ENDBILD); denkBlase(svg, FASS_BLASE, wieVieleFlaschen); sag(schluss); return fertig(); }
-  bild({ prof: steht, px: 350 }); await warte(700); if (alt()) return;
-  await denkAblauf(svg, alt, FASS_BLASE, wieVieleFlaschen, geteiltIstWeniger); if (alt()) return;
-  sag("„3 Flaschen, das reicht.“");
-  for (const i of bis(3)) { await lauf(700, u => { const v = weich(u, .28, .44), x = mix(PLATZ[i], 244, weich(u, 0, .28) - weich(u, .72, .28)); bild({ liter: 6 - (i + v) / 2, strahl: u > .28 && u < .72 ? 400 - 70 * v : null, flaschen: PLATZ.map((p, j) => j < i ? [p, 1] : j > i ? [p, 0] : [x, v]) }); }); if (alt()) return; }
-  const S = { flaschen: VOLL3, dran: false }; blase.hidden = true;
-  await lauf(800, (u, t) => bild({ ...S, liter: 4.5 - .2 * u, strahl: 404, lache: .45 * u + .02, prof: ERSCHRICKT, px: 326 + 40 * weich(t, 0, 300) })); if (alt()) return;
-  sag("„Er geht nicht mehr zu.“"); await lauf(1000, u => bild({ ...S, liter: 4.3 - .15 * u, strahl: 404, lache: .47 + .2 * u, prof: ERSCHRICKT, px: 366 })); if (alt()) return;
-  sag(schluss); await lauf(1200, u => bild({ ...S, liter: 4.15 - .15 * u, strahl: 372, lache: .67 + .33 * u, prof: RATLOS, px: 366, ohneSchuh: true, schuh: Math.min(1, u * 1.6) })); if (alt()) return;
-  bild(ENDBILD); await denkBlende(denkBlase(svg, FASS_BLASE, wieVieleFlaschen), 0, 1); await warte(1300); if (!alt()) fertig();
+/* Decke, 25 breit, das ist 1/2 Meter bei 50 je Meter */
+function decke(add, x, y) { const g = el("g", { transform: `translate(${x} ${y})` }), z = (d, stroke, w) => g.append(pfad(d, { fill: "none", stroke, "stroke-width": w })); z("M3 13v5M8 13v5M12.5 13v5M17 13v5M22 13v5", "#17395e", 1.6); g.append(pfad("M0 14V-10Q0-16 5-16H20Q25-16 25-10V14Z", { fill: "#2f6fb0", stroke: "#17395e", "stroke-width": 1.8 })); z("M8.3-15V13M16.6-15V13M1-6H24M1 4H24", "#a9cdf0", 1.4); add(g); }
+/* Schild: eine Decke, je 1/2 m */
+const jeHalb = (add, x, y) => { const g = add(el("g", { transform: `translate(${x - 90} ${y}) scale(1.7)` })); decke(e => g.append(e), 0, 0); text(add, x, y, "je", "", "end"); zBruch(add, [x + 28, y], 1, 2, { g: 32, farbig: false }); text(add, x + 52, y, "m"); };
+/* Einstiegsfilm „Die Schlange friert“. Drehbuch: entwurf/drehbuecher/brueche-mal.md, Szene: entwurf/3d. Lässt er sich nicht abspielen, zeigt szeneFilm das Schlussbild. */
+const FILMTEXT = "Im Zoo ist es Nacht, draußen schneit es. Eine Schlange ist vom Schwanz bis zum Hals 6 Meter lang und zittert. Professor Daumen hält eine Decke, sie ist einen halben Meter breit. Er denkt: 6 geteilt durch ein halb gleich 3. Er legt der Schlange 3 Decken auf den Schwanz, fast alles bleibt frei. Als er gehen will, legt sie ihren Kopf auf seinen Schuh und schläft ein. Er bleibt auf einem Bein stehen. Eine Karte zeigt die Schlange mit 3 Decken und die Rechnung mit einem roten Kreuz. Am Ende denkt er: 6 geteilt durch ein halb gleich Fragezeichen.";
+const halbe = n => n % 2 ? n > 1 ? `${(n - 1) / 2}_1/2` : "1/2" : String(n / 2); // Meter aus halben Metern: 9 → 4_1/2
+function probe(n) {
+  const add = leer($("k1"), 330), ok = n === 12; raum(add, 330, 130); jeHalb(add, 114, 62);
+  schlangeBild(add, { x: 24, y: 180, m: 96, decken: n, zittert: n < 12, laechelt: ok }); mass(add, 24, 600, 246, "6 m"); if (n > 12) { bis(n - 12).forEach(i => { const g = add(el("g", { transform: `translate(${560 + i * 64} 288) scale(1.7)` })); decke(e => g.append(e), 0, 0); }); text(add, 548, 290, "übrig:", "", "end"); }
 }
-const halb = n => `${Math.floor(n / 2) || (n % 2 ? "" : 0)}${n % 2 ? "½" : ""}`; // Zahl aus Halben: 9 → 4½
-/* Flaschen in zwei Reihen. alle: so viele stehen da, voll: so viele Halbe sind schon abgefüllt */
-const reihe = (add, alle, voll, je = 7, x0 = 300, dx = 60) => { if (alle > je) add(rechteck(x0 - 30, 226, je * dx, 10, { rx: 3, fill: HOLZ })); bis(alle).forEach(i => { const oben = alle > je && i < je; flasche(add, x0 + (i % je) * dx, oben ? 226 : 408, Math.min(1, Math.max(0, voll - i))); }); };
-function probe(n) { const add = leer($("k1"), 440); raum(add); fassBild(add, { liter: Math.max(0, 6 - n / 2) }); text(add, 125, 40, n >= 12 ? "leer" : `noch ${halb(12 - n)} Liter`, "", "middle"); text(add, 322, 80, "je", "", "end"); zBruch(add, [350, 80], 1, 2, { g: 32, farbig: false }); text(add, 374, 80, "Liter"); reihe(add, n, 12); }
-$("flaschen").oninput = () => { const n = +$("flaschen").value, t = $("flaschen-text"), ok = n === 12; probe(n); $("flaschen-zahl").textContent = `${n} ${n === 1 ? "Flasche" : "Flaschen"}`; t.classList.toggle("gut", ok);
-  t.innerHTML = br(ok ? "Passt! 12 Flaschen für 6 Liter. Geteilt durch 1/2, und es wird mehr. Hier lernst du, warum." : n < 12 ? `Zu wenig: Im Fass sind noch ${halb(12 - n)} Liter.` : `Zu viel: ${n === 13 ? "1 Flasche bleibt" : "2 Flaschen bleiben"} leer.`); $("flaschen").setAttribute("aria-valuetext", `${n} Flaschen. ${t.textContent}`); if (ok) fertigMit($("fass-1")); };
-$("flaschen").oninput(); beimZeigen["fass-1"] = einmal(filmBuehne($("fass-1"), szeneFass));
+$("decken").oninput = () => { const n = +$("decken").value, t = $("decken-text"), ok = n === 12; probe(n); $("decken-zahl").textContent = `${n} ${n === 1 ? "Decke" : "Decken"}`; t.classList.toggle("gut", ok);
+  t.innerHTML = br(ok ? "Passt! 12 Decken für 6 m. Geteilt durch 1/2, und es wird mehr. Hier lernst du, warum." : n < 12 ? `Zu wenig: ${halbe(12 - n)} m von der Schlange ${n === 11 || n === 10 ? "ist" : "sind"} noch frei.` : `Zu viel: ${n === 13 ? "1 Decke bleibt" : "2 Decken bleiben"} übrig.`); $("decken").setAttribute("aria-valuetext", `${n} Decken. ${t.textContent}`); if (ok) fertigMit($("schlange-1")); };
+$("decken").oninput(); beimZeigen["schlange-1"] = einmal(filmBuehne($("schlange-1"), szeneFilm("brueche-mal-1", FILMTEXT)));
 
 /* ---------- 2 Mehrmals ---------- */
 function band3(t = null) {
@@ -235,10 +210,10 @@ function passt(svg, { ganz, n, z, einheit, t = null, bisE = 0, gruppen = 0, rg =
   const da = gruppen ? Math.min(gruppen, Math.floor(Math.max(0, (t - 200) / 260))) : 0; for (const i of bis(da)) { add(rechteck(20 + i * s + 3, y + 3, s - 6, h - 6, { fill: i % 2 ? "var(--z)" : ZAE, "fill-opacity": .35, stroke: "var(--z)", "stroke-width": 5 })); const e = text(add, 20 + (i + .5) * s, y + h / 2, String(i + 1), "", "middle"); e.style.fontSize = Math.min(33, s * .6) + "px"; }
   add(rechteck(20, 200, s, h, { fill: "var(--z)", "fill-opacity": .35, stroke: "var(--z)", "stroke-width": 5 })); zBruch(add, [20 + s + 34, 245], z, n, { g: 28, farbig: false }); text(add, 20 + s + 62, 245, `${einheit.split(" ")[1]}: Wie oft?`, "t-z"); if (rg) rechnung(add, [300, 360], rg, 38); return add;
 }
-const f1 = (t = null, bisE = 0, gruppen = 0) => passt($("f1"), { ganz: 6, n: 2, z: 1, einheit: "6 Liter", t, bisE, gruppen, rg: ["6", ":", [1, 2], "=", gruppen && t > 3300 ? "12" : "?"] });
-f1(); schritte($("a-f1"), [{ frage: "Wie oft passt 1/2 Liter in 1 Liter?", einheit: "-mal", wert: 2, sonst: "1 Liter hat zwei Hälften.", fehler: [{ wert: .5, tol: .01, text: "1/2 ist die Größe von einem Stück. Wie viele davon ergeben 1 Liter?" }, { wert: 12, text: "12-mal passt es in alle 6 Liter. Hier geht es erst um 1 Liter." }, { wert: 1, text: "Nach einem Stück ist erst die Hälfte vom Liter voll." }], hilfen: ["1/2 Liter und noch 1/2 Liter sind zusammen 1 Liter.", "Es passt also 2-mal hinein."], nach: () => danach("f1", 1100, t => f1(t, 1)) },
-  { frage: "In 1 Liter passt 1/2 Liter 2-mal. Wie oft passt 1/2 Liter dann in alle 6 Liter?", einheit: "-mal", wert: 12, sonst: "In jeden der 6 Liter passt 1/2 Liter 2-mal.", fehler: [{ wert: 3, text: "Du hast 6 durch 2 geteilt. In jeden der 6 Liter passt 1/2 Liter aber 2-mal." }, { wert: 8, text: "Du hast 6 + 2 gerechnet. Es sind 6 Liter, und in jeden passt es 2-mal." }, { wert: 2, text: "2-mal passt es in 1 Liter. Jetzt sind es 6 Liter." }, { wert: 6, text: "6-mal würde 1 ganzer Liter hineinpassen. 1/2 Liter ist kleiner." }], hilfen: ["In jeden der 6 Liter passt es 2-mal.", "6 · 2 = 12."], nach: () => danach("f1", 3500, t => f1(t, 6, 12)) },
-  { frage: "6 : 1/2 = 12, das ist mehr als 6. Warum?", antworten: [["Weil in jedem der 6 Liter 2 halbe Liter stecken.", true, "6 · 2 = 12. Geteilt durch 1/2 ist dasselbe wie mal 2. Die Stücke sind kleiner als 1, darum passen mehr als 6 hinein."], ["Weil Teilen eine Zahl immer größer macht.", false, "Das stimmt nicht immer: 6 : 2 = 3. Schau auf das Stück im Bild. Wie oft passt es in jeden Liter?"], ["Weil in jede Flasche 2 Liter passen.", false, "In jede Flasche passt nur 1/2 Liter. Mit 2 Litern je Flasche wären es 6 : 2 = 3 Flaschen."]], dann: () => f1(99999, 6, 12) }]);
+const f1 = (t = null, bisE = 0, gruppen = 0) => { const add = passt($("f1"), { ganz: 6, n: 2, z: 1, einheit: "6 Meter", t, bisE, gruppen, rg: ["6", ":", [1, 2], "=", gruppen && t > 3300 ? "12" : "?"] }); if (!bisE && !gruppen) bis(6).forEach(i => text(add, 20 + (i + .5) * 680 / 6, 65, "1 m", "", "middle")); };
+f1(); schritte($("a-f1"), [{ frage: "Wie oft passt 1/2 Meter in 1 Meter?", einheit: "-mal", wert: 2, sonst: "1 Meter hat zwei Hälften.", fehler: [{ wert: .5, tol: .01, text: "1/2 ist die Größe von einem Stück. Wie viele davon ergeben 1 Meter?" }, { wert: 12, text: "12-mal passt es in alle 6 Meter. Hier geht es erst um 1 Meter." }, { wert: 1, text: "Nach einem Stück ist erst die Hälfte vom Meter geschafft." }], hilfen: ["1/2 Meter und noch 1/2 Meter sind zusammen 1 Meter.", "Es passt also 2-mal hinein."], nach: () => danach("f1", 1100, t => f1(t, 1)) },
+  { frage: "In 1 Meter passt 1/2 Meter 2-mal. Wie oft passt 1/2 Meter dann in alle 6 Meter?", einheit: "-mal", wert: 12, sonst: "In jeden der 6 Meter passt 1/2 Meter 2-mal.", fehler: [{ wert: 3, text: "Du hast 6 durch 2 geteilt. In jeden der 6 Meter passt 1/2 Meter aber 2-mal." }, { wert: 8, text: "Du hast 6 + 2 gerechnet. Es sind 6 Meter, und in jeden passt es 2-mal." }, { wert: 2, text: "2-mal passt es in 1 Meter. Jetzt sind es 6 Meter." }, { wert: 6, text: "6-mal würde 1 ganzer Meter hineinpassen. 1/2 Meter ist kleiner." }], hilfen: ["In jeden der 6 Meter passt es 2-mal.", "6 · 2 = 12."], nach: () => danach("f1", 3500, t => f1(t, 6, 12)) },
+  { frage: "6 : 1/2 = 12, das ist mehr als 6. Warum?", antworten: [["Weil in jedem der 6 Meter 2 halbe Meter stecken.", true, "6 · 2 = 12. Geteilt durch 1/2 ist dasselbe wie mal 2. Die Stücke sind kleiner als 1, darum passen mehr als 6 hinein."], ["Weil Teilen eine Zahl immer größer macht.", false, "Das stimmt nicht immer: 6 : 2 = 3. Schau auf das Stück im Bild. Wie oft passt es in jeden Meter?"], ["Weil jede Decke 2 Meter zudeckt.", false, "Jede Decke deckt nur 1/2 Meter zu. Mit 2 Metern je Decke wären es 6 : 2 = 3 Decken."]], dann: () => f1(99999, 6, 12) }]);
 
 const f2 = (t = null, bisE = 0, gruppen = 0) => passt($("f2"), { ganz: 4, n: 3, z: 2, einheit: "4 Meter", t, bisE, gruppen, rg: ["4", ":", [2, 3], "=", gruppen && t > 1800 ? "6" : "?"] });
 f2(); schritte($("a-f2"), [{ frage: "Schneide in Gedanken jeden Meter in Drittel. Wie viele Drittel sind 4 Meter?", einheit: "Drittel", von: 3, wert: 12, direkt: true, sonst: "In 1 Meter stecken 3 Drittel. Wie viele sind es in 4 Metern?", fehler: [{ wert: 3, text: "3 Drittel stecken in 1 Meter. Du hast 4 Meter." }, { wert: 7, text: "Du hast 4 + 3 gerechnet. In jedem der 4 Meter stecken 3 Drittel." }, { wert: 8, text: "Du hast 4 · 2 gerechnet. In jedem Meter stecken aber 3 Drittel." }, { wert: 4 / 3, tol: .02, text: "Du hast geteilt. Drittel sind aber kleiner als ein Meter, also sind es mehr davon." }], hilfen: ["In 1 Meter stecken 3 Drittel.", "4 · 3 = 12."], nach: () => danach("f2", 1100, t => f2(t, 4)) },
@@ -351,16 +326,20 @@ erwisch(ZEILEN, { form: br, richtig: { 4: br("Oben rechne ich 8 · 9 und unten 1
 $("zeilen").querySelectorAll("button").forEach(b => { b.addEventListener("click", () => { const m = $("zeilen-text"); if (m.classList.contains("hinweis")) m.innerHTML = `<p>${br(m.textContent)}</p>`; if (b.classList.contains("falsch")) { if (!b.dataset.lief) { b.dataset.lief = 1; danach("h1", 2700, z => kueche("h1", { tueten: Math.min(6, z / 420) })); } } }); });
 bruchfeld($("a-h2"), { frage: "Wie viel Kilogramm Mehl sind 2/3 von 3/4 kg? Schreib einen Bruch.", z: 1, n: 2, sonst: "Rechne 2/3 · 3/4: Zähler mal Zähler, Nenner mal Nenner.", fehler: [[72, 12, "Das hat auch der Professor. Unten musst du 12 · 12 rechnen, oder du nimmst gleich 2/3 · 3/4."], [6, 1, "Das hat auch der Professor. Rechne auch unten mal."], [6, 7, "Unten hast du 3 + 4 gerechnet. Rechne 3 · 4."], [5, 7, "Du hast oben und unten zusammengezählt. „Von“ heißt mal."], [8, 9, "Du hast über Kreuz malgenommen oder geteilt. Oben steht 2 · 3, unten 3 · 4."], [1, 4, "1/4 kg ist 1/3 von 3/4 kg. Gefragt sind 2/3 davon."], [3, 4, "3/4 kg steht im Rezept. Er braucht nur 2/3 davon."]], hilfen: ["Oben 2 · 3 = 6, unten 3 · 4 = 12. Das ist 6/12.", "Gekürzt durch 6: 6/12 = 1/2."], ok: "2/3 · 3/4 = 6/12 = 1/2. Er braucht 1/2 kg Mehl.", dann: () => danach("h2", 1200, z => kueche("h2", { halbe: weich(z, 200, 900) })) });
 
-/* ---------- 9 Abfüllen ---------- */
-/* Wieder am Fass. alle: Flaschen, voll: abgefüllt, schuh: "steht" oder "an", spritzt 0 bis 1 */
-function schluss({ alle = 3, voll = 0, prof = null, spritzt = 0 } = {}) {
-  const add = leer($("k2"), alle === 12 ? 476 : 440); raum(add, 476); if (prof === "an" && profAn) text(add, 20, 448, "Professor: „Im Schuh war noch ¼ Liter.“"); fassBild(add, { liter: 6 - voll / 2 }); text(add, 125, 40, voll ? (voll >= 12 ? "leer" : "") : "6 Liter", "", "middle"); text(add, 400, 58, "je", "", "end"); zBruch(add, [428, 58], 1, 2, { g: 32, farbig: false }); text(add, 452, 58, "Liter"); if (alle === 3) text(add, 290, 280, "Wie viele Flaschen?", "t-z"); reihe(add, alle, voll, 6, 290, 48);
-  if (prof && profAn) { const an = prof === "an"; figurProf(add, 652, 412, 1.35, an ? ERSCHRICKT : RATLOS, !an); if (!an) schuhBild(add, 592, 412, .5); if (spritzt > 0 && spritzt < 1) for (const [a, h] of [[-70, 90], [-44, 130], [-20, 150], [16, 140], [38, 100]]) add(scheibe(638 + a * spritzt * 1.3, 398 - h * 4 * spritzt * (1 - spritzt), 9, { fill: SAFT })); if (an) add(el("ellipse", { cx: 640, cy: 414, rx: 66 * Math.min(1, spritzt * 2), ry: 8, fill: SAFT, opacity: .85 })); }
+/* ---------- 9 Zudecken ---------- */
+/* Wieder bei der Schlange. decken: so viele liegen auf ihr, stapel: so viele liegen bereit, weg: 0 er steht bei ihr, 1 er ist aus dem Schuh geschlüpft */
+const HALB_GEHT = { arm: [30, 60], arm2: [-14, 4], hand: "faust", gesicht: "verlegen" };
+function schluss({ decken = 3, stapel = 0, weg = null } = {}) {
+  const add = leer($("k2"), 440), da = weg !== null, prof = da && profAn; raum(add, 440, 200); jeHalb(add, 114, 62); if (weg === 1 && prof) text(add, 20, 416, "Professor: „Den Schuh darf sie behalten.“"); else if (!da && decken === 3 && !stapel) text(add, 250, 62, "Wie viele Decken?", "t-z");
+  bis(stapel).forEach(i => { const g = add(el("g", { transform: `translate(${270 + (i % 6) * 58} ${i < 6 ? 34 : 100}) scale(1.6)` })); decke(e => g.append(e), 0, 0); });
+  if (prof) add(pfad("M-32 0H44Q48-20 24-25L14-30V-44Q-8-34-32-44Z", { transform: "translate(562 312) scale(-1 .8)", fill: "#37312e", stroke: "#1b1715", "stroke-width": 3 }));
+  schlangeBild(add, { x: 30, y: 280, m: 80, decken, zittert: !da && decken < 12, schlaeft: da, hoch: prof ? 14 : 0 }); mass(add, 30, 510, 344, "6 m");
+  if (prof) figurProf(add, mix(606, 664, weg), 316, 1.35, HALB_GEHT, true); if (da) [[560, 226, 22], [578, 202, 28]].forEach(([x, y, g]) => { text(add, x, y, "z", "", "middle").style.fontSize = g + "px"; });
 }
 schluss();
-schritte($("a-k2"), [{ frage: "Wie viele Flaschen braucht er für die 6 Liter? Rechne auf deinem Weg.", einheit: "Flaschen", wert: 12, sonst: "Frag dich: Wie oft passt 1/2 Liter in 1 Liter? Und wie oft in 6 Liter?", fehler: [{ wert: 3, text: "Das hat auch der Professor. In 3 Flaschen passen nur 1_1/2 Liter." }, { wert: 9, text: "9 Flaschen fehlen ihm, 3 hat er schon. Gefragt sind alle." }, { wert: 1 / 12, tol: .01, text: "Du hast die 6 umgedreht. Umgedreht wird 1/2, denn dadurch teilst du." }, { wert: 6, text: "6 Flaschen wären es, wenn in jede 1 Liter passt. Es passt nur 1/2 Liter hinein." }], hilfen: ["In 1 Liter passt 1/2 Liter 2-mal. Mit dem Kehrwert ist es dasselbe: mal 2/1, also mal 2.", "6 · 2 = 12."], nach: () => schluss({ alle: 12 }) },
-  { frage: "Der Professor kam auf 3. Was hat er in Wahrheit ausgerechnet?", antworten: [["Die Hälfte von 6, also 6 · 1/2", true, "6 · 1/2 = 3. Er hat halbiert, statt zu fragen, wie oft 1/2 in die 6 passt. Teilen macht nicht immer kleiner: 1/2 ist weniger als 1, also werden es mehr als 6."], ["Wie viele halbe Liter in 6 Liter passen", false, "Das wäre richtig gewesen. Dann hätte er 12 herausbekommen."], ["6 mal 2", false, "6 · 2 = 12. Das ist das richtige Ergebnis. Er kam aber auf 3."]], dann: () => { $("ende-merke").hidden = false; danach("k2", 5200, t => { const an = t >= 4100; schluss({ alle: 12, voll: Math.min(12, Math.max(0, (t - 200) / 230)), prof: t < 3000 ? null : an ? "an" : "steht", spritzt: an ? Math.min(1, (t - 4100) / 1000) : 0 }); }); } }]);
+schritte($("a-k2"), [{ frage: "Wie viele Decken braucht die Schlange für 6 m? Rechne auf deinem Weg.", einheit: "Decken", wert: 12, sonst: "Frag dich: Wie oft passt 1/2 m in 1 m? Und wie oft in 6 m?", fehler: [{ wert: 3, text: "Das hat auch der Professor. 3 Decken decken nur 1_1/2 m zu." }, { wert: 9, text: "9 Decken fehlen, 3 hat sie schon. Gefragt sind alle." }, { wert: 1 / 12, tol: .01, text: "Du hast die 6 umgedreht. Umgedreht wird 1/2, denn dadurch teilst du." }, { wert: 6, text: "6 Decken wären es, wenn jede 1 m zudeckt. Sie deckt aber nur 1/2 m zu." }], hilfen: ["In 1 m passt 1/2 m 2-mal. Mit dem Kehrwert ist es dasselbe: mal 2/1, also mal 2.", "6 · 2 = 12."], nach: () => schluss({ decken: 0, stapel: 12 }) },
+  { frage: "Der Professor kam auf 3. Was hat er in Wahrheit ausgerechnet?", antworten: [["Die Hälfte von 6, also 6 · 1/2", true, "6 · 1/2 = 3. Er hat halbiert, statt zu fragen, wie oft 1/2 in die 6 passt. Teilen macht nicht immer kleiner: 1/2 ist weniger als 1, also werden es mehr als 6."], ["Wie viele halbe Meter in 6 Meter passen", false, "Das wäre richtig gewesen. Dann hätte er 12 herausbekommen."], ["6 mal 2", false, "6 · 2 = 12. Das ist das richtige Ergebnis. Er kam aber auf 3."]], dann: () => { $("ende-merke").hidden = false; danach("k2", 5200, t => { const d = Math.min(12, Math.max(0, (t - 200) / 230)); schluss({ decken: d, stapel: 12 - Math.ceil(d), weg: t < 3200 ? null : weich(t, 4200, 700) }); }); } }]);
 
-nachAntwort("a-g2", { gesicht: "stolz", satz: "„6 Flaschen. Diesmal habe ich sie vorher geholt.“" });
+nachAntwort("a-g2", { gesicht: "stolz", satz: "„6 Flaschen. Und ich habe nur eine mitgebracht.“" });
 nachAntwort("zeilen-text", { gesicht: "verlegen", satz: "„Und ich dachte, der Laden hat zu kleine Tüten.“" });
 starten();

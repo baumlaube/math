@@ -100,7 +100,7 @@ function sag(id, t, art = "hinweis", fertig = false) { const m = $(id); m.classN
 const danach = (id, ms, bild) => bewegung($(id), ms, bild, 93);
 const heft = zeilen => heftSchritte(zeilen).replace(/<li>.*?<\/li>/g, br);
 
-/* ---------- 1 Der Tausch ---------- */
+/* ---------- 1 Das halbe Bett, danach Pizza ---------- */
 /* Prof an der Stelle x, y (Füße), nach rechts gewandt, in einer Haltung aus professor.js */
 function figurProf(add, x, y, s, haltung) { const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${x} ${y}) scale(${-s} ${s})` })); p.innerHTML = PROF; profHaltung(p, haltung); return p; }
 function mia(add, x, y, froh = false) {
@@ -112,17 +112,11 @@ function mia(add, x, y, froh = false) {
 }
 /* Der Tisch von oben. wo: 0 = vor dem Tausch, 1 = danach. weg: so viele Stücke hat er gegessen. auf: wie weit die kleine Pizza auf der halben großen liegt. gabe: Weg der 2 Stücke von Mia */
 const C = 42, LINKS = 180, RECHTS = 530, OBEN = 212;
-function tisch(svg, { wo = 1, weg = 0, auf = 0, gabe = 0, haltung = "steht", froh = false, knurrt = 0, wackel = 0, schnitt = 0, namen = true, zahlen = false, olive = 0, rest = false, frage = 0, irrtum = 0 } = {}) {
+function tisch(svg, { wo = 1, weg = 0, auf = 0, gabe = 0, haltung = "steht", froh = false, schnitt = 0, namen = true, zahlen = false, olive = 0, rest = false } = {}) {
   const add = leer(svg, 440); add(rechteck(0, 0, 720, 440, { fill: "#f7ead6" })); for (const i of bis(9)) add(rechteck(i * 80 + 30, 0, 26, 186, { fill: "#f1dfc3" }));
   if (profAn) figurProf(add, 95, 244, 1.18, haltung); mia(add, 632, 112, froh);
-  if (knurrt > 0) { const t = add(gross(schrift([228, 150 - 6 * Math.sin(knurrt * 40)], "knurr"), 40)); t.setAttribute("transform", `rotate(${8 * Math.sin(knurrt * 30)} 228 150)`); }
-  const wolke = op => gedankenblase(add, { x: 178, y: 2, b: 372, h: 178, kopf: [142, 92], op });
-  if (frage > 0) { const g = wolke(frage), in_ = e => (g.append(e), e), c = 21; // Mathefrage: Was ist mehr?
-    blech(in_, 226, 70, 4 * c, 2 * c); pizza(in_, 226, 70, 4, 2, { c, wurst: () => false }); in_(gross(schrift([354, 92], "?", "t-z"), 66)); blech(in_, 392, 50, 6 * c, 4 * c); pizza(in_, 392, 50, 6, 2, { c, wurst: () => false }); }
-  if (irrtum > 0) { const g = wolke(irrtum), in_ = e => (g.append(e), e); // sein Denkfehler: vergleicht nur die Zahlen
-    in_(gross(schrift([290, 94], "1"), 66)); in_(gross(schrift([360, 94], ">"), 60)); zBruch(in_, [432, 92], 1, 2, { g: 46, farbig: false }); }
   add(rechteck(0, 184, 720, 256, { fill: "#c08a55" })); add(rechteck(0, 184, 720, 9, { fill: "#8f6035" })); for (const y of [262, 344, 424]) add(linie([0, y], [720, y], { stroke: "#ab7743", "stroke-width": 3 }));
-  const gx = mix(LINKS, RECHTS, wo) - 3 * C, kx = mix(RECHTS, LINKS, wo) - 2 * C, y = OBEN + wackel, ky = y + 60 * Math.sin(Math.PI * wo);
+  const gx = mix(LINKS, RECHTS, wo) - 3 * C, kx = mix(RECHTS, LINKS, wo) - 2 * C, y = OBEN, ky = y + 60 * Math.sin(Math.PI * wo);
   blech(add, gx, y, 6 * C, 4 * C); pizza(add, gx, y, 6, 2, { schnitt, ...(zahlen ? { wurst: () => false } : {}), da: i => gabe === 0 || (i !== 5 && i !== 11) });
   blech(add, kx, ky, 4 * C, 2 * C); const px = mix(kx, gx, auf); if (weg >= 8 && !gabe) for (const [a, b] of [[22, 30], [70, 58], [120, 20], [148, 66]]) add(scheibe(kx + a, ky + b, 4, { fill: KRUSTE }));
   pizza(add, px, ky, 4, 2, { schnitt: Math.max(schnitt, weg > 0 ? 1 : 0), ...(zahlen ? { wurst: () => false } : {}), da: i => i >= weg }); if (auf > 0) add(rechteck(px, ky, 4 * C, 2 * C, { fill: "none", stroke: "#8a1660", "stroke-width": 7 }));
@@ -133,27 +127,13 @@ function tisch(svg, { wo = 1, weg = 0, auf = 0, gabe = 0, haltung = "steht", fro
   if (olive > 0) { const x = mix(-60, LINKS, olive); add(scheibe(x, 386, 44, { fill: "#fff", stroke: "#8d96a1", "stroke-width": 4 })); add(scheibe(x, 386, 30, { fill: "none", stroke: "#d5dae0", "stroke-width": 3 })); add(el("path", { d: `M${x - 15} 388a15 13 0 0 1 30 0z`, fill: "#5d7a2a", stroke: "#33461a", "stroke-width": 3 })); add(el("path", { d: `M${x - 5} 387a5 4 0 0 1 10 0z`, fill: "#b3261e" })); }
 }
 const spricht = (blase, t) => { blase.innerHTML = `<small>Professor Daumen:</small> ${br(t)}`; blase.hidden = false; };
-async function szeneTausch(ziel, blase, fertig = () => {}) {
-  const nr = ++filmLauf, alt = () => nr !== filmLauf, sagt = t => spricht(blase, t); blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen und Mia sitzen am Tisch. Er hat eine halbe große Pizza, sie eine ganze kleine. Er überlegt, welche mehr ist, und denkt: 1 ist mehr als ein Halbes. Er tauscht die Bleche. Dann isst er die kleine Pizza auf. Sein Blech ist leer und sein Bauch knurrt. Vor Mia liegt noch die halbe große Pizza."></svg>';
-  const svg = ziel.firstChild, lauf = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-  const ENDE = { weg: 8, haltung: "verlegen", froh: true, frage: 1 }, DENKT = ["steht", { arm: [40, 150] }];
-  if (ruhig) { tisch(svg, ENDE); sagt("„Und mein Bauch knurrt.“"); return fertig(); }
-  tisch(svg, { wo: 0 }); await warte(700); if (alt()) return;
-  await lauf(300, u => tisch(svg, { wo: 0, haltung: DENKT, frage: u })); await warte(2800); if (alt()) return;
-  await lauf(250, u => tisch(svg, { wo: 0, haltung: DENKT, frage: 1 - u })); await lauf(250, u => tisch(svg, { wo: 0, haltung: DENKT, irrtum: u })); await warte(1700); if (alt()) return;
-  sagt("„Tauschen wir?“"); await warte(700); if (alt()) return;
-  await lauf(1500, u => tisch(svg, { wo: u * u * (3 - 2 * u), namen: false, froh: true })); if (alt()) return;
-  tisch(svg, { haltung: "stolz", froh: true }); sagt("„Guter Tausch.“"); await warte(1000); if (alt()) return;
-  blase.hidden = true; await lauf(1900, u => tisch(svg, { weg: Math.floor(u * 8.01), haltung: ["steht", { arm: [40, 150, 1], gesicht: "freundlich", hals: `rotate(${3 * Math.sin(u * 50)} -1 -92)` }], froh: true })); if (alt()) return;
-  await lauf(1200, u => tisch(svg, { weg: 8, haltung: ["steht", { gesicht: "erschrocken" }], froh: true, knurrt: .01 + u, wackel: 3 * Math.sin(u * 60) * (1 - u) })); if (alt()) return;
-  sagt("„Und mein Bauch knurrt.“"); await lauf(300, u => tisch(svg, { ...ENDE, frage: u })); await warte(1700); if (!alt()) fertig();
-}
+/* Film: Das halbe Bett, 3D. Drehbuch: entwurf/drehbuecher/brueche.md, Szene: entwurf/3d. Lässt er sich nicht abspielen, zeigt szeneFilm das Schlussbild. */
+const FILMTEXT = "Schlafzimmer bei Nacht. Auf der linken Hälfte vom großen Bett liegen Bücher, die rechte Hälfte ist frei, daran steht ein Halb. Daneben sitzt die Ente in ihrem kleinen Korb, daran steht 1. Professor Daumen denkt: 1 ist mehr als ein Halb. Er tauscht mit der Ente. Jetzt klemmt er mit den Knien an der Brust im Korb, und die Ente hat das halbe Bett. Sie tut ihm leid, und er schenkt ihr sein Kissen. Eine Karte zeigt beide von oben: „Im Korb ist mehr Platz“ ist falsch, im halben Bett ist mehr Platz. Am Schluss liegt er wieder in seinem halben Bett und fragt sich, was mehr ist: die halbe große oder die ganze kleine Pizza.";
 let aufgelegt = false;
 $("schieb").oninput = () => { const e = $("schieb"), v = +e.value, da = v >= 96; if (aufgelegt) return; tisch($("k1"), { auf: da ? 1 : v / 100, haltung: "verlegen", froh: true, rest: da, namen: v < 4 }); if (!da) return;
-  aufgelegt = true; e.disabled = true; sag("schieb-text", "<strong>Die halbe große Pizza ist mehr.</strong> Die ganze kleine passt darauf, und es ist noch etwas übrig. Der Professor hat nur auf „halb“ und „ganz“ gehört. Er hat nicht gefragt: halb wovon? „Eine ganze ist mehr als eine halbe“ stimmt sicher nur, wenn beide Pizzen gleich groß sind.", "ok", true); };
+  aufgelegt = true; e.disabled = true; sag("schieb-text", "<strong>Die halbe große Pizza ist mehr.</strong> Die ganze kleine passt darauf, und es ist noch etwas übrig. Das ist wie beim Bett und beim Korb. Frag zuerst: halb wovon? „Eine ganze ist mehr als eine halbe“ stimmt sicher nur, wenn beide Pizzen gleich groß sind.", "ok", true); };
 $("prof-aus").addEventListener("click", () => setTimeout($("schieb").oninput)); // mit oder ohne Professor neu zeichnen
-$("schieb").oninput(); beimZeigen["pizza-1"] = einmal(filmBuehne($("pizza-1"), szeneTausch));
+$("schieb").oninput(); beimZeigen["pizza-1"] = einmal(filmBuehne($("pizza-1"), szeneFilm("brueche-1", FILMTEXT)));
 
 /* ---------- 2 Teile ---------- */
 /* Vier Formen mit je einem Schnitt. A und C sind genau halbiert. t: Zeit der Bewegung, dann liegt ein Teil auf dem anderen */
@@ -323,12 +303,12 @@ nachAntwort("a-g4", { gesicht: "verlegen", seite: "links", satz: "„Ich habe 12
 /* ---------- 7 Üben ---------- */
 /* L = ablesen, M = Teil von einer Menge, R = Ganzes gesucht, E = ergänzen, T = teilen, G = gemischte Zahl, S = Zahlenstrahl, V = welcher ist größer */
 /* Die ersten Aufgaben gehen Schritt für Schritt. Danach kommt jede Sorte einmal allein (sortenZiel in wiederholen.js). */
-const PLAN = [["L", false], ["M", true], ["R", true]], UEBEN = sortenZiel({ L: "Bruch ablesen", S: "Zahlenstrahl", M: "Teil von einer Menge", R: "Das Ganze gesucht" }, { warm: 3 }), DINGE = ["Karten", "Perlen", "Nüsse", "Schrauben", "Bonbons"], VERGEBEN = ["L 4/9", "M 5/6 8", "M 3/4 5", "M 3/5 20", "R 2/3 9", "E 5/8", "T 3/4", "T 2/5", "S 4/7", "G 3/4 1"];
+const PLAN = [["L", false], ["M", true], ["R", true]], UEBEN = sortenZiel({ L: "Bruch ablesen", S: "Zahlenstrahl", M: "Teil von einer Menge", R: "Das Ganze gesucht" }, { warm: 3 }), DINGE = ["Karten", "Perlen", "Nüsse", "Schrauben", "Bonbons"], VERGEBEN = ["L 4/9", "M 5/6 8", "M 3/4 5", "M 3/5 20", "R 2/3 9", "E 5/8", "T 3/4", "T 2/5", "T 6/7", "S 4/7", "G 3/4 1"];
 let nr = 0, zuletzt = "";
 const echt = (lo, hi, zlo = 1) => { let n, z; do { n = lo + Math.floor(Math.random() * (hi - lo + 1)); z = zlo + Math.floor(Math.random() * (n - zlo)); } while (z >= n || ggt(z, n) > 1); return [z, n]; };
 function ueben() {
   const [art, gefuehrt] = PLAN[nr] || [UEBEN.naechste() || wuerfel([..."LMRETGSV"]), false], svg = $("s7"), ziel = $("a-ueben"); let z, n, k, g, neu; nr++;
-  do { [z, n] = art === "T" ? echt(3, 6) : art === "G" ? echt(3, 6) : art === "L" ? echt(4, 10, 2) : echt(3, 9, 2); k = 3 + Math.floor(Math.random() * 6); g = 1 + Math.floor(Math.random() * 3); neu = `${art} ${z}/${n}${"MR".includes(art) ? " " + k : art === "G" ? " " + g : ""}`; } while (neu === zuletzt || VERGEBEN.includes(neu) || ("LE".includes(art) && z * 2 === n)); zuletzt = neu;
+  do { [z, n] = art === "T" ? echt(3, 7, 2) : art === "G" ? echt(3, 6) : art === "L" ? echt(4, 10, 2) : echt(3, 9, 2); k = 3 + Math.floor(Math.random() * 6); g = 1 + Math.floor(Math.random() * 3); neu = `${art} ${z}/${n}${"MR".includes(art) ? " " + k : art === "G" ? " " + g : ""}`; } while (neu === zuletzt || VERGEBEN.includes(neu) || (art === "G" && g === 1 && z === 1) || (art === "M" && k === n) || ("LE".includes(art) && z * 2 === n)); zuletzt = neu;
   const N = n * k, Z = z * k, ding = wuerfel(DINGE), T = tel(n); let bild, geg, liste, auftrag, falsch = 0;
   if (art === "L") { const wie = wuerfel(["kreis", "streifen", "blech"]), sp = n % 2 === 0 ? n / 2 : n === 9 ? 3 : 0, ze = sp ? n / sp : 1; auftrag = "Bruch ablesen"; geg = "Alle Teile sind gleich groß."; bild = ok => { const kr = wie === "kreis", gi = wie === "blech" && sp, add = leer(svg, kr ? 340 : 330); if (kr) kreis(add, { n, z }); else if (gi) { const w = 680 / sp, h = 200 / ze; bis(n).forEach(i => add(rechteck(20 + i % sp * w, 16 + Math.floor(i / sp) * h, w, h, i < z ? { ...FL, stroke: TEXT, "stroke-width": 4 } : { ...RAND, fill: PAP }))); } else streifen(add, { y: 60, h: 110, n, z }); zBruch(add, kr ? [500, 170] : [360, 275], ok ? z : "?", ok ? n : "?", { g: 44 }); };
     liste = [{ frage: "Welcher Bruch ist gefärbt?", z, n, sonst: "Zähl zuerst alle Teile. Diese Zahl kommt nach unten.", fehler: [[n - z, n, "Das sind die Teile ohne Farbe. Gefragt sind die gefärbten."], [z, n - z, "Nach unten kommen alle Teile, auch die gefärbten."]], hilfen: [`Alle Teile zusammen: ${n}. Das ist der Nenner, er steht unten.`, `Gefärbt sind ${z}. Das ist der Zähler, er steht oben: ${z}/${n}.`], ok: `${n} gleich große Teile, ${z} davon sind gefärbt.` }];

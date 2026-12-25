@@ -24,20 +24,10 @@ h1 .bruch,h2 .bruch{font-size:.85em}
 .reihen small{display:block;font-size:1rem;margin-top:.35rem}
 .auftrag{display:block;font-size:1.2rem}
 .blase small{display:block;font-size:.9rem;font-weight:400}
-/* Erste Seite: Die Tafel und „Überspringen“ stehen unter dem Bild, das Endbild bleibt frei */
-#fass-1 .zwischen{position:static;background:#1c1a17}
-#fass-1 .zwischen strong{margin:.2rem 0}
-#fass-1 .pfeil{top:auto;bottom:.5rem;right:.4rem}
-#fass-1 .pfeil.nur-film,#fass-1 .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#fass-1:not(.film) .ecke{left:auto;right:.3rem}
-#film-blase{width:100%}
+/* Nach dem Film: Knöpfe unter dem Bild */
+#schlange-1:not(.film) .ecke{position:static;margin:.6rem .3rem .3rem}
+#schlange-1 .pfeil:not(.nur-film){top:.4rem}
 /* Der Wiederholknopf sitzt unten rechts, dort ist in allen Bildern Platz. Am Ende steht dort der Professor. */
-.seite:not(.film):not(#fass-1):not(#ende) .ecke{top:auto!important;bottom:.3rem}
+.seite:not(.film):not(#schlange-1):not(#ende) .ecke{top:auto!important;bottom:.3rem}
 @media (min-width:52rem){.schritte ol{flex-wrap:wrap;gap:.25rem}.schritte button{padding:.3rem .25rem;font-size:.92rem}}
 .reihen b{display:block;font-size:1.35rem;margin-bottom:.4rem}
-/* Film: Tafel und Knöpfe stehen unter dem Bild, sonst verdecken sie die Denkblase. Am PC etwas kleiner, damit „Weiter“ ohne Scrollen zu sehen ist */
-#fass-1.film .zwischen{position:static;background:#1c1a17}
-#fass-1.film .pfeil.nur-film,#fass-1.film .pfeil.nur-film:not(.bereit){position:static;margin:.4rem .4rem .4rem auto}
-#fass-1.film .ecke{top:auto;right:auto;bottom:.4rem;left:.4rem;padding:0}
-#fass-1 #film-blase{min-width:14rem}
-@media (min-width:52rem){#fass-1.film .rahmen{max-width:clamp(22rem,calc((100vh - 29rem) * 1.05),32rem)}}
