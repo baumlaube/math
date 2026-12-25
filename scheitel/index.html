@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="../assets/scheitel.css?v=497adccc98">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Wie hängt das zusammen?","item":"https://mathe.herrseibert.de/zusammenhaenge/"},{"@type":"ListItem","position":3,"name":"Den Scheitel finden","item":"https://mathe.herrseibert.de/scheitel/"}]}</script>
 <!-- blatt:stil --><link rel="stylesheet" href="../assets/arbeitsblatt.css?v=8e12bf6565"><!-- /blatt:stil -->
-<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Den Scheitel finden","alternateName":"Wo ist der höchste Punkt?","description":"Scheitel einer Parabel finden: Scheitelpunktform, quadratische Ergänzung mit Bildern, höchster und tiefster Punkt. Mit Übungen und Lösungen, kostenlos.","url":"https://mathe.herrseibert.de/scheitel/","image":"https://mathe.herrseibert.de/assets/teilen/scheitel.jpg?v=c2ee55e9","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT35M","about":{"@type":"Thing","name":"Den Scheitel finden"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 9 bis 10","typicalAgeRange":"14-16"}</script><!-- /suche -->
+<!-- suche --><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Den Scheitel finden","alternateName":"Wo ist der höchste Punkt?","description":"Scheitel einer Parabel finden: Scheitelpunktform, quadratische Ergänzung mit Bildern, höchster und tiefster Punkt. Mit Übungen und Lösungen, kostenlos.","url":"https://mathe.herrseibert.de/scheitel/","image":"https://mathe.herrseibert.de/assets/teilen/scheitel.jpg?v=c2ee55e9","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":["Erklärung","Übung"],"interactivityType":"active","timeRequired":"PT40M","about":{"@type":"Thing","name":"Den Scheitel finden"},"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de","isPartOf":{"@type":"WebSite","name":"Mathe geht auf","url":"https://mathe.herrseibert.de/"},"educationalLevel":"Klasse 9 bis 10","typicalAgeRange":"14-16"}</script><!-- /suche -->
 </head>
 <body class="anfang">
 <header class="kopf">
@@ -155,6 +155,22 @@
 </article>
 </section>
 
+<section data-titel="Spiegeln" hidden>
+<article class="seite" id="kipp-1" data-aufgabe>
+<h2>Die Parabel wird an der x-Achse gespiegelt.</h2>
+<div class="rahmen"><svg id="kp1" role="img" aria-label="Koordinatensystem mit einer nach oben offenen Parabel. Der Scheitel ist S(2|−3), der Punkt P(4|1) liegt auf der Parabel. Die x-Achse ist lila."></svg></div>
+<p>Die x-Achse ist der Spiegel. Jeder Punkt landet genau gegenüber, gleich weit weg von der x-Achse. Der gespiegelte Punkt von P heißt P′. Das liest man „P Strich“.</p>
+<div id="a-kipp1"></div>
+</article>
+<article class="seite" id="kipp-2" data-aufgabe>
+<h2>Geht das auch ohne den Scheitel?</h2>
+<div class="rahmen"><svg id="kp2" role="img" aria-label="Koordinatensystem mit der Parabel y = x² − 6x + 5. Sie trifft die x-Achse bei 1 und bei 5. Die x-Achse ist lila."></svg></div>
+<p class="kern luecken" id="z-kipp"></p>
+<p>Die Parabel im Bild ist <span class="nowrap">y = x² − 6x + 5.</span> Auch sie wird an der x-Achse gespiegelt. Dabei bekommt jedes y das andere Vorzeichen. Darum kommt die ganze rechte Seite in eine Klammer, mit einem Minus davor.</p>
+<div id="a-kipp2"></div>
+</article>
+</section>
+
 <section data-titel="Alltag" hidden>
 <article class="seite" id="ball-1" data-aufgabe>
 <h2>Wie hoch fliegt der Volleyball?</h2>
@@ -242,10 +258,12 @@
 <p>Nein. Steht ein Minus vor x², ist die Parabel nach unten offen und der Scheitel der höchste Punkt. Ohne Minus ist sie nach oben offen, und der Scheitel ist der tiefste Punkt. <a href="#hoch-1">Schritt für Schritt</a></p>
 <h3>Wie berechnet man den höchsten Punkt von einer Flugbahn?</h3>
 <p>Bring die Gleichung in die Scheitelform und lies den Scheitel ab. Aus y = −x² + 6x + 1 wird y = −(x − 3)² + 10. Der höchste Punkt ist also (3|10). <a href="#minus-1">Schritt für Schritt</a></p>
+<h3>Wie spiegelt man eine Parabel an der x-Achse?</h3>
+<p>Dreh auf der rechten Seite jedes Vorzeichen um. Aus y = x² − 4x + 1 wird y = −x² + 4x − 1. In der Scheitelform bleibt die Klammer gleich: Aus y = (x − 2)² − 3 wird y = −(x − 2)² + 3. <a href="#kipp-1">Schritt für Schritt</a></p>
 </details><!-- /fragen -->
 <p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
 <!-- blatt:lehrkraft --><details class="lehrkraft" id="lehrkraefte"><summary>Für Lehrkräfte</summary>
-<p><strong>Ziel:</strong> Aus einer Gleichung wie y = x² + 12x + 29 den Scheitel ausrechnen und damit den höchsten oder tiefsten Punkt finden. Mittelschule (M&#8209;Zug) Klasse 10 und Realschule Klasse 9/10, ungefähr 35 Minuten.</p>
+<p><strong>Ziel:</strong> Aus einer Gleichung wie y = x² + 12x + 29 den Scheitel ausrechnen und damit den höchsten oder tiefsten Punkt finden. Eine Parabel an der x-Achse spiegeln. Mittelschule (M&#8209;Zug) Klasse 10 und Realschule Klasse 9/10, ungefähr 40 Minuten.</p>
 <div class="lk-code"><img src="scheitel-qr.svg" width="180" height="180" loading="lazy" alt="QR-Code zu dieser Lektion">
 <div><p><strong>QR-Code für den eigenen Unterricht</strong><br><a href="scheitel-qr.png" download>als PNG</a> <a href="scheitel-qr.svg" download>als SVG</a></p>
 <p><span class="lk-adresse">https://mathe.herrseibert.de/scheitel/</span><br><button type="button" id="lk-kopieren" data-adresse="https://mathe.herrseibert.de/scheitel/">Adresse kopieren</button></p></div></div>
@@ -260,7 +278,7 @@
 <script src="../assets/figuren.js?v=b357c52ff3"></script>
 <script src="../assets/professor.js?v=971a67ecf5"></script>
 <script src="../assets/bewegung.js?v=ae7d7270c7"></script>
-<script src="../assets/scheitel.js?v=0d42927f9f"></script>
+<script src="../assets/scheitel.js?v=cfb92dc606"></script>
 <!-- blatt:skript --><script src="../assets/arbeitsblatt.js?v=ef3184b9b8"></script><!-- /blatt:skript -->
 </body>
 </html>
