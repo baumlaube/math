@@ -3,9 +3,10 @@
    Aufgaben stehen in pruefung-ohne-rechner-typen.js. aufgabe() und lies() kommen aus kurs.js, starten() wird hier nicht gebraucht.
    Gespeichert wird nichts. Nur das Ergebnis liegt in history.state, damit „Zurück“ aus einer Lektion wieder hierher führt.
    Jede Aufgabe ist ein eigener Schritt im Verlauf ({ r: Runde, i: Stelle, t: Aufgabentypen, s: Ergebnisse bis dahin }).
+   Dasselbe Skript läuft auf „Gemischt üben in der 10. Klasse“ (gemischt-klasse-10). Dort hat jede Aufgabe ein Feld zuerst: Erst den Weg wählen, dann rechnen.
    „Zurück“ zeigt so die vorige Aufgabe mit denselben Zahlen, nach dem Neuladen mit neuen. Beim zweiten Mal zählt weiter der erste Versuch. */
 aufgabe.durchgang = "Schritt für Schritt:"; // in der Prüfungsübung sachlicher als in den Lektionen
-const ANZAHL = 8, ZWEIGE = { mittelschule: ["MS", "Mittelschule"], "realschule-2": ["R2", "Realschule, Gruppe II und III"], "realschule-1": ["R1", "Realschule, Gruppe I"] };
+const ANZAHL = TEILA.anzahl || 8, ZWEIGE = { mittelschule: ["MS", "Mittelschule"], "realschule-2": ["R2", "Realschule, Gruppe II und III"], "realschule-1": ["R1", "Realschule, Gruppe I"] };
 let zweig = "", reihe = [], stelle = 0, ergebnis = [], vorige = [], nr = 0, runden = {}; // runden: Zahlen der Aufgaben, nur im Speicher
 
 const teil = id => { ["wahl", "runde", "ergebnis"].forEach(x => { $(x).hidden = x !== id; }); scrollTo(0, 0); const h = $(id).querySelector("h1,h2"); h.tabIndex = -1; h.focus({ preventScroll: true }); };
@@ -24,6 +25,14 @@ function waehlen(ziel, { frage, antworten, hilfen, ok, fest, dann }) {
       b.classList.add("war"); versuche++; zeig(`<p>${rueck}</p>` + (versuche >= 2 || stufe ? `<p><strong>Schritt für Schritt:</strong></p>${schritt()}` : ""), "hinweis"); }; });
 }
 
+/* Erst denken: Welcher Weg passt? Falsches wird durchgestrichen, das Richtige steht sofort daneben. Danach kommt das Rechnen. */
+function ersterSchritt(z, frage, liste, dann) {
+  const richtig = liste.find(x => x[1]);
+  z.innerHTML = `<div class="aufgabe"><p>${frage}</p><p class="erst">Was hilft hier als Erstes?</p><div class="auswahl"></div></div>`;
+  liste.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).forEach(([, [t, stimmt, grund]]) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = t; z.querySelector(".auswahl").append(b);
+    b.onclick = () => { z.innerHTML = `<div class="antwort ${stimmt ? "ok" : "hinweis"}" role="status">${stimmt ? "" : `<p><b class="urteil">✗ falsch:</b> <s>${t}</s><br>${grund}</p>`}<p><b class="urteil gut-so">✓ Richtig:</b> ${richtig[0]}.<br>${richtig[2]}</p><p><strong>Jetzt rechne.</strong></p></div>`; dann(stimmt); inSicht(z); }; });
+}
+
 /* nie zweimal hintereinander dieselben Zahlen */
 const zuletzt = {};
 function frisch(t) { let a, s, i = 0; do { a = t.f(ZWEIGE[zweig][0]); s = a.text + a.gross + a.bild + a.antworten?.map(x => x[0]).sort(); } while (s === zuletzt[t.k] && ++i < 40); zuletzt[t.k] = s; return a; }
@@ -38,6 +47,7 @@ function stelleAufgabe() {
   else { aufgabe(ziel, { einheit: "", tol: .001, sonst: () => falsch >= 2 ? "Das passt noch nicht. Vergleich deine Rechnung mit den Schritten." : ziel.querySelector(".hilfe").hidden ? `${SCHRITTE}</p>${a.hilfen.map(x => `<p>${x}</p>`).join("")}<p>` : "Das passt noch nicht. Rechne noch einmal nach oder hol dir mit „Hilf mir“ einen Tipp.", ...a, auch: a.wert, fehler: a.fehler.map(([wert, text, tol]) => ({ wert, text, tol })), frage, offen: true, dann });
     ziel.firstChild.addEventListener("submit", () => { if (!isNaN(lies(ziel.querySelector("input").value)) && !ziel.querySelector(".antwort.runden")) falsch++; }, true); // zählt vor der Rückmeldung mit. Fehlte nur das Runden, war der Versuch davor keiner
     ziel.querySelector("input").inputMode = "text"; } // Minus und Bruchstrich fehlen auf mancher Zifferntastatur
+  if (a.zuerst) { ziel.hidden = true; ersterSchritt($("zuerst"), frage, a.zuerst, stimmt => { if (!stimmt) ergebnis[stelle] ??= 0; ziel.hidden = false; }); } // aufgabe() blendet das Ziel ein
   leisteZeigen(); teil("runde");
 }
 function leisteZeigen() { $("balken").innerHTML = reihe.map((_, i) => `<i class="${i === stelle ? "hier" : i < stelle ? "war" : ""}"></i>`).join(""); }

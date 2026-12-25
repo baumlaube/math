@@ -47,3 +47,5 @@
 #bild .tuer{fill:var(--klein);stroke:var(--text);stroke-width:1.5}
 .nw .bruch,.gross .bruch{margin:0 .12em}
 .auswahl.zwei{grid-template-columns:1fr 1fr}.auswahl.zwei button{text-align:center}
+/* Erst den Weg wählen (gemischt-klasse-10) */
+#zuerst .erst{font-weight:700;margin:.8rem 0 .4rem}#zuerst p{margin:.3rem 0}#zuerst s{color:var(--leise)}#zuerst:not(:empty){margin-bottom:.9rem}
