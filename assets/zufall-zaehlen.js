@@ -126,7 +126,7 @@ $("b1-los").onclick = async () => {
   $("b1-text").textContent = n < 6 ? `Wurf ${n}: eine ${neu}. ${neu === 6 ? "Ein Eis!" : "Wasser, aber der Schirm ist auf."}` : `6 Würfe, ${s === 0 ? "keine Sechs" : s === 1 ? "eine Sechs" : s + " Sechsen"}. Beim nächsten Mal sieht es anders aus. Sechs Würfe sind zu wenig, um etwas über den Würfel zu lernen.`;
   $("b1-los").textContent = n === 6 ? "Noch einmal 6 Würfe" : "Würfeln"; if (n === 6) { fertigMit($("bude-1")); inSicht($("b1-text")); }
 };
-const FILMTEXT = "Eine Bude. Unter einer Eiskugel hängt ein Schild mit der 6, auf einer Wanne voll Wasser steht 1 2 3 4 5. Professor Daumen steht darunter, mit offenem Schirm und leerer Waffel. Vor ihm liegen vier Würfel: 3, 1, 4, 4. Er fragt sich, ob die 6 kommt. Aus einem Schacht fällt der nächste Würfel: eine 2. Die Wanne kippt, der Schirm hält ihn trocken. Er denkt: Nach fünf Würfen ohne 6 muss jetzt die 6 kommen. Er macht den Schirm zu und hält die Waffel hoch. Ein Kind mit offenem Schirm und eigener Waffel stellt sich dazu. Der nächste Wurf gilt für beide. Es kommt eine 5, das Wasser fällt über beide. Das Kind bleibt trocken, der Professor ist nass. In seiner Waffel ist Wasser, er nimmt einen Schluck. Neben seinem Gedanken, dass jetzt die 6 kommen muss, steht ein rotes Kreuz. Am Ende denken beide an die 6, mit Fragezeichen. Noch ein Wurf für beide: Hat er mehr Glück als das Kind?";
+const FILMTEXT = "Eine Bude. Unter einer Eiskugel hängt ein Schild mit der 6, auf einer Wanne voll Wasser steht 1 2 3 4 5. Professor Daumen steht darunter, mit offenem Schirm und leerer Waffel. Vor ihm liegen vier Würfel: 3, 1, 4, 4. Er fragt sich, ob die 6 kommt. Aus einem Schacht fällt der nächste Würfel: eine 2. Die Wanne kippt, der Schirm hält ihn trocken. Er denkt: Nach fünf Würfen ohne 6 muss jetzt die 6 kommen. Er macht den Schirm zu und hält die Waffel hoch. Stimmt das? Kommt die 6 jetzt eher als sonst?";
 beimZeigen["bude-1"] = einmal(filmBuehne($("bude-1"), szeneFilm("zufall-zaehlen-1", FILMTEXT)));
 
 /* ---------- 2 Kein Gedächtnis ---------- */
@@ -172,7 +172,7 @@ $("g1-los").onclick = () => {
   if ($("a-g1").hidden) wahl($("a-g1"), { frage: "Was zeigen die Säulen? Kommt die Sechs nach fünf Würfen ohne Sechs viel öfter als die anderen Zahlen?", antworten: [
     ["Ja, sie war ja lange nicht da", false, "Vergleich die orange Säule der Sechs mit den anderen fünf. Ist sie viel höher?"],
     ["Nein, sie kommt viel seltener", false, "Vergleich die orange Säule der Sechs mit den anderen fünf. Ist sie viel niedriger?"],
-    ["Nein, alle sechs Zahlen kommen ungefähr gleich oft", true, "Der Würfel hat kein Gedächtnis. Er weiß nicht, was vorher kam. Jede Zahl kommt so leicht wie immer. Der Professor hat beim nächsten Wurf also nicht mehr Glück als das Kind. Kleine Unterschiede zwischen den Säulen sind Zufall. Probier es noch einmal aus: Dann ist eine andere Säule vorn."]] });
+    ["Nein, alle sechs Zahlen kommen ungefähr gleich oft", true, "Der Würfel hat kein Gedächtnis. Er weiß nicht, was vorher kam. Jede Zahl kommt so leicht wie immer. Die Sechs muss also nicht kommen, auch nicht nach fünf Würfen ohne Sechs. Der Professor hat sich geirrt. Kleine Unterschiede zwischen den Säulen sind Zufall. Probier es noch einmal aus: Dann ist eine andere Säule vorn."]] });
 };
 
 /* 30 Würfe in drei Reihen. paare: gleiche Nachbarn orange */
@@ -546,7 +546,7 @@ const fest = wo => { const w = document.createTreeWalker(wo, NodeFilter.SHOW_TEX
 new MutationObserver(l => l.forEach(m => m.target.closest("svg") || fest(m.target))).observe(document.querySelector("main"), { childList: true, subtree: true });
 fest(document.querySelector("main"));
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
-nachAntwort("a-g1", { satz: "„Der Würfel merkt sich nichts. Ich schon. Meine Socken sind noch nass.“" });
+nachAntwort("a-g1", { satz: "„Der Würfel merkt sich nichts. Ich mir schon: Der Schirm bleibt offen.“" });
 nachAntwort("a-r3", { seite: "links", satz: "„Ich habe mir auch selbst die Hand gegeben. Das zählt wohl nicht.“" });
 nachAntwort("a-w2", { gesicht: "verlegen", satz: "„Dann habe ich zehn Frühstücke verpasst.“" });
 starten();

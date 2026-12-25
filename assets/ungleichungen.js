@@ -187,7 +187,7 @@ function bruecke(svg, { n = 12, da = () => 0, prof = null, geht = 0, kg = null, 
 }
 const WIRFT = u => ["steht", { arm: [40 + 70 * u, 70 + 70 * u, 1.1], gesicht: "freundlich" }];
 /* Der Film selbst ist gerechnet: assets/filme/ungleichungen-1, Quelle entwurf/3d/szenen/ungleichungen */
-const FILMTEXT = "Vor einer Holzbrücke steht ein Schild: höchstens 300 kg. Im Weg liegt eine Waage, dahinter ist eine Schranke. Professor Daumen denkt: Es müssen genau 300 kg sein. Mit 1 Kiste zeigt die Waage 25 kg, und die Schranke geht auf. Bei 5 Kisten, 125 kg, drückt er die Schranke wieder zu. Mit 12 Kisten und einem Huhn sind es 301 kg, die Schranke bleibt zu. Das Huhn springt herunter. Jetzt sind es genau 300 kg, und die Schranke geht auf. Der Professor hält sie noch fest und wird mit hochgezogen. Das Huhn geht unter ihm durch über die Brücke. Nur genau 300 kg ist falsch: 25 kg, 125 kg und 300 kg sind erlaubt. Mehr als 300 kg ist zu schwer. Jetzt will er selbst mit, er wiegt 75 kg. Wie viele Kisten darf er höchstens mitnehmen?";
+const FILMTEXT = "Vor einer Holzbrücke steht ein Schild: höchstens 300 kg. Im Weg liegt eine Waage, dahinter ist eine Schranke. Professor Daumen denkt: Es müssen genau 300 kg sein. Mit 1 Kiste zeigt die Waage 25 kg, und die Schranke geht auf. Bei 5 Kisten, 125 kg, drückt er die Schranke wieder zu. Nur genau 300 kg ist falsch: 25 kg, 125 kg und 300 kg sind erlaubt. Mehr als 300 kg ist zu schwer. Jetzt will er selbst mit, er wiegt 75 kg. Wie viele Kisten darf er höchstens mitnehmen?";
 
 /* ---------- 1 Die Brücke ---------- */
 const S1 = $("b-bruecke-1"), VOLL12 = { da: () => 1, stapel: false, masse: true };
