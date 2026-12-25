@@ -26,11 +26,13 @@ svg .ziel:focus-visible{stroke:var(--z);stroke-width:6}
 .zeile2.fertig2 .gewaehlt{opacity:1;border-color:var(--gut);background:var(--gutbg);font-weight:700}
 .merke .klein2{font-size:1.125rem;font-weight:400;margin-top:.4rem}
 .zwischen p{max-width:26rem}
-#d1,#b-ende,#film-bild svg{--papier:#fff}
+#d1,#b-ende{--papier:#fff}
 #ueben .rahmen{display:block}
 #ueben .rahmen>.pfeil{margin:.3rem .4rem .4rem auto}
 #ueben .rahmen>.pfeil:not(.bereit){display:none}
-#tisch-1:not(.film) .ecke,#ende .ecke{left:auto!important;right:.3rem!important}
+#ende .ecke{left:auto!important;right:.3rem!important}
+/* Erste Seite: Knöpfe unter dem Bild, sonst verdecken sie die Zahl am Kran */
+#klavier-1:not(.film) .ecke{position:static;margin:.6rem .3rem .3rem}
 /* Spaltenvektor: zwei Zahlen übereinander in runden Klammern */
 .spalte{display:inline-grid;grid-template-rows:auto auto;justify-items:center;vertical-align:middle;padding:.05em .45em;line-height:1.15;font-weight:700;white-space:nowrap;border-inline:2px solid;border-radius:.6em/50%;margin:.12em .1em}
 .spalte i{font-style:normal}

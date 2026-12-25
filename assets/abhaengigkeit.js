@@ -237,34 +237,16 @@ function schneiden(svg, t, mehr = {}, zahlen = false) {
   return bett(svg, { laenge: da ? 18 : 14, breite: 6, extra: [...(da ? [] : [[stueck[0], stueck[1], 6, 4, stueck[2], u2 > 0 ? NEU : STOFF, ""]]), [...rest.slice(0, 2), 8, 4, rest[2], STOFF, zahlen && u3 === 1 ? "32 dm²" : ""]], innen: zahlen && u3 === 1 ? "108 dm²" : "", ...mehr });
 }
 
-/* Denkblase: alte Decke, neue Decke. Gleich groß? */
-const DECKE_BLASE = { x: 132, y: -224, b: 616, h: 236, kopf: [172, 58], tief: -36 };
-const gleichGross = g => {
-  const st = { stroke: "#24476e", "stroke-width": 4 }; g.append(kasten(246, -146, 112, 80, { fill: STOFF, ...st })); denkText(g, 302, -38, "14", 44); denkText(g, 214, -104, "10", 44);
-  denkText(g, 414, -138, "?", 76, DENKFRAGE); denkText(g, 414, -78, "=", 70);
-  g.append(kasten(474, -146, 112, 80, { fill: "none", stroke: "#8a1660", "stroke-width": 3, "stroke-dasharray": "8 6" }), kasten(474, -146, 112, 48, { fill: STOFF, ...st }), kasten(586, -146, 32, 48, { fill: NEU, stroke: "#8a4a12", "stroke-width": 4 })); denkText(g, 604, -174, "+4", 44, "#b84a00"); denkText(g, 624, -74, "−4", 44, "#8a1660"); };
-const hebtSichAuf = g => denkText(g, 440, -102, "+4 − 4 = 0", 82, "#b84a00"); // sein Denkfehler: gleich viel dazu und weg, also gleich groß
-async function szeneDecke(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; };
-  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen liegt im Bett, die Füße schauen am Fußende aus der Decke. In seiner Denkblase sind die alte Decke, 14 mal 10, und eine neue, 4 länger und 4 schmaler, dazwischen ein Fragezeichen: Gleich groß? Dann denkt er: plus 4 minus 4 gleich 0. Er schneidet an der Seite einen 4 Dezimeter breiten Streifen ab und näht ein Stück davon am Fußende an. Die Füße sind bedeckt, aber jetzt liegt ein Arm im Freien. In der Denkblase steht wieder die Frage."></svg>';
-  const svg = ziel.firstChild, letzt = "„Jetzt ist der Arm kalt.“", ende = { gesicht: "verlegen", dazu: "+4 dm", weg: "−4 dm", vorher: true };
-  const hoch = () => denkRaum(svg, 268, "#f1e8d8"), liegt = o => { bett(svg, o); hoch(); }, naeht = (t, o) => { schneiden(svg, t, o); hoch(); }, frage = () => denkBlase(svg, DECKE_BLASE, gleichGross);
-  if (ruhig) { naeht(1e6, ende); frage(); sag(letzt); return fertig(); }
-  await zeitSpanne(800, alt, u => liegt({ lang: "14 dm", breitT: "10 dm", wackel: 7 * Math.sin(u * 4 * Math.PI) })); if (alt()) return;
-  await denkAblauf(svg, alt, DECKE_BLASE, gleichGross, hebtSichAuf); if (alt()) return;
-  sag("„Am Fußende fehlen 4 dm. Die nehme ich von der Seite.“"); await zeitSpanne(2600, alt, u => naeht(u * 3600, { gesicht: "freundlich" })); if (alt()) return;
-  naeht(1e6, { ...ende, gesicht: "stolz" }); sag("„Die Füße sind warm.“"); await warte(1200); if (alt()) return;
-  naeht(1e6, { ...ende, gesicht: "erschrocken" }); sag(letzt); await warte(900); if (alt()) return;
-  naeht(1e6, ende); await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
-}
+/* Einstiegsfilm „Das Stück für den Hund“. Drehbuch: entwurf/drehbuecher/abhaengigkeit.md, Szene: entwurf/3d. Lässt er sich nicht abspielen, zeigt szeneFilm das Schlussbild. */
+const FILMTEXT = "Professor Daumen liegt auf einem Feldbett im Garten, von oben gesehen. Seine Decke ist 14 Dezimeter lang und 10 Dezimeter breit, die Füße schauen heraus. In seiner Denkblase ist die Decke 4 länger und 4 schmaler, darunter steht: gleich groß. Er schneidet an der Seite einen Streifen ab. Ein Stück davon näht er am Fußende an, unter dem Rest schläft der Dackel. Jetzt sind die Füße warm und die Arme kalt. Eine Karte zeigt: „Diese Decke ist gleich groß“ ist falsch. „Diese Decke ist kleiner“ ist richtig, das Stück beim Hund fehlt. Am Ende ist die Decke 18 Dezimeter lang und 6 Dezimeter breit, daneben steht ein Fragezeichen.";
 
 /* ---------- 1 Die Decke ---------- */
 { const svg = $("b-decke-1"), LOS = "Rechne Länge mal Breite.";
 const zeig = i => i === 0 ? bett(svg, { lang: "14 dm", breitT: "10 dm", innen: "?" }) : i === 1 ? bett(svg, { laenge: 18, breite: 6, dazu: "+4 dm", weg: "−4 dm", vorher: true, innen: "?" }) : spiel(svg, 3900, t => schneiden(svg, t, t > 3500 ? { lang: "18 dm", breitT: "6 dm" } : {}, true));
-beimZeigen["decke-1"] = einmal(filmBuehne($("decke-1"), szeneDecke));
+beimZeigen["decke-1"] = einmal(filmBuehne($("decke-1"), szeneFilm("abhaengigkeit-1", FILMTEXT)));
 folge($("a-decke-1"), [
   { frage: "Wie groß war die Decke am Anfang?", einheit: "dm²", wert: 140, ok: "14 · 10 = 140 dm².", fehler: [{ wert: 48, text: "Das ist der Umfang, also der Rand. Gesucht ist die Fläche: Länge mal Breite." }, { wert: 24, text: "Du hast zusammengezählt. Fläche ist Länge mal Breite." }], sonst: LOS, hilfen: ["Die Decke war 14 dm lang und 10 dm breit.", "14 · 10 = 140."] },
-  { frage: "Jetzt ist sie 4 dm länger und 4 dm schmaler. Wie groß ist sie jetzt?", einheit: "dm²", wert: 108, ok: "18 · 6 = 108 dm². Das sind 32 dm² weniger. Im Bild siehst du, wo sie sind: Von dem langen Streifen passt am Fußende nur ein Stück hin. Der Rest liegt auf dem Boden.<br>Zusammengezählt ist alles gleich geblieben: 14 + 10 = 24 und 18 + 6 = 24. Bei der Fläche nimmst du aber mal. Darum hilft „+4 − 4 = 0“ hier nicht.",
+  { frage: "Jetzt ist sie 4 dm länger und 4 dm schmaler. Wie groß ist sie jetzt?", einheit: "dm²", wert: 108, ok: "18 · 6 = 108 dm². Das sind 32 dm² weniger. Im Bild siehst du, wo sie sind: Von dem langen Streifen passt am Fußende nur ein Stück hin. Der Rest liegt auf dem Boden.<br>Zusammengezählt ist alles gleich geblieben: 14 + 10 = 24 und 18 + 6 = 24. Bei der Fläche nimmst du aber mal. Darum stimmt „4 dazu, 4 weg, also gleich groß“ hier nicht.",
     fehler: [{ wert: 140, text: "Das hat der Professor auch gedacht. Rechne nach: Wie lang ist die Decke jetzt? Wie breit?" }, { wert: 180, text: "Die Länge stimmt. Aber die Decke ist auch schmaler geworden." }, { wert: 84, text: "Die Breite stimmt. Aber die Decke ist auch länger geworden." }, { wert: 252, text: "Du hast beide Male 4 dazugezählt. An der Seite sind aber 4 dm weg." }, { wert: 24, text: "Du hast zusammengezählt. Fläche ist Länge mal Breite." }, { wert: 48, text: "Das ist der Umfang, also der Rand. Gesucht ist die Fläche." }],
     sonst: "Rechne zuerst die neue Länge und die neue Breite aus.", hilfen: ["Neue Länge: 14 + 4 = 18 dm.", "Neue Breite: 10 − 4 = 6 dm.", "18 · 6 = 108."] }], { zeig });
 }
@@ -448,7 +430,7 @@ const ARTEN = {
       { frage: "Stell A(x) auf, ohne Klammern und zusammengefasst.", term: E, ok: `(${a} + x) · (${b} − x) = ${a * b} − ${a}x + ${b}x − x² = ${E}.`, fehler: [[`${a * b}-x²`, `Es fehlen −${a}x und ${b}x.`], [term([a * b, -m, 0]) + "-x²", `Prüf das Vorzeichen: −${a}x + ${b}x.`], [`${a * b}+${a + b}x-x²`, `Vor ${a}x steht ein Minus.`], [`${a}+${b}x-x`, "Setz zuerst um jede Seite eine Klammer."], [`${a * b}${m < 0 ? "-" : "+"}${Math.abs(m)}x+x²`, "x · (−x) ist −x²."]], sonst: "Setz beide Seiten in Klammern und nimm jedes Glied mit jedem mal.", hilfen: [`A(x) = (${a} + x) · (${b} − x).`, `Vier Teile: ${a * b} − ${a}x + ${b}x − x².`, `Zusammen: ${E}.`] }] };
   },
   rueck() { // rückwärts, aus einem Quadrat
-    let n, x; do { n = zw(5, 12); x = zw(2, n - 1); } while (ohne([[8, 6], [10, 4]], n, x) || x === 2 && n * n - 4 === n); const A = n * n - x * x, bild = n * .32;
+    let n, x; do { n = zw(5, 12); x = zw(2, n - 1); } while (ohne([[8, 6], [10, 4]], n, x) || x === 2); const A = n * n - x * x, bild = n * .32;
     return { was: `Ein Quadrat hat ${n} cm lange Seiten. Eine Seite wird x cm länger, die andere x cm kürzer. Die Fläche ist dann A(x) = ${n * n} − x².`, zeig: i => i ? spiel(SU, 1700, t => { const u = weich(t, 200, 1200); rechteck(SU, { a: n, b: n, x: bild + (x - bild) * u, xm: x, t: u === 1 ? { lang: `${n + x} cm`, hoch: `${n - x} cm`, innen: A + " cm²" } : { lang: " ", innen: A + " cm²" } }); }) : rechteck(SU, { a: n, b: n, x: bild, xm: Math.max(x, bild), note: NOTIZ(A), t: { a: n + "", dx: "x", wx: "x", b: n + "", innen: A + " cm²" } }), schritte: [
       { frage: `Für welches x ist das neue Rechteck ${A} cm² groß?`, einheit: "", wert: x, ok: `x² = ${x * x}, also x = ${x}. Probe: ${n + x} · ${n - x} = ${A}.`, fehler: [{ wert: x * x, text: `${x * x} ist x². Welche Zahl mal sich selbst ist ${x * x}?` }, { wert: x * x / 2, text: `x² heißt x mal x. Welche Zahl mal sich selbst ist ${x * x}?` }, { wert: -x, text: `(−${x})² ist auch ${x * x}. Aber x muss zwischen 0 und ${n} liegen.` }].filter(f => f.wert !== x), sonst: `Schreib ${n * n} − x² = ${A}. Was muss von ${n * n} weg?`, hilfen: [`${n * n} − x² = ${A}. Es fehlen ${x * x}, also ist x² = ${x * x}.`, `${x} · ${x} = ${x * x}. Also x = ${x}.`] }] };
   },
@@ -475,7 +457,7 @@ const ARTEN = {
       { frage: "Trapez: A = ½ · (a + c) · h. Stell A(x) auf. Klammern dürfen stehen bleiben. Statt ½ kannst du 0,5 tippen.", term: E, klammern: true, ok: `A(x) = ½ · (${s} + x) · (${h} − x). Ausgerechnet: ${E}.`, fehler: [[`(${s}+x)*(${h}-x)`, "Fast. In der Formel steht noch ½."], [`${s / 2}+x*${h}-x`, "Setz um a + c und um h eine Klammer."]], sonst: `Setz ${s} + x und ${h} − x in die Formel ein, jede in einer Klammer.`, hilfen: [`a + c: (${s} + x). h: (${h} − x).`, `Zum Eintippen: 0,5(${s} + x)(${h} − x).`] }] };
   },
   punkt() {
-    let g, n, x, k, h; do { k = wuerfel([1, 2, 3]); g = 2 * zw(2, 4); n = zw(2, 4); x = 2 * zw(1, 4); h = .5 * x + n - k; } while (n <= k || (g === 6 && n === 3 && k === 1) || h < 2 || h === g / 2); const Y = .5 * x + n, A = g * h / 2, B = [1 + g, k], T = `y = 0,5x + ${n}`;
+    let g, n, x, k, h; do { k = wuerfel([1, 2, 3]); g = 2 * zw(2, 4); n = zw(2, 4); x = 2 * zw(1, 4); h = .5 * x + n - k; } while (n <= k || (g === 6 && n === 3 && k === 1) || h < 2 || h === g / 2 || .5 * x === n); const Y = .5 * x + n, A = g * h / 2, B = [1 + g, k], T = `y = 0,5x + ${n}`;
     const o = { A: [1, k], B, n, x };
     return { was: `A(1|${k}) und B(${B[0]}|${k}) sind fest. Cₙ liegt auf der Geraden ${T}. 1 Kästchen ist 1 cm breit und 1 cm hoch.`, zeig: i => wandern(SU, { ...o, name: "Cₙ", ohneC: i === 0, hoehe: i === 1 ? "?" : i > 1 ? h + "" : "", grund: i > 0 ? g + "" : "" }), schritte: [
       { frage: `Cₙ liegt bei x = ${x}. Wie groß ist y?`, einheit: "", wert: Y, ok: `0,5 · ${x} + ${n} = ${Y}.`, fehler: [{ wert: x, text: `${x} ist die x-Koordinate. Setz sie in 0,5x + ${n} ein.` }, { wert: .5 * x, text: `Es fehlt noch + ${n}.` }].filter(f => f.wert !== Y), sonst: `Setz für x die ${x} ein.`, hilfen: [`0,5 · ${x} = ${x / 2}, und ${x / 2} + ${n} = ${Y}.`] },
