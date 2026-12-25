@@ -222,3 +222,25 @@ body .quellen a{padding-block:.3rem}
 @media (max-width:21.9rem){.avatar{display:none}}
 @media (min-width:52rem){.avatar{--b:150px}}
 @media (min-width:64rem){.avatar{--b:240px}}
+/* Wörter in der Prüfung (tools/begriffe.py) */
+.begriffe{hyphens:manual}.begriffe .nw{white-space:nowrap}
+.auftrag{margin:1.4rem 0;padding-top:1rem;border-top:2px solid var(--linie)}
+.auftrag h3{font-size:1.35rem;line-height:1.25;margin:0}.auftrag>p{margin:.3rem 0 .7rem}
+.paar{display:grid;gap:.7rem}.paar b{display:block;font-size:1rem;font-weight:600;color:var(--leise)}
+.steht{margin:0}
+.blatt{padding:.7rem 1rem;border:2px solid var(--leise);border-radius:.4rem;background:var(--papier)}
+.auftrag .blatt p{margin:.15rem 0;font-weight:600}
+@media (min-width:42rem){.paar{grid-template-columns:1fr 1fr;align-items:start}}
+.graph{display:block;width:100%;height:auto;margin:.4rem 0;background:var(--papier)}
+.graph line{stroke:var(--karo);stroke-width:1.2}.graph .achse{stroke:var(--text);stroke-width:2}.graph .spitze{fill:var(--text)}
+.graph line.g{stroke:var(--a);stroke-width:3.5}.graph line.k{stroke:var(--b);stroke-width:3.5}.graph text.g{fill:var(--a)}.graph text.k{fill:var(--b)}
+.graph text{font:700 17px system-ui,sans-serif;fill:var(--text);text-anchor:middle;paint-order:stroke;stroke:var(--papier);stroke-width:4px;stroke-linejoin:round}.graph text.zahl{font-size:13px;font-weight:400}
+.graph .flaeche{fill:var(--a);fill-opacity:.22}
+.woerter>div{padding:.55rem 0;border-top:1px solid var(--linie)}.woerter dd{margin:0}.woerter dd a{display:block;width:fit-content;padding-block:.35rem}
+.begriffe h3{margin:1.4rem 0 .4rem}
+#quiz .nr{margin:0;color:var(--leise);font-weight:700;scroll-margin-top:1rem}#quiz .nr:focus{outline:none}#quiz .frage{font-size:1.25rem;font-weight:700;line-height:1.4;margin:.3rem 0}
+.blaetter{display:grid;gap:.8rem;margin:.8rem 0}
+.blaetter .blatt{font:inherit;font-weight:600;line-height:1.55;color:var(--text);text-align:left;min-height:3rem;cursor:pointer}
+.blaetter .blatt:disabled{cursor:default}.blaetter .war{border-style:dashed;color:var(--leise)}.blaetter .richtig{border:3px solid var(--gut);background:var(--gutbg)}
+.rueck p{margin:0;padding:.7rem 1rem;border-radius:.5rem}.rueck.ok p{background:var(--gutbg)}.rueck.hinweis p{background:var(--tipp)}
+.weiter{font:inherit;font-weight:700;min-height:3rem;margin:.9rem 0;padding:.4rem 1.4rem;border:0;border-radius:.7rem;background:var(--akzent);color:var(--bg);cursor:pointer}
