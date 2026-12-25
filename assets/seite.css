@@ -41,6 +41,7 @@ h2{font-size:clamp(1.45rem,5.2vw,1.9rem);line-height:1.2;margin:1.8em 0 .5em;tex
 .lektion .motiv{grid-column:1/-1}
 .motiv svg,.motiv img{display:block;width:100%;height:auto}
 .motiv img{aspect-ratio:16/9;object-fit:cover}
+.motiv.film img{aspect-ratio:3/2}
 .lektion .text{padding:.9rem 1rem 1rem}
 .lektion h2,.lektion h3{font-size:clamp(1.45rem,5.2vw,1.9rem);line-height:1.2;margin:.15em 0}
 .lektion h3{font-size:1.35rem}
