@@ -94,7 +94,7 @@ function felder(ziel, { frage, felder: fs, nach = "", ok, hilfen, dann, offen = 
     e.preventDefault(); if (zu) return;
     if (fs.length === 2 && !da[0] && !da[1] && !feld(1).value.trim()) { const t = feld(0).value.replace(/[a-zA-Z()\s]*\(|\)/g, "").split(/\s*(?:[|;]|und)\s*/); if (t.length === 2 && t[1]) { feld(0).value = t[0]; feld(1).value = t[1]; } }
     const voll = fs.map((f, i) => i).filter(i => !da[i] && feld(i).value.trim());
-    if (!voll.length || voll.some(i => isNaN(lies(feld(i).value)))) return zeig("<p>Tipp bitte eine Zahl ein, zum Beispiel 7 oder 7,5.</p>", "hinweis");
+    if (!voll.length || voll.some(i => isNaN(lies(feld(i).value)))) return zeig("<p>Tipp bitte eine Zahl ein, keine Wörter.</p>", "hinweis");
     let falsch = null; const gut = [];
     for (const i of voll) { const n = lies(feld(i).value); if (passt(n, fs[i])) { da[i] = true; if (fs[i].gerundet && !nahe(n, fs[i].wert, fs[i].tol ?? .006)) zusatz = ziel.zusatz = fs[i].gerundet; gut.push(i); if (fs.length > 1) { const b = document.createElement("b"); b.className = "fest"; b.textContent = zahl(fs[i].wert); feld(i).replaceWith(b); } } else falsch ??= [i, n]; }
     if (da.every(Boolean)) {

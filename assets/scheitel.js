@@ -40,7 +40,7 @@ function felder(ziel, { frage, felder: fs, nach = "", zeilen = false, ok, hilfen
     e.preventDefault(); if (zu) return;
     if (fs.length === 2 && !da[0] && !da[1] && !feld(1).value.trim()) { const t = feld(0).value.replace(/[sS()]/g, "").split(/[|;]/); if (t.length === 2 && t[1]) { feld(0).value = t[0]; feld(1).value = t[1]; } }
     const voll = fs.map((f, i) => i).filter(i => !da[i] && feld(i).value.trim());
-    if (!voll.length || voll.some(i => isNaN(lies(feld(i).value)))) return zeig(`<p>Tipp bitte ${fs.length > 1 && !da.some(Boolean) ? "in jedes Feld eine Zahl" : "eine Zahl"} ein, zum Beispiel 7 oder −7.</p>`, "hinweis");
+    if (!voll.length || voll.some(i => isNaN(lies(feld(i).value)))) return zeig(`<p>Tipp bitte ${fs.length > 1 && !da.some(Boolean) ? "in jedes Feld eine Zahl" : "eine Zahl"} ein, keine Wörter.</p>`, "hinweis");
     let falsch = null, gut = [];
     for (const i of voll) { const n = lies(feld(i).value); if (nahe(n, fs[i].wert, .006)) { da[i] = true; gut.push(i); const b = document.createElement("b"); b.className = "fest"; b.textContent = mi(fs[i].wert); feld(i).replaceWith(b); } else falsch ??= [i, n]; }
     if (da.every(Boolean)) {

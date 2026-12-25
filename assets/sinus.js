@@ -108,29 +108,29 @@ const DINGE = {
 };
 /* Zwei Türme an einem Strahl */
 function zweiTuerme(svg) {
-  const boden = 400, x0 = 60, t = F.tan(35); svg.setAttribute("viewBox", "0 0 720 460"); svg.replaceChildren(); const add = e => (svg.append(e), e);
+  const boden = 400, x0 = 60, t = F.tan(40); svg.setAttribute("viewBox", "0 0 720 460"); svg.replaceChildren(); const add = e => (svg.append(e), e);
   kasten(add, 0, 0, 720, 460, "#cdeafc"); kasten(add, 0, boden, 720, 62, "#8cc36c");
-  for (const [d, b, n] of [[240, 54, "klein"], [480, 96, "groß"]]) { zinnen(add, x0 + d, boden - d * t, b, d * t, n === "groß" ? "#c9b79a" : "#dcb59a"); add(bunt([x0 + d + b / 2, boden + 34], n, "#24221f")); }
-  add(linie([x0, boden], [x0 + 500, boden - 500 * t], { stroke: FEST.winkel, "stroke-width": 5 })); for (const d of [240, 480]) add(el("circle", { cx: x0 + d, cy: boden - d * t, r: 8, fill: FEST.winkel }));
-  bogen(add, [x0, boden], [x0 + 9, boden], [x0 + 10, boden - 10 * t], { r: 66, text: "35°", hell: true, weit: 118 }); kasten(add, x0 - 26, boden - 14, 30, 14, "#24221f");
+  for (const [d, b, n] of [[140, 44, "klein"], [420, 96, "groß"]]) { zinnen(add, x0 + d, boden - d * t, b, d * t, n === "groß" ? "#c9b79a" : "#dcb59a"); add(bunt([x0 + d + b / 2, boden + 34], n, "#24221f")); }
+  add(linie([x0, boden], [x0 + 440, boden - 440 * t], { stroke: FEST.winkel, "stroke-width": 5 })); for (const d of [140, 420]) add(el("circle", { cx: x0 + d, cy: boden - d * t, r: 8, fill: FEST.winkel }));
+  bogen(add, [x0, boden], [x0 + 9, boden], [x0 + 10, boden - 10 * t], { r: 66, text: "40°", hell: true, weit: 98 }); kasten(add, x0 - 26, boden - 14, 30, 14, "#24221f");
 }
 /* Die zwei Messungen rücken zusammen: beide Messgeräte an dieselbe Stelle, beide Türme gleich stark vergrößert. u: 0 = getrennt, 1 = wie zweiTuerme */
 function zusammenstellen(svg, u) {
   if (u === 1) return zweiTuerme(svg);
-  const boden = 400, t = F.tan(35), k = .52 + .48 * u; svg.setAttribute("viewBox", "0 0 720 460"); svg.replaceChildren(); const add = e => (svg.append(e), e);
+  const boden = 400, t = F.tan(40), k = .6 + .4 * u; svg.setAttribute("viewBox", "0 0 720 460"); svg.replaceChildren(); const add = e => (svg.append(e), e);
   kasten(add, 0, 0, 720, 460, "#cdeafc"); kasten(add, 0, boden, 720, 62, "#8cc36c"); add(linie([352, 0], [352, 460], { stroke: "#fff", "stroke-width": 8, opacity: Math.max(0, 1 - 3 * u) }));
-  for (const [x, d, b, n, f, wx, wy] of [[46, 240, 54, "klein", "#dcb59a", 6, -62], [398, 480, 96, "groß", "#c9b79a", 72, -20]]) {
+  for (const [x, d, b, n, f, wx, wy] of [[46, 140, 44, "klein", "#dcb59a", 6, -62], [398, 420, 96, "groß", "#c9b79a", 72, -20]]) {
     const x0 = x + (60 - x) * u, g = add(el("g", { transform: `translate(${x0} ${boden}) scale(${k})` })), E = [x0 + d * k, boden - d * k * t]; zinnen(e => g.append(e), d, -d * t, b, d * t, f);
     add(bunt([x0 + (d + b / 2) * k, boden + 34], n, "#24221f")); add(linie([x0, boden], E, { stroke: FEST.winkel, "stroke-width": 5 })); add(el("circle", { cx: E[0], cy: E[1], r: 8, fill: FEST.winkel }));
-    bogen(add, [x0, boden], [x0 + 9, boden], [x0 + 10, boden - 10 * t], { r: 42 + 24 * u }); add(bunt([x0 + wx + (112 - wx) * u, boden + wy + (-35 - wy) * u], "35°", FEST.winkel, u < .5 ? "start" : "middle")); kasten(add, x0 - 26, boden - 14, 30, 14, "#24221f");
+    bogen(add, [x0, boden], [x0 + 9, boden], [x0 + 10, boden - 10 * t], { r: 42 + 24 * u }); add(bunt([x0 + wx + (92 - wx) * u, boden + wy + (-34 - wy) * u], "40°", FEST.winkel, u < .5 ? "start" : "middle")); kasten(add, x0 - 26, boden - 14, 30, 14, "#24221f");
   }
 }
 
 /* Dieselben zwei Türme, aber getrennt gemessen */
 function zweiMessungen(svg) {
-  const boden = 260, t = F.tan(35), k = .52; svg.setAttribute("viewBox", "0 0 720 330"); svg.replaceChildren(); const add = e => (svg.append(e), e);
+  const boden = 260, t = F.tan(40), k = .6; svg.setAttribute("viewBox", "0 0 720 330"); svg.replaceChildren(); const add = e => (svg.append(e), e);
   kasten(add, 0, 0, 720, 330, "#cdeafc"); kasten(add, 0, boden, 720, 72, "#8cc36c");
-  for (const [x0, d, b, f, w, n] of [[46, 240 * k, 40, "#dcb59a", "35°", "1. Messung"], [398, 480 * k, 56, "#c9b79a", "?", "2. Messung"]]) {
+  for (const [x0, d, b, f, w, n] of [[46, 140 * k, 26, "#dcb59a", "40°", "1. Messung"], [398, 420 * k, 58, "#c9b79a", "?", "2. Messung"]]) {
     zinnen(add, x0 + d, boden - d * t, b, d * t, f); add(linie([x0, boden], [x0 + d, boden - d * t], { stroke: FEST.winkel, "stroke-width": 5 })); add(el("circle", { cx: x0 + d, cy: boden - d * t, r: 7, fill: FEST.winkel }));
     bogen(add, [x0, boden], [x0 + 9, boden], [x0 + 10, boden - 10 * t], { r: 42 }); add(bunt([x0 + (w === "?" ? 72 : 6), boden - (w === "?" ? 20 : 62)], w, FEST.winkel)); kasten(add, x0 - 26, boden - 14, 30, 14, "#24221f"); add(bunt([x0 + 130, boden + 38], n, "#24221f"));
   }
@@ -140,12 +140,12 @@ function zweiMessungen(svg) {
 /* ---------- Turm, Hebebühne, Wetterhahn ---------- */
 const TURM = { m: 10.5, boden: 440, x0: 110, vorn: 320, breite: 72, lift: 505 };
 const HAHN = `<path d="M0 0V-20" stroke="#24221f" stroke-width="4"/><path d="M-15-24q-3-14 5-18q-2-8 5-8q6 1 5 9q8 6 13-2q3-13 13-10q-4 5-1 10q-1 17-17 20q-14 5-23-1z" fill="#d99a00" stroke="#7a5200" stroke-width="2"/><path d="M-11-45l-8 3l8 3z" fill="#e8730c"/><path d="M-9-49q1-7 4-3q3-5 5 1" fill="#d6402b"/><circle cx="-6" cy="-44" r="1.8"/>`;
-/* lift: Höhe der Plattform in m; strahl: Winkel vom roten Strahl; anzeige: Zahl am Lift; hahn: "hand" oder "turm" */
-function turmSzene(svg, { lift = 0, strahl = null, winkelText = "", anzeige = null, hahn = "hand", prof = true, kippel = 0, text = {}, lx = TURM.lift, gesicht = hahn === "turm" ? "verlegen" : lift > 14.5 ? "erschrocken" : "freundlich" }) {
-  const { m, boden, x0, vorn, breite } = TURM, oben = boden - 14 * m, py = boden - Math.max(30, lift * m);
-  svg.setAttribute("viewBox", "0 -40 720 540"); svg.replaceChildren(); const add = e => (svg.append(e), e);
-  kasten(add, 0, -40, 720, 540, "#cdeafc"); for (const [x, y] of [[250, 120], [610, 190]]) add(el("path", { d: `M${x} ${y}q4-24 28-20q12-20 36-8q24-4 24 28z`, fill: "#fff" })); kasten(add, 0, boden, 720, 62, "#8cc36c");
-  zinnen(add, vorn, oben, breite, 14 * m); kasten(add, vorn + breite / 2 - 11, boden - 40, 22, 40, "#7a4b2a");
+/* hoch: Höhe vom Turm in m; lift: Höhe der Plattform in m; strahl: Winkel vom roten Strahl; anzeige: Zahl am Lift; hahn: "hand" oder "turm" */
+function turmSzene(svg, { hoch = 14, lift = 0, strahl = null, winkelText = "", anzeige = null, hahn = "hand", prof = true, kippel = 0, text = {}, lx = TURM.lift, gesicht = hahn === "turm" ? "verlegen" : "freundlich" }) {
+  const { m, boden, x0, vorn, breite } = TURM, oben = boden - hoch * m, py = boden - Math.max(30, lift * m);
+  svg.setAttribute("viewBox", "0 150 720 352"); svg.replaceChildren(); const add = e => (svg.append(e), e);
+  kasten(add, 0, 150, 720, 352, "#cdeafc"); for (const [x, y] of [[190, 215], [610, 235]]) add(el("path", { d: `M${x} ${y}q4-24 28-20q12-20 36-8q24-4 24 28z`, fill: "#fff" })); kasten(add, 0, boden, 720, 62, "#8cc36c");
+  zinnen(add, vorn, oben, breite, hoch * m); kasten(add, vorn + breite / 2 - 11, boden - 40, 22, 40, "#7a4b2a");
   if (prof) {
     const h = boden - 26 - py, n = 7, s = h / n; // Schere
     if (h > 6) for (let i = 0; i < n; i++) { const y = boden - 26 - i * s; add(linie([lx - 34, y], [lx + 34, y - s], { stroke: "#e08a00", "stroke-width": 5 })); add(linie([lx + 34, y], [lx - 34, y - s], { stroke: "#b86f00", "stroke-width": 5 })); }
@@ -158,7 +158,7 @@ function turmSzene(svg, { lift = 0, strahl = null, winkelText = "", anzeige = nu
   if (hahn === "turm") { const g = add(el("g", { transform: `translate(${vorn + breite / 2} ${oben}) scale(1.3)` })); g.innerHTML = '<path d="M0 15V0" stroke="#24221f" stroke-width="4"/>' + HAHN + '<g fill="#cfe8ffaa" stroke="#222" stroke-width="1.8"><circle cx="-10" cy="-43" r="4.5"/><circle cx="0" cy="-43" r="4.5"/></g>'; }
   if (anzeige !== null) { add(el("rect", { x: 572, y: 366, width: 136, height: 60, rx: 8, fill: "#24221f" })); const e = schrift([640, 397], anzeige); e.style.fill = "#9dff9d"; e.style.stroke = "none"; add(e); add(linie([572, 420], [lx + 48, boden - 16], { stroke: "#24221f", "stroke-width": 4 })); }
   if (strahl !== null) {
-    const t = F.tan(strahl), trifft = 210 * t <= 14 * m + .8, d = trifft ? 210 : 420, E = [x0 + d, boden - d * t], k = E[1] < 4 ? (boden - 4) / (d * t) : 1;
+    const t = F.tan(strahl), trifft = 210 * t <= hoch * m + .8, d = trifft ? 210 : 420, E = [x0 + d, boden - d * t], k = E[1] < 154 ? (boden - 154) / (d * t) : 1;
     if (text.an) { add(linie([x0, boden], [vorn, boden], { stroke: FEST.an, "stroke-width": 6 })); add(linie([vorn, boden], [vorn, oben], { stroke: FEST.gegen, "stroke-width": 6 })); rechtsZeichen(add, [vorn, boden], [x0, boden], [vorn, oben], "#24221f", 22); add(bunt([215, boden + 34], text.an, FEST.an)); }
     add(linie([x0, boden], [x0 + d * k, boden - d * k * t], { stroke: FEST.winkel, "stroke-width": 4 })); if (trifft) add(el("circle", { cx: E[0], cy: E[1], r: 7, fill: FEST.winkel }));
     bogen(add, [x0, boden], [vorn, boden], [x0 + 10, boden - 10 * t], { r: 48, text: winkelText, hell: true, weit: strahl < 30 ? 118 : 98 });
@@ -167,30 +167,11 @@ function turmSzene(svg, { lift = 0, strahl = null, winkelText = "", anzeige = nu
   kasten(add, x0 - 26, boden - 14, 30, 14, "#24221f");
 }
 const gleiten = (ms, f, alt = () => false) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u * u * (3 - 2 * u)); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
-/* Denkblase: Turm mit gesuchter Höhe, daneben der Winkel. Am Schluss: Wie wird aus 35° eine Höhe? */
-const wieHoch = g => { const u = 176, h = 126, x = 350, rot = FEST.winkel; zinnen(e => (g.append(e), e), x, u - h, 62, h);
-  g.append(el("path", { d: `M150 ${u}H${x + 62}`, stroke: "#24221f", "stroke-width": 4 }), el("path", { d: `M${x - 180} ${u}L${x} ${u - h}`, stroke: rot, "stroke-width": 5 }), el("path", { d: `M${x - 116} ${u}a64 64 0 0 0 -11.6 -36.7`, fill: "none", stroke: rot, "stroke-width": 4 }));
-  denkText(g, 208, 98, "35°", 46, rot); g.append(el("path", { d: `M446 ${u - h}V${u}m-12 -13l12 13l12 -13M434 ${u - h + 13}l12 -13l12 13`, fill: "none", stroke: DENKFRAGE, "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round" })); denkText(g, 524, u - h / 2 + 2, "? m", 66, DENKFRAGE); };
-const gradSindMeter = g => denkText(g, 370, 100, "35° = 35 m", 88, "#b84a00"); // sein Denkfehler
-const ausWinkelHoehe = g => { denkText(g, 104, 82, "35°", 62, FEST.winkel); denkPfeil(g, [164, 82], [222, 82]); denkText(g, 298, 82, "? m", 68, DENKFRAGE); };
-async function szeneLift(ziel, blase, fertig = () => {}) {
-  const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
-  blase.hidden = true; ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht mit einem Wetterhahn auf einer Hebebühne neben einem Turm. Ein Messgerät am Boden zeigt mit einem Strahl auf die Spitze vom Turm, der Winkel ist 35 Grad. In seiner Denkblase ist der Turm mit einem Pfeil für die Höhe: Wie viele Meter? Dann denkt er: 35 Grad gleich 35 Meter. Er tippt 35 ein. Die Hebebühne fährt 35 Meter hoch, weit am Turm vorbei. In der Denkblase steht jetzt: 35 Grad, ein Pfeil und Fragezeichen Meter."></svg>';
-  const svg = ziel.firstChild, bild = o => turmSzene(svg, { strahl: 35, winkelText: "35°", ...o }), letzt = "„Grad sind wohl keine Meter.“", frage = () => denkBlase(svg, { x: 8, y: -28, b: 390, h: 220, kopf: [466, 52] }, ausWinkelHoehe);
-  if (ruhig) { bild({ lift: 35, anzeige: "35 m" }); frage(); sag(letzt); return fertig(); }
-  bild({ anzeige: "? m" }); await warte(700); if (alt()) return;
-  await denkAblauf(svg, alt, { x: 60, y: -32, b: 620, h: 270, kopf: [552, 336] }, wieHoch, gradSindMeter); if (alt()) return;
-  bild({ anzeige: "35 m" }); sag("„Ich tippe 35 ein.“"); await warte(1000); if (alt()) return;
-  await gleiten(1000, u => bild({ lift: 14 * u, anzeige: "35 m" }), alt); if (alt()) return;
-  sag("„Halt! Hier wäre es gewesen!“"); await gleiten(1700, u => bild({ lift: 14 + 21 * u, anzeige: "35 m", kippel: -9 * Math.sin(u * Math.PI) }), alt); if (alt()) return;
-  await gleiten(800, u => bild({ lift: 35, anzeige: "35 m", kippel: Math.sin(u * 16) * 8 * (1 - u) }), alt); if (alt()) return;
-  bild({ lift: 35, anzeige: "35 m" }); sag(letzt); await denkBlende(frage(), 0, 1); await warte(1300); if (!alt()) fertig();
-}
 async function szeneHahn() {
-  $("szene-ende").innerHTML = '<svg role="img" aria-label="Die Hebebühne steht jetzt 14 Meter hoch, genau neben der Oberkante vom Turm. Der Wetterhahn sitzt auf dem Turm und trägt die Brille vom Professor."></svg>';
+  $("szene-ende").innerHTML = '<svg role="img" aria-label="Die Hebebühne ist 14 Meter hoch gefahren, genau neben der Oberkante vom Turm. Der Wetterhahn sitzt auf dem Turm und trägt die Brille vom Professor."></svg>';
   const svg = $("szene-ende").firstChild, spruch = () => { $("blase-ende").textContent = "„Der Hahn sitzt. Wo ist meine Brille?“"; $("blase-ende").hidden = false; };
   $("blase-ende").hidden = true;
-  if (!ruhig) { turmSzene(svg, { lift: 35, anzeige: "14 m" }); await warte(600); await gleiten(2200, u => turmSzene(svg, { lift: 35 - 21 * u, anzeige: "14 m" })); await warte(500); }
+  if (!ruhig) { turmSzene(svg, { lift: 0, anzeige: "14 m" }); await warte(600); await gleiten(2200, u => turmSzene(svg, { lift: 14 * u, anzeige: "14 m" })); await warte(500); }
   turmSzene(svg, { lift: 14, anzeige: "14 m", hahn: "turm" }); spruch();
 }
 
@@ -211,20 +192,21 @@ function waehle(ziel, { frage, antworten, dann }) {
   });
 }
 
-/* ---------- 1 Der Turm ---------- */
+/* ---------- 1 Das Licht, der Turm ---------- */
 $("peil").oninput = () => {
-  const w = +$("peil").value, t = $("peil-text"), genau = w === 35;
-  turmSzene($("t1"), { lift: 35, strahl: w, winkelText: w + "°", prof: profAn }); t.classList.toggle("gut", genau); $("peil").setAttribute("aria-valuetext", w + " Grad");
-  t.textContent = genau ? "Getroffen. Der Winkel ist 35°. Das sagt, wie steil der Strahl ist. Wie viele Meter hoch der Turm ist, sagt es nicht." : w < 35 ? `${w}°: zu flach. Der Strahl trifft die Wand.` : `${w}°: zu steil. Der Strahl geht über den Turm.`;
+  const w = +$("peil").value, t = $("peil-text"), genau = w === 40;
+  turmSzene($("t1"), { hoch: 20 * F.tan(40), strahl: w, winkelText: w + "°", prof: false }); t.classList.toggle("gut", genau); $("peil").setAttribute("aria-valuetext", w + " Grad");
+  t.textContent = genau ? "Getroffen. Der Winkel ist 40°. Das sagt, wie steil der Strahl ist. Wie viele Meter hoch der Turm ist, sagt es nicht." : w < 40 ? `${w}°: zu flach. Der Strahl trifft die Wand.` : `${w}°: zu steil. Der Strahl geht über den Turm.`;
   if (genau) fertigMit($("turm-1"));
 };
 $("peil").oninput();
-{ const film = filmBuehne($("turm-1"), szeneLift), aus = $("prof-aus").onclick; $("prof-aus").onclick = e => { aus(e); $("peil").oninput(); }; beimZeigen["turm-1"] = einmal(film); }
+const FILMTEXT = "Abend vor einer kleinen Bühne. Eine Lampe am Boden zeigt mit 35 Grad schräg nach oben. Ein Kind schaltet sie ein. Professor Daumen steht auf der Bühne, 3 Meter weit weg. Das Licht trifft genau sein Gesicht. Zwei Kinder setzen sich als Zuschauer dazwischen. Die Lampe wird zurückgeschoben, bis sie 6 Meter weit weg steht. Der Winkel bleibt 35 Grad. Der Professor denkt: Wieder 35 Grad, also trifft es mich wieder. Er singt mit geschlossenen Augen. Das Licht geht über ihn hinweg und trifft den Hahn auf dem Dach. Der Hahn kräht. Die Kinder werfen Blumen zum Hahn hinauf. Der Professor breitet die Arme aus und verbeugt sich, der Hahn genau gleichzeitig auch. In einer Denkblase wird das Bild vom Professor im Licht rot durchgestrichen. Am Schluss steht neben der Bühne eine Maßlinie vom Boden bis zum Licht am Hahn, daran Fragezeichen Meter. Die Lampe steht 6 Meter weit weg und zeigt 35 Grad nach oben.";
+beimZeigen["turm-1"] = einmal(filmBuehne($("turm-1"), szeneFilm("sinus-1", FILMTEXT)));
 zweiMessungen($("t2"));
 auswahl($("a-t2"), { frage: "Welchen Winkel zeigt das Messgerät beim großen Turm?", antworten: [
-  ["Weniger als 35°", false, "Vergleiche die beiden roten Strahlen. Ist der rechte flacher?"],
-  ["Auch 35°", true, "Beide Strahlen sind gleich steil. Stellt man beide Türme zusammen auf, liegen ihre oberen Ecken sogar auf einem Strahl. Gleicher Winkel, aber verschiedene Höhen: Der Winkel allein verrät die Höhe also nicht. Du brauchst noch eine Länge, zum Beispiel den Abstand."],
-  ["Mehr als 35°", false, "Der große Turm ist doppelt so hoch, aber auch doppelt so weit weg. Vergleiche die beiden roten Strahlen. Ist der rechte steiler?"]], dann: () => bewegung($("t2"), 3000, t => zusammenstellen($("t2"), weich(t, 700, 2000))) });
+  ["Weniger als 40°", false, "Vergleiche die beiden roten Strahlen. Ist der rechte flacher?"],
+  ["Auch 40°", true, "Beide Strahlen sind gleich steil. Stellt man beide Türme zusammen auf, liegen ihre oberen Ecken sogar auf einem Strahl. Gleicher Winkel, aber verschiedene Höhen: Der Winkel allein verrät die Höhe also nicht. Du brauchst noch eine Länge, zum Beispiel den Abstand."],
+  ["Mehr als 40°", false, "Der große Turm ist dreimal so hoch, aber auch dreimal so weit weg. Vergleiche die beiden roten Strahlen. Ist der rechte steiler?"]], dann: () => bewegung($("t2"), 3000, t => zusammenstellen($("t2"), weich(t, 700, 2000))) });
 
 /* ---------- 2 Entdecken ---------- */
 modelle($("d1"));
@@ -295,6 +277,24 @@ aufgabe($("a-m1"), { frage: "Wie hoch ist der Fahnenmast?", ...spanne(18, 30 * F
   ok: "30 · 0,60 = 18. Zu jedem Meter Abstand gehören 0,60 m Höhe, und das 30-mal.",
   fehler: [{ wert: 50, tol: .2, text: "Du hast 30 : 0,60 gerechnet. Zu 1 m Abstand gehören 0,60 m Höhe. Wie viel ist das bei 30 m?" }, { wert: 30.6, text: "Du hast 0,60 dazugezählt. Die 0,60 gehört aber zu jedem einzelnen Meter Abstand." }, { wert: 930, text: "Du hast mit 31 gerechnet. Das ist der Winkel. Rechne mit dem Tangens davon: 0,60." }],
   sonst: "Die Höhe ist die Gegenkathete, die 30 m sind die Ankathete. Setz beide in tan 31° ein.", hilfen: ["Die Höhe liegt gegenüber vom Winkel, die 30 m liegen zwischen dem Winkel und dem rechten Winkel. Also: 0,60 ≈ Höhe : 30.", "Die Höhe wurde durch 30 geteilt. Nimm beide Seiten der Gleichung mal 30.", "0,60 · 30 = 18."] });
+
+/* Das Licht vom Film: 6 m weit weg, 35°. 70 Pixel sind 1 m. Die Höhe geht bis zur Mitte vom Licht, dort steht der Hahn */
+function licht(t) {
+  const svg = $("l1"), boden = 400, x0 = 90, X = 510, h = 420 * F.tan(35), dach = boden - h + 28; svg.setAttribute("viewBox", "0 0 720 470"); svg.replaceChildren(); const add = e => (svg.append(e), e);
+  kasten(add, 0, 0, 720, 470, "#cdeafc"); kasten(add, 0, boden, 720, 70, "#8cc36c");
+  kasten(add, 640, 30, 80, 370, "#c9b79a"); kasten(add, X + 6, dach + 12, 134, boden - dach - 12, "#5468a8"); kasten(add, X - 18, boden - 34, 158, 34, "#7a4b2a"); kasten(add, X - 18, dach, 158, 12, "#7a4b2a");
+  add(el("path", { d: `M${x0} ${boden}L${X + 24} ${boden - 444 * F.tan(38)}V${boden - 444 * F.tan(32)}Z`, fill: "#ffe27a", "fill-opacity": .75 }));
+  if (profAn) { const p = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(${X + 78} ${boden - 34}) scale(1.2)` })); p.innerHTML = profBild(["steht", { gesicht: "freundlich" }]); }
+  const g = add(el("g", { transform: `translate(${X + 22} ${dach}) scale(1.35)` })); g.innerHTML = '<path d="M-5 0V-14M4 0V-14" stroke="#c4620a" stroke-width="3"/><g transform="translate(0 11)">' + HAHN.replace(/^<path[^>]*>/, "") + "</g>";
+  add(linie([x0, boden], [X, boden], { stroke: FEST.an, "stroke-width": 6 })); add(linie([X, boden], [X, boden - h], { stroke: FEST.gegen, "stroke-width": 6 })); add(linie([x0, boden], [X, boden - h], { stroke: FEST.winkel, "stroke-width": 4 })); rechtsZeichen(add, [X, boden], [x0, boden], [X, boden - h], "#24221f", 22);
+  bogen(add, [x0, boden], [X, boden], [X, boden - h], { r: 62, text: "35°", hell: true, weit: 112 }); kasten(add, x0 - 26, boden - 14, 30, 14, "#24221f");
+  add(bunt([(x0 + X) / 2, boden + 38], "6 m", FEST.an)); add(bunt([X - 14, boden - 120], t, FEST.gegen, "end"));
+}
+let lichtText = "?"; licht(lichtText); beimZeigen["tangens-5"] = () => licht(lichtText);
+aufgabe($("a-l1"), { frage: "Wie hoch trifft das Licht?", ...spanne(4.2, 6 * F.tan(35)), dann: () => licht(lichtText = "4,2 m"),
+  ok: "6 · 0,70 = 4,2. So hoch steht der Hahn auf dem Dach. Am Anfang war die Lampe nur 3 m weit weg. Da waren es 3 · 0,70 = 2,1 m, genau in das Gesicht vom Professor.",
+  fehler: [{ ...spanne(6 / .7, 6 / F.tan(35)), text: `Du hast 6 : 0,70 gerechnet. Die Höhe steht aber über dem Bruchstrich: 0,70 ≈ ${bruch("Höhe", "6")}.` }, { ...spanne(2.1, 3 * F.tan(35)), text: "Das ist die Höhe bei 3 m, dort ist das Gesicht vom Professor. Jetzt steht die Lampe 6 m weit weg." }, { ...spanne(3.42, 6 * F.sin(35)), tol: .1, text: "Du hast mit dem Sinus gerechnet. Die 6 m liegen aber am Boden, zwischen dem Winkel und dem rechten Winkel. Hier passt der Tangens." }, { wert: 35, text: "35 ist der Winkel in Grad. Gesucht sind Meter." }],
+  sonst: "0,70 ≈ Höhe : 6. Wie bekommst du die Höhe allein?", hilfen: ["Zu 1 m Abstand gehören 0,70 m Höhe.", "Es sind 6 m Abstand. Also 6-mal so viel.", "6 · 0,70 = 4,2."] });
 
 /* ---------- 4 Sinus und Kosinus ---------- */
 const drachen = (id, w, text, px, ding = "drachen") => gelaende($(id), { w, px, x0: 80, ding, oben: 60, text, hypText: [-10, 0] });
@@ -461,9 +461,14 @@ const NAME = { sin: "Sinus", cos: "Kosinus", tan: "Tangens" }, SEITE = { gegen: 
 const LAGE = { gegen: "gegenüber vom markierten Winkel", an: "zwischen dem markierten und dem rechten Winkel", hyp: "gegenüber vom rechten Winkel" };
 const PLAN = [["tan", true], ["sin", true], ["sin", false], ["cos", true]]; // [Verhältnis, x steht oben]; die ersten zwei geführt, die dritte rückwärts
 let richtig = 0, nr = 0, fig = null;
+/* Käme bei diesen Zahlen ein Denkfehler der Lösung so nah, dass er als richtig gilt oder sein Hinweis fehlt? Dann wird neu ausgelost. */
+const verwechselbar = (f, oben, w, k) => {
+  const mal = n => spanne(k * rund(F[n](w)), k * F[n](w)), durch = n => spanne(k / rund(F[n](w)), k / F[n](w)), l = (oben ? mal : durch)(f);
+  return [(oben ? durch : mal)(f), ...["sin", "cos", "tan"].filter(n => n !== f).flatMap(n => [mal(n), durch(n)]), spanne(k + rund(F[f](w)), k + rund(F[f](w))), spanne(k * w, k * w)].some(i => Math.abs(i.wert - l.wert) <= i.tol + l.tol + .02);
+};
 function ueben() {
   const [f, oben] = PLAN[nr] || [wuerfel(["sin", "cos", "tan"]), Math.random() < .5], gefuehrt = nr < 2; nr++; let w, k; const alt = fig?.w;
-  do { w = 25 + Math.floor(Math.random() * 41); k = wuerfel([5, 6, 8, 10, 12, 15, 20, 25, 30, 40]); } while (w === alt || w === 45 || Math.abs(rund(F[f](w)) / F[f](w) - 1) > .004);
+  do { w = 25 + Math.floor(Math.random() * 41); k = wuerfel([5, 6, 8, 10, 12, 15, 20, 25, 30, 40]); } while (w === alt || w === 45 || Math.abs(rund(F[f](w)) / F[f](w) - 1) > .004 || verwechselbar(f, oben, w, k));
   const v = { sin: rund(F.sin(w)), cos: rund(F.cos(w)), tan: rund(F.tan(w)) }, x = oben ? k * v[f] : k / v[f], genau = oben ? k * F[f](w) : k / F[f](w), l = spanne(x, genau), sx = oben ? OBEN[f] : UNTEN[f], sk = oben ? UNTEN[f] : OBEN[f], z2 = n => n.toFixed(2).replace(".", ",");
   fig = { f, w, k, x, sx, sk };
   dreieck($("s7"), { w, dreh: gefuehrt ? 0 : wuerfel([0, 25, 90, 140, 180, 205, 270, 320]), spiegel: Math.random() < .5, farbig: gefuehrt, text: { [sx]: "x", [sk]: k + " cm" }, hoehe: 430 });
@@ -491,17 +496,17 @@ beimZeigen.ueben = einmal(ueben);
 window.pruefLoesung = () => rund(fig.x, 1); // für tools/pruefen.mjs
 
 /* ---------- 8 Erwisch ihn ---------- */
-const hoehe = { e1: "?", e2: "?" }, turm = (id, t = hoehe[id]) => { hoehe[id] = t; turmSzene($(id), { lift: 35, lx: 560, strahl: 35, winkelText: "35°", prof: profAn, text: { an: "20 m", gegen: t } }); };
+const hoehe = { e1: "?", e2: "?" }, turm = (id, t = hoehe[id]) => { hoehe[id] = t; turmSzene($(id), { lift: 0, lx: 560, strahl: 35, winkelText: "35°", prof: profAn, text: { an: "20 m", gegen: t } }); };
 beimZeigen["erwisch-1"] = () => turm("e1"); beimZeigen["erwisch-2"] = () => turm("e2");
 erwisch([["Die Höhe liegt gegenüber vom Winkel. Die 20\u00a0m liegen zwischen dem Winkel und dem rechten Winkel.", "Diese Zeile stimmt. Die Höhe ist die Gegenkathete, die 20 m sind die Ankathete."], ["Also passt der Tangens: 0,70 ≈ Höhe\u00a0:\u00a020.", "Diese Zeile stimmt. Tangens ist Gegenkathete geteilt durch Ankathete."], ["Dann ist die Höhe ≈ 20 : 0,70.", null], ["Der Turm ist rund 28,6 m hoch.", "Falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
   { richtig: { 3: "Dann ist die Höhe ≈ 20 · 0,70.", 4: "" }, tipp: "In Zeile 2 wird die Höhe durch 20 geteilt. Wie macht man das rückgängig?", ok: "In Zeile 2 wird die Höhe durch 20 geteilt. Zurück geht es darum mit mal, nicht mit geteilt. Man sieht es auch am Ergebnis: 35° ist weniger als 45°. Dann ist der Turm niedriger, als er weit weg ist, also unter 20 m." });
 aufgabe($("a-erwisch"), { frage: "Wie hoch ist der Turm?", ...spanne(14, 20 * F.tan(35)), dann: () => turm("e2", "14 m"),
-  ok: "20 · 0,70 = 14. Der Professor muss 14 eintippen, nicht 35.",
-  fehler: [{ wert: 28.6, tol: .1, text: `Das ist sein Ergebnis. Er hat 20 : 0,70 gerechnet. Die Höhe steht aber über dem Bruchstrich: 0,70 ≈ ${bruch("Höhe", "20")}.` }, { wert: 35, text: "35 ist der Winkel in Grad. Das war der Fehler vom Anfang." }, { ...spanne(11.4, 20 * F.sin(35)), text: "Du hast mit dem Sinus gerechnet. Die 20 m sind aber nicht die Hypotenuse, sondern die Ankathete." }],
+  ok: "20 · 0,70 = 14. Der Professor muss die Hebebühne 14 m hoch fahren.",
+  fehler: [{ wert: 28.6, tol: .1, text: `Das ist sein Ergebnis. Er hat 20 : 0,70 gerechnet. Die Höhe steht aber über dem Bruchstrich: 0,70 ≈ ${bruch("Höhe", "20")}.` }, { wert: 35, text: "35 ist der Winkel in Grad. Grad sind keine Meter: Der Winkel sagt nur, wie steil der Strahl ist." }, { ...spanne(11.4, 20 * F.sin(35)), text: "Du hast mit dem Sinus gerechnet. Die 20 m sind aber nicht die Hypotenuse, sondern die Ankathete." }],
   sonst: "0,70 ≈ Höhe : 20. Wie bekommst du die Höhe allein?", hilfen: ["Zu 1 m Abstand gehören 0,70 m Höhe.", "Es sind 20 m Abstand. Also 20-mal so viel.", "20 · 0,70 = 14."] });
 beimZeigen.ende = szeneHahn;
 /* Der Professor schaut als Gast herein, Regeln in docs/professor.md */
 nachHilfe("a-m1", { seite: "links" });
 nachAntwort("a-w3", { satz: "„Ohne die 1,5 m hätte ich im Liegen gemessen.“" });
-nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„Mit 28,6 m wäre die Bühne wieder zu hoch gefahren.“" });
+nachAntwort("a-erwisch", { gesicht: "verlegen", satz: "„Mit 28,6 m wäre ich viel zu hoch gefahren.“" });
 starten();

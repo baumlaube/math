@@ -13,7 +13,7 @@ const deck = (e, u) => (e.setAttribute("opacity", Math.min(Math.max(u, 0), 1)), 
 { const m = document.querySelector("main"); let roh = "";
   m.addEventListener("submit", e => { const i = e.target.querySelector("input"); roh = i.value; i.value = roh.trim().replace(/^(rund|etwa|ungefähr|ca\.?|≈|=)\s*/i, "").replace(/(\d)[\s.'’\u202f\u00a0]+(?=\d)/g, "$1"); }, true);
   m.addEventListener("submit", e => { const i = e.target.querySelector("input"), h = e.target.parentNode.querySelector(".antwort.hinweis p"); if (/^\d+$/.test(i.value)) i.value = g(i.value);
-    if (h && /zum Beispiel 7,5/.test(h.textContent)) h.textContent = "Schreib nur die Zahl, zum Beispiel 3\u00a0005."; if (!i.readOnly) i.select(); }); }
+    if (h && /zum Beispiel [\d,]+/.test(h.textContent)) h.textContent = "Schreib nur die Zahl, zum Beispiel 3\u00a0005."; if (!i.readOnly) i.select(); }); }
 const genau = (ziel, n) => ({ valueOf: () => n != null && nahe(lies(ziel.querySelector("input").value), n, 0) ? n : NaN });
 const rechne = (ziel, o) => { aufgabe(ziel, { tol: 0, einheit: "", ...o, auch: genau(ziel, o.auch), fehler: (o.fehler || []).filter((f, i, a) => f.wert !== o.wert && a.findIndex(h => h.wert === f.wert) === i) }); ziel.querySelector("input").inputMode = "numeric"; };
 

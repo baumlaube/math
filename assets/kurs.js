@@ -154,6 +154,8 @@ document.addEventListener("submit", e => {
 const nahe = (a, b, tol) => Math.abs(a - b) <= tol + 1e-9;
 /* Welcher typische Fehler passt? Liegen mehrere in Reichweite, gilt der nächstgelegene, bei gleichem Abstand der erste in der Liste.
    fehler: [{ wert, tol }], bei mehreren Feldern [[a, b, Text], …] und n = [a, b]. null heißt: egal. */
+/* Beispielzahl für „Tipp eine Zahl ein, zum Beispiel …“: die erste, die weder Lösung noch typischer Fehler ist */
+const beispielZahl = (loesungen, fehler = [], auswahl = [7.5, 12.5, 7, 8, 9, 11, 13]) => auswahl.find(z => ![...[].concat(loesungen), ...fehler.flatMap(f => Array.isArray(f) ? f.filter(v => typeof v === "number") : f.wert)].some(v => Math.abs(Math.abs(v) - z) < .06)) ?? auswahl[0];
 function naechsterFehler(fehler, n, tol, fest) {
   let bester, d = Infinity;
   for (const x of fehler) { const a = Array.isArray(n) ? Math.max(...n.map((v, i) => x[i] === null ? 0 : Math.abs(v - x[i]))) : Math.abs(n - x.wert); if (a <= (fest ?? x.tol ?? tol) + 1e-9 && a < d - 1e-9) { bester = x; d = a; } }
@@ -226,9 +228,9 @@ function aufgabe(ziel, { frage, einheit = "m", wert, auch = wert, tol = .05, ok,
     const roh = glattZahl(feld.value), n = lies(roh), falsche = einheitSatz(roh, einheit, { frage, nurZahl: true });
     if (falsche && !(nahe(n, auch, tolAuch) && !nahe(n, wert, Math.max(tol, .006)))) { zeig(`<p>${falsche}</p>`, "hinweis runden"); return feld.select(); } // kein Fehlversuch. Passt die Zahl schon zum nächsten Schritt, gilt dessen Einheit
     if (isNaN(n) && zweideutig(roh)) { zeig(`<p>${zweideutig(roh)}</p>`, "hinweis runden"); return feld.select(); } // kein Fehlversuch
-    if (isNaN(n)) return zeig(`<p>Tipp bitte eine Zahl ein, zum Beispiel ${nahe(7.5, wert, tol) || nahe(7.5, auch, tolAuch) ? "12,5" : "7,5"}.</p>`, "hinweis");
+    if (isNaN(n)) return zeig(`<p>Tipp bitte eine Zahl ein, zum Beispiel ${String(beispielZahl([wert, auch], fehler)).replace(".", ",")}.</p>`, "hinweis");
     const eng = enger?.(n), kommazahl = einheit === "%" && nahe(100 * auch, wert, .011) && nahe(n, auch, tolAuch) && !nahe(n, wert, tol); // 0,25 statt 25 % gilt, 0,25 % nicht
-    if (kommazahl && /%|prozent/i.test(roh)) { zeig(`<p>${roh.replace(/[^\d,.]/g, "").replace(".", ",")} ist die Kommazahl. Für Prozent nimmst du sie noch mal 100.</p>`, "hinweis runden"); return feld.select(); }
+    if (kommazahl && /%|prozent/i.test(roh)) { zeig(`<p>${roh.replace(/[^\d,.]/g, "").replace(".", ",")} ist die Kommazahl. Gefragt sind Prozent: Rechne mal 100.</p>`, "hinweis runden"); return feld.select(); }
     if (nahe(n, wert, eng ?? tol) || nahe(n, auch, eng ?? tolAuch)) {
       zu = true; feld.readOnly = true; box.classList.add("geloest");
       box.querySelector(".haupt").hidden = true; h.hidden = true;
@@ -245,6 +247,7 @@ function aufgabe(ziel, { frage, einheit = "m", wert, auch = wert, tol = .05, ok,
     const falle = f && (nahe(n, f.wert, 1e-6) || nahe(n, rund(f.wert, (roh.match(/[.,](\d+)/)?.[1] || "").length), 1e-6)); // liegt n nur zufällig in der Nähe, ist es keine
     const rundung = !satz || !f ? satz : /zu grob/.test(satz) ? !falle ? satz : /Zwischenschritt/.test(f.text) ? "Fast. Rechne mit allen Stellen weiter und runde erst am Ende." : /rund|Stelle/i.test(f.text) ? f.text : "" : nahe(n, f.wert, 1e-6) && !/^(Fast|Das stimmt schon fast)\b/.test(f.text) ? "" : satz;
     if (rundung) { zeig(`<p>${rundung}</p>${hilfeText()}`, "hinweis runden"); return feld.select(); } // kein Fehlversuch
+    if (!f && /^%/.test(einheit) && wert && n && nahe(100 * n, wert, .011)) { zeig(`<p>Als Kommazahl stimmt das. Gefragt sind Prozent: Rechne mal 100.</p>${hilfeText()}`, "hinweis runden"); return feld.select(); } // kein Fehlversuch
     versuche++;
     let t = `<p>${f ? f.text : typeof sonst === "function" ? sonst(n) : sonst}</p>`;
     if ((versuche >= 2 || stufe) && hilfen.length) {

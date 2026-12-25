@@ -98,7 +98,7 @@ function eingabe(ziel, t) {
     if (zwei && !f[1].value.trim()) { const q = f[0].value.replace(/^[A-Z]?\s*\(|\)$/g, "").split(/[|;]/); if (q.length === 2 && q[1].trim()) [f[0].value, f[1].value] = q; }
     const n = f.map(i => lies(i.value)), leer = f.findIndex(i => !i.value.trim());
     if (leer > 0) { o.zeig(`<p>Es fehlt noch die ${namen[1]} Zahl.</p>`); return f[1].focus({ preventScroll: true }); }
-    if (n.some(isNaN)) { const i = n.findIndex(isNaN); o.zeig(`<p>Tipp bitte ${zwei ? "in jedes Feld eine Zahl" : "eine Zahl"} ein, zum Beispiel 7${zwei ? " oder −7" : ""}.</p>`); return f[i].focus({ preventScroll: true }); }
+    if (n.some(isNaN)) { const i = n.findIndex(isNaN); o.zeig(`<p>Tipp bitte ${zwei ? "in jedes Feld eine Zahl" : "eine Zahl"} ein, keine Wörter.</p>`); return f[i].focus({ preventScroll: true }); }
     const tol = t.tol ?? .006, ok = n.map((v, i) => nahe(v, soll[i], tol));
     if (ok.every(Boolean)) { f.forEach(i => { i.readOnly = true; }); return o.gut(t.ok); }
     if (t.sprung?.(n, t.art)) return;

@@ -229,14 +229,16 @@ let klippNr = 0;
 const sText = (add, p, t, f = "#8a1660", gr = 0) => { const e = add(schrift(p, t)); e.style.fill = f; e.style.stroke = "#fff"; if (gr) e.style.fontSize = gr + "px"; return e; };
 function truhe(add, x, y, s = 1, auf = 0) { const g = add(el("g", { transform: `translate(${x} ${y}) scale(${s})` }));
   g.innerHTML = (auf ? `<path d="M-26-24L-31-52Q0-64 31-52L26-24Z" fill="#6d4422" stroke="#3b2c21" stroke-width="3"/><path d="M-9-26q-2-24 6-24t6 24z" fill="#d6402b" stroke="#3b2c21" stroke-width="2"/><path d="M5-26q0-20 8-20t6 20z" fill="#2f9c57" stroke="#3b2c21" stroke-width="2"/>` : '<path d="M-26-22Q-26-42 0-42T26-22Z" fill="#b07a3c" stroke="#3b2c21" stroke-width="3"/>') + '<rect x="-26" y="-24" width="52" height="24" fill="#a06a30" stroke="#3b2c21" stroke-width="3"/><path d="M-15-23V-1M15-23V-1" stroke="#f2c230" stroke-width="5"/><rect x="-5" y="-22" width="10" height="11" rx="2" fill="#f2c230" stroke="#3b2c21" stroke-width="2"/>'; return g; }
-/* Denkblase ohne Worte: Baum, 5 m, Schatz mit Fragezeichen */
-function denkblase(alle, kopf, op) {
+/* Denkblase ohne Worte: Baum, 5 m, Schatz mit Fragezeichen. leer: Am Ende der 5 m ist das Loch mit rotem ✗, der Schatz fehlt noch */
+function denkblase(alle, kopf, op, leer = false) {
   const gr = alle(el("g", { opacity: op })), add = e => (gr.append(e), e), x = 424, y = 4, W = [[40, 62, 42], [90, 42, 40], [150, 38, 40], [212, 44, 40], [250, 72, 40], [60, 112, 40], [118, 124, 38], [180, 124, 38], [232, 112, 38]], rand = { fill: "#fff", stroke: "#24221f", "stroke-width": 3 };
   for (const [u, r] of [[.35, 10], [.72, 6]]) add(el("circle", { cx: x + 150 + (kopf[0] - x - 150) * u, cy: y + 158 + (kopf[1] - y - 158) * u, r, ...rand }));
   W.forEach(([a, b, r]) => add(el("circle", { cx: x + a, cy: y + b, r, ...rand, "stroke-width": 6 }))); W.forEach(([a, b, r]) => add(el("circle", { cx: x + a, cy: y + b, r, fill: "#fff" }))); add(el("rect", { x: x + 40, y: y + 34, width: 205, height: 96, fill: "#fff" }));
   add(el("g", { transform: `translate(${x - 10} ${y - 2}) scale(.5)` })).innerHTML = TANNE;
   const a = x + 52, b = x + 222, h = y + 134, s = { stroke: "#1259a8", "stroke-width": 5 }; add(linie([a, h], [b, h], s)); add(el("path", { d: `M${a + 13} ${h - 9}L${a} ${h}l13 9M${b - 13} ${h - 9}L${b} ${h}l-13 9`, fill: "none", ...s, "stroke-linecap": "round", "stroke-linejoin": "round" }));
-  sText(add, [x + 137, y + 104], "5 m", "#1259a8", 36); truhe(add, x + 222, y + 122, .9); sText(add, [x + 222, y + 50], "?", "#8a1660", 60);
+  sText(add, [x + 137, y + 104], "5 m", "#1259a8", 36); if (!leer) { truhe(add, x + 222, y + 122, .9); sText(add, [x + 222, y + 50], "?", "#8a1660", 60); return; }
+  add(el("ellipse", { cx: b, cy: h - 24, rx: 26, ry: 9, fill: "#3a2817", stroke: "#a5784a", "stroke-width": 4 })); add(el("path", { d: `M${b - 16} ${h - 40}l32 32M${b + 16} ${h - 40}l-32 32`, stroke: "#c8201a", "stroke-width": 7, "stroke-linecap": "round" }));
+  truhe(add, x + 134, y + 66, .9); sText(add, [x + 186, y + 46], "?", "#8a1660", 58);
 }
 function hund(add, [x, y], s, blick, phase = null) {
   const g = add(el("g", { transform: `translate(${x} ${y}) scale(${s * blick} ${s})`, "stroke-linecap": "round", "stroke-linejoin": "round" })), b = [0, 2.6, 1.3, 3.9].map(v => phase === null ? 0 : Math.sin(phase + v) * 11), X = [-15, -10, 14, 19], F = "#c98b4a", D = "#3b2c21";
@@ -245,11 +247,11 @@ function hund(add, [x, y], s, blick, phase = null) {
 }
 const maul = ([x, y], s, blick) => [x - 45 * s * blick, y - 33 * s];
 /* prof: { bei: [x, y], wie, tief (0 bis 1), schaufel: Winkel }. seil: Ende vom Seil oder null. lauf: Winkel vom Hund. spur: Pfoten bis zu diesem Winkel. erde: Größe vom Erdhaufen, wurf: Uhr für fliegende Erde */
-function schatzszene(svg, { prof, seil = null, seilText = 0, lauf = 66, phase = null, blick = null, sprung = 0, spur = 0, lochAuf = 0, lochBei = FB.loch, erde = 0, wurf = null, denk = 0, brunnenDa = false, kiste = false, sonne = false, rund = false } = {}) {
+function schatzszene(svg, { prof, seil = null, seilText = 0, lauf = 66, phase = null, blick = null, sprung = 0, spur = 0, lochAuf = 0, lochBei = FB.loch, erde = 0, wurf = null, denk = 0, leer = false, brunnenDa = false, kiste = false, sonne = false, rund = false } = {}) {
   svg.setAttribute("viewBox", "0 0 720 450"); svg.replaceChildren(); const add = e => (svg.append(e), e), klipp = "klipp-" + ++klippNr, L = aufB(lochBei);
   add(el("rect", { width: 720, height: 262, fill: "#cdeafc" })); add(el("rect", { y: 240, width: 720, height: 210, fill: "#8cc36c" })); add(el("path", { d: "M0 242Q180 214 360 240T720 234V262H0Z", fill: "#7db35f" })); add(el("circle", { cx: 70, cy: 60, r: sonne ? 36 : 28, fill: "#ffd23f" }));
   add(el("rect", { y: 414, width: 720, height: 36, fill: "#d9b98a" })); add(linie([0, 414], [720, 414], { stroke: "#8a6a3c", "stroke-width": 4 }));
-  for (let a = 48, i = 0; a < spur; a += 6.5, i++) { if (!rund && (a < spur - 45 || Math.abs(a - 395) < 16)) continue; const [x, y] = aufB(a, i % 2 ? 1.018 : .982), k = .8 + .3 * Math.sin(a * RAD); add(el("ellipse", { cx: x, cy: y, rx: 6.5 * k, ry: 3.8 * k, fill: "#4a3320" })); }
+  for (let a = 48, i = 0; a < spur; a += 8, i++) { if (!rund && (a < spur - 45 || Math.abs(a - 395) < 16)) continue; const [x, y] = aufB(a, i % 2 ? 1.018 : .982), k = .8 + .3 * Math.sin(a * RAD); const z = Math.sin(a * RAD) < 0 ? -k : k; add(el("ellipse", { cx: x + 3 * z, cy: y, rx: 5.5 * k, ry: 4 * k, fill: "#4a3320" })); for (const [u, v] of [[-4, -4.5], [-7, 0], [-4, 4.5]]) add(el("circle", { cx: x + u * z, cy: y + v * k, r: 2 * k, fill: "#4a3320" })); }
   if (lochAuf) { add(el("ellipse", { cx: L[0], cy: L[1], rx: 44 * lochAuf, ry: 14 * lochAuf, fill: "#3a2817", stroke: "#a5784a", "stroke-width": 4 })); }
   const dinge = [], S = FB.s;
   if (brunnenDa) dinge.push([FB.y + 4, () => { const x = FB.x - FB.rx * 1.2 + 14, y = FB.y + 8; add(el("path", { d: `M${x - 30} ${y - 34}v28a30 10 0 0 0 60 0v-28`, fill: "#8b93a0", stroke: "#3b4350", "stroke-width": 3 })); add(el("ellipse", { cx: x, cy: y - 34, rx: 30, ry: 10, fill: "#4a9ad0", stroke: "#3b4350", "stroke-width": 4 })); }]);
@@ -264,15 +266,15 @@ function schatzszene(svg, { prof, seil = null, seilText = 0, lauf = 66, phase = 
     g.innerHTML = sch + profBild(prof.wie || "steht"); }]); }
   { const p = aufB(lauf), s = .92 + .26 * Math.sin(lauf * RAD), b = blick ?? (Math.sin(lauf * RAD) >= 0 ? 1 : -1); dinge.push([p[1] + (sprung ? 30 : .5), () => hund(add, [p[0], p[1] - sprung], s, b, phase)]); }
   dinge.sort((a, b) => a[0] - b[0]).forEach(d => d[1]());
-  if (denk) denkblase(add, [prof.bei[0] + 4, prof.bei[1] - 128 + 82 * (prof.tief || 0)], denk);
+  if (denk) denkblase(add, [prof.bei[0] + 4, prof.bei[1] - 128 + 82 * (prof.tief || 0)], denk, leer);
 }
 const uhr = alt => (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u, u * ms); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
 const GRAEBT = t => ["steht", { arm: [46 + 16 * Math.sin(t / 95), 70 + 22 * Math.sin(t / 95)], arm2: [30 + 14 * Math.sin(t / 95), 74 + 20 * Math.sin(t / 95)] }], SPATEN = t => 10 + 18 * Math.sin(t / 95);
 async function szeneSchatz(ziel, blase, fertig = () => {}) {
   const nr = ++filmLauf, alt = () => nr !== filmLauf, zeit = uhr(alt), sag = t => { blase.textContent = "Professor Daumen: " + t; blase.hidden = false; }; blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht mit einer Schaufel bei einem Baum. Er überlegt, wo ein Schatz liegt, der 5 Meter vom Baum entfernt ist. Er spannt ein 5 Meter langes Seil vom Baum aus und gräbt dort ein einziges, tiefes Loch. Ein Hund nimmt das Ende vom Seil ins Maul und läuft mit gespanntem Seil einmal um den Baum. Der Professor schaut aus dem Loch. Er hat nichts gefunden."></svg>';
-  const svg = ziel.firstChild, L = aufB(FB.loch), A = [452, 344], pflock = [L[0] - 46, L[1] - 6], ZU = 446, hupf = w => w > 372 && w < 418 ? 74 * Math.sin((w - 372) / 46 * Math.PI) : 0;
-  const ENDE = { prof: { bei: L, wie: ["steht", { gesicht: "erschrocken", arm: [70, 150], arm2: [-70, -150] }], tief: .52 }, lochAuf: 1, erde: 1, spur: ZU, lauf: ZU, blick: 1 }, maulBei = (w, b) => { const m = maul(aufB(w), .92 + .26 * Math.sin(w * RAD), b); return [m[0], m[1] - hupf(w)]; };
+  ziel.innerHTML = '<svg role="img" aria-label="Professor Daumen steht mit einer Schaufel bei einem Baum. Er überlegt, wo ein Schatz liegt, der 5 Meter vom Baum entfernt ist. Er spannt ein 5 Meter langes Seil vom Baum aus und gräbt dort ein einziges, tiefes Loch. Ein Hund nimmt das Ende vom Seil ins Maul und läuft mit gespanntem Seil einmal um den Baum. Auf der anderen Seite bleibt er stehen, auch dort ist das Seil 5 Meter lang. Der Professor schaut aus dem Loch. Er hat nichts gefunden und fragt sich, wo der Schatz ist."></svg>';
+  const svg = ziel.firstChild, L = aufB(FB.loch), A = [452, 344], pflock = [L[0] - 46, L[1] - 6], ZU = 498, hupf = w => w > 372 && w < 418 ? 74 * Math.sin((w - 372) / 46 * Math.PI) : 0;
+  const ENDE = { prof: { bei: L, wie: ["steht", { gesicht: "erschrocken", arm: [70, 150], arm2: [-70, -150] }], tief: .52 }, lochAuf: 1, erde: 1, spur: ZU, lauf: ZU, blick: 1, seilText: 1, leer: true }, maulBei = (w, b) => { const m = maul(aufB(w), .92 + .26 * Math.sin(w * RAD), b); return [m[0], m[1] - hupf(w)]; };
   ENDE.seil = maulBei(ZU, 1); const letzt = "„Kein Schatz. Dabei sind es genau 5 m.“";
   if (ruhig) { schatzszene(svg, { ...ENDE, denk: 1 }); sag(letzt); return fertig(); }
   const steht = { bei: A, wie: ["steht", { arm: [30, 40] }], schaufel: 0 }; schatzszene(svg, { prof: steht }); await warte(1000); if (alt()) return;
@@ -281,7 +283,7 @@ async function szeneSchatz(ziel, blase, fertig = () => {}) {
   await zeit(1300, (u, t) => { const p = [A[0] + (L[0] - A[0]) * u, A[1] + (L[1] - A[1]) * u]; schatzszene(svg, { prof: { bei: p, um: true, wie: ["steht", { schritt: t / 83, arm: [40, 60] }], schaufel: 0 }, seil: [p[0] - 20, p[1] - 48], seilText: Math.max(0, u * 2 - 1) }); }); if (alt()) return;
   const graben = (t, u) => ({ prof: { bei: L, wie: GRAEBT(t), schaufel: SPATEN(t), tief: Math.min(u, 1) }, lochAuf: Math.min(.4 + u * 2, 1), erde: Math.min(u * 1.1, 1), wurf: t });
   await zeit(2300, (u, t) => schatzszene(svg, { ...graben(t, u * .9), seil: pflock, seilText: 1 })); if (alt()) return; blase.hidden = true;
-  await zeit(3100, (u, t) => { const h = Math.min(t / 350, 1), v = weich(t, 350, 2750), w = 66 - 14 * h + (ZU - 52) * v, b = h < 1 ? -1 : Math.sin(w * RAD) >= 0 ? 1 : -1, m = maulBei(w, b); schatzszene(svg, { ...graben(2300 + t, .9 + u * .1), lauf: w, blick: b, sprung: hupf(w), phase: t / 48, spur: h < 1 ? 0 : w, seil: h < 1 ? misch(pflock, m, h) : m }); }); if (alt()) return;
+  await zeit(3600, (u, t) => { const h = Math.min(t / 350, 1), v = weich(t, 350, 3250), w = 66 - 14 * h + (ZU - 52) * v, b = h < 1 ? -1 : Math.sin(w * RAD) >= 0 ? 1 : -1, m = maulBei(w, b); schatzszene(svg, { ...graben(2300 + t, .9 + u * .1), lauf: w, blick: b, sprung: hupf(w), phase: t / 48, spur: h < 1 ? 0 : w, seil: h < 1 ? misch(pflock, m, h) : m }); }); if (alt()) return;
   await zeit(500, u => schatzszene(svg, { ...ENDE, prof: { ...ENDE.prof, tief: 1 - .48 * weich(u, 0, 1) } })); if (alt()) return; sag(letzt); await warte(700); if (alt()) return;
   await zeit(300, u => schatzszene(svg, { ...ENDE, denk: u })); await warte(1800); if (!alt()) fertig();
 }

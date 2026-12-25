@@ -75,7 +75,7 @@ function eingabe(ziel, t) {
     if (zwei && !f[1].value.trim()) { const q = f[0].value.replace(/^\s*[A-Z]?′?\s*\(|\)\s*$/g, "").split(/\d\s+\d+\s*\//.test(f[0].value) ? /[|;]/ : /[|;/]/); if (q.length === 2 && q[1].trim()) [f[0].value, f[1].value] = q; } // „(3|2)“ in einem Feld
     const n = f.map(i => lies(i.value)), leer = f.findIndex(i => !i.value.trim());
     if (zwei && leer >= 0 && f.some(i => i.value.trim())) { o.zeig(`<p>Es fehlt noch die ${leer ? "zweite" : "erste"} Zahl.</p>`); return f[leer].focus({ preventScroll: true }); }
-    if (n.some(isNaN)) { o.zeig(`<p>Tipp bitte ${zwei ? "in jedes Feld eine Zahl" : "eine Zahl"} ein, zum Beispiel ${t.komma ? "7,5" : "7"}.</p>`); return f[n.findIndex(isNaN)].focus({ preventScroll: true }); }
+    if (n.some(isNaN)) { o.zeig(`<p>Tipp bitte ${zwei ? "in jedes Feld eine Zahl" : "eine Zahl"} ein, keine Wörter.</p>`); return f[n.findIndex(isNaN)].focus({ preventScroll: true }); }
     const ok = n.map((v, i) => nahe(v, soll[i], .006)); if (ok.every(Boolean)) { f.forEach(i => { i.readOnly = true; }); return o.gut(t.ok); }
     if (t.sprung?.(n, t.art)) return;
     let s = (t.fehler || []).find(z => n.every((v, i) => z[i] === null || nahe(v, z[i], .006)))?.at(-1);

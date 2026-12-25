@@ -281,7 +281,7 @@ function zahlen(ziel, { frage, soll, mehrere = soll.length > 1, ok, fehler = [],
   box.querySelector("form").onsubmit = e => {
     e.preventDefault(); if (zu) return;
     if (/√|wurzel/i.test(feld.value)) return zeig("<p>Rechne die Wurzel noch aus. Tipp die Zahl ein.</p>", "hinweis");
-    const n = liesZahlen(feld.value); if (!n.length) return zeig("<p>Tipp bitte eine Zahl ein, zum Beispiel 8 oder −8.</p>", "hinweis");
+    const n = liesZahlen(feld.value); if (!n.length) return zeig("<p>Tipp bitte eine Zahl ein, keine Wörter.</p>", "hinweis");
     const gut = n.map(passt).filter(v => v !== undefined), falsch = n.filter(v => passt(v) === undefined);
     if (!falsch.length) {
       const neu = gut.filter(v => !da.includes(v)); da.push(...neu);

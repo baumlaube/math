@@ -44,7 +44,7 @@ function zahlen(ziel, { frage, soll, einheit = "", mehrere = soll.length > 1, to
     e.preventDefault(); if (zu) return;
     if (/√|wurzel/i.test(feld.value)) return zeig("<p>Rechne die Wurzel noch aus. Tipp die Zahl ein.</p>", "hinweis");
     if (/kein/i.test(feld.value)) return zeig(`<p>${kein}</p>`, "hinweis");
-    const n = liesZahlen(feld.value); if (!n.length) return zeig("<p>Tipp bitte eine Zahl ein, zum Beispiel 8 oder −8.</p>", "hinweis");
+    const n = liesZahlen(feld.value); if (!n.length) return zeig("<p>Tipp bitte eine Zahl ein, keine Wörter.</p>", "hinweis");
     if (auch && n.length === 1 && nahe(n[0], auch.wert, .001)) { soll = n; ok = auch.ok; }
     const gut = n.map(passt).filter(v => v !== undefined), falsch = n.filter(v => passt(v) === undefined);
     if (!falsch.length) {

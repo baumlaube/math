@@ -13,7 +13,7 @@ const F = (wert, t) => ({ wert, text: t }), zf = (a, b) => a + Math.floor(Math.r
 /* ---------- Eingabe: −3, -3, „minus 3“ und −3 °C sind dieselbe Zahl. Die Zahlentasten am Handy haben oft kein Minus, darum gibt es eine Taste ---------- */
 { const m = document.querySelector("main");
   m.addEventListener("submit", e => { const i = e.target.querySelector("input"); i.value = i.value.trim().replace(/^stockwerk\s*/i, "").replace(/^minus\s*/i, "−").replace(/^plus\s*/i, "").replace(/^[-–]\s*/, "−"); }, true);
-  m.addEventListener("submit", e => { const h = e.target.parentNode.querySelector(".antwort.hinweis p"); if (h && /zum Beispiel 7,5/.test(h.textContent)) h.textContent = "Schreib nur die Zahl, zum Beispiel −3."; }); }
+  m.addEventListener("submit", e => { const h = e.target.parentNode.querySelector(".antwort.hinweis p"); if (h && /zum Beispiel [\d,]+/.test(h.textContent)) h.textContent = "Schreib nur die Zahl, keine Wörter. Ein Minus kommt direkt davor."; }); }
 const rechne = (ziel, o) => {
   const fehler = (o.fehler || []).filter((f, i, a) => Math.abs(f.wert - o.wert) > .001 && Math.abs(f.wert - (o.auch ?? NaN)) !== 0 && a.findIndex(h => h.wert === f.wert) === i);
   if (o.wert && !fehler.some(f => f.wert === -o.wert)) fehler.push(F(-o.wert, o.wert < 0 ? "Hier fehlt das Minus. Schau, auf welcher Seite der 0 du bist." : "Die Zahl passt. Das Minus gehört hier aber nicht davor."));

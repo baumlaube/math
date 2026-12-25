@@ -43,7 +43,7 @@ function felder(ziel, { frage, felder: vorgabe, nach = "", zeilen = false, menge
     e.preventDefault(); if (zu) return;
     if (fs.length === 2 && !da[0] && !da[1] && !feld(1).value.trim()) { const t = feld(0).value.replace(/[a-zA-Z()\s]*\(|\)/g, "").split(/\s*(?:[|;]|und)\s*/); if (t.length === 2 && t[1]) { feld(0).value = t[0]; feld(1).value = t[1]; } }
     const voll = fs.map((f, i) => i).filter(i => !da[i] && feld(i).value.trim());
-    if (!voll.length || voll.some(i => isNaN(lies(feld(i).value)))) return zeig(`<p>Tipp bitte ${fs.length > 1 && !da.some(Boolean) ? "in jedes Feld eine Zahl" : "eine Zahl"} ein, zum Beispiel 7 oder −7.</p>`, "hinweis");
+    if (!voll.length || voll.some(i => isNaN(lies(feld(i).value)))) return zeig(`<p>Tipp bitte ${fs.length > 1 && !da.some(Boolean) ? "in jedes Feld eine Zahl" : "eine Zahl"} ein, keine Wörter.</p>`, "hinweis");
     const passt = (n, i) => nahe(n, fs[i].wert, .006), zahlIn = i => lies(feld(i).value);
     if (menge && fs.length === 2 && !da[0] && !da[1] && voll.some(i => passt(zahlIn(i), 1 - i) && !(voll.includes(1 - i) && passt(zahlIn(1 - i), 1 - i)))) [fs[0].wert, fs[1].wert] = [fs[1].wert, fs[0].wert]; // andere Reihenfolge
     let falsch = null, gut = [];

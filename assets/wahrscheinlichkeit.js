@@ -196,7 +196,7 @@ function vorleser(ziel) {
   ziel.addEventListener("submit", () => { feld = ziel.querySelector("input"); roh = feld.value; if (ziel._chance) { ziel._prozent = /(%|prozent)$/i.test(roh.trim()); const n = leseChance(roh); feld.value = isNaN(n) ? "" : String(+n.toFixed(8)).replace(".", ","); } ziel._roh = glattZahl(roh); ziel._letzt = lies(feld.value); }, true);
   ziel.addEventListener("submit", () => {
     if (!ziel._chanceWar) return; feld.value = roh; if (!feld.isConnected) return;
-    if (isNaN(ziel._letzt)) ziel.querySelector(".antwort").innerHTML = "<p>Das kann ich nicht lesen. Schreib zum Beispiel 3/4 oder 0,75 oder 75 %.</p>";
+    if (isNaN(ziel._letzt)) ziel.querySelector(".antwort").innerHTML = "<p>Das kann ich nicht lesen. Schreib einen Bruch mit Schrägstrich, eine Kommazahl oder Prozent mit %.</p>";
     else if (!feld.readOnly) feld.select();
     const grob = ziel._prozent && ziel.querySelector(".antwort.runden p"); if (grob && /zu grob/.test(grob.textContent)) grob.textContent = "Fast. Das ist zu grob gerundet. Runde auf ganze Prozent.";
   });
