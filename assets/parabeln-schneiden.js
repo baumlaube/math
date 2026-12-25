@@ -316,7 +316,54 @@ kette($("a-para2"), [
   xSchritt(2, -2, -4, { ok: `D = 4 + 32 = 36. ${nw("(2 + 6) : 4 = 2")} und ${nw("(2 − 6) : 4 = −1.")}`, fehler: [{ wert: 4, text: "Unten steht 2a. a ist 2, also teilst du durch 4." }, { wert: -2, text: "Unten steht 2a. a ist 2, also teilst du durch 4." }] }),
   { bild: "P(2| ? )\u2003Q(−1| ? )", frage: `Rechne zu jedem x das y aus. Nimm die einfachere Gleichung, ${nw("y = x² − 3.")}`, zeilen: true, felder: [{ vor: "Bei x = 2 ist y =", name: "y bei x = 2", wert: 1, fehler: [{ wert: 4, text: "2² = 4 stimmt. Es fehlt noch − 3." }, { wert: -1, text: "x² heißt mal sich selbst: 2 · 2 = 4, dann − 3." }], sonst: "Rechne 2² − 3." }, { vor: "Bei x = −1 ist y =", name: "y bei x = −1", wert: -2, fehler: [{ wert: -4, text: "(−1)² ist +1, denn minus mal minus ergibt plus." }, { wert: 1, text: "(−1)² = 1 stimmt. Es fehlt noch − 3." }, { wert: 2, text: "1 − 3 ist kleiner als 0." }], sonst: "Rechne (−1)² − 3." }], ok: `${nw("2² − 3 = 1")} und ${nw("(−1)² − 3 = −2.")} Die Schnittpunkte sind P(2|1) und Q(−1|−2).`, hilfen: ["2² − 3 = 4 − 3 = 1.", "(−1)² − 3 = 1 − 3 = −2."], dann: () => zeigen($("q2"), Q2, [[2, 1, "P(2|1)", 26, 6], [-1, -2, "Q(−1|−2)", -24, 8]]) }], frageKarte($("q2"), [["y = x² − 3", "t-gross"], ["y = −x² + 2x + 1", "t-klein"]]));
 
-/* ---------- 6 Alltag ---------- */
+/* ---------- 6 Parabel gesucht: b und c aus zwei Punkten ---------- */
+/* Linke Seite „3b + c“. qr: x² samt Vorzeichen. Gleichung aus dem Punkt (x|y) bei y = ax² + bx + c: xb + c = y − ax² */
+const bc = k => `${vorne(k, "b")} + c`, ZEIGE = (svg, o, ps, k) => koord(svg, { ...o, kurven: k, nach: (add, P) => ps.forEach(p => markiere(add, svg, P, p)) });
+function punktSchritt(a, n, x, y, o = {}) {
+  const q = a * x * x, r = y - q, mit = `${mi(y)} = ${mi(q)}${glied(x).replace("x", "b")} + c`;
+  return einFeld({ bild: `${bc(x)} = ?`, frage: `Setz ${nw(pkt(n, x, y))} in ${nw(`y = ${a < 0 ? "−" : ""}x² + bx + c`)} ein: x ist ${mi(x)}, y ist ${mi(y)}. Bring dann die Zahl ohne b und c auf die andere Seite. Welche Zahl fehlt?`, vor: `${bc(x)} =`, wert: r, ok: `${nw(mit)}, also ${nw(`${bc(x)} = ${mi(r)}`)}.`,
+    sonst: `Setz zuerst ein: ${nw(mit)}. Bring dann ${mi(q)} auf die andere Seite.`,
+    hilfen: [`Einsetzen: ${nw(`${mi(y)} = ${a < 0 ? "−" : ""}${klam(x)}² + b · ${klam(x)} + c`)}.`, `Ausrechnen: ${nw(mit)}.`, `Auf beiden Seiten ${nw(`${pm(-q).trim()}:`)} ${nw(`${mi(y)}${pm(-q)} = ${mi(r)}`)}.`], ...o,
+    fehler: sauber([...(o.fehler || []), { wert: y + q, text: a < 0 ? `Vor x² steht ein Minus. ${nw(`−${klam(x)}² = ${mi(q)}`)}.` : `Rechts steht ${mi(q)}. Damit die ${mi(q)} verschwindet, rechnest du auf beiden Seiten ${nw(pm(-q).trim())}.` }, { wert: y, text: `Das ist nur das y. Aus x² wird ${mi(q)}, das muss noch auf die andere Seite.` }, { wert: -r, text: "Achte auf das Vorzeichen." }, { wert: y - a * 2 * x, text: `x² heißt ${klam(x)} · ${klam(x)}, nicht mal 2.` }, { wert: x - a * y * y, text: `Du hast x und y vertauscht. x ist die erste Zahl im Punkt, also ${mi(x)}.` }], r) });
+}
+/* Zweite Gleichung (k2) minus erste (k1): c fällt weg */
+function bSchritt(k1, r1, k2, r2, o = {}) {
+  const k = k2 - k1, d = r2 - r1, b = d / k, oben = nw(`${bc(k2)} = ${mi(r2)}`), unten = nw(`${bc(k1)} = ${mi(r1)}`);
+  return einFeld({ bild: "b = ?", frage: `Zieh von ${oben} die Gleichung ${unten} ab. Dann fällt c weg. Wie groß ist b?`, vor: "b =", wert: b, ok: `${nw(`${vorne(k, "b")} = ${mi(d)}`)}${k === 1 ? "." : `, also ${nw(`b = ${mi(b)}`)}.`}`,
+    sonst: `Links rechnest du ${nw(`${vorne(k2, "b")} − ${k1 < 0 ? `(${vorne(k1, "b")})` : vorne(k1, "b")}`)}, rechts ${nw(`${mi(r2)} − ${klam(r1)}`)}.`,
+    hilfen: [`Links: ${nw(`${vorne(k2, "b")} − ${k1 < 0 ? `(${vorne(k1, "b")})` : vorne(k1, "b")} = ${vorne(k, "b")}`)} und ${nw("c − c = 0")}.`, `Rechts: ${nw(`${mi(r2)} − ${klam(r1)} = ${mi(d)}`)}.`, `${nw(`${vorne(k, "b")} = ${mi(d)}`)}${k === 1 ? "." : `, also ${nw(`b = ${mi(b)}`)}.`}`], ...o,
+    fehler: sauber([{ wert: d, text: `${mi(d)} ist ${vorne(k, "b")}. Teile noch durch ${k}.` }, { wert: -b, text: "Achte auf das Vorzeichen." }, { wert: (r2 + r1) / k, text: `Rechts wird auch abgezogen: ${nw(`${mi(r2)} − ${klam(r1)}`)}.` }, { wert: k1 + k2 ? d / (k1 + k2) : NaN, text: `Links wird abgezogen: ${nw(`${vorne(k2, "b")} − ${k1 < 0 ? `(${vorne(k1, "b")})` : vorne(k1, "b")} = ${vorne(k, "b")}`)}.` }], b) });
+}
+function cSchritt(k, r, b, o = {}) {
+  const c = r - k * b, ein = nw(`${mi(k * b)} + c = ${mi(r)}`);
+  return einFeld({ bild: "c = ?", frage: `Setz ${nw(`b = ${mi(b)}`)} in ${nw(`${bc(k)} = ${mi(r)}`)} ein. Wie groß ist c?`, vor: "c =", wert: c, sonst: `Einsetzen: ${ein}. Was musst du zu ${mi(k * b)} dazuzählen, damit ${mi(r)} herauskommt?`,
+    hilfen: [`Einsetzen: ${ein}.`, `Auf beiden Seiten ${nw(`${pm(-k * b).trim()}:`)} ${nw(`c = ${mi(r)}${pm(-k * b)} = ${mi(c)}`)}.`], ...o,
+    fehler: sauber([{ wert: r + k * b, text: `Aus ${ein} wird c allein, wenn du auf beiden Seiten ${nw(pm(-k * b).trim())} rechnest.` }, { wert: -c, text: "Achte auf das Vorzeichen." }, { wert: r, text: `Das ist die ganze rechte Seite. Links steht aber ${nw(`${mi(k * b)} + c`)}.` }, { wert: b, text: "Das ist b. Gesucht ist jetzt c." }], c) });
+}
+function gleichBildZwei(svg, [a, b], unten = "") {
+  const add = leeren(svg, unten ? 290 : 190), z = (y, s, k) => add(gross(schrift([590, y], s, k, "end"), 46)); z(62, a); z(132, b);
+  if (unten) { add(schrift([110, 132], "−")).style.fontSize = "46px"; add(linie([90, 172], [610, 172], { stroke: TX, "stroke-width": 4 })); z(222, unten, "t-z"); }
+}
+const G1 = { x: [-2, 5], y: [-4, 5], ux: 54 }, gA = [1, -2, "A(1|−2)", 24, 20], gB = [3, 2, "B(3|2)", 24, 16], gP = [Pa(1, -2, -1)];
+ZEIGE($("g1"), G1, [gA, gB], []);
+kette($("a-finde1"), [
+  { frage: `Fang mit ${nw("A(1|−2)")} an. Welche Gleichung bekommst du, wenn du A in ${nw("y = x² + bx + c")} einsetzt?`, hilfen: ["Im Punkt steht vorne x und hinten y.", "x ist 1, y ist −2. Setz 1 überall für x ein und −2 für y."], antworten: [
+    ["1 = (−2)² + b · (−2) + c", false, "Hier sind x und y vertauscht. Vorne im Punkt steht x, also ist x = 1."], ["−2 = 1² + b · 1 + c", true, `Ausgerechnet: ${nw("−2 = 1 + b + c.")}`], ["−2 = b · 1 + c", false, "Hier fehlt x². Auch dort setzt du 1 ein."]] },
+  einFeld({ frage: `${nw("−2 = 1 + b + c.")} Rechts soll nur b + c stehen. Rechne auf beiden Seiten − 1. Welche Zahl fehlt?`, vor: "b + c =", wert: -3, ok: `${nw("−2 − 1 = −3,")} also ${nw("b + c = −3.")} Mit nur einer Gleichung findest du b und c noch nicht. Darum brauchst du den zweiten Punkt.`, fehler: [{ wert: -1, text: "Das wäre −2 + 1. Du ziehst 1 aber ab." }, { wert: 3, text: "−2 − 1 ist kleiner als 0." }, { wert: -2, text: "Die 1 muss noch auf die andere Seite: −2 − 1." }], sonst: "Rechne −2 − 1.", hilfen: ["Links steht dann −2 − 1.", "−2 − 1 = −3."] }),
+  punktSchritt(1, "B", 3, 2, { ok: `${nw("2 = 9 + 3b + c,")} also ${nw("3b + c = −7.")} Jetzt hast du zwei Gleichungen für b und c.` })], () => {});
+gleichBildZwei($("g2"), ["3b + c = −7", "b + c = −3"]);
+kette($("a-finde2"), [
+  { frage: "Du willst c loswerden. Was machst du mit den beiden Gleichungen?", hilfen: ["In beiden Gleichungen steht + c.", "Was ist c − c?"], antworten: [["Zusammenzählen", false, "Dann stünde da 4b + 2c. c wäre noch da."], ["Die untere von der oberen abziehen", true, "c − c = 0, also fällt c weg."], ["Beide mal 2 nehmen", false, "Dann steht in beiden 2c. c wäre immer noch da."]] },
+  bSchritt(1, -3, 3, -7, { frage: `Zieh ab: ${nw("3b + c = −7")} minus ${nw("b + c = −3.")} Wie groß ist b?`, dann: () => gleichBildZwei($("g2"), ["3b + c = −7", "b + c = −3"], "2b = −4") }),
+  cSchritt(1, -3, -2, { ok: `${nw("−2 + c = −3,")} also ${nw("c = −1.")} Die Parabel heißt ${nw("y = x² − 2x − 1.")} Sie geht wirklich durch A und B.`, dann: () => zeigen($("g2"), { ...G1, kurven: gP }, [gA, gB]) })]);
+const G3 = { x: [-5, 6], y: [-1, 9], ux: 46 };
+ZEIGE($("g3"), G3, [[-1, 8, "A(−1|8)", -24, 4], [2, 2, "B(2|2)", 26, 24]], [Pa(1, -3, 4)]);
+$("heft-2").innerHTML = heftSchritte([["Schreib die Gleichung auf. b und c fehlen noch.", "y = x² + bx + c"], ["Setz A ein: x = −1, y = 8.", `8 = (−1)² + b · (−1) + c<br>8 = 1 − b + c${um("− 1")}<br>−b + c = 7`], ["Setz B ein: x = 2, y = 2.", `2 = 2² + b · 2 + c<br>2 = 4 + 2b + c${um("− 4")}<br>2b + c = −2`], ["Schreib beide Gleichungen untereinander. Zieh die zweite Zeile von der ersten ab, dann fällt c weg. Links: 2b − (−b) = 3b. Rechts: −2 − 7 = −9.", `2b + c = −2<br>−b + c = 7<br>3b = −9${um(": 3")}<br>b = −3`], ["Setz b in eine der beiden Gleichungen ein.", `2 · (−3) + c = −2<br>−6 + c = −2${um("+ 6")}<br>c = 4`], ["Schreib die Parabel auf.", '<span class="t2">y = x² − 3x + 4</span>'], ["Probe mit A: Bei x = −1 muss 8 herauskommen.", "(−1)² − 3 · (−1) + 4 = 8"]]);
+const G4 = { x: [-1, 7], y: [-5, 6], ux: 48, kurven: [Pa(-1, 6, -4)] };
+kette($("a-finde3"), [punktSchritt(-1, "A", 1, 1), punktSchritt(-1, "B", 4, 4), bSchritt(1, 2, 4, 20),
+  cSchritt(1, 2, 6, { ok: `${nw("6 + c = 2,")} also ${nw("c = −4.")} Die Parabel heißt ${nw("y = −x² + 6x − 4.")}`, dann: () => zeigen($("g4"), G4, [[1, 1, "A(1|1)", 24, 16], [4, 4, "B(4|4)", 26, 4]]) })], frageKarte($("g4"), [["y = −x² + bx + c", "t-gross"], ["A(1|1)\u2003B(4|4)"]]));
+
+/* ---------- 7 Alltag ---------- */
 /* Wasserstrahl y = −0,5x² + 2x + 1 gegen eine Hauswand bei x = 3. 1 m = 150 Einheiten */
 const WX = x => 80 + x * 150, WY = y => 520 - y * 150, strahl = x => -.5 * x * x + 2 * x + 1, WA = "#2f86c4";
 function wand(t = -1) {
@@ -374,8 +421,8 @@ kette($("a-rueck"), [
   punktFeld({ frage: `Parabel und Gerade treffen sich noch in einem zweiten Punkt Q. Rechne ihn aus: ${nw("x² − 3x + 1 = 2x − 3.")}`, n: "Q", x: 1, y: -1, ok: `Geordnet: ${nw("x² − 5x + 4 = 0,")} also ${nw("x = 4")} oder ${nw("x = 1.")} 4 gehört zu P. Für Q gilt ${nw("y = 2 · 1 − 3 = −1.")}`, fx: [{ wert: 4, text: "4 gehört zu P. Q ist der andere Punkt." }, { wert: -1, text: "Achte auf −b: b ist −5, also ist −b = 5." }], sx: `Ordne zuerst: ${nw("x² − 5x + 4 = 0.")}`, fy: [{ wert: 1, text: "2 − 3 ist kleiner als 0." }, { wert: 5, text: "Das ist die Höhe von P. In der Geraden steht hinten − 3." }], sy: "Setz das x von Q in y = 2x − 3 ein.", hilfen: [`Ordnen: ${nw("x² − 5x + 4 = 0.")} D = 25 − 16 = 9.`, "(5 + 3) : 2 = 4 und (5 − 3) : 2 = 1. Q liegt bei x = 1.", "y = 2 · 1 − 3 = −1."],
     dann: () => zeigen($("r1"), { ...R1, kurven: [rP, Ge(2, -3)] }, [[4, 5, "P(4|5)", -24, -4], [1, -1, "Q(1|−1)", "auto", 0]]) })]);
 
-/* ---------- 7 Üben ---------- */
-const PLAN = ["null", "gerade", "rueck", "anzahl", "para", "hang", "gerade"], zwischen = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), ohne0 = (a, b) => { let n; do n = zwischen(a, b); while (!n); return n; };
+/* ---------- 8 Üben ---------- */
+const PLAN = ["null", "gerade", "finde", "rueck", "anzahl", "para", "hang", "gerade"], zwischen = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), ohne0 = (a, b) => { let n; do n = zwischen(a, b); while (!n); return n; };
 let richtig = 0, nr = 0, fig = null;
 /* Ausschnitt so wählen, dass alle Punkte zu sehen sind. Bei großer Höhe wird die y-Achse gestaucht. */
 function sicht(ps, kurven) {
@@ -409,6 +456,10 @@ function ueben() {
     const n = zwischen(0, 2); let m, t, B, C, b, c, s, k; do { s = ohne0(-3, 3); k = zwischen(1, 3); m = wuerfel([1, 2, -1, -2]); t = ohne0(-4, 4); B = -2 * s; C = s * s + (n === 0 ? k : n === 1 ? 0 : -k * k); b = B + m; c = C + t; } while (!b || !c || !C || schon(B, C) || Math.abs(m * s + t) > 6);
     const d = diskr(1, B, C), xs = n === 2 ? [s + k, s - k] : n ? [s] : []; kopf = [...zweiKarten(`y = ${term(1, b, c)}`, `y = ${lin(m, t)}`), [`${term(1, B, C)} = 0`]]; titel = `Parabel y = ${term(1, b, c)} und Gerade y = ${lin(m, t)}. Gesucht ist, wie viele gemeinsame Punkte sie haben.`; geg = `Gleichgesetzt und geordnet ist das ${nw(`${term(1, B, C)} = 0.`)} Wie viele gemeinsame Punkte haben Parabel und Gerade?`;
     schritte = [einFeld(dSchritt(1, B, C, { frage: `Wie groß ist ${nw("D = b² − 4ac?")}` })), einFeld({ bild: "Wie viele Punkte?", frage: `D ist ${mi(d)}. Wie viele gemeinsame Punkte gibt es: 0, 1 oder 2?`, wert: n, ok: n === 2 ? "D ist größer als 0, also gibt es zwei Schnittpunkte." : n ? "D ist 0, also gibt es genau einen Punkt. Die Gerade ist eine Tangente." : "D ist kleiner als 0, also gibt es keinen gemeinsamen Punkt.", fehler: [], sonst: `D ist ${d > 0 ? "größer als 0" : d ? "kleiner als 0" : "genau 0"}. Kannst du die Wurzel ziehen? Kommen mit + und − verschiedene Zahlen heraus?`, hilfen: ["D größer als 0: zwei. D gleich 0: einer. D kleiner als 0: keiner.", `Hier ist D = ${mi(d)}, also ${n}.`], dann: () => zeig(sicht([...xs.map(x => [x, m * x + t]), [s, m * s + t]], [Pa(1, b, c), Ge(m, t)]), xs.map(x => [x, m * x + t, ""])) })];
+  } else if (art === "finde") {
+    let p, q, b, c, y1, y2; do { p = ohne0(-3, 3); q = ohne0(-3, 4); b = ohne0(-5, 5); c = ohne0(-6, 6); y1 = p * p + b * p + c; y2 = q * q + b * q + c; } while (q <= p || Math.abs(y1) > 9 || Math.abs(y2) > 9 || !y1 || !y2 || ["-2,-1", "-3,4"].includes(`${b},${c}`));
+    const r1 = y1 - p * p, r2 = y2 - q * q; kopf = [["y = x² + bx + c", "t-gross"], [`${pkt("A", p, y1)}\u2003${pkt("B", q, y2)}`]]; titel = `Gesucht ist die Parabel y = x² + bx + c durch ${pkt("A", p, y1)} und ${pkt("B", q, y2)}.`; geg = `Eine nach oben offene Normalparabel geht durch ${nw(pkt("A", p, y1))} und ${nw(pkt("B", q, y2))}. Finde b und c in ${nw("y = x² + bx + c.")}`;
+    schritte = [punktSchritt(1, "A", p, y1), punktSchritt(1, "B", q, y2), bSchritt(p, r1, q, r2), cSchritt(p, r1, b, { ok: `${nw(`c = ${mi(c)}`)}. Die Parabel heißt ${nw(`y = ${term(1, b, c)}`)}.`, dann: () => zeig(sicht([[p, y1], [q, y2]], [Pa(1, b, c)]), [seitlich(p, y1, "A"), seitlich(q, y2, "B")]) })];
   } else if (art === "para") {
     let x, k, b1, b2, c1, c2, y; do { x = ohne0(-3, 3); k = wuerfel([2, 3, 4, 5, 6]); b2 = ohne0(-3, 3); b1 = b2 + k; c1 = ohne0(-6, 6); c2 = c1 + k * x; y = x * x + b1 * x + c1; } while (!b1 || !c2 || Math.abs(y) > 7 || Math.abs(c2) > 12);
     const l = `${lin(b1, c1)} = ${lin(b2, c2)}`; kopf = [[`y = ${term(1, b1, c1)}`, "t-gross"], [`y = ${term(1, b2, c2)}`, "t-klein"]]; titel = `Zwei Parabeln, y = ${term(1, b1, c1)} und y = ${term(1, b2, c2)}. Gesucht ist ihr gemeinsamer Punkt.`; geg = "Finde den gemeinsamen Punkt der beiden Parabeln. Beim Gleichsetzen fällt x² weg.";
@@ -430,7 +481,7 @@ $("ueb-neu").onclick = () => { ueben(); $("s7").scrollIntoView({ block: "center"
 beimZeigen.ueben = einmal(ueben);
 window.pruefLoesung = () => $("a-ueben").loesung(); // für tools/pruefen.mjs
 
-/* ---------- 8 Erwisch ihn, Ende ---------- */
+/* ---------- 9 Erwisch ihn, Ende ---------- */
 const FK = zweiKarten("y = x² + 3x − 2", "y = 2x + 4"); karte($("f1"), FK);
 erwisch([["x² + 3x − 2 = 2x + 4", "Diese Zeile stimmt. Er hat die beiden Gleichungen gleichgesetzt."], ["x² + 5x − 6 = 0", null], ["D = 5² − 4 · 1 · (−6) = 49", "D passt zu der Gleichung darüber. Aber schon vorher stimmt eine Zeile nicht."], ["x₁ = 2 : 2 = 1, x₂ = −12 : 2 = −6", "Oben in der Formel steht −5 + 7 = 2 und −5 − 7 = −12. Das hat er richtig gerechnet. Aber schon vorher stimmt eine Zeile nicht."], ["y₁ = 2 · 1 + 4 = 6, y₂ = 2 · (−6) + 4 = −8", "Das y hat er richtig ausgerechnet. Aber schon vorher stimmt eine Zeile nicht."]].map(([t, r]) => [fest(t), r]),
   { richtig: { 2: "x² + 3x − 2x − 2 − 4 = 0, denn das 2x wird auf beiden Seiten abgezogen.", 3: "", 4: "", 5: "" }, tipp: "Rechts steht 2x. Was muss er auf beiden Seiten rechnen, damit es verschwindet?", ok: "Rechts steht + 2x. Damit es verschwindet, muss er auf beiden Seiten − 2x rechnen. Er hat links 2x dazugezählt." });
