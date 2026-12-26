@@ -148,13 +148,13 @@ const ERZAEHLT = {
   "dreisatz-1": [[0, "3 pretzels cost €4.50. How much do 7 cost?"], [3.5, "He thinks: 4 more pretzels, so €4 more."], [7.5, "He pays only €1 for each new pretzel."], [11.5, "For €1 he only gets tiny pretzels."], [13.5, "He puts a pretzel on his finger like a ring."], [16.5, "€1 is wrong: each pretzel costs as much as the others."], [20.1, "3 pretzels cost €4.50. How much do 7 cost?"]],
   "durchschnitt-1": [[0, "All four want the same. How many does each get?"], [3.5, "He works out 7 + 5 + 3 = 15 and 15 ÷ 3 = 5."], [8, "Each child gets 5 pancakes."], [11, "There is nothing left for him."], [13.5, "He has some syrup anyway."], [16, "15 ÷ 3 is wrong: he forgot to count himself."], [19, "Now the duck joins in. How many does each get?"]],
   "einheiten-1": [[0, "1 m = 100 cm. Are 100 tiles enough for the floor?"], [4, "Each tile is 1 cm wide and 1 cm long. He buys 100."], [8, "He lays all 100 tiles. There is still glue next to them."], [10.6, "The box is empty. That is only 1 row."], [13.7, "Glue everywhere else: his shoes get stuck."], [16.5, "For the floor, 100 is wrong: that is only one row."], [19.5, "1 row is 1 cm wide. How many rows does he need?"]],
-  "einmaleins-1": [[0, "Every window needs 1 lamp. 1 more floor is added."], [4, "He thinks: 1 more floor, so just 1 more lamp."], [6.6, "He puts 1 lamp into the new floor."], [10, "8 mice want to read. They pass the lamp along."], [13.2, ""], [16, "49 is wrong: 1 lamp is not enough for the whole floor."], [19, "7 floors with 8 windows each: how many lamps is that?"]],
+  "einmaleins-1": [[0, "How many lamps does the hotel need?"], [4, "He thinks: just 1 more lamp."], [6.6, "He puts 1 lamp in at the top."], [10, "8 mice, but only 1 lamp!"], [13.2, ""], [16, "49 is wrong. Every window needs a lamp."], [19, "7 floors, always 8 windows. How many lamps?"]],
   "extremwerte-1": [[0, "24 m of rope: how does his flamingo get the most space?"], [4, "He thinks: If the space gets longer, it gets bigger too."], [7.1, "The rope stays the same. So the space gets narrow."], [10.4, ""], [14, "11 m by 4 m is wrong: The rope is not long enough."], [17, "At which length does the flamingo have the most space?"]],
   "formeln-umstellen-1": [[0, "The paint covers a 28 m² circle. How long is the string?"], [4, "He works backwards: first √, then ÷ π."], [8.2, "He thinks the bucket is empty. There is a lot left!"], [12.1, "He puts it on as a hat."], [14.5, ""], [16.5, "√ first is wrong: the order is not right."], [19.6, "How long must the string be for 28 m²?"]],
   "geraden-1": [[0, "He wants the boat for 3 hours. What does it cost?"], [4, "He only counts the hours: 2 + 2 + 2 = 6."], [7.5, "He pays €6."], [9.8, "The €10 to start is missing. He pedals off anyway."], [13, "So the jetty comes along."], [16, "€6 for 3 hours is wrong: with the start fee it is €16."], [19.5, "Tomorrow he has €18. How many hours can he ride?"]],
   "geraden-treffen-1": [[0, "The duck has his pretzel. Where can he catch it?"], [3.1, "He thinks: Only the place matters. Off to 12 meters!"], [7.1, "He is at 12 meters. The duck has moved on."], [9.75, "“Only the place matters” is wrong: he was 4 seconds late."], [13.25, "Once more: When are both at the same place together?"]],
   "geradengleichung-1": [[0, "The arrow should point to the station. Is one nail enough?"], [3.5, "He thinks: One nail will hold the direction."], [6.5, "A bird lands on it. The arrow turns."], [10, "Now the arrow points down. So he digs."], [13.5, "Behind him, the train leaves."], [16, "“One nail is enough” is wrong: the arrow turns."], [19.5, "The arrow should point to the clock. Where does nail 2 go?"]],
-  "geteilt-1": [[0, "56 candies for 8 children. How many does each child get?"], [4, "He shares: one for you, one for me."], [8, "One for you, one for me. On and on."], [11.5, "Only 1 candy left. Who is it for?"], [13.8, ""], [14.75, "For himself."], [16, "Not fair! 1 round: 8 for him, 1 for each child."], [19.5, "All back! How many does each of the 8 children get?"]],
+  "geteilt-1": [[0, "How many does each child get?"], [4, "One for you, one for me."], [8, "On and on."], [11.5, "Who gets the last one?"], [13.8, ""], [14.75, "Himself."], [16, "Not fair! He has many more."], [19.5, "All back! How many does each child get?"]],
   "gleichungen-1": [[0, "How heavy is the box?"], [2.5, "On the left he wants only the box."], [5, "He thinks: box = 8 blocks."], [7.5, "8 is wrong: he pushes. The box is lighter."], [10.35, ""], [12.2, "How heavy is the box on its own?"]],
   "grosse-zahlen-1": [[0, "He locks the cookies away for 1 million seconds."], [4, "He wants to type 1 million."], [6.3, "He wants to type 1 million. Count the zeros!"], [8.5, "After 12 days he wants cookies. Why does it stay shut?"], [12.5, "3 zeros too many! That is 1 billion, not 1 million."], [16.5, "He covers the 3 zeros. Will the safe open now?"], [19.2, ""], [20.5, "No! How long is 1 billion seconds?"]],
   "hoehensatz-1": [[0, "The ostrich is 2.5 m tall. Does it fit under the roof?"], [3.5, "He takes halfway between 1 m and 4 m: 2.5 m. It fits!"], [7.5, "The head comes out through the top."], [10.5, "Then the head is just the chimney now."], [13.25, "2.5 m is wrong: the roof is not that high."], [16.25, "There is a right angle at the top. How high is the roof?"]],
@@ -176,7 +176,7 @@ const ERZAEHLT = {
   "parabeln-1": [[0, "The dumpling falls: 1 tile across, 1 tile down."], [3.5, "He thinks: Twice as far across, so twice as far down."], [6.5, "2 across: it is already far below the plate."], [10, "A dog down there is catching all the dumplings."], [13.45, "“2 down” is wrong: the dumpling falls faster and faster."], [16.95, "1 across, 1 down. And at 2 across: how far down is it?"]],
   "parabeln-schneiden-1": [[0, "How far away does the ball land?"], [2.5, "On flat ground it is 12 m."], [5, "He thinks: on the hill it is 12 m too."], [8.5, ""], [10.4, "12 m is wrong: on the hill it does not fly as far."], [14.9, "How far away does it land on the hill?"]],
   "parallel-1": [[0, "How long is the shortest way to the road?"], [3, "He thinks: straight out of the door is the shortest."], [6.25, "The last piece is his front door."], [8.8, "That is not the shortest: the road is slanted."], [11.55, "How long is the shortest way?"]],
-  "plus-minus-1": [[0, "30 seats, 13 are taken. How many are still free?"], [2.8, "He counts rows 2 and 3: 20 seats."], [5.3, "He counts the 7 free ones in row 2 all over again."], [7.9, "20 + 7: He brings in 27 penguins."], [10.9, "All seats are taken. Some penguins are still standing."], [13.6, "27 is wrong: 13 + 27 = 40. There are only 30 seats."], [16.4, "13 are seated. How many more make 30?"]],
+  "plus-minus-1": [[0, "How many seats are still free?"], [2.8, "He counts two rows: 20."], [5.3, "He counts these 7 twice!"], [7.9, "He brings in 27 penguins."], [10.9, "Oh! That is too many."], [13.6, "27 is wrong. There are only 30 seats."], [16.4, "13 are seated. How many more make 30?"]],
   "potenzen-1": [[0, "The table leg is 2 mm short. Will 10 folds of paper do?"], [4.35, "He thinks: each fold adds the same."], [7.7, ""], [10.7, "The paper gets thick faster and faster."], [13.35, ""], [14.7, "“The same” is wrong: each fold adds more."], [18.15, "How thick is paper after 10 folds?"]],
   "potenzfunktionen-1": [[0, "The soup is at 9 m. Which notch does he choose?"], [3.5, "He thinks: 9 m away, so he pulls back to notch 9."], [7.9, "He slides past the soup, all the way to 81 m!"], [11.5, "By the time he is back, the soup has turned to ice."], [15, "With notch 9 he does not go 9 m, he goes 81 m."], [18.5, "Which notch does he need for 9 m?"]],
   "preise-1": [[0, "He sells a sweater. Is all the money his?"], [4.5, "He thinks: yes! €49.98 is enough for the hat."], [7.5, "The sweater itself cost him €25."], [10.9, "€15 goes on rent and power."], [14.3, "€7.98 is tax for the state."], [17.7, "How much of the €49.98 is left for him?"]],
@@ -222,14 +222,51 @@ const ERZAEHLT = {
   "zwei-unbekannte-1": [[0, "Ice cream only comes with lemonade here."], [3.2, "How much is an ice cream? And a lemonade?"], [6.4, "The receipt only shows the total price."], [9.5, "The same button tells him nothing new."], [12.9, "The child presses the other button."], [16.2, "How do 2 receipts give you the prices?"]],
   "zylinder-1": [[0, "Two equal sheets, two tubes: Do they hold the same?"], [3.5, "He thinks: Same sheet, so the same amount of popcorn."], [7, "He fills the tall tube and pours it into the wide one."], [10.5, "All the popcorn is in. The wide one is not full!"], [13, "“The same” is wrong: The wide tube holds more."], [16, "How many liters fit into the wide tube?"]]
 };
+const FILMZIEL = {
+  "potenzen-1": [0, "The table wobbles: one leg is 2 mm short. Professor Thumb folds paper for it. It is 0.1 mm thick."],
+  "quadratische-gleichungen-1": [0, "Professor Thumb paints a bowling lane, 6 m longer than wide. His paint covers 16 m²."],
+  "zettelberg-1": [0, "Professor Thumb throws a party. Each guest gets 4 cookies, he gets 5. How many cookies does he need?"],
+  "primzahlen-1": [0, "Professor Thumb wants to put 13 eggs in equal rows. No egg may be left over."],
+  "logarithmus-1": [0, "The professor has saved €1000 and gets 5% interest a year. He wants a telescope for €2000."],
+  "x-figur-1": [0, "Light enters the hut only through a small hole. The professor wants to see the picture of the tree the right way up."],
+  "zehnerpotenzen-1": [0, "Water is made of tiny molecules. How do you write down what one of them weighs?"],
+  "zinseszins-1": [0, "Professor Thumb reads to mice. Every 3 mice bring 1 new one the next day."],
+  "plus-minus-1": [0, "The theater has 30 seats. 13 penguins are sitting already. How many seats are still free?"],
+  "einmaleins-1": [0, "The hotel gets a new floor. Every window needs a lamp. How many lamps is that?"],
+  "geteilt-1": [0, "56 candies for 8 children. Every child should get the same number."],
+  "grosse-zahlen-1": [0, "Professor Thumb wants to lock his cookies away for 1 million seconds."],
+  "geradengleichung-1": [0, "Professor Thumb is looking for the station. He nails up an arrow to show the way."],
+  "parabeln-1": [0, "Professor Thumb wants to catch a dumpling on a plate. Where must he hold the plate?"],
+  "hoehensatz-1": [0, "An ostrich wants to get out of the rain, under a straw roof. It is 2.5 m tall. Does it fit?"],
+  "koerper-zusammen-1": [0, "Professor Thumb fills a pointed jar with candies. How many liters fit inside?"],
+  "x-quadrat-1": [0, "Professor Thumb wants to hang up his hammock. The note says: hooks at x, and x² = 25."],
+  "minus-verstehen-1": [0, "The ice hotel has two free rooms. The penguin wants the colder one, Professor Thumb the warmer one."],
+  "minuszahlen-1": [0, "Professor Thumb is looking for his bag. It is where he got into the elevator 3 minutes ago."],
+  "mehrmals-ziehen-1": [0, "The drawer holds 3 red and 2 green socks. The professor takes two in the dark. How often do they match?"],
+  "wachstum-1": [0, "The professor grows sourdough for bread. Every day the dough doubles."],
+  "wurzeln-rechnen-1": [0, "Professor Thumb builds a movie screen. Poles should keep the bottom edge smooth. How many fit?"],
+  "verhaeltnisgleichungen-1": [0, "The whole wall should be as green as the corner. That was 2 cups of blue and 5 cups of yellow."],
+  "binome-1": [0, "The lettuce bed gets 2 m longer and 2 m wider. A net should protect all the lettuce."],
+  "kegel-1": [0, "Professor Thumb wants to bathe in a giant cup. He fills it with one giant cone of water."],
+  "formeln-umstellen-1": [0, "The professor paints a circle. The paint covers 28 m². How long must the string be?"],
+  "scheitel-1": [0, "For a photo, the professor should stand under the jet of water and stay dry."],
+  "sinussatz-1": [0, "Professor Thumb brushes a hippo’s teeth. A pole should keep its mouth open."],
+  "klammern-1": [0, "The pier has 20 boards. The professor takes 8 for a bench and 5 for a table."],
+  "dreisatz-1": [0, "3 pretzels cost €4.50. Professor Thumb buys 7 pretzels. How much do they cost?"],
+  "brueche-vergleichen-1": [0, "Professor Thumb wants to drive home. For that he needs 3/4 of a tank. He has 2/4."],
+  "dreieck-trapez-1": [0, "Professor Thumb lays sod in a bed with a wall. How much sod does he need?"],
+  "durchschnitt-1": [0, "Three children and Professor Thumb share pancakes. Everyone should get the same amount."],
+};
+const FILMLANGSAM = ["plus-minus-1", "einmaleins-1", "geteilt-1"];
+const filmLesezeit = (satz, name) => satz ? 600 + satz.trim().split(/\s+/).length * (FILMLANGSAM.includes(name) ? 750 : 500) : 0;
 const MIT_TON = ["mehrmals-ziehen-1", "minuszahlen-1", "zinseszins-1"];
-let tonAn = false;
-function tonKnopf(rahmen, v) {
+let filmTonAn = false;
+function filmTonKnopf(rahmen, v) {
   rahmen.querySelector(".ton")?.remove();
   const b = document.createElement("button"), englisch = document.documentElement.lang === "en"; b.type = "button"; b.className = "rund ton";
-  const zeigen = () => { v.muted = !tonAn; b.dataset.symbol = tonAn ? "ton-an" : "ton-aus"; b.title = englisch ? (tonAn ? "Turn sound off" : "Turn sound on") : tonAn ? "Ton ausschalten" : "Ton einschalten"; b.setAttribute("aria-label", b.title); symboleSetzen(b.parentNode); };
-  b.onclick = () => { tonAn = !tonAn; zeigen(); };
-  rahmen.querySelector(".ecke").append(b); zeigen();
+  const zeigen = () => { v.muted = !filmTonAn; b.dataset.symbol = filmTonAn ? "ton-an" : "ton-aus"; b.title = englisch ? (filmTonAn ? "Turn sound off" : "Turn sound on") : filmTonAn ? "Ton ausschalten" : "Ton einschalten"; b.setAttribute("aria-label", b.title); symboleSetzen(b.parentNode); };
+  b.onclick = () => { filmTonAn = !filmTonAn; zeigen(); };
+  rahmen.querySelector(".ecke,.filmecke").append(b); zeigen();
 }
 function szeneFilm(name, text) {
   const saetze = ERZAEHLT[name] || [], sprache = 1;
@@ -237,19 +274,53 @@ function szeneFilm(name, text) {
     const lauf = ++filmLauf, alt = () => lauf !== filmLauf, ort = `../../assets/filme/${name}`;
     const satz = document.createElement("p"); satz.className = "film-satz"; satz.setAttribute("aria-hidden", "true");
     let steht = ""; const sage = t => { const n = saetze.reduce((m, x) => x[0] <= t + .05 ? x[sprache] : m, ""); if (steht !== n) { steht = satz.textContent = n; satz.classList.remove("neu"); void satz.offsetWidth; if (n) satz.classList.add("neu"); } };
-    const schluss = () => { ziel.innerHTML = `<img class="film3d" src="${/\/(drehen-1|einheiten-1|einmaleins-1|geraden-1|geradengleichung-1|geteilt-1|grosse-zahlen-1|hoehensatz-1|hoehere-wurzeln-1|koerper-zusammen-1|konstruieren-1|kreisteile-1|logarithmus-1|massstab-1|mehrmals-ziehen-1|parabeln-1|plus-minus-1|potenzen-1|potenzfunktionen-1|preise-1|prozent-sehen-1|punkt-vor-strich-1|quader-1|quadratische-gleichungen-1|sinussatz-1|spiegeln-1|ungleichungen-1|verschieben-1|vierecke-1|wachstum-1|x-beidseitig-1|x-figur-1|x-quadrat-1|zehnerpotenzen-1|zinsen-1|zinseszins-1|zylinder-1)$/.test(ort) ? ort.replace("/filme/", "/filme/en/") : ort}-ende.jpg" width="780" height="520" alt="${text}">`; if (saetze.length) { sage(1e9); ziel.append(satz); } fertig(); };
+    const seite = ziel.closest(".seite"), kern = seite.querySelector(".kern.nur-film");
+    const schluss = () => { seite.classList.remove("film-laeuft"); satz.classList.remove("film-ziel"); ziel.innerHTML = `<img class="film3d" src="${/\/(drehen-1|einheiten-1|einmaleins-1|geraden-1|geradengleichung-1|geteilt-1|grosse-zahlen-1|hoehensatz-1|hoehere-wurzeln-1|koerper-zusammen-1|konstruieren-1|kreisteile-1|logarithmus-1|massstab-1|mehrmals-ziehen-1|parabeln-1|plus-minus-1|potenzen-1|potenzfunktionen-1|preise-1|prozent-sehen-1|punkt-vor-strich-1|quader-1|quadratische-gleichungen-1|sinussatz-1|spiegeln-1|ungleichungen-1|verschieben-1|vierecke-1|wachstum-1|x-beidseitig-1|x-figur-1|x-quadrat-1|zehnerpotenzen-1|zinsen-1|zinseszins-1|zylinder-1)$/.test(ort) ? ort.replace("/filme/", "/filme/en/") : ort}-ende.jpg" width="780" height="520" alt="${text}">`; if (saetze.length) { sage(1e9); ziel.append(satz); } fertig(); };
     blase.hidden = true;
     if (ruhig) return schluss();
+    seite.classList.add("film-laeuft");
     ziel.innerHTML = `<video class="film3d" width="780" height="520" muted playsinline preload="auto" poster="${ort}-anfang.jpg" role="img" aria-label="${text}"></video>`;
-    const v = ziel.firstChild; v.muted = true;
-    if (MIT_TON.includes(name)) tonKnopf(ziel.closest(".rahmen"), v);
-    if (saetze.length) { sage(0); ziel.append(satz); }
+    const v = ziel.firstChild, ton = MIT_TON.includes(name); v.muted = true;
+    if (ton) filmTonKnopf(ziel.closest(".rahmen"), v);
     let weg = false; const notfall = () => { if (weg || alt()) return; weg = true; v.onended = v.ontimeupdate = null; v.pause(); schluss(); };
     [["mp4", "video/mp4"], ["webm", "video/webm"]].forEach(([e, t], i, a) => { const q = document.createElement("source"); q.type = t; q.src = `${ort}.${e}`; if (i === a.length - 1) q.onerror = notfall; v.append(q); });
-    v.ontimeupdate = () => { if (alt()) return v.pause(); sage(v.currentTime); };
-    v.onended = () => setTimeout(() => { if (!alt()) fertig(); }, 1500);
-    setTimeout(() => { if (!v.currentTime && !document.hidden) notfall(); }, 6000);
-    const p = v.play(); if (p) p.catch(e => { if (e.name !== "NotAllowedError") return; if (v.muted) return notfall(); v.muted = true; v.play().catch(notfall); });
+    const spiele = () => { const p = v.play(); if (p) p.catch(e => { if (e.name !== "NotAllowedError") return; if (v.muted) return notfall(); v.muted = true; v.play().catch(notfall); }); };
+    let nr = -1, bis = 0, haelt = 0;
+    const weiter = () => { clearTimeout(haelt); haelt = 0; if (!alt()) spiele(); };
+    const beginne = i => {
+      nr = i; const [ab, ...s] = saetze[i], ende = saetze[i + 1]?.[0] ?? (v.duration || 99), noetig = filmLesezeit(s[sprache - 1], name);
+      sage(ab); bis = performance.now() + noetig; v.playbackRate = ton || !noetig ? 1 : Math.min(1, Math.max(.8, (ende - ab) * 1000 / noetig));
+    };
+    const takt = () => {
+      if (alt()) return clearTimeout(haelt), v.pause();
+      if (weg || v.ended) return;
+      const naechster = saetze[nr + 1];
+      if (naechster && !haelt && !v.paused && v.currentTime >= naechster[0] - .04) {
+        const rest = bis - performance.now();
+        if (rest > 80) { v.pause(); haelt = setTimeout(weiter, rest); bis = 0; } else beginne(nr + 1);
+      }
+    };
+    const bildtakt = () => { takt(); if (!alt() && !weg && !v.ended) requestAnimationFrame(bildtakt); };
+    v.onended = () => {
+      if (alt()) return;
+      if (saetze.length && nr < saetze.length - 1) beginne(saetze.length - 1);
+      setTimeout(() => { if (alt()) return; seite.classList.remove("film-laeuft"); fertig(); }, Math.max(1500, bis - performance.now()));
+    };
+    const film = () => {
+      satz.classList.remove("film-ziel"); satz.setAttribute("aria-hidden", "true"); ziel.querySelector(".film-ab")?.remove();
+      ziel.onclick = () => { if (haelt) weiter(); };
+      setTimeout(() => { if (!v.currentTime && !document.hidden) notfall(); }, 6000);
+      if (saetze.length) { beginne(0); v.ontimeupdate = takt; bildtakt(); }
+      spiele();
+    };
+    const vorab = FILMZIEL[name]?.[sprache];
+    if (!saetze.length || !(vorab || kern)) return film();
+    satz.innerHTML = `<span>${(vorab || kern.innerHTML).split(/(?<=[a-zäöüß²³€%°0-9][.?!]) (?=[A-ZÄÖÜ0-9])/).map(z => `<span class="film-zeile">${z}</span>`).join(" ")}</span>`;
+    const dauer = Math.max(4000, filmLesezeit(satz.textContent, name) + 800);
+    satz.removeAttribute("aria-hidden"); satz.classList.add("film-ziel"); satz.style.setProperty("--dauer", dauer + "ms"); ziel.append(satz);
+    const ab = document.createElement("button"); ab.type = "button"; ab.className = "film-ab"; ab.dataset.symbol = "abspielen"; ab.textContent = document.documentElement.lang === "en" ? "Start" : "Film ab"; ziel.append(ab); symboleSetzen(ziel);
+    const uhr = setTimeout(() => { if (!alt()) film(); }, dauer);
+    ab.onclick = () => { clearTimeout(uhr); film(); };
   };
 }
 function filmBuehne(s, szene) {
