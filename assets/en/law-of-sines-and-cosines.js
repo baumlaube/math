@@ -180,7 +180,7 @@ const gradschild = (x, y, t = "90°") => gruppe({}, kasten(x - 21, y - 12, 42, 2
   };
 })();
 const FILMTEXT = "Professor Thumb draws a right angle into a hippo’s open mouth and saws a stick 5.8 decimeters long. The stick fits. While he brushes, the mouth opens farther and the stick falls out. Now it is 120 degrees. The mouth closes gently, with the toothbrush still waving out. After that his head is covered in foam. The last picture shows: jaws of 5 decimeters and 3 decimeters with 120 degrees between them. The stick is too short, and the length he needs is marked with a question mark.";
-function schlussbild(ziel, blase, fertig = () => {}) { filmLauf++; blase.hidden = true; ziel.innerHTML = `<img class="film3d" src="../assets/filme/en/sinussatz-1-ende.jpg" width="780" height="520" alt="${FILMTEXT}">`; fertig(); }
+function schlussbild(ziel, blase, fertig = () => {}) { filmLauf++; blase.hidden = true; ziel.innerHTML = `<img class="film3d" src="../../assets/filme/en/sinussatz-1-ende.jpg" width="780" height="520" alt="${FILMTEXT}">`; fertig(); }
 $("ecke").oninput = () => {
   const w = +$("ecke").value, t = $("ecke-text"), ja = w === 90; maul.probe($("b1"), w);
   $("ecke").setAttribute("aria-valuetext", w + " degrees"); t.classList.toggle("gut", ja);

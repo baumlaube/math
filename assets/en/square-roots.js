@@ -181,7 +181,7 @@ function schachtel(ziel, svg, { von, st, frage, hilfe, ok }) {
   for (let i = 0; i < 11; i++) { const b = document.createElement("button"), v = wert(i); b.type = "button"; b.textContent = text(v); box.querySelector(".felder").append(b);
     b.onclick = () => { if (box.classList.contains("geloest")) return; const q = rund(v * v, 2 * st), klein = q < 50; getippt.add(v);
       if (klein) lo = Math.max(lo, v); else hi = Math.min(hi, v); mal();
-      b.className = klein ? "ja" : "nein"; b.innerHTML = `${text(v)}<small>${klein ? "reicht" : "reicht nicht"}</small>`;
+      b.className = klein ? "ja" : "nein"; b.innerHTML = `${text(v)}<small>${klein ? "enough" : "not enough"}</small>`;
       const zeile = `${text(v)} × ${text(v)} = ${zahl(q, 4)}. That is ${klein ? "less" : "more"} than 50, so ${klein ? "there is enough grass" : "there is not enough grass"}.`;
       if (!nachbarn()) return zeig(`<p>${zeile} Keep looking between ${text(lo)} and ${text(hi)}.</p>`);
       if (fehlt()) return zeig(`<p>${zeile} ${fehlt() === lo ? "Now you still need the smaller neighbor, where there is enough grass." : "Now you still need the bigger neighbor, where there is not enough grass anymore."}</p>`);

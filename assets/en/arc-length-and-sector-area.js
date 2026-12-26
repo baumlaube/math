@@ -87,7 +87,7 @@ $("kaese").oninput = () => {
 $("kaese").oninput();
 const spricht = (blase, t) => { blase.innerHTML = `<small>Professor Thumb:</small> ${t}`; blase.hidden = false; };
 const FILMTEXT = "A child wants cheese on just one 60-degree slice of pizza. The cheese machine shows: whole pizza 2,826 square centimeters. Professor Thumb works out 2,826 times 60 and types in 169,560 for the slice. The cheese covers the pizza, the table and the whole kitchen floor. 169,560 gets crossed out, because not even the whole pizza is that big. The child takes the slice and walks off, the cheese stretches into strings and drags the table and the professor along. He slides along sitting down. The question remains: How many square centimeters is the slice? It has to be less than 2,826.";
-function schlussbild(ziel, blase, fertig = () => {}) { filmLauf++; blase.hidden = true; ziel.innerHTML = `<img class="film3d" src="../assets/filme/en/kreisteile-1-ende.jpg" width="780" height="520" alt="${FILMTEXT}">`; fertig(); }
+function schlussbild(ziel, blase, fertig = () => {}) { filmLauf++; blase.hidden = true; ziel.innerHTML = `<img class="film3d" src="../../assets/filme/en/kreisteile-1-ende.jpg" width="780" height="520" alt="${FILMTEXT}">`; fertig(); }
 beimZeigen["kaese-1"] = einmal(filmBuehne($("kaese-1"), szeneFilm("kreisteile-1", FILMTEXT, schlussbild)));
 const D1 = { belag: true, x: 360 };
 kuchen("d1", { ...D1, w: 180, text: { w: "?" } });

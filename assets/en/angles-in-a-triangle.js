@@ -87,7 +87,7 @@ const ART = {
 const spiel = (ms, f) => new Promise(g => { if (ruhig) { f(1); return g(); } const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 ? requestAnimationFrame(s) : g(); })(t0); });
 const FILMW = [60, 50, 70];
 const FILMTEXT = "It’s snowing. Professor Thumb wants to build a round roof out of the three corners of a triangle. He tears off the three corners and puts them on a post with all the tips in the middle. A gap is left in front. He takes a much bigger triangle. The roof gets bigger, but the gap stays. “Bigger will help” is wrong: each corner stays just as pointed. Why is there always a gap?";
-function schlussbild(ziel, blase, fertig = () => {}) { filmLauf++; blase.hidden = true; ziel.innerHTML = `<img class="film3d" src="../assets/filme/winkelsumme-1-ende.jpg" width="780" height="520" alt="${FILMTEXT}">`; fertig(); }
+function schlussbild(ziel, blase, fertig = () => {}) { filmLauf++; blase.hidden = true; ziel.innerHTML = `<img class="film3d" src="../../assets/filme/winkelsumme-1-ende.jpg" width="780" height="520" alt="${FILMTEXT}">`; fertig(); }
 function dachszene(svg) {
   const add = blatt(svg, 480), html = s => { const g = add(el("g", { "stroke-linecap": "round", "stroke-linejoin": "round" })); g.innerHTML = s; return g; }, X = 330, Y = 104, rx = 270, ry = 62, B = 404;
   add(el("rect", { width: 720, height: 480, fill: "#d5e5f5" })); add(el("ellipse", { cx: 150, cy: 330, rx: 340, ry: 90, fill: "#c0d4e8" })); add(el("rect", { y: 300, width: 720, height: 180, fill: "#f3f8fd" }));

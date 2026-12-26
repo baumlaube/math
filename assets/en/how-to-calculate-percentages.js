@@ -79,7 +79,7 @@ function irrwege(art, { G, W, p, e = "€" }) {
   return alle.filter(([w], i) => Math.abs(w - soll) > .03 && !alle.slice(0, i).some(([v]) => Math.abs(v - w) < 1e-6)).map(([wert, text]) => ({ wert, text, tol: .011 }));
 }
 const FILMTEXT = "Professor Thumb wants to take a bath. He wants his tub to be 40 percent full. In the rubber duck’s little tub, 4 jugs of water make 40 percent. He thinks: for me, 4 jugs are 40 percent too, and pours 4 jugs into his big tub. He sits down in it with his suit, diving mask and snorkel. The water is paper-thin, and the duck tips over. On the card, “4 jugs = 40%” is crossed out for the big tub, where it is less than 40%. In the end he asks himself: 40 percent. Of what?";
-function schlussbild(ziel, blase, fertig = () => {}) { filmLauf++; blase.hidden = true; ziel.innerHTML = `<img class="film3d" src="../assets/filme/prozent-1-ende.jpg" width="780" height="520" alt="${FILMTEXT}">`; fertig(); }
+function schlussbild(ziel, blase, fertig = () => {}) { filmLauf++; blase.hidden = true; ziel.innerHTML = `<img class="film3d" src="../../assets/filme/prozent-1-ende.jpg" width="780" height="520" alt="${FILMTEXT}">`; fertig(); }
 const LILA40 = "#8a1660", MESSING = "#c9a24a";
 function wanne(add, x, y, b, voll, seite = 1) {
   const h = b * .257, w = b / 440, r = seite > 0 ? x + b : x, k = seite * w, rohr = `M${r} ${y - h}v${-44 * w}q0 ${-26 * w} ${-26 * k} ${-26 * w}t${-26 * k} ${26 * w}`;

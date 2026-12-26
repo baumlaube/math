@@ -149,7 +149,7 @@ function sandBild(svg, { V = 5.5, haufen = 0, prof = RATLOS, m = true, burg = fa
   if (profAn && prof) { const f = SP(4.2, 0, 1.4); figurProf(add, f[0], f[1], .945, prof); }
 }
 const FILMTEXT = "Two children wait with shovels by an empty sandbox, 3 meters long, 2 meters wide and 0.5 meters deep. Professor Thumb wonders how many bags of sand fit inside. He lines up the three lengths one after another and orders one bag for every meter. The box fills up neatly. More and more sand keeps coming, and it spills over the rim onto the grass. A child builds a sand professor from the leftovers. At the end, a full bag stands next to the empty box: the bag is 1 meter tall, but the box is only 0.5 meters deep. The question is still open.";
-function schlussbild(ziel, blase, fertig = () => {}) { filmLauf++; blase.hidden = true; ziel.innerHTML = `<img class="film3d" src="../assets/filme/en/quader-1-ende.jpg" width="780" height="520" alt="${FILMTEXT}">`; fertig(); }
+function schlussbild(ziel, blase, fertig = () => {}) { filmLauf++; blase.hidden = true; ziel.innerHTML = `<img class="film3d" src="../../assets/filme/en/quader-1-ende.jpg" width="780" height="520" alt="${FILMTEXT}">`; fertig(); }
 ["s1", "e1", "e2"].forEach(i => $(i).classList.add("hell"));
 let imKasten = 5.5; const s1Bild = () => sandBild($("s1"), { V: imKasten, haufen: 5.5 - imKasten, prof: imKasten > 3 ? RATLOS : imKasten === 3 ? "stolz" : "steht" });
 s1Bild(); beimZeigen["sand-1"] = einmal(filmBuehne($("sand-1"), szeneFilm("quader-1", FILMTEXT, schlussbild)));

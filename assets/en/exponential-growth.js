@@ -107,7 +107,7 @@ function kueche(svg, { sag = "", tafel = true, bett = false } = {}) {
 }
 const FEST = "The kitchen on the evening of day 4. The shelf is full with 18 jars. Next to it, 30 more jars are in the bed, tucked in under a blue blanket. The professor stands in front of it in his pajamas and nightcap. The chalkboard says: Day 0: 3 jars, Day 1: 6 jars, Day 7: unknown.";
 const FILMTEXT = "Professor Thumb has 3 jars of starter, and the calendar shows day 0. How many jars are there on day 7? He thinks: 3 jars are added every day. Every day he adds flour and water, and each jar turns into 2, the new ones too. On day 3 the shelf is already full, and 6 jars are on the table. On day 4 he wants to go to bed in his pajamas. There are already 30 jars in the bed, neatly tucked in. He straightens the blanket and falls asleep standing up. “Add 3” is wrong: every day there are twice as many. At the end it says: on day 0 there were 3 jars, times 2 every day. How many are there on day 7?";
-function schlussbild(ziel, blase, fertig = () => {}) { filmLauf++; blase.hidden = true; ziel.innerHTML = `<img class="film3d" src="../assets/filme/en/wachstum-1-ende.jpg" width="780" height="520" alt="${FILMTEXT}">`; fertig(); }
+function schlussbild(ziel, blase, fertig = () => {}) { filmLauf++; blase.hidden = true; ziel.innerHTML = `<img class="film3d" src="../../assets/filme/en/wachstum-1-ende.jpg" width="780" height="520" alt="${FILMTEXT}">`; fertig(); }
 beimZeigen["teig-1"] = einmal(filmBuehne($("teig-1"), szeneFilm("wachstum-1", FILMTEXT, schlussbild)));
 { const z = kueche($("b1"), { sag: FEST, bett: true }); z.tag(4); z.setz(48); }
 let tipp = "";
