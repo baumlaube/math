@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<!-- Built by tools/englisch.py. Do not edit. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadratic Formula: Completing the Square &amp; Practice</title>
+<meta name="description" content="Where the quadratic formula comes from, how to use it, and what the discriminant tells you. Pictures, step-by-step practice and a free worksheet.">
+<link rel="canonical" href="https://mathe.herrseibert.de/en/quadratic-formula/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Adds Up">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The Quadratic Formula: How wide must the lane be?">
+<meta property="og:description" content="Where the quadratic formula comes from, how to use it, and what the discriminant tells you. Pictures, step-by-step practice and a free worksheet.">
+<meta property="og:url" content="https://mathe.herrseibert.de/en/quadratic-formula/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/en/quadratic-formula.jpg?v=4243676a">
+<meta property="og:image:alt" content="How wide must the lane be? Scene with Professor Thumb from the lesson The Quadratic Formula.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://mathe.herrseibert.de/quadratische-gleichungen/">
+<link rel="alternate" hreflang="en" href="https://mathe.herrseibert.de/en/quadratic-formula/">
+<link rel="alternate" hreflang="x-default" href="https://mathe.herrseibert.de/en/quadratic-formula/">
+<link rel="stylesheet" href="../../assets/lektion.css?v=92acd6f861">
+<link rel="stylesheet" href="../../assets/quadratische-gleichungen.css?v=0d64b44af8">
+<link rel="stylesheet" href="../../assets/wiederholen.css?v=13d32d4379">
+<link rel="stylesheet" href="../../assets/arbeitsblatt.css?v=8e12bf6565">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Math Adds Up","item":"https://mathe.herrseibert.de/en/"},{"@type":"ListItem","position":2,"name":"The Quadratic Formula","item":"https://mathe.herrseibert.de/en/quadratic-formula/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Quadratic Formula","alternateName":["How wide must the lane be?","Completing the square","Discriminant"],"description":"Where the quadratic formula comes from, how to use it, and what the discriminant tells you. Pictures, step-by-step practice and a free worksheet.","url":"https://mathe.herrseibert.de/en/quadratic-formula/","image":"https://mathe.herrseibert.de/assets/teilen/en/quadratic-formula.jpg?v=4243676a","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":["Lesson","Practice problems","Worksheet"],"interactivityType":"active","timeRequired":"PT40M","educationalLevel":"Algebra 1 (Grade 9)","typicalAgeRange":"14-16","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSA.REI.B.4"}],"about":{"@type":"Thing","name":"The Quadratic Formula"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","translationOfWork":{"@id":"https://mathe.herrseibert.de/quadratische-gleichungen/"},"isPartOf":{"@type":"WebSite","name":"Math Adds Up","url":"https://mathe.herrseibert.de/en/"}}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="You are here"><ol><li><a href="../" data-symbol="logo">Math</a></li><li><a href="./" id="pfad-lektion">The Quadratic Formula</a></li><li aria-current="page" id="pfad-hier">The bowling lane</li></ol></nav>
+<nav class="schritte" aria-label="Steps"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="The bowling lane" hidden>
+<article class="seite film film3d-seite" id="bahn-1" data-aufgabe>
+<h1>The quadratic formula: how wide must the lane be?</h1>
+<p class="neben">Just reviewing? <a href="#heft-formel">Jump to the worked example</a></p>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="l1" class="nur-stab" role="img" aria-label="A lane marked on the ground, 4 meters wide and 10 meters long. Only the first 4 meters are blue. We want the area of the whole lane."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="What next?" hidden><p>A square is not a bowling lane.<strong>How wide must it be?</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Replay</button><button type="button" id="film-weiter" data-symbol="arrow-right">Continue</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Watch again" title="Watch again"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Hide the professor" title="Hide the professor"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Professor Thumb is painting a bowling lane on the schoolyard. It is supposed to be 6 m longer than it is wide. He has enough paint for 16 m².</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Professor Thumb is painting a bowling lane on the schoolyard. It is supposed to be 6 m longer than it is wide. He has enough paint for 16 m². He worked out √16 = 4 and painted a square, 4 m wide and 4 m long. But the lane has to be 6 m longer than it is wide.</p>
+<div id="a-bahn" class="nur-stab"></div>
+<p class="neben">The film was made in Germany. In it, “<span lang="de">für 16 m²</span>” means “for 16 m²”, “<span lang="de">6 m länger</span>” means “6 m longer”.</p>
+</article>
+<article class="seite" id="gleichung-1" data-aufgabe>
+<h2>Which equation fits the bowling lane?</h2>
+<div class="rahmen"><svg id="g1" role="img" aria-label="A rectangle with height x. Its bottom side is split into a piece x and a piece of 6 meters. The whole lane is 16 square meters. We want the equation that fits."></svg></div>
+<p>The lane has to be 6 m longer than it is wide and exactly 16 m². We don’t know the width in meters yet, so we call it x. Then the length is x + 6.</p>
+<div id="a-gleichung"></div>
+</article>
+<!-- noch --><article class="seite noch" id="noch-1">
+<h2>You will need this in a moment.</h2>
+<p>Soon x² and x will be in the same equation. Here x² is still by itself, which is easier.</p>
+<p class="neben">From the lesson “Equations with x²”</p>
+<div data-ordner="solving-x-squared-equations" data-sorte="plus" data-name="Equations with x²"></div>
+<div class="rahmen noch-weiter"><p>You can go on without answering.</p></div>
+</article><!-- /noch -->
+</section>
+
+<section data-titel="Make a square" hidden>
+<article class="seite" id="allein-1" data-aufgabe>
+<h2><span class="nowrap">x² + 6x = 16</span>: How do you get x by itself?</h2>
+<div class="rahmen"><svg id="k1" role="img" aria-label="The equation x² + 6x = 16. We want x."></svg></div>
+<p>So far you have solved equations until x was by itself on one side. For <span class="nowrap">x² = 16</span> the square root helps. But here x shows up twice: in x² and in 6x.</p>
+<div id="a-allein"></div>
+</article>
+<article class="seite" id="ecke-1" data-aufgabe>
+<h2>Two strips make almost a square.</h2>
+<div class="rahmen"><svg id="q1" role="img" aria-label="A square with side x. On its right and on top there is a strip, 3 wide and x long. A corner is missing at the top right. We want the area of that corner."></svg></div>
+<p>This is <span class="nowrap">x² + 6x = 16</span> drawn as area: orange is x². Blue is 6x, a rectangle 6 long and x high. It is cut into two equal strips, each 3 wide. One stays on the right, and the other goes on top. x² and both strips together are 16. Only the corner is missing from the big square.</p>
+<div id="a-ecke"></div>
+</article>
+<article class="seite" id="klammer-1" data-aufgabe>
+<h2>Which numbers work for x in <span class="nowrap">(x + 3)² = 25</span>?</h2>
+<div class="rahmen"><svg id="w1" role="img" aria-label="The equation (x + 3)² = 25. First we want to know what x + 3 can be, then x."></svg></div>
+<p>With the corner, <span class="nowrap">x² + 6x = 16</span> has turned into <span class="nowrap">(x + 3)² = 25</span>. Now x shows up only once. A number, x + 3, is multiplied by itself, and the result is 25.</p>
+<div id="a-klammer"></div>
+</article>
+<article class="seite" id="heft-seite">
+<h2>How to write it down: <span class="nowrap">x² + 6x = 16</span></h2>
+<div class="rahmen"><svg id="h1" role="img" aria-label="A square with side x + 3. It is made of x², two strips of 3x each and the corner 9."></svg></div>
+<p>You fill in the corner that is missing from the square. That is why this method is called <strong>completing the square</strong>. After the line <b class="um" style="margin:0">|</b> we write what you do next to both sides of the equation.</p>
+<div class="tafel" id="heft-1"></div>
+
+</article>
+</section>
+
+<section data-titel="The formula" hidden>
+<article class="seite" id="formel-1">
+<h2>The quadratic formula</h2>
+<div class="rahmen"><svg id="f1" role="img" aria-label="At the top it says ax² + bx + c = 0. Below it says x² + 6x − 16 = 0. So a = 1, b = 6 and c = −16."></svg></div>
+<p>Looking for a corner every time takes a while. If you do the steps once with letters, you get a formula. For that, the right side has to be 0. This is called <strong>standard form</strong>:</p>
+<p class="kern gleichung"><span class="t1">a</span>x² + <span class="t3">b</span>x + <span class="t4">c</span> = 0</p>
+<div class="merke satz"><p>x₁,₂ = <span class="bruch"><i>−<span class="t3">b</span> ± √<span class="ol"><span class="t3">b</span>² − 4<span class="t1">a</span><span class="t4">c</span></span></i><i>2<span class="t1">a</span></i></span></p></div>
+<p><span class="t1">a</span> is the number in front of x², <span class="t3">b</span> is the number in front of x, and <span class="t4">c</span> is the number without x. <span class="t1">a</span> is not 0. <span class="nowrap">x₁,₂</span> stands for the solutions. Many books just write x. Here there are two:</p>
+<p class="kern"><span class="nowrap">x₁,₂ = <span class="bruch"><i>−6 ± √<span class="ol">6² − 4 · 1 · (−16)</span></i><i>2 · 1</i></span></span></p>
+<p class="kern"><span class="nowrap">x₁,₂ = <span class="bruch"><i>−6 ± 10</i><i>2</i></span></span></p>
+<p><span class="nowrap">x₁ = 4 ÷ 2 = 2</span> and <span class="nowrap">x₂ = −16 ÷ 2 = −8</span>, the same as with the square.</p>
+<p>Compare with the square: for <span class="nowrap">x² + 6x = 16</span> we had <span class="nowrap">x + 3 = ±5</span>, so <span class="nowrap">x = −3 ± 5</span>. The formula says the same thing: <span class="nowrap">(−6 ± 10) ÷ 2 = −3 ± 5</span>.</p>
+<p class="neben">Some books, especially outside the US, use the pq formula. It is for x² + px + q = 0, which is what you get after dividing everything by a. Then x = −p/2 ± √((p/2)² − q). It gives the same solutions.</p>
+
+</article>
+<article class="seite" id="ordnen-1" data-aufgabe>
+<h2>Write <span class="nowrap">x² = 3x + 10</span> with “= 0” on the right.</h2>
+<div class="rahmen"><svg id="o1" role="img" aria-label="The equation x² = 3x + 10. We want the form that has 0 on the right."></svg></div>
+<p>For the quadratic formula you need standard form: <span class="nowrap"><span class="t1">a</span>x² + <span class="t3">b</span>x + <span class="t4">c</span> = 0</span>. So there is only the 0 on the right. In <span class="nowrap">x² = 3x + 10</span> that is not true yet.</p>
+<div id="a-ordnen"></div>
+</article>
+<article class="seite" id="ablesen-1" data-aufgabe>
+<h2>Find a, b and c.</h2>
+<div class="rahmen"><svg id="a1" role="img" aria-label="At the top it says ax² + bx + c = 0. Below it says x² − 3x − 10 = 0. We want a, b and c."></svg></div>
+<p>Compare <span class="nowrap">x² − 3x − 10 = 0</span> with <span class="nowrap"><span class="t1">a</span>x² + <span class="t3">b</span>x + <span class="t4">c</span> = 0</span>. That is standard form, and it has only plus signs. If there is a minus in front of a number, it belongs to the number.</p>
+<div id="a-ablesen"></div>
+</article>
+<article class="seite" id="heft-formel">
+<h2>How to use the formula: <span class="nowrap">2x² − 4x = 30</span></h2>
+<div class="rahmen"><svg id="h2" role="img" aria-label="At the top it says ax² + bx + c = 0. Below it says 2x² − 4x − 30 = 0. So a = 2, b = −4 and c = −30."></svg></div>
+<div class="merke satz"><p>x₁,₂ = <span class="bruch"><i>−<span class="t3">b</span> ± √<span class="ol"><span class="t3">b</span>² − 4<span class="t1">a</span><span class="t4">c</span></span></i><i>2<span class="t1">a</span></i></span></p></div>
+<div class="tafel" id="heft-2"></div>
+
+</article>
+<article class="seite" id="loesen-1" data-aufgabe>
+<h2>Solve <span class="nowrap">x² − 3x − 10 = 0</span>.</h2>
+<div class="rahmen"><svg id="l2" role="img" aria-label="The equation x² − 3x − 10 = 0. We want x."></svg></div>
+<p>Here <span class="nowrap">a = 1</span>, <span class="nowrap">b = −3</span> and <span class="nowrap">c = −10</span>. Work along on paper:</p>
+<p class="kern gleichung">x₁,₂ = <span class="bruch"><i>−<span class="t3">b</span> ± √<span class="ol"><span class="t3">b</span>² − 4<span class="t1">a</span><span class="t4">c</span></span></i><i>2<span class="t1">a</span></i></span></p>
+<div id="a-loesen"></div>
+</article>
+<article class="seite" id="loesen-2" data-aufgabe>
+<h2>Solve <span class="nowrap">2x² + 2x = 24</span>.</h2>
+<div class="rahmen"><svg id="l3" role="img" aria-label="The equation 2x² + 2x = 24. We want x."></svg></div>
+<p>This time there is a 2 in front of x², and the right side is not 0 yet. Use the formula:</p>
+<p class="kern gleichung">x₁,₂ = <span class="bruch"><i>−<span class="t3">b</span> ± √<span class="ol"><span class="t3">b</span>² − 4<span class="t1">a</span><span class="t4">c</span></span></i><i>2<span class="t1">a</span></i></span></p>
+<div id="a-loesen2"></div>
+</article>
+</section>
+
+<section data-titel="Two, one, none" hidden>
+<article class="seite" id="treffer-1" data-aufgabe>
+<h2>When does the equation have only one solution?</h2>
+<div class="rahmen"><svg id="p1" role="img" aria-label="A parabola and the x-axis. With the slider you move the parabola up and down."></svg></div>
+<p>The parabola shows <span class="nowrap">y = x² − 4x + <span class="t4">c</span></span>. Where it meets the x-axis, y = 0. So the x-value of each such point is a solution of <span class="nowrap">x² − 4x + <span class="t4">c</span> = 0</span>. On the x-axis each mark is 1, on the y-axis 5.</p>
+<p class="kern">Move the c slider until the parabola meets the x-axis exactly once. Then let go.</p>
+<label class="regler"><span class="neben">Slider c</span><input type="range" id="schub" min="-5" max="8" step="1" value="0"></label>
+<p class="meldung" id="schub-text" role="status"></p>
+<div class="merke" id="treffer-merke" hidden><p>D = b² − 4ac</p><p>D greater than 0: two solutions</p><p>D equal to 0: one solution</p><p>D less than 0: no real solution</p></div>
+
+</article>
+<article class="seite" id="anzahl-1" data-aufgabe>
+<h2>How many solutions does each equation have?</h2>
+<div class="rahmen"><svg id="n3" role="img" aria-label="Three equations: x² − 6x + 9 = 0, x² + 2x + 5 = 0 and x² − 2x − 8 = 0. We want to know how many solutions there are."></svg></div>
+<p>You don’t have to solve the equations. The number under the square root is enough. It is called the discriminant, or D for short: <span class="nowrap">D = b² − 4ac</span>. If D is greater than 0, there are two solutions. If D = 0, there is one. If D is less than 0, there is no real solution, because no number on the number line works.</p>
+<div id="a-anzahl"></div>
+</article>
+</section>
+
+<section data-titel="No formula needed" hidden>
+<article class="seite" id="aus-1" data-aufgabe>
+<h2><span class="nowrap">x² + 5x = 0</span> has a shortcut.</h2>
+<div class="rahmen"><svg id="m1" role="img" aria-label="x times the quantity x + 5 equals 0. We want x."></svg></div>
+<p>There is no number without x on the left. Write both terms as products:</p>
+<p class="kern gleichung">x · x + 5 · x = 0</p>
+<p>Both terms have an x in them. This common x goes in front of parentheses. That is called <strong>factoring out</strong> x:</p>
+<p class="kern gleichung">x · (x + 5) = 0</p>
+<p>A product is 0 only if one of the numbers is 0. This is called the zero product property. Here the numbers are x and (x + 5).</p>
+<div id="a-aus"></div>
+</article>
+</section>
+
+<section data-titel="Real life" hidden>
+<article class="seite" id="ball-1" data-aufgabe>
+<h2>When does the ball land?</h2>
+<div class="rahmen"><svg id="b1" role="img" aria-label="A child throws a ball up into the air. The hand is 2 meters high. The ball flies in an arc and lands on the ground. We want the time t until it lands."></svg></div>
+<p>You throw a ball up at an angle. When you let go, your hand is 2 m above the ground. t is the time in seconds after you let go. This is about how high the ball is then:</p>
+<p class="kern">Height in meters: <span class="nowrap">2 + 9t − 5t²</span></p>
+<p>2 m is the height at the start. 9t comes from the upward throw. Gravity takes 5t² away again. The air slows the ball a little, but we leave that out.</p>
+<div id="a-wurf"></div>
+</article>
+<article class="seite" id="ball-2" data-aufgabe>
+<h2>How long is the ball in the air?</h2>
+<div class="rahmen"><svg id="b2" role="img" aria-label="The ball flies in an arc from the hand, 2 meters high, down to the ground. We want the time in the air in seconds."></svg></div>
+<p><span class="nowrap">2 + 9t − 5t²</span> is the height of the ball in meters, and t is the time in seconds after you let go. On the ground the height is 0: <span class="nowrap">2 + 9t − 5t² = 0</span>. In standard form: <span class="nowrap">−5t² + 9t + 2 = 0</span>. With a minus sign up front it is easy to make mistakes. So we multiply both sides by (−1). That flips every sign:</p>
+<p class="kern gleichung">5t² − 9t − 2 = 0</p>
+<p class="kern gleichung">t₁,₂ = <span class="bruch"><i>−<span class="t3">b</span> ± √<span class="ol"><span class="t3">b</span>² − 4<span class="t1">a</span><span class="t4">c</span></span></i><i>2<span class="t1">a</span></i></span></p>
+<div id="a-zeit"></div>
+</article>
+<article class="seite abzweigung" id="papier">
+<h2>How do you want to practice?</h2>
+<p class="kern">You have learned all the new steps. Now it’s time to practice.</p>
+<div class="rahmen"><div class="wege-wahl">
+<button type="button" id="weg-schirm"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><rect class="papier" x="8" y="12" width="104" height="70" rx="8"/><path class="strich" d="M22 52V26L56 52Z"/><rect class="feld" x="66" y="28" width="34" height="14" rx="3"/><path class="haken" d="M70 60l8 8 16-17"/><path class="strich" d="M44 92H76"/></svg><b>On screen</b><span>Continue here</span></button>
+<button type="button" id="weg-papier" aria-expanded="false" aria-controls="papier-da"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path class="papier" d="M26 6H94V94H26Z"/><path class="kaestchen" d="M36 58H84M36 68H84M36 78H84M36 48V88M46 48V88M56 48V88M66 48V88M76 48V88M36 48H84V88H36Z"/><path class="strich" d="M36 38V16L66 38Z"/><path class="stift" d="M64 74L98 40L106 48L72 82L61 85Z"/></svg><b>On paper</b><span>Worksheet, 2&nbsp;pages</span></button>
+</div></div>
+<div id="papier-da" role="status" hidden>
+<p><a class="knopf" href="quadratic-formula-worksheet.pdf" target="_blank" rel="noopener">Open the worksheet (PDF)</a></p>
+<p>No printer? Leave the sheet open and work in your notebook.</p>
+<p>To come back, scan the QR code at the bottom of page 2 or <a href="#ueben" id="papier-weiter">practice here</a>.</p>
+</div>
+<p class="neben">Both ways practice the same thing. You can switch at any time.</p>
+</article>
+</section>
+
+<section data-titel="Practice" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Now it’s your turn.</h2>
+<p id="ueb-ziel">Goal: each type once without help <span id="ueb-kreise" aria-hidden="true"></span></p>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">A type is done when you solve it without “Help me”.</p>
+<ul id="ueb-sorten" aria-label="Types of problems"></ul>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">New problem</button></div>
+<p class="neben">For reference: <span class="nowrap"><span class="t1">a</span>x² + <span class="t3">b</span>x + <span class="t4">c</span> = 0</span>, <span class="nowrap">x₁,₂ = <span class="bruch"><i>−<span class="t3">b</span> ± √<span class="ol"><span class="t3">b</span>² − 4<span class="t1">a</span><span class="t4">c</span></span></i><i>2<span class="t1">a</span></i></span></span></p>
+</article>
+<!-- noch --><!-- /noch -->
+</section>
+
+<section data-titel="Catch him!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Find the professor’s mistake.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="The equation x² − 5x − 14 = 0. We want the first wrong line."></svg></div>
+<p>The professor is looking for all solutions of <span class="nowrap"><strong>x² − 5x − 14 = 0</strong></span>. He uses the quadratic formula.</p>
+<p class="kern gleichung">x₁,₂ = <span class="bruch"><i>−<span class="t3">b</span> ± √<span class="ol"><span class="t3">b</span>² − 4<span class="t1">a</span><span class="t4">c</span></span></i><i>2<span class="t1">a</span></i></span></p>
+<p class="kern">Tap the first wrong line in his work.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>Solve <span class="nowrap">x² − 5x − 14 = 0</span> correctly.</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="The equation x² − 5x − 14 = 0. We want x."></svg></div>
+<p>The professor made a mistake with this equation. Now you solve it correctly from the start.</p>
+<p class="kern gleichung">x₁,₂ = <span class="bruch"><i>−<span class="t3">b</span> ± √<span class="ol"><span class="t3">b</span>² − 4<span class="t1">a</span><span class="t4">c</span></span></i><i>2<span class="t1">a</span></i></span></p>
+<div id="a-erwisch"></div>
+</article>
+<article class="seite" id="bahn-2" data-aufgabe>
+<h2>The new bowling lane</h2>
+<div class="rahmen"><svg id="z1" role="img" aria-label="A bowling lane marked on the schoolyard. It is x wide and x + 6 long. Next to it is a bucket with paint for 27 square meters. We want the width."></svg></div>
+<p>The professor bought new paint. It is enough for exactly 27 m², and he wants to use all of it. This lane is also supposed to be 6 m longer than it is wide. x is the width in meters. This time he asks you first. Set up an equation and solve it.</p>
+<div id="a-bahn2"></div>
+</article>
+<article class="seite" id="ende">
+<h2>Done. There was enough paint.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p>The new lane is 3 m wide and 9 m long: <span class="nowrap">3 · 9 = 27</span> m². The first paint was enough for only 16 m². With that, the right lane would have been 2 m wide and 8 m long: <span class="nowrap">2 · 8 = 16</span> m².</p>
+<p class="kern">If an equation has both x² and x, write it with “= 0” and use the quadratic formula. If there is no number without x, you can factor out x.</p>
+<div class="merke satz"><p><span class="t1">a</span>x² + <span class="t3">b</span>x + <span class="t4">c</span> = 0</p><p>x₁,₂ = <span class="bruch"><i>−<span class="t3">b</span> ± √<span class="ol"><span class="t3">b</span>² − 4<span class="t1">a</span><span class="t4">c</span></span></i><i>2<span class="t1">a</span></i></span></p></div>
+<div class="merke"><p>1. Find a, b and c, including their signs.</p><p>2. First work out D = b² − 4ac, the number under the square root.</p><p>3. Do both solutions make sense for the question? A length is never negative.</p></div>
+<p>When you factor out x, as in <span class="nowrap">x² + 5x = 0</span>, one solution is always 0. If there is no x term, as in <a href="../solving-x-squared-equations/"><span class="nowrap">x² = 25</span></a>, the square root is all you need.</p>
+<p><strong>In two days:</strong> Come back and solve three problems from this lesson. Then you’ll see what you remember.</p>
+<p class="neben"><a href="../">More lessons</a></p>
+</article>
+</section>
+
+<details class="haeufig"><summary>Common questions</summary>
+<h3>What is the quadratic formula?</h3>
+<p>For ax² + bx + c = 0 the solutions are x = (−b ± √(b² − 4ac)) / (2a). Write the equation with 0 on one side first, then read off a, b and c. <a href="#formel-1">See it step by step</a></p>
+<h3>How do you use the quadratic formula?</h3>
+<p>Take x² − 7x + 12 = 0, so a = 1, b = −7 and c = 12. The number under the square root is 49 − 48 = 1. Then x = (7 ± 1) ÷ 2, which gives 4 and 3. <a href="#heft-formel">See it step by step</a></p>
+<h3>How do you solve by completing the square?</h3>
+<p>For x² + 8x = 20, take half of 8, which is 4, and add 4² = 16 to both sides: (x + 4)² = 36. So x + 4 = ±6, and x is 2 or −10. <a href="#ecke-1">See it step by step</a></p>
+<h3>What does the discriminant tell you?</h3>
+<p>The discriminant D = b² − 4ac is the number under the square root. If D is positive there are two real solutions, if D is 0 there is one, and if D is negative there are no real solutions. <a href="#treffer-1">See it step by step</a></p>
+<h3>Do you always need the quadratic formula?</h3>
+<p>No. If there is no number without x, factor out x: x² − 9x = 0 becomes x(x − 9) = 0, so x = 0 or x = 9. If there is no x term, just take the square root. <a href="#aus-1">See it step by step</a></p>
+<h3>Is the pq formula the same as the quadratic formula?</h3>
+<p>Yes, it gives the same solutions. The pq formula, common in Germany, is for x² + px + q = 0: x = −p/2 ± √((p/2)² − q). Put a = 1, b = p and c = q into the quadratic formula and you get it. <a href="#formel-1">See it step by step</a></p>
+</details>
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Back</button></p>
+<details class="lehrkraft" id="lehrkraefte"><summary>For teachers and parents</summary>
+<p><strong>Goal:</strong> Solve quadratic equations by completing the square, with the quadratic formula and by factoring out x, and use the discriminant to tell whether there are two, one or no real solutions. Supports US Common Core HSA.REI.B.4 and UK GCSE. About 40 minutes.</p>
+<div class="lk-code"><img src="quadratic-formula-qr.svg" width="180" height="180" loading="lazy" alt="QR code for this lesson">
+<div><p><strong>QR code for your class</strong><br><a href="quadratic-formula-qr.png" download>PNG</a> <a href="quadratic-formula-qr.svg" download>SVG</a></p>
+<p><span class="lk-adresse">https://mathe.herrseibert.de/en/quadratic-formula/</span><br><button type="button" id="lk-kopieren" data-adresse="https://mathe.herrseibert.de/en/quadratic-formula/">Copy the address</button></p></div></div>
+<p><strong>Free printable worksheet (PDF)</strong><br><a href="quadratic-formula-worksheet.pdf" target="_blank" rel="noopener">The Quadratic Formula worksheet</a> <a href="quadratic-formula-answers.pdf" target="_blank" rel="noopener">Answer key with all steps</a></p>
+<p>The sheets are A4. For US Letter paper, choose “Fit to page” when you print.</p>
+<p>No ads, no accounts, no tracking. You may copy and change everything (CC BY-SA 4.0).</p>
+<p class="neben">The answer key is only linked here, but it is public. Students can find it too.</p>
+</details>
+<noscript><p>This page needs JavaScript for the drawings.</p></noscript>
+</main>
+<footer class="fuss"><p>Made by the AI Claude (Anthropic) · License <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></p><p>Found a mistake or have an idea? <a href="https://github.com/baumlaube/math">This course on GitHub</a></p><p><a href="../">All lessons</a> · <a href="../../quadratische-gleichungen/" hreflang="de" lang="de">Deutsch</a> · <a href="../../impressum.html" hreflang="de">Legal notice (German)</a> · <a href="../../datenschutz.html" hreflang="de">Privacy (German)</a></p></footer>
+<script src="../../assets/en/kurs.js?v=7843c77af9"></script>
+<script src="../../assets/en/figuren.js?v=020727cdd7"></script>
+<script src="../../assets/en/professor.js?v=8a88cfbaa4"></script>
+<script src="../../assets/bewegung.js?v=ae7d7270c7"></script>
+<script src="../../assets/en/wiederholen.js?v=5daf17f878"></script>
+<script src="../../assets/en/quadratic-formula.js?v=f66169593e"></script>
+<script src="../../assets/en/arbeitsblatt.js?v=a80a8de19b"></script>
+</body>
+</html>
