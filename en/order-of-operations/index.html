@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<!-- Built by tools/englisch.py. Do not edit. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order of Operations (PEMDAS): Rules, Examples &amp; Practice</title>
+<meta name="description" content="Why isn’t 2 + 3 × 4 equal to 20? See how the order of operations works, what PEMDAS really means and when to go left to right. Free practice and worksheet.">
+<link rel="canonical" href="https://mathe.herrseibert.de/en/order-of-operations/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Adds Up">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Order of Operations: Why isn’t 2 + 3 × 4 equal to 20?">
+<meta property="og:description" content="Why isn’t 2 + 3 × 4 equal to 20? See how the order of operations works, what PEMDAS really means and when to go left to right. Free practice and worksheet.">
+<meta property="og:url" content="https://mathe.herrseibert.de/en/order-of-operations/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/en/order-of-operations.jpg?v=409e8b6b">
+<meta property="og:image:alt" content="Why isn’t 2 + 3 × 4 equal to 20? Scene with Professor Thumb from the lesson Order of Operations.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://mathe.herrseibert.de/punkt-vor-strich/">
+<link rel="alternate" hreflang="en" href="https://mathe.herrseibert.de/en/order-of-operations/">
+<link rel="alternate" hreflang="x-default" href="https://mathe.herrseibert.de/en/order-of-operations/">
+<link rel="stylesheet" href="../../assets/lektion.css?v=15d3bd7a91">
+<link rel="stylesheet" href="../../assets/punkt-vor-strich.css?v=99ab0e54e2">
+<link rel="stylesheet" href="../../assets/arbeitsblatt.css?v=8e12bf6565">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Math Adds Up","item":"https://mathe.herrseibert.de/en/"},{"@type":"ListItem","position":2,"name":"Order of Operations","item":"https://mathe.herrseibert.de/en/order-of-operations/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Order of Operations","alternateName":["Why isn’t 2 + 3 × 4 equal to 20?","PEMDAS","BODMAS"],"description":"Why isn’t 2 + 3 × 4 equal to 20? See how the order of operations works, what PEMDAS really means and when to go left to right. Free practice and worksheet.","url":"https://mathe.herrseibert.de/en/order-of-operations/","image":"https://mathe.herrseibert.de/assets/teilen/en/order-of-operations.jpg?v=409e8b6b","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":["Lesson","Practice problems","Worksheet"],"interactivityType":"active","timeRequired":"PT45M","educationalLevel":"Grade 6","typicalAgeRange":"10-13","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.5.OA.A.1"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.6.EE.A.1"}],"about":{"@type":"Thing","name":"Order of Operations"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","translationOfWork":{"@id":"https://mathe.herrseibert.de/punkt-vor-strich/"},"isPartOf":{"@type":"WebSite","name":"Math Adds Up","url":"https://mathe.herrseibert.de/en/"}}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="You are here"><ol><li><a href="../" data-symbol="logo">Math</a></li><li><a href="./" id="pfad-lektion">Order of Operations</a></li><li aria-current="page" id="pfad-hier">The towels</li></ol></nav>
+<nav class="schritte" aria-label="Steps"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="The towels" hidden>
+<article class="seite film film3d-seite" id="leine-1" data-aufgabe>
+<h1>Order of operations: Why isn’t <span class="ganz">2 + 3 × 4</span> equal to 20?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="b-leine-1" class="nur-stab" role="img"></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="What next?" hidden><p>The professor had 2 loose clothespins and 3 packs of 4. He worked out <span class="ganz">2 + 3 × 4 = 20</span>. That is wrong.<strong>Why isn’t <span class="ganz">2 + 3 × 4</span> equal to 20?</strong>You will find out in a moment.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Replay</button><button type="button" id="film-weiter" data-symbol="arrow-right">Continue</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Watch again" title="Watch again"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Hide the professor" title="Hide the professor"></button></div></div>
+<p class="blase nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Professor Thumb needs 20 clothespins. He has 2 loose ones and 3 packs with 4 in each.</p>
+<p class="nur-stab">The professor wants to hang up 5 towels. Each one needs 4 clothespins, so he needs 20. He has 2 loose ones and 3 packs of 4. As a calculation: <span class="ganz">2 + 3 × 4</span>.</p>
+<p class="nur-stab">He works out 2 + 3 = 5 and then 5 × 4 = 20. He thinks that will do. He is wrong: in the end he runs out of clothespins.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Count them yourself.</p>
+<div class="nur-stab" id="a-leine-1"></div>
+</article>
+<article class="seite" id="zwanzig" data-aufgabe>
+<h2>When would there really be 20 clothespins?</h2>
+<p>He has 2 loose clothespins and 3 packs of 4, which makes 14. But the professor first works out 2 + 3 = 5 and then 5 × 4 = 20.</p>
+<div class="rahmen"><svg id="b-zwanzig" role="img"></svg></div>
+<div id="a-zwanzig"></div>
+</article>
+</section>
+
+<section data-titel="What comes first?" hidden>
+<article class="seite" id="punkt" data-aufgabe>
+<h2>How much money is left?</h2>
+<p>You have €20. You buy 3 slices of pizza, and each one costs €5. You have <span class="ganz">20 − 3 × 5</span> euros left. Look at the pizza and think about what comes first.</p>
+<div class="rahmen"><svg id="b-punkt" role="img"></svg></div>
+<div class="merke" id="regel-1" hidden><p>The rule:</p><p>Multiply and divide before you add and subtract.</p></div>
+<p id="regel-1b" class="neben">Multiplying and dividing are partners, and so are adding and subtracting. Neither partner outranks the other.</p>
+<div id="a-punkt"></div>
+</article>
+<article class="seite" id="klammer" data-aufgabe>
+<h2>How much fruit is in 4 bags?</h2>
+<p>Each bag holds 2 apples and 3 pears. There are 4 bags like this. As a calculation: <span class="ganz">(2 + 3) × 4</span>.</p><p>The signs <span class="ganz">( )</span> are called parentheses. They have nothing to do with clothespins. Look at the bags and think about what comes first.</p>
+<div class="rahmen"><svg id="b-klammer" role="img"></svg></div>
+<div class="merke" id="regel-2" hidden><p>Work out what is inside the parentheses first.</p></div>
+<div id="a-klammer"></div>
+</article>
+<article class="seite" id="hoch" data-aufgabe>
+<h2>How many tiles are there?</h2>
+<p>You read 3² as “3 squared” or “3 to the power of 2.” The small 2 is called the exponent, and 3² means 3 × 3. In the picture, 3² is one whole square with 3 rows and 3 columns.</p><p>Here you see 5 single tiles and 2 of these squares: <span class="ganz">5 + 2 × 3²</span>.</p>
+<div class="rahmen"><svg id="b-hoch" role="img"></svg></div>
+<div class="merke" id="regel-3" hidden><p>The order of operations:</p><ol><li>Parentheses</li><li>Exponents</li><li>Multiply and divide, from left to right</li><li>Add and subtract, from left to right</li></ol></div>
+<div id="a-hoch"></div>
+</article>
+<article class="seite" id="links" data-aufgabe>
+<h2 id="h-links">How many people stay on the bus?</h2>
+<p id="t-links"></p>
+<div class="rahmen"><svg id="b-links" role="img"></svg></div>
+<div class="merke" id="regel-4" hidden><p>Only adding and subtracting? Or only multiplying and dividing? Then work from left to right.</p></div>
+<div id="a-links"></div>
+</article>
+<article class="seite" id="heft">
+<h2>How to write it down</h2>
+<p>The problem is <span class="ganz">30 − 2 × (9 − 4) + 1</span>. Do only one step in each line. Copy down the rest. Line up the equal signs.</p>
+<div class="rahmen"><svg id="b-heft" role="img"></svg></div>
+<div class="tafel" id="heft-1"></div>
+
+</article>
+<article class="seite" id="gleich" data-aufgabe>
+<h2>Is Mia allowed to write it like this?</h2>
+<p>The problem is <span class="ganz">(2 + 3) × 4</span>. Mia writes in her notebook: <strong class="ganz">2 + 3 = 5 × 4 = 20</strong>. The answer 20 is correct.</p>
+<div class="rahmen"><svg id="b-gleich" role="img"></svg></div>
+<div id="a-gleich"></div>
+</article>
+<article class="seite" id="rechner" data-aufgabe>
+<h2>Two calculators, two answers</h2>
+<p>The same keys were pressed on both calculators: <span class="ganz">2 + 3 × 4 =</span>. The × key means times.</p>
+<div class="rahmen"><svg id="b-rechner" role="img"></svg></div>
+<div id="a-rechner"></div>
+</article>
+</section>
+
+<section data-titel="Stories" hidden>
+<article class="seite" id="kino" data-aufgabe>
+<h2>Which calculation fits which story?</h2>
+<p>A movie ticket costs €8, and popcorn costs €3. Each story buys something different. The question is always how much everything costs together.</p>
+<div class="rahmen"><svg id="b-kino" role="img"></svg></div>
+<div id="a-kino"></div>
+</article>
+<article class="seite" id="minus" data-aufgabe>
+<h2>Which story fits <span class="ganz">30 − (12 − 5)</span>?</h2>
+<p>This time it is the other way around: you have the calculation, but the story is missing.</p>
+<div class="rahmen"><svg id="b-minus" role="img"></svg></div>
+<div id="a-minus"></div>
+</article>
+<article class="seite" id="setzen" data-aufgabe>
+<h2>Where do the parentheses go?</h2>
+<p>Parentheses change what you do first. Place one pair so that you hit the target.</p>
+<div class="rahmen"><svg id="b-setzen" role="img"></svg></div>
+<div id="a-setzen"></div>
+</article>
+</section>
+
+<section data-titel="Mental math" hidden>
+<article class="seite" id="tauschen" data-aufgabe>
+<h2>What is an easy way to work out <span class="ganz">25 × 17 × 4</span>?</h2>
+<p>If there is only multiplication between the numbers, you may swap them around. The answer stays the same: 2 × 3 = 3 × 2. Look for two numbers that multiply to 10, 100 or 1,000.</p>
+<div class="rahmen"><svg id="b-tauschen" role="img"></svg></div>
+<div id="a-tauschen"></div>
+</article>
+<article class="seite" id="ueber50" data-aufgabe>
+<h2>47 + 38: Stop at 50</h2>
+<p>47 is close to 50. Go up to 50 first and then do the rest.</p>
+<div class="rahmen"><svg id="b-ueber50" role="img"></svg></div>
+<div id="a-ueber50"></div>
+</article>
+<article class="seite" id="verteilen" data-aufgabe>
+<h2>6 × 23 in your head</h2>
+<p>The rectangle is 23 squares long and 6 squares tall. That makes 6 × 23 squares in all. Split the 23 into 20 and 3, and you get two easy problems.</p>
+<div class="rahmen"><svg id="b-verteilen" role="img"></svg></div>
+<div id="a-verteilen"></div>
+</article>
+<article class="seite" id="fast100" data-aufgabe>
+<h2>What do 7 jackets cost at €98 each?</h2>
+<p>98 is almost 100. Pretend each jacket costs €100. Then take away the extra.</p>
+<div class="rahmen"><svg id="b-fast100" role="img"></svg></div>
+<div id="a-fast100"></div>
+</article>
+<article class="seite" id="reihen" data-aufgabe>
+<h2>How many chairs is <span class="ganz">6 × 17 + 4 × 17</span>?</h2>
+<p>There are 6 rows in the front and 4 rows in the back. Each row has 17 chairs. In the picture, every dot is a chair.</p>
+<div class="rahmen"><svg id="b-reihen" role="img"></svg></div>
+<div class="merke" id="regel-5" hidden><p><span class="ganz">6 × 17 + 4 × 17</span> <span class="ganz">= (6 + 4) × 17</span></p></div>
+<div id="a-reihen"></div>
+</article>
+</section>
+
+<section data-titel="Estimating" hidden>
+<article class="seite" id="saal" data-aufgabe>
+<h2>About how many seats does the hall have?</h2>
+<p>The hall has 19 rows. Each row has 31 seats. Don’t count. Estimate.</p>
+<div class="rahmen"><svg id="b-saal" role="img"></svg></div>
+<div id="a-saal"></div>
+</article>
+<article class="seite" id="komma" data-aufgabe>
+<h2 id="h-komma">About how big is the rug?</h2>
+<p>The professor needs a rug that is 6.9 m long and 4.1 m wide.</p><p>Use round numbers in your head: 6.9 is almost 7. This is called <strong>estimating</strong>. The sign ≈ means “is about.”</p>
+<div class="rahmen"><svg id="b-komma" role="img"></svg></div>
+<div id="a-komma"></div>
+</article>
+<article class="seite" id="haus" data-aufgabe>
+<h2 id="h-haus">How tall is the wall of the house?</h2>
+<p>This wall needs paint. Nobody has measured it. But you know that a door is about 2 m tall. You can use that to compare.</p>
+<div class="rahmen"><svg id="b-haus" role="img"></svg></div>
+<div id="a-haus"></div>
+</article>
+<article class="seite abzweigung" id="papier">
+<h2>How do you want to practice?</h2>
+<p class="kern">You have learned all the new steps. Now it’s time to practice.</p>
+<div class="rahmen"><div class="wege-wahl">
+<button type="button" id="weg-schirm"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><rect class="papier" x="8" y="12" width="104" height="70" rx="8"/><path class="strich" d="M22 52V26L56 52Z"/><rect class="feld" x="66" y="28" width="34" height="14" rx="3"/><path class="haken" d="M70 60l8 8 16-17"/><path class="strich" d="M44 92H76"/></svg><b>On screen</b><span>Continue here</span></button>
+<button type="button" id="weg-papier" aria-expanded="false" aria-controls="papier-da"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path class="papier" d="M26 6H94V94H26Z"/><path class="kaestchen" d="M36 58H84M36 68H84M36 78H84M36 48V88M46 48V88M56 48V88M66 48V88M76 48V88M36 48H84V88H36Z"/><path class="strich" d="M36 38V16L66 38Z"/><path class="stift" d="M64 74L98 40L106 48L72 82L61 85Z"/></svg><b>On paper</b><span>Worksheet, 2&nbsp;pages</span></button>
+</div></div>
+<div id="papier-da" role="status" hidden>
+<p><a class="knopf" href="order-of-operations-worksheet.pdf" target="_blank" rel="noopener">Open the worksheet (PDF)</a></p>
+<p>No printer? Leave the sheet open and work in your notebook.</p>
+<p>To come back, scan the QR code at the bottom of page 2 or <a href="#ueben" id="papier-weiter">practice here</a>.</p>
+</div>
+<p class="neben">Both ways practice the same thing. You can switch at any time.</p>
+</article>
+</section>
+
+<section data-titel="Practice" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Now it’s your turn.</h2>
+<p id="ueb-gegeben"></p>
+<div class="rahmen"><svg id="b-ueben" role="img"></svg></div>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">Your goal: 3 correct answers.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">New problem</button></div>
+</article>
+</section>
+
+<section data-titel="Catch him!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Find the professor’s mistake.</h2>
+<ul class="kurz"><li>At first there are 36 chairs in the basement.</li><li>Upstairs there should be 4 rows of 7 chairs.</li><li>Every row already has 2, so each row is missing 7 − 2.</li><li>The professor gets those from the basement.</li><li>Later he takes 6 chairs back.</li></ul><p><strong>How many chairs are in the basement at the end?</strong></p><p>He works out <span class="ganz">36 − 4 × (7 − 2) + 6</span>. The problem itself is written correctly.</p>
+<div class="rahmen"><svg id="b-erwisch-1" role="img"></svg></div>
+<p class="kern">Tap the first wrong line in his work.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>How many chairs are in the basement at the end?</h2>
+<ul class="kurz"><li>At first there are 36 chairs in the basement.</li><li>Upstairs there should be 4 rows of 7 chairs.</li><li>Every row already has 2, so each row is missing 7 − 2.</li><li>The professor gets those from the basement.</li><li>Later he takes 6 chairs back.</li></ul><p>For <span class="ganz">36 − 4 × (7 − 2) + 6</span>, the professor gets 10. That is wrong. Now you do it right.</p>
+<div class="rahmen"><svg id="b-erwisch-2" role="img"></svg></div>
+<div id="a-erwisch-2"></div>
+</article>
+<article class="seite" id="ende" data-aufgabe>
+<h2>How many clothespins have to be in each pack?</h2>
+<p>Back to the beach. The professor needs exactly 20 clothespins. He has 2 loose ones again and buys 3 new packs. Each pack holds the same number. This time there really should be 20.</p>
+<div class="rahmen"><svg id="b-ende" role="img"></svg></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<div id="a-ende"></div>
+<div id="schluss" hidden>
+<h3>What to remember</h3>
+<div class="merke"><ol><li>Parentheses</li><li>Exponents</li><li>Multiply and divide, from left to right</li><li>Add and subtract, from left to right</li></ol><p>Same rank: work from left to right.</p></div>
+<p>Estimate before you calculate. Then you will notice when an answer can’t be right.</p>
+<p>Keep going with negative numbers, with decimals or with <a href="../multiplying-and-dividing-fractions/">multiplying and dividing fractions</a>. The same order works with x, too: for <a href="../combining-like-terms/">combining like terms</a> and for parentheses with x.</p>
+</div>
+<p class="neben"><a href="../">More lessons</a></p>
+</article>
+</section>
+
+<details class="haeufig"><summary>Common questions</summary>
+<h3>What does PEMDAS stand for?</h3>
+<p>Parentheses, exponents, multiplication, division, addition, subtraction. It is a US memory word, and it has a catch: multiplication and division are one step, done from left to right, and so are addition and subtraction. In the UK you will hear BODMAS or BIDMAS, where B means brackets. <a href="#hoch">See it step by step</a></p>
+<h3>Do you multiply or divide first?</h3>
+<p>Neither one comes first. They have the same rank, so you work from left to right. In 36 ÷ 4 × 3, divide first because it is on the left: 9 × 3 = 27. <a href="#links">See it step by step</a></p>
+<h3>What is 6 + 4 × 5?</h3>
+<p>It is 26. Multiply first: 4 × 5 = 20. Then add: 6 + 20 = 26. If you go from left to right, you get 50, which is wrong. <a href="#punkt">See it step by step</a></p>
+<h3>Do parentheses always come first?</h3>
+<p>Yes. Work out what is inside them before anything else. 7 × (8 − 3) = 7 × 5 = 35. <a href="#klammer">See it step by step</a></p>
+<h3>How do you work out a problem with an exponent?</h3>
+<p>Do parentheses, then the exponent, then multiply and divide, then add and subtract. In 4 + 3 × 5², first 5² = 25, then 3 × 25 = 75, then 4 + 75 = 79. <a href="#hoch">See it step by step</a></p>
+<h3>Why do two calculators give different answers?</h3>
+<p>Many simple calculators do each step as soon as you type it, so 4 + 5 × 2 gives 18. A scientific calculator follows the order of operations: 4 + 10 = 14. <a href="#rechner">See it step by step</a></p>
+</details>
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Back</button></p>
+<details class="lehrkraft" id="lehrkraefte"><summary>For teachers and parents</summary>
+<p><strong>Goal:</strong> Know which operation comes first, use mental math and check answers with an estimate. Supports US Common Core 5.OA.A.1 and 6.EE.A.1, and UK Key Stage 2 and 3. About 45 minutes.</p>
+<div class="lk-code"><img src="order-of-operations-qr.svg" width="180" height="180" loading="lazy" alt="QR code for this lesson">
+<div><p><strong>QR code for your class</strong><br><a href="order-of-operations-qr.png" download>PNG</a> <a href="order-of-operations-qr.svg" download>SVG</a></p>
+<p><span class="lk-adresse">https://mathe.herrseibert.de/en/order-of-operations/</span><br><button type="button" id="lk-kopieren" data-adresse="https://mathe.herrseibert.de/en/order-of-operations/">Copy the address</button></p></div></div>
+<p><strong>Free printable worksheet (PDF)</strong><br><a href="order-of-operations-worksheet.pdf" target="_blank" rel="noopener">Order of Operations worksheet</a> <a href="order-of-operations-answers.pdf" target="_blank" rel="noopener">Answer key with all steps</a></p>
+<p>The sheets are A4. For US Letter paper, choose “Fit to page” when you print.</p>
+<p>No ads, no accounts, no tracking. You may copy and change everything (CC BY-SA 4.0).</p>
+<p class="neben">The answer key is only linked here, but it is public. Students can find it too.</p>
+</details>
+<noscript><p>This page needs JavaScript for the drawings.</p></noscript>
+</main>
+<footer class="fuss"><p>Made by the AI Claude (Anthropic) · License <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></p><p>Found a mistake or have an idea? <a href="https://github.com/baumlaube/math">This course on GitHub</a></p><p><a href="../">All lessons</a> · <a href="../../punkt-vor-strich/" hreflang="de" lang="de">Deutsch</a> · <a href="../../impressum.html" hreflang="de">Legal notice (German)</a> · <a href="../../datenschutz.html" hreflang="de">Privacy (German)</a></p></footer>
+<script src="../../assets/en/kurs.js?v=7843c77af9"></script>
+<script src="../../assets/en/figuren.js?v=020727cdd7"></script>
+<script src="../../assets/en/professor.js?v=8a88cfbaa4"></script>
+<script src="../../assets/bewegung.js?v=ae7d7270c7"></script>
+<script src="../../assets/blase.js?v=bdd54f67ce"></script>
+<script src="../../assets/en/order-of-operations.js?v=313de384a5"></script>
+<script src="../../assets/en/arbeitsblatt.js?v=a80a8de19b"></script>
+</body>
+</html>
