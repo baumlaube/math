@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<!-- Built by tools/englisch.py. Do not edit. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Functions: Graphs, Inverse Functions &amp; Practice</title>
+<meta name="description" content="Power functions with even, odd and negative exponents, asymptotes, inverse functions, roots and logarithms. Interactive practice and a free worksheet.">
+<link rel="canonical" href="https://mathe.herrseibert.de/en/power-functions-and-inverse-functions/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Adds Up">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Power Functions and Inverses: What does a function look like backward?">
+<meta property="og:description" content="Power functions with even, odd and negative exponents, asymptotes, inverse functions, roots and logarithms. Interactive practice and a free worksheet.">
+<meta property="og:url" content="https://mathe.herrseibert.de/en/power-functions-and-inverse-functions/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/en/power-functions-and-inverse-functions.jpg?v=1a8721a1">
+<meta property="og:image:alt" content="What does a function look like backward? Scene with Professor Thumb from the lesson Power Functions and Inverses.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://mathe.herrseibert.de/potenzfunktionen/">
+<link rel="alternate" hreflang="en" href="https://mathe.herrseibert.de/en/power-functions-and-inverse-functions/">
+<link rel="alternate" hreflang="x-default" href="https://mathe.herrseibert.de/en/power-functions-and-inverse-functions/">
+<link rel="stylesheet" href="../../assets/lektion.css?v=92acd6f861">
+<link rel="stylesheet" href="../../assets/potenzfunktionen.css?v=05c40d2cd2">
+<link rel="stylesheet" href="../../assets/arbeitsblatt.css?v=8e12bf6565">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Math Adds Up","item":"https://mathe.herrseibert.de/en/"},{"@type":"ListItem","position":2,"name":"Power Functions and Inverses","item":"https://mathe.herrseibert.de/en/power-functions-and-inverse-functions/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Power Functions and Inverses","alternateName":["What does a function look like backward?","Inverse functions","Graphs of power functions and logarithms"],"description":"Power functions with even, odd and negative exponents, asymptotes, inverse functions, roots and logarithms. Interactive practice and a free worksheet.","url":"https://mathe.herrseibert.de/en/power-functions-and-inverse-functions/","image":"https://mathe.herrseibert.de/assets/teilen/en/power-functions-and-inverse-functions.jpg?v=1a8721a1","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":["Lesson","Practice problems","Worksheet"],"interactivityType":"active","timeRequired":"PT50M","educationalLevel":"Algebra 2 (Grades 10-11)","typicalAgeRange":"15-17","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSF.IF.C.7"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSF.BF.B.3"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSF.BF.B.4"}],"about":{"@type":"Thing","name":"Power Functions and Inverses"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","translationOfWork":{"@id":"https://mathe.herrseibert.de/potenzfunktionen/"},"isPartOf":{"@type":"WebSite","name":"Math Adds Up","url":"https://mathe.herrseibert.de/en/"}}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="You are here"><ol><li><a href="../" data-symbol="logo">Math</a></li><li><a href="./" id="pfad-lektion">Power Functions and Inverses</a></li><li aria-current="page" id="pfad-hier">The sled</li></ol></nav>
+<nav class="schritte" aria-label="Steps"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="The sled" hidden>
+<article class="seite film film3d-seite" id="schlitten-1" data-aufgabe>
+<h1>Power functions: What does a function look like backward?</h1>
+<p class="neben">Just reviewing? <a href="#heft">Go straight to the written method</a></p>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="b-schlitten-1" class="nur-stab" role="img"></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="What next?" hidden><p>The soup is at 9&nbsp;m. He took notch 9 and slid 81&nbsp;m.<strong>Which notch does he need for 9&nbsp;m?</strong>You’ll find out in a moment.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Replay</button><button type="button" id="film-weiter" data-symbol="arrow-right">Continue</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Watch again" title="Watch again"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Hide the professor" title="Hide the professor"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Professor Thumb wants to ride his sled to his soup.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Pick a notch and let go. The sled should stop right at the soup, at 9&nbsp;m.</p>
+<label class="regler nur-stab"><span class="neben">Notch: little pull on the left, lots of pull on the right</span><input type="range" id="kerbe" min="1" max="9" step="1" value="6"></label>
+<div class="knoepfe nur-stab"><button type="button" class="haupt" id="los">Let go</button></div>
+<p class="meldung nur-stab" id="kerbe-text" role="status"></p>
+<p class="nur-stab">The professor took notch 9 and slid 81&nbsp;m, right past the soup. Try smaller notches.</p>
+<p class="neben">The film was made in Germany. In it, “<span lang="de">Kerbe</span>” means “notch”; “<span lang="de">Meter</span>” means “meters”.</p>
+</article>
+<article class="seite" id="schlitten-2" data-aufgabe>
+<h2>From meters back to the notch</h2>
+<div class="rahmen"><svg id="b-schlitten-2" role="img"></svg></div>
+<p>Forward goes like this: notch&nbsp;·&nbsp;notch&nbsp;=&nbsp;meters. Now you know the meters and want the notch. In the picture the notch is on the left, the meters on the right.</p><div id="a-schlitten-2"></div>
+<div class="merke" id="wort-umkehr" hidden><p>The function that works backward is called the inverse function.</p></div>
+</article>
+</section>
+
+<section data-titel="Power functions" hidden>
+<article class="seite" id="gerade" data-aufgabe>
+<h2>What does an even exponent do?</h2>
+<div class="rahmen"><svg id="b-gerade" role="img"></svg></div>
+<p>In a power function, x is the base and a fixed number is the exponent. You already know the parabola y&nbsp;=&nbsp;x².</p><div id="a-gerade"></div>
+<div class="merke" id="merke-gerade" hidden><p>Even exponent (2, 4, 6 …): both branches go up. The graph is symmetric about the y-axis. A function like this is called an even function.</p></div>
+</article>
+<article class="seite" id="ungerade" data-aufgabe>
+<h2>What does an odd exponent do?</h2>
+<div class="rahmen"><svg id="b-ungerade" role="img"></svg></div>
+<div id="a-ungerade"></div>
+<div class="merke" id="merke-ungerade" hidden><p>Odd exponent (3, 5, 7 …): the curve comes from the lower left and goes to the upper right. It is symmetric about the origin. A function like this is called an odd function.</p></div>
+</article>
+<article class="seite" id="hyp-1" data-aufgabe>
+<h2>And if the exponent is −1?</h2>
+<div class="rahmen"><svg id="b-hyp-1" role="img"></svg></div>
+<p><span class="m">x^{−1}</span> is the same as <span class="m">1/x</span>, that is, 1 divided by x. For example, <span class="m">2^{−1} = 1/2 = 0.5</span>. There is more in exponent rules.</p><div id="a-hyp-1"></div>
+</article>
+<article class="seite" id="asym" data-aufgabe>
+<h2>Does the curve ever touch the x-axis?</h2>
+<div class="rahmen"><svg id="b-asym" role="img"></svg></div>
+<div id="a-asym"></div>
+<div class="merke" id="merke-asym" hidden><p>A line that the curve gets closer and closer to is called an asymptote.</p><p>y = 1/x has two: the x-axis (y = 0) and the y-axis (x = 0).</p></div>
+</article>
+<article class="seite" id="hyp-2" data-aufgabe>
+<h2>What changes with exponent −2?</h2>
+<div class="rahmen"><svg id="b-hyp-2" role="img"></svg></div>
+<p><span class="m">x^{−2}</span> is the same as <span class="m">1/x^{2}</span>. So work out x² first, then 1 divided by the result.</p><div id="a-hyp-2"></div>
+<div class="merke" id="merke-minus" hidden><p>Exponent below 0: there is a gap at x = 0, and the curve has two parts.</p><p>Even exponent (−2, −4 …): both parts above the x-axis. Odd (−1, −3 …): one above, one below.</p></div>
+</article>
+<article class="seite" id="zuordnen" data-aufgabe>
+<h2>Which equation goes with the curve?</h2>
+<div class="rahmen"><svg id="b-zuordnen" role="img"></svg></div>
+<div id="a-zuordnen"></div>
+</article>
+</section>
+
+<section data-titel="Inverses" hidden>
+<article class="seite" id="tausch" data-aufgabe>
+<h2>The inverse function in a table</h2>
+<div class="rahmen"><svg id="b-tausch" role="img"></svg></div>
+<p>f is the name of the function y&nbsp;=&nbsp;x³. Each x has one y, shown in the table. The inverse function turns y back into x.</p><div id="a-tausch"></div>
+<div class="merke" id="merke-tausch" hidden><p>Inverse function: x and y swap places. (2, 8) becomes (8, 2).</p></div>
+</article>
+<article class="seite" id="spiegel" data-aufgabe>
+<h2>Where does a point jump when you swap?</h2>
+<div class="rahmen"><svg id="b-spiegel" role="img"></svg></div>
+<p>For the inverse, x and y swap.</p>
+<p class="kern" id="spiegel-auftrag">P(1, 4): Swap x and y, and tap the new point P′ in the picture.</p>
+
+<p class="meldung" id="spiegel-text" role="status"></p>
+<div class="merke" id="merke-spiegel" hidden><p>You get the graph of the inverse function by reflecting the graph across the line y = x.</p></div>
+</article>
+<article class="seite" id="wurzelkurve" data-aufgabe>
+<h2>The inverse of the parabola</h2>
+<div class="rahmen"><svg id="b-wurzelkurve" role="img"></svg></div>
+<p>The dashed line is y&nbsp;=&nbsp;x. That is the line of reflection from the last page.</p><div id="a-wurzelkurve"></div>
+</article>
+<article class="seite" id="eindeutig" data-aufgabe>
+<h2>Does every function have an inverse function?</h2>
+<div class="rahmen"><svg id="b-eindeutig" role="img"></svg></div>
+<p>A function gives exactly one y for each x. The inverse function has to follow that rule too.</p><div id="a-eindeutig"></div>
+<div class="merke" id="merke-eindeutig" hidden><p>A function has an inverse function if each y-value shows up only once.</p><p>With even exponents, you only use the x-values from 0 up (x ≥ 0).</p></div>
+</article>
+<article class="seite" id="dw" data-aufgabe>
+<h2>What can go in, what comes out?</h2>
+<div class="rahmen"><svg id="b-dw" role="img"></svg></div>
+<p><strong>Domain:</strong> all the numbers you may put in for x.<br><strong>Range:</strong> all the numbers that come out for y.</p><div id="a-dw"></div>
+<div class="merke" id="merke-dw" hidden><p>For the inverse, domain and range swap places.</p></div>
+</article>
+<article class="seite" id="heft">
+<h2>How to write it down: finding the inverse function</h2>
+<div class="rahmen"><svg id="b-heft" role="img"></svg></div>
+<p>f⁻¹ is the name of the inverse function; here −1 is not an exponent. In f, x can be any number, because cube roots of negative numbers exist too.</p>
+<div class="tafel" id="heft-um"></div>
+</article>
+<article class="seite" id="rechnen" data-aufgabe>
+<h2>Your turn: Find the inverse function.</h2>
+<div class="rahmen"><svg id="b-rechnen" role="img"></svg></div>
+<p>The top of the picture shows what f does to x, step by step. The circles in the middle hold the results in between.</p><div id="a-rechnen"></div>
+</article>
+</section>
+
+<section data-titel="Logarithm" hidden>
+<article class="seite" id="log-1" data-aufgabe>
+<h2>What does 2 to the power of x look like backward?</h2>
+<div class="rahmen"><svg id="b-log-1" role="img"></svg></div>
+<p>In y&nbsp;=&nbsp;<span class="m">2^{x}</span>, x is the exponent. That is called an exponential function. You find its inverse the same way: swap x and y. The dashed line y&nbsp;=&nbsp;x is the line of reflection again.</p><div id="a-log-1"></div>
+<div class="merke" id="merke-log" hidden><p>The inverse function of y = 2<sup>x</sup> is y = log<sub>2</sub>(x).</p></div>
+<p class="neben">There is more about log in logarithms.</p>
+</article>
+<article class="seite" id="log-2" data-aufgabe>
+<h2>What is special about this curve?</h2>
+<div class="rahmen"><svg id="b-log-2" role="img"></svg></div>
+<p><span class="m">log_{2}(x)</span> is the inverse of <span class="m">2^{x}</span>.</p><div id="a-log-2"></div>
+<div class="merke" id="merke-log2" hidden><p>y = log<sub>a</sub>(x): x-intercept (zero) at x = 1, asymptote x = 0, and you may only put in x > 0.</p><p><span class="klein">a is a number above 0, but not 1.</span></p></div>
+</article>
+</section>
+
+<section data-titel="Shifting and stretching" hidden>
+<article class="seite" id="schieb" data-aufgabe>
+<h2>Move the purple curve onto the gray one.</h2>
+<div class="rahmen"><svg id="b-schieb" role="img"></svg></div>
+<p class="gleichung" id="schieb-gl"></p>
+<p class="kern">Use the buttons to move the purple curve onto the gray dashed curve. Watch the equation as you do it.</p>
+<div class="knoepfe" id="schieb-tasten"><button type="button" data-zug="-1,0" data-symbol="arrow-left">left</button><button type="button" data-zug="1,0" data-symbol="arrow-right">right</button><button type="button" data-zug="0,1">↑ up</button><button type="button" data-zug="0,-1">↓ down</button></div>
+
+<p class="meldung" id="schieb-text" role="status"></p>
+<div class="merke" id="merke-schieb" hidden><p>(x − 3): 3 to the right. (x + 3): 3 to the left.</p><p>+&nbsp;2 at the end: 2 up. −&nbsp;2: 2 down.</p></div>
+</article>
+<article class="seite" id="ablesen" data-aufgabe>
+<h2>What is the equation of the shifted curve?</h2>
+<div class="rahmen"><svg id="b-ablesen" role="img"></svg></div>
+<div id="a-ablesen"></div>
+</article>
+<article class="seite" id="strecken" data-aufgabe>
+<h2>A number in front of the power</h2>
+<div class="rahmen"><svg id="b-strecken" role="img"></svg></div>
+<div id="a-strecken"></div>
+<div class="merke" id="merke-strecken" hidden><p>y = a · xⁿ: Plug in a point to get a.</p><p>If a is negative, the curve flips to the other side of the x-axis.</p></div>
+</article>
+<article class="seite abzweigung" id="papier">
+<h2>How do you want to practice?</h2>
+<p class="kern">You have learned all the new steps. Now it’s time to practice.</p>
+<div class="rahmen"><div class="wege-wahl">
+<button type="button" id="weg-schirm"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><rect class="papier" x="8" y="12" width="104" height="70" rx="8"/><path class="strich" d="M22 52V26L56 52Z"/><rect class="feld" x="66" y="28" width="34" height="14" rx="3"/><path class="haken" d="M70 60l8 8 16-17"/><path class="strich" d="M44 92H76"/></svg><b>On screen</b><span>Continue here</span></button>
+<button type="button" id="weg-papier" aria-expanded="false" aria-controls="papier-da"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path class="papier" d="M26 6H94V94H26Z"/><path class="kaestchen" d="M36 58H84M36 68H84M36 78H84M36 48V88M46 48V88M56 48V88M66 48V88M76 48V88M36 48H84V88H36Z"/><path class="strich" d="M36 38V16L66 38Z"/><path class="stift" d="M64 74L98 40L106 48L72 82L61 85Z"/></svg><b>On paper</b><span>Worksheet, 2&nbsp;pages</span></button>
+</div></div>
+<div id="papier-da" role="status" hidden>
+<p><a class="knopf" href="power-functions-and-inverse-functions-worksheet.pdf" target="_blank" rel="noopener">Open the worksheet (PDF)</a></p>
+<p>No printer? Leave the sheet open and work in your notebook.</p>
+<p>To come back, scan the QR code at the bottom of page 2 or <a href="#ueben" id="papier-weiter">practice here</a>.</p>
+</div>
+<p class="neben">Both ways practice the same thing. You can switch at any time.</p>
+</article>
+</section>
+
+<section data-titel="Applications" hidden>
+<article class="seite" id="wind" data-aufgabe>
+<h2>How much power does the wind turbine produce?</h2>
+<div class="rahmen"><svg id="b-wind" role="img"></svg></div>
+<p>The faster the wind blows, the more power P a wind turbine produces. For this turbine, up to about 12&nbsp;m/s: P&nbsp;=&nbsp;0.4&nbsp;·&nbsp;v³. v is the wind speed in m/s, P is the power in kilowatts (kW).</p><div id="a-wind"></div>
+</article>
+<article class="seite" id="video" data-aufgabe>
+<h2>When will the video have 6,400 views?</h2>
+<div class="rahmen"><svg id="b-video" role="img"></svg></div>
+<p>At 12 noon a video has 100 views. In the first few hours they double every hour: y&nbsp;=&nbsp;100&nbsp;·&nbsp;<span class="m">2^{x}</span>. x is the number of hours since noon, y the number of views.</p><div id="a-video"></div>
+</article>
+</section>
+
+<section data-titel="Practice" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Now it’s your turn.</h2>
+<div class="rahmen"><svg id="u1" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">Your goal: 3 correct answers.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">New problem</button></div>
+</article>
+</section>
+
+<section data-titel="Catch him!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Find the professor’s mistake.</h2>
+<div class="rahmen"><svg id="b-erwisch-1" role="img"></svg></div>
+<p>The professor found the inverse function of f. In f, x can be any number.</p>
+<p class="kern">Tap the first wrong line in his work.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+<div id="a-erwisch" hidden></div>
+</article>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Which notch gets him to the soup at 18&nbsp;m?</h2>
+<div class="rahmen szene"><svg id="b-ende" role="img"></svg></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p>The sled and the professor together are now twice as heavy. So he slides only half as far as before.</p>
+<div id="a-ende"></div>
+<div id="schluss" hidden><p class="kern" id="ende-ruf" hidden>Done. The soup is still hot.</p>
+<div class="merke"><p>Inverse function: swap x and y. The graph is reflected across the line y = x.</p><p>to the nth power ↔ nth root</p><p>a<sup>x</sup> ↔ log<sub>a</sub>(x)</p></div></div>
+<p class="neben"><a href="../">More lessons</a></p>
+</article>
+</section>
+
+<details class="haeufig"><summary>Common questions</summary>
+<h3>What is a power function?</h3>
+<p>A function like y = x³ or y = 2x⁵: x is the base and the exponent is a fixed number. <a href="#gerade">See it step by step</a></p>
+<h3>What is the difference between even and odd power functions?</h3>
+<p>With an even exponent both ends go the same way: (−3)⁴ = 81 = 3⁴. With an odd exponent they go opposite ways: (−3)³ = −27. <a href="#ungerade">See it step by step</a></p>
+<h3>What is an asymptote?</h3>
+<p>A line that a graph gets closer and closer to. For y = 1/x the x-axis is one: at x = 200, y is only 0.005. <a href="#asym">See it step by step</a></p>
+<h3>How do you find the inverse of a function?</h3>
+<p>Swap x and y, then solve for y. From y = 4x − 8 you get x = 4y − 8, so y = (x + 8) ÷ 4. <a href="#heft">See it step by step</a></p>
+<h3>Does every function have an inverse function?</h3>
+<p>No. For y = x² both 5 and −5 give 25, so the way back is not clear. You have to limit x, for example to x ≥ 0. <a href="#eindeutig">See it step by step</a></p>
+<h3>What is the inverse of an exponential function?</h3>
+<p>A logarithm. Since 3⁴ = 81, log₃(81) = 4. <a href="#log-2">See it step by step</a></p>
+</details>
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Back</button></p>
+<details class="lehrkraft" id="lehrkraefte"><summary>For teachers and parents</summary>
+<p><strong>Goal:</strong> Graph power functions with even, odd and negative exponents, describe symmetry and asymptotes, find inverse functions including roots and logarithms, and shift and stretch graphs. Supports US Common Core HSF.IF.C.7, HSF.BF.B.3 and HSF.BF.B.4. About 50 minutes.</p>
+<div class="lk-code"><img src="power-functions-and-inverse-functions-qr.svg" width="180" height="180" loading="lazy" alt="QR code for this lesson">
+<div><p><strong>QR code for your class</strong><br><a href="power-functions-and-inverse-functions-qr.png" download>PNG</a> <a href="power-functions-and-inverse-functions-qr.svg" download>SVG</a></p>
+<p><span class="lk-adresse">https://mathe.herrseibert.de/en/power-functions-and-inverse-functions/</span><br><button type="button" id="lk-kopieren" data-adresse="https://mathe.herrseibert.de/en/power-functions-and-inverse-functions/">Copy the address</button></p></div></div>
+<p><strong>Free printable worksheet (PDF)</strong><br><a href="power-functions-and-inverse-functions-worksheet.pdf" target="_blank" rel="noopener">Power Functions and Inverses worksheet</a> <a href="power-functions-and-inverse-functions-answers.pdf" target="_blank" rel="noopener">Answer key with all steps</a></p>
+<p>The sheets are A4. For US Letter paper, choose “Fit to page” when you print.</p>
+<p>No ads, no accounts, no tracking. You may copy and change everything (CC BY-SA 4.0).</p>
+<p class="neben">The answer key is only linked here, but it is public. Students can find it too.</p>
+</details>
+<noscript><p>This page needs JavaScript for the drawings.</p></noscript>
+</main>
+<footer class="fuss"><p>Made by the AI Claude (Anthropic) · License <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></p><p>Found a mistake or have an idea? <a href="https://github.com/baumlaube/math">This course on GitHub</a></p><p><a href="../">All lessons</a> · <a href="../../potenzfunktionen/" hreflang="de" lang="de">Deutsch</a> · <a href="../../impressum.html" hreflang="de">Legal notice (German)</a> · <a href="../../datenschutz.html" hreflang="de">Privacy (German)</a></p></footer>
+<script src="../../assets/en/kurs.js?v=7843c77af9"></script>
+<script src="../../assets/en/figuren.js?v=020727cdd7"></script>
+<script src="../../assets/en/professor.js?v=cfd6437450"></script>
+<script src="../../assets/bewegung.js?v=8cb899ac3a"></script>
+<script src="../../assets/en/power-functions-and-inverse-functions.js?v=37e36fb532"></script>
+<script src="../../assets/en/arbeitsblatt.js?v=a80a8de19b"></script>
+</body>
+</html>

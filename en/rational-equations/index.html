@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<!-- Built by tools/englisch.py. Do not edit. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solving Rational Equations: Steps, LCD &amp; Practice</title>
+<meta name="description" content="Learn how to solve rational equations with x in the denominator: excluded values, the LCD and extraneous solutions. Practice and free worksheet.">
+<link rel="canonical" href="https://mathe.herrseibert.de/en/rational-equations/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Adds Up">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Rational Equations: What do you do when x is in the denominator?">
+<meta property="og:description" content="Learn how to solve rational equations with x in the denominator: excluded values, the LCD and extraneous solutions. Practice and free worksheet.">
+<meta property="og:url" content="https://mathe.herrseibert.de/en/rational-equations/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/en/rational-equations.jpg?v=f3333ddb">
+<meta property="og:image:alt" content="What do you do when x is in the denominator? Scene with Professor Thumb from the lesson Rational Equations.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://mathe.herrseibert.de/bruchgleichungen/">
+<link rel="alternate" hreflang="en" href="https://mathe.herrseibert.de/en/rational-equations/">
+<link rel="alternate" hreflang="x-default" href="https://mathe.herrseibert.de/en/rational-equations/">
+<link rel="stylesheet" href="../../assets/lektion.css?v=92acd6f861">
+<link rel="stylesheet" href="../../assets/bruchgleichungen.css?v=80c7f5e53d">
+<link rel="stylesheet" href="../../assets/wiederholen.css?v=13d32d4379">
+<link rel="stylesheet" href="../../assets/arbeitsblatt.css?v=8e12bf6565">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Math Adds Up","item":"https://mathe.herrseibert.de/en/"},{"@type":"ListItem","position":2,"name":"Rational Equations","item":"https://mathe.herrseibert.de/en/rational-equations/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Rational Equations","alternateName":["What do you do when x is in the denominator?","Equations with x in the denominator","Extraneous solutions"],"description":"Learn how to solve rational equations with x in the denominator: excluded values, the LCD and extraneous solutions. Practice and free worksheet.","url":"https://mathe.herrseibert.de/en/rational-equations/","image":"https://mathe.herrseibert.de/assets/teilen/en/rational-equations.jpg?v=f3333ddb","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":["Lesson","Practice problems","Worksheet"],"interactivityType":"active","timeRequired":"PT35M","educationalLevel":"Algebra 2 (Grades 10-11)","typicalAgeRange":"15-17","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSA.REI.A.2"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSA.CED.A.1"}],"about":{"@type":"Thing","name":"Rational Equations"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","translationOfWork":{"@id":"https://mathe.herrseibert.de/bruchgleichungen/"},"isPartOf":{"@type":"WebSite","name":"Math Adds Up","url":"https://mathe.herrseibert.de/en/"}}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="You are here"><ol><li><a href="../" data-symbol="logo">Math</a></li><li><a href="./" id="pfad-lektion">Rational Equations</a></li><li aria-current="page" id="pfad-hier">The couch</li></ol></nav>
+<nav class="schritte" aria-label="Steps"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="The couch" hidden>
+<article class="seite film film3d-seite" id="sofa-1" data-aufgabe>
+<h1>Rational equations: What do you do when x is in the denominator?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film hell" id="film-bild"></div>
+<svg id="b1" class="nur-stab" role="img"></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="What next?" hidden><p>The couch always weighs 40 kg.<strong>How many people carry it if each one has 5 kg?</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Replay</button><button type="button" id="film-weiter" data-symbol="arrow-right">Continue</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Watch again" title="Watch again"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Hide the professor" title="Hide the professor"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">The couch weighs 40 kg. The professor wants to carry only 5 kg of it.</p>
+<p class="nur-stab">The professor sent helpers away so that he would have less to carry. That was wrong: each person had more and more.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">The couch weighs 40 kg. How many people have to carry it so that each one has exactly 5 kg?</p>
+<label class="regler nur-stab"><span class="neben">People at the couch</span><input type="range" id="leute" min="0" max="5" step="1" value="1"></label>
+<p class="meldung nur-stab" id="leute-text" role="status"></p>
+<p class="neben">The film was made in Germany. In it, “<span lang="de">2 Leute, je 5 kg</span>” means “2 people, 5 kg each”.</p>
+</article>
+<article class="seite" id="null" data-aufgabe>
+<h2>And what if nobody carries it?</h2>
+<div class="rahmen"><svg id="z-null" role="img"></svg></div>
+<p>The couch weighs 40 kg. If 8 people carry it, each one has 40 ÷ 8 = 5 kg. You check that with multiplication: 5 · 8 = 40.</p><p>Now everyone leaves. There are 0 people. What about 40 ÷ 0? To check, the answer <b>times 0</b> would have to be exactly 40.</p>
+<div id="a-null"></div>
+</article>
+<!-- noch --><article class="seite noch" id="noch-1">
+<h2>You will need this in a moment.</h2>
+<p>In a moment x will be under the fraction bar. Here it is still on top, which is easier.</p>
+<p class="neben">From the lesson “Solving Proportions”</p>
+<div data-ordner="solving-proportions" data-sorte="oben" data-name="Solving Proportions"></div>
+<div class="rahmen noch-weiter"><p>You can go on without answering.</p></div>
+</article><!-- /noch -->
+</section>
+
+<section data-titel="x on the bottom" hidden>
+<article class="seite" id="unten-1" data-aufgabe>
+<h2>How do you get x out of the denominator?</h2>
+<div class="rahmen"><svg id="z-unten-1" role="img" aria-label="90 divided by x equals 10. Price divided by people is what each person pays."></svg></div>
+<p>A minibus costs €90 for everyone together. Each person pays €10. <b class="x">x</b> is the number of people. The fraction bar means “divided by”: <span class="nowrap"><span class="bruch"><i>90</i><i><span class="x">x</span></i></span></span> is the same as <span class="nowrap">90 ÷ <span class="x">x</span></span>.</p><p>An equation stays true if you do the same thing to both sides.</p>
+<div id="a-weg"></div>
+</article>
+<article class="seite" id="unten-2">
+<h2>How to write it down: x is in the denominator</h2>
+<div class="rahmen"><svg id="z-unten-2" role="img" aria-label="84 divided by x equals 12. Price divided by people is what each person pays."></svg></div>
+<p>A present costs €84. Each person chips in €12. x is the number of people. After the line <b class="um" style="margin:0">|</b> we write what you do to both sides of the equation.</p>
+<div class="tafel" id="heft-1"></div><div class="merke satz"><p><span class="nowrap"><span class="bruch"><i>a</i><i><span class="x">x</span></i></span> = b</span></p><p><span class="nowrap">a = b · <span class="x">x</span></span></p></div>
+</article>
+<article class="seite" id="unten-3" data-aufgabe>
+<h2>Your turn: the bike trip</h2>
+<div class="rahmen"><svg id="z-unten-3" role="img" aria-label="45 divided by x equals 3. Distance divided by speed is time."></svg></div>
+<p>For 40 km at 20 km/h you need 40 ÷ 20 = 2 hours. So time is <b>distance divided by speed</b>.</p><p>A bike trip is 45 km long and takes 3 hours. x is the speed in km/h.</p>
+<div id="a-rad"></div>
+</article>
+</section>
+
+<section data-titel="Numbers on the bottom" hidden>
+<article class="seite" id="nenner-1" data-aufgabe>
+<h2>Which number do both rows hit?</h2>
+<div class="rahmen"><svg id="z-nenner-1" role="img" aria-label="Number line from 0 to 14. Above, the jumps go 3 at a time, below, 4 at a time. The first two jumps of each row are shown."></svg></div>
+<p>Soon you will work with <span class="nowrap"><span class="bruch"><i><span class="x">x</span></i><i>3</i></span></span> and <span class="nowrap"><span class="bruch"><i><span class="x">x</span></i><i>4</i></span></span>. The numbers under the fraction bar are called <b>denominators</b>. To get rid of both fractions at once, you need a number that both 3 and 4 divide into.</p><p>The top row always jumps 3, the bottom row always 4. Both start at 0.</p>
+<div id="a-haupt"></div>
+</article>
+<article class="seite" id="nenner-2" data-aufgabe>
+<h2>Times 12: What does each part become?</h2>
+<div class="rahmen"><svg id="z-nenner-2" role="img" aria-label="A hiking trail, x kilometers long. One third on Saturday, one quarter on Sunday, 7 kilometers in all."></svg></div>
+<p>A hiking trail is x km long. On Saturday you walk one third of it, on Sunday one quarter. Together that is 7 km.</p><p class="kern"><span class="nowrap"><span class="bruch"><i><span class="x">x</span></i><i>3</i></span> + <span class="bruch"><i><span class="x">x</span></i><i>4</i></span> = 7</span></p><p>Now you multiply both sides of the equation by 12. <span class="nowrap"><span class="bruch"><i><span class="x">x</span></i><i>3</i></span></span> turns into 4x, because 12 ÷ 3 = 4.</p>
+<div id="a-glied"></div><div id="a-glied2" hidden></div>
+</article>
+<article class="seite" id="nenner-3">
+<h2>How to write it down: numbers in the denominator</h2>
+<div class="rahmen"><svg id="z-nenner-3" role="img" aria-label="A bike path, x kilometers long. Half on Saturday, one fifth on Sunday, 14 kilometers in all."></svg></div>
+<p>A bike path is x km long. On Saturday you ride half of it, on Sunday one fifth. Together that is 14 km.</p>
+<div class="tafel" id="heft-2"></div>
+</article>
+<article class="seite" id="nenner-4" data-aufgabe>
+<h2>Your turn: numbers in the denominator</h2>
+<div class="rahmen"><svg id="z-nenner-4" role="img" aria-label="A path along the river, x kilometers long. Half on Saturday, one third on Sunday, 15 kilometers in all."></svg></div>
+<p>The path along the river is x km long. On Saturday you walk half of it, on Sunday one third. Together that is 15 km.</p><p class="kern"><span class="nowrap"><span class="bruch"><i><span class="x">x</span></i><i>2</i></span> + <span class="bruch"><i><span class="x">x</span></i><i>3</i></span> = 15</span></p>
+<div id="a-fluss"></div>
+</article>
+</section>
+
+<section data-titel="x plus a number" hidden>
+<article class="seite" id="plus-1">
+<h2>How to write it down: a number next to the fraction</h2>
+<div class="rahmen"><svg id="z-plus-1" role="img" aria-label="12 divided by x plus 1 equals 4. Walking time plus break is the total time."></svg></div>
+<p>A hike is 12 km long. There is also a 1-hour break. Altogether it takes 4 hours. x is your walking speed in km/h.</p>
+<div class="tafel" id="heft-3"></div><p>You can also multiply by x right away. But then every term: <span class="nowrap">12 + <span class="x">x</span> = 4<span class="x">x</span></span>. You get x = 4 that way too.</p>
+</article>
+<article class="seite" id="plus-2" data-aufgabe>
+<h2>Your turn: pizza and a drink</h2>
+<div class="rahmen"><svg id="z-plus-2" role="img" aria-label="24 divided by x plus 2 equals 8. Pizza plus drink is what each person pays."></svg></div>
+<p>A giant pizza costs €24 for everyone together. Each person also gets a drink for €2. In the end each person pays €8. x is the number of people.</p>
+<div id="a-pizza"></div>
+</article>
+<article class="seite" id="klammer-1" data-aufgabe>
+<h2>3 times a sum in parentheses</h2>
+<div class="rahmen"><svg id="z-klammer-1" role="img" aria-label="3 bags. Each one holds x cookies and 2 more cookies."></svg></div>
+<p>Soon the denominator will be more than just x, for example x + 2. For that you need parentheses.</p><p>Each bag holds x cookies and 2 more cookies. So one bag holds x + 2 cookies. 3 bags hold <span class="nowrap">3 · (<span class="x">x</span> + 2)</span> cookies.</p>
+<div id="a-tuete"></div>
+</article>
+<article class="seite" id="klammer-2">
+<h2>How to write it down: x + 3 in the denominator</h2>
+<div class="rahmen"><svg id="z-klammer-2" role="img" aria-label="Recipe: 2 cups of juice, 5 cups of water. In the pitcher at the end: 6 cups of juice and x plus 3 cups of water."></svg></div>
+<p>Juice spritzer recipe: 2 cups of juice for 5 cups of water. There are already 6 cups of juice and 3 cups of water in the pitcher. You pour in x more cups of water. Then it tastes like the recipe.</p>
+<div class="tafel" id="heft-4"></div>
+</article>
+<article class="seite" id="klammer-3" data-aufgabe>
+<h2>Your turn: How much water is missing?</h2>
+<div class="rahmen"><svg id="z-klammer-3" role="img" aria-label="Recipe: 2 cups of juice, 3 cups of water. In the pitcher at the end: 8 cups of juice and x plus 2 cups of water."></svg></div>
+<p>This recipe says: 2 cups of juice for 3 cups of water. There are already 8 cups of juice and 2 cups of water in the pitcher. You pour in x more cups of water. It should taste like the recipe.</p><p class="kern"><span class="nowrap"><span class="bruch"><i>8</i><i><span class="x">x</span> + 2</i></span> = <span class="bruch"><i>2</i><i>3</i></span></span></p>
+<div id="a-krug"></div>
+</article>
+</section>
+
+<section data-titel="Not allowed" hidden>
+<article class="seite" id="verbot-1" data-aufgabe>
+<h2>One number is not allowed for x.</h2>
+<div class="rahmen"><svg id="z-verbot-1" role="img" aria-label="12 divided by x minus 3. For x equals 6 you get 4, for x equals 5 you get 6. One number for x is not allowed."></svg></div>
+<p>You know it from the couch without people: you can’t divide by 0. So the denominator must never be 0.</p><p>Here the denominator is x − 3. You can put almost any number in for x, just not one.</p>
+<div id="a-verbot"></div>
+</article>
+<article class="seite" id="verbot-2" data-aufgabe>
+<h2>Is x = 4 right?</h2>
+<div class="rahmen"><svg id="z-verbot-2" role="img" aria-label="2x divided by x minus 4 equals 8 divided by x minus 4."></svg></div>
+<p>In this equation both sides have x − 4 in the denominator. Someone solves it like this:</p><div class="tafel" id="heft-5"></div><p class="kern">Checking means: put your number in and work it out. Put 4 in for x in the first line.</p>
+<div id="a-schein"></div>
+</article>
+<article class="seite" id="def-1" data-aufgabe>
+<h2>Which values are excluded?</h2>
+<div class="rahmen"><svg id="z-def-1" role="img" aria-label="6 divided by x equals 4 divided by x minus 5. Below it a number line. Which two numbers are not allowed for x?"></svg></div>
+<p>The numbers you can’t use are called <b>excluded values</b>. In <span class="nowrap"><span class="bruch"><i>12</i><i><span class="x">x</span> − 3</i></span></span> only 3 is excluded. You write it like this:</p>
+<div class="merke satz"><p><span class="nowrap">x ≠ 3</span></p></div>
+<p>The sign <span class="mz">≠</span> means “is not equal to.” You read it as: x is not equal to 3.</p>
+<p>In the equation in the picture above, x is under a fraction bar twice. Neither of the two denominators may be 0.</p>
+<div id="a-def"></div>
+</article>
+</section>
+
+<section data-titel="With x²" hidden>
+<article class="seite" id="quadrat-1" data-aufgabe>
+<h2>Times x: What happens on the right?</h2>
+<div class="rahmen"><svg id="z-quadrat-1" role="img" aria-label="A patio with an area of 15 square meters, x meters long and x minus 2 meters wide. Above it the equation 15 divided by x equals x minus 2."></svg></div>
+<p>A patio has an area of 15 m² and is x m long. The width is 2 m less than the length, so <span class="nowrap">x − 2</span>. Area divided by length is width:</p><p class="kern"><span class="nowrap"><span class="bruch"><i>15</i><i><span class="x">x</span></i></span> = <span class="x">x</span> − 2</span></p>
+<div id="a-quadrat1"></div>
+</article>
+<article class="seite" id="quadrat-2" data-aufgabe>
+<h2>Two denominators with x: multiply by both</h2>
+<div class="rahmen"><svg id="z-quadrat-2" role="img" aria-label="4 divided by x plus 1 divided by x minus 3 equals 1. Every term is multiplied by x times x minus 3 in parentheses. What does each one become?"></svg></div>
+<p>You already know: <span class="nowrap"><span class="bruch"><i>4</i><i><span class="x">x</span></i></span> · <span class="x">x</span> = 4</span>. “Divided by x” and “times x” undo each other, so the x divides out.</p>
+<p>Here the denominators are x and x − 3. Again you need the least common denominator, and both of them have to divide into it. Just multiply them together:</p><p class="kern">LCD: <span class="nowrap"><span class="x">x</span> · (<span class="x">x</span> − 3)</span></p>
+<p>Multiply every term by <span class="nowrap"><span class="x">x</span> · (<span class="x">x</span> − 3)</span>. 0 and 3 are excluded.</p>
+<div id="a-quadrat2"></div>
+</article>
+<article class="seite" id="quadrat-3">
+<h2>How to write it down: a rational equation with x²</h2>
+<div class="rahmen"><svg id="z-quadrat-3" role="img" aria-label="The equation 3 divided by x plus 2 divided by x minus 2 equals 1. Find x."></svg></div>
+<div class="tafel" id="heft-6"></div>
+<p>Now there is an x². The <a href="../quadratic-formula/#formel-1">quadratic formula</a> helps here. For that, one side has to be 0:</p><p class="kern"><span class="nowrap">ax² + bx + c = 0</span></p><p class="kern"><span class="nowrap">x₁,₂ = <span class="bruch"><i>−b ± √<span class="ol">b² − 4ac</span></i><i>2a</i></span></span></p>
+<div class="tafel" id="heft-7"></div>
+<p>All the solutions together are called the <b>solution set</b>. They go inside the braces, separated by commas. If there are none, the braces stay empty: <span class="nowrap">{ }</span>.</p>
+<p class="neben">In quadratic equations, b² − 4ac is called the discriminant. It has nothing to do with excluded values.</p>
+</article>
+<article class="seite" id="quadrat-4" data-aufgabe>
+<h2>Your turn: a rational equation with x²</h2>
+<div class="rahmen"><svg id="z-quadrat-4" role="img" aria-label="The equation 4 divided by x plus 3 divided by x plus 3 equals 1. Find x."></svg></div>
+<p>Solve this equation on paper and type in the steps along the way:</p><p class="kern"><span class="nowrap"><span class="bruch"><i>4</i><i><span class="x">x</span></i></span> + <span class="bruch"><i>3</i><i><span class="x">x</span> + 3</i></span> = 1</span></p>
+<div id="a-quadrat4"></div>
+</article>
+<article class="seite" id="quadrat-5" data-aufgabe>
+<h2>Two equal denominators</h2>
+<div class="rahmen"><svg id="z-quadrat-5" role="img" aria-label="The equation x² divided by x minus 3 equals x plus 6 divided by x minus 3. Below it a number line."></svg></div>
+<p>Solve this equation in three steps. Both denominators are the same, so the LCD is just x − 3.</p><p class="kern"><span class="nowrap"><span class="bruch"><i><span class="x">x</span>²</i><i><span class="x">x</span> − 3</i></span> = <span class="bruch"><i><span class="x">x</span> + 6</i><i><span class="x">x</span> − 3</i></span></span></p>
+<div id="a-quadrat5"></div>
+</article>
+</section>
+
+<section data-titel="Real life" hidden>
+<article class="seite" id="alltag" data-aufgabe>
+<h2>The download: Which equation fits?</h2>
+<div class="rahmen"><svg id="z-alltag" role="img" aria-label="Time bar: first 5 seconds to connect, then loading 240 megabytes. 35 seconds in all."></svg></div>
+<p>Your phone first needs 5 seconds to connect. Then it downloads a 240 MB game. After 35 seconds everything is done. MB means megabyte.</p><p>x is the speed: the number of MB your phone downloads each second.</p>
+<div id="a-laden"></div>
+</article>
+<article class="seite abzweigung" id="papier">
+<h2>How do you want to practice?</h2>
+<p class="kern">You have learned all the new steps. Now it’s time to practice.</p>
+<div class="rahmen"><div class="wege-wahl">
+<button type="button" id="weg-schirm"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><rect class="papier" x="8" y="12" width="104" height="70" rx="8"/><path class="strich" d="M22 52V26L56 52Z"/><rect class="feld" x="66" y="28" width="34" height="14" rx="3"/><path class="haken" d="M70 60l8 8 16-17"/><path class="strich" d="M44 92H76"/></svg><b>On screen</b><span>Continue here</span></button>
+<button type="button" id="weg-papier" aria-expanded="false" aria-controls="papier-da"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path class="papier" d="M26 6H94V94H26Z"/><path class="kaestchen" d="M36 58H84M36 68H84M36 78H84M36 48V88M46 48V88M56 48V88M66 48V88M76 48V88M36 48H84V88H36Z"/><path class="strich" d="M36 38V16L66 38Z"/><path class="stift" d="M64 74L98 40L106 48L72 82L61 85Z"/></svg><b>On paper</b><span>Worksheet, 2&nbsp;pages</span></button>
+</div></div>
+<div id="papier-da" role="status" hidden>
+<p><a class="knopf" href="rational-equations-worksheet.pdf" target="_blank" rel="noopener">Open the worksheet (PDF)</a></p>
+<p>No printer? Leave the sheet open and work in your notebook.</p>
+<p>To come back, scan the QR code at the bottom of page 2 or <a href="#ueben" id="papier-weiter">practice here</a>.</p>
+</div>
+<p class="neben">Both ways practice the same thing. You can switch at any time.</p>
+</article>
+</section>
+
+<section data-titel="Practice" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Now it’s your turn.</h2>
+<p id="ueb-ziel">Goal: each type once without help <span id="ueb-kreise" aria-hidden="true"></span></p>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">A type is done when you solve it without “Help me”.</p>
+<ul id="ueb-sorten" aria-label="Types of problems"></ul>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">New problem</button><button type="button" id="ueb-x2" data-symbol="shuffle">Problem with x²</button></div>
+</article>
+<!-- noch --><article class="seite noch" id="noch-2">
+<h2>A problem from earlier</h2>
+<p>Now a quick change of topic. It helps you remember. Every lesson does this, no matter how good you are.</p>
+<p class="neben">From the lesson “Adding and Subtracting Fractions”</p>
+<div data-ordner="adding-fractions" data-sorte="P" data-name="Adding and Subtracting Fractions"></div>
+<div class="rahmen noch-weiter"><p>You can go on without answering.</p></div>
+</article>
+<article class="seite noch" id="noch-3">
+<h2>Another one from earlier</h2>
+<p>Another change of topic. After this we get back to the professor.</p>
+<p class="neben">From the lesson “Equations with Variables on Both Sides”</p>
+<div data-ordner="equations-with-variables-on-both-sides" data-sorte="klammer" data-name="Equations with Variables on Both Sides"></div>
+<div class="rahmen noch-weiter"><p>You can go on without answering.</p></div>
+</article><!-- /noch -->
+</section>
+
+<section data-titel="Catch him!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Find the professor’s mistake.</h2>
+<div class="rahmen"><svg id="z-erwisch-1" role="img" aria-label="A fence, x meters long. One third was painted on Monday, one fifth on Tuesday, 16 meters in all."></svg></div>
+<p>The professor is painting his fence. On Monday he does one third, on Tuesday one fifth. Together that is 16 m. x is the length of the whole fence in meters.</p><p class="kern">Tap the first wrong line in his work.</p><ol id="zeilen"></ol><p class="meldung" id="zeilen-text" role="status"></p>
+
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>How long is the fence really?</h2>
+<div class="rahmen"><svg id="z-erwisch-2" role="img" aria-label="A fence, x meters long. One third was painted on Monday, one fifth on Tuesday, 16 meters in all."></svg></div>
+<p>On Monday the professor painted one third of the fence, on Tuesday one fifth. Together that is 16 m. x is the length of the whole fence in meters.</p><p>He says the whole fence is 2 m long. That can’t be right, because 16 m are already painted. Now you do it right.</p><p class="kern"><span class="nowrap"><span class="bruch"><i><span class="x">x</span></i><i>3</i></span> + <span class="bruch"><i><span class="x">x</span></i><i>5</i></span> = 16</span></p>
+<div id="a-zaun"></div>
+</article>
+<article class="seite" id="sofa" data-aufgabe>
+<h2>Get the professor enough helpers.</h2>
+<div class="rahmen"><svg id="z-sofa" role="img" aria-label="The couch weighs 40 kilograms. Each person also has a backpack that weighs 1 kilogram. Each person should carry 5 kilograms in all. The professor can only lift one end by himself."></svg></div>
+<p>The couch weighs 40 kg, no matter how many people carry it. Each person also has a 1 kg backpack. Each one should carry exactly 5 kg in all.</p><p>x is the number of people. The professor is one of them.</p>
+<div id="a-sofa"></div>
+</article>
+<article class="seite" id="ende">
+<h2>You did it. x is no longer in the denominator.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<ol class="weg"><li>See which number makes the denominator 0. That number is excluded.</li><li>Multiply every term by the denominator, or by the LCD if there are several. Don’t forget the number without a fraction.</li><li>Solve for x. If there is an x², move everything to one side and use the quadratic formula.</li><li>Cross out any answer that is an excluded value (an extraneous solution). Check the others in the original equation.</li></ol>
+<div class="merke satz"><p><span class="nowrap"><span class="bruch"><i>a</i><i><span class="x">x</span></i></span> = b</span></p><p><span class="nowrap">a = b · <span class="x">x</span></span></p></div>
+<p>Do you have two equal fractions and want to find a number? Then this helps too: <a href="../solving-proportions/">solving proportions</a></p>
+<p><strong>In two days:</strong> Come back and solve three problems from this lesson. Then you’ll see what you remember.</p>
+<p class="neben"><a href="../">More lessons</a></p>
+</article>
+</section>
+
+<details class="haeufig"><summary>Common questions</summary>
+<h3>How do you solve a rational equation?</h3>
+<p>Find the excluded values, multiply both sides by the LCD, solve, and check. From 36/x = 4 you get 36 = 4x, so x = 9. <a href="#unten-2">See it step by step</a></p>
+<h3>What are excluded values?</h3>
+<p>Numbers that make a denominator 0. In 7/(x − 5) the value 5 is excluded, so x ≠ 5. <a href="#verbot-1">See it step by step</a></p>
+<h3>How do you use the least common denominator to solve equations with fractions?</h3>
+<p>Multiply every term by the LCD. For x/3 + x/4 = 14 the LCD is 12: 4x + 3x = 168, so x = 24. <a href="#nenner-2">See it step by step</a></p>
+<h3>What is an extraneous solution?</h3>
+<p>A number you get by solving that does not work in the original equation. In a rational equation, it makes a denominator 0, so you cross it out. <a href="#verbot-2">See it step by step</a></p>
+<h3>How do you solve a rational equation that leads to a quadratic?</h3>
+<p>Multiply every term by the LCD, move everything to one side and use the quadratic formula. Then cross out excluded values. <a href="#quadrat-3">See it step by step</a></p>
+<h3>Why can’t you divide by 0?</h3>
+<p>6 ÷ 2 = 3 works because 3 · 2 = 6. For 6 ÷ 0 you would need a number that gives 6 when multiplied by 0. There is no such number. <a href="#null">See it step by step</a></p>
+</details>
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Back</button></p>
+<details class="lehrkraft" id="lehrkraefte"><summary>For teachers and parents</summary>
+<p><strong>Goal:</strong> Solve rational equations, name the excluded values, multiply by the least common denominator and reject extraneous solutions, including cases that lead to a quadratic equation. Supports US Common Core HSA.REI.A.2 and HSA.CED.A.1. About 35 minutes.</p>
+<div class="lk-code"><img src="rational-equations-qr.svg" width="180" height="180" loading="lazy" alt="QR code for this lesson">
+<div><p><strong>QR code for your class</strong><br><a href="rational-equations-qr.png" download>PNG</a> <a href="rational-equations-qr.svg" download>SVG</a></p>
+<p><span class="lk-adresse">https://mathe.herrseibert.de/en/rational-equations/</span><br><button type="button" id="lk-kopieren" data-adresse="https://mathe.herrseibert.de/en/rational-equations/">Copy the address</button></p></div></div>
+<p><strong>Free printable worksheet (PDF)</strong><br><a href="rational-equations-worksheet.pdf" target="_blank" rel="noopener">Rational Equations worksheet</a> <a href="rational-equations-answers.pdf" target="_blank" rel="noopener">Answer key with all steps</a></p>
+<p>The sheets are A4. For US Letter paper, choose “Fit to page” when you print.</p>
+<p>No ads, no accounts, no tracking. You may copy and change everything (CC BY-SA 4.0).</p>
+<p class="neben">The answer key is only linked here, but it is public. Students can find it too.</p>
+</details>
+<noscript><p>This page needs JavaScript for the drawings.</p></noscript>
+</main>
+<footer class="fuss"><p>Made by the AI Claude (Anthropic) · License <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></p><p>Found a mistake or have an idea? <a href="https://github.com/baumlaube/math">This course on GitHub</a></p><p><a href="../">All lessons</a> · <a href="../../bruchgleichungen/" hreflang="de" lang="de">Deutsch</a> · <a href="../../impressum.html" hreflang="de">Legal notice (German)</a> · <a href="../../datenschutz.html" hreflang="de">Privacy (German)</a></p></footer>
+<script src="../../assets/en/kurs.js?v=7843c77af9"></script>
+<script src="../../assets/en/figuren.js?v=020727cdd7"></script>
+<script src="../../assets/en/professor.js?v=cfd6437450"></script>
+<script src="../../assets/bewegung.js?v=8cb899ac3a"></script>
+<script src="../../assets/en/wiederholen.js?v=5daf17f878"></script>
+<script src="../../assets/en/rational-equations.js?v=2bdbc61bfd"></script>
+<script src="../../assets/en/arbeitsblatt.js?v=a80a8de19b"></script>
+</body>
+</html>
