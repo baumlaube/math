@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<!-- Built by tools/englisch.py. Do not edit. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probability Tree Diagrams: Compound Probability Practice</title>
+<meta name="description" content="Probability tree diagrams step by step: multiply along the branches, add the branches, with and without replacement. Practice and free worksheet.">
+<link rel="canonical" href="https://mathe.herrseibert.de/en/probability-tree-diagrams/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Adds Up">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Probability Tree Diagrams: How often do the two socks match?">
+<meta property="og:description" content="Probability tree diagrams step by step: multiply along the branches, add the branches, with and without replacement. Practice and free worksheet.">
+<meta property="og:url" content="https://mathe.herrseibert.de/en/probability-tree-diagrams/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/en/probability-tree-diagrams.jpg?v=42e56fe9">
+<meta property="og:image:alt" content="How often do the two socks match? Scene with Professor Thumb from the lesson Probability Tree Diagrams.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://mathe.herrseibert.de/mehrmals-ziehen/">
+<link rel="alternate" hreflang="en" href="https://mathe.herrseibert.de/en/probability-tree-diagrams/">
+<link rel="alternate" hreflang="x-default" href="https://mathe.herrseibert.de/en/probability-tree-diagrams/">
+<link rel="stylesheet" href="../../assets/lektion.css?v=92acd6f861">
+<link rel="stylesheet" href="../../assets/mehrmals-ziehen.css?v=70ca9a4a15">
+<link rel="stylesheet" href="../../assets/arbeitsblatt.css?v=8e12bf6565">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Math Adds Up","item":"https://mathe.herrseibert.de/en/"},{"@type":"ListItem","position":2,"name":"Probability Tree Diagrams","item":"https://mathe.herrseibert.de/en/probability-tree-diagrams/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Probability Tree Diagrams","alternateName":["How often do the two socks match?","Compound probability","With and without replacement"],"description":"Probability tree diagrams step by step: multiply along the branches, add the branches, with and without replacement. Practice and free worksheet.","url":"https://mathe.herrseibert.de/en/probability-tree-diagrams/","image":"https://mathe.herrseibert.de/assets/teilen/en/probability-tree-diagrams.jpg?v=42e56fe9","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":["Lesson","Practice problems","Worksheet"],"interactivityType":"active","timeRequired":"PT50M","educationalLevel":"Grades 7 and up","typicalAgeRange":"12-16","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.7.SP.C.8"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSS.CP.A.2"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSS.CP.B.8"}],"about":{"@type":"Thing","name":"Probability Tree Diagrams"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","translationOfWork":{"@id":"https://mathe.herrseibert.de/mehrmals-ziehen/"},"isPartOf":{"@type":"WebSite","name":"Math Adds Up","url":"https://mathe.herrseibert.de/en/"}}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="You are here"><ol><li><a href="../" data-symbol="logo">Math</a></li><li><a href="./" id="pfad-lektion">Probability Tree Diagrams</a></li><li aria-current="page" id="pfad-hier">The Socks</li></ol></nav>
+<nav class="schritte" aria-label="Steps"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="The Socks" hidden>
+<article class="seite film film3d-seite" id="socken-1" data-aufgabe>
+<h1>Probability tree diagrams: How often do the two socks match?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="s1" class="nur-stab" role="img" aria-label="An open drawer with 3 red and 2 green socks. Below it is room for 5 pairs that have been drawn."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="What next?" hidden><p>The professor thought: “Fifty-fifty.” That was wrong. But four mornings are too few to read off the right answer.<strong>How often are the two the same if you draw many, many times?</strong>At the end you will work it out.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Replay</button><button type="button" id="film-weiter" data-symbol="arrow-right">Continue</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Watch again" title="Watch again"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Hide the professor" title="Hide the professor"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">There are 3 red and 2 green socks in the drawer. Every morning the professor takes out two in the dark, without seeing a thing. In the evening all five are back inside. A match means two red ones or two green ones.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Draw two socks 5 times yourself, without looking.</p>
+<div class="knoepfe nur-stab"><button type="button" class="haupt" id="ziehen">Draw two socks</button></div>
+<p class="meldung nur-stab" id="ziehen-text" role="status">There are 3 red and 2 green socks in the drawer. On four mornings, the professor’s socks matched only once. How often will you get a matching pair?</p>
+<p class="neben">The film was made in Germany. In it, “<span lang="de">halb</span>” means “half”; “<span lang="de">gezogen</span>” means “drawn”; “<span lang="de">Di</span>” means “Tue”; “<span lang="de">Mi</span>” means “Wed”; “<span lang="de">Do</span>” means “Thu”; “<span lang="de">Wie oft?</span>” means “How often?”.</p>
+</article>
+</section>
+
+<section data-titel="All outcomes" hidden>
+<article class="seite" id="faelle-1" data-aufgabe>
+<h2>What can come out of two draws?</h2>
+<div class="rahmen"><svg id="f1" role="img" aria-label="A bag with one red and one blue marble. Next to it is a slip of paper as an example: first red, then blue. The question is how many different slips there are."></svg></div>
+<p>We will come back to the socks at the end. First we take a bag with 1 red and 1 blue marble, both the same size.</p>
+<p>You draw one marble without looking and <strong>put it back</strong>. Then you draw again without looking. You write both colors on a slip, the first one first.</p>
+<div id="a-f1"></div>
+</article>
+<article class="seite" id="faelle-2" data-aufgabe>
+<h2>How likely is red twice?</h2>
+<div class="rahmen"><svg id="f2" role="img" aria-label="The four possible slips: red red, red blue, blue red, blue blue."></svg></div>
+<p>There is 1 red and 1 blue marble in the bag, both the same size. You draw twice without looking and put the first marble back. These 4 slips are all equally likely.</p>
+<div id="a-f2"></div>
+</article>
+<article class="seite" id="faelle-3" data-aufgabe>
+<h2>Now there are 2 red marbles and 1 blue one in the bag.</h2>
+<div class="rahmen"><svg id="f3" role="img" aria-label="A table with 3 rows for the first draw and 3 columns for the second draw: red, red, blue for each. Each of the 9 cells shows the two colors drawn."></svg></div>
+<p>You draw without looking and put the marble back, then you draw again. The marbles are the same size. Every marble has its own row and column, the second red one too. That way all cells are equally likely.</p>
+<div id="f3-wahl" hidden><p id="f3-text" role="status"></p><div class="knoepfe"><button type="button" id="f3-knopf">Table with 10 marbles</button></div></div>
+<div id="a-f3"></div>
+</article>
+</section>
+
+<section data-titel="The tree" hidden>
+<article class="seite" id="baum-1" data-aufgabe>
+<h2>The table turns into a tree.</h2>
+<div class="rahmen"><svg id="b1" role="img" aria-label="The table with 9 cells becomes a tree diagram. First every marble has its own branch. Then branches of the same color become one branch. First draw: red two thirds, blue one third. Second draw: on the branch from red to blue there is a question mark."></svg></div>
+<p>There are 2 red marbles and 1 blue one in the bag, all the same size. You draw twice without looking and put the first marble back.</p>
+<p id="b1-text" role="status"></p>
+<div class="knoepfe"><button type="button" id="b1-weiter">Combine the red branches</button></div>
+<div id="a-b1"></div>
+</article>
+<article class="seite" id="baum-2" data-aufgabe>
+<h2>How often do you get red twice?</h2>
+<div class="rahmen"><svg id="b2" role="img" aria-label="Bars: 90 rounds. Below it a shorter bar: first marble red, question mark."></svg></div>
+<p>Again 2 red marbles and 1 blue one. One round means: draw, put it back, draw again. You play 90 rounds.</p>
+<div id="a-b2"></div>
+</article>
+<article class="seite" id="baum-3" data-aufgabe>
+<h2>Which operation is missing?</h2>
+<div class="rahmen"><svg id="b3" role="img" aria-label="A calculation: two thirds, then a question mark, then two thirds, equals four ninths."></svg></div>
+<p>There are 2 red marbles and 1 blue one in the bag, all the same size. You draw twice without looking and put the first marble back. You expect red twice in about 40 of 90 rounds.</p>
+<p>Simplify: divide the top and the bottom by 10.<br><span class="bruch"><i>40</i><i>90</i></span> = <span class="bruch"><i>4</i><i>9</i></span><br>On the branches, red has <span class="bruch"><i>2</i><i>3</i></span> both times.</p>
+<div id="a-b3"></div>
+</article>
+<article class="seite" id="baum-4">
+<h2>Along a path: multiply.</h2>
+<div class="rahmen"><svg id="b4" role="img" aria-label="Tree diagram. The path red, red is highlighted: two thirds, then two thirds. At the end it says four ninths."></svg></div>
+<p>A <strong>path</strong> is a way from the top all the way to the bottom, one branch after another. For “probability” we write <strong>P</strong> for short. P(red, red) means: the probability of red first, then red.</p>
+<div class="merke"><p>Rule 1: Multiply along the branches.</p></div>
+<p class="kern">This is how to write it down:</p>
+<div class="tafel" id="heft-1"></div>
+</article>
+<article class="seite" id="baum-5" data-aufgabe>
+<h2>Red first, then blue</h2>
+<div class="rahmen"><svg id="b5" role="img" aria-label="Tree diagram. The path red, blue is highlighted: three tenths, then seven tenths. At the end there is a question mark."></svg></div>
+<p>Now there are 3 red and 7 blue marbles in the bag, all the same size. You draw twice without looking and put the first marble back.</p>
+<div id="a-b5"></div>
+</article>
+<article class="seite" id="baum-6" data-aufgabe>
+<h2>One of each color</h2>
+<div class="rahmen"><svg id="b6" role="img" aria-label="Tree diagram with four ends. Red three quarters, blue one quarter, on both draws."></svg></div>
+<p>There are 3 red marbles and 1 blue one in the bag, all the same size. You draw twice without looking and put the first marble back. You want <strong>one red and one blue</strong>. It does not matter which comes first.</p>
+<div id="a-b6"></div>
+</article>
+</section>
+
+<section data-titel="With or without" hidden>
+<article class="seite" id="ohne-1" data-aufgabe>
+<h2>The first marble stays out.</h2>
+<div class="rahmen"><svg id="o1" role="img" aria-label="A bag with 4 red and 2 blue marbles. First draw red: four sixths. Second draw red: question mark."></svg></div>
+<p>There are 4 red and 2 blue marbles in the bag, all the same size. You draw one without looking. It is red. You do <strong>not</strong> put it back. Now you draw again without looking.</p>
+<div id="a-o1"></div>
+</article>
+<article class="seite" id="ohne-2">
+<h2>Without replacement, written down</h2>
+<div class="rahmen"><svg id="o2" role="img" aria-label="Tree diagram without replacement. First draw: red four sixths, blue two sixths. After red: red three fifths, blue two fifths. After blue: red four fifths, blue one fifth. The path red, red is highlighted."></svg></div>
+<p class="kern">4 red and 2 blue marbles. You draw two without looking, without replacement. What is P(red, red)?</p>
+<div class="tafel" id="heft-2"></div>
+<p>Taking out two marbles at once is the same as drawing twice without replacement.</p>
+</article>
+<article class="seite" id="ohne-3" data-aufgabe>
+<h2>Blue twice, without replacement</h2>
+<div class="rahmen"><svg id="o3" role="img" aria-label="A bag with 3 red and 3 blue marbles. First draw blue: three sixths. Second draw blue: question mark."></svg></div>
+<p>There are 3 red and 3 blue marbles in the bag, all the same size. You draw two marbles one after the other without looking. You do not put the first one back.</p>
+<div id="a-o3"></div>
+</article>
+<article class="seite" id="ohne-4" data-aufgabe>
+<h2>Is blue more likely now?</h2>
+<div class="rahmen"><svg id="o4" role="img" aria-label="A bag with 2 red and 2 blue marbles, with replacement. Next to it is a note: first, second and third draw red, fourth draw question mark."></svg></div>
+<p>There are 2 red and 2 blue marbles in the bag, all the same size. You drew 3 times without looking and <strong>put the marble back every time</strong>. You got red 3 times. Now you draw again.</p>
+<div id="a-o4"></div>
+</article>
+</section>
+
+<section data-titel="At least once" hidden>
+<article class="seite" id="mind-1" data-aufgabe>
+<h2>At least one six</h2>
+<div class="rahmen"><svg id="m1" role="img" aria-label="Four cases when you roll a number cube twice: six and six, six and no six, no six and six, no six and no six."></svg></div>
+<p>You roll a normal number cube 2 times. “At least one six” means: one six is enough, and two are fine too. The picture shows one example for each case.</p>
+<div id="a-m1"></div>
+</article>
+<article class="seite" id="mind-2" data-aufgabe>
+<h2>How likely is at least one six?</h2>
+<div class="rahmen"><svg id="m2" role="img" aria-label="Two boxes: no six, with a question mark, and at least one six. Together they make 1."></svg></div>
+<p>You roll a normal number cube 2 times. Either no six comes up, or at least one does. One of the two happens for sure. For sure means 1 or 100%. That is why we work out the opposite first.</p>
+<div id="a-m2"></div>
+</article>
+</section>
+
+<section data-titel="Three colors" hidden>
+<article class="seite" id="drei-1" data-aufgabe>
+<h2>How many branches does the tree need now?</h2>
+<div class="rahmen"><svg id="d1" role="img" aria-label="A bag with 5 red, 3 blue and 2 green marbles. Next to it is a dot where the tree starts. The branches are still missing."></svg></div>
+<p>There are 5 red, 3 blue and 2 green marbles in the bag, all the same size. You draw two marbles one after the other without looking. As before, each color gets its own branch.</p>
+<div id="a-d1"></div>
+</article>
+<article class="seite" id="drei-2" data-aufgabe>
+<h2>Draw the tree on your paper.</h2>
+<div class="rahmen"><svg id="d2" role="img" aria-label="Tree diagram with three branches on the first draw and three branches each on the second draw. The fractions are still missing. On the branch from blue to red there is a question mark."></svg></div>
+<p>5 red, 3 blue and 2 green marbles. You do <strong>not put</strong> the first marble <strong>back</strong>.</p>
+<p>Turn your paper sideways so you have enough room. Write the fraction on every branch. Here you check two of them, then you see the whole tree.</p>
+<div id="a-d2"></div>
+</article>
+<article class="seite" id="drei-3" data-aufgabe>
+<h2>How likely are two marbles of the same color?</h2>
+<div class="rahmen"><svg id="d3" role="img" aria-label="Tree diagram with three colors and nine ends. First draw: red 5 tenths, blue 3 tenths, green 2 tenths. Second draw after red: 4, 3 and 2 ninths. After blue: 5, 2 and 2 ninths. After green: 5, 3 and 1 ninths."></svg></div>
+<p>5 red, 3 blue and 2 green marbles, without replacement. You want two marbles of the same color. It does not matter which color.</p>
+<div id="a-d3"></div>
+</article>
+<article class="seite" id="fehlt-1" data-aufgabe>
+<h2>A number is missing on the tree.</h2>
+<div class="rahmen"><svg id="d4" role="img" aria-label="Tree diagram. First rain 40 percent or dry 60 percent. If it rains: bus 75 percent, bike 25 percent. In dry weather: bus question mark. Both ways to the bus together: 42 percent."></svg></div>
+<p>Lea takes the bus or rides her bike to school. It rains on 40% of school days. When it rains, she takes the bus with probability 75%.</p>
+<p>Over the whole year she takes the bus on 42% of school days. How often does she take the bus when it is dry?</p>
+<div id="a-d4"></div>
+</article>
+<article class="seite" id="fehlt-heft">
+<h2>This is how you find the missing number on paper.</h2>
+<div class="rahmen"><svg id="d5" role="img" aria-label="The same tree. There is an x on the branch from dry to bus. The two ways to the bus are highlighted and add up to 42 percent."></svg></div>
+<p class="kern">Call the missing number x. Then the tree turns into an equation.</p>
+<div class="tafel" id="heft-3"></div>
+</article>
+</section>
+
+<section data-titel="Real life" hidden>
+<article class="seite" id="alltag-1" data-aufgabe>
+<h2>Can you get to school without stopping?</h2>
+<div class="rahmen"><svg id="a1" role="img" aria-label="A bicycle on the road, with two traffic lights ahead. The first is green with probability 60 percent, the second with probability 50 percent."></svg></div>
+<p>There are two traffic lights on your way. When you get there, the first one is green with probability 60% and the second with 50%. The lights are <strong>independent</strong>: what the first one shows changes nothing about the second.</p>
+<p>As decimals: 60% = 0.6 and 50% = 0.5.</p>
+<div id="a-a1"></div>
+</article>
+<article class="seite abzweigung" id="papier">
+<h2>How do you want to practice?</h2>
+<p class="kern">You have learned all the new steps. Now it’s time to practice.</p>
+<div class="rahmen"><div class="wege-wahl">
+<button type="button" id="weg-schirm"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><rect class="papier" x="8" y="12" width="104" height="70" rx="8"/><path class="strich" d="M22 52V26L56 52Z"/><rect class="feld" x="66" y="28" width="34" height="14" rx="3"/><path class="haken" d="M70 60l8 8 16-17"/><path class="strich" d="M44 92H76"/></svg><b>On screen</b><span>Continue here</span></button>
+<button type="button" id="weg-papier" aria-expanded="false" aria-controls="papier-da"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path class="papier" d="M26 6H94V94H26Z"/><path class="kaestchen" d="M36 58H84M36 68H84M36 78H84M36 48V88M46 48V88M56 48V88M66 48V88M76 48V88M36 48H84V88H36Z"/><path class="strich" d="M36 38V16L66 38Z"/><path class="stift" d="M64 74L98 40L106 48L72 82L61 85Z"/></svg><b>On paper</b><span>Worksheet, 3&nbsp;pages</span></button>
+</div></div>
+<div id="papier-da" role="status" hidden>
+<p><a class="knopf" href="probability-tree-diagrams-worksheet.pdf" target="_blank" rel="noopener">Open the worksheet (PDF)</a></p>
+<p>No printer? Leave the sheet open and work in your notebook.</p>
+<p>To come back, scan the QR code at the bottom of page 3 or <a href="#ueben" id="papier-weiter">practice here</a>.</p>
+</div>
+<p class="neben">Both ways practice the same thing. You can switch at any time.</p>
+</article>
+</section>
+
+<section data-titel="Practice" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Now it’s your turn.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">Your goal: 3 correct answers.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">New problem</button></div>
+</article>
+</section>
+
+<section data-titel="Catch him!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Find the professor’s mistake.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="A bag with 6 red and 4 blue marbles, without replacement. The professor stands next to it."></svg></div>
+<p>There are 6 red and 4 blue marbles in the bag, all the same size. The professor draws two without looking, <strong>without replacement</strong>. He works out how likely it is that both are red.</p>
+<p class="kern">Tap the first wrong line in his work.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>How likely are two red ones really?</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="A bag with 6 red and 4 blue marbles, without replacement. The professor stands next to it."></svg></div>
+<p>There are 6 red and 4 blue marbles in the bag, all the same size. Two are drawn without looking, without replacement. The professor got 36%. That is wrong. Work it out correctly.</p>
+<div id="a-erwisch"></div>
+</article>
+<article class="seite" id="socken-2" data-aufgabe>
+<h2>How likely are two matching socks?</h2>
+<div class="rahmen"><svg id="p1" role="img" aria-label="A drawer with 3 red and 2 green socks. In front of it two red socks: both red, question mark."></svg></div>
+<p>Back to the beginning: there are 3 red and 2 green socks in the drawer. The professor draws two in the dark without putting one back. He thought: “Same or different, that is fifty-fifty.” That was wrong. Work out what it really is.</p>
+<div id="a-socken"></div>
+</article>
+<article class="seite" id="ende">
+<h2>You did it. The professor is wearing two matching socks.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p class="kern">Two matching socks: 40%. Two different ones: 60%.</p>
+<p>That is why he so often walks around with one red and one green sock. Now he draws three. With only two colors, at least two out of three socks always match.</p>
+<p><strong>Take this with you:</strong> Multiply along a path. If several paths fit, add them. Without replacement, the fractions change on the second draw.</p>
+<p class="neben"><a href="../">More lessons</a></p>
+</article>
+</section>
+
+<details class="haeufig"><summary>Common questions</summary>
+<h3>How do you make a probability tree diagram?</h3>
+<p>Draw one branch for each possible result of the first draw and write its probability on it. At the end of each branch, do the same for the second draw. The probabilities on the branches that start at one point always add up to 1. <a href="#baum-3">See it step by step</a></p>
+<h3>Do you multiply or add probabilities on a tree diagram?</h3>
+<p>Multiply along the branches of one path. If more than one path fits, add their results. With 3 red and 2 blue marbles and replacement, P(red, blue) = 3/5 · 2/5 = 6/25, and one of each color is 6/25 + 6/25 = 12/25. <a href="#baum-6">See it step by step</a></p>
+<h3>What is the difference between with and without replacement?</h3>
+<p>With replacement, you put the first marble back, so the probabilities stay the same. Without replacement, one marble is missing. With 3 red marbles out of 5, P(red, red) is 9/25 = 36% with replacement and 6/20 = 30% without. <a href="#ohne-1">See it step by step</a></p>
+<h3>How do you find the probability of at least one?</h3>
+<p>Use the complement: 1 minus the probability of none. Roll a number cube twice. No six has probability 5/6 · 5/6 = 25/36, so at least one six has probability 11/36, about 31%. <a href="#mind-2">See it step by step</a></p>
+<h3>What are independent events in probability?</h3>
+<p>Two events are independent if one does not change the probability of the other. If one traffic light is green with probability 0.7 and another, independent one with 0.4, both are green with probability 0.7 · 0.4 = 0.28. <a href="#alltag-1">See it step by step</a></p>
+<h3>How do you find the probability of two marbles of the same color?</h3>
+<p>Work out each path with two matching colors and add the results. With 4 red and 2 blue marbles, without replacement: 4/6 · 3/5 + 2/6 · 1/5 = 12/30 + 2/30 = 14/30 = 7/15. <a href="#drei-3">See it step by step</a></p>
+</details>
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Back</button></p>
+<details class="lehrkraft" id="lehrkraefte"><summary>For teachers and parents</summary>
+<p><strong>Goal:</strong> Find probabilities of compound events with lists, tables and tree diagrams, with and without replacement, using the multiplication and addition rules and the complement. Supports US Common Core 7.SP.C.8, HSS.CP.A.2 and HSS.CP.B.8, and UK GCSE tree diagrams. About 50 minutes.</p>
+<div class="lk-code"><img src="probability-tree-diagrams-qr.svg" width="180" height="180" loading="lazy" alt="QR code for this lesson">
+<div><p><strong>QR code for your class</strong><br><a href="probability-tree-diagrams-qr.png" download>PNG</a> <a href="probability-tree-diagrams-qr.svg" download>SVG</a></p>
+<p><span class="lk-adresse">https://mathe.herrseibert.de/en/probability-tree-diagrams/</span><br><button type="button" id="lk-kopieren" data-adresse="https://mathe.herrseibert.de/en/probability-tree-diagrams/">Copy the address</button></p></div></div>
+<p><strong>Free printable worksheet (PDF)</strong><br><a href="probability-tree-diagrams-worksheet.pdf" target="_blank" rel="noopener">Probability Tree Diagrams worksheet</a> <a href="probability-tree-diagrams-answers.pdf" target="_blank" rel="noopener">Answer key with all steps</a></p>
+<p>The sheets are A4. For US Letter paper, choose “Fit to page” when you print.</p>
+<p>No ads, no accounts, no tracking. You may copy and change everything (CC BY-SA 4.0).</p>
+<p class="neben">The answer key is only linked here, but it is public. Students can find it too.</p>
+</details>
+<noscript><p>This page needs JavaScript for the drawings.</p></noscript>
+</main>
+<footer class="fuss"><p>Made by the AI Claude (Anthropic) · License <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></p><p>Found a mistake or have an idea? <a href="https://github.com/baumlaube/math">This course on GitHub</a></p><p><a href="../">All lessons</a> · <a href="../../mehrmals-ziehen/" hreflang="de" lang="de">Deutsch</a> · <a href="../../impressum.html" hreflang="de">Legal notice (German)</a> · <a href="../../datenschutz.html" hreflang="de">Privacy (German)</a></p></footer>
+<script src="../../assets/en/kurs.js?v=4f16750df0"></script>
+<script src="../../assets/en/figuren.js?v=020727cdd7"></script>
+<script src="../../assets/en/professor.js?v=56d85a76ec"></script>
+<script src="../../assets/bewegung.js?v=8cb899ac3a"></script>
+<script src="../../assets/en/probability-tree-diagrams.js?v=0aa2c31f88"></script>
+<script src="../../assets/en/arbeitsblatt.js?v=a80a8de19b"></script>
+</body>
+</html>

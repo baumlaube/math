@@ -190,7 +190,7 @@ function nochRunden(roh, n, { frage, ok, hilfen = [], wert, auch, stellen, umfel
   if (genau.length ? !genau.some(([z, s]) => nahe(n, z, 10 ** -Math.min(k, s))) : .5 * 10 ** -d > .02 * Math.abs(w)) return "";
   const ganze = t.match(/\bauf\s+(ganze\s+[a-zäöüß²³°]+)/i)?.[1];
   const x = runde(w, d), auf = `auf ${d === 0 ? ganze || "eine ganze Zahl" : zuCent ? "Cent" : STELLEN}`;
-  return gilt ? `Gerundet ${auf}: ${alsText ? alsText(x) : x.toFixed(d).replace(".", ",").replace("-", "−")}.` : `<strong>Richtig gerechnet.</strong> Jetzt noch runden: ${auf}.`; // gilt: Die Antwort zählt schon, der Satz sagt nur noch die gerundete Zahl dazu
+  return gilt ? `Gerundet ${d === 2 && alsText && /%$/.test(alsText(x)) ? "auf ganze Prozent" : auf}: ${alsText ? alsText(x) : x.toFixed(d).replace(".", ",").replace("-", "−")}.` : `<strong>Richtig gerechnet.</strong> Jetzt noch runden: ${auf}.`; // gilt: Die Antwort zählt schon, der Satz sagt nur noch die gerundete Zahl dazu
 }
 return [function (roh, n, { frage, ok, wert, auch, tol, tolAuch = Math.min(.006, tol), stellen, umfeld = "", alsText }) {
   frage = nackt(frage); ok = nackt(ok); wert = +wert; auch = +auch;

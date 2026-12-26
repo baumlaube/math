@@ -168,7 +168,7 @@ function nochRunden(roh, n, { frage, ok, hilfen = [], wert, auch, stellen, umfel
   if (genau.length ? !genau.some(([z, s]) => nahe(n, z, 10 ** -Math.min(k, s))) : .5 * 10 ** -d > .02 * Math.abs(w)) return "";
   const ganze = null;
   const x = runde(w, d), auf = `to ${d === 0 ? ganze || "the nearest whole number" : zuCent ? "the nearest cent" : STELLEN}`;
-  return gilt ? `Rounded ${auf}: ${alsText ? alsText(x) : x.toFixed(d).replace("-", "−")}.` : `<strong>Your calculation is right.</strong> Now round ${auf}.`;
+  return gilt ? `Rounded ${d === 2 && alsText && /%$/.test(alsText(x)) ? "to a whole percent" : auf}: ${alsText ? alsText(x) : x.toFixed(d).replace("-", "−")}.` : `<strong>Your calculation is right.</strong> Now round ${auf}.`;
 }
 return [function (roh, n, { frage, ok, wert, auch, tol, tolAuch = Math.min(.006, tol), stellen, umfeld = "", alsText }) {
   frage = nackt(frage); ok = nackt(ok); wert = +wert; auch = +auch;

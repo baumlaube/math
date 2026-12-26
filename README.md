@@ -6,7 +6,7 @@ A free maths course for grades 5 to 10 (ages 10 to 16), leading to the *mittlere
 
 **Online:** https://mathe.herrseibert.de
 
-**In English:** https://mathe.herrseibert.de/en/ – more than 60 lessons with short films, step-by-step practice and printable worksheets, for example the [Pythagorean theorem](https://mathe.herrseibert.de/en/pythagorean-theorem/), [solving equations](https://mathe.herrseibert.de/en/solving-equations/) and the [unit circle](https://mathe.herrseibert.de/en/unit-circle/). The remaining lessons are on the way.
+**In English:** https://mathe.herrseibert.de/en/ – all 88 lessons with short films, step-by-step practice and printable worksheets, for example the [Pythagorean theorem](https://mathe.herrseibert.de/en/pythagorean-theorem/), [solving equations](https://mathe.herrseibert.de/en/solving-equations/) and the [unit circle](https://mathe.herrseibert.de/en/unit-circle/).
 
 - Runs in the browser. Nothing to install, no account.
 - **No tracking, no cookies, no third-party servers.**
