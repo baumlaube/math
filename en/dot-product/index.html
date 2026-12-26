@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<!-- Built by tools/englisch.py. Do not edit. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dot Product: Perpendicular Vectors and Angle Between</title>
+<meta name="description" content="Learn the dot product: test whether vectors are perpendicular, find the angle between them and use scalar multiplication. With help and a free worksheet.">
+<link rel="canonical" href="https://mathe.herrseibert.de/en/dot-product/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Adds Up">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Dot Product: When do two arrows meet at a right angle?">
+<meta property="og:description" content="Learn the dot product: test whether vectors are perpendicular, find the angle between them and use scalar multiplication. With help and a free worksheet.">
+<meta property="og:url" content="https://mathe.herrseibert.de/en/dot-product/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/en/dot-product.jpg?v=b5e79ab4">
+<meta property="og:image:alt" content="When do two arrows meet at a right angle? Scene with Professor Thumb from the lesson Dot Product.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://mathe.herrseibert.de/vektoren-rechnen/">
+<link rel="alternate" hreflang="en" href="https://mathe.herrseibert.de/en/dot-product/">
+<link rel="alternate" hreflang="x-default" href="https://mathe.herrseibert.de/en/dot-product/">
+<link rel="stylesheet" href="../../assets/lektion.css?v=92acd6f861">
+<link rel="stylesheet" href="../../assets/vektoren-rechnen.css?v=c1c8a2de5c">
+<link rel="stylesheet" href="../../assets/arbeitsblatt.css?v=8e12bf6565">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Math Adds Up","item":"https://mathe.herrseibert.de/en/"},{"@type":"ListItem","position":2,"name":"Dot Product","item":"https://mathe.herrseibert.de/en/dot-product/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Dot Product","alternateName":["When do two arrows meet at a right angle?","Scalar product","Angle between two vectors"],"description":"Learn the dot product: test whether vectors are perpendicular, find the angle between them and use scalar multiplication. With help and a free worksheet.","url":"https://mathe.herrseibert.de/en/dot-product/","image":"https://mathe.herrseibert.de/assets/teilen/en/dot-product.jpg?v=b5e79ab4","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":["Lesson","Practice problems","Worksheet"],"interactivityType":"active","timeRequired":"PT50M","educationalLevel":"Grades 9-12","typicalAgeRange":"14-17","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSN.VM.B.5"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSG.GPE.B.5"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSG.GPE.B.6"}],"about":{"@type":"Thing","name":"Dot Product"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","translationOfWork":{"@id":"https://mathe.herrseibert.de/vektoren-rechnen/"},"isPartOf":{"@type":"WebSite","name":"Math Adds Up","url":"https://mathe.herrseibert.de/en/"}}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="You are here"><ol><li><a href="../" data-symbol="logo">Math</a></li><li><a href="./" id="pfad-lektion">Dot Product</a></li><li aria-current="page" id="pfad-hier">Kite</li></ol></nav>
+<nav class="schritte" aria-label="Steps"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Kite" hidden>
+<article class="seite film film3d-seite" id="drachen-1" data-aufgabe>
+<h1>Dot product: Are these two sticks perpendicular?</h1>
+<p class="neben">Just reviewing? <a href="#heft-w">Jump to the notes</a></p>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="b-drachen" class="nur-stab hell" role="img" aria-label="The plan for the kite on graph paper. Two sticks cross at point K. The green arrow a goes from K to the right wing, the purple arrow b from K to the tip of the kite. The professor is standing next to it."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="What next?" hidden><p>For the kite to fly steadily, the sticks have to meet at a right angle, which is 90°.<strong>Are these two sticks perpendicular?</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Replay</button><button type="button" id="film-weiter" data-symbol="arrow-right">Continue</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Watch again" title="Watch again"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Hide the professor" title="Hide the professor"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Two of the professor’s kites just flew in circles. Now he has built a third one.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">This is the professor’s third kite. The first two were crooked and only flew in circles. The two sticks are supposed to be perpendicular, so they should meet at a <a href="../inverse-trig-finding-angles/">right angle</a>: 90°.</p>
+<div id="a-tipp" class="nur-stab"></div>
+<div id="drachen-zahlen" hidden><p class="nur-stab">You can figure it out with <a href="../vectors/">vectors</a>. To do that you need both sticks as numbers. Starting at point K, <span data-v="a" class="ta"></span> = <span data-spalte="3 1"></span>.</p></div>
+<div id="a-drachen" class="nur-stab" hidden></div>
+</article>
+</section>
+
+<section data-titel="Perpendicular?" hidden>
+<article class="seite" id="dreh-1" data-aufgabe>
+<h2>What number comes out when two arrows are perpendicular?</h2>
+<div class="rahmen"><svg id="b-dreh" role="img" aria-label="Two arrows start at the same point. The green arrow a stays put. You can turn the purple arrow b. Below them there is a calculation and a number line that shows the result as you turn."></svg></div>
+<p>Both vectors are written in columns below the arrows. Under them a calculation updates as you go: <span class="t1">top number times top number</span> plus <span class="t3">bottom number times bottom number</span>. The sign ≈ means the value is rounded.</p>
+<div id="a-dreh"></div>
+<div id="merke-dreh" hidden><div class="merke"><p>When the arrows are perpendicular, you get 0.</p></div></div>
+</article>
+<article class="seite" id="warum-1" data-aufgabe>
+<h2>Why does the calculation give exactly 0 at 90°?</h2>
+<div class="rahmen"><svg id="b-warum" role="img" aria-label="The arrow a goes from point O 3 to the right and 2 up. You need the arrow after a quarter turn to the left."></svg></div>
+<p>Turn the arrow <span data-v="a" class="ta"></span> = <span data-spalte="3 2"></span> around O, a quarter turn to the left. That is 90°. The two moves, <span class="t1">3 to the right</span> and <span class="t3">2 up</span>, turn along with it.</p>
+<div id="a-warum"></div>
+<div id="merke-warum" hidden><p>The quarter turn swaps the two numbers, and one of them changes its sign. So you get the same product twice, once with a minus sign. Together that makes 0. If one arrow is longer, both parts grow by the same factor. It stays 0.</p></div>
+</article>
+<article class="seite" id="name-1" data-aufgabe>
+<h2>The calculation is called the dot product</h2>
+<div class="rahmen"><svg id="b-name" role="img" aria-label="The vectors a and b side by side. On top are 2 and 3, on the bottom are 5 and 1."></svg></div>
+<p>It is also called the “scalar product.” A scalar is just an ordinary number. “Product” means you multiply. So the result is <b>one number, not a vector</b>.</p>
+<div class="merke satz"><p id="satz-sp"></p></div>
+<p>x is on top of the vector and y is on the bottom. So x<sub>a</sub> is the top number of a, and y<sub>b</sub> is the bottom number of b. Many US textbooks write vectors in component form, ⟨x, y⟩: x comes first, then y.</p>
+<p>You read the symbol <span data-od></span> as “dot.” So a <span data-od></span> b is “a dot b.”</p>
+<div id="a-name"></div>
+</article>
+<article class="seite" id="kreuz-1" data-aufgabe>
+<h2>Straight across or crosswise?</h2>
+<div class="rahmen"><svg id="b-kreuz" role="img" aria-label="The vectors a and b side by side. On top are 6 and negative 2, on the bottom are 4 and 3."></svg></div>
+<p>With two vectors you can calculate two different things: the <a href="../vectors/#flaeche-2">area of a parallelogram</a> and the dot product. It is easy to mix them up.</p>
+<p>For the area you multiply <b>crosswise</b>, so top times bottom. With <span data-spalte="2 5"></span> and <span data-spalte="3 1"></span> that is <span class="nowrap">2 · 1 − 5 · 3</span>. <b>Straight across</b> means: top times top and bottom times bottom.</p>
+<div id="a-kreuz"></div>
+<div id="merke-kreuz" hidden><div class="merke"><p>Angle: straight across and plus.</p><p>Area: crosswise and minus.</p></div></div>
+</article>
+<article class="seite" id="test-1" data-aufgabe>
+<h2>Which vectors are perpendicular to a?</h2>
+<div class="rahmen"><svg id="b-test" role="img" aria-label="Graph paper with the arrow a: 4 right, 2 down."></svg></div>
+<p class="rechnung"><span data-v="a" class="ta"></span> = <span data-spalte="4 -2"></span></p>
+<div id="a-test"></div>
+</article>
+<article class="seite" id="stab-1" data-aufgabe>
+<h2>Are the two sticks of the kite perpendicular?</h2>
+<div class="rahmen"><svg id="b-stab" class="hell" role="img" aria-label="The plan for the kite. Two sticks cross at point K. Arrow a: 3 right, 1 up. Arrow b: 2 left, 5 up."></svg></div>
+<p>Now you can figure it out: <span class="nowrap"><span data-v="a" class="ta"></span> = <span data-spalte="3 1"></span></span> and <span class="nowrap"><span data-v="b" class="tb"></span> = <span data-spalte="-2 5"></span></span></p>
+<div id="a-stab"></div>
+</article>
+</section>
+
+<section data-titel="The sign" hidden>
+<article class="seite" id="vorz-1" data-aufgabe>
+<h2>What does the sign of the dot product tell you?</h2>
+<div class="rahmen"><svg id="b-vorz" role="img" aria-label="Two arrows start at the same point. You can turn the arrow b. Below, the dot product moves along on a number line."></svg></div>
+<div id="a-vorz"></div>
+<div id="merke-vorz" hidden><div class="merke"><ul class="dreimal"><li>greater than 0: acute, less than 90°</li><li>exactly 0: right angle, 90°</li><li>less than 0: obtuse, more than 90°</li></ul></div></div>
+<div id="a-vorz-3" hidden></div>
+</article>
+<article class="seite" id="ecke-1" data-aufgabe>
+<h2>Is the angle at B acute or obtuse?</h2>
+<div class="rahmen"><svg id="b-ecke" role="img" aria-label="The triangle ABC with A(−3, 1), B(3, −2) and C(4, 4). The angle at B is marked."></svg></div>
+<p>Acute means less than 90°, obtuse means more than 90°. For the dot product you need two arrows. Here too, both have to start at the same point.</p>
+<div id="a-ecke"></div>
+</article>
+</section>
+
+<section data-titel="Angle" hidden>
+<article class="seite" id="cos-1" data-aufgabe>
+<h2>How do you get from the dot product to the angle?</h2>
+<div class="rahmen"><svg id="b-cos" role="img" aria-label="Two pictures with two arrows each. The angle between them is 60 degrees both times. Arrow a is always 5 long. On the left b is 2 long and the dot product is 5, on the right b is 5 long and the dot product is 12.5."></svg></div>
+<p>Both times the angle is 60° and a is 5&nbsp;units long. Here one unit is one grid square. On the right, b is longer. That makes the dot product bigger, even though the angle is the same. To take the lengths out of the picture, we divide by both magnitudes.</p>
+<div id="a-cos"></div>
+<div id="merke-cos" hidden><div class="merke satz"><p id="satz-cos"></p></div><p>φ (the Greek letter phi) is the angle between the two arrows. The bars on the left and right mean “magnitude of.” You know cosine from <a href="../sine-cosine-tangent/">Sine, cosine, tangent</a>.</p></div>
+</article>
+<article class="seite" id="heft-w">
+<h2>How to write it down: angle between two vectors</h2>
+<div class="rahmen"><svg id="b-hw" role="img" aria-label="Arrow a goes 3 right and 4 up, arrow b goes 12 right and 5 up. The angle φ is between them."></svg></div>
+<div class="merke satz"><p id="satz-cos2"></p></div>
+<p>φ (the Greek letter phi) is the angle between a and b. <span class="nowrap">|<span data-v="a" class="ta"></span>|</span> means “magnitude of a,” which is its length.</p>
+<p>Given: <span class="nowrap"><span data-v="a" class="ta"></span> = <span data-spalte="3 4"></span></span> and <span class="nowrap"><span data-v="b" class="tb"></span> = <span data-spalte="12 5"></span></span>. Find: φ.</p>
+<div class="tafel" id="heft-winkel"></div>
+</article>
+<article class="seite" id="winkel-1" data-aufgabe>
+<h2>Your turn: How big is the angle φ?</h2>
+<div class="rahmen"><svg id="b-win" role="img" aria-label="Arrow a goes 4 right and 3 down, arrow b goes 5 right and 12 up. The angle φ is between them."></svg></div>
+<p class="rechnung"><span class="nowrap"><span data-v="a" class="ta"></span> = <span data-spalte="4 -3"></span></span>&ensp;<span class="nowrap"><span data-v="b" class="tb"></span> = <span data-spalte="5 12"></span></span></p>
+<p>If the dot product is negative, cos φ is negative too. Then the angle is obtuse. That never happened in right triangles, but your calculator can handle it.</p>
+<div id="a-win"></div>
+</article>
+<article class="seite" id="namen-1" data-aufgabe>
+<h2>And what if the worksheet only gives points?</h2>
+<div class="rahmen"><svg id="b-namen" role="img" aria-label="The triangle PQR with P(−2, −1), Q(4, 1) and R(1, 5)."></svg></div>
+<p>The worksheet says: You are given the triangle PQR with P(−2, −1), Q(4, 1) and R(1, 5). Find the angle ∠RQP.</p>
+<p>But the formula uses <span data-v="a" class="ta"></span> and <span data-v="b" class="tb"></span>. You have to make those yourself.</p>
+<div id="a-namen-1"></div>
+<div id="merke-namen" hidden><div class="merke"><p>The middle letter is the vertex with the angle. Both vectors start there.</p></div></div>
+<div id="a-namen"></div>
+</article>
+</section>
+
+<section data-titel="Find x" hidden>
+<article class="seite" id="x-1" data-aufgabe>
+<h2>Which number is missing to make a right angle?</h2>
+<div class="tafel"><svg id="b-hx" role="img" aria-label="Arrow a goes 4 right and 2 up. Arrow b goes x sideways and 6 down. There should be a right angle between them."></svg><div id="heft-x"></div></div>
+<p class="kern">Your turn: Which number goes in for y?</p>
+<div class="rahmen"><svg id="b-x" role="img" aria-label="Arrow a goes 3 left and 6 up. Arrow b goes 10 right, and its height y is unknown. The tip is somewhere on a dashed line."></svg></div>
+<p class="rechnung"><span class="nowrap"><span data-v="a" class="ta"></span> = <span data-spalte="-3 6"></span></span>&ensp;<span class="nowrap"><span data-v="b" class="tb"></span> = <span id="sp-y"></span></span></p>
+<div id="a-x"></div>
+</article>
+<article class="seite" id="cn-1" data-aufgabe>
+<h2>The point C moves. When is the angle at A exactly 90°?</h2>
+<div class="rahmen"><svg id="b-cn1" role="img" aria-label="A triangle with the fixed vertices A(−2, −2) and B(4, 1). The vertex C is on a horizontal line at height 4 and can be moved. The dot product updates below."></svg></div>
+<p>A(−2, −2) and B(4, 1) stay fixed. C is always at y = 4. Exactly where is given by x: <span class="nowrap">C(x, 4)</span>. Each x gives a different triangle. That is why some worksheets write C<sub>n</sub> instead of C.</p>
+<div id="a-cn1"></div>
+</article>
+<article class="seite" id="cn-2" data-aufgabe>
+<h2>For which x is the angle at A exactly 90°?</h2>
+<div class="rahmen"><svg id="b-cn2" role="img" aria-label="A triangle with the fixed vertices A(−3, −2) and B(3, 0). The vertex C is on the line g with the equation y equals 0.5 x plus 3."></svg></div>
+<p>This time without a slider. A(−3, −2) and B(3, 0) are fixed. C moves along the <a href="../equation-of-a-line/">line</a> g with y&nbsp;=&nbsp;0.5x&nbsp;+&nbsp;3. y tells you how high C is. So <span class="nowrap">C(x, 0.5x + 3)</span>.</p>
+<div id="a-cn2"></div>
+</article>
+<article class="seite" id="steig-1" data-aufgabe>
+<h2>What is the slope of a line that is perpendicular to p?</h2>
+<div class="rahmen"><svg id="b-steig" role="img" aria-label="The line p on the coordinate plane with a slope step: 2 right, 1 up."></svg></div>
+<p>The line p has slope ½: 2 right, 1 up. As a vector that is <span data-spalte="2 1"></span>. The line h should be perpendicular to p. You can read how slopes work in <a href="../equation-of-a-line/">Equation of a line</a>.</p>
+<div id="a-steig"></div>
+<div id="merke-steig" hidden><div class="merke satz"><p>m₁ · m₂ = −1</p></div><p>m₁ and m₂ are the slopes of two lines that are perpendicular to each other. Here it was: ½ · (−2) = −1. If one of the two lines is horizontal, the formula does not work.</p></div>
+<div id="a-steig-4" hidden></div>
+</article>
+</section>
+
+<section data-titel="Longer, shorter" hidden>
+<article class="seite" id="mal-1" data-aufgabe>
+<h2>What does the stick look like when it gets 4 times as long?</h2>
+<div class="rahmen"><svg id="b-mal" role="img" aria-label="Graph paper with the arrow a: 3 right, 1 up."></svg></div>
+<p>The professor is already planning a bigger kite. The stick <span data-v="a" class="ta"></span> = <span data-spalte="3 1"></span> should become 4 times as long and keep its direction.</p>
+<div id="a-mal"></div>
+<div id="merke-mal" hidden><div class="merke"><p>Scalar multiplication (number times vector): multiply both numbers. A minus sign turns the arrow around.</p></div></div>
+</article>
+<article class="seite" id="teil-1" data-aufgabe>
+<h2>Where does the hole go in the stick?</h2>
+<div class="rahmen"><svg id="b-teil" role="img" aria-label="A stick from A(−6, −3) to B(6, 5) on a coordinate plane without grid lines."></svg></div>
+<p>The stick goes from A(−6, −3) to B(6, 5). A hole T is to be drilled one quarter of the way from A.</p>
+<div id="a-teil"></div>
+</article>
+<article class="seite" id="streck-1" data-aufgabe>
+<h2>Where does A end up when all sides of the triangle get twice as long?</h2>
+<div class="rahmen"><svg id="b-streck" role="img" aria-label="A point Z(−5, −3) and a small triangle with the vertices A(−1, −2), B(−2, 0) and C(−4, −1)."></svg></div>
+<p>Each vertex moves away from Z(−5, −3) along a straight line until it is twice as far from Z as before. This is called a <b>dilation</b> with center Z and scale factor k&nbsp;=&nbsp;2. You may know it from <a href="../similar-figures/">Similar figures</a>. Every side also becomes twice as long as before.</p>
+<div id="a-streck"></div>
+</article>
+<article class="seite abzweigung" id="papier">
+<h2>How do you want to practice?</h2>
+<p class="kern">You have learned all the new steps. Now it’s time to practice.</p>
+<div class="rahmen"><div class="wege-wahl">
+<button type="button" id="weg-schirm"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><rect class="papier" x="8" y="12" width="104" height="70" rx="8"/><path class="strich" d="M22 52V26L56 52Z"/><rect class="feld" x="66" y="28" width="34" height="14" rx="3"/><path class="haken" d="M70 60l8 8 16-17"/><path class="strich" d="M44 92H76"/></svg><b>On screen</b><span>Continue here</span></button>
+<button type="button" id="weg-papier" aria-expanded="false" aria-controls="papier-da"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path class="papier" d="M26 6H94V94H26Z"/><path class="kaestchen" d="M36 58H84M36 68H84M36 78H84M36 48V88M46 48V88M56 48V88M66 48V88M76 48V88M36 48H84V88H36Z"/><path class="strich" d="M36 38V16L66 38Z"/><path class="stift" d="M64 74L98 40L106 48L72 82L61 85Z"/></svg><b>On paper</b><span>Worksheet, 2&nbsp;pages</span></button>
+</div></div>
+<div id="papier-da" role="status" hidden>
+<p><a class="knopf" href="dot-product-worksheet.pdf" target="_blank" rel="noopener">Open the worksheet (PDF)</a></p>
+<p>No printer? Leave the sheet open and work in your notebook.</p>
+<p>To come back, scan the QR code at the bottom of page 2 or <a href="#ueben" id="papier-weiter">practice here</a>.</p>
+</div>
+<p class="neben">Both ways practice the same thing. You can switch at any time.</p>
+</article>
+</section>
+
+<section data-titel="Practice" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Now it’s your turn.</h2>
+<div class="rahmen"><svg id="b-ueben" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">Your goal: 3 correct answers.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">New problem</button></div>
+</article>
+</section>
+
+<section data-titel="Catch him!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Find the professor’s mistake.</h2>
+<div class="rahmen"><svg id="b-erw" class="hell" role="img" aria-label="The plan for the kite. The professor built the tip of the kite downward, 6 squares below point K."></svg></div>
+<p>The professor wants to repair the kite. Stick <span data-v="a" class="ta"></span> stays as it is. The tip of stick <span data-v="b" class="tb"></span> should stay 2 squares to the left of K, but move to a new height y. y is counted from K: up is positive, down is negative. Then the sticks should be perpendicular.</p>
+<p class="kern">The picture shows his wrong result. In his work, tap the first wrong line.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="ende" data-aufgabe>
+<h2 id="ende-titel">What height does the tip of the kite need?</h2>
+<div class="rahmen"><svg id="b-ende" class="hell" role="img" aria-label="The plan for the kite. The tip of the kite is 2 squares left of K on a dashed line that goes up and down. You need its height y above K."></svg></div>
+<p id="ende-text">The professor got y&nbsp;=&nbsp;−6. That is wrong. y is the height measured from K. You figure it out: <span class="nowrap"><span data-v="a" class="ta"></span> = <span data-spalte="3 1"></span></span> and <span class="nowrap"><span data-v="b" class="tb"></span> = <span id="sp-y2"></span></span> should be perpendicular.</p>
+<div id="a-ende"></div>
+<div id="ende-rest" hidden>
+<p class="blase links" id="blase-ende" role="status"></p>
+<p>Just one single square was missing. You could not see it by eye, but you could with the dot product.</p>
+<p class="kern">What to remember:</p>
+<div class="merke"><ul class="kurz" id="kurz"></ul></div>
+<p class="neben"><a href="../">More lessons</a></p>
+</div>
+</article>
+</section>
+
+<details class="haeufig"><summary>Common questions</summary>
+<h3>How do you find the dot product of two vectors?</h3>
+<p>Multiply the x-components, multiply the y-components and add the two products. ⟨4, 2⟩ · ⟨3, 5⟩ = 4 · 3 + 2 · 5 = 22. The result is a number, not a vector. <a href="#name-1">See it step by step</a></p>
+<h3>How do you know if two vectors are perpendicular?</h3>
+<p>Their dot product is 0. For ⟨6, 4⟩ and ⟨−2, 3⟩ it is 6 · (−2) + 4 · 3 = −12 + 12 = 0, so they meet at a right angle. <a href="#kreuz-1">See it step by step</a></p>
+<h3>What does a negative dot product mean?</h3>
+<p>The angle between the vectors is obtuse, more than 90°. ⟨2, 1⟩ · ⟨−3, 2⟩ = −6 + 2 = −4, so the angle is obtuse. <a href="#vorz-1">See it step by step</a></p>
+<h3>How do you find the angle between two vectors?</h3>
+<p>Divide the dot product by both magnitudes and take cos⁻¹. For ⟨3, 4⟩ and ⟨4, 3⟩ that is 24 ÷ (5 · 5) = 0.96, so the angle is about 16.3°. <a href="#winkel-1">See it step by step</a></p>
+<h3>What is scalar multiplication?</h3>
+<p>You multiply a vector by a number, both components each time: 3 · ⟨2, −5⟩ = ⟨6, −15⟩. A negative number also turns the arrow around. <a href="#mal-1">See it step by step</a></p>
+<h3>What is the slope of a perpendicular line?</h3>
+<p>It is the negative reciprocal. A line perpendicular to one with slope 3 has slope −1/3, because 3 · (−1/3) = −1. <a href="#steig-1">See it step by step</a></p>
+</details>
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Back</button></p>
+<details class="lehrkraft" id="lehrkraefte"><summary>For teachers and parents</summary>
+<p><strong>Goal:</strong> Dot product of two vectors in the plane, perpendicularity, acute and obtuse angles, the angle between two vectors with inverse cosine, finding a missing component, slopes of perpendicular lines, scalar multiplication, points that divide a segment and dilations. Supports US Common Core HSN.VM.B.5, HSG.GPE.B.5 and HSG.GPE.B.6; the dot product itself goes beyond Common Core and belongs to Precalculus. About 50 minutes.</p>
+<div class="lk-code"><img src="dot-product-qr.svg" width="180" height="180" loading="lazy" alt="QR code for this lesson">
+<div><p><strong>QR code for your class</strong><br><a href="dot-product-qr.png" download>PNG</a> <a href="dot-product-qr.svg" download>SVG</a></p>
+<p><span class="lk-adresse">https://mathe.herrseibert.de/en/dot-product/</span><br><button type="button" id="lk-kopieren" data-adresse="https://mathe.herrseibert.de/en/dot-product/">Copy the address</button></p></div></div>
+<p><strong>Free printable worksheet (PDF)</strong><br><a href="dot-product-worksheet.pdf" target="_blank" rel="noopener">Dot Product worksheet</a> <a href="dot-product-answers.pdf" target="_blank" rel="noopener">Answer key with all steps</a></p>
+<p>The sheets are A4. For US Letter paper, choose “Fit to page” when you print.</p>
+<p>No ads, no accounts, no tracking. You may copy and change everything (CC BY-SA 4.0).</p>
+<p class="neben">The answer key is only linked here, but it is public. Students can find it too.</p>
+</details>
+<noscript><p>This page needs JavaScript for the drawings.</p></noscript>
+</main>
+<footer class="fuss"><p>Made by the AI Claude (Anthropic) · License <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></p><p>Found a mistake or have an idea? <a href="https://github.com/baumlaube/math">This course on GitHub</a></p><p><a href="../">All lessons</a> · <a href="../../vektoren-rechnen/" hreflang="de" lang="de">Deutsch</a> · <a href="../../impressum.html" hreflang="de">Legal notice (German)</a> · <a href="../../datenschutz.html" hreflang="de">Privacy (German)</a></p></footer>
+<script src="../../assets/en/kurs.js?v=7843c77af9"></script>
+<script src="../../assets/en/figuren.js?v=020727cdd7"></script>
+<script src="../../assets/en/professor.js?v=cfd6437450"></script>
+<script src="../../assets/bewegung.js?v=8cb899ac3a"></script>
+<script src="../../assets/en/dot-product.js?v=36c18503fb"></script>
+<script src="../../assets/en/arbeitsblatt.js?v=a80a8de19b"></script>
+</body>
+</html>

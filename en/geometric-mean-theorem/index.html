@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<!-- Built by tools/englisch.py. Do not edit. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometric Mean Theorem: Altitude and Leg Rule</title>
+<meta name="description" content="Learn the geometric mean (altitude) theorem and the leg rule: find the altitude to the hypotenuse, legs and segments. With help and a free worksheet.">
+<link rel="canonical" href="https://mathe.herrseibert.de/en/geometric-mean-theorem/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Adds Up">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The Geometric Mean Theorem: How long is the altitude in a right triangle?">
+<meta property="og:description" content="Learn the geometric mean (altitude) theorem and the leg rule: find the altitude to the hypotenuse, legs and segments. With help and a free worksheet.">
+<meta property="og:url" content="https://mathe.herrseibert.de/en/geometric-mean-theorem/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/en/geometric-mean-theorem.jpg?v=cbac60b5">
+<meta property="og:image:alt" content="How long is the altitude in a right triangle? Scene with Professor Thumb from the lesson The Geometric Mean Theorem.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://mathe.herrseibert.de/hoehensatz/">
+<link rel="alternate" hreflang="en" href="https://mathe.herrseibert.de/en/geometric-mean-theorem/">
+<link rel="alternate" hreflang="x-default" href="https://mathe.herrseibert.de/en/geometric-mean-theorem/">
+<link rel="stylesheet" href="../../assets/lektion.css?v=92acd6f861">
+<link rel="stylesheet" href="../../assets/hoehensatz.css?v=795eea8607">
+<link rel="stylesheet" href="../../assets/arbeitsblatt.css?v=8e12bf6565">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Math Adds Up","item":"https://mathe.herrseibert.de/en/"},{"@type":"ListItem","position":2,"name":"The Geometric Mean Theorem","item":"https://mathe.herrseibert.de/en/geometric-mean-theorem/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Geometric Mean Theorem","alternateName":["How long is the altitude in a right triangle?","Geometric mean (leg) theorem","Leg rule","Altitude to the hypotenuse"],"description":"Learn the geometric mean (altitude) theorem and the leg rule: find the altitude to the hypotenuse, legs and segments. With help and a free worksheet.","url":"https://mathe.herrseibert.de/en/geometric-mean-theorem/","image":"https://mathe.herrseibert.de/assets/teilen/en/geometric-mean-theorem.jpg?v=cbac60b5","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":["Lesson","Practice problems","Worksheet"],"interactivityType":"active","timeRequired":"PT45M","educationalLevel":"Grades 9-12","typicalAgeRange":"14-17","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSG.SRT.B.4"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSG.SRT.B.5"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSG.SRT.C.8"}],"about":{"@type":"Thing","name":"The Geometric Mean Theorem"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","translationOfWork":{"@id":"https://mathe.herrseibert.de/hoehensatz/"},"isPartOf":{"@type":"WebSite","name":"Math Adds Up","url":"https://mathe.herrseibert.de/en/"}}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="You are here"><ol><li><a href="../" data-symbol="logo">Math</a></li><li><a href="./" id="pfad-lektion">The Geometric Mean Theorem</a></li><li aria-current="page" id="pfad-hier">The roof</li></ol></nav>
+<nav class="schritte" aria-label="Steps"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="The roof" hidden>
+<article class="seite film film3d-seite" id="stuetze-1" data-aufgabe>
+<h1>Geometric mean theorem: How tall is the roof?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="d1" class="nur-stab hell" role="img"></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="What next?" hidden><p>2.5&nbsp;m was wrong.<strong>How tall is the roof?</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Replay</button><button type="button" id="film-weiter" data-symbol="arrow-right">Continue</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Watch again" title="Watch again"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Hide the professor" title="Hide the professor"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">An ostrich wants to get under a thatched roof in the rain. It is 2.5&nbsp;m tall. Professor Thumb thinks the roof is 2.5&nbsp;m high too, because 2.5 is halfway between 1 and 4. Then the ostrich’s head pokes out through the top of the roof.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Slide the peak of the roof up or down until there is a right angle at the top.</p>
+<label class="regler nur-stab"><span class="neben">Roof peak: left is lower, right is higher</span><input type="range" id="spitze" min="0.8" max="3.2" step="0.1" value="2.5"></label>
+<p class="meldung nur-stab" id="spitze-text" role="status"></p>
+<p class="nur-stab">At the start the peak is at 2.5&nbsp;m. That is how high the professor guessed the roof would be.</p>
+<p class="neben">The film was made in Germany. There, people write decimals with a comma: 2,5 m means 2.5 m. In it, “<span lang="de">2,5 m hoch</span>” means “2.5 m high”; “<span lang="de">zu viel</span>” means “too much”.</p>
+</article>
+</section>
+
+<section data-titel="Three triangles" hidden>
+<article class="seite" id="teile-1" data-aufgabe>
+<h2>Every piece gets a name</h2>
+<div class="rahmen"><svg id="t1" role="img" aria-label="A right triangle with legs a and b and hypotenuse c. A line h goes from the right angle perpendicular to the hypotenuse and splits it into piece 1 and piece 2. Piece 1 is on the left next to side b, piece 2 is on the right next to side a."></svg></div>
+<p>The roof and the ground form a right triangle. The two sides at the right angle are the legs <b class="t1">a</b> and <b class="t2">b</b>. From the ground to the peak is the height <b class="th">h</b>. It is called the <b>altitude to the hypotenuse</b>: it starts at the right angle and meets the hypotenuse <b class="t3">c</b> at a right angle.</p>
+<p>It splits c into two pieces, the segments of the hypotenuse. Each segment touches one leg:</p>
+<p class="kern"><span class="t1">p is next to a</span>, <span class="t2">q is next to b</span>.</p>
+<div id="a-t1"></div>
+</article>
+<article class="seite" id="teile-2" data-aufgabe>
+<h2>How big is the angle at the top of the left triangle?</h2>
+<div class="rahmen"><svg id="t2" role="img" aria-label="A right triangle ABC with the right angle at C. The altitude from C meets side AB at H. The angle at A is 55 degrees. You need the angle at C in the left triangle AHC."></svg></div>
+<p>The altitude splits triangle ABC into two smaller triangles. The left one is called AHC. There is a right angle at H. The three angles of a triangle always add up to 180°.</p>
+<div id="a-t2"></div>
+</article>
+<article class="seite" id="teile-3" data-aufgabe>
+<h2>We turn the left triangle.</h2>
+<div class="rahmen"><svg id="t3" role="img" aria-label="A right triangle split into two small triangles by the altitude h. On the left, q is at the bottom, on the right, p is at the bottom. The turning point H is where the altitude meets the hypotenuse. Side a is on the far right. An arrow shows the turn to the right."></svg></div>
+<p>Arcs of the same color mean equal angles. Both triangles have the same angles, so they are similar: same shape, just different sizes.</p>
+<p>We turn the left one around point H, a quarter turn to the right, the way the arrow shows.</p>
+<div id="a-t3"></div>
+</article>
+<article class="seite" id="teile-4" data-aufgabe>
+<h2>How long is p?</h2>
+<div class="rahmen"><svg id="t4" role="img" aria-label="Two right triangles in the same position. The small one is 4 centimeters tall, which is q, and 6 centimeters wide, which is h. The big one is 6 centimeters tall, which is h, and has an unknown width, which is p."></svg></div>
+<p>Here the two small triangles stand side by side. The left one is already turned. The altitude h belongs to both, so the 6&nbsp;cm shows up twice.</p>
+<p><b>Similar means:</b> You multiply all the sides of the small triangle by the same number and get the sides of the big one. You can read more in <a href="../similar-figures/">Similar figures</a>.</p>
+<div id="a-t4-1"></div>
+<div id="a-t4-2" hidden></div>
+</article>
+</section>
+
+<section data-titel="The altitude theorem" hidden>
+<article class="seite" id="hoehe-1" data-aufgabe>
+<h2>How many squares does the rectangle have?</h2>
+<div class="rahmen"><svg id="h1" role="img" aria-label="At the top, the triangle with altitude h equals 6, segment p equals 9 and segment q equals 4. Below it, a square with side h and a rectangle with sides p and q. You need the number of squares in the rectangle."></svg></div>
+<p>At the bottom left there is a square. Its side is as long as the altitude h. Next to it on the right is a rectangle. Its sides are as long as the two segments p and q.</p>
+<div id="a-h1"></div>
+</article>
+<article class="seite" id="hoehe-2">
+<h2>The geometric mean (altitude) theorem</h2>
+<div class="rahmen"><svg id="h2" role="img" aria-label="At the top, the triangle with h equals 6, p equals 9 and q equals 4. Below it, the square with side h and the rectangle with sides p and q. Both have 36 squares."></svg></div>
+<div class="merke satz"><p><span class="th">h²</span> = <span class="t1">p</span>&nbsp;·&nbsp;<span class="t2">q</span></p></div>
+<p>The square on h has 6&nbsp;·&nbsp;6 = 36 squares. The rectangle made from p and q has 9&nbsp;·&nbsp;4 = 36 squares. They are the same size, and that is true in every right triangle. So h is the geometric mean of p and q. We call this the altitude theorem for short.</p>
+<h3>Why is this always true?</h3><div id="warum-h"></div>
+<p class="kern">How to write it down: finding h</p>
+<div class="tafel"><svg id="h2h" role="img" aria-label="Right triangle with the segments of the hypotenuse p equals 16 centimeters and q equals 4 centimeters. You need the altitude h."></svg><div id="heft-1"></div></div>
+<h3>So how tall is the thatched roof?</h3><p>On the ground there are 1&nbsp;m and 4&nbsp;m. So h²&nbsp;=&nbsp;4&nbsp;·&nbsp;1&nbsp;=&nbsp;4 and h&nbsp;=&nbsp;√4&nbsp;=&nbsp;2. The roof is 2&nbsp;m high. The professor guessed 2.5&nbsp;m, which was half a meter too much.</p>
+</article>
+<article class="seite" id="hoehe-3" data-aufgabe>
+<h2>Your turn: Use the altitude theorem.</h2>
+<div class="rahmen"><svg id="h3" role="img" aria-label="Right triangle with altitude h and segments of the hypotenuse 5 centimeters and 20 centimeters. You need the altitude h."></svg></div>
+<p class="kern"><span class="th">h²</span> = <span class="t1">p</span>&nbsp;·&nbsp;<span class="t2">q</span></p>
+<p id="h3-text">Two problems: First you find the altitude h, then a segment.</p>
+<div id="a-h3-1"></div>
+<div id="a-h3-2" hidden></div>
+<div id="a-r1-1"></div>
+<div id="a-r1-2" hidden></div>
+</article>
+</section>
+
+<section data-titel="The leg rule" hidden>
+<article class="seite" id="kathete-1" data-aufgabe>
+<h2>Is the whole triangle similar too?</h2>
+<div class="rahmen"><svg id="k1" role="img" aria-label="A big right triangle. The hypotenuse c is 12 centimeters long, the leg a is 6 centimeters. The small triangle on the right inside it is colored. Its longest side is a, and you need its side p."></svg></div>
+<p>The <b class="t3">whole triangle</b> also has the same angles as its two parts. So it is similar to them. We compare it with the <b class="t1">orange</b> one. These sides go together:</p>
+<p>Longest side: <b class="t3">c</b> in the whole triangle, <b class="t1">a</b> in the orange one.<br>Shortest side: <b class="t1">a</b> in the whole triangle, <b class="t1">p</b> in the orange one.</p>
+<div id="a-k1"></div>
+</article>
+<article class="seite" id="kathete-2">
+<h2>The geometric mean (leg) theorem</h2>
+<div class="rahmen mit-ecke"><svg id="k2" role="img" aria-label="At the top, the triangle with legs a equals 6 and b, segments p equals 3 and q equals 9, and hypotenuse c equals 12. Below it, a square with side a, which has 36 squares, and a rectangle with sides c and p, which also has 36 squares."></svg></div>
+<p>The square on a is the same size as the rectangle made from c and p: 6&nbsp;·&nbsp;6 = 12&nbsp;·&nbsp;3. So a is the geometric mean of c and p. It works the same way on the other side, with b and q. The short name is “leg rule.”</p>
+<div class="merke satz"><p><span class="t1">a²</span> = <span class="t3">c</span>&nbsp;·&nbsp;<span class="t1">p</span></p><p><span class="t2">b²</span> = <span class="t3">c</span>&nbsp;·&nbsp;<span class="t2">q</span></p></div>
+<p class="kern">Always take the segment that touches the leg. And c is the whole hypotenuse.</p>
+<h3>Why is this always true?</h3><div id="warum-k"></div>
+</article>
+<article class="seite" id="kathete-3">
+<h2>How to write it down: finding a leg</h2>
+<div class="rahmen"><svg id="k3" role="img" aria-label="Right triangle. The hypotenuse c is 18 centimeters long. The segment p next to leg a is 8 centimeters long. You need the leg a."></svg></div>
+<div class="tafel" id="heft-2"></div>
+</article>
+<article class="seite" id="kathete-4" data-aufgabe>
+<h2>How long is leg a?</h2>
+<div class="rahmen"><svg id="k4" role="img" aria-label="Right triangle. The segment p next to leg a is 5 centimeters long, the segment q next to leg b is 15 centimeters long. You need the leg a."></svg></div>
+<p class="kern"><span class="t1">a²</span> = <span class="t3">c</span>&nbsp;·&nbsp;<span class="t1">p</span></p>
+<p>This time c is not given.</p>
+<div id="a-k4-1"></div>
+<div id="a-k4-2" hidden></div>
+<div id="a-k4-3" hidden></div>
+</article>
+<article class="seite" id="rueck" data-aufgabe>
+<h2>Backward: How long is the hypotenuse?</h2>
+<div class="rahmen"><svg id="r1" role="img" aria-label="Right triangle. The leg b is 15 centimeters long, the segment q next to b is 9 centimeters long. You need the whole hypotenuse c."></svg></div>
+<p class="kern"><span class="t2">b²</span> = <span class="t3">c</span>&nbsp;·&nbsp;<span class="t2">q</span></p>
+<div id="a-r2-1"></div>
+<div id="a-r2-2" hidden></div>
+</article>
+</section>
+
+<section data-titel="Using it" hidden>
+<article class="seite" id="wahl-1" data-aufgabe>
+<h2>Which theorem fits?</h2>
+<div class="rahmen"><svg id="w1" role="img" aria-label="Right triangle with an altitude. Two lengths are known, one is missing."></svg></div>
+<p>All four equations are true. But only one gets you there in a single step.</p>
+<p><b>Watch out:</b> From now on the triangles may be turned. So p can be on the left too. One thing stays the same: p touches a, q touches b.</p>
+<div id="a-w1"></div>
+</article>
+<article class="seite" id="buchstaben" data-aufgabe>
+<h2>And what if the letters are placed differently?</h2>
+<div class="rahmen"><svg id="b1" role="img" aria-label="Right triangle. Here the altitude to the longest side is called c. It splits the longest side into two pieces: a is 4 centimeters long, b is 9 centimeters long."></svg></div>
+<p>On worksheets the segments are sometimes labeled differently than in your formula sheet. Like here. Then what counts is the position, not the letter.</p>
+<div id="a-b1"></div>
+</article>
+<article class="seite" id="gleichungen" data-aufgabe>
+<h2>Is the equation true?</h2>
+<div class="rahmen"><svg id="g1" role="img" aria-label="Right triangle with unfamiliar letters. The legs are called e and f, the hypotenuse g. The altitude k splits g into m and n. m is next to e, n is next to f."></svg></div>
+<p>This triangle does not use any letter from the formula sheet. Go by position.</p>
+<div id="a-g1"></div>
+</article>
+<article class="seite" id="halbkreis" data-aufgabe>
+<h2>What is the area of the triangle in the semicircle?</h2>
+<div class="rahmen"><svg id="m1" role="img" aria-label="A semicircle on segment AB with midpoint M. From M to B is 5 centimeters. Point C is on the semicircle. The altitude from C meets AB at H. From H to B is 2 centimeters."></svg></div>
+<p>There is a semicircle on segment AB, and C is on the arc. Then there is always a right angle at C. This is called Thales’ theorem.</p>
+<p class="kern">You need the area of triangle ABC.</p>
+<p>area of a triangle = base&nbsp;·&nbsp;height ÷ 2</p>
+<div id="a-m1-1"></div>
+<div id="a-m1-2" hidden></div>
+<div id="a-m1-3" hidden></div>
+<div id="a-m1-4" hidden></div>
+</article>
+<article class="seite" id="alltag" data-aufgabe>
+<h2>How long is the play structure on the ground?</h2>
+<div class="rahmen"><svg id="p1" role="img" aria-label="A play structure seen from the side. On the left a ladder 3 meters long, on the right a slide. They meet at a right angle at the top. There is a post in the middle. On the ground it is 1.8 meters from the ladder to the post. You need the length on the ground from the foot of the ladder to the end of the slide."></svg></div>
+<p>The ladder and the slide meet at a right angle at the top. From there a post goes straight down to the ground.</p>
+<p>You need the length on the ground: from the foot of the ladder to the end of the slide. We call it “ground” for short.</p>
+<div id="a-p1-1"></div>
+<div id="a-p1-2" hidden></div>
+<div id="a-p1-3" hidden></div>
+</article>
+<article class="seite abzweigung" id="papier">
+<h2>How do you want to practice?</h2>
+<p class="kern">You have learned all the new steps. Now it’s time to practice.</p>
+<div class="rahmen"><div class="wege-wahl">
+<button type="button" id="weg-schirm"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><rect class="papier" x="8" y="12" width="104" height="70" rx="8"/><path class="strich" d="M22 52V26L56 52Z"/><rect class="feld" x="66" y="28" width="34" height="14" rx="3"/><path class="haken" d="M70 60l8 8 16-17"/><path class="strich" d="M44 92H76"/></svg><b>On screen</b><span>Continue here</span></button>
+<button type="button" id="weg-papier" aria-expanded="false" aria-controls="papier-da"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path class="papier" d="M26 6H94V94H26Z"/><path class="kaestchen" d="M36 58H84M36 68H84M36 78H84M36 48V88M46 48V88M56 48V88M66 48V88M76 48V88M36 48H84V88H36Z"/><path class="strich" d="M36 38V16L66 38Z"/><path class="stift" d="M64 74L98 40L106 48L72 82L61 85Z"/></svg><b>On paper</b><span>Worksheet, 2&nbsp;pages</span></button>
+</div></div>
+<div id="papier-da" role="status" hidden>
+<p><a class="knopf" href="geometric-mean-theorem-worksheet.pdf" target="_blank" rel="noopener">Open the worksheet (PDF)</a></p>
+<p>No printer? Leave the sheet open and work in your notebook.</p>
+<p>To come back, scan the QR code at the bottom of page 2 or <a href="#ueben" id="papier-weiter">practice here</a>.</p>
+</div>
+<p class="neben">Both ways practice the same thing. You can switch at any time.</p>
+</article>
+</section>
+
+<section data-titel="Practice" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Now it’s your turn.</h2>
+<div class="rahmen"><svg id="s1" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">Your goal: 3 correct answers.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">New problem</button></div>
+</article>
+</section>
+
+<section data-titel="Catch him!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Find the professor’s mistake.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="The roof hangs in the air on a post 6.5 meters long. There is a right angle at the top. On the ground it is 2 meters on the left of the post and 4.5 meters on the right."></svg></div>
+<p>The professor put a post under his own roof. With this calculation he got 6.5&nbsp;m. That is why his roof is hanging in the air.</p>
+<p class="kern">Tap the first wrong line in his work.</p>
+<p>The roof should rest on the ground. Then:</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>How long does the post really need to be?</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="The roof is still hanging in the air on the wrong post, 6.5 meters long. On the ground it is 2 meters on the left of the post and 4.5 meters on the right. You need the right length."></svg></div>
+<p>The professor got 6.5&nbsp;m. That is wrong, the roof is hanging in the air. It should rest on the ground. Then the post is the altitude h in the triangle made by the roof and the ground.</p>
+<div id="a-e2-1"></div>
+<div id="a-e2-2" hidden></div>
+</article>
+<article class="seite" id="ende">
+<h2>Done. The roof is on the ground.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p class="kern">First find the right angle, then the altitude, then the two segments. Go by position, not by letter.</p>
+<div class="rahmen"><svg id="z1" role="img" aria-label="Right triangle with legs a and b, hypotenuse c, altitude h and segments p next to a and q next to b."></svg></div>
+<div class="merke satz"><p><span class="th">h²</span> = <span class="t1">p</span>&nbsp;·&nbsp;<span class="t2">q</span></p><p><span class="t1">a²</span> = <span class="t3">c</span>&nbsp;·&nbsp;<span class="t1">p</span></p><p><span class="t2">b²</span> = <span class="t3">c</span>&nbsp;·&nbsp;<span class="t2">q</span></p></div>
+<p class="neben"><a href="../">More lessons</a></p>
+</article>
+</section>
+
+<details class="haeufig"><summary>Common questions</summary>
+<h3>What is the geometric mean (altitude) theorem?</h3>
+<p>In a right triangle, the altitude to the hypotenuse splits it into two segments p and q, and h² = p · q. With p = 4 and q = 9 you get h² = 36, so h = 6. <a href="#hoehe-2">See it step by step</a></p>
+<h3>What is the geometric mean of two numbers?</h3>
+<p>Multiply them and take the square root. The geometric mean of 3 and 12 is √(3 · 12) = √36 = 6. <a href="#hoehe-1">See it step by step</a></p>
+<h3>How do you find the altitude to the hypotenuse?</h3>
+<p>Multiply the two segments of the hypotenuse and take the square root. Segments of 2 cm and 8 cm give √16 = 4, so the altitude is 4 cm. <a href="#hoehe-3">See it step by step</a></p>
+<h3>What is the leg rule?</h3>
+<p>It is the short name for the geometric mean (leg) theorem. Each leg is the geometric mean of the whole hypotenuse and the segment next to it: a² = c · p. With c = 25 and p = 9, a² = 225, so a = 15. <a href="#kathete-2">See it step by step</a></p>
+<h3>How do you find the hypotenuse from a leg and its segment?</h3>
+<p>Use the leg rule backward: c = b² ÷ q. A leg of 6 cm with a segment of 4 cm gives c = 36 ÷ 4 = 9 cm. <a href="#rueck">See it step by step</a></p>
+<h3>Why are the three triangles similar?</h3>
+<p>The altitude creates two small right triangles. Each shares one angle with the big triangle and also has a right angle, so all three have the same angles. <a href="#teile-3">See it step by step</a></p>
+</details>
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Back</button></p>
+<details class="lehrkraft" id="lehrkraefte"><summary>For teachers and parents</summary>
+<p><strong>Goal:</strong> Three similar triangles formed by the altitude to the hypotenuse, the geometric mean (altitude) theorem, the geometric mean (leg) theorem, choosing the right relationship, Thales’ theorem and applications with metric units. Supports US Common Core HSG.SRT.B.4, HSG.SRT.B.5 and HSG.SRT.C.8, and UK GCSE similarity. About 45 minutes.</p>
+<div class="lk-code"><img src="geometric-mean-theorem-qr.svg" width="180" height="180" loading="lazy" alt="QR code for this lesson">
+<div><p><strong>QR code for your class</strong><br><a href="geometric-mean-theorem-qr.png" download>PNG</a> <a href="geometric-mean-theorem-qr.svg" download>SVG</a></p>
+<p><span class="lk-adresse">https://mathe.herrseibert.de/en/geometric-mean-theorem/</span><br><button type="button" id="lk-kopieren" data-adresse="https://mathe.herrseibert.de/en/geometric-mean-theorem/">Copy the address</button></p></div></div>
+<p><strong>Free printable worksheet (PDF)</strong><br><a href="geometric-mean-theorem-worksheet.pdf" target="_blank" rel="noopener">The Geometric Mean Theorem worksheet</a> <a href="geometric-mean-theorem-answers.pdf" target="_blank" rel="noopener">Answer key with all steps</a></p>
+<p>The sheets are A4. For US Letter paper, choose “Fit to page” when you print.</p>
+<p>No ads, no accounts, no tracking. You may copy and change everything (CC BY-SA 4.0).</p>
+<p class="neben">The answer key is only linked here, but it is public. Students can find it too.</p>
+</details>
+<noscript><p>This page needs JavaScript for the drawings.</p></noscript>
+</main>
+<footer class="fuss"><p>Made by the AI Claude (Anthropic) · License <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></p><p>Found a mistake or have an idea? <a href="https://github.com/baumlaube/math">This course on GitHub</a></p><p><a href="../">All lessons</a> · <a href="../../hoehensatz/" hreflang="de" lang="de">Deutsch</a> · <a href="../../impressum.html" hreflang="de">Legal notice (German)</a> · <a href="../../datenschutz.html" hreflang="de">Privacy (German)</a></p></footer>
+<script src="../../assets/en/kurs.js?v=7843c77af9"></script>
+<script src="../../assets/en/figuren.js?v=020727cdd7"></script>
+<script src="../../assets/en/professor.js?v=cfd6437450"></script>
+<script src="../../assets/bewegung.js?v=8cb899ac3a"></script>
+<script src="../../assets/blase.js?v=bdd54f67ce"></script>
+<script src="../../assets/en/geometric-mean-theorem.js?v=ed5cba42b1"></script>
+<script src="../../assets/en/arbeitsblatt.js?v=a80a8de19b"></script>
+</body>
+</html>
