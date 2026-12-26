@@ -6,7 +6,7 @@
    Dasselbe Skript läuft auf „Gemischt üben in der 10. Klasse“ (gemischt-klasse-10). Dort hat jede Aufgabe ein Feld zuerst: Erst den Weg wählen, dann rechnen.
    „Zurück“ zeigt so die vorige Aufgabe mit denselben Zahlen, nach dem Neuladen mit neuen. Beim zweiten Mal zählt weiter der erste Versuch. */
 aufgabe.durchgang = "Schritt für Schritt:"; // in der Prüfungsübung sachlicher als in den Lektionen
-const ANZAHL = TEILA.anzahl || 8, ZWEIGE = { mittelschule: ["MS", "Mittelschule"], "realschule-2": ["R2", "Realschule, Gruppe II und III"], "realschule-1": ["R1", "Realschule, Gruppe I"] };
+const ANZAHL = TEILA.anzahl || 8, ZWEIGE = { quali: ["QA", "Quali"], mittelschule: ["MS", "Mittelschule"], "realschule-2": ["R2", "Realschule, Gruppe II und III"], "realschule-1": ["R1", "Realschule, Gruppe I"] };
 let zweig = "", reihe = [], stelle = 0, ergebnis = [], vorige = [], nr = 0, runden = {}; // runden: Zahlen der Aufgaben, nur im Speicher
 
 const teil = id => { ["wahl", "runde", "ergebnis"].forEach(x => { $(x).hidden = x !== id; }); scrollTo(0, 0); const h = $(id).querySelector("h1,h2"); h.tabIndex = -1; h.focus({ preventScroll: true }); };
@@ -66,7 +66,7 @@ const neueRunde = () => beginne(TEILA.runde(ZWEIGE[zweig][0], ANZAHL, vorige.map
 /* Adresse: ohne # die Auswahl, #mittelschule usw. eine Runde */
 function lesen() {
   const z = location.hash.slice(1), e = history.state?.e;
-  zweig = ZWEIGE[z] ? z : ""; pfad(); if (!zweig) return teil("wahl");
+  zweig = ZWEIGE[z] && (z !== "quali" || TEILA.TYPEN.some(t => t.g.QA)) ? z : ""; pfad(); if (!zweig) return teil("wahl");
   if (!e) { const { r, i, t, s } = history.state || {}; if (!t) { vorige = []; return neueRunde(); }
     const runde = runden[r] ??= { reihe: t.map(x => TEILA.TYPEN[x]), ergebnis: s, aufgaben: [] }; nr = r; stelle = i; ({ reihe, ergebnis } = runde); return stelleAufgabe(); }
   reihe = e.map(x => TEILA.TYPEN[x[0]]); ergebnis = e.map(x => x[1]); vorige = reihe; zeigErgebnis();
