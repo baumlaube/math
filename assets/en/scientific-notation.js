@@ -239,7 +239,7 @@ waehle($("a-weiter"), { frage: "Which distance is longer?", dann: laeuft("v1", 3
   ["Both are the same length", false, "Write out both numbers and count the zeros."]] });
 function minusBild(t) {
   const add = leeren($("v4"), 270, oben(t));
-  if (t < 0) { add(term([180, 96], "10^{−2}", { g: 100 })); add(schrift([360, 100], "oder")); add(term([540, 96], "10^{−3}", { g: 100 })); return void add(gr(schrift([360, 216], "Which is greater?", "t-z"), 46)); }
+  if (t < 0) { add(term([180, 96], "10^{−2}", { g: 100 })); add(schrift([360, 100], "or")); add(term([540, 96], "10^{−3}", { g: 100 })); return void add(gr(schrift([360, 216], "Which is greater?", "t-z"), 46)); }
   [["10^{−2}", "0.01", 640, HOCH], ["10^{−3}", "0.001", 64, GRUND]].forEach(([a, b, w, f], i) => { const y = 34 + i * 128; add(term([40, y], t > 400 + i * 700 ? `${a} = ${b}` : a, { g: 50, anker: "start" })); add(el("rect", { x: 40, y: y + 36, width: Math.max(1, w * weich(t, 1600, 1100)), height: 32, rx: 4, fill: f })); });
 }
 offen("v4", "10 to the power of negative 2 or 10 to the power of negative 3: Which is greater?", minusBild);

@@ -54,7 +54,7 @@ function wahl(ziel, { frage, antworten, fertig }) {
 function hilfeKnopf(h, aus, hilfen) { let stufe = 0; h.onclick = () => { stufe = Math.min(stufe + 1, hilfen.length); aus.className = "antwort hinweis"; aus.innerHTML = hilfen.slice(0, stufe).map(t => `<p>${t}</p>`).join(""); if (stufe === hilfen.length) h.hidden = true; else h.lastChild.textContent = "One more step"; inSicht(aus); }; return () => stufe; }
 const HILFE = `<button type="button" class="hilfe">${symbol("lightbulb")}<span>Help me</span></button>`, PRUEFEN = `<button type="button" class="haupt">${symbol("check")}Check</button>`;
 function mehrfach(ziel, { frage, zahlen, ist, warum, fehlt, hilfen, ok, fertig }) {
-  const { box, aus, sag } = huelle(ziel, frage, `<div class="zahlen" role="group" aria-label="Zahlen zum Antippen"></div><div class="fuss-knoepfe">${PRUEFEN}${HILFE}</div>`), an = new Set(), h = box.querySelector(".hilfe"), stufe = hilfeKnopf(h, aus, hilfen);
+  const { box, aus, sag } = huelle(ziel, frage, `<div class="zahlen" role="group" aria-label="Numbers to tap"></div><div class="fuss-knoepfe">${PRUEFEN}${HILFE}</div>`), an = new Set(), h = box.querySelector(".hilfe"), stufe = hilfeKnopf(h, aus, hilfen);
   zahlen.forEach(n => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.setAttribute("aria-pressed", "false"); box.querySelector(".zahlen").append(b);
     b.onclick = () => { if (box.classList.contains("geloest")) return; an.has(n) ? an.delete(n) : an.add(n); b.classList.toggle("an", an.has(n)); b.setAttribute("aria-pressed", an.has(n)); }; });
   box.querySelector(".haupt").onclick = () => { const falsch = zahlen.find(n => an.has(n) && !ist(n)), offen = zahlen.filter(n => ist(n) && !an.has(n));
@@ -265,7 +265,7 @@ folge($("a-eins-zwei"), [
     if (phase === "prim") { const s = naechste(); if (n !== s) return r(pr.has(n) ? `${n} is already circled. Look for the next one.` : `${n} is still there, but there is a smaller one. Start at the top left.`); kreis(n); p = n; phase = "viel"; offen = Math.min(3, rest().length); return sag(`${n} is a prime number, so it stays. Its other multiples are not prime, because they have ${n} as a factor. ${n === 7 ? "<strong>Only one of them is still there. Tap it.</strong>" : `<strong>Tap three multiples of ${n}.</strong> The sieve crosses out the rest.`}`); }
     if (n === p) return r(`${p} itself stays, it is a prime number. We are looking for its multiples, for example ${p} × ${rest()[0] / p}.`);
     if (n % p) return r(`${n} is not a multiple of ${p}: ${n} ÷ ${p} = ${Math.floor(n / p)} R ${n % p}.`);
-    streich(n); offen--; if (offen > 0) return sag(`${n} = ${n / p} × ${p}, weg damit. <strong>Noch ${offen === 1 ? "one" : offen}.</strong>`); sag(`${n} = ${n / p} × ${p}, so cross it out.`); raeumen();
+    streich(n); offen--; if (offen > 0) return sag(`${n} = ${n / p} × ${p}, so cross it out. <strong>Left to go: ${offen === 1 ? "one" : offen}.</strong>`); sag(`${n} = ${n / p} × ${p}, so cross it out.`); raeumen();
   }
   reihe(N).forEach(i => { const n = i + 1, b = document.createElement("button"); b.type = "button"; b.textContent = n; B[n] = b; b.onclick = () => tipp(n); feld.append(b); });
   h.onclick = () => { if (laeuft || fertig) return; const n = phase === "eins" ? 1 : phase === "prim" ? naechste() : rest()[0]; sag(phase === "eins" ? "Tap 1. It is not a prime number." : phase === "prim" ? `The smallest number still left is ${n}. Tap it.` : `${n / p} × ${p} = ${n}. Tap ${n}.`, "hinweis"); B[n].focus({ preventScroll: true }); };

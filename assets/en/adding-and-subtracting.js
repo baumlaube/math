@@ -79,7 +79,7 @@ function wahl(ziel, { frage, antworten, fertig }) {
 function hilfeKnopf(h, aus, hilfen) { let stufe = 0; h.onclick = () => { stufe = Math.min(stufe + 1, hilfen.length); aus.className = "antwort hinweis"; aus.innerHTML = hilfen.slice(0, stufe).map(t => `<p>${t}</p>`).join(""); if (stufe === hilfen.length) h.hidden = true; else h.lastChild.textContent = "One more step"; inSicht(aus); }; return () => stufe; }
 const HILFE = `<button type="button" class="hilfe">${symbol("lightbulb")}<span>Help me</span></button>`, PRUEFEN = `<button type="button" class="haupt">${symbol("check")}Check</button>`;
 function mehrfach(ziel, { frage, klasse = "", dinge = ["number", "numbers"], zahlen, ist, warum, fehlt, hilfen, ok, fertig, beiTipp = () => {} }) {
-  const { box, aus, sag } = huelle(ziel, frage, `<div class="zahlen ${klasse}" role="group" aria-label="${dinge[1]} zum Antippen"></div><div class="fuss-knoepfe">${PRUEFEN}${HILFE}</div>`), an = new Set(), h = box.querySelector(".hilfe"), stufe = hilfeKnopf(h, aus, hilfen);
+  const { box, aus, sag } = huelle(ziel, frage, `<div class="zahlen ${klasse}" role="group" aria-label="${dinge[1]} to tap"></div><div class="fuss-knoepfe">${PRUEFEN}${HILFE}</div>`), an = new Set(), h = box.querySelector(".hilfe"), stufe = hilfeKnopf(h, aus, hilfen);
   zahlen.forEach(n => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.setAttribute("aria-pressed", "false"); box.querySelector(".zahlen").append(b);
     b.onclick = () => { if (box.classList.contains("geloest")) return; an.has(n) ? an.delete(n) : an.add(n); b.classList.toggle("an", an.has(n)); b.setAttribute("aria-pressed", an.has(n)); if (an.has(n)) beiTipp(n); }; });
   box.querySelector(".haupt").onclick = () => { const falsch = zahlen.find(n => an.has(n) && !ist(n)), offen = zahlen.filter(n => ist(n) && !an.has(n));
@@ -109,7 +109,7 @@ function karten(ziel, { frage, karten: K, beiKarte = () => {}, tipp, fertig }) {
 }
 const HK = (t, haupt = true) => `<button type="button" class="${haupt ? "haupt" : ""}">${t}</button>`;
 function paarSuche(ziel, s) {
-  const { box, aus, sag } = huelle(ziel, s.frage, `<div class="zahlen${s.zahlen.length === 9 ? " drei" : ""}" role="group" aria-label="Zahlen zum Antippen"></div><div class="fuss-knoepfe">${HILFE}</div>`), stufe = hilfeKnopf(box.querySelector(".hilfe"), aus, s.hilfen), da = []; let an = null;
+  const { box, aus, sag } = huelle(ziel, s.frage, `<div class="zahlen${s.zahlen.length === 9 ? " drei" : ""}" role="group" aria-label="Numbers to tap"></div><div class="fuss-knoepfe">${HILFE}</div>`), stufe = hilfeKnopf(box.querySelector(".hilfe"), aus, s.hilfen), da = []; let an = null;
   s.zahlen.forEach(v => { const b = document.createElement("button"); b.type = "button"; b.textContent = v; box.querySelector(".zahlen").append(b);
     b.onclick = () => { if (b.classList.contains("gut") || box.classList.contains("geloest")) return; if (!an) { an = { v, b }; b.classList.add("an"); return s.bild(da, v); } if (an.b === b) { b.classList.remove("an"); an = null; return s.bild(da); }
       const w = an.v; an.b.classList.remove("an"); if (v + w !== s.summe) { an = null; s.bild(da); return sag(false, s.warum(w, v)); }
@@ -316,7 +316,7 @@ function kasseBild(l, da = 0) {
 }
 let LEG = [];
 function kasseBau(ziel, s) {
-  const l = LEG = [], { box, aus, sag } = huelle(ziel, s.frage, `<div class="zahlen drei" role="group" aria-label="Geld zum Hinlegen"></div><div class="fuss-knoepfe">${HK("Take back the last one", false)}${HILFE}</div>`), stufe = hilfeKnopf(box.querySelector(".hilfe"), aus, s.hilfen), summe = () => 68 + l.reduce((a, b) => a + b, 0), leer = () => { aus.className = "antwort"; aus.innerHTML = ""; };
+  const l = LEG = [], { box, aus, sag } = huelle(ziel, s.frage, `<div class="zahlen drei" role="group" aria-label="Money to put down"></div><div class="fuss-knoepfe">${HK("Take back the last one", false)}${HILFE}</div>`), stufe = hilfeKnopf(box.querySelector(".hilfe"), aus, s.hilfen), summe = () => 68 + l.reduce((a, b) => a + b, 0), leer = () => { aus.className = "antwort"; aus.innerHTML = ""; };
   [1, 2, 5, 10, 20, 50].forEach(n => { const b = document.createElement("button"); b.type = "button"; b.textContent = "€" + n; box.querySelector(".zahlen").append(b); b.onclick = () => { if (box.classList.contains("geloest")) return; if (summe() + n > 100) return sag(false, `Then price and change would make €${summe() + n}. But you only got €100. Pick something smaller.`); if (l.length > 14) return sag(false, "That many coins don’t fit on the table. Take some back and use bills."); l.push(n); leer(); kasseBild(l); if (summe() === 100) { box.classList.add("geloest"); s.fertig(aus, stufe()); } }; });
   box.querySelector(".fuss-knoepfe button").onclick = () => { if (box.classList.contains("geloest")) return; l.pop(); leer(); kasseBild(l); }; kasseBild(l);
 }

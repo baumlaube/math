@@ -270,7 +270,7 @@ function karte(svg, zeilen, summe) {
   zeilen.forEach(([a, b, f = "", g = ""], i) => { const y = 56 + i * 58; add(schrift([100, y], a, f, "start")); add(schrift([620, y], b, g || f, "end")); });
   if (summe) { const y = 56 + zeilen.length * 58; add(linie([100, y - 22], [620, y - 22], { stroke: "var(--text)", "stroke-width": 3 })); add(schrift([100, y + 16], summe[0], "", "start")); add(schrift([620, y + 16], summe[1], "t-gross", "end")); }
 }
-const bowling = n => karte($(n[0]), [["Shoe rental", "€3", "", "t-gross"], [n[1], "€4 each", "t-z", "t-gross"]], ["zusammen", "€15"]);
+const bowling = n => karte($(n[0]), [["Shoe rental", "€3", "", "t-gross"], [n[1], "€4 each", "t-z", "t-gross"]], ["total", "€15"]);
 bowling(["t1", "x games"]); bowling(["t2", "x games"]);
 auswahl($("a-text"), { frage: "x is the number of games. Which equation fits?", antworten: [
   ["3x + 4 = 15", false, "Then each game would cost €3 and the shoes €4. It is the other way around."],

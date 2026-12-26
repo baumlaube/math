@@ -39,7 +39,7 @@ function koord(svg, o) {
 const laeufe = new Map(), halt = svg => laeufe.set(svg, (laeufe.get(svg) || 0) + 1);
 function nochmal(svg, f) {
   const r = svg.closest(".rahmen"); let b = r.querySelector(".wieder");
-  if (!b) { r.classList.add("mit-ecke"); r.insertAdjacentHTML("beforeend", `<div class="ecke wieder"><button type="button" class="rund" aria-label="Bewegung noch mal ansehen" title="Noch mal ansehen">${symbol("arrow-clockwise")}</button></div>`); b = r.querySelector(".wieder"); }
+  if (!b) { r.classList.add("mit-ecke"); r.insertAdjacentHTML("beforeend", `<div class="ecke wieder"><button type="button" class="rund" aria-label="Watch the motion again" title="Watch again">${symbol("arrow-clockwise")}</button></div>`); b = r.querySelector(".wieder"); }
   b.hidden = ruhig; b.firstChild.onclick = f;
 }
 function bewegung(svg, ms, zeichne) {

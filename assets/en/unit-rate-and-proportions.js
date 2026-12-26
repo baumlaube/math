@@ -228,7 +228,7 @@ function zweiTafeln(t = null) {
     G(rechteck(X - 8, 4, 340, 320, { fill: PAP, "fill-opacity": .01 })); G(schrift([X + W / 2, 30], name)); G(rechteck(X, 58, W, 54, { fill: "var(--linie)", opacity: .45 })); G(rechteck(X, 58, W, 54 + 64 * 3, { fill: "none", stroke: LEISE, "stroke-width": 4, rx: 4, class: "rand" })); G(linie([X + LB, 58], [X + LB, 304], { stroke: LEISE, "stroke-width": 3 }));
     G(schrift([X + LB / 2, 87], kopf[0], "t-klein")); G(schrift([X + (LB + W) / 2, 87], kopf[1], "t-gross"));
     z.forEach(([a, b], i) => { const y = 112 + 64 * i; G(linie([X, y], [X + W, y], { stroke: LEISE, "stroke-width": i ? 1.5 : 3 })); G(schrift([X + LB / 2, y + 34], a + NB + e, "t-klein")); G(schrift([X + (LB + W) / 2, y + 34], "€" + b, "t-gross")); if (t !== null) { const s = schrift([X + W + 12, y + 34], zz(b / a), k ? "t-z" : "t-gut", "start"); s.setAttribute("opacity", weich(t, 200 + i * 500, 350)); G(s); } });
-    if (t !== null) { const s = schrift([X + W + 12, 87], `je${NB}${e}`, "", "start"); G(s); }
+    if (t !== null) { const s = schrift([X + W + 12, 87], `per${NB}${e}`, "", "start"); G(s); }
     g.onclick = () => tippTafel(k); g.onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); tippTafel(k); } }; add(g);
   });
 }
@@ -269,11 +269,11 @@ function geschenk(n, { t = null, kasten = false } = {}) {
   add(linie([X(0), Y(0)], [X(12.5), Y(0)], a)); add(linie([X(0), Y(0)], [X(0), Y(38.5)], a)); for (const x of [2, 4, 6, 8, 10, 12]) { add(linie([X(x), Y(0) - 6], [X(x), Y(0) + 6], a)); add(schrift([X(x), Y(0) + 24], String(x), "t-klein")); } for (const y of [12, 24, 36]) { add(linie([X(0) - 6, Y(y)], [X(0) + 6, Y(y)], a)); add(schrift([X(0) - 12, Y(y)], String(y), "t-gross", "end")); }
   add(schrift([X(12.5), Y(0) + 66], "People", "t-klein", "end")); add(schrift([X(0) + 20, 24], "€ per person", "t-gross", "start"));
   if (t !== null) { const u = weich(t, 1100, 900), p = bis(111).map(i => 1 + i / 10).filter(x => x <= 1 + 11 * u); if (p.length > 1) add(el("polyline", { points: punkte(p.map(x => [X(x), Y(36 / x)])), fill: "none", stroke: BLAU, "stroke-width": 4, "stroke-dasharray": "9 8" })); }
-  if (kasten) { const k = [X(0), Y(36 / n), X(n) - X(0), Y(0) - Y(36 / n)]; add(rechteck(...k, { fill: ZF, opacity: .16 })); add(rechteck(...k, { fill: "none", stroke: ZF, "stroke-width": 3 })); add(schrift([420, 110], `${n} Personen × €${zz(36 / n)} = €36`, "t-z")); }
-  else { add(linie([X(0), Y(4)], [X(12.5), Y(4)], { stroke: GRUEN, "stroke-width": 3, "stroke-dasharray": "4 8" })); add(schrift([X(12.5), Y(4) - 28], `Ziel: €4`, "t-gut", "end")); if (t === null) add(linie([X(n), Y(0)], [X(n), Y(36)], { stroke: ZF, "stroke-width": 4, "stroke-dasharray": "10 9" })); }
+  if (kasten) { const k = [X(0), Y(36 / n), X(n) - X(0), Y(0) - Y(36 / n)]; add(rechteck(...k, { fill: ZF, opacity: .16 })); add(rechteck(...k, { fill: "none", stroke: ZF, "stroke-width": 3 })); add(schrift([420, 110], `${n} people × €${zz(36 / n)} = €36`, "t-z")); }
+  else { add(linie([X(0), Y(4)], [X(12.5), Y(4)], { stroke: GRUEN, "stroke-width": 3, "stroke-dasharray": "4 8" })); add(schrift([X(12.5), Y(4) - 28], `Goal: €4`, "t-gut", "end")); if (t === null) add(linie([X(n), Y(0)], [X(n), Y(36)], { stroke: ZF, "stroke-width": 4, "stroke-dasharray": "10 9" })); }
   bis(12).map(i => i + 1).forEach(x => { if (x !== n && (geprueft.has(x) || (t !== null && t > 200 + x * 70))) add(scheibe(X(x), Y(36 / x), 7, { fill: BLAU })); }); if (geprueft.has(n) || t !== null) add(scheibe(X(n), Y(36 / n), 12, { fill: ZF }));
 }
-$("leute").oninput = () => { const n = +$("leute").value; geschenk(n); $("leute-text").textContent = n; $("leute").setAttribute("aria-valuetext", `${n} ${n === 1 ? "Person" : "Personen"}`); const m = $("u1-text"); m.className = "meldung"; m.textContent = ""; };
+$("leute").oninput = () => { const n = +$("leute").value; geschenk(n); $("leute-text").textContent = n; $("leute").setAttribute("aria-valuetext", `${n} ${n === 1 ? "person" : "people"}`); const m = $("u1-text"); m.className = "meldung"; m.textContent = ""; };
 $("leute").oninput();
 $("u1-pruefen").onclick = () => {
   const m = $("u1-text"), n = +$("leute").value, w = 36 / n; if (m.classList.contains("ok")) return; geprueft.add(n);

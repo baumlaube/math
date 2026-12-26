@@ -9,7 +9,7 @@ const leeren = (svg, h) => { svg.setAttribute("viewBox", `0 0 720 ${h}`); svg.re
 const zeigt = (e, u) => (e.setAttribute("opacity", Math.min(Math.max(u, 0), 1)), e);
 const kasten = (x, y, b, h, op, f = EUR, mehr = {}) => el("rect", { x, y, width: Math.max(b, 0), height: Math.max(h, 0), fill: f, "fill-opacity": op, stroke: f, "stroke-width": 3, ...mehr });
 const pfeilweg = (d, spitze, mehr = {}) => el("path", { d: d + spitze, fill: "none", stroke: TXT, "stroke-width": 3.5, "stroke-linecap": "round", "stroke-linejoin": "round", ...mehr });
-const vorlesen = s => String(s || "").replace("?", "gesucht");
+const vorlesen = s => String(s || "").replace("?", "unknown");
 function steht(id, zeichne) { const svg = $(id), r = svg.closest(".rahmen"); laeufe.set(svg, (laeufe.get(svg) || 0) + 1); r.classList.remove("klebt"); r.querySelector(".ecke")?.remove(); zeichne(svg, 1e9); }
 const laeuft = (id, ms, zeichne, links = null) => bewegung($(id), ms, t => zeichne($(id), t), links);
 const S = 'stroke="#24221f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';

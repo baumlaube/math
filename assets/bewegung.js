@@ -16,7 +16,7 @@ function bewegung(svg, ms, bild, links = null) {
   if (ruhig) return bild(ms);
   rahmen.querySelector(".ecke")?.remove();
   const ecke = document.createElement("div"); ecke.className = "ecke"; if (links !== null) ecke.style.cssText = `left:calc(${links}% - 1.375rem);top:.1rem`;
-  ecke.innerHTML = `<button type="button" class="rund" aria-label="Noch mal ansehen" title="Noch mal ansehen">${symbol("arrow-clockwise")}</button>`;
+  ecke.innerHTML = `<button type="button" class="rund" aria-label="${document.documentElement.lang === "en" ? "Watch again" : "Noch mal ansehen"}" title="${document.documentElement.lang === "en" ? "Watch again" : "Noch mal ansehen"}">${symbol("arrow-clockwise")}</button>`;
   ecke.firstChild.onclick = () => bewegung(svg, ms, bild, links); rahmen.append(ecke);
   const gerufen = performance.now(), fremd = neuGezeichnet(svg); let start = null;
   bild(0);

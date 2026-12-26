@@ -95,7 +95,7 @@ function zinszeilen(svg, zeilen, ab = 1e9, t = 1e9) {
       if (txt) zeigt(add(schrift([x + (k ? b : 0) + 14, y + 26], txt, "t-klein", "start")), (los - k * 1100 - 700) / 200); x += b; });
     if (summe) { const u = (los - (teile.length - 1) * 1100 - 800) / 200; if (teile.length) zeigt(add(schrift([x + 14, y + 26], summe, farbe(summe, "t-klein"), "start")), u); else add(schrift([20, y + 26], summe, farbe(summe, "t-klein"), "start")); }
   });
-  svg.setAttribute("aria-label", "Only the interest, one bar for each year. " + zeilen.map(([n, s, te]) => `${n}: ${(s || te?.map(x => x[1]).join(" ") || "").replace("?", "gesucht")}.`).join(" "));
+  svg.setAttribute("aria-label", "Only the interest, one bar for each year. " + zeilen.map(([n, s, te]) => `${n}: ${(s || te?.map(x => x[1]).join(" ") || "").replace("?", "unknown")}.`).join(" "));
 }
 const vorab = (ziel, n) => { ziel.querySelector("input").value = zahl(n, 6); ziel.querySelector("form").requestSubmit(); };
 function reihe(ziel, schritte, wie = "Step") {
@@ -251,7 +251,7 @@ reihe($("a-anfang"), [
     fehler: [{ wert: 2.2, text: "2.2 is 1.1 × 2. But 1.1² means 1.1 × 1.1.", tol: .001 }, { wert: 1.2, text: "Almost. Calculate exactly: 11 × 11 = 121.", tol: .001 }, { wert: 1.1, text: "That is only one year.", tol: .001 }, { wert: 121, text: "11 × 11 = 121. Now only the decimal point is missing.", tol: .001 }], sonst: "Calculate 1.1 × 1.1.", hilfen: ["1.1² means 1.1 × 1.1.", "Calculate without the decimal point: 11 × 11 = 121.", "The two factors have 2 decimal places in all: 1.21."] },
   { text: "From the start to the end, the debt was multiplied by 1.21. At the end it is €605.", frage: "How much money did the snack stand borrow at the start?", einheit: "€", wert: 500, tol: .06, vor: () => paarSteht("r1", KI({ hin: "× 1.21", rueck: "?" })), nach: () => paarLaeuft("r1", KI({ K: 500, a: "€500", hin: "× 1.21", rueck: "÷ 1.21" }), "rueck"), ok: "The opposite of multiplying is dividing: €605 ÷ 1.21 = €500. Check: €500 × 1.1 = €550, and €550 × 1.1 = €605.",
     fehler: irrwege({ K: 500, p: 10, n: 2, rueck: true }), sonst: "You are going back. What is the opposite of multiplying by 1.21?", hilfen: ["From the start to the end, the debt was multiplied by 1.21.", "To go back, divide by 1.21.", "605 ÷ 1.21 = 500."] }]);
-paarSteht("r2", { K: null, E: 2000, a: "?", b: "€2,000", ta: "heute", tb: "after 5 years", hin: "every year × 1.02" });
+paarSteht("r2", { K: null, E: 2000, a: "?", b: "€2,000", ta: "today", tb: "after 5 years", hin: "every year × 1.02" });
 $("heft-2").innerHTML = heftSchritte([
   ["Write down what you know. This time you know the end.", "A = €2,000<br>r = 0.02, t = 5"], ["100% and 2% make 102%. Write that as a decimal. That is the growth factor.", "102% = 102 ÷ 100 = 1.02<br>b = 1.02"], ["Write down the formula and plug in the numbers. We want P.", `${HK}<br>€2,000 = P × 1.02⁵`],
   ["Get P by itself. Divide both sides of the equation by 1.02⁵.", "P = €2,000 ÷ 1.02⁵"], ["Type it all in at once and round to the nearest cent at the end.", "P ≈ €1,811.46"], ["Check: calculate forward again.", "€1,811.46 × 1.02⁵ ≈ €2,000"], ["Write down an answer.", "Ada has to deposit €1,811.46 today."]]);

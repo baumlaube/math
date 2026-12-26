@@ -23,7 +23,7 @@ function zettel(add, x, y, titel, posten, summe, w = ZW) {
     return Array.from({ length: n }, (_, k) => { const p = [x + w - 32 - (n - 1 - k) * d, Y]; if (k < n - fehlt) add(ding(art, ...p)); return p; });
   });
   const u = y + 60 + posten.length * ZZ; add(linie([x + 18, u + 2], [x + w - 18, u + 2], { stroke: "var(--text)", "stroke-width": 3 }));
-  add(gross([x + 20, u + 32], "zusammen", "", "start", 30)); add(gross([x + w - 20, u + 32], summe, "t-gross", "end", 38));
+  add(gross([x + 20, u + 32], "total", "", "start", 30)); add(gross([x + w - 20, u + 32], summe, "t-gross", "end", 38));
   return plaetze;
 }
 const I_EIS = [["eis", 2], ["limo", 1]], II_EIS = [["eis", 1], ["limo", 1]];
@@ -230,7 +230,7 @@ function probierZettel() {
   m.className = "antwort nur-stab " + (gut ? "ok" : paare.length ? "" : "hinweis"); m.innerHTML = gut ? `<p><strong>That works.</strong> ${liste}. Now find another possibility.</p>` : `<p>${paare.length ? `Found: ${liste}. ` : ""}With your prices, the 2 cones and the soda cost €${s}. That is ${s > 7 ? "too much" : "too little"}.</p>`;
 }
 [["A cone costs", "x", () => preisE, v => { preisE = v; }, 3, "Cone"], ["A soda costs", "y", () => preisL, v => { preisL = v; }, 6, "Soda"]].forEach(([t, k, lesen, setzen, max, was]) => {
-  const d = document.createElement("div"); d.className = "steller"; d.innerHTML = `<span>${t}</span><button type="button" aria-label="${was} 1 Euro billiger">−</button><b class="${k}"></b><button type="button" aria-label="${was} 1 Euro teurer">+</button>`;
+  const d = document.createElement("div"); d.className = "steller"; d.innerHTML = `<span>${t}</span><button type="button" aria-label="${was}: 1 euro less">−</button><b class="${k}"></b><button type="button" aria-label="${was}: 1 euro more">+</button>`;
   const [a, b] = d.querySelectorAll("button"), z = () => { d.querySelector("b").textContent = "€" + lesen(); a.disabled = lesen() <= 1; b.disabled = lesen() >= max; };
   a.onclick = () => { setzen(lesen() - 1); z(); probierZettel(); }; b.onclick = () => { setzen(lesen() + 1); z(); probierZettel(); }; z(); $("steller").append(d);
 });

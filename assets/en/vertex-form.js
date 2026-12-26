@@ -474,7 +474,7 @@ let endLauf = 0;
 async function trocken() {
   const n = ++endLauf, alt = () => n !== endLauf || !$("sz").getBoundingClientRect().height, sag = t => { $("blase-ende").textContent = t; $("blase-ende").hidden = !t; }, r = $("sz").closest(".rahmen"), letztes = "“I didn’t figure in the jumping.”";
   $("ende-titel").textContent = "Dry. Almost."; $("ende-rest").hidden = false; r.classList.add("klebt"); $("sz").setAttribute("aria-label", "The professor stands 1 meter from the hose, right under the highest point of the water jet. He jumps for joy and bumps his head into the jet. The kid with the camera is on the right.");
-  if (!ruhig && !r.querySelector(".ecke")) { r.classList.add("mit-ecke"); r.insertAdjacentHTML("beforeend", `<div class="ecke" style="left:.3rem;right:auto"><button type="button" class="rund" aria-label="Noch mal ansehen" title="Noch mal ansehen">${symbol("arrow-clockwise")}</button></div>`); r.querySelector(".ecke button").onclick = trocken; }
+  if (!ruhig && !r.querySelector(".ecke")) { r.classList.add("mit-ecke"); r.insertAdjacentHTML("beforeend", `<div class="ecke" style="left:.3rem;right:auto"><button type="button" class="rund" aria-label="Watch again" title="Watch again">${symbol("arrow-clockwise")}</button></div>`); r.querySelector(".ecke button").onclick = trocken; }
   if (ruhig) { SZ({ prof: 1, spur: LANDE, nass: true, pfuetze: 1, kind: 1, nach: add => massE(add, 1) }); return sag(letztes); }
   sag(""); SZ({ prof: 2.95 }); await warte(800); if (alt()) return;
   await verlauf(2200, (u, t) => SZ({ prof: 2.95 - 1.95 * u, kipp: 2.5 * Math.sin(t / 90), wie: ["steht", { schritt: t / 90 }] }), alt); if (alt()) return;

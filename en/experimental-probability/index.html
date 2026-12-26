@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<!-- Built by tools/englisch.py. Do not edit. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experimental Probability: Dice Rolls and Counting Outcomes</title>
+<meta name="description" content="Is a six due after five rolls without one? Learn experimental probability, relative frequency and how to count outcomes. Free practice and worksheet.">
+<link rel="canonical" href="https://mathe.herrseibert.de/en/experimental-probability/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Adds Up">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Experimental Probability: Five rolls and no six. Is a six due now?">
+<meta property="og:description" content="Is a six due after five rolls without one? Learn experimental probability, relative frequency and how to count outcomes. Free practice and worksheet.">
+<meta property="og:url" content="https://mathe.herrseibert.de/en/experimental-probability/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/en/experimental-probability.jpg?v=3db872aa">
+<meta property="og:image:alt" content="Five rolls and no six. Is a six due now? Scene with Professor Thumb from the lesson Experimental Probability.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://mathe.herrseibert.de/zufall-zaehlen/">
+<link rel="alternate" hreflang="en" href="https://mathe.herrseibert.de/en/experimental-probability/">
+<link rel="alternate" hreflang="x-default" href="https://mathe.herrseibert.de/en/experimental-probability/">
+<link rel="stylesheet" href="../../assets/lektion.css?v=92acd6f861">
+<link rel="stylesheet" href="../../assets/zufall-zaehlen.css?v=4c2d17c008">
+<link rel="stylesheet" href="../../assets/arbeitsblatt.css?v=8e12bf6565">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Math Adds Up","item":"https://mathe.herrseibert.de/en/"},{"@type":"ListItem","position":2,"name":"Experimental Probability","item":"https://mathe.herrseibert.de/en/experimental-probability/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Experimental Probability","alternateName":["Five rolls and no six. Is a six due now?","Probability and counting","Relative frequency","Counting principle, permutations and combinations"],"description":"Is a six due after five rolls without one? Learn experimental probability, relative frequency and how to count outcomes. Free practice and worksheet.","url":"https://mathe.herrseibert.de/en/experimental-probability/","image":"https://mathe.herrseibert.de/assets/teilen/en/experimental-probability.jpg?v=3db872aa","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":["Lesson","Practice problems","Worksheet"],"interactivityType":"active","timeRequired":"PT50M","educationalLevel":"Grade 7","typicalAgeRange":"12-14","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.7.SP.A.2"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.7.SP.C.6"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.7.SP.C.7"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.7.SP.C.8"}],"about":{"@type":"Thing","name":"Experimental Probability"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","translationOfWork":{"@id":"https://mathe.herrseibert.de/zufall-zaehlen/"},"isPartOf":{"@type":"WebSite","name":"Math Adds Up","url":"https://mathe.herrseibert.de/en/"}}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="You are here"><ol><li><a href="../" data-symbol="logo">Math</a></li><li><a href="./" id="pfad-lektion">Experimental Probability</a></li><li aria-current="page" id="pfad-hier">The booth</li></ol></nav>
+<nav class="schritte" aria-label="Steps"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="The booth" hidden>
+<article class="seite film film3d-seite" id="bude-1" data-aufgabe>
+<h1>Experimental probability: five rolls, no six. Is a six due now?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film hell" id="film-bild"></div>
+<svg id="b1" class="nur-stab hell" role="img" aria-label="A carnival booth. An ice cream scoop hangs over the professor, with a 6 below it. Next to it hangs a tub of water that says 1 2 3 4 5. The number cube drops out of a chute onto the table. The professor is holding an umbrella. At the bottom there is room for 6 rolls."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="What next?" hidden><p>Five rolls, and not a single 6.<strong>Is the 6 more likely now than usual?</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Replay</button><button type="button" id="film-weiter" data-symbol="arrow-right">Continue</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Watch again" title="Watch again"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Hide the professor" title="Hide the professor"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">If he rolls a six, the ice cream falls down. For any other number, the tub tips over.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Roll 6 times for the professor.</p>
+<div class="knoepfe nur-stab"><button type="button" class="haupt" id="b1-los">Roll</button></div>
+<p class="meldung nur-stab" id="b1-text" role="status"></p>
+<p class="nur-stab">A six wins ice cream. Any other number tips over the tub. Five rolls, and no six came up. So the professor thinks, “Now the six has to come.” You will check in a moment if that is true.</p>
+</article>
+</section>
+<section data-titel="No memory" hidden>
+<article class="seite" id="ged-1" data-aufgabe>
+<h2>What comes after five rolls without a six?</h2>
+<div class="rahmen"><svg id="g1" role="img" aria-label="On top, five dice without a six, then a question mark. Below, a bar graph with six bars: how often the next roll was a 1, 2, 3, 4, 5 or 6."></svg></div>
+<p>The computer rolls until there is no six 5 times in a row. Then it writes down only the <strong>next</strong> roll and starts over. It does this until it has written down 6,000 next rolls.</p>
+<div id="g1-tipp"><p class="kern">What do you think the next roll will be?</p>
+<div class="auswahl"><button type="button">A six comes up more often than the other numbers</button><button type="button">All numbers come up about equally often</button><button type="button">A six comes up less often than the other numbers</button></div></div>
+<p class="meldung" id="g1-text" role="status"></p>
+<div class="knoepfe"><button type="button" class="haupt" id="g1-los" hidden>Try it</button></div>
+<div id="a-g1" hidden></div>
+</article>
+<article class="seite" id="sicher-1" data-aufgabe>
+<h2>Impossible, possible or certain?</h2>
+<div class="rahmen"><svg id="c1" role="img" aria-label="An open bag with 5 red marbles and 1 blue marble."></svg></div>
+<p>There are 5 red marbles and 1 blue marble in the bag. You pull one out without looking.</p>
+<p class="kern">In each row, tap what is true.</p>
+<div id="sicher-zeilen" class="zeilenwahl"></div>
+<p class="meldung" id="sicher-text" role="status"></p>
+</article>
+<article class="seite" id="folge-1" data-aufgabe>
+<h2>What do real rolls look like?</h2>
+<p>The professor was supposed to roll 30 times. He was too lazy and made up the numbers. Soon you will find his list. First, take a look at real rolls.</p>
+<p class="kern">Roll 30 times yourself.</p>
+<div class="rahmen"><svg id="f1" role="img" aria-label="30 dice in three rows."></svg></div>
+<div class="knoepfe"><button type="button" class="haupt" id="f1-los">Roll 30 times</button></div>
+<p class="meldung" id="f1-text" role="status"></p>
+<div id="f2-teil" hidden><p>Here are two lists with 30 rolls each. One comes from a real number cube. The professor made up the other one. Read each row from left to right.</p>
+<div class="rahmen"><svg id="f2" role="img" aria-label="List A and List B with 30 rolls each. In List A, the same number never comes twice in a row. In List B, that happens 6 times."></svg></div>
+<div id="a-f2"></div></div>
+</article>
+</section>
+<section data-titel="How often?" hidden>
+<article class="seite" id="anteil-1" data-aufgabe>
+<h2>How often did a four come up?</h2>
+<div class="rahmen"><svg id="h1" role="group" aria-label="20 dice in four rows of five."></svg></div>
+<p>Here are 20 rolls.</p>
+<p class="kern" id="h1-auftrag">Tap all the fours.</p>
+<p class="meldung" id="h1-text" role="status"></p>
+<div id="a-h1" hidden></div>
+<p class="neben">Review: <a href="../mean-median-mode/">tally charts and graphs</a></p>
+</article>
+<article class="seite" id="heft-1-seite">
+<h2>This is how to write relative frequency.</h2>
+<div class="rahmen"><svg id="h2" role="img" aria-label="40 circles for 40 shots at the basket. 8 of them are filled in. Those are the baskets made."></svg></div>
+<p>Mia takes 40 shots. She makes 8 of them. The <strong>relative frequency</strong> tells you what share of all her shots went in. How big is it?</p>
+<div class="tafel" id="heft-1"></div>
+<p>You can write relative frequency as a fraction, a decimal or a percent. All of them count.</p>
+<p class="neben">Review: <a href="../what-is-a-fraction/">fractions</a> and <a href="../how-to-calculate-percentages/">percents</a></p>
+</article>
+<article class="seite" id="quote-1" data-aufgabe>
+<h2>Who shoots better, Ana or Ben?</h2>
+<div class="rahmen"><svg id="h3" role="img" aria-label="Ana: 20 shots, 12 made. Ben: 30 shots, 15 made. Filled circles are made shots."></svg></div>
+<p>Ana takes 20 shots and makes 12. Ben takes 30 shots and makes 15. Ben says, “15 is more than 12. So I am the better shooter.”</p>
+<p>Check this with relative frequency.</p>
+<div id="a-h3"></div>
+</article>
+</section>
+<section data-titel="Many trials" hidden>
+<article class="seite" id="viele-1" data-aufgabe>
+<h2>When are the bars almost the same height?</h2>
+<div class="rahmen"><svg id="v1" role="img" aria-label="Bar graph with six bars for the numbers 1 to 6. The side shows the share in percent, from 0 to 60."></svg></div>
+<p>Each bar shows the relative frequency of a number, which is its share of all rolls. Every time you press a button, it starts over. The old rolls don’t count.</p>
+<p class="kern">Press each button at least 2 times. Watch how much the bars change.</p>
+<div class="knoepfe" id="v1-knoepfe"><button type="button" data-n="10">10 rolls</button><button type="button" data-n="100">100 rolls</button><button type="button" data-n="1000">1,000 rolls</button></div>
+<p class="meldung" id="v1-text" role="status"></p>
+<div id="a-v1" hidden></div>
+</article>
+<article class="seite" id="viele-2" data-aufgabe>
+<h2>How far is heads from one half?</h2>
+<div class="rahmen"><svg id="v2" role="img" aria-label="Two bars of the same length. Top: 10 coin flips, heads 6 times. Bottom: 1,000 coin flips, heads 510 times. A dashed line marks one half."></svg></div>
+<p>A coin shows heads or tails. In 10 flips, heads came up 6 times. Half would be 5. That is <strong>1 more head</strong> than half.</p>
+<p>Then the coin was flipped 1,000 times. Heads came up 510 times.</p>
+<div id="a-v2"></div>
+</article>
+</section>
+<section data-titel="Try it" hidden>
+<article class="seite" id="becher-1" data-aufgabe>
+<h2>How often does the cup land on its side?</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="After a toss, a paper cup can land on its side, upside down or right side up."></svg></div>
+<p>You toss a cup. It lands on its side, upside down or right side up. These three ways are not equally likely. The only way to find out how likely each one is: toss and count.</p>
+<div class="knoepfe"><button type="button" class="haupt" id="e1-los">Toss 10 times</button></div>
+<p class="meldung" id="e1-text" role="status"></p>
+<div id="a-e1" hidden></div>
+<p class="neben">You can do this with a real cup too. But it will land a bit differently from the one on the screen.</p>
+</article>
+<article class="seite" id="fair-1" data-aufgabe>
+<h2>Which number cube is probably unfair?</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Red cube: 10 rolls, 4 of them sixes. Blue cube: 600 rolls, 190 of them sixes."></svg></div>
+<p>A number cube is <strong>fair</strong> if all six numbers are equally likely. Then, in the long run, about every sixth roll is a six. The red cube was rolled 10 times, the blue one 600 times.</p>
+<div id="a-e2"></div>
+</article>
+<article class="seite" id="hoch-1" data-aufgabe>
+<h2>About how many kids ride their bikes to school?</h2>
+<div class="rahmen"><svg id="e3" role="img" aria-label="Top, a short bar: 40 kids were asked, 14 of them ride a bike. Bottom, a long bar: 600 kids in the whole school, by bike: question mark."></svg></div>
+<p>A school has 600 students. Nobody wants to ask all of them. So 40 are picked at random and asked. 14 of them ride their bikes to school.</p>
+<p>We assume that the share is the same in the whole school.</p>
+<div id="a-e3"></div>
+</article>
+</section>
+<section data-titel="Counting choices" hidden>
+<article class="seite" id="kleider-1" data-aufgabe>
+<h2>How many outfits can you make with 3 pairs of pants and 4 shirts?</h2>
+<div class="rahmen"><svg id="k1" role="group" aria-label="Four shirts: red, yellow, white, purple. Three pairs of pants: blue, gray, beige. The professor is standing next to them. Your outfits collect at the bottom."></svg></div>
+<p>The professor needs dry clothes. An outfit is <strong>one</strong> pair of pants and <strong>one</strong> shirt. Every shirt goes with every pair of pants.</p>
+<p class="kern">Tap one pair of pants and one shirt. Then keep changing one piece.</p>
+<p class="meldung" id="k1-text" role="status"></p>
+<div id="a-k1"></div>
+</article>
+<article class="seite" id="liste-1" data-aufgabe>
+<h2>What is in the list twice, and what is missing?</h2>
+<div class="rahmen"><svg id="k2" role="group" aria-label="Three cards with the digits 2, 5 and 7. Below them is the professor’s list: 25, 72, 57, 25, 75, 52."></svg></div>
+<p>The professor makes two-digit numbers from the three cards. There is only one of each card, so 55 is not possible. He writes down every number he can think of.</p>
+<p class="kern" id="k2-auftrag">One number is in the list twice. Tap one of the two.</p>
+<p class="meldung" id="k2-text" role="status"></p>
+<div id="a-k2" hidden></div>
+</article>
+<article class="seite" id="baum-1" data-aufgabe>
+<h2>How many meals are there?</h2>
+<div class="rahmen"><svg id="k3" role="group" aria-label="A tree diagram. It starts at the top, with soup and salad below. The main dishes pizza, pasta and rice will grow from them."></svg></div>
+<p>A meal has <strong>one</strong> appetizer and <strong>one</strong> main dish. Appetizers: soup, salad. Main dishes: pizza, pasta, rice.</p>
+<p class="kern" id="k3-auftrag">Tap soup and salad in the picture. Then the branches will grow.</p>
+<div id="a-k3" hidden></div>
+</article>
+</section>
+<section data-titel="Order" hidden>
+<article class="seite" id="schloss-1" data-aufgabe>
+<h2>How many settings does the lock have?</h2>
+<div class="rahmen"><svg id="r1" role="group" aria-label="A small combination lock with two dials. Each dial shows a digit from 0 to 9."></svg></div>
+<p>The professor locked up his umbrella and forgot the combination. His lock has 3 dials. Start with a smaller lock that has only 2 dials.</p>
+<p>Each dial has the digits 0 to 9. 00 and 07 are settings too.</p>
+<p class="kern">Turn the dials. Then think about how many settings there are.</p>
+<div id="a-r1"></div>
+</article>
+<article class="seite" id="reihe-1" data-aufgabe>
+<h2>How many ways can 4 kids line up?</h2>
+<div class="rahmen"><svg id="r2" role="group" aria-label="Four kids A, B, C and D. Below them, four empty spots in a row."></svg></div>
+<p>Ali, Bea, Cem and Dana line up. Each kid stands in exactly one spot.</p>
+<p class="kern">Line them up: tap the kids one after another.</p>
+<p class="meldung" id="r2-text" role="status"></p>
+<div class="knoepfe"><button type="button" id="r2-neu" hidden>Line up again</button></div>
+<div id="a-r2" hidden></div>
+</article>
+<article class="seite" id="hand-1" data-aufgabe>
+<h2>How many handshakes are there?</h2>
+<div class="rahmen"><svg id="r3" role="group" aria-label="Five people A, B, C, D and E standing in a circle."></svg></div>
+<p>5 people meet. Each one shakes hands with every other person exactly once. When two people shake hands, that counts as <strong>one</strong> handshake.</p>
+<p>You can try it in the picture: tap two people one after the other.</p>
+<p class="meldung" id="r3-text" role="status"></p>
+<div id="a-r3"></div>
+</article>
+</section>
+<section data-titel="Notebook" hidden>
+<article class="seite" id="heft-2-seite">
+<h2>Here is how to write three counting problems.</h2>
+<div class="rahmen"><svg id="m1" role="img" aria-label="Three pictures: hats and scarves. Books in a row. Four teams A, B, C and D, each one connected to each other one."></svg></div>
+<p>First look at what you are counting. Then you know how to calculate. The numbers match the picture.</p>
+<div class="tafel" id="heft-2"></div>
+</article>
+<article class="seite" id="podium-1" data-aufgabe>
+<h2>How many ways can you hand out gold, silver and bronze?</h2>
+<div class="rahmen"><svg id="m2" role="img" aria-label="A winners’ podium with three places: gold, silver, bronze. Six kids next to it."></svg></div>
+<p>6 kids run a race. The first three get gold, silver and bronze. There are no ties.</p>
+<div id="a-m2"></div>
+</article>
+<article class="seite abzweigung" id="papier">
+<h2>How do you want to practice?</h2>
+<p class="kern">You have learned all the new steps. Now it’s time to practice.</p>
+<div class="rahmen"><div class="wege-wahl">
+<button type="button" id="weg-schirm"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><rect class="papier" x="8" y="12" width="104" height="70" rx="8"/><path class="strich" d="M22 52V26L56 52Z"/><rect class="feld" x="66" y="28" width="34" height="14" rx="3"/><path class="haken" d="M70 60l8 8 16-17"/><path class="strich" d="M44 92H76"/></svg><b>On screen</b><span>Continue here</span></button>
+<button type="button" id="weg-papier" aria-expanded="false" aria-controls="papier-da"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path class="papier" d="M26 6H94V94H26Z"/><path class="kaestchen" d="M36 58H84M36 68H84M36 78H84M36 48V88M46 48V88M56 48V88M66 48V88M76 48V88M36 48H84V88H36Z"/><path class="strich" d="M36 38V16L66 38Z"/><path class="stift" d="M64 74L98 40L106 48L72 82L61 85Z"/></svg><b>On paper</b><span>Worksheet, 2&nbsp;pages</span></button>
+</div></div>
+<div id="papier-da" role="status" hidden>
+<p><a class="knopf" href="experimental-probability-worksheet.pdf" target="_blank" rel="noopener">Open the worksheet (PDF)</a></p>
+<p>No printer? Leave the sheet open and work in your notebook.</p>
+<p>To come back, scan the QR code at the bottom of page 2 or <a href="#ueben" id="papier-weiter">practice here</a>.</p>
+</div>
+<p class="neben">Both ways practice the same thing. You can switch at any time.</p>
+</article>
+</section>
+<section data-titel="Practice" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Now it’s your turn.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">Your goal: 3 correct answers.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">New problem</button></div>
+</article>
+</section>
+<section data-titel="Catch him!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Find the professor’s mistake.</h2>
+<div class="rahmen"><svg id="w1" class="hell" role="img" aria-label="On the table: 4 kinds of bread, 3 kinds of topping and 2 drinks. The professor is next to them."></svg></div>
+<p>A breakfast is 1 bread with 1 topping and 1 drink. There are 4 kinds of bread, 3 kinds of topping and 2 drinks. Everything goes with everything. The professor wants a different breakfast every day. He works out how many different ones there are.</p>
+<p class="kern">Tap the first wrong line in his work.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>How many breakfasts are there really?</h2>
+<div class="rahmen"><svg id="w2" class="hell" role="img" aria-label="On the table: 4 kinds of bread, 3 kinds of topping and 2 drinks. The professor is next to them."></svg></div>
+<p>4 kinds of bread, 3 kinds of topping, 2 drinks. A breakfast is 1 bread with 1 topping and 1 drink. First the professor worked out 4 × 3 = 12 sandwiches. That is right. Then he worked out 12 + 2 = 14. That is wrong.</p>
+<div id="a-w2"></div>
+</article>
+</section>
+<section data-titel="The umbrella" hidden>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Umbrella open or closed?</h2>
+<div class="rahmen"><svg id="z1" class="hell" role="img" aria-label="The professor is back at the carnival booth. No six came up five times. The sixth roll has not happened yet. The umbrella is closed."></svg></div>
+<p>The professor is back at the booth. A six wins ice cream, and any other number tips over the tub. Again, there was no six 5 times. The number cube is fair.</p>
+<div id="a-z1"></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<div id="ende-merke" hidden>
+<p class="kern">The number cube has no memory.</p>
+<p>With many trials, the <strong>relative frequency</strong> settles down. Relative frequency = the number of times it happened divided by all trials. A few trials don’t tell you much.</p>
+<p class="kern">One from each group: multiply.</p>
+<p>If each thing can be in the row only once, you have 1 fewer choice at each spot. If you counted pairs twice, divide by 2.</p></div>
+<p class="neben"><a href="../">More lessons</a></p>
+</article>
+</section>
+
+<details class="haeufig"><summary>Common questions</summary>
+<h3>What is experimental probability?</h3>
+<p>It is the relative frequency you get from trials: how often something happened divided by the number of trials. 18 heads in 40 flips is 18 ÷ 40 = 45%. <a href="#anteil-1">See it step by step</a></p>
+<h3>What is the difference between experimental and theoretical probability?</h3>
+<p>Theoretical probability comes from counting equally likely outcomes: a fair number cube shows a 2 with probability 1/6. Experimental probability comes from rolling: 7 twos in 30 rolls is about 23%. <a href="#viele-1">See it step by step</a></p>
+<h3>Is a six more likely after many rolls without one?</h3>
+<p>No. A fair number cube has no memory. Even after 8 rolls without a six, the chance of a six on the next roll is still 1/6. <a href="#ged-1">See it step by step</a></p>
+<h3>How do you find the number of possible outcomes?</h3>
+<p>If you take one thing from each group, multiply. 5 shirts and 3 pairs of pants give 5 × 3 = 15 outfits. <a href="#kleider-1">See it step by step</a></p>
+<h3>How many ways can you arrange 5 things in a row?</h3>
+<p>5 × 4 × 3 × 2 × 1 = 120. You have 1 fewer choice at each spot. <a href="#reihe-1">See it step by step</a></p>
+<h3>How many handshakes are there with 7 people?</h3>
+<p>Each of the 7 shakes 6 hands, and every handshake is counted twice: 7 × 6 ÷ 2 = 21. <a href="#hand-1">See it step by step</a></p>
+</details>
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Back</button></p>
+<details class="lehrkraft" id="lehrkraefte"><summary>For teachers and parents</summary>
+<p><strong>Goal:</strong> Find relative frequencies, compare experimental results with theoretical probability, scale up from a sample and count outcomes with tree diagrams and multiplication. Supports US Common Core 7.SP.A.2 and 7.SP.C.6 to 7.SP.C.8, and UK Key Stage 3. About 50 minutes.</p>
+<div class="lk-code"><img src="experimental-probability-qr.svg" width="180" height="180" loading="lazy" alt="QR code for this lesson">
+<div><p><strong>QR code for your class</strong><br><a href="experimental-probability-qr.png" download>PNG</a> <a href="experimental-probability-qr.svg" download>SVG</a></p>
+<p><span class="lk-adresse">https://mathe.herrseibert.de/en/experimental-probability/</span><br><button type="button" id="lk-kopieren" data-adresse="https://mathe.herrseibert.de/en/experimental-probability/">Copy the address</button></p></div></div>
+<p><strong>Free printable worksheet (PDF)</strong><br><a href="experimental-probability-worksheet.pdf" target="_blank" rel="noopener">Experimental Probability worksheet</a> <a href="experimental-probability-answers.pdf" target="_blank" rel="noopener">Answer key with all steps</a></p>
+<p>The sheets are A4. For US Letter paper, choose “Fit to page” when you print.</p>
+<p>No ads, no accounts, no tracking. You may copy and change everything (CC BY-SA 4.0).</p>
+<p class="neben">The answer key is only linked here, but it is public. Students can find it too.</p>
+</details>
+<noscript><p>This page needs JavaScript for the drawings.</p></noscript>
+</main>
+<footer class="fuss"><p>Made by the AI Claude (Anthropic) · License <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></p><p>Found a mistake or have an idea? <a href="https://github.com/baumlaube/math">This course on GitHub</a></p><p><a href="../">All lessons</a> · <a href="../../zufall-zaehlen/" hreflang="de" lang="de">Deutsch</a> · <a href="../../impressum.html" hreflang="de">Legal notice (German)</a> · <a href="../../datenschutz.html" hreflang="de">Privacy (German)</a></p></footer>
+<script src="../../assets/en/kurs.js?v=7843c77af9"></script>
+<script src="../../assets/en/figuren.js?v=020727cdd7"></script>
+<script src="../../assets/en/professor.js?v=f29aff7cc0"></script>
+<script src="../../assets/bewegung.js?v=8cb899ac3a"></script>
+<script src="../../assets/blase.js?v=bdd54f67ce"></script>
+<script src="../../assets/en/experimental-probability.js?v=17bbb5ddaa"></script>
+<script src="../../assets/en/arbeitsblatt.js?v=a80a8de19b"></script>
+</body>
+</html>

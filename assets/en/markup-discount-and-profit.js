@@ -63,7 +63,7 @@ function treppe(svg, { zeilen, schritte = [], hoch = false, ab = false, neu = []
     add(kasten(56, y - 11, 22, 22, { fill: s.f ?? FA[i + 1], "fill-opacity": .8, stroke: TX, "stroke-width": 2 })); text(add, 90, y + 1, s.n, 32, frag(s.n), "start"); sicht(text(add, 700, y + 1, s.t || "", 32, frag(s.t), "end"), u);
   });
   if (unten) text(add, 360, svg.viewBox.baseVal.height - 26, unten, 34, frag(unten));
-  name(svg, "Bars stacked. " + zeilen.map((z, i) => `${z.n}: ${vorlesen(z.t)}.` + (schritte[i] ? ` ${hoch ? "Dazwischen" : "Dann"} ${vorlesen(schritte[i].n)}${schritte[i].t ? ": " + vorlesen(schritte[i].t) : ""}.` : "")).join(" ") + " " + unten);
+  name(svg, "Bars stacked. " + zeilen.map((z, i) => `${z.n}: ${vorlesen(z.t)}.` + (schritte[i] ? ` ${hoch ? "In between:" : "Then"} ${vorlesen(schritte[i].n)}${schritte[i].t ? ": " + vorlesen(schritte[i].t) : ""}.` : "")).join(" ") + " " + unten);
 }
 const NAMEN = ["Cost", "Total cost", "Selling price", "Final price"], WAS = ["Overhead", "Profit", "Tax"];
 const preise = (E, k, g, m) => { const S = E * (1 + k / 100), N = S * (1 + g / 100), M = N * m / 100; return { E, k, g, m, K: S - E, S, G: N - S, N, M, B: N + M }; };
