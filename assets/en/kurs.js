@@ -95,6 +95,7 @@ const bruchZeichen = t => String(t).replace(/(\d?)\s*([¼-¾⅐-⅞])/g, (g, d, 
 const aufDeutsch = t => String(t ?? "").replace(/(^|[^\d.,])([1-9]\d{0,2}(?:,\d{3})+)(?!\d)/g, (g, v, z) => v + z.replace(/,/g, "")).replace(/(^|[^\d.])(\d*)\.(?=\d)/g, (g, v, z) => v + (z || "0") + ",");
 const rundenDeutsch = t => t.replace(/\bround(?:ed)?\b/gi, "runde").replace(/\bto (?:the )?(?:nearest )?(one|two|three|four|\d+) decimal places?/gi, (g, z) => `auf ${{ one: 1, two: 2, three: 3, four: 4 }[z.toLowerCase()] ?? z} Stellen nach dem Komma`)
   .replace(/\bto the nearest (cent|tenth|hundredth|thousandth|whole)\b/gi, (g, z) => "auf " + { cent: "Cent", tenth: "Zehntel", hundredth: "Hundertstel", thousandth: "Tausendstel", whole: "ganze" }[z.toLowerCase()]);
+const liesEn = t => lies(aufDeutsch(t));
 const glattZahl = t => bruchZeichen(t).replace(/[‐‑]/g, "-").replace(/—/g, "–")
   .replace(/^(\s*(?:[a-z]\s*=\s*)?)\(\s*([+−–-]?\s*[\d.,][^()|;]*)\)/i, "$1$2").replace(/^(\s*(?:[a-z]\s*=\s*)?[+−–-]?\s*)[.,](?=\d)/i, "$10,");
 const gemischtAlsKomma = t => { const komma = x => String(x).replace(".", ","), teil = b => { const [o, u] = b.normalize("NFKD").split("⁄"); return o / u; };

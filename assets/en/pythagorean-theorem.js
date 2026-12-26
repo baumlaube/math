@@ -146,11 +146,11 @@ quadrate($("q1"), { zeig: ["9", "?", null], seiten: KATH }); quadrate($("q2"), {
 aufgabe($("a-q1"), { frage: "The orange square on the ground side is made of 9 small squares. How many small squares are in the purple square on the wall side?", einheit: "small squares", wert: 16,
   ok: "4 × 4 = 16. You can also say “4 squared”. We write it as 4².", dann: () => quadrate($("q1"), { zeig: ["9", "16", null], seiten: KATH }),
   fehler: [{ wert: 8, text: "You worked out 4 + 4 or 4 × 2. But there are 4 rows with 4 small squares each." }, { wert: 12, text: "You worked out 3 × 4. But the purple square is 4 wide and 4 high." }],
-  sonst: "Count the rows and the small squares in one row.", hilfen: ["How many small squares are in one row?", "There are 4 rows with 4 small squares each.", "4 · 4 = 16."] });
+  sonst: "Count the rows and the small squares in one row.", hilfen: ["How many small squares are in one row?", "There are 4 rows with 4 small squares each.", "4 × 4 = 16."] });
 aufgabe($("a-q2"), { frage: "The slanted side is the ladder. It is 5 small squares long. The blue square sits on it. How many small squares does it have?", einheit: "small squares", wert: 25,
   ok: "5 × 5 = 25. Look at the picture: the 9 and the 16 small squares fill the blue square exactly. 9 + 16 = 25.", dann: () => { $("q2").parentNode.classList.add("klebt"); fuellen($("q2")); $("q2-nochmal").hidden = false; },
   fehler: [{ wert: 10, text: "You worked out 5 + 5. But there are 5 rows with 5 small squares each." }, { wert: 20, text: "20 is the distance once around the outside. We want the small squares inside." }],
-  sonst: "There are 5 rows. How many small squares are in each?", hilfen: ["How many small squares are in one row?", "There are 5 rows with 5 small squares each.", "5 · 5 = 25."] });
+  sonst: "There are 5 rows. How many small squares are in each?", hilfen: ["How many small squares are in one row?", "There are 5 rows with 5 small squares each.", "5 × 5 = 25."] });
 let umLauf = 0;
 $("q2-nochmal").onclick = () => fuellen($("q2"));
 beimZeigen["quadrate-3"] = async () => {
@@ -212,7 +212,7 @@ aufgabe($("a-r1"), { frage: "What is the area of the square on x?", einheit: "cm
 aufgabe($("a-r2"), { frage: "How long is x?", einheit: "cm", wert: 10,
   ok: "10 × 10 = 100. We write √100 = 10 and say “the square root of 100 is 10”.", dann: () => dreieck($("r2"), { ...R1, ...QX, quadText: "100 cm²", text: ["", "", "10 cm"] }),
   fehler: [{ wert: 50, text: "You divided by 2. But we need a number that gives 100 when multiplied by itself." }, { wert: 25, text: "You divided by 4. But we need a number that gives 100 when multiplied by itself." }, { wert: 100, text: "100 cm² is the area of the square. How long is one of its sides?" }],
-  sonst: "Try some numbers: your number times itself has to be 100.", hilfen: ["Which number times itself is 100?", "9 × 9 = 81, too small. 11 × 11 = 121, too big.", "10 · 10 = 100."] });
+  sonst: "Try some numbers: your number times itself has to be 100.", hilfen: ["Which number times itself is 100?", "9 × 9 = 81, too small. 11 × 11 = 121, too big.", "10 × 10 = 100."] });
 aufgabe($("a-r3"), { frage: "What is the area of the square on x?", einheit: "cm²", wert: 144,
   ok: "169 is the whole big square. 25 of it belongs to the other leg: 169 − 25 = 144.",
   fehler: [{ wert: 194, text: "You added. But 13 cm is the longest side. Its square is already the big one, and the other two fit inside it." }, { wert: 8, text: "You worked out 13 − 5. Use the squares: 13 × 13 and 5 × 5." }, { wert: 64, text: "You subtracted first and then squared. Work out each square separately first." }, { wert: 12, text: "12 cm is already the length of x. Here we still want the area of the square on it." }, { wert: 16, text: "You multiplied by 2. But 13² means 13 × 13." }],
@@ -220,7 +220,7 @@ aufgabe($("a-r3"), { frage: "What is the area of the square on x?", einheit: "cm
 aufgabe($("a-r4"), { frage: "How long is x?", einheit: "cm", wert: 12,
   ok: "√144 = 12, because 12 × 12 = 144. And 12 cm is shorter than the 13 cm hypotenuse. That makes sense.", dann: () => dreieck($("r4"), { ...R2, ...QY, quadText: "144 cm²", text: ["", "12 cm", ""] }),
   fehler: [{ wert: 72, text: "You divided by 2. But we need a number that gives 144 when multiplied by itself." }, { wert: 144, text: "144 cm² is the area of the square. How long is one of its sides?" }, { wert: 36, text: "You divided by 4. But we need a number that gives 144 when multiplied by itself." }],
-  sonst: "Try some numbers: your number times itself has to be 144.", hilfen: ["Which number times itself is 144?", "11 × 11 = 121, too small. 13 × 13 = 169, too big.", "12 · 12 = 144."] });
+  sonst: "Try some numbers: your number times itself has to be 144.", hilfen: ["Which number times itself is 144?", "11 × 11 = 121, too small. 13 × 13 = 169, too big.", "12 × 12 = 144."] });
 dreieck($("r5"), { ...R1, text: ["8 cm", "6 cm", "x"], hoehe: 320 }); dreieck($("r6"), { ...R2, text: ["5 cm", "x", "13 cm"], hoehe: 320 });
 $("heft-1").innerHTML = heftSchritte([
   ["x is opposite the right angle, so it is the hypotenuse. That is why x² stands alone.", "8² + 6² = x²"],
@@ -241,7 +241,7 @@ dreieck($("w3"), { a: 80, b: 60, winkel: Math.acos((3600 + 6400 - 98 * 98) / 960
 aufgabe($("a-ecke"), { frage: "How long would it be straight across if the corner were exactly 90°?", einheit: "cm", wert: 100,
   ok: "80² + 60² = 10,000, and √10,000 = 100. But you measured only 98 cm. So the corner is not exactly 90°. Builders check corners the same way.",
   fehler: [{ wert: 98, text: "98 cm is what you measured. Work out what it would be with a right angle." }, { wert: 140, text: "140 cm is the way along the walls. We want the side straight across." }, { wert: 10000, text: "That is the area of the square on the side across. You still need the square root." }],
-  sonst: "With a right angle, 80 cm and 60 cm would be the legs.", hilfen: ["With a right angle, 80 cm and 60 cm would be the legs. Straight across is the hypotenuse.", "80 × 80 = 6,400 and 60 × 60 = 3,600. Together that is 10,000.", "√10 000 = 100."] });
+  sonst: "With a right angle, 80 cm and 60 cm would be the legs.", hilfen: ["With a right angle, 80 cm and 60 cm would be the legs. Straight across is the hypotenuse.", "80 × 80 = 6,400 and 60 × 60 = 3,600. Together that is 10,000.", "√10,000 = 100."] });
 const TRIPEL = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20], [1.5, 2, 2.5], [10, 24, 26], [4.5, 6, 7.5]];
 const WINKEL_UEB = [0, 25, 90, 140, 180, 205, 270, 320];
 const LOESUNG = { hyp: a => a.c, kat: a => a.b };
