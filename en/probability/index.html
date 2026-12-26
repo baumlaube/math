@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<!-- Built by tools/englisch.py. Do not edit. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probability Explained: Simple Probability &amp; Practice</title>
+<meta name="description" content="Learn simple probability with a raffle, dice and spinners: fraction, decimal and percent, the complement rule and expected wins. Free worksheet.">
+<link rel="canonical" href="https://mathe.herrseibert.de/en/probability/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Adds Up">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Probability: Is a raffle ticket worth it?">
+<meta property="og:description" content="Learn simple probability with a raffle, dice and spinners: fraction, decimal and percent, the complement rule and expected wins. Free worksheet.">
+<meta property="og:url" content="https://mathe.herrseibert.de/en/probability/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/en/probability.jpg?v=133dbe5c">
+<meta property="og:image:alt" content="Is a raffle ticket worth it? Scene with Professor Thumb from the lesson Probability.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://mathe.herrseibert.de/wahrscheinlichkeit/">
+<link rel="alternate" hreflang="en" href="https://mathe.herrseibert.de/en/probability/">
+<link rel="alternate" hreflang="x-default" href="https://mathe.herrseibert.de/en/probability/">
+<link rel="stylesheet" href="../../assets/lektion.css?v=92acd6f861">
+<link rel="stylesheet" href="../../assets/wahrscheinlichkeit.css?v=5d04d1d4b7">
+<link rel="stylesheet" href="../../assets/arbeitsblatt.css?v=8e12bf6565">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Math Adds Up","item":"https://mathe.herrseibert.de/en/"},{"@type":"ListItem","position":2,"name":"Probability","item":"https://mathe.herrseibert.de/en/probability/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Probability","alternateName":["Is a raffle ticket worth it?","Basic probability","Theoretical probability"],"description":"Learn simple probability with a raffle, dice and spinners: fraction, decimal and percent, the complement rule and expected wins. Free worksheet.","url":"https://mathe.herrseibert.de/en/probability/","image":"https://mathe.herrseibert.de/assets/teilen/en/probability.jpg?v=133dbe5c","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":["Lesson","Practice problems","Worksheet"],"interactivityType":"active","timeRequired":"PT30M","educationalLevel":"Grade 7","typicalAgeRange":"12-15","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.7.SP.C.5"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.7.SP.C.6"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.7.SP.C.7"}],"about":{"@type":"Thing","name":"Probability"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","translationOfWork":{"@id":"https://mathe.herrseibert.de/wahrscheinlichkeit/"},"isPartOf":{"@type":"WebSite","name":"Math Adds Up","url":"https://mathe.herrseibert.de/en/"}}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="You are here"><ol><li><a href="../" data-symbol="logo">Math</a></li><li><a href="./" id="pfad-lektion">Probability</a></li><li aria-current="page" id="pfad-hier">The raffle ticket</li></ol></nav>
+<nav class="schritte" aria-label="Steps"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="The raffle ticket" hidden>
+<article class="seite film film3d-seite" id="los-1" data-aufgabe>
+<h1>Probability: Is a raffle ticket worth it?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="l1" class="nur-stab" role="img" aria-label="Raffle stand at the school fair. The professor stands next to the raffle drum. The sign says: 1 ticket 2 euros, 100 tickets, 20 winners. There is room in front for your 10 tickets."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="What next?" hidden><p>15 tickets, €30 paid, one flamingo.<strong>Is a ticket worth it? By the end you can work it out.</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Replay</button><button type="button" id="film-weiter" data-symbol="arrow-right">Continue</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Watch again" title="Watch again"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Hide the professor" title="Hide the professor"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Raffle stand at the school fair: the drum holds 100 tickets, and 20 of them are winners. One ticket costs €2. Professor Thumb buys 15.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Your turn: draw 10 tickets yourself.</p>
+<div class="knoepfe nur-stab"><button type="button" class="haupt" id="ziehen">Draw a ticket</button></div>
+<p class="meldung nur-stab" id="ziehen-text" role="status">One ticket costs €2. The drum is full again: 100 tickets, 20 of them winners. All the others are losing tickets. They win nothing.</p>
+<p class="neben">The film was made in Germany. In it, “<span lang="de">Los</span>” means “ticket”; “<span lang="de">je</span>” means “each”.</p>
+</article>
+</section>
+
+<section data-titel="Try it out" hidden>
+<article class="seite" id="wurf-1" data-aufgabe>
+<h2>How many sixes do you get in 10 rolls?</h2>
+<div class="rahmen"><svg id="w1" role="img" aria-label="Ten number cubes. Below them a line from 0 to 10 sixes. Each round adds one dot."></svg></div>
+<p>We will get back to the raffle at the end. First, let’s practice with a number cube.</p>
+<p class="kern">Roll 5 rounds of 10 rolls each. Do you always get the same number of sixes?</p>
+<div class="knoepfe"><button type="button" class="haupt" id="w1-los">Roll 10 times</button></div>
+<p class="meldung" id="w1-text" role="status"></p>
+</article>
+<article class="seite" id="wurf-2" data-aufgabe>
+<h2>What happens with 1,000 rolls?</h2>
+<div class="rahmen"><svg id="w2" role="img" aria-label="Graph. Across: number of rolls from 0 to 1,000. Up: share of sixes from 0 to 100 percent."></svg></div>
+<p>The line shows the share of sixes after every roll. Share means: number of sixes divided by number of rolls. 50% is one half: then half of all the rolls would be sixes.</p>
+<div class="knoepfe"><button type="button" class="haupt" id="w2-los">Roll 1,000 times</button></div>
+<p class="meldung" id="w2-text" role="status">The computer rolls for you. Do this 3 times and watch the lines.</p>
+<div id="a-linie" hidden></div>
+</article>
+<article class="seite" id="wurf-3" data-aufgabe>
+<h2>Is a six more likely now?</h2>
+<div class="rahmen"><svg id="w3" role="img" aria-label="Five number cubes show 2, 4, 1, 5 and 3. The sixth one shows a question mark."></svg></div>
+<p>You rolled 5 times. There was no six. Now you roll the same number cube one more time.</p>
+<div id="a-gedaechtnis"></div>
+</article>
+</section>
+
+<section data-titel="The rule" hidden>
+<article class="seite" id="regel-1" data-aufgabe>
+<h2>You want a 5 or a 6.</h2>
+<div class="rahmen"><svg id="g1" role="img" aria-label="The six sides of a number cube, from 1 to 6."></svg></div>
+<div id="a-seiten"></div>
+</article>
+<article class="seite" id="regel-2">
+<h2>How to calculate a probability.</h2>
+<div class="rahmen"><svg id="g2" role="img" aria-label="The six sides of a number cube. The 5 and the 6 are outlined in orange."></svg></div>
+<p>You want to roll a 5 or a 6. That happens on 2 of the 6 sides. The number for a chance like this is called the <strong>probability</strong>.</p>
+<div class="merke formel"><p>Probability =</p><p><span class="bruch"><i class="t1">favorable outcomes</i><i class="t3">all possible outcomes</i></span></p></div>
+<p class="kern">“Favorable” means: the ones you want. Here: <span class="bruch"><i class="t1">2</i><i class="t3">6</i></span></p>
+<p>Here the outcomes are the 6 sides of the number cube. The favorable ones are the 5 and the 6.</p>
+<p>This only works if all outcomes are equally likely. A number cube fits: every side comes up just as easily. A probability that you work out like this is called a <strong>theoretical probability</strong>.</p>
+</article>
+<article class="seite" id="regel-3" data-aufgabe>
+<h2>A prize wheel with 3 sections</h2>
+<div class="rahmen"><svg id="g3" role="img" aria-label="Prize wheel with three sections of different sizes. The winning section is much smaller than the two “no win” sections. There is a pointer at the top."></svg></div>
+<p>The wheel spins and stops somewhere. The section at the pointer counts.</p>
+<div id="a-rad3"></div>
+</article>
+<article class="seite" id="regel-4" data-aufgabe>
+<h2>Let’s cut the wheel into equal pieces.</h2>
+<div class="rahmen"><svg id="g4" role="img" aria-label="The same prize wheel, now divided by lines into 10 equal pieces. The winning section is one piece."></svg></div>
+<p>It is the same wheel. Now all the pieces are the same size, so they are equally likely.</p>
+<div id="a-rad10"></div>
+</article>
+</section>
+
+<section data-titel="Calculating" hidden>
+<article class="seite" id="rechnen-1">
+<h2>How to write it down.</h2>
+<div class="rahmen"><svg id="r1" role="img" aria-label="Raffle drum with 2 winning and 3 losing tickets."></svg></div>
+<p class="kern">You draw a ticket without looking. How likely are you to win?</p>
+<div class="tafel" id="heft-1"></div>
+<p class="neben">All three ways of writing it are correct: 2/5, 0.4 and 40%. From now on you can pick one.</p>
+</article>
+<article class="seite" id="rechnen-2" data-aufgabe>
+<h2>How likely are you to win?</h2>
+<div class="rahmen"><svg id="r2" role="img" aria-label="Raffle drum with 1 winning and 3 losing tickets."></svg></div>
+<p>You draw a ticket without looking.</p>
+<div id="a-r2"></div>
+</article>
+<article class="seite" id="rechnen-3" data-aufgabe>
+<h2>From impossible to certain</h2>
+<div class="rahmen"><svg id="r3" role="img" aria-label="Line from 0 to 1. At 0 it says impossible, at 1 it says certain."></svg></div>
+<ul class="grenzen"><li><b>0</b><span>Rolling a 7 with a regular number cube: that never happens.</span></li><li><b>1</b><span>Rolling a number less than 7: that always happens.</span></li></ul>
+<div id="a-r3"></div>
+</article>
+<article class="seite" id="rechnen-4" data-aufgabe>
+<h2>And how likely is a losing ticket?</h2>
+<div class="rahmen"><svg id="r4" role="img" aria-label="A bar for all the tickets, 100 percent altogether. One part is “win” with 15 percent. The rest is “no win” with a question mark."></svg></div>
+<p>Every ticket is either a winner or a loser. The whole bar stands for all the tickets, so 100%.</p>
+<div id="a-r4"></div>
+</article>
+<article class="seite" id="rechnen-5" data-aufgabe>
+<h2>How likely is it not to roll a six?</h2>
+<div class="rahmen"><svg id="r5" role="img" aria-label="The six sides of a number cube. The six is outlined in orange."></svg></div>
+<p>You roll a regular number cube once.</p>
+<div id="nicht" hidden>
+<p>All 6 sides together are 100%. As a number that is 1. So you can also do it like this:</p>
+<div class="merke"><p>Probability that it does not happen</p><p>= 1 − probability that it happens</p></div>
+<p class="neben">This is called the complement rule.</p>
+</div>
+<div id="a-r5"></div>
+</article>
+</section>
+
+<section data-titel="Comparing" hidden>
+<article class="seite" id="trommel-1" data-aufgabe>
+<h2>Two identical drums become one.</h2>
+<div class="rahmen"><svg id="t1" role="img" aria-label="At the top, two small drums, each with 10 tickets and 3 winners. Below them a large empty drum that all 20 tickets go into. We want the number of winners in it."></svg></div>
+<div class="knoepfe" id="t1-wieder" hidden><button type="button" id="t1-noch" data-symbol="arrow-clockwise">Watch again</button></div>
+<div id="a-t1"></div>
+</article>
+<article class="seite" id="trommel-2" data-aufgabe>
+<h2>Which drum do you pick?</h2>
+<div class="rahmen"><svg id="t2" role="img" aria-label="Drum A: 10 tickets, 3 of them winners. Drum B: 20 tickets, 5 of them winners."></svg></div>
+<p>You just saw it: 3 winners in 10 tickets is just as good as 6 winners in 20 tickets.</p>
+<p>You may draw just one ticket without looking. All prizes are worth the same.</p>
+<div id="a-t2"></div>
+</article>
+</section>
+
+<section data-titel="Real life" hidden>
+<article class="seite" id="alltag-1" data-aufgabe>
+<h2>How many wins can you expect?</h2>
+<div class="rahmen"><svg id="a1" role="img" aria-label="Prize wheel. 10 percent of it is “win”. It is spun 200 times. We want the number of wins."></svg></div>
+<p>Your class builds a prize wheel for the school fair. The probability of winning is 10%. That means about 10 wins for every 100 spins. The wheel is spun 200 times.</p>
+<div id="a-a1"></div>
+</article>
+<article class="seite" id="alltag-2" data-aufgabe>
+<h2>What does “30% chance of rain” mean?</h2>
+<div class="rahmen"><svg id="a2" role="img" aria-label="Weather forecast for tomorrow: rain cloud, 30 percent."></svg></div>
+<p>The weather report says: “Chance of rain tomorrow: 30%.”</p>
+<div id="a-a2"></div>
+</article>
+<article class="seite abzweigung" id="papier">
+<h2>How do you want to practice?</h2>
+<p class="kern">You have learned all the new steps. Now it’s time to practice.</p>
+<div class="rahmen"><div class="wege-wahl">
+<button type="button" id="weg-schirm"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><rect class="papier" x="8" y="12" width="104" height="70" rx="8"/><path class="strich" d="M22 52V26L56 52Z"/><rect class="feld" x="66" y="28" width="34" height="14" rx="3"/><path class="haken" d="M70 60l8 8 16-17"/><path class="strich" d="M44 92H76"/></svg><b>On screen</b><span>Continue here</span></button>
+<button type="button" id="weg-papier" aria-expanded="false" aria-controls="papier-da"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path class="papier" d="M26 6H94V94H26Z"/><path class="kaestchen" d="M36 58H84M36 68H84M36 78H84M36 48V88M46 48V88M56 48V88M66 48V88M76 48V88M36 48H84V88H36Z"/><path class="strich" d="M36 38V16L66 38Z"/><path class="stift" d="M64 74L98 40L106 48L72 82L61 85Z"/></svg><b>On paper</b><span>Worksheet, 2&nbsp;pages</span></button>
+</div></div>
+<div id="papier-da" role="status" hidden>
+<p><a class="knopf" href="probability-worksheet.pdf" target="_blank" rel="noopener">Open the worksheet (PDF)</a></p>
+<p>No printer? Leave the sheet open and work in your notebook.</p>
+<p>To come back, scan the QR code at the bottom of page 2 or <a href="#ueben" id="papier-weiter">practice here</a>.</p>
+</div>
+<p class="neben">Both ways practice the same thing. You can switch at any time.</p>
+</article>
+</section>
+
+<section data-titel="Practice" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Now it’s your turn.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">Your goal: 3 correct answers.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">New problem</button></div>
+</article>
+</section>
+
+<section data-titel="Catch him!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Find the professor’s mistake.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Raffle drum with 7 winning and 13 losing tickets. The professor stands next to it."></svg></div>
+<p>This drum holds 7 winning and 13 losing tickets. You draw one ticket without looking. The professor works out how likely it is to win.</p>
+<p class="kern">Tap the first wrong line in his work.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>What is the real probability of winning?</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="Raffle drum with 7 winning and 13 losing tickets. The professor stands next to it."></svg></div>
+<p>The drum holds 7 winning and 13 losing tickets. You draw one ticket without looking. The professor got about 54%. That is wrong. Now you do it right.</p>
+<div id="a-erwisch"></div>
+</article>
+<article class="seite" id="lohnt" data-aufgabe>
+<h2>Is the ticket from the start worth it?</h2>
+<div class="rahmen"><svg id="p1" role="img" aria-label="Sign at the raffle stand with 100 tickets: 1 flamingo worth 50 euros, 4 balls worth 10 euros each, 15 pens worth 2 euros each, 80 losing tickets worth 0 euros. Next to it is the flamingo."></svg></div>
+<p id="lohnt-text">“Worth it” here means: Is a ticket worth more on average than it costs? To find out, we take all 100 tickets together. One ticket costs €2.</p>
+<div id="a-lohnt"></div>
+</article>
+<article class="seite" id="ende">
+<h2>Done. The flamingo has found a home.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p class="kern">The ticket is not worth it. On average it is worth only €1.20, but it costs €2.</p>
+<p>100 tickets cost €200 altogether. The prizes in them are worth only €120 in total. With a single ticket you can still get lucky.</p>
+<p>20 winners in 100 tickets does not mean that every fifth ticket wins. Five losing tickets in a row happen often.</p>
+<p><strong>What to remember:</strong> Probability = favorable outcomes divided by all possible outcomes. This works when all outcomes are equally likely.</p>
+<p class="neben"><a href="../">More lessons</a></p>
+</article>
+</section>
+
+<details class="haeufig"><summary>Common questions</summary>
+<h3>How do you find the probability of an event?</h3>
+<p>Divide the number of favorable outcomes by the number of all outcomes. A bag holds 10 marbles and 4 are red. The probability of drawing red is 4/10 = 2/5 = 40%. All outcomes have to be equally likely. <a href="#regel-2">See it step by step</a></p>
+<h3>How do you turn a probability into a percent?</h3>
+<p>Divide the fraction to get a decimal, then multiply by 100. For 3 winners in 8 tickets: 3 ÷ 8 = 0.375, which is 37.5%. <a href="#rechnen-1">See it step by step</a></p>
+<h3>Can a probability be greater than 1?</h3>
+<p>No. Every probability is between 0 and 1, or between 0% and 100%. 0 means impossible and 1 means certain. If you get 1.25, something went wrong. <a href="#rechnen-3">See it step by step</a></p>
+<h3>What is the complement rule in probability?</h3>
+<p>The probability that something does not happen is 1 minus the probability that it happens. If the probability of winning is 0.35, the probability of not winning is 1 − 0.35 = 0.65, or 65%. <a href="#rechnen-5">See it step by step</a></p>
+<h3>If a coin lands on heads 5 times, is tails more likely next?</h3>
+<p>No. A coin has no memory. On the next flip, heads and tails each still have a probability of 1/2. <a href="#wurf-3">See it step by step</a></p>
+<h3>How do you find the expected number of wins?</h3>
+<p>Multiply the number of tries by the probability. On a spinner, the probability of winning is 1/4. In 120 spins you can expect about 120 × 1/4 = 30 wins. <a href="#alltag-1">See it step by step</a></p>
+</details>
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Back</button></p>
+<details class="lehrkraft" id="lehrkraefte"><summary>For teachers and parents</summary>
+<p><strong>Goal:</strong> Find probabilities as fractions, decimals and percents, compare them and use them to predict results. Supports US Common Core 7.SP.C.5 to 7.SP.C.7 and UK Key Stage 3. About 30 minutes.</p>
+<div class="lk-code"><img src="probability-qr.svg" width="180" height="180" loading="lazy" alt="QR code for this lesson">
+<div><p><strong>QR code for your class</strong><br><a href="probability-qr.png" download>PNG</a> <a href="probability-qr.svg" download>SVG</a></p>
+<p><span class="lk-adresse">https://mathe.herrseibert.de/en/probability/</span><br><button type="button" id="lk-kopieren" data-adresse="https://mathe.herrseibert.de/en/probability/">Copy the address</button></p></div></div>
+<p><strong>Free printable worksheet (PDF)</strong><br><a href="probability-worksheet.pdf" target="_blank" rel="noopener">Probability worksheet</a> <a href="probability-answers.pdf" target="_blank" rel="noopener">Answer key with all steps</a></p>
+<p>The sheets are A4. For US Letter paper, choose “Fit to page” when you print.</p>
+<p>No ads, no accounts, no tracking. You may copy and change everything (CC BY-SA 4.0).</p>
+<p class="neben">The answer key is only linked here, but it is public. Students can find it too.</p>
+</details>
+<noscript><p>This page needs JavaScript for the drawings.</p></noscript>
+</main>
+<footer class="fuss"><p>Made by the AI Claude (Anthropic) · License <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></p><p>Found a mistake or have an idea? <a href="https://github.com/baumlaube/math">This course on GitHub</a></p><p><a href="../">All lessons</a> · <a href="../../wahrscheinlichkeit/" hreflang="de" lang="de">Deutsch</a> · <a href="../../impressum.html" hreflang="de">Legal notice (German)</a> · <a href="../../datenschutz.html" hreflang="de">Privacy (German)</a></p></footer>
+<script src="../../assets/en/kurs.js?v=7843c77af9"></script>
+<script src="../../assets/en/figuren.js?v=020727cdd7"></script>
+<script src="../../assets/en/professor.js?v=64bcb73b7c"></script>
+<script src="../../assets/en/probability.js?v=4460ee63a0"></script>
+<script src="../../assets/en/arbeitsblatt.js?v=a80a8de19b"></script>
+</body>
+</html>
