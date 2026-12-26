@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/drehen/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/dreieck-trapez/</loc>
@@ -193,6 +193,14 @@
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
+    <loc>https://mathe.herrseibert.de/en/reflections/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://mathe.herrseibert.de/en/rotations/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
     <loc>https://mathe.herrseibert.de/en/scientific-notation/</loc>
     <lastmod>2026-12-26</lastmod>
   </url>
@@ -226,6 +234,10 @@
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/en/systems-of-equations/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://mathe.herrseibert.de/en/translations/</loc>
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
@@ -490,7 +502,7 @@
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/spiegeln/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/strahlensaetze/</loc>
@@ -534,7 +546,7 @@
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/verschieben/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/vierecke/</loc>
