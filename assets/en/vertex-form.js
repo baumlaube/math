@@ -16,7 +16,7 @@ const S = (d, e) => `V(${mi(d)}, ${mi(e)})`;
 const fest = t => String(t).replace(/\(([^()<>]{1,14})\)/g, m => m.replace(/ /g, "\u00a0")).replace(/ · /g, "\u00a0·\u00a0").replace(/ ([=+−:]) (?=[\d(x−y])/g, " $1\u00a0").replace(/(\d) (?=(?:m|m²|cm|s)\b)/g, "$1\u00a0");
 function felder(ziel, { frage, felder: fs, nach = "", zeilen = false, ok, hilfen, dann, offen = false }) {
   ziel.hidden = false;
-  const ein = (f, i) => `<input type="text" inputmode="decimal" autocomplete="off" data-i="${i}" aria-label="${f.name || "Deine Antwort"}${f.einheit ? " in " + f.einheit : ""}">`;
+  const ein = (f, i) => `<input type="text" inputmode="decimal" autocomplete="off" data-i="${i}" aria-label="${f.name || "Your answer"}${f.einheit ? " in " + f.einheit : ""}">`;
   ziel.innerHTML = `<div class="aufgabe"><p>${fest(frage)}</p><form class="eingabe"><span class="paar${zeilen ? " zeilen" : ""}">${fs.map((f, i) => zeilen ? `<label><span>${f.vor}</span><span class="nowrap">${ein(f, i)} ${f.einheit || ""}</span></label>` : `${f.vor || ""}${ein(f, i)}${f.einheit ? ` ${f.einheit}` : ""}`).join("")}${nach}</span> <button type="button" class="minus" aria-label="Add or remove a minus sign">−</button><button class="haupt">${symbol("check")}Check</button><button type="button" class="hilfe">${symbol("lightbulb")}<span>Help me</span></button></form><div class="antwort" role="status"></div></div>`;
   const box = ziel.firstChild, aus = box.querySelector(".antwort"), h = box.querySelector(".hilfe"), da = fs.map(() => false), feld = i => box.querySelector(`input[data-i="${i}"]`);
   let versuche = 0, stufe = 0, zu = false, zuletzt = 0;

@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<!-- Built by tools/englisch.py. Do not edit. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallel and Perpendicular Lines: Draw and Measure</title>
+<meta name="description" content="Line, ray and segment, right angles, parallel and perpendicular lines, distance from a point to a line. Interactive lesson and free worksheet.">
+<link rel="canonical" href="https://mathe.herrseibert.de/en/parallel-and-perpendicular-lines/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Adds Up">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Parallel and Perpendicular Lines: How far is it along the shortest path?">
+<meta property="og:description" content="Line, ray and segment, right angles, parallel and perpendicular lines, distance from a point to a line. Interactive lesson and free worksheet.">
+<meta property="og:url" content="https://mathe.herrseibert.de/en/parallel-and-perpendicular-lines/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/en/parallel-and-perpendicular-lines.jpg?v=ff57d3a0">
+<meta property="og:image:alt" content="How far is it along the shortest path? Scene with Professor Thumb from the lesson Parallel and Perpendicular Lines.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://mathe.herrseibert.de/parallel/">
+<link rel="alternate" hreflang="en" href="https://mathe.herrseibert.de/en/parallel-and-perpendicular-lines/">
+<link rel="alternate" hreflang="x-default" href="https://mathe.herrseibert.de/en/parallel-and-perpendicular-lines/">
+<link rel="stylesheet" href="../../assets/lektion.css?v=92acd6f861">
+<link rel="stylesheet" href="../../assets/parallel.css?v=88f9e5fc14">
+<link rel="stylesheet" href="../../assets/arbeitsblatt.css?v=8e12bf6565">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Math Adds Up","item":"https://mathe.herrseibert.de/en/"},{"@type":"ListItem","position":2,"name":"Parallel and Perpendicular Lines","item":"https://mathe.herrseibert.de/en/parallel-and-perpendicular-lines/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Parallel and Perpendicular Lines","alternateName":["How far is it along the shortest path?","shortest distance from a point to a line","line, ray and line segment"],"description":"Line, ray and segment, right angles, parallel and perpendicular lines, distance from a point to a line. Interactive lesson and free worksheet.","url":"https://mathe.herrseibert.de/en/parallel-and-perpendicular-lines/","image":"https://mathe.herrseibert.de/assets/teilen/en/parallel-and-perpendicular-lines.jpg?v=ff57d3a0","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":["Lesson","Practice problems","Worksheet"],"interactivityType":"active","timeRequired":"PT50M","educationalLevel":"Grades 4-5","typicalAgeRange":"9-11","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.4.G.A.1"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.4.G.A.2"}],"about":{"@type":"Thing","name":"Parallel and Perpendicular Lines"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","translationOfWork":{"@id":"https://mathe.herrseibert.de/parallel/"},"isPartOf":{"@type":"WebSite","name":"Math Adds Up","url":"https://mathe.herrseibert.de/en/"}}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="You are here"><ol><li><a href="../" data-symbol="logo">Math</a></li><li><a href="./" id="pfad-lektion">Parallel and Perpendicular Lines</a></li><li aria-current="page" id="pfad-hier">The Mud</li></ol></nav>
+<nav class="schritte" aria-label="Steps"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="The Mud" hidden>
+<article class="seite film film3d-seite" id="matsch-1" data-aufgabe>
+<h1>Parallel and perpendicular lines: How far is the shortest path?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film hell" id="film-bild"></div>
+<svg id="d1" class="nur-stab" role="group" aria-label="A map seen from above. At the bottom is the door of a house. The road runs at a slant across the picture. Between them is mud. You can put a flag at the edge of the road."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="What next?" hidden><p>Straight out of the door is not the shortest. The road is slanted.<strong>How far is it along the shortest path?</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Replay</button><button type="button" id="film-weiter" data-symbol="arrow-right">Continue</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Watch the film again" title="Watch the film again"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Hide the professor" title="Hide the professor"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Professor Thumb wants to cross the mud to the road without getting muddy.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Now you see everything from above. Where is the road closest to the door? Make a guess: drag the flag to that spot.</p>
+<div class="nur-stab" id="a-d1"></div>
+<p class="nur-stab">On the map, the professor walked straight up. He had 4 boards, each 2&nbsp;m long. They were not enough. For the last bit he used his front door.</p>
+<p class="neben">The film was made in Germany. In it, “<span lang="de">am kürzesten</span>” means “shortest”.</p>
+</article>
+</section>
+<section data-titel="Lines" hidden>
+<article class="seite" id="linien-1" data-aufgabe>
+<h2>Where do the lines stop?</h2>
+<div class="rahmen"><svg id="l1" role="img" aria-label="Three straight lines run across the whole picture. You can’t see their ends yet."></svg></div>
+<p id="l1-text">You can’t see it yet because you are too close. Use the slider to move farther away.</p>
+<div id="a-l1z"></div><div id="a-l1" hidden></div>
+</article>
+</section>
+<section data-titel="Perpendicular" hidden>
+<article class="seite" id="falten-1" data-aufgabe>
+<h2>Fold yourself a perfectly square corner</h2>
+<div class="rahmen"><svg id="f1" role="img" aria-label="A sheet of paper with a crooked edge. It gets folded twice."></svg></div>
+<p>Take any sheet of paper, even a torn one. At the end it has a perfectly square corner, like a notebook. Fold along.</p>
+<div id="a-f1z"></div><div id="a-f1" hidden></div>
+</article>
+<article class="seite" id="ecke-1" data-aufgabe>
+<h2>Where does the folded corner fit?</h2>
+<div class="rahmen"><svg id="k1" role="group" aria-label="Four places where two lines cross. They are numbered 1 to 4. In the middle is the folded paper corner."></svg></div>
+<p>If the folded corner fits exactly between two lines, there is a right angle there. We say the lines are <b>perpendicular</b> to each other.</p>
+<div id="a-k1"></div>
+</article>
+<article class="seite" id="hang-1" data-aufgabe>
+<h2>Crooked or not?</h2>
+<div class="rahmen"><svg id="s1h" role="group" aria-label="A slanted hillside with a tree and a sign on it. The tree points straight up. The sign is crooked."></svg></div>
+<p>Nobody planted the tree. It grows toward the sky. The professor hammered the sign into the hillside.</p>
+<div id="a-hang"></div>
+</article>
+<article class="seite" id="geo-1" data-aufgabe>
+<h2>This is a triangle protractor</h2>
+<div class="rahmen"><svg id="g1" role="group" aria-label="A blank triangle protractor. There is a long edge at the bottom and two shorter ones on the left and right."></svg></div>
+<p>A triangle protractor is a ruler, a right angle and a protractor in one. It is common in German schools. In the US, you can use a ruler and the corner of an index card instead. We show how at each step. A real triangle protractor has lots of lines and numbers on it. At first you only need two things.</p>
+<div id="a-geo"></div>
+</article>
+<article class="seite" id="heft-s">
+<h2>How to draw a perpendicular line</h2>
+<div class="rahmen"><svg id="hs" role="img" aria-label="A triangle protractor moves onto line g. Then it slides to point P. A pencil draws line h."></svg></div>
+<p>g is a line. P is a point on it. You want to draw a new line h that goes through P and is perpendicular to g. For that you need the <b class="blau">long edge</b> and the <b class="t1">center line</b>.</p>
+<p class="neben"><strong>With an index card:</strong> lay one edge of the card on g, slide the corner to P, and draw along the other edge.</p>
+<div class="tafel" id="heft-1"></div>
+</article>
+<article class="seite" id="auf-1" data-aufgabe>
+<h2>P is on the line: draw the perpendicular</h2>
+<div class="rahmen"><svg id="z1" role="application" aria-label="A slanted line g with point P on it. Next to it is a triangle protractor. You can turn it and slide it."></svg></div>
+<p class="neben nur-maus">With the keyboard: click into the picture. The arrow keys slide, L and R turn left and right.</p>
+<div id="a-z1"></div>
+</article>
+<article class="seite" id="neben-1" data-aufgabe>
+<h2>P is off the line: draw the perpendicular</h2>
+<div class="rahmen"><svg id="z2" role="application" aria-label="A slanted line g. Point P is off the line. You can turn and slide the triangle protractor."></svg></div>
+
+<div id="a-z2"></div>
+</article>
+</section>
+<section data-titel="Distance" hidden>
+<article class="seite" id="weg-1" data-aufgabe>
+<h2>Which path from P to g is the shortest?</h2>
+<div class="rahmen"><svg id="w1" role="group" aria-label="A point P and a slanted line g. A segment goes from P to point F on g. You can move F."></svg></div>
+<p>Drag point F back and forth along line g. The number shows you how far it is from P to F.</p>
+<div id="a-w1a"></div><div id="a-w1b" hidden></div>
+</article>
+<article class="seite" id="abstand-1" data-aufgabe>
+<h2>Which segment shows the distance?</h2>
+<div class="rahmen"><svg id="w2" role="group" aria-label="Point P and the slanted line g. Three segments go from P to g. The left one points straight down, and the right one is very slanted."></svg></div>
+<div class="merke"><p>The <span class="th">distance</span> from a point to a line is the length of the shortest path. This path is perpendicular to the line.</p></div>
+<div id="a-w2"></div>
+</article>
+<article class="seite" id="heft-m">
+<h2>How to measure a distance</h2>
+<div class="rahmen"><svg id="hm" role="img" aria-label="The triangle protractor moves its center line onto line g. Then it slides to point P. From 0 to P is 2 centimeters."></svg></div>
+<p>The long edge is marked in centimeters. The 0 is in the middle. You want the distance from P to g.</p>
+<p class="neben"><strong>With an index card and a ruler:</strong> lay one edge of the card on g so that the other edge touches P. Draw along that edge from P to g. Then measure this segment with the ruler.</p>
+<div class="tafel" id="heft-3"></div>
+</article>
+<article class="seite" id="messen-1" data-aufgabe>
+<h2>Measure the distance with the triangle protractor</h2>
+<div class="rahmen"><svg id="w3" role="application" aria-label="A point P and a line g. The triangle protractor has numbers along its long edge. You can turn it and slide it."></svg></div>
+<p>Now you measure on your own. The numbers along the long edge are centimeters.</p>
+<div id="a-w3a"></div><div id="a-w3b" hidden></div>
+</article>
+</section>
+<section data-titel="Parallel" hidden>
+<article class="seite" id="treffen-1" data-aufgabe>
+<h2>Do g and h ever meet?</h2>
+<div class="rahmen"><svg id="p1" role="img" aria-label="Two lines g and h. On the left, h is 3 centimeters from g, on the right 2 centimeters. They do not cross inside the picture."></svg></div>
+<p>g and h are lines. They keep going outside the picture.</p>
+<div id="a-p1"></div>
+</article>
+<article class="seite" id="parallel-1" data-aufgabe>
+<h2>When do they never meet?</h2>
+<div class="rahmen"><svg id="p2" role="group" aria-label="Lines g and h. On the left, h is 3 centimeters from g. On the right this changes when you turn h."></svg></div>
+<p>If h keeps getting closer to g toward the right, they meet on the right. If h keeps getting closer toward the left, they meet on the left.</p>
+<div id="a-p2a"></div><div id="a-p2b" hidden></div>
+</article>
+<article class="seite" id="heft-p">
+<h2>How to draw a parallel line</h2>
+<div class="rahmen"><svg id="hp" role="img" aria-label="A triangle protractor moves onto line g until its guide line marked 2 lies on g. A pencil draws line h."></svg></div>
+<p>You want to draw a line h that is parallel to g at a distance of 2&nbsp;cm. For that, the triangle protractor has <b class="t1">guide lines</b>. They are parallel to the long edge. The small number tells you how many centimeters it is to the long edge.</p>
+<p class="neben"><strong>With an index card and a ruler:</strong> draw a perpendicular to g at two places. Measure 2&nbsp;cm from g on each one, on the same side. Connect the two marks.</p>
+<div class="tafel" id="heft-2"></div>
+</article>
+<article class="seite" id="drei-1" data-aufgabe>
+<h2>Draw a parallel line 3&nbsp;cm away</h2>
+<div class="rahmen"><svg id="z3" role="application" aria-label="A slanted line g. The triangle protractor has guide lines numbered 1, 2 and 3. You can turn it and slide it."></svg></div>
+<p>The small numbers 1, 2 and 3 on the triangle protractor are centimeters.</p>
+<div id="a-z3"></div>
+</article>
+<article class="seite" id="heft-d">
+<h2>How to draw a parallel line through a point</h2>
+<div class="rahmen"><svg id="hd" role="img" aria-label="A triangle protractor turns until its guide lines run the same way as line g. Then it slides until its long edge is at point P. A pencil draws line h."></svg></div>
+<p>This time no distance is given. Instead, the new line h has to go through point P.</p>
+<p class="neben"><strong>With an index card and a ruler:</strong> lay one edge of the card on g and the ruler against the edge next to it. Hold the ruler still. Slide the card along the ruler until the edge that was on g reaches P, and draw along it.</p>
+<div class="tafel" id="heft-4"></div>
+</article>
+<article class="seite" id="durch-1" data-aufgabe>
+<h2>Draw the parallel line through P</h2>
+<div class="rahmen"><svg id="z4" role="application" aria-label="A slanted line g and a point P off the line. You can turn and slide the triangle protractor."></svg></div>
+<p>First turn, then only slide.</p>
+<div id="a-z4a"></div><div id="a-z4b" hidden></div>
+</article>
+<article class="seite" id="auge-1" data-aufgabe>
+<h2>Are the two blue lines parallel?</h2>
+<div class="rahmen"><svg id="o1" role="group" aria-label="Two blue lines run across the picture. Each one has many short slanted strokes on it. You can move an orange measuring stick between the lines."></svg></div>
+<p>First just look. Then measure in several places with the orange measuring stick.</p>
+<div id="a-o1z"></div><div id="a-auge"></div>
+</article>
+</section>
+<section data-titel="Shapes" hidden>
+<article class="seite" id="figur-1" data-aufgabe>
+<h2>Rectangle and parallelogram</h2>
+<div class="rahmen"><svg id="q1" role="img" aria-label="On the left, a turned rectangle A B C D. On the right, a parallelogram E F G H."></svg></div>
+<p>On the left is a rectangle, on the right a parallelogram. AB is the side from A to B. In short form, ⊥ means “is perpendicular to” and ∥ means “is parallel to.”</p>
+<div id="a-q1"></div>
+</article>
+<article class="seite" id="quader-1" data-aufgabe>
+<h2>Edges of the box</h2>
+<div class="rahmen"><svg id="q2" role="group" aria-label="A box, drawn as a rectangular prism with corners A to H. The edge A B at the front bottom is orange."></svg></div>
+<p>Where two faces of the box come together, there is an <b>edge</b>. A box has 12 edges. Dashed edges are hidden. There are right angles at every corner, even if they look slanted in the picture.</p>
+<div id="a-q2"></div>
+</article>
+<article class="seite" id="alltag-1" data-aufgabe>
+<h2>Parallel, perpendicular or neither?</h2>
+<div class="rahmen"><svg id="q3" role="img" aria-label="An everyday object. Two lines on it are orange."></svg></div>
+<p>Each question is about the two <b class="t1">orange</b> lines.</p>
+<div id="a-q3"></div>
+</article>
+<article class="seite abzweigung" id="papier">
+<h2>How do you want to practice?</h2>
+<p class="kern">You have learned all the new steps. Now it’s time to practice.</p>
+<div class="rahmen"><div class="wege-wahl">
+<button type="button" id="weg-schirm"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><rect class="papier" x="8" y="12" width="104" height="70" rx="8"/><path class="strich" d="M22 52V26L56 52Z"/><rect class="feld" x="66" y="28" width="34" height="14" rx="3"/><path class="haken" d="M70 60l8 8 16-17"/><path class="strich" d="M44 92H76"/></svg><b>On screen</b><span>Continue here</span></button>
+<button type="button" id="weg-papier" aria-expanded="false" aria-controls="papier-da"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path class="papier" d="M26 6H94V94H26Z"/><path class="kaestchen" d="M36 58H84M36 68H84M36 78H84M36 48V88M46 48V88M56 48V88M66 48V88M76 48V88M36 48H84V88H36Z"/><path class="strich" d="M36 38V16L66 38Z"/><path class="stift" d="M64 74L98 40L106 48L72 82L61 85Z"/></svg><b>On paper</b><span>Worksheet, 2&nbsp;pages</span></button>
+</div></div>
+<div id="papier-da" role="status" hidden>
+<p><a class="knopf" href="parallel-and-perpendicular-lines-worksheet.pdf" target="_blank" rel="noopener">Open the worksheet (PDF)</a></p>
+<p>No printer? Leave the sheet open and work in your notebook.</p>
+<p>To come back, scan the QR code at the bottom of page 2 or <a href="#ueben" id="papier-weiter">practice here</a>.</p>
+</div>
+<p class="neben">Both ways practice the same thing. You can switch at any time.</p>
+</article>
+</section>
+<section data-titel="Practice" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Now it’s your turn.</h2>
+<div class="rahmen"><svg id="s1" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">Your goal: 3 correct answers.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">New problem</button></div>
+</article>
+</section>
+<section data-titel="Catch him!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Find the professor’s mistake.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="Map from above. 4 boards lead straight up from the door of the house. The road is slanted. The boards end before the edge of the road, and the front door lies on the last bit."></svg></div>
+<p>This is how he laid his boards. They were not enough, so the front door was the last piece. Below is his plan.</p>
+<p class="kern">Which sentence is the first wrong one? Tap it.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>How far is it really along the shortest path?</h2>
+<div class="rahmen"><svg id="e2" role="group" aria-label="Map from above with the door of the house, mud and a slanted road. You can move the end of the path along the edge of the road."></svg></div>
+<p>On the map, the professor walked straight up. That was not the shortest path. He has 4 boards, each 2&nbsp;m long.</p>
+<div id="a-e2a"></div><div id="a-e2b" hidden></div>
+</article>
+<article class="seite" id="ende">
+<h2>Made it. The boards are enough.</h2>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p id="ende-fahne"></p>
+<div class="merke"><p>The shortest path is <span class="th">perpendicular</span> to the line. The distance is the length of this path.</p><p>Parallel lines are <span class="th">the same distance apart</span> everywhere.</p></div>
+<p>What next?</p>
+<ul class="weiter"><li>Constructions with compass and triangle protractor</li><li><a href="../angles-in-a-triangle/">Measuring and finding angles</a></li><li><a href="../types-of-quadrilaterals/">Quadrilaterals and their names</a></li><li><a href="../perimeter-and-area/">Perimeter and area</a></li><li><a href="../inverse-trig-finding-angles/">How steep is the ramp?</a> (for later)</li></ul>
+<p class="neben"><a href="../">More lessons</a></p>
+</article>
+</section>
+<details class="haeufig"><summary>Common questions</summary>
+<h3>What is the difference between a line, a ray and a line segment?</h3>
+<p>A line segment has two endpoints, so you can measure it. A ray has one endpoint and goes on forever in one direction. A line goes on forever in both directions. <a href="#linien-1">See it step by step</a></p>
+<h3>What are perpendicular lines?</h3>
+<p>Perpendicular lines meet at a right angle. You can check this with the square corner of a sheet of paper. The symbol is ⊥. <a href="#ecke-1">See it step by step</a></p>
+<h3>What are parallel lines?</h3>
+<p>Parallel lines never meet, no matter how far you extend them. They are the same distance apart everywhere. The symbol is ∥. <a href="#parallel-1">See it step by step</a></p>
+<h3>How do you find the distance from a point to a line?</h3>
+<p>Measure along the path that is perpendicular to the line. That is the shortest path. A slanted path is always longer. <a href="#abstand-1">See it step by step</a></p>
+<h3>How do you draw a parallel line through a point?</h3>
+<p>Lay one edge of an index card on the line and a ruler against the edge next to it. Slide the card along the ruler until it reaches the point, and draw along the card. With a triangle protractor, match a guide line to the line, slide the long edge to the point and draw. <a href="#heft-d">See it step by step</a></p>
+</details>
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Back</button></p>
+<details class="lehrkraft" id="lehrkraefte"><summary>For teachers and parents</summary>
+<p><strong>Goal:</strong> Tell lines, rays and line segments apart, recognize and draw perpendicular and parallel lines with a triangle protractor or with a ruler and an index card, and measure the distance from a point to a line. Supports US Common Core 4.G.A.1 and 4.G.A.2 and UK Key Stage 2 and 3 geometry. About 50 minutes.</p>
+<div class="lk-code"><img src="parallel-and-perpendicular-lines-qr.svg" width="180" height="180" loading="lazy" alt="QR code for this lesson">
+<div><p><strong>QR code for your class</strong><br><a href="parallel-and-perpendicular-lines-qr.png" download>PNG</a> <a href="parallel-and-perpendicular-lines-qr.svg" download>SVG</a></p>
+<p><span class="lk-adresse">https://mathe.herrseibert.de/en/parallel-and-perpendicular-lines/</span><br><button type="button" id="lk-kopieren" data-adresse="https://mathe.herrseibert.de/en/parallel-and-perpendicular-lines/">Copy the address</button></p></div></div>
+<p><strong>Free printable worksheet (PDF)</strong><br><a href="parallel-and-perpendicular-lines-worksheet.pdf" target="_blank" rel="noopener">Parallel and Perpendicular Lines worksheet</a> <a href="parallel-and-perpendicular-lines-answers.pdf" target="_blank" rel="noopener">Answer key with all steps</a></p>
+<p>The sheets are A4. For US Letter paper, choose “Fit to page” when you print.</p>
+<p>No ads, no accounts, no tracking. You may copy and change everything (CC BY-SA 4.0).</p>
+<p class="neben">The answer key is only linked here, but it is public. Students can find it too.</p>
+</details>
+<noscript><p>This page needs JavaScript for the drawings.</p></noscript>
+</main>
+<footer class="fuss"><p>Made by the AI Claude (Anthropic) · License <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></p><p>Found a mistake or have an idea? <a href="https://github.com/baumlaube/math">This course on GitHub</a></p><p><a href="../">All lessons</a> · <a href="../../parallel/" hreflang="de" lang="de">Deutsch</a> · <a href="../../impressum.html" hreflang="de">Legal notice (German)</a> · <a href="../../datenschutz.html" hreflang="de">Privacy (German)</a></p></footer>
+<script src="../../assets/en/kurs.js?v=7843c77af9"></script>
+<script src="../../assets/en/figuren.js?v=020727cdd7"></script>
+<script src="../../assets/en/professor.js?v=cfd6437450"></script>
+<script src="../../assets/bewegung.js?v=8cb899ac3a"></script>
+<script src="../../assets/blase.js?v=bdd54f67ce"></script>
+<script src="../../assets/en/parallel-and-perpendicular-lines.js?v=4cb50803e4"></script>
+<script src="../../assets/en/arbeitsblatt.js?v=a80a8de19b"></script>
+</body>
+</html>
