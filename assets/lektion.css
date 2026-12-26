@@ -209,3 +209,8 @@ body .haeufig+.lehrkraft{margin-top:0;border-top:0}
 .dein-auftrag:before{content:"Deine Aufgabe";display:block;margin-bottom:.2rem;font-size:1rem;font-weight:400;color:var(--leise)}
 html[lang=en] .dein-auftrag:before{content:"Your task"}
 .dein-auftrag:empty,.dein-auftrag[hidden]{display:none}
+/* Sprachwahl oben rechts, die Brotkrumen laufen links daran vorbei. Am Handy nur Flagge und DE/EN. */
+.kopf{display:flow-root}.sprachwahl{float:right;margin:0 0 .2rem .6rem}.sprachwahl a{display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;padding:.2rem .7rem;border:2px solid var(--linie);border-radius:.7rem;background:var(--papier);color:var(--text);font-weight:700;text-decoration:none}.sprachwahl a:hover{text-decoration:underline}.sprachwahl svg{width:1.65rem;height:1.1rem;outline:1px solid var(--linie);border-radius:.1rem}
+.kopf:has(.sprachwahl) .pfad ol{display:block}.kopf:has(.sprachwahl) .pfad li{display:inline-flex;margin-right:.45rem;min-height:2.2rem;vertical-align:middle}.kopf:has(.sprachwahl) .schritte{clear:both}
+@media (max-width:560px){.kopf .sprachwahl span{font-size:0}.kopf .sprachwahl span:after{content:attr(data-kurz);font-size:1rem}}
+@media (max-width:560px){html[lang=en] .pfad li:nth-child(2):nth-last-child(3){display:none!important}} /* lange englische Namen: Thema am Handy weglassen */

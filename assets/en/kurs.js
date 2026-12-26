@@ -5,6 +5,9 @@ const register = [...document.querySelectorAll("main > section")];
 const seiten = [...document.querySelectorAll(".seite")];
 const fertig = new Set(), beimZeigen = {};
 let jetzt = -1;
+const sprachlink = document.querySelector(".sprachwahl a"), andereSprache = sprachlink?.getAttribute("href");
+{ const m = location.hash.match(/^#([\w-]+)!([\d.]*)$/); if (m) history.replaceState({ fertig: m[2].split(".").filter(Boolean).map(Number) }, "", "#" + m[1]); }
+const sprachlinkStellen = () => { if (sprachlink) sprachlink.href = `${andereSprache}#${seiten[jetzt].id}!${seiten.flatMap((x, i) => fertig.has(x) ? [i] : []).join(".")}`; };
 const SYMBOLE = document.currentScript.src.replace(/en\/[^/]*$/, "") + "symbole.svg?v=a6fb6584e6#";
 const symbol = n => `<svg class="symbol" aria-hidden="true"><use href="${SYMBOLE}${n}"/></svg>`;
 const symboleSetzen = (wo = document) => wo.querySelectorAll("[data-symbol]").forEach(e => { e.querySelector(".symbol")?.remove(); e.insertAdjacentHTML("afterbegin", symbol(e.dataset.symbol)); });
@@ -53,6 +56,7 @@ function leiste() {
   $("punkte").innerHTML = hier.length < 2 ? "" : hier.map(x => `<i class="${x === s ? "hier" : fertig.has(x) ? "war" : ""}"></i>`).join("");
   $("punkte").setAttribute("aria-label", `Page ${hier.indexOf(s) + 1} of ${hier.length}`);
   $("zurueck").hidden = jetzt === 0;
+  sprachlinkStellen();
 }
 function zeige(n, merken = true) {
   if (n < 0 || n >= seiten.length) return;
@@ -71,7 +75,7 @@ function zeige(n, merken = true) {
   }
   scrollTo(0, 0);
 }
-function fertigMit(s) { fertig.add(s); s.querySelectorAll(".pfeil").forEach(b => stellen(b, true)); if (seiten[jetzt] === s) leiste();
+function fertigMit(s) { fertig.add(s); s.querySelectorAll(".pfeil").forEach(b => stellen(b, true)); if (seiten[jetzt] === s) leiste(); else sprachlinkStellen();
   history.replaceState({ fertig: seiten.flatMap((x, i) => fertig.has(x) ? [i] : []) }, ""); }
 function geloest(ziel, antwort) {
   const s = ziel.closest(".seite"); fertigMit(s);
