@@ -222,7 +222,7 @@ const ERZAEHLT = {
   "zwei-unbekannte-1": [[0, "Ice cream only comes with lemonade here."], [3.2, "How much is an ice cream? And a lemonade?"], [6.4, "The receipt only shows the total price."], [9.5, "The same button tells him nothing new."], [12.9, "The child presses the other button."], [16.2, "How do 2 receipts give you the prices?"]],
   "zylinder-1": [[0, "Two equal sheets, two tubes: Do they hold the same?"], [3.5, "He thinks: Same sheet, so the same amount of popcorn."], [7, "He fills the tall tube and pours it into the wide one."], [10.5, "All the popcorn is in. The wide one is not full!"], [13, "“The same” is wrong: The wide tube holds more."], [16, "How many liters fit into the wide tube?"]]
 };
-const MIT_TON = ["mehrmals-ziehen-1", "minuszahlen-1"];
+const MIT_TON = ["mehrmals-ziehen-1", "minuszahlen-1", "zinseszins-1"];
 let tonAn = false;
 function tonKnopf(rahmen, v) {
   rahmen.querySelector(".ton")?.remove();

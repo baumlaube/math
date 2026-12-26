@@ -262,7 +262,7 @@ const ERZAEHLT = {
   "zylinder-1": [[0, "Zwei gleiche Blätter, zwei Rollen: Passt gleich viel hinein?", "Two equal sheets, two tubes: Do they hold the same?"], [3.5, "Er denkt: Gleiches Blatt, also gleich viel Popcorn.", "He thinks: Same sheet, so the same amount of popcorn."], [7, "Er füllt die hohe Rolle und schüttet sie in die breite.", "He fills the tall tube and pours it into the wide one."], [10.5, "Alles Popcorn ist drin. Die breite ist nicht voll!", "All the popcorn is in. The wide one is not full!"], [13, "„Gleich viel“ ist falsch: In die breite Rolle passt mehr.", "“The same” is wrong: The wide tube holds more."], [16, "Wie viele Liter passen in die breite Rolle?", "How many litres fit into the wide tube?"]]
 };
 /* Filme mit ein paar Geräuschen (entwurf/3d/toene). Sie starten stumm, der Knopf unter dem Film schaltet den Ton ein. Nichts Wichtiges ist nur zu hören. */
-const MIT_TON = ["mehrmals-ziehen-1", "minuszahlen-1"];
+const MIT_TON = ["mehrmals-ziehen-1", "minuszahlen-1", "zinseszins-1"];
 let tonAn = false;
 function tonKnopf(rahmen, v) {
   rahmen.querySelector(".ton")?.remove(); // nach „Noch mal“ gehört der Knopf zum neuen Film
