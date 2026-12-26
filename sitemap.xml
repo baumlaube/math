@@ -46,7 +46,7 @@
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/dreieck-trapez/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/dreisatz/</loc>
@@ -77,11 +77,19 @@
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
+    <loc>https://mathe.herrseibert.de/en/area-of-triangle-and-trapezoid/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
     <loc>https://mathe.herrseibert.de/en/circumference-and-area-of-a-circle/</loc>
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/en/combining-like-terms/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://mathe.herrseibert.de/en/compound-interest/</loc>
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
@@ -222,6 +230,10 @@
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/en/vertex-form/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://mathe.herrseibert.de/en/volume-and-surface-area-of-a-box/</loc>
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
@@ -434,7 +446,7 @@
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/quader/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/quadratische-gleichungen/</loc>
@@ -570,7 +582,7 @@
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/zinseszins/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/zufall/</loc>
