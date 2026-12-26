@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<!-- Built by tools/englisch.py. Do not edit. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Numbers and Factors: GCF, LCM &amp; Divisibility Rules</title>
+<meta name="description" content="Learn prime numbers, factors, divisibility rules, prime factorization, GCF and LCM with pictures. Practice with step-by-step help and a free worksheet.">
+<link rel="canonical" href="https://mathe.herrseibert.de/en/prime-numbers-and-factors/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Adds Up">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Prime Numbers and Factors: Which numbers can’t be split up?">
+<meta property="og:description" content="Learn prime numbers, factors, divisibility rules, prime factorization, GCF and LCM with pictures. Practice with step-by-step help and a free worksheet.">
+<meta property="og:url" content="https://mathe.herrseibert.de/en/prime-numbers-and-factors/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/en/prime-numbers-and-factors.jpg?v=821c6ae5">
+<meta property="og:image:alt" content="Which numbers can’t be split up? Scene with Professor Thumb from the lesson Prime Numbers and Factors.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://mathe.herrseibert.de/primzahlen/">
+<link rel="alternate" hreflang="en" href="https://mathe.herrseibert.de/en/prime-numbers-and-factors/">
+<link rel="alternate" hreflang="x-default" href="https://mathe.herrseibert.de/en/prime-numbers-and-factors/">
+<link rel="stylesheet" href="../../assets/lektion.css?v=92acd6f861">
+<link rel="stylesheet" href="../../assets/primzahlen.css?v=f6bd01c010">
+<link rel="stylesheet" href="../../assets/arbeitsblatt.css?v=8e12bf6565">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Math Adds Up","item":"https://mathe.herrseibert.de/en/"},{"@type":"ListItem","position":2,"name":"Prime Numbers and Factors","item":"https://mathe.herrseibert.de/en/prime-numbers-and-factors/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Prime Numbers and Factors","alternateName":["Which numbers can’t be split up?","Divisibility rules","Prime factorization","GCF and LCM"],"description":"Learn prime numbers, factors, divisibility rules, prime factorization, GCF and LCM with pictures. Practice with step-by-step help and a free worksheet.","url":"https://mathe.herrseibert.de/en/prime-numbers-and-factors/","image":"https://mathe.herrseibert.de/assets/teilen/en/prime-numbers-and-factors.jpg?v=821c6ae5","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":["Lesson","Practice problems","Worksheet"],"interactivityType":"active","timeRequired":"PT50M","educationalLevel":"Grade 6","typicalAgeRange":"10-12","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.4.OA.B.4"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.6.NS.B.4"}],"about":{"@type":"Thing","name":"Prime Numbers and Factors"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","translationOfWork":{"@id":"https://mathe.herrseibert.de/primzahlen/"},"isPartOf":{"@type":"WebSite","name":"Math Adds Up","url":"https://mathe.herrseibert.de/en/"}}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="You are here"><ol><li><a href="../" data-symbol="logo">Math</a></li><li><a href="./" id="pfad-lektion">Prime Numbers and Factors</a></li><li aria-current="page" id="pfad-hier">The 13th egg</li></ol></nav>
+<nav class="schritte" aria-label="Steps"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="The 13th egg" hidden>
+<article class="seite film film3d-seite" id="kisten-1" data-aufgabe>
+<h1>Prime numbers and factors: Which numbers can’t be split up?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="b-kisten-1" class="nur-stab" role="img"></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="What next?" hidden><p>With 2, 3 or 4 rows, one egg was always left over.<strong>Which numbers can’t be split up?</strong>You’ll find out soon.</p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Replay</button><button type="button" id="film-weiter" data-symbol="arrow-right">Continue</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Watch again" title="Watch again"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Hide the professor" title="Hide the professor"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Professor Thumb wants to pack 13 eggs into a carton: several equal rows, with at least 2 eggs in each. No egg may be left over.</p>
+<p class="nur-stab">The professor has 13 eggs. He wanted to put them in several equal rows, with at least 2 in each. With 2, 3 or 4 rows, one egg was left over.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Try 5 rows. Each row gets the same number of eggs, as many as possible.</p>
+<div class="nur-stab" id="a-kisten-1"></div>
+<p class="neben">The film was made in Germany. In it, “<span lang="de">2 · 6 = 12</span>” means “2 × 6 = 12”.</p>
+</article>
+</section>
+
+<section data-titel="Factors" hidden>
+<article class="seite" id="teiler-1" data-aufgabe>
+<h2>How long can a row be?</h2>
+<p>Here are 12 dots. None should be left over at the end. Drag the purple handle left or right. That sets how many dots go in each row.</p>
+<div class="rahmen"><svg id="b-teiler-1" role="img"></svg></div>
+
+<div id="a-teiler-1"></div>
+</article>
+<article class="seite" id="heft-teiler">
+<h2>How to find all the factors of 28</h2>
+<p>2 is a <strong>factor</strong> of 28 because 28 ÷ 2 has no remainder. Factors come in pairs: 2 × 14 = 28, so 14 is a factor too. In the picture, an arc connects the two.</p>
+<div class="rahmen"><svg id="b-heft-teiler" role="img"></svg></div>
+<div class="tafel" id="heft-1"></div>
+</article>
+<article class="seite" id="teiler-3" data-aufgabe>
+<h2>What are the factors of 36?</h2>
+<p>Go in order: 1 times what is 36? 2 times what is 36? Write the factor pairs on a piece of paper.</p>
+<div class="rahmen"><svg id="b-teiler-3" role="img"></svg></div>
+
+<div id="a-teiler-3"></div>
+</article>
+<article class="seite" id="vielfache" data-aufgabe>
+<h2>What is a multiple of 12?</h2>
+<p>The numbers you get when you count by 12s are called <strong>multiples</strong> of 12: 12, 24, 36, 48 and so on. The list never ends.</p>
+<div class="rahmen"><svg id="b-vielfache" role="img"></svg></div>
+<div class="merke" id="regel-v" hidden><p>A factor of 12 fits into 12. It is 12 at most.</p><p>12 fits into a multiple of 12. The multiple is at least 12.</p></div>
+<div id="a-vielfache"></div>
+</article>
+</section>
+
+<section data-titel="Divisibility rules" hidden>
+<article class="seite" id="regel-10" data-aufgabe>
+<h2>How can you tell if a number is divisible by 5?</h2>
+<p>A number is <strong>divisible by 5</strong> if dividing by 5 leaves no remainder. The picture shows 37 beads: 3 tens and 7 ones.</p>
+<div class="rahmen"><svg id="b-regel-10" role="img"></svg></div>
+<div class="merke" id="regel-e" hidden><p>Look at the last digit.</p><p>by 2: it is 0, 2, 4, 6 or 8.</p><p>by 5: it is 0 or 5.</p><p>by 10: it is 0.</p></div>
+<div id="a-regel-10"></div>
+</article>
+<article class="seite" id="regel-4" data-aufgabe>
+<h2>How can you tell if a number is divisible by 4?</h2>
+<p>The last digit is not enough here: 14 and 24 both end in 4. But only 24 is divisible by 4. Why is that?</p>
+<div class="rahmen"><svg id="b-regel-4" role="img"></svg></div>
+<div class="merke" id="regel-f" hidden><p>by 4: the last two digits make a number that is divisible by 4.</p></div>
+<div id="a-regel-4"></div>
+</article>
+<article class="seite" id="regel-9" data-aufgabe>
+<h2>How can you tell if a number is divisible by 9?</h2>
+<p>You always pack beads in groups of nine. The question is: What is left over?</p>
+<div class="rahmen"><svg id="b-regel-9" role="img"></svg></div>
+<div class="merke" id="regel-g" hidden><p>Add up all the digits. That is the digit sum.</p><p>by 9: the digit sum is divisible by 9.</p><p>by 3: the digit sum is divisible by 3.</p></div>
+<div id="a-regel-9"></div>
+</article>
+<article class="seite" id="falle-4" data-aufgabe>
+<h2>Is Tom right?</h2>
+<p>Tom says: “The digit sum of 26 is 2 + 6 = 8. 8 is divisible by 4, so 26 is too.” Check it with beads.</p>
+<div class="rahmen"><svg id="b-falle-4" role="img"></svg></div>
+<div id="regel-h" hidden><h3>All the rules at a glance</h3><ul class="regeln"><li><b>by 2</b> last digit 0, 2, 4, 6, 8</li><li><b>by 5</b> last digit 0 or 5</li><li><b>by 10</b> last digit 0</li><li><b>by 4</b> last two digits divisible by 4</li><li><b>by 3</b> digit sum divisible by 3</li><li><b>by 9</b> digit sum divisible by 9</li></ul></div>
+<div id="a-falle-4"></div>
+</article>
+</section>
+
+<section data-titel="Prime numbers" hidden>
+<article class="seite" id="prim-1" data-aufgabe>
+<h2>Can you also use several rows?</h2>
+<p>On the left, each number is one long row. 12 also works as 3 equal rows, as you can see on the right. Each row should have at least 2 dots.</p>
+<div class="rahmen"><svg id="b-prim-1" role="img"></svg></div>
+<div class="merke" id="regel-p" hidden><p>A prime number has exactly two factors: 1 and itself.</p></div>
+<div id="a-prim-1"></div>
+</article>
+<article class="seite" id="eins-zwei" data-aufgabe>
+<h2>Are 1 and 2 prime numbers?</h2>
+<p>A prime number has exactly two factors. Count them.</p>
+<div class="rahmen"><svg id="b-eins-zwei" role="img"></svg></div>
+
+<div id="a-eins-zwei"></div>
+</article>
+<article class="seite" id="sieb" data-aufgabe>
+<h2>What are the prime numbers up to 60?</h2>
+<p>This is how Eratosthenes did it over 2,000 years ago. He crossed out every number that is not prime.</p>
+<div id="sieb-text" class="meldung" role="status"></div>
+<div class="rahmen"><div id="sieb-feld" role="group" aria-label="Numbers from 1 to 60"></div></div>
+<p class="neben">Circled: prime. Crossed out: not prime.</p>
+<button type="button" class="hilfe" id="sieb-hilfe" data-symbol="lightbulb">Help me</button>
+</article>
+<article class="seite" id="verdaechtig" data-aufgabe>
+<h2>Are 51 and 91 prime numbers?</h2>
+<p>51 and 91 are odd, and they are not in your times tables. They look like prime numbers. But a number is not prime as soon as you find <strong>one</strong> factor that is not 1 and not the number itself.</p>
+<div class="rahmen"><svg id="b-verdaechtig" role="img"></svg></div>
+
+<div id="a-verdaechtig"></div>
+</article>
+</section>
+
+<section data-titel="Factor trees" hidden>
+<article class="seite" id="baum-1" data-aufgabe>
+<h2>What is the prime factorization of 60?</h2>
+<p>Write 60 as a multiplication. Then split the parts again until only prime numbers are left. They turn green. The picture branches out like a <strong>tree</strong>.</p>
+<div class="rahmen"><svg id="b-baum-1" role="img"></svg></div>
+
+<div id="a-baum-1"></div>
+</article>
+<article class="seite" id="heft-baum">
+<h2>How to write it down: factoring 84</h2>
+<p>On paper, you write lines. The tree shows the same thing. Each time, look for the smallest prime factor. This is called the <strong>prime factorization</strong>.</p>
+<div class="rahmen"><svg id="b-heft-baum" role="img"></svg></div>
+<div class="tafel" id="heft-2"></div>
+<p class="neben">2 × 2 can be written as 2². Learn more under <a href="../exponent-rules/">exponents</a>.</p>
+</article>
+</section>
+
+<section data-titel="GCF and LCM" hidden>
+<article class="seite" id="tueten" data-aufgabe>
+<h2>What is the greatest number of bags you can pack?</h2>
+<p>You have 18 cookies and 24 candies for a party. Every bag should have exactly the same things in it. Nothing may be left over.</p>
+<div class="rahmen"><svg id="b-tueten" role="img"></svg></div>
+<div class="merke" id="regel-t" hidden><p>GCF means greatest common factor.</p><p>GCF(18, 24) = 6</p></div>
+<div id="a-tueten"></div>
+</article>
+<article class="seite" id="busse" data-aufgabe>
+<h2>When will both buses leave together again?</h2>
+<p>The blue bus leaves every 8 minutes, the orange bus every 12 minutes. Both just left at the same time. Use the two buttons to see the next departures.</p>
+<div class="rahmen"><svg id="b-busse" role="img"></svg></div>
+<div class="knoepfe" id="bus-knoepfe"><button type="button" id="bus-a">Blue bus: next departure</button><button type="button" id="bus-b">Orange bus: next departure</button></div>
+<div class="merke" id="regel-b" hidden><p>LCM means least common multiple.</p><p>LCM(8, 12) = 24</p></div>
+<div id="a-busse"></div>
+</article>
+<article class="seite" id="heft-ggt">
+<h2>How to write it down: GCF and LCM of 12 and 20</h2>
+<p>GCF(12, 20) means the greatest common factor of 12 and 20. First, list the factors of each number inside braces { }. For the LCM, list the multiples of 12 and the multiples of 20.</p>
+<div class="rahmen"><svg id="b-heft-ggt" role="img"></svg></div>
+<div class="tafel" id="heft-3"></div>
+</article>
+<article class="seite" id="unterscheiden" data-aufgabe>
+<h2>Do you need the GCF or the LCM?</h2>
+<p>GCF means <strong>greatest common factor</strong>. LCM means <strong>least common multiple</strong>. A word problem doesn’t tell you which one you need. Here are four short stories. Decide each time.</p>
+<div class="rahmen"><svg id="b-unterscheiden" role="img"></svg></div>
+<div class="merke" id="regel-u" hidden><p>Something is split into equal parts, and the parts should be as big as possible, or there should be as many as possible: GCF.</p><p>Something repeats until both line up again: LCM.</p></div>
+<div id="a-unterscheiden"></div>
+</article>
+<article class="seite" id="kuerzen" data-aufgabe>
+<h2>How can you simplify <span class="bruch"><i>28</i><i>42</i></span> with just one division?</h2>
+<p>To simplify, divide the numerator and the denominator by the same number. The value stays the same. If you divide both by their greatest common factor (GCF), one division is enough.</p>
+<div class="rahmen"><svg id="b-kuerzen" role="img"></svg></div>
+<p class="neben">New to numerators and denominators? Read about <a href="../what-is-a-fraction/">fractions</a>. To see simplifying in pictures, go to <a href="../equivalent-fractions/#kurz-1">equivalent fractions</a>.</p>
+<div id="a-kuerzen"></div>
+</article>
+<article class="seite abzweigung" id="papier">
+<h2>How do you want to practice?</h2>
+<p class="kern">You have learned all the new steps. Now it’s time to practice.</p>
+<div class="rahmen"><div class="wege-wahl">
+<button type="button" id="weg-schirm"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><rect class="papier" x="8" y="12" width="104" height="70" rx="8"/><path class="strich" d="M22 52V26L56 52Z"/><rect class="feld" x="66" y="28" width="34" height="14" rx="3"/><path class="haken" d="M70 60l8 8 16-17"/><path class="strich" d="M44 92H76"/></svg><b>On screen</b><span>Continue here</span></button>
+<button type="button" id="weg-papier" aria-expanded="false" aria-controls="papier-da"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path class="papier" d="M26 6H94V94H26Z"/><path class="kaestchen" d="M36 58H84M36 68H84M36 78H84M36 48V88M46 48V88M56 48V88M66 48V88M76 48V88M36 48H84V88H36Z"/><path class="strich" d="M36 38V16L66 38Z"/><path class="stift" d="M64 74L98 40L106 48L72 82L61 85Z"/></svg><b>On paper</b><span>Worksheet, 2&nbsp;pages</span></button>
+</div></div>
+<div id="papier-da" role="status" hidden>
+<p><a class="knopf" href="prime-numbers-and-factors-worksheet.pdf" target="_blank" rel="noopener">Open the worksheet (PDF)</a></p>
+<p>No printer? Leave the sheet open and work in your notebook.</p>
+<p>To come back, scan the QR code at the bottom of page 2 or <a href="#ueben" id="papier-weiter">practice here</a>.</p>
+</div>
+<p class="neben">Both ways practice the same thing. You can switch at any time.</p>
+</article>
+</section>
+
+<section data-titel="Practice" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Now it’s your turn.</h2>
+<p id="ueb-gegeben"></p>
+<div class="rahmen"><svg id="b-ueben" role="img"></svg></div>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">Your goal: 3 correct answers.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">New problem</button></div>
+</article>
+</section>
+
+<section data-titel="Catch him!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Find the professor’s mistake.</h2>
+<p>Professor Thumb is putting 130 chairs into 4 halls. Every hall should get the same number. First, he checks if that works.</p>
+<div class="rahmen"><svg id="b-erwisch-1" role="img"></svg></div>
+<p class="kern">Tap the first wrong line in his work.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>How many chairs are really left over?</h2>
+<p>130 chairs go into 4 halls, the same number in each and as many as possible. The professor says no chair is left over. That is wrong.</p>
+<div class="rahmen"><svg id="b-erwisch-2" role="img"></svg></div>
+
+<div id="a-erwisch-2"></div>
+</article>
+</section>
+
+<section data-titel="A full carton" hidden>
+<article class="seite" id="ende" data-aufgabe>
+<h2 id="ende-titel">Why didn’t it work with 13 eggs?</h2>
+<p>Back to the 13 eggs in the henhouse.</p>
+<div class="rahmen"><svg id="b-ende" role="img"></svg></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<div id="a-ende"></div>
+<div id="schluss" hidden>
+<h3>What to remember</h3>
+<p class="kern">Prime numbers can’t be split into several equal rows with at least 2 in each: 2, 3, 5, 7, 11, 13, 17, 19 …</p>
+<p>Every other whole number from 4 up can be broken into prime numbers. You always get the same ones.</p>
+<p>You use the GCF for <a href="../equivalent-fractions/#kurz-1">simplifying fractions</a>. You use the LCM for <a href="../adding-fractions/#nenner-1">adding fractions</a>. In 84 = 2 × 2 × 3 × 7, you may switch the factors around. To see when order matters, go to the <a href="../order-of-operations/">order of operations</a>.</p>
+</div>
+<p class="neben"><a href="../">More lessons</a></p>
+</article>
+</section>
+
+<details class="haeufig"><summary>Common questions</summary>
+<h3>Is 1 a prime number?</h3>
+<p>No. A prime number has exactly two factors, 1 and itself. The number 1 has only one factor. So the smallest prime number is 2, which is also the only even one. <a href="#eins-zwei">See it step by step</a></p>
+<h3>Is 57 a prime number?</h3>
+<p>No. 57 = 3 × 19. You can see it from the digit sum: 5 + 7 = 12, and 12 is divisible by 3. 51 and 91 look prime, too, but they aren’t. <a href="#verdaechtig">See it step by step</a></p>
+<h3>How do you find all the factors of a number?</h3>
+<p>Look for factor pairs. For 42 they are 1 × 42, 2 × 21, 3 × 14 and 6 × 7. So the factors are 1, 2, 3, 6, 7, 14, 21 and 42. <a href="#heft-teiler">See it step by step</a></p>
+<h3>What is the difference between GCF and LCM?</h3>
+<p>The GCF is the greatest number that divides both numbers. The LCM is the smallest number that is a multiple of both. For 9 and 12, the GCF is 3 and the LCM is 36. <a href="#heft-ggt">See it step by step</a></p>
+<h3>How do you find the prime factorization of a number?</h3>
+<p>Divide by the smallest prime factor again and again until you reach a prime number. For 90: 90 = 2 × 45 = 2 × 3 × 15 = 2 × 3 × 3 × 5. <a href="#baum-1">See it step by step</a></p>
+<h3>What is the divisibility rule for 9?</h3>
+<p>A number is divisible by 9 if the sum of its digits is divisible by 9. For 738: 7 + 3 + 8 = 18, so 738 is divisible by 9. <a href="#regel-9">See it step by step</a></p>
+</details>
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Back</button></p>
+<details class="lehrkraft" id="lehrkraefte"><summary>For teachers and parents</summary>
+<p><strong>Goal:</strong> Find factors and multiples, use divisibility rules, recognize and factor into prime numbers, and use the GCF and LCM in everyday problems. Supports US Common Core 4.OA.B.4 and 6.NS.B.4, and UK Key Stage 2 and 3. About 50 minutes.</p>
+<div class="lk-code"><img src="prime-numbers-and-factors-qr.svg" width="180" height="180" loading="lazy" alt="QR code for this lesson">
+<div><p><strong>QR code for your class</strong><br><a href="prime-numbers-and-factors-qr.png" download>PNG</a> <a href="prime-numbers-and-factors-qr.svg" download>SVG</a></p>
+<p><span class="lk-adresse">https://mathe.herrseibert.de/en/prime-numbers-and-factors/</span><br><button type="button" id="lk-kopieren" data-adresse="https://mathe.herrseibert.de/en/prime-numbers-and-factors/">Copy the address</button></p></div></div>
+<p><strong>Free printable worksheet (PDF)</strong><br><a href="prime-numbers-and-factors-worksheet.pdf" target="_blank" rel="noopener">Prime Numbers and Factors worksheet</a> <a href="prime-numbers-and-factors-answers.pdf" target="_blank" rel="noopener">Answer key with all steps</a></p>
+<p>The sheets are A4. For US Letter paper, choose “Fit to page” when you print.</p>
+<p>No ads, no accounts, no tracking. You may copy and change everything (CC BY-SA 4.0).</p>
+<p class="neben">The answer key is only linked here, but it is public. Students can find it too.</p>
+</details>
+<noscript><p>This page needs JavaScript for the drawings.</p></noscript>
+</main>
+<footer class="fuss"><p>Made by the AI Claude (Anthropic) · License <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></p><p>Found a mistake or have an idea? <a href="https://github.com/baumlaube/math">This course on GitHub</a></p><p><a href="../">All lessons</a> · <a href="../../primzahlen/" hreflang="de" lang="de">Deutsch</a> · <a href="../../impressum.html" hreflang="de">Legal notice (German)</a> · <a href="../../datenschutz.html" hreflang="de">Privacy (German)</a></p></footer>
+<script src="../../assets/en/kurs.js?v=7843c77af9"></script>
+<script src="../../assets/en/figuren.js?v=020727cdd7"></script>
+<script src="../../assets/en/professor.js?v=a2d5cac8c8"></script>
+<script src="../../assets/bewegung.js?v=ae7d7270c7"></script>
+<script src="../../assets/blase.js?v=bdd54f67ce"></script>
+<script src="../../assets/en/prime-numbers-and-factors.js?v=aecb77ba01"></script>
+<script src="../../assets/en/arbeitsblatt.js?v=a80a8de19b"></script>
+</body>
+</html>
