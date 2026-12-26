@@ -129,7 +129,7 @@ function feldStell(r, n, offen = true) {
   spanne(add, FX + 4, FX + n * FD - 4, 52, `${n} in each`); hoch(add, FY + 4, FY + r * FD - 4, FX - 14, r, {}); text(add, 606, 160, "Your array:", 34); text(add, 606, 214, `${r} × ${n}`, 46, "t-z"); name(svg, `${reihen(r)} of ${n} dots: ${r} × ${n}`);
 }
 function feldBau(ziel, s) {
-  let r = 2, n = 3; const svg = $("b-feld-1"), st = (w, a) => `<div class="stufen"><span class="was">${a}</span><button type="button" class="zahl" data-w="${w}" data-d="-1" aria-label="${a}: eins weniger">−</button><output data-o="${w}"></output><button type="button" class="zahl" data-w="${w}" data-d="1" aria-label="${a}: eins mehr">+</button></div>`;
+  let r = 2, n = 3; const svg = $("b-feld-1"), st = (w, a) => `<div class="stufen"><span class="was">${a}</span><button type="button" class="zahl" data-w="${w}" data-d="-1" aria-label="${a}: one less">−</button><output data-o="${w}"></output><button type="button" class="zahl" data-w="${w}" data-d="1" aria-label="${a}: one more">+</button></div>`;
   const { box, aus, sag } = huelle(ziel, s.frage, st("r", "Rows") + st("n", "in each row") + `<div class="fuss-knoepfe">${PRUEFEN}${HILFE}</div>`), stufe = hilfeKnopf(box.querySelector(".hilfe"), aus, s.hilfen), zu = () => box.classList.contains("geloest") || !box.isConnected;
   const stell = () => { feldStell(r, n); box.querySelector("[data-o=r]").textContent = r; box.querySelector("[data-o=n]").textContent = n; };
   box.querySelectorAll(".zahl").forEach(b => { b.onclick = () => { if (zu()) return; if (b.dataset.w === "r") r = kleinst(r + +b.dataset.d, 1, 6); else n = kleinst(n + +b.dataset.d, 1, 8); stell(); }; });
