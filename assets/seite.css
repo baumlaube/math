@@ -244,3 +244,16 @@ body .quellen a{padding-block:.3rem}
 .blaetter .blatt:disabled{cursor:default}.blaetter .war{border-style:dashed;color:var(--leise)}.blaetter .richtig{border:3px solid var(--gut);background:var(--gutbg)}
 .rueck p{margin:0;padding:.7rem 1rem;border-radius:.5rem}.rueck.ok p{background:var(--gutbg)}.rueck.hinweis p{background:var(--tipp)}
 .weiter{font:inherit;font-weight:700;min-height:3rem;margin:.9rem 0;padding:.4rem 1.4rem;border:0;border-radius:.7rem;background:var(--akzent);color:var(--bg);cursor:pointer}
+/* Lernplan (tools/wochenplan.py) */
+.wahl{display:grid;gap:.7rem;margin:.8rem 0}.wahl.zeiten{grid-template-columns:1fr 1fr}
+.wahl button{font:inherit;color:var(--text);text-align:left;min-height:3rem;padding:.7rem 1rem;border:3px solid var(--akzent);border-radius:.7rem;background:var(--papier);cursor:pointer}
+.wahl.zeiten button{text-align:center;font-weight:700}.wahl b{display:block;font-size:1.2rem;line-height:1.3}
+.wahl [aria-pressed=true]{background:var(--akzent);color:var(--bg)}
+.lernplan [hidden],.papier{display:none}#plaene{scroll-margin-top:.5rem}
+.lernplan .tipp{padding:.1rem 1rem;border-radius:.6rem;background:var(--tipp)}
+.woche{margin:1.6rem 0}.woche h3{font-size:1.35rem;margin:0 0 .4rem;padding-bottom:.3rem;border-bottom:3px solid var(--akzent)}.woche h3 small{font-size:1rem;font-weight:400;color:var(--leise);margin-left:.4rem}
+.woche ul{list-style:none;margin:0;padding:0}.woche li{position:relative;padding:.6rem 0 .6rem 1.3rem;border-bottom:1px solid var(--linie);line-height:1.4}
+.woche li:before{content:"";position:absolute;left:.1rem;top:1.15rem;width:.5rem;height:.5rem;border-radius:50%;background:var(--akzent)}
+.woche li .stand{display:block;color:var(--leise);font-size:1rem}
+@media print{.lernplan :is(.logo,.pfad,footer,#wahl,#drucken,.kern,h1,.zurueck,.neben,.alle,.lesezeichen){display:none}.lernplan .papier{display:block}@page{size:A4;margin:11mm}.lernplan{font-size:9.5pt;line-height:1.35;color:#000;background:#fff}.lernplan main{max-width:none;padding:0}.lernplan h2{margin:.2em 0}.lernplan a{color:#000;text-decoration:none;padding:0}
+.lernplan .plan{columns:2;column-gap:1.2cm}.lernplan .plan>:is(h2,p,.tipp){column-span:all}.woche{break-inside:avoid;margin:0 0 .45rem}.woche h3{font-size:11.5pt;margin:0;padding:0;border-bottom:2px solid #000}.lernplan h2{font-size:16pt}.lernplan p{margin:.25em 0}.woche li{padding:.14rem 0 .14rem 1.5rem;line-height:1.25}.woche li:before{top:.2rem;width:.8rem;height:.8rem;border:1.5px solid #000;border-radius:.15rem;background:none}.plan:not([id$="-12"]){font-size:11pt}.woche li .stand{display:inline;font-size:8.5pt;color:#333}.lernplan .tipp{background:none;border:1px solid #000}}
