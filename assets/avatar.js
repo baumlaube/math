@@ -32,7 +32,7 @@ async function los() {
   const sparen = navigator.connection?.saveData, neu = (n, src) => { const i = new Image(); i.alt = ""; i.className = n; i.src = src; return i; };
   const steht = neu("steht", quelle(f.bild)); try { await steht.decode(); } catch { return; } // ohne Netz bleibt die Stelle leer
   const fenster = document.createElement("div"); fenster.className = "fenster";
-  fenster.innerHTML = '<span class="brett"></span>' + (ruhig.matches ? '<span class="knopf"></span>' : '<button class="knopf" type="button" aria-label="Professor Daumen antippen"></button>'); // ohne Bewegung gibt es nichts auszulösen
+  fenster.innerHTML = '<span class="brett"></span>' + (ruhig.matches ? '<span class="knopf"></span>' : '<button class="knopf" type="button" aria-label="' + (document.documentElement.lang === "en" ? "Tap Professor Thumb" : "Professor Daumen antippen") + '"></button>'); // ohne Bewegung gibt es nichts auszulösen
   const knopf = fenster.lastChild; if (ruhig.matches) steht.alt = "Professor Daumen schaut über ein Fensterbrett"; knopf.append(steht); platz.append(fenster);
   let sichtbar = false, dran = false, zahl = 0, letzte = "", uhr = 0; const gesehen = new Set(); // erst der Reihe nach, dann zufällig
   if (!ruhig.matches) { // er taucht hinter dem Brett auf, dann legt er die Hände darauf
