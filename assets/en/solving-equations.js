@@ -171,12 +171,12 @@ function waagenStand() {
 }
 $("l-hin").onclick = () => { if (links < 3) { links++; waagenStand(); } };
 waagenStand();
-beimZeigen["waage-1"] = einmal(filmBuehne($("waage-1"), szeneFilm("gleichungen-1", "A scale is level. On the left there are a box and 3 blocks, on the right 8 blocks of 1 kg each. Professor Thumb wonders how many kg the box weighs. He takes the 3 blocks off the left, and the right side goes down. He pushes down on the left with all his strength until the scale looks level. When he lets go, it is tilted again. He sits down on the box on the left, and the 8 blocks fly up into the air. He puts the last one back on the right pan. He still doesn’t know how heavy the box is.", szeneGerade)));
+beimZeigen["waage-1"] = einmal(filmBuehne($("waage-1"), szeneFilm("gleichungen-1", "A scale is level. On the left there is a box and 3 blocks, on the right 8 blocks of 1 kg each. Professor Thumb wonders how many kg the box weighs. He takes the 3 blocks off the left, and the right side goes down. He pushes down on the left with all his strength until the scale looks level. When he lets go, it is tilted again. He sits down on the box on the left, and the 8 blocks fly up into the air. He puts the last one back on the right pan. He still doesn’t know how heavy the box is.", szeneGerade)));
 const W2 = { wert: 7, l: { x: 1, k: 2 }, r: { k: 9 } };
 waage($("w2"), { ...W2, gleichung: false });
-auswahl($("a-schreiben"), { frage: "Which line says the same as the picture?", antworten: [
+auswahl($("a-schreiben"), { frage: "Which line says the same thing as the picture?", antworten: [
   ["x + 2 = 9", true, "The box and 2 kg on the left, 9 kg on the right. There is an = in between, because both sides are equally heavy. A line like this is called an equation."],
-  ["2x = 9", false, "2x means 2 times x, so two boxes. But on the left there are only one box and 2 blocks."],
+  ["2x = 9", false, "2x means 2 times x, so two boxes. But on the left there is only one box and 2 blocks."],
   ["x = 9 + 2", false, "That says the box alone is as heavy as 11 kg. Look at which side the 2 blocks are on."]],
   dann: () => bewegung($("w2"), 4300, t => {
     const svg = $("w2"); zeichneWaage(svg, { ...W2, rand: ["", ""] }, 0); const [l, r, ist] = [...svg.querySelectorAll(".gl")].filter(e => e.textContent);
@@ -232,12 +232,12 @@ waage($("z3"), Z);
 const um = t => `<span class="um">| ${t}</span>`;
 $("heft-1").innerHTML = heftSchritte([
   ["The + 3 on the left is in the way. The opposite of plus 3 is minus 3. Write it after the line.", "2x + 3 = 11" + um("− 3")],
-  ["2x stays on the left, and 11 − 3 = 8 stays on the right. 2x means 2 times x. The opposite of times 2 is divided by 2.", "2x = 8" + um("÷ 2")],
+  ["2x stays on the left, and 11 − 3 = 8 stays on the right. 2x means 2 times x. The opposite of multiplying by 2 is dividing by 2.", "2x = 8" + um("÷ 2")],
   ["8 divided by 2 is 4. Now x is alone.", "x = 4"],
   ["Check: put 4 in for x in the first line. 2 · 4 = 8, and 8 + 3 = 11. The right side is 11 too. So x = 4 is right.", "2 · 4 + 3 = 11"]]);
 const P = { wert: 6, kiste: "6", l: { x: 3, k: 2 }, r: { k: 17 } };
 waage($("z4"), { ...P, halt: true, gleichung: ["? kg", "17 kg"] });
-aufgabe($("a-probe"), { frage: "Put 6 in for x. How much is 3x + 2 then?", einheit: "kg", wert: 20, dann: () => waage($("z4"), { ...P, einsetzen: 6 }),
+aufgabe($("a-probe"), { frage: "Put 6 in for x. What is 3x + 2 then?", einheit: "kg", wert: 20, dann: () => waage($("z4"), { ...P, einsetzen: 6 }),
   ok: "3 · 6 + 2 = 20. But there are 17 kg on the right. Without the stoppers the scale tips. So x = 6 is not right. x = 5 works: 3 · 5 + 2 = 17.",
   fehler: [{ wert: 38, text: "You worked out 36 + 2. But 3x means 3 times x, so 3 · 6." }, { wert: 11, text: "You worked out 3 + 6 + 2. But 3x means 3 times x." }, { wert: 18, text: "18 kg is the weight of the 3 boxes. There are also 2 blocks on the left." }, { wert: 24, text: "You worked out 6 + 2 first and then multiplied by 3. But the 2 blocks are there only once." }, { wert: 17, text: "There are 17 kg on the right. How much is on the left if each box weighs 6 kg?" }],
   sonst: "On the left there are 3 boxes of 6 kg each and 2 single blocks.", hilfen: ["3x means 3 times x. Put 6 in for x: 3 · 6 = 18.", "Then add the 2 single blocks.", "18 + 2 = 20."] });
@@ -260,7 +260,7 @@ waage($("b3"), { wert: 4, l: { x: 5, k: 2 }, r: { x: 3, k: 10 } });
 $("heft-2").innerHTML = heftSchritte([
   ["We want x only on the left. So take 3x off the right, and off the left too.", "5x + 2 = 3x + 10" + um("− 3x")],
   ["5 boxes minus 3 boxes is 2 boxes. Now the + 2 on the left is still in the way.", "2x + 2 = 10" + um("− 2")],
-  ["2x stays on the left, and 10 − 2 = 8 stays on the right. The opposite of times 2 is divided by 2.", "2x = 8" + um("÷ 2")],
+  ["2x stays on the left, and 10 − 2 = 8 stays on the right. The opposite of multiplying by 2 is dividing by 2.", "2x = 8" + um("÷ 2")],
   ["Now x is alone.", "x = 4"],
   ["Check, left side: put 4 in for x. 5 · 4 = 20, and 20 + 2 = 22.", "5 · 4 + 2 = 22"],
   ["Check, right side: 3 · 4 = 12, and 12 + 10 = 22. Both sides are equal. So x = 4 is right.", "3 · 4 + 10 = 22"]]);
@@ -294,10 +294,10 @@ aufgabe($("a-hallen"), { frage: "At how many visits per month do both gyms cost 
 const mx = (a, n = null) => n != null ? (a === 1 ? zahl(n) : `${a} · ${zahl(n)}`) : (a === 1 ? "" : a) + "x";
 const plusminus = b => b < 0 ? ` − ${-b}` : b ? ` + ${b}` : "";
 const zf = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-const F_SIGN = "Check plus and minus: if there is a + on the left, subtract from both sides. If there is a − on the left, add to both sides.", F_EINZELN = "You divided but did not deal with the single number. Move it away first and divide after that.", F_REST = "Almost. That is not one x yet. You still have to divide.";
+const F_SIGN = "Check plus and minus: if there is a + on the left, subtract from both sides. If there is a − on the left, add to both sides.", F_EINZELN = "You divided but did not deal with the single number. Undo it first and divide after that.", F_REST = "Almost. That is not a single x yet. You still have to divide.";
 const ARTEN = {
   zwei() { const a = zf(2, 4), x = zf(2, a === 4 ? 4 : 5), b = zf(1, 5), c = a * x + b; return { doppelt: a === b || a === x, ...linear(a, b, 0, c, x), vor: { frage: `You take ${b} off the left. The scale has to stay level. Which number is on the right then?`, wert: c - b, ok: `${c} − ${b} = ${c - b}.`, neu: `${mx(a)} = ${c - b}`, hilfen: [`You take ${b} off both sides.`, `The right side is ${c}. Work out ${c} − ${b}.`, `${c} − ${b} = ${c - b}.`], fehler: [{ wert: c + b, text: F_SIGN }, { wert: x, text: "That is already x. First we want the number on the right." }, { wert: c, text: "You take something off the left. Do the same on the right." }] } }; },
-  beide() { const c = zf(1, 2), a = c + zf(2, 3), x = zf(2, 5), b = zf(1, 4), d = (a - c) * x + b; return { doppelt: a === b || b === c, ...linear(a, b, c, d, x), vor: { frage: `You take ${mx(c)} off the right. The scale has to stay level. How many x are on the left then?`, wert: a - c, ok: `${mx(a)} − ${mx(c)} = ${mx(a - c)}.`, neu: `${mx(a - c)}${plusminus(b)} = ${d}`, hilfen: [`There are ${a} boxes on the left.`, `You take ${c === 1 ? "one of them" : `${c} of them`} off the left.`, `${a} − ${c} = ${a - c}.`], fehler: [{ wert: a + c, text: "You added. But the boxes have to come off both sides." }, { wert: a, text: "You take boxes off the right. Do the same on the left." }, { wert: x, text: "That is already x. First we want to know how many boxes stay on the left." }] } }; },
+  beide() { const c = zf(1, 2), a = c + zf(2, 3), x = zf(2, 5), b = zf(1, 4), d = (a - c) * x + b; return { doppelt: a === b || b === c, ...linear(a, b, c, d, x), vor: { frage: `You take ${mx(c)} off the right. The scale has to stay level. How many x’s are on the left then?`, wert: a - c, ok: `${mx(a)} − ${mx(c)} = ${mx(a - c)}.`, neu: `${mx(a - c)}${plusminus(b)} = ${d}`, hilfen: [`There are ${a} boxes on the left.`, `You take ${c === 1 ? "one of them" : `${c} of them`} off the left.`, `${a} − ${c} = ${a - c}.`], fehler: [{ wert: a + c, text: "You added. But the boxes have to come off both sides." }, { wert: a, text: "You take boxes off the right. Do the same on the left." }, { wert: x, text: "That is already x. First we want to know how many boxes stay on the left." }] } }; },
   plus() { const x = zf(3, 14), b = zf(2, 6); return linear(1, b, 0, x + b, x); },
   mal() { const a = zf(2, 5), x = zf(3, 4); return linear(a, 0, 0, a * x, x); },
   minus() { const x = zf(9, 30), b = zf(2, 8); return linear(1, -b, 0, x - b, x); },
@@ -313,7 +313,7 @@ function linear(a, b, c, d, x) {
   if (c) { h.push(`Subtract ${mx(c)} from both sides: ${mx(n)}${plusminus(b)} = ${d}.`); o.push(`Subtract ${mx(c)} from both sides: ${mx(n)}${plusminus(b)} = ${d}.`); }
   if (b) { h.push(b > 0 ? `The + ${B} on the left is in the way. Subtract ${B} from both sides.` : `The − ${B} on the left is in the way. Add ${B} to both sides.`, `${d} ${b > 0 ? "−" : "+"} ${B} = ${rest}. So ${mx(n)} = ${rest}.`); o.push(`${d} ${b > 0 ? "−" : "+"} ${B} = ${rest}.`); }
   if (n > 1) { if (!b) h.push(`${mx(n)} means ${n} times x. Divide both sides by ${n}.`); h.push(`${rest} : ${n} = ${x}.`); o.push(`${rest} : ${n} = ${x}.`); }
-  const f = [[(d + b) / n, F_SIGN], ...(n > 1 ? [[rest, F_REST], [d + b, F_SIGN], [d / n, b ? F_EINZELN : ""], [d / n - b, F_EINZELN], [rest - n, `${mx(n)} means ${n} times x, not ${n} + x.`]] : [[d, "On the left you move the single number away. You have to do the same on the right."]]),
+  const f = [[(d + b) / n, F_SIGN], ...(n > 1 ? [[rest, F_REST], [d + b, F_SIGN], [d / n, b ? F_EINZELN : ""], [d / n - b, F_EINZELN], [rest - n, `${mx(n)} means ${n} times x, not ${n} + x.`]] : [[d, "You undo the single number on the left. You have to do the same on the right."]]),
     ...(c ? [[rest / a, "There is still an x on the right too. Subtract it from both sides."], [rest / (a + c), "You added the x’s from the left and the right. Subtract them from both sides instead."]] : []), ...(n > 1 && !b ? [[rest * n, "You multiplied. The opposite of multiplying is dividing."]] : [])];
   return { x, gl: v => `${mx(a, v)}${plusminus(b)} = ${c ? mx(c, v) + " + " : ""}${d}`, li: v => a * v + b, re: v => c * v + d, ok: o.join(" ") + ` So x = ${x}.`, hilfen: h, fehler: f.filter(e => e[1]).map(([wert, text]) => ({ wert, text })),
     ...(b < 0 ? { kette: g => ({ start: g ? String(x) : "x", schritte: [...(n > 1 ? [`· ${n}`] : []), `− ${B}`], ende: String(d), zurueck: [...(n > 1 ? [g ? `: ${n}` : "?"] : []), g ? `+ ${B}` : "?"] }) } : { waage: g => g ? { wert: x, l: { x: 1 }, r: { k: x } } : { wert: x, l: { x: a, k: b }, r: { x: c, k: d } } }) };
