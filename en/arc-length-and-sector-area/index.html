@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<!-- Built by tools/englisch.py. Do not edit. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arc Length and Sector Area: Formulas + Practice</title>
+<meta name="description" content="Find arc length and sector area from the central angle with pizza slices, then work with rings and composite figures. Step-by-step help and free worksheet.">
+<link rel="canonical" href="https://mathe.herrseibert.de/en/arc-length-and-sector-area/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Adds Up">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Arc Length and Sector Area: How big is one slice of pizza?">
+<meta property="og:description" content="Find arc length and sector area from the central angle with pizza slices, then work with rings and composite figures. Step-by-step help and free worksheet.">
+<meta property="og:url" content="https://mathe.herrseibert.de/en/arc-length-and-sector-area/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/en/arc-length-and-sector-area.jpg?v=c1403491">
+<meta property="og:image:alt" content="How big is one slice of pizza? Scene with Professor Thumb from the lesson Arc Length and Sector Area.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://mathe.herrseibert.de/kreisteile/">
+<link rel="alternate" hreflang="en" href="https://mathe.herrseibert.de/en/arc-length-and-sector-area/">
+<link rel="alternate" hreflang="x-default" href="https://mathe.herrseibert.de/en/arc-length-and-sector-area/">
+<link rel="stylesheet" href="../../assets/lektion.css?v=92acd6f861">
+<link rel="stylesheet" href="../../assets/kreisteile.css?v=d00baf0069">
+<link rel="stylesheet" href="../../assets/arbeitsblatt.css?v=8e12bf6565">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Math Adds Up","item":"https://mathe.herrseibert.de/en/"},{"@type":"ListItem","position":2,"name":"Arc Length and Sector Area","item":"https://mathe.herrseibert.de/en/arc-length-and-sector-area/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Arc Length and Sector Area","alternateName":["How big is one slice of pizza?","Sectors of a circle","Area of a ring (annulus)"],"description":"Find arc length and sector area from the central angle with pizza slices, then work with rings and composite figures. Step-by-step help and free worksheet.","url":"https://mathe.herrseibert.de/en/arc-length-and-sector-area/","image":"https://mathe.herrseibert.de/assets/teilen/en/arc-length-and-sector-area.jpg?v=c1403491","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":["Lesson","Practice problems","Worksheet"],"interactivityType":"active","timeRequired":"PT35M","educationalLevel":"Grade 10","typicalAgeRange":"13-16","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSG.C.B.5"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.7.G.B.4"}],"about":{"@type":"Thing","name":"Arc Length and Sector Area"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","translationOfWork":{"@id":"https://mathe.herrseibert.de/kreisteile/"},"isPartOf":{"@type":"WebSite","name":"Math Adds Up","url":"https://mathe.herrseibert.de/en/"}}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="You are here"><ol><li><a href="../" data-symbol="logo">Math</a></li><li><a href="./" id="pfad-lektion">Arc Length and Sector Area</a></li><li aria-current="page" id="pfad-hier">The cheese</li></ol></nav>
+<nav class="schritte" aria-label="Steps"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Cheese" hidden>
+<article class="seite film film3d-seite" id="kaese-1" data-aufgabe>
+<h1>Arc length and sector area: How big is one slice of pizza?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film hell" id="film-bild"></div>
+<svg id="k1" class="nur-stab hell" role="img" aria-label="A pizza seen from above. Its radius is 30 centimeters. A slice with an angle of 60 degrees has a dashed outline. There is not enough cheese on it yet."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="What next?" hidden><p>A slice can’t be bigger than the whole pizza.<strong>How big is it really?</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Replay</button><button type="button" id="film-weiter" data-symbol="arrow-right">Continue</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Watch again" title="Watch again"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Hide the professor" title="Hide the professor"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Only one slice of the pizza gets cheese. The cheese machine asks: How many square centimeters is the slice?</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Move the slider until the cheese covers exactly the dashed slice.</p>
+<label class="regler nur-stab"><span class="neben">Amount of cheese</span><input type="range" id="kaese" min="15" max="150" step="3" value="24"></label>
+<p class="meldung nur-stab" id="kaese-text" role="status"></p>
+<p class="nur-stab">In this lesson you will learn how to find the size of the slice. Professor Thumb got his math wrong at the machine. The cheese ended up all over the kitchen floor.</p>
+<p class="neben">The film was made in Germany. In it, “<span lang="de">Fläche in cm²</span>” means “area in cm²”; “<span lang="de">2826 · 60</span>” means “2,826 × 60”; “<span lang="de">weniger als 2826</span>” means “less than 2,826”.</p>
+</article>
+</section>
+
+<section data-titel="Explore" hidden>
+<article class="seite" id="teile-1" data-aufgabe>
+<h2>What is the angle of half a pizza?</h2>
+<div class="rahmen"><svg id="d1" class="hell" role="img" aria-label="A pizza cut straight through the middle. We want the angle of half the pizza, measured at the center."></svg></div>
+<p>You measure the angle at the center of the pizza. All the way around is 360 degrees, written 360°.</p>
+<div id="a-d1"></div>
+
+</article>
+<article class="seite" id="teile-2" data-aufgabe>
+<h2>A 60° slice: What is its area?</h2>
+<div class="rahmen"><svg id="d2" class="hell" role="img" aria-label="A pizza with an area of 1,200 square centimeters. A 60-degree slice is highlighted. We want its area."></svg></div>
+<p>The whole pizza is 1,200 cm². All the way around is 360°.</p>
+<div id="a-d2"></div>
+
+</article>
+<article class="seite" id="teile-3" data-aufgabe>
+<h2>A 70° slice: What is its area?</h2>
+<div class="rahmen"><svg id="d3" class="hell" role="img" aria-label="A pizza with an area of 1,080 square centimeters. A 70-degree slice is highlighted. We want its area."></svg></div>
+<p>This pizza is 1,080 cm². 70° does not divide evenly into 360°. So we picture the pizza cut into 360 very thin slices. Each one is 1°.</p>
+<div id="a-d3"></div>
+
+</article>
+<article class="seite" id="rand-1" data-aufgabe>
+<h2>Topping and crust: two different questions</h2>
+<div class="rahmen"><svg id="d4" role="img" aria-label="A part of a circle with an angle of 60 degrees. Its area is called a sector, its curved edge is called an arc. The circumference of the whole circle is 72 centimeters long."></svg></div>
+<p>With a slice of pizza you can ask two things: How much topping is on it? And how long is the crunchy crust? That is why there are two names:</p>
+<p><strong class="a">Sector</strong>: the whole slice, an area.<br><strong class="u">Arc</strong>: only its part of the edge, a length.</p>
+<div id="a-d4"></div>
+
+</article>
+<article class="seite" id="rand-2" data-aufgabe>
+<h2>Sector or arc?</h2>
+<div class="rahmen"><svg id="d5" role="img" aria-label="On the left a sector, its area is yellow. On the right an arc, only the curved edge is purple."></svg></div>
+<p class="kern">What is the question asking for? Tap one in each line.</p>
+<ol class="sorten" id="sorten"></ol>
+<p class="meldung" id="sorten-text" role="status"></p>
+</article>
+</section>
+
+<section data-titel="Formulas" hidden>
+<article class="seite" id="formel-1">
+<h2>Area of a sector</h2>
+<div class="rahmen"><svg id="f1" role="img" aria-label="A sector with a radius of 6 centimeters and a central angle of 40 degrees. We want the area A."></svg></div>
+<div class="merke"><p><span class="a">A</span> = π<span class="r">r²</span> × <span class="w">θ</span> ÷ 360</p></div>
+<p>Here is how to read the formula: whole circle times the angle, then divide by 360. The whole circle is πr². The central angle is written <strong class="w">θ</strong> (say “theta”). Use degrees.</p>
+<div class="tafel" id="heft-a"></div>
+<p class="neben">With the pizza you divided by 360 first and then multiplied by the angle. You get the same result. That is why many textbooks write the formula as A = θ/360 × πr².</p>
+</article>
+<article class="seite" id="formel-2" data-aufgabe>
+<h2>How much glass does the wiper clean?</h2>
+<div class="rahmen"><svg id="f2" class="hell" role="img" aria-label="The rear window of a car. The wiper is 40 centimeters long and turns through 135 degrees. We want the area it wipes."></svg></div>
+<p>The wiper on the rear window turns through 135°. It is 40 cm long. Its rubber blade reaches from the pivot all the way to the end.</p>
+<div id="a-f2"></div>
+<p class="neben">Use 3.14 or the π key. Both are correct.</p>
+</article>
+<article class="seite" id="formel-3">
+<h2>Arc length</h2>
+<div class="rahmen"><svg id="f3" role="img" aria-label="A sector with a radius of 5 centimeters and a central angle of 72 degrees. We want the arc length s."></svg></div>
+<div class="merke"><p><span class="u">s</span> = 2π<span class="r">r</span> × <span class="w">θ</span> ÷ 360</p></div>
+<p>The arc is also a part of a whole, this time of the circumference. The whole circumference is C = 2πr. That is the same as πd, because the diameter is 2r.</p>
+<div class="tafel" id="heft-b"></div>
+</article>
+<article class="seite" id="formel-4" data-aufgabe>
+<h2>How far is it around the curve?</h2>
+<div class="rahmen"><svg id="f4" class="hell" role="img" aria-label="The curve of a running track seen from above. It is a half circle. From the center to the runner’s line is 35 meters. We want the distance around the curve."></svg></div>
+<p>The curve of a running track is a half circle. The runner always stays exactly 35 m from the center.</p>
+<div id="a-f4"></div>
+<p class="neben">Use 3.14 or the π key. Both are correct.</p>
+</article>
+<article class="seite" id="umfang-1" data-aufgabe>
+<h2>How far does the ant walk around the slice?</h2>
+<div class="rahmen"><svg id="f5" class="hell" role="img" aria-label="A slice of pizza with a radius of 20 centimeters. The arc is 31.4 centimeters long. An ant sits at the tip."></svg></div>
+<p>An ant starts at the tip. It walks around the outside of the whole slice until it is back at the tip. The radius is 20 cm. The arc length is already worked out: about 31.4 cm.</p>
+<div id="a-f5"></div>
+
+</article>
+</section>
+
+<section data-titel="Composite" hidden>
+<article class="seite" id="ring-1" data-aufgabe>
+<h2>What is the area of the path?</h2>
+<div class="rahmen"><svg id="r1" class="hell" role="img" aria-label="A round pond with a path all the way around it. From the center to the edge of the pond is 3 meters, to the outer edge of the path 5 meters."></svg></div>
+<p>A path of the same width goes all around a round pond. From the center to the edge of the pond is r = 3 m. From the center to the outer edge of the path is R = 5 m. This shape is called a <strong>ring</strong> (or annulus).</p>
+<div id="a-r1"></div>
+<div id="r1-b" hidden><div class="merke"><p><span class="a">A</span> = πR² − πr²</p></div>
+<div id="a-r1b"></div>
+<p class="neben">Use 3.14 or the π key. Both are correct.</p></div>
+</article>
+<article class="seite" id="zusammen-1" data-aufgabe>
+<h2>How much dough is left over?</h2>
+<div class="rahmen"><svg id="r2" class="hell" role="img" aria-label="A square of dough, 20 centimeters wide. Inside it is a circle that touches all four sides."></svg></div>
+<p>The piece of dough is a square, 20 cm wide and 20 cm tall. You cut out the biggest circle that fits. We want the leftover in all four corners together.</p>
+<div id="a-r2"></div>
+<p class="neben">Use 3.14 or the π key. Both are correct.</p>
+</article>
+<article class="seite" id="zusammen-2" data-aufgabe>
+<h2>How big is the barn door?</h2>
+<div class="rahmen"><svg id="r3" class="hell" role="img" aria-label="A barn door. At the bottom is a rectangle, 6 meters wide and 4 meters tall. On top of it is a half circle."></svg></div>
+<p>The bottom of the door is a rectangle, 6 m wide and 4 m tall. A half circle sits right on top, just as wide as the rectangle.</p>
+<div id="a-r3"></div>
+<p class="neben">Use 3.14 or the π key. Both are correct.</p>
+</article>
+</section>
+
+<section data-titel="Backward" hidden>
+<article class="seite" id="rueck-1" data-aufgabe>
+<h2>What angle should the sprinkler be set to?</h2>
+<div class="rahmen"><svg id="u1" class="hell" role="img" aria-label="A lawn sprinkler seen from above. The whole circle is 720 square meters. 160 square meters should get wet. We want the angle."></svg></div>
+<p>If the sprinkler turns all the way around, it waters a circle of 720 m². But it should only water 160 m². You can set it to a smaller angle. It always sprays the same distance.</p>
+<div id="a-u1"></div>
+
+</article>
+<article class="seite" id="rueck-2">
+<h2>How to write it down: finding the radius</h2>
+<div class="rahmen"><svg id="u2" role="img" aria-label="A hand fan with a central angle of 60 degrees. The curved edge is 31.4 centimeters long. We want the radius."></svg></div>
+<p>A hand fan has the shape of a 60° sector. Along the curved edge you measure 31.4 cm. How long is the radius?</p>
+<div class="tafel" id="heft-r"></div>
+</article>
+<article class="seite" id="rueck-3" data-aufgabe>
+<h2>How tall is the skate ramp?</h2>
+<div class="rahmen"><svg id="u3" class="hell" role="img" aria-label="A skate ramp seen from the side. The riding surface is one quarter of a circle’s edge and 4.71 meters long. We want the height. It is the same as the radius."></svg></div>
+<p>Seen from the side, the riding surface is one quarter of a circle’s edge. Along the curved metal you measure 4.71 m. The ramp is as tall as the radius of that circle.</p>
+<div id="a-u3"></div>
+<p class="neben" id="pi-u3" hidden>Use 3.14 or the π key. Both are correct.</p>
+</article>
+<article class="seite abzweigung" id="papier">
+<h2>How do you want to practice?</h2>
+<p class="kern">You have learned all the new steps. Now it’s time to practice.</p>
+<div class="rahmen"><div class="wege-wahl">
+<button type="button" id="weg-schirm"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><rect class="papier" x="8" y="12" width="104" height="70" rx="8"/><path class="strich" d="M22 52V26L56 52Z"/><rect class="feld" x="66" y="28" width="34" height="14" rx="3"/><path class="haken" d="M70 60l8 8 16-17"/><path class="strich" d="M44 92H76"/></svg><b>On screen</b><span>Continue here</span></button>
+<button type="button" id="weg-papier" aria-expanded="false" aria-controls="papier-da"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path class="papier" d="M26 6H94V94H26Z"/><path class="kaestchen" d="M36 58H84M36 68H84M36 78H84M36 48V88M46 48V88M56 48V88M66 48V88M76 48V88M36 48H84V88H36Z"/><path class="strich" d="M36 38V16L66 38Z"/><path class="stift" d="M64 74L98 40L106 48L72 82L61 85Z"/></svg><b>On paper</b><span>Worksheet, 2&nbsp;pages</span></button>
+</div></div>
+<div id="papier-da" role="status" hidden>
+<p><a class="knopf" href="arc-length-and-sector-area-worksheet.pdf" target="_blank" rel="noopener">Open the worksheet (PDF)</a></p>
+<p>No printer? Leave the sheet open and work in your notebook.</p>
+<p>To come back, scan the QR code at the bottom of page 2 or <a href="#ueben" id="papier-weiter">practice here</a>.</p>
+</div>
+<p class="neben">Both ways practice the same thing. You can switch at any time.</p>
+</article>
+</section>
+
+<section data-titel="Real life" hidden>
+<article class="seite" id="alltag-1" data-aufgabe>
+<h2>Is one eighth of the large pizza more than one quarter of the small one?</h2>
+<div class="rahmen"><svg id="s1" class="hell" role="img" aria-label="Two pizzas seen from above. The small one has a diameter of 24 centimeters and one quarter is highlighted. The large one has a diameter of 40 centimeters and one eighth is highlighted."></svg></div>
+<p>The menu lists the diameter: the small pizza is 24 cm, the large one 40 cm. Both are equally thick.</p>
+<div id="a-s1"></div>
+<p class="neben">Use 3.14 or the π key. Both are correct.</p>
+</article>
+</section>
+
+<section data-titel="Practice" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Now it’s your turn.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">Your goal: 3 correct answers.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">New problem</button></div>
+<p class="neben" id="ueb-pi">Use 3.14 or the π key. Both are correct.</p>
+</article>
+</section>
+
+<section data-titel="Catch him!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Find the professor’s mistake.</h2>
+<div class="rahmen"><svg id="e1" class="hell" role="img" aria-label="A flower bed seen from above, a quarter circle. The two straight sides are 6 meters each. We want the length of the fence all around it."></svg></div>
+<p>A flower bed is a quarter circle with a 6 m radius. A fence should go around the whole bed so no rabbit gets in. The professor works out how many meters of fence he needs.</p>
+<p class="kern">Tap the first wrong line in his work.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>How long does the fence really have to be?</h2>
+<div class="rahmen"><svg id="e2" class="hell" role="img" aria-label="A flower bed seen from above, a quarter circle. The two straight sides are 6 meters each. We want the length of the fence all around it."></svg></div>
+<p>The bed is a quarter circle with a 6 m radius. The fence has to go around the whole bed. The professor only got 9.42 m. That is not enough. Now you do it right.</p>
+<div id="a-erwisch"></div>
+<p class="neben">Use 3.14 or the π key. Both are correct.</p>
+</article>
+</section>
+
+<section data-titel="The slice" hidden>
+<article class="seite" id="ende" data-aufgabe>
+<h2>How big is the pizza slice?</h2>
+<div class="rahmen"><svg id="x1" class="hell" role="img" aria-label="A pizza seen from above. Its radius is 30 centimeters. A slice with an angle of 60 degrees has a dashed outline. We want its area."></svg></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p>A machine sprinkles cheese on the slice. It needs one number: How many square centimeters is the slice? The pizza has a radius of 30 cm. The slice is 60°.</p>
+<div id="a-ende"></div>
+<p class="neben">Use 3.14 or the π key. Both are correct.</p>
+<div id="ende-merke" hidden><p>Professor Thumb typed in 169,560. He took the whole pizza times 60 and forgot to divide by 360. So out came 360 times as much cheese.</p>
+<p class="kern">Area: <span class="nowrap">A = πr² × θ ÷ 360</span><br>Arc: <span class="nowrap">s = 2πr × θ ÷ 360</span></p>
+<p>The central angle tells you which part of the whole circle it is. It is the same part for the area and for the edge.</p></div>
+<p class="neben"><a href="../">More lessons</a></p>
+</article>
+</section>
+
+<details class="haeufig"><summary>Common questions</summary>
+<h3>How do you find the area of a sector?</h3>
+<p>Take the fraction of the circle given by the central angle: A = θ/360 × πr². For r = 8 cm and θ = 90°: 90/360 × 3.14 × 64 = 50.24, so about 50.2 cm². <a href="#formel-1">See it step by step</a></p>
+<h3>How do you find arc length?</h3>
+<p>Take the same fraction of the circumference: s = θ/360 × 2πr. For r = 9 cm and θ = 120°: 120/360 × 56.52 = 18.84, so about 18.8 cm. <a href="#formel-3">See it step by step</a></p>
+<h3>What is the difference between arc length and sector area?</h3>
+<p>Arc length is only the curved edge, measured in cm or m. Sector area is everything inside the slice, measured in cm² or m². <a href="#rand-1">See it step by step</a></p>
+<h3>How do you find the area of a ring (annulus)?</h3>
+<p>Subtract the small circle from the big one. With radii of 6 m and 4 m: 3.14 × 36 − 3.14 × 16 = 113.04 − 50.24 = 62.8 m². Don’t subtract the radii first. <a href="#ring-1">See it step by step</a></p>
+<h3>How do you find the central angle from the sector area?</h3>
+<p>Divide the area of the circle by 360 to get the area for 1°. A circle of 1,440 cm² has 4 cm² per degree, so a sector of 200 cm² has a central angle of 50°. <a href="#rueck-1">See it step by step</a></p>
+<h3>How do you find the perimeter of a sector?</h3>
+<p>Add the arc length and two radii. With r = 15 cm and an arc of 31.4 cm: 31.4 + 2 × 15 = 61.4 cm. <a href="#umfang-1">See it step by step</a></p>
+</details>
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Back</button></p>
+<details class="lehrkraft" id="lehrkraefte"><summary>For teachers and parents</summary>
+<p><strong>Goal:</strong> Find arc length, sector area and the perimeter of a sector from the central angle in degrees, find the area of a ring and of composite figures, and work backward to the angle or radius. Supports US Common Core HSG.C.B.5 and 7.G.B.4, and UK GCSE. About 35 minutes.</p>
+<div class="lk-code"><img src="arc-length-and-sector-area-qr.svg" width="180" height="180" loading="lazy" alt="QR code for this lesson">
+<div><p><strong>QR code for your class</strong><br><a href="arc-length-and-sector-area-qr.png" download>PNG</a> <a href="arc-length-and-sector-area-qr.svg" download>SVG</a></p>
+<p><span class="lk-adresse">https://mathe.herrseibert.de/en/arc-length-and-sector-area/</span><br><button type="button" id="lk-kopieren" data-adresse="https://mathe.herrseibert.de/en/arc-length-and-sector-area/">Copy the address</button></p></div></div>
+<p><strong>Free printable worksheet (PDF)</strong><br><a href="arc-length-and-sector-area-worksheet.pdf" target="_blank" rel="noopener">Arc Length and Sector Area worksheet</a> <a href="arc-length-and-sector-area-answers.pdf" target="_blank" rel="noopener">Answer key with all steps</a></p>
+<p>The sheets are A4. For US Letter paper, choose “Fit to page” when you print.</p>
+<p>No ads, no accounts, no tracking. You may copy and change everything (CC BY-SA 4.0).</p>
+<p class="neben">The answer key is only linked here, but it is public. Students can find it too.</p>
+</details>
+<noscript><p>This page needs JavaScript for the drawings.</p></noscript>
+</main>
+<footer class="fuss"><p>Made by the AI Claude (Anthropic) · License <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></p><p>Found a mistake or have an idea? <a href="https://github.com/baumlaube/math">This course on GitHub</a></p><p><a href="../">All lessons</a> · <a href="../../kreisteile/" hreflang="de" lang="de">Deutsch</a> · <a href="../../impressum.html" hreflang="de">Legal notice (German)</a> · <a href="../../datenschutz.html" hreflang="de">Privacy (German)</a></p></footer>
+<script src="../../assets/en/kurs.js?v=7843c77af9"></script>
+<script src="../../assets/en/figuren.js?v=020727cdd7"></script>
+<script src="../../assets/en/professor.js?v=a456b81bc2"></script>
+<script src="../../assets/bewegung.js?v=8cb899ac3a"></script>
+<script src="../../assets/en/arc-length-and-sector-area.js?v=c9f608de0a"></script>
+<script src="../../assets/en/arbeitsblatt.js?v=a80a8de19b"></script>
+</body>
+</html>

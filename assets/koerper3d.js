@@ -45,26 +45,27 @@ const K3 = (() => {
      zeichne(drehung, neigung) malt das ganze Bild. zeichne(0, 20) ist das ruhige Bild, in dem alle Maße lesbar sind.
      rast: Dorthin läuft das Bild zurück, auf Vielfache davon (180 oder 360). oben: Gibt es den Knopf „von oben“? was: Wort für Vorleseprogramme.
      Aufruf am Ende einer Bewegung: bild(t) ruft K3.bis(svg, t < ms, o) auf. Solange die Bewegung läuft, ist die Leiste da, aber ruht. */
+  const EN = document.documentElement.lang === "en", W = EN ? ["turn", "Solid", "degrees", "from above", "from the side"] : ["drehen", "Körper", "Grad", "von oben", "von der Seite"];   // auch für die englischen Seiten
   const alle = new WeakMap(), PFEIL = '<svg viewBox="0 0 44 26" class="symbol" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9c0 7 7 11 17 11s17-4 17-11M12 4c6-2.700 14-2.700 20 0" /><path d="M0.500 14L5 8l6 4.500M43.500 14L39 8l-6 4.500"/></svg>';
   function weg(svg) { const z = alle.get(svg); if (!z) return; z.stopp(); z.leiste.remove(); svg.classList.remove("drehbar"); alle.delete(svg); }
   function bis(svg, laeuft, o) { const z = alle.get(svg) || anlegen(svg, o); z.o = o; z.ruht(laeuft); }
   function anlegen(svg, o) {
     const rahmen = svg.closest(".rahmen"), leiste = document.createElement("div"); leiste.className = "drehleiste";
-    leiste.innerHTML = `<label>${PFEIL}<span>drehen</span><input type="range" min="-180" max="180" step="${ruhig ? 36 : 15}" value="0" aria-label="${o.was || "Körper"} drehen"></label>${o.oben ? '<button type="button" aria-pressed="false">von oben</button>' : ""}`; rahmen.append(leiste); svg.classList.add("drehbar");
+    leiste.innerHTML = `<label>${PFEIL}<span>${W[0]}</span><input type="range" min="-180" max="180" step="${ruhig ? 36 : 15}" value="0" aria-label="${EN ? `Turn: ${o.was || W[1]}` : `${o.was || W[1]} drehen`}"></label>${o.oben ? `<button type="button" aria-pressed="false">${W[3]}</button>` : ""}`; rahmen.append(leiste); svg.classList.add("drehbar");
     const regler = leiste.querySelector("input"), knopf = leiste.querySelector("button"); let d = 0, n = 20, bild = 0, uhr = 0, zieh = null, ruht = true;
-    const male = () => { z.o.zeichne(d, n); const v = ((d + 180) % 360 + 360) % 360 - 180; if (document.activeElement !== regler || zieh || !regler.matches(":active")) regler.value = v; regler.setAttribute("aria-valuetext", `${Math.round(v)} Grad`); };
+    const male = () => { z.o.zeichne(d, n); const v = ((d + 180) % 360 + 360) % 360 - 180; if (document.activeElement !== regler || zieh || !regler.matches(":active")) regler.value = v; regler.setAttribute("aria-valuetext", `${Math.round(v)} ${W[2]}`); };
     const stopp = () => { cancelAnimationFrame(bild); clearTimeout(uhr); };
     const laufe = (nd, nn, ms) => { stopp(); if (ruhig) { d = nd; n = nn; return male(); } const a = d, b = n; let t0 = null; bild = requestAnimationFrame(function s(t) { t0 ??= t; const u = weich(t - t0, 0, ms); d = a + (nd - a) * u; n = b + (nn - b) * u; male(); if (u < 1) bild = requestAnimationFrame(s); }); };
     const heim = ms => { clearTimeout(uhr); if (ruhig) { d = Math.round(d / 36) * 36; male(); } else uhr = setTimeout(() => { const r = z.o.rast || 180, nd = Math.round(d / r) * r; laufe(nd, n > 50 ? 90 : 20, Math.min(900, 200 + 6 * Math.abs(nd - d))); }, ms); }; // Bei „Bewegung reduzieren“ bleibt es stehen, in Schritten von 36 Grad: Nie genau vorne, sonst verdeckt eine Strecke die andere
-    regler.oninput = () => { stopp(); const v = +regler.value; d = v + 360 * Math.round((d - v) / 360); z.o.zeichne(d, n); regler.setAttribute("aria-valuetext", `${v} Grad`); heim(1400); };
-    const kippe = oben => { if (!knopf) return; knopf.setAttribute("aria-pressed", oben); knopf.textContent = oben ? "von der Seite" : "von oben"; const r = z.o.rast || 180; laufe(Math.round(d / r) * r, oben ? 90 : 20, 700); };
+    regler.oninput = () => { stopp(); const v = +regler.value; d = v + 360 * Math.round((d - v) / 360); z.o.zeichne(d, n); regler.setAttribute("aria-valuetext", `${v} ${W[2]}`); heim(1400); };
+    const kippe = oben => { if (!knopf) return; knopf.setAttribute("aria-pressed", oben); knopf.textContent = oben ? W[4] : W[3]; const r = z.o.rast || 180; laufe(Math.round(d / r) * r, oben ? 90 : 20, 700); };
     if (knopf) knopf.onclick = () => kippe(knopf.getAttribute("aria-pressed") !== "true");
     regler.onkeydown = e => { if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); kippe(e.key === "ArrowUp"); } else if ((e.key === "ArrowRight" && +regler.value >= 180) || (e.key === "ArrowLeft" && +regler.value <= -180)) regler.value = -regler.value; }; // einmal herum geht es weiter
     /* Senkrecht wischen rollt die Seite (touch-action: pan-y), waagrecht wischen dreht. Vorne geht der Körper mit dem Finger mit. */
     svg.onpointerdown = e => { if (ruht || e.button) return; stopp(); zieh = { x: e.clientX, d, los: false, id: e.pointerId }; };
     svg.onpointermove = e => { if (!zieh || e.pointerId !== zieh.id) return; const w = e.clientX - zieh.x; if (!zieh.los) { if (Math.abs(w) < 5) return; zieh.los = true; svg.setPointerCapture(e.pointerId); } d = zieh.d - w * 200 / svg.getBoundingClientRect().width; cancelAnimationFrame(bild); bild = requestAnimationFrame(male); };
     svg.onpointerup = svg.onpointercancel = () => { if (!zieh) return; zieh = null; heim(700); };
-    const z = { o, leiste, stopp, ruht: v => { if (v) { stopp(); zieh = null; d = 0; n = 20; regler.value = 0; if (knopf) { knopf.setAttribute("aria-pressed", "false"); knopf.textContent = "von oben"; } } if (v !== ruht) { regler.disabled = v; if (knopf) knopf.disabled = v; svg.classList.toggle("dreht", !v); ruht = v; } } };
+    const z = { o, leiste, stopp, ruht: v => { if (v) { stopp(); zieh = null; d = 0; n = 20; regler.value = 0; if (knopf) { knopf.setAttribute("aria-pressed", "false"); knopf.textContent = W[3]; } } if (v !== ruht) { regler.disabled = v; if (knopf) knopf.disabled = v; svg.classList.toggle("dreht", !v); ruht = v; } } };
     regler.disabled = true; if (knopf) knopf.disabled = true; alle.set(svg, z); return z;
   }
   return { blick, zyl, kegel, kugel, flaechen, umriss, kanten, blatt, bis, weg };
