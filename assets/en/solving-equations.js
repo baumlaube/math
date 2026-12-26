@@ -141,7 +141,7 @@ const W_KASTEN = { x: 60, y: -196, b: 460, h: 186, kopf: [306, 232] }, wieSchwer
 async function szeneGerade(ziel, blase, fertig = () => {}) {
   const lauf = ++filmLauf, alt = () => lauf !== filmLauf, sag = t => { blase.textContent = t; blase.hidden = false; };
   blase.hidden = true;
-  ziel.innerHTML = '<svg role="img" aria-label="Eine große Waage steht gerade. Links liegen eine Kiste und 3 Blöcke, rechts 8 Blöcke. Professor Daumen fragt sich: Wie viele kg wiegt die Kiste? Er nimmt links die 3 Blöcke weg. Da sinkt die rechte Schale. Er denkt wieder an seine Frage."></svg>';
+  ziel.innerHTML = '<svg role="img" aria-label="A big balance scale is level. On the left are a box and 3 blocks, on the right 8 blocks. Professor Thumb wonders: How many kg does the box weigh? He takes the 3 blocks off the left side. The right pan sinks. He thinks about his question again."></svg>';
   const svg = ziel.firstChild, erschrocken = ["steht", { gesicht: "erschrocken" }];
   const bild = (k, w, p) => { const m = mitProf(p), weg = abgelegt(3 - k); zeichneWaage(svg, { wert: 5, kiste: "?", l: { x: 1, k }, r: { k: 8 }, gleichung: false, zimmer: true, stumm: true, nach: s => { weg(s); m(s); } }, w); svg.setAttribute("viewBox", "0 -200 720 596"); svg.prepend(el("rect", { y: -200, width: 720, height: 130, fill: "#f6e7c9" })); };
   const zeit = (ms, f) => new Promise(g => { const t0 = performance.now(); (function s(t) { const u = Math.min(Math.max((t - t0) / ms, 0), 1); f(u); u < 1 && !alt() ? requestAnimationFrame(s) : g(); })(t0); });
