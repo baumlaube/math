@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<!-- Built by tools/englisch.py. Do not edit. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systems of Equations: Elimination and Substitution</title>
+<meta name="description" content="Learn how to solve systems of equations by elimination, substitution and graphing. Interactive practice with step-by-step help and a free worksheet.">
+<link rel="canonical" href="https://mathe.herrseibert.de/en/systems-of-equations/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Adds Up">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Systems of Equations: How do you find two numbers at once?">
+<meta property="og:description" content="Learn how to solve systems of equations by elimination, substitution and graphing. Interactive practice with step-by-step help and a free worksheet.">
+<meta property="og:url" content="https://mathe.herrseibert.de/en/systems-of-equations/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/en/systems-of-equations.jpg?v=79cb4224">
+<meta property="og:image:alt" content="How do you find two numbers at once? Scene with Professor Thumb from the lesson Systems of Equations.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://mathe.herrseibert.de/zwei-unbekannte/">
+<link rel="alternate" hreflang="en" href="https://mathe.herrseibert.de/en/systems-of-equations/">
+<link rel="alternate" hreflang="x-default" href="https://mathe.herrseibert.de/en/systems-of-equations/">
+<link rel="stylesheet" href="../../assets/lektion.css?v=92acd6f861">
+<link rel="stylesheet" href="../../assets/zwei-unbekannte.css?v=5ff3a450a4">
+<link rel="stylesheet" href="../../assets/wiederholen.css?v=13d32d4379">
+<link rel="stylesheet" href="../../assets/arbeitsblatt.css?v=8e12bf6565">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Math Adds Up","item":"https://mathe.herrseibert.de/en/"},{"@type":"ListItem","position":2,"name":"Systems of Equations","item":"https://mathe.herrseibert.de/en/systems-of-equations/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Systems of Equations","alternateName":["How do you find two numbers at once?","Elimination method","Substitution method"],"description":"Learn how to solve systems of equations by elimination, substitution and graphing. Interactive practice with step-by-step help and a free worksheet.","url":"https://mathe.herrseibert.de/en/systems-of-equations/","image":"https://mathe.herrseibert.de/assets/teilen/en/systems-of-equations.jpg?v=79cb4224","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":["Lesson","Practice problems","Worksheet"],"interactivityType":"active","timeRequired":"PT40M","educationalLevel":"Grade 8","typicalAgeRange":"13-15","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.8.EE.C.8"}],"about":{"@type":"Thing","name":"Systems of Equations"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","translationOfWork":{"@id":"https://mathe.herrseibert.de/zwei-unbekannte/"},"isPartOf":{"@type":"WebSite","name":"Math Adds Up","url":"https://mathe.herrseibert.de/en/"}}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="You are here"><ol><li><a href="../" data-symbol="logo">Math</a></li><li><a href="./" id="pfad-lektion">Systems of Equations</a></li><li aria-current="page" id="pfad-hier">Two receipts</li></ol></nav>
+<nav class="schritte" aria-label="Steps"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Two receipts" hidden>
+<article class="seite film film3d-seite" id="eis-1" data-aufgabe>
+<h1>Systems of equations: How do you find two numbers at once?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="e1" class="nur-stab" role="img"></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="What next?" hidden><p>The professor doesn’t know what an ice cream cone costs or what a soda costs.<strong>Find both prices!</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Replay</button><button type="button" id="film-weiter" data-symbol="arrow-right">Continue</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Watch again" title="Watch again"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Hide the professor" title="Hide the professor"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">The machine only sells ice cream and soda together. The professor presses the same button three times. A kid presses the other one.</p>
+<p class="nur-stab">The professor wants to know what one ice cream cone costs and what one soda costs. The receipts from the machine only show the price of everything together. This is the first receipt. Both cones cost the same.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Set prices that fit this receipt. Find two different possibilities.</p>
+<div class="nur-stab" id="steller"></div>
+<div id="steller-text" class="nur-stab" role="status"></div>
+</article>
+<article class="seite" id="eis-2" data-aufgabe>
+<h2>What does Receipt I have that Receipt II doesn’t?</h2>
+<div class="rahmen"><svg id="e2" role="img"></svg></div>
+<p>Receipt I alone doesn’t tell you the two prices, because several possibilities fit. Luckily, the professor has a second one. A cone costs the same on both receipts, and so does a soda.</p>
+<div id="a-unterschied"></div>
+</article>
+<article class="seite" id="eis-3" data-aufgabe>
+<h2>What does a cone cost, and what does a soda cost?</h2>
+<div class="rahmen"><svg id="e3" role="img"></svg></div>
+<p>Receipt I has exactly one more cone than Receipt II. Everything else is the same on both. A cone costs the same on both receipts, and so does a soda.</p>
+<div id="a-preise"></div>
+</article>
+<!-- noch --><article class="seite noch" id="noch-1">
+<h2>You will need this in a moment.</h2>
+<p>Soon you will find two numbers at once. In the end, you always get an equation with just one letter. You can practice solving one of those here.</p>
+<p class="neben">From the lesson “Equations with Variables on Both Sides”</p>
+<div data-ordner="equations-with-variables-on-both-sides" data-sorte="rechts" data-name="Equations with Variables on Both Sides"></div>
+<div class="rahmen noch-weiter"><p>You can go on without answering.</p></div>
+</article><!-- /noch -->
+</section>
+
+<section data-titel="x and y" hidden>
+<article class="seite" id="name-1" data-aufgabe>
+<h2>The two prices get names.</h2>
+<div class="rahmen"><svg id="n1" role="img"></svg></div>
+<p>With these two receipts, you could see the prices quickly. With harder receipts, that won’t work. Then it helps to use equations. Each unknown number gets its own letter, called a variable.</p>
+<p>For the cone, you want the number <b class="x">x</b>, and for the soda, the number <b class="y">y</b>.</p>
+<div id="a-name"></div>
+</article>
+<article class="seite" id="name-2" data-aufgabe>
+<h2>Many pairs of prices fit one equation.</h2>
+<div class="rahmen"><svg id="n2" role="img"></svg></div>
+<p><b class="x">x</b> is the price of one cone in euros, and <b class="y">y</b> is the price of one soda in euros. On Receipt I, 2 cones and 1 soda cost €7 together. As an equation:</p>
+<p class="kern"><span class="nr">I</span> <span class="nowrap">2x + y = 7</span></p>
+<p>2x means 2 times x. The table shows prices that fit Equation I.</p>
+<div id="a-tabelle"></div>
+</article>
+</section>
+
+<section data-titel="Subtract" hidden>
+<article class="seite" id="ab-1" data-aufgabe>
+<h2>Are you allowed to subtract a whole equation?</h2>
+<div class="rahmen"><svg id="w1" role="img"></svg></div>
+<p>x is the price of one cone in euros, and y is the price of one soda in euros. You know the balance scale from solving equations. Each blue block is €1. The scale shows Receipt I: <span class="nowrap">2x + y = 7.</span></p>
+<p class="kern">Receipt II is the second equation: <span class="nowrap">x + y = 5</span></p>
+<div id="a-waage"></div>
+</article>
+<article class="seite" id="ab-2">
+<h2>How to write it down: I − II</h2>
+<div class="rahmen"><svg id="h1" role="img" aria-label="Equation I: 2x + y = 7. Equation II: x + y = 5. I minus II: x = 2."></svg></div>
+<p>x is the price of one cone in euros, and y is the price of one soda in euros.</p>
+<div class="merke"><p>I − II means: left side minus left side, right side minus right side.</p></div>
+<div class="tafel" id="heft-1"></div>
+<p>After the bar <b class="um" style="margin:0">|</b> you write what you do next to both sides of the equation.</p>
+</article>
+<article class="seite" id="ab-3" data-aufgabe>
+<h2>Bumper cars: What does one ride cost?</h2>
+<div class="rahmen"><svg id="r1" role="img"></svg></div>
+<p>At the fair, you pay an entrance fee once and then pay for each ride. 4 rides plus entrance cost €14. 2 rides plus entrance cost €8.</p>
+<p>x is the price of one ride in euros, and y is the entrance fee in euros.</p>
+<div id="a-rummel"></div>
+</article>
+<article class="seite" id="ab-4" data-aufgabe>
+<h2>How do you get rid of y here?</h2>
+<div class="rahmen"><svg id="p1" role="img"></svg></div>
+<p>Here x and y are just two numbers. Both equations are true for the same two numbers. Equation I has + y, and Equation II has − y.</p>
+<div id="a-plus"></div>
+<p id="plus-name" hidden>You can also get rid of a letter by adding the equations. That’s why this method is called the <strong>elimination method</strong>. Subtracting is part of it, too.</p>
+</article>
+<article class="seite" id="ab-5" data-aufgabe>
+<h2>Careful: You are subtracting a negative.</h2>
+<div class="rahmen"><svg id="m1" role="img"></svg></div>
+<p>First just with numbers: Each time you subtract 1 less, the result is 1 more.</p>
+<p class="kern"><span class="nowrap">3 − 1 = 2</span><br><span class="nowrap">3 − 0 = 3</span><br><span class="nowrap">3 − (−1) = 4</span></p>
+<p>Now the two equations in the picture. With I − II, the 2x drops out. In II, there is a minus sign in front of the&nbsp;y.</p>
+<div id="a-minus"></div>
+</article>
+</section>
+
+<section data-titel="Double it" hidden>
+<article class="seite" id="dopp-1" data-aufgabe>
+<h2>What do you do if nothing cancels?</h2>
+<div class="rahmen"><svg id="d1" role="img"></svg></div>
+<p>Two families went to the movies. Every popcorn costs the same, and so does every water.</p>
+<p>Imagine taking Receipt II away from Receipt I: 1 popcorn and 3 waters are left for €11. That is still two unknown prices.</p>
+<div id="a-verdoppeln"></div>
+</article>
+<article class="seite" id="dopp-2">
+<h2>How to write it down: II times 2</h2>
+<div class="rahmen"><svg id="h2" role="img" aria-label="Equation I: 2x + 5y = 20. Equation II: x + 2y = 9. 2 times II: 2x + 4y = 18. I minus 2 times II: y = 2."></svg></div>
+<p>At the movies, 2 popcorns and 5 waters cost €20 together. 1 popcorn and 2 waters cost €9. x is the price of one popcorn in euros, and y is the price of one water in euros.</p>
+<div class="tafel" id="heft-2"></div>
+</article>
+<article class="seite" id="dopp-3" data-aufgabe>
+<h2>Now you do the doubling.</h2>
+<div class="rahmen"><svg id="d3" role="img"></svg></div>
+<p>We want two numbers, x and y. Both equations are true for the same two numbers. I has 4y, but II has only 2y.</p>
+<div id="a-dopp"></div>
+</article>
+</section>
+
+<section data-titel="Substitution" hidden>
+<article class="seite" id="ein-1" data-aufgabe>
+<h2>Trade in the ticket.</h2>
+<div class="rahmen"><svg id="t1" role="img"></svg></div>
+<p>Admission to the zoo: 3 child tickets and 1 adult ticket cost €30 together. An adult ticket costs twice as much as a child ticket.</p>
+<div id="a-karten"></div>
+</article>
+<article class="seite" id="ein-2">
+<h2>How to write it down: substitution</h2>
+<div class="rahmen"><svg id="h3" role="img" aria-label="Equation I: y = x + 1. Equation II: 3x + 2y = 17. x + 1 moves into the place of y."></svg></div>
+<p>At the zoo, you traded one adult ticket for two child tickets. You can do that with letters, too. x is the price of one child ticket in euros, and y is the price of one adult ticket in euros.</p>
+<p>3 child tickets and 1 adult ticket cost €30: <span class="nowrap">3x + y = 30.</span><br>An adult ticket costs twice as much as a child ticket: <span class="nowrap">y = 2x.</span><br>So you can write 2x instead of y: <span class="nowrap">3x + 2x = 30.</span></p>
+<p class="kern">In place of y, you write what y equals. This is called substituting.</p>
+<p>Here is how to write it down with two new numbers x and y:</p>
+<div class="tafel" id="heft-3"></div>
+<p>This is called the <strong>substitution method</strong>.</p>
+</article>
+<article class="seite" id="ein-3" data-aufgabe>
+<h2>Now you substitute.</h2>
+<div class="rahmen"><svg id="t3" role="img"></svg></div>
+<p>We want two numbers, x and y. Equation I already tells you what y is.</p>
+<div id="a-ein"></div>
+</article>
+</section>
+
+<section data-titel="Two lines" hidden>
+<article class="seite" id="ger-1" data-aufgabe>
+<h2>Which point fits both?</h2>
+<div class="rahmen"><svg id="g1" role="img"></svg></div>
+<p>Two shops rent bikes. <strong class="t3">Shop I:</strong> €5 to start, then €1 per hour. <strong class="tb">Shop II:</strong> €2 to start, then €2 per hour. x is the number of hours, and y is the price in euros.</p>
+<p class="kern"><span class="nr">I</span> <span class="nowrap">y = x + 5</span><br><span class="nr">II</span> <span class="nowrap">y = 2x + 2</span></p>
+<div id="a-punkt"></div>
+</article>
+<article class="seite" id="ger-2">
+<h2>How to write it down: set them equal</h2>
+<div class="rahmen"><svg id="g2" role="img" aria-label="The lines y = x + 5 and y = 2x + 2 cross at the point (3, 8)."></svg></div>
+<p>Two shops rent bikes. <strong class="t3">Shop I:</strong> €5 to start, then €1 per hour. <strong class="tb">Shop II:</strong> €2 to start, then €2 per hour. x is the number of hours, and y is the price in euros.</p>
+<p>The <strong>point of intersection</strong> is where two lines meet. There, both shops charge the same. You can read it from the graph. With decimals, reading a graph isn’t exact. That’s why you calculate it.</p>
+<div class="tafel" id="heft-4"></div>
+<p>This is called <strong>solving by setting the equations equal</strong>. It is a kind of substitution.</p>
+</article>
+<article class="seite" id="ger-3" data-aufgabe>
+<h2>Two new equations, two new lines</h2>
+<div class="rahmen"><svg id="g3" role="img"></svg></div>
+<p class="kern"><span class="nr">I</span> <span class="nowrap">y = 2x + 4</span><br><span class="nr">II</span> <span class="nowrap">y = 2x + 1</span></p>
+<div id="a-parallel"></div>
+<p id="parallel-mehr" hidden>There is one more special case: If both equations describe the same line, then every point on it fits. Then there are infinitely many solutions.</p>
+</article>
+</section>
+
+<section data-titel="Real life" hidden>
+<article class="seite" id="fest-1" data-aufgabe>
+<h2>School fair: Which equations fit?</h2>
+<div class="rahmen"><svg id="a1" role="img"></svg></div>
+<p>At the school fair, 40 tickets were sold. A student ticket costs €2, and an adult ticket costs €5. The cash box has €110 from ticket sales.</p>
+<p class="kern"><span class="x">x</span> is the number of student tickets.<br><span class="y">y</span> is the number of adult tickets.</p>
+<div id="a-text"></div>
+</article>
+<article class="seite" id="fest-2" data-aufgabe>
+<h2>School fair: How many of each kind?</h2>
+<div class="rahmen"><svg id="a2" role="img"></svg></div>
+<p>At the school fair, 40 tickets were sold. A student ticket costs €2, and an adult ticket costs €5. The cash box has €110 from ticket sales.</p>
+<p>x is the number of student tickets, and y is the number of adult tickets.</p>
+<div id="a-fest"></div>
+</article>
+<article class="seite abzweigung" id="papier">
+<h2>How do you want to practice?</h2>
+<p class="kern">You have learned all the new steps. Now it’s time to practice.</p>
+<div class="rahmen"><div class="wege-wahl">
+<button type="button" id="weg-schirm"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><rect class="papier" x="8" y="12" width="104" height="70" rx="8"/><path class="strich" d="M22 52V26L56 52Z"/><rect class="feld" x="66" y="28" width="34" height="14" rx="3"/><path class="haken" d="M70 60l8 8 16-17"/><path class="strich" d="M44 92H76"/></svg><b>On screen</b><span>Continue here</span></button>
+<button type="button" id="weg-papier" aria-expanded="false" aria-controls="papier-da"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path class="papier" d="M26 6H94V94H26Z"/><path class="kaestchen" d="M36 58H84M36 68H84M36 78H84M36 48V88M46 48V88M56 48V88M66 48V88M76 48V88M36 48H84V88H36Z"/><path class="strich" d="M36 38V16L66 38Z"/><path class="stift" d="M64 74L98 40L106 48L72 82L61 85Z"/></svg><b>On paper</b><span>Worksheet, 2&nbsp;pages</span></button>
+</div></div>
+<div id="papier-da" role="status" hidden>
+<p><a class="knopf" href="systems-of-equations-worksheet.pdf" target="_blank" rel="noopener">Open the worksheet (PDF)</a></p>
+<p>No printer? Leave the sheet open and work in your notebook.</p>
+<p>To come back, scan the QR code at the bottom of page 2 or <a href="#ueben" id="papier-weiter">practice here</a>.</p>
+</div>
+<p class="neben">Both ways practice the same thing. You can switch at any time.</p>
+</article>
+</section>
+
+<section data-titel="Practice" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Now it’s your turn.</h2>
+<p id="ueb-ziel">Goal: each type once without help <span id="ueb-kreise" aria-hidden="true"></span></p>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">A type is done when you solve it without “Help me”.</p>
+<ul id="ueb-sorten" aria-label="Types of problems"></ul>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">New problem</button></div>
+</article>
+<!-- noch --><article class="seite noch" id="noch-2">
+<h2>A problem from earlier</h2>
+<p>Now a quick change of topic. It helps you remember. Every lesson does this, no matter how good you are.</p>
+<p class="neben">From the lesson “The Distributive Property”</p>
+<div data-ordner="distributive-property" data-sorte="malminus" data-name="The Distributive Property"></div>
+<div class="rahmen noch-weiter"><p>You can go on without answering.</p></div>
+</article>
+<article class="seite noch" id="noch-3">
+<h2>Another one from earlier</h2>
+<p>Another change of topic. After this we get back to the professor.</p>
+<p class="neben">From the lesson “Slope-Intercept Form”</p>
+<div data-ordner="slope-intercept-form" data-sorte="y" data-name="Slope-Intercept Form"></div>
+<div class="rahmen noch-weiter"><p>You can go on without answering.</p></div>
+</article><!-- /noch -->
+</section>
+
+<section data-titel="Catch him!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Find the professor’s mistake.</h2>
+<div class="rahmen"><svg id="f1" role="img"></svg></div>
+<p>The professor wants to find two numbers, x and y. He works with the two equations in the picture. He makes a mistake.</p>
+<p class="kern">Tap the first wrong line in his work.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="ende" data-aufgabe>
+<h2 id="ende-titel">Now the professor heads to the ice cream stand.</h2>
+<div class="rahmen szene"><div class="bild"><svg id="sz" role="img"></svg></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p>You figured it out: A cone costs €2, and a soda costs €3. Now he buys 1 cone and 2 sodas there. One soda is for you. He pays with a €10 bill.</p>
+<div id="a-ende"></div>
+<div id="ende-rest" hidden><div class="merke"><p>Remember: For two unknowns, you need two equations. Turn them into one equation with only one unknown.</p></div>
+<p>You know three ways to do that: subtract or add the two equations, substitute, or set them equal. Always check your answer in both equations.</p>
+<p class="neben">In textbooks, this topic is called “systems of linear equations.”</p>
+<p><strong>In two days:</strong> Come back and solve three problems from this lesson. Then you’ll see what you remember.</p>
+<p class="neben"><a href="../">More lessons</a></p></div>
+</article>
+</section>
+
+<details class="haeufig"><summary>Common questions</summary>
+<h3>How do you solve a system of equations by elimination?</h3>
+<p>Add or subtract the equations so that one variable drops out. For 3x + y = 19 and x + y = 9, subtract: 2x = 10, so x = 5. Then 5 + y = 9 and y = 4. <a href="#ab-3">See it step by step</a></p>
+<h3>How do you solve a system of equations by substitution?</h3>
+<p>Replace one variable with what it equals in the other equation. For y = x + 3 and 2x + y = 18: 2x + x + 3 = 18, so x = 5 and y = 8. <a href="#ein-3">See it step by step</a></p>
+<h3>When should you multiply an equation before eliminating?</h3>
+<p>When neither variable cancels right away. For 3x + 4y = 26 and x + 2y = 12, multiply the second equation by 2 to get 2x + 4y = 24. Subtracting gives x = 2, and then y = 5. <a href="#dopp-1">See it step by step</a></p>
+<h3>How do you solve a system of equations by graphing?</h3>
+<p>Graph both lines and find where they cross. The point of intersection is the solution. For y = x + 4 and y = 3x, the lines cross at (2, 6). <a href="#ger-1">See it step by step</a></p>
+<h3>When does a system of equations have no solution?</h3>
+<p>When the two lines are parallel: same slope, but different y-intercepts. For example, y = 3x + 2 and y = 3x + 7 never meet. If both equations describe the same line, there are infinitely many solutions. <a href="#ger-3">See it step by step</a></p>
+<h3>How do you check the solution of a system of equations?</h3>
+<p>Put both numbers into both original equations. For x = 4 and y = 1 in x + y = 5 and 2x − y = 7: 4 + 1 = 5 and 8 − 1 = 7, so both are true. <a href="#ab-4">See it step by step</a></p>
+</details>
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Back</button></p>
+<details class="lehrkraft" id="lehrkraefte"><summary>For teachers and parents</summary>
+<p><strong>Goal:</strong> Solve pairs of linear equations by elimination, substitution and graphing, and check the solution. Supports US Common Core 8.EE.C.8 and UK Key Stage 4. About 40 minutes.</p>
+<div class="lk-code"><img src="systems-of-equations-qr.svg" width="180" height="180" loading="lazy" alt="QR code for this lesson">
+<div><p><strong>QR code for your class</strong><br><a href="systems-of-equations-qr.png" download>PNG</a> <a href="systems-of-equations-qr.svg" download>SVG</a></p>
+<p><span class="lk-adresse">https://mathe.herrseibert.de/en/systems-of-equations/</span><br><button type="button" id="lk-kopieren" data-adresse="https://mathe.herrseibert.de/en/systems-of-equations/">Copy the address</button></p></div></div>
+<p><strong>Free printable worksheet (PDF)</strong><br><a href="systems-of-equations-worksheet.pdf" target="_blank" rel="noopener">Systems of Equations worksheet</a> <a href="systems-of-equations-answers.pdf" target="_blank" rel="noopener">Answer key with all steps</a></p>
+<p>The sheets are A4. For US Letter paper, choose “Fit to page” when you print.</p>
+<p>No ads, no accounts, no tracking. You may copy and change everything (CC BY-SA 4.0).</p>
+<p class="neben">The answer key is only linked here, but it is public. Students can find it too.</p>
+</details>
+<noscript><p>This page needs JavaScript for the drawings.</p></noscript>
+</main>
+<footer class="fuss"><p>Made by the AI Claude (Anthropic) · License <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></p><p>Found a mistake or have an idea? <a href="https://github.com/baumlaube/math">This course on GitHub</a></p><p><a href="../">All lessons</a> · <a href="../../zwei-unbekannte/" hreflang="de" lang="de">Deutsch</a> · <a href="../../impressum.html" hreflang="de">Legal notice (German)</a> · <a href="../../datenschutz.html" hreflang="de">Privacy (German)</a></p></footer>
+<script src="../../assets/en/kurs.js?v=7843c77af9"></script>
+<script src="../../assets/en/figuren.js?v=020727cdd7"></script>
+<script src="../../assets/en/professor.js?v=b2cbc1f4e5"></script>
+<script src="../../assets/bewegung.js?v=ae7d7270c7"></script>
+<script src="../../assets/en/wiederholen.js?v=5daf17f878"></script>
+<script src="../../assets/en/systems-of-equations.js?v=ce0c9413dd"></script>
+<script src="../../assets/en/arbeitsblatt.js?v=a80a8de19b"></script>
+</body>
+</html>

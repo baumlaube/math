@@ -54,7 +54,7 @@
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/durchschnitt/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/einheiten/</loc>
@@ -121,6 +121,10 @@
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
+    <loc>https://mathe.herrseibert.de/en/mean-median-mode/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
     <loc>https://mathe.herrseibert.de/en/multiplication-facts/</loc>
     <lastmod>2026-12-26</lastmod>
   </url>
@@ -161,6 +165,10 @@
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
+    <loc>https://mathe.herrseibert.de/en/scientific-notation/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
     <loc>https://mathe.herrseibert.de/en/sine-cosine-tangent/</loc>
     <lastmod>2026-12-26</lastmod>
   </url>
@@ -178,6 +186,10 @@
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/en/square-roots/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://mathe.herrseibert.de/en/systems-of-equations/</loc>
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
@@ -526,7 +538,7 @@
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/zehnerpotenzen/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/zinsen/</loc>
@@ -550,7 +562,7 @@
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/zwei-unbekannte/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/zylinder/</loc>
