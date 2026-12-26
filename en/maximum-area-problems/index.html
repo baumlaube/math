@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<!-- Built by tools/englisch.py. Do not edit. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maximum Area Problems: Quadratics, Vertex and Optimization</title>
+<meta name="description" content="Find the maximum or minimum of a quadratic: set up the area with a constraint, find the vertex, check the domain. Free lesson and printable worksheet.">
+<link rel="canonical" href="https://mathe.herrseibert.de/en/maximum-area-problems/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Adds Up">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Maximum and Minimum Problems: What length gives the most room?">
+<meta property="og:description" content="Find the maximum or minimum of a quadratic: set up the area with a constraint, find the vertex, check the domain. Free lesson and printable worksheet.">
+<meta property="og:url" content="https://mathe.herrseibert.de/en/maximum-area-problems/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/en/maximum-area-problems.jpg?v=d32eb393">
+<meta property="og:image:alt" content="What length gives the most room? Scene with Professor Thumb from the lesson Maximum and Minimum Problems.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://mathe.herrseibert.de/extremwerte/">
+<link rel="alternate" hreflang="en" href="https://mathe.herrseibert.de/en/maximum-area-problems/">
+<link rel="alternate" hreflang="x-default" href="https://mathe.herrseibert.de/en/maximum-area-problems/">
+<link rel="stylesheet" href="../../assets/lektion.css?v=92acd6f861">
+<link rel="stylesheet" href="../../assets/extremwerte.css?v=6192cd6cd6">
+<link rel="stylesheet" href="../../assets/arbeitsblatt.css?v=8e12bf6565">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Math Adds Up","item":"https://mathe.herrseibert.de/en/"},{"@type":"ListItem","position":2,"name":"Maximum and Minimum Problems","item":"https://mathe.herrseibert.de/en/maximum-area-problems/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Maximum and Minimum Problems","alternateName":["What length gives the most room?","optimization problems with quadratics","largest area with a fixed perimeter","completing the square word problems"],"description":"Find the maximum or minimum of a quadratic: set up the area with a constraint, find the vertex, check the domain. Free lesson and printable worksheet.","url":"https://mathe.herrseibert.de/en/maximum-area-problems/","image":"https://mathe.herrseibert.de/assets/teilen/en/maximum-area-problems.jpg?v=d32eb393","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":["Lesson","Practice problems","Worksheet"],"interactivityType":"active","timeRequired":"PT50M","educationalLevel":"Grades 9-11","typicalAgeRange":"14-17","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSA.SSE.B.3.B"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSF.IF.C.8.A"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSA.CED.A.2"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSF.IF.B.4"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSG.MG.A.3"}],"about":{"@type":"Thing","name":"Maximum and Minimum Problems"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","translationOfWork":{"@id":"https://mathe.herrseibert.de/extremwerte/"},"isPartOf":{"@type":"WebSite","name":"Math Adds Up","url":"https://mathe.herrseibert.de/en/"}}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="You are here"><ol><li><a href="../" data-symbol="logo">Math</a></li><li><a href="./" id="pfad-lektion">Maximum and Minimum Problems</a></li><li aria-current="page" id="pfad-hier">The rope</li></ol></nav>
+<nav class="schritte" aria-label="Steps"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="The rope" hidden>
+<article class="seite film film3d-seite" id="seil-1" data-aufgabe>
+<h1>Maximum area: What length gives the most room?</h1>
+<p class="neben">Just reviewing? <a href="#heft-1">Jump to the written method</a></p>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="b-seil-1" class="nur-stab" role="img" aria-label="The beach from above. A round inflatable flamingo lies inside a rectangle of rope, and Professor Thumb stands next to it. First the rectangle is 8 meters long and 4 meters wide, then 11 meters long and 1 meter wide. Then the flamingo sticks out."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="What next?" hidden><p>The rope is always 24 m long. First the space was 8 m long and 4 m wide, then 11 m and 1 m.<strong>At what length is it biggest?</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Replay</button><button type="button" id="film-weiter" data-symbol="arrow-right">Continue</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Watch again" title="Watch again"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Hide the professor" title="Hide the professor"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">On the beach, everyone marks off a spot with a rope. It is 24 m long and always forms a rectangle.</p>
+<p class="nur-stab">Professor Thumb has a rope 24 m long. He lays it in the sand as a rectangle. At first his spot was 8 m long and 4 m wide. Then he stretched it longer, to 11 m. The spot got narrower, only 1 m wide.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Did he have more room at 11 m? Check it.</p>
+<div class="nur-stab" id="a-seil-1"></div>
+<p class="neben">The film was made in Germany. In it, “<span lang="de">Seil 24 m</span>” means “rope 24 m”.</p>
+</article>
+<article class="seite" id="regler" data-aufgabe>
+<h2>When is there the most room inside the rope?</h2>
+<p>The rope stays 24 m long. The spot is always a rectangle. <strong>Drag the slider:</strong> x is the length.</p>
+<div class="rahmen"><svg id="b-regler" role="img" aria-label="The space inside the rope, from above. The slider makes it longer and narrower."></svg></div>
+<div id="r-regler"></div>
+<div id="a-regler"></div>
+</article>
+</section>
+<section data-titel="Area with x" hidden>
+<article class="seite" id="breite" data-aufgabe>
+<h2>How wide is the spot if it is x long?</h2>
+<p>The spot is a rectangle. The rope is 24 m long and runs all the way around. It is the same length on the bottom and the top (orange), and on the left and the right (purple).</p>
+<div class="rahmen"><svg id="b-breite" role="img" aria-label="Rectangle of rope. The length is labeled on the bottom and top. The width on the left is what we want."></svg></div>
+<div id="a-breite"></div>
+</article>
+<article class="seite" id="tabelle" data-aufgabe>
+<h2>The area for different x</h2>
+<p>The spot inside the 24 m rope has the area <strong class="ganz">A(x) = 12x − x²</strong>. x is the length in meters, A(x) is the area in square meters. A(2) means the area when x = 2.</p>
+<div class="rahmen"><svg id="b-tabelle" role="img" aria-label="Table of values for A of x equals 12x minus x squared. The entry we want is marked with a question mark."></svg></div>
+<div id="a-tabelle"></div>
+</article>
+</section>
+<section data-titel="The graph" hidden>
+<article class="seite" id="graph" data-aufgabe>
+<h2>The highest point</h2>
+<p>The rope is on top. Below, there is a point for every x: the length x to the right, the area going up. Dragging draws the graph of <strong class="ganz">A(x) = 12x − x²</strong>.</p>
+<div class="rahmen"><svg id="b-graph" role="img" aria-label="The rectangle of rope on top, and below it a coordinate plane with the point for this rectangle."></svg></div>
+<div id="r-graph"></div>
+<div id="a-graph"></div>
+</article>
+<article class="seite" id="richtung" data-aufgabe>
+<h2>Maximum or minimum?</h2>
+<p>Not every parabola has a highest point. <strong>If there is a minus in front of x², it opens down.</strong> Its vertex is the highest point. That is where the value is greatest: the <strong>maximum</strong>. If there is no minus there, it opens up. Its vertex is the lowest point. That is where the value is smallest: the <strong>minimum</strong>. Together they are called <strong>extreme values</strong>.</p>
+<div class="rahmen"><svg id="b-richtung" role="img" aria-label="Two parabolas. On the left, minus x squared plus 12x, opening down, with a highest point. On the right, x squared minus 12x plus 40, opening up, with a lowest point."></svg></div>
+<p class="kern">Does the expression have a maximum or a minimum? Tap one choice in every row.</p>
+<ol class="paare lang" id="p-richtung"></ol>
+<div id="a-richtung" role="status"></div>
+</article>
+</section>
+<section data-titel="Vertex form" hidden>
+<article class="seite" id="form" data-aufgabe>
+<h2>Why exactly at x = 6?</h2>
+<p>The area inside the rope can also be written like this. You will see how to get there in a moment, in step 5, “Do the math.”</p>
+<p class="kern gleichung">A(x) = −(x − 6)² + 36</p>
+<p>Read it: You always subtract (x − 6)² from 36. The purple in the picture shows how much gets subtracted.</p>
+<div class="rahmen"><svg id="b-form" role="img" aria-label="Graph of the area. The height 36 is a dashed line at the top. Purple bars show how much is missing to 36 at each spot."></svg></div>
+<div id="a-form"></div>
+</article>
+<article class="seite" id="ablesen" data-aufgabe>
+<h2>Read off two numbers</h2>
+<p>Another rectangle has the area <span class="ganz">A(x) = −2 · (x − 3)² + 50</span>, in cm². This is <strong>vertex form</strong>, a(x − h)² + k.</p>
+<div class="merke"><p>Find the x that makes the parentheses 0.<br>What is left is the number at the end: That is the value there.</p></div>
+<div class="rahmen"><svg id="b-ablesen" role="img" aria-label="Sketch of a parabola with its vertex. First we want the x of the vertex."></svg></div>
+<div id="a-ablesen"></div>
+</article>
+</section>
+<section data-titel="Do the math" hidden>
+<article class="seite" id="heft-1">
+<h2>How to write it down: from the expression to the greatest value</h2>
+<p>The spot inside the rope: <span class="ganz">A(x) = 12x − x².</span> You can’t see the greatest value here yet. In vertex form you can. The way to get there is called <strong>completing the square</strong>.</p>
+<div class="rahmen"><svg id="b-heft-1" role="img" aria-label="Rectangle of rope, x long and 12 minus x wide. Inside it says A of x."></svg></div>
+<div class="tafel" id="heft-a"></div>
+<p class="neben">Pictures in <a href="../vertex-form/">Finding the vertex</a> show why you complete a square. You can review parentheses like (x − 6)² with <a href="../squaring-a-binomial/">special products</a>.</p>
+</article>
+<article class="seite" id="selbst-1" data-aufgabe>
+<h2>Your turn: a minus in front of x²</h2>
+<p>A rectangle is 3 cm long and 13 cm tall. Its length grows by x cm, and its height shrinks by x cm. Then <strong class="ganz">A(x) = −x² + 10x + 39</strong>. We want the greatest area.</p>
+<div class="rahmen"><svg id="b-selbst-1" role="img" aria-label="The calculation line by line. The spot we want is marked with a question mark."></svg></div>
+<div id="a-selbst-1"></div>
+</article>
+<article class="seite" id="heft-2">
+<h2>How to write it down: with −2 in front of x²</h2>
+<p>A rectangle is 2 cm long and 7 cm tall. Its length grows by 2x cm, and its height shrinks by x cm. We want the greatest area.</p>
+<div class="rahmen"><svg id="b-heft-2" role="img" aria-label="Rectangle, 2 centimeters at the bottom plus an added piece 2x, 7 centimeters on the left. A purple strip x is cut off the top."></svg></div>
+<div class="tafel" id="heft-b"></div>
+</article>
+<article class="seite" id="selbst-2" data-aufgabe>
+<h2>Your turn: −2 in front of x²</h2>
+<p>A rectangle is 2 cm long and 9 cm tall. Its length grows by 2x cm, and its height shrinks by x cm. Then <strong class="ganz">A(x) = −2x² + 16x + 18</strong>. We want the greatest area.</p>
+<div class="rahmen"><svg id="b-selbst-2" role="img" aria-label="The calculation line by line. The spot we want is marked with a question mark."></svg></div>
+<div id="a-selbst-2"></div>
+</article>
+<article class="seite" id="nullstellen" data-aufgabe>
+<h2>The second way: the middle</h2>
+<p>The rectangle from before is 2 cm long and 9 cm tall. Its length grows by 2x cm, and its height shrinks by x cm. With parentheses: <strong class="ganz">A(x) = (2 + 2x) · (9 − x)</strong>. A parabola is the same to the left and right of its vertex. So the vertex is exactly in the middle between the two spots where A(x) = 0. And you get 0 as soon as one of the two factors is 0.</p>
+<div class="rahmen"><svg id="b-nullstellen" role="img" aria-label="Parabola that opens down. It crosses the x-axis in two places. We want those places."></svg></div>
+<div id="a-nullstellen"></div>
+</article>
+</section>
+<section data-titel="The answer" hidden>
+<article class="seite" id="antwort" data-aufgabe>
+<h2>The answer sentence</h2>
+<p>A rectangle is 2 cm long and 8 cm tall. Its length grows by x cm, and its height shrinks by x cm. This has already been worked out: <strong class="ganz">A(x) = −(x − 3)² + 25</strong>, in cm².</p>
+<div class="rahmen"><svg id="b-antwort" role="img" aria-label="Rectangle, 2 centimeters at the bottom plus an added piece x, 8 centimeters on the left. A strip x is cut off the top."></svg></div>
+<div id="a-antwort"></div>
+</article>
+<article class="seite" id="bereich" data-aufgabe>
+<h2>Is x allowed to be this number?</h2>
+<p>A rectangle is 12 cm long and 8 cm tall, so its area is 96 cm². Its length grows by x cm, and its height shrinks by x cm. So x has to be greater than 0 and less than 8. This has already been worked out: <strong class="ganz">A(x) = −(x + 2)² + 100</strong>.</p>
+<div class="rahmen"><svg id="b-bereich" role="img" aria-label="Coordinate plane. The part from 0 to 8 is green. There the graph of the area goes down. To the left, the parabola continues as a dashed line."></svg></div>
+<div id="a-bereich"></div>
+<p class="neben">The short way to write it is <span class="ganz">x ∈ (0, 8)</span>. It means x is between 0 and 8, and 0 and 8 themselves are not included. More: <a href="../area-as-a-function-of-x/#intervall">How to write “between”</a>.</p>
+</article>
+</section>
+<section data-titel="Problems" hidden>
+<article class="seite" id="minimum" data-aufgabe>
+<h2>When is the blue square smallest?</h2>
+<p>The big square has sides 6 cm long. Go around it counterclockwise: x cm past each corner there is a point. Connect the four points. Inside you get another square (blue), and in the corners there are four equal triangles (purple).</p>
+<div class="rahmen"><svg id="b-minimum" role="img" aria-label="A big square with a tilted blue square inside. In the four corners are equal right triangles."></svg></div>
+<div id="a-minimum"></div>
+</article>
+<article class="seite" id="dreieck" data-aufgabe>
+<h2>The largest rectangle in a triangle</h2>
+<p>A right triangle is 8 cm wide at the bottom and 16 cm tall on the left. In the corner with the right angle there is a rectangle, x cm wide. Its upper right corner is on the slanted side.</p>
+<div class="rahmen"><svg id="b-dreieck" role="img" aria-label="A right triangle with a rectangle inside, in the corner with the right angle."></svg></div>
+<div id="a-dreieck"></div>
+</article>
+<article class="seite" id="blatt" data-aufgabe>
+<h2>How a worksheet might say it</h2>
+<p>On a worksheet the question often sounds different. First decide each time: Do they want <strong>the x</strong> or <strong>the area</strong>?</p>
+<div class="rahmen"><svg id="b-blatt" role="img" aria-label="Two parabolas, one with a highest point on the left, one with a lowest point on the right. The area goes up. After your answers, the x is shown on the axis and the area at the vertex."></svg></div>
+<p class="kern">What are they asking for? Tap one choice in every row.</p>
+<ol class="paare lang" id="p-blatt"></ol>
+<div id="a-blatt" role="status"></div>
+</article>
+<article class="seite" id="strecke" data-aufgabe>
+<h2>Extra: the shortest distance</h2>
+<p>P is on the parabola p: <span class="ganz">y = x² − 5x + 12.</span> Q is directly below it on the line g: <span class="ganz">y = x − 1.</span> So P and Q always have the same x. On both axes, 1 unit is 1 cm.</p>
+<div class="rahmen"><svg id="b-strecke" role="img" aria-label="Coordinate plane with a parabola and a line below it. A vertical segment connects P on the parabola with Q on the line."></svg></div>
+<div id="a-strecke"></div>
+</article>
+<article class="seite abzweigung" id="papier">
+<h2>How do you want to practice?</h2>
+<p class="kern">You have learned all the new steps. Now it’s time to practice.</p>
+<div class="rahmen"><div class="wege-wahl">
+<button type="button" id="weg-schirm"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><rect class="papier" x="8" y="12" width="104" height="70" rx="8"/><path class="strich" d="M22 52V26L56 52Z"/><rect class="feld" x="66" y="28" width="34" height="14" rx="3"/><path class="haken" d="M70 60l8 8 16-17"/><path class="strich" d="M44 92H76"/></svg><b>On screen</b><span>Continue here</span></button>
+<button type="button" id="weg-papier" aria-expanded="false" aria-controls="papier-da"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path class="papier" d="M26 6H94V94H26Z"/><path class="kaestchen" d="M36 58H84M36 68H84M36 78H84M36 48V88M46 48V88M56 48V88M66 48V88M76 48V88M36 48H84V88H36Z"/><path class="strich" d="M36 38V16L66 38Z"/><path class="stift" d="M64 74L98 40L106 48L72 82L61 85Z"/></svg><b>On paper</b><span>Worksheet, 2&nbsp;pages</span></button>
+</div></div>
+<div id="papier-da" role="status" hidden>
+<p><a class="knopf" href="maximum-area-problems-worksheet.pdf" target="_blank" rel="noopener">Open the worksheet (PDF)</a></p>
+<p>No printer? Leave the sheet open and work in your notebook.</p>
+<p>To come back, scan the QR code at the bottom of page 2 or <a href="#ueben" id="papier-weiter">practice here</a>.</p>
+</div>
+<p class="neben">Both ways practice the same thing. You can switch at any time.</p>
+</article>
+</section>
+<section data-titel="Practice" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Now it’s your turn.</h2>
+<p id="ueb-gegeben"></p>
+<div class="rahmen"><svg id="b-ueben" role="img"></svg></div>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">Your goal: 3 correct answers.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">New problem</button></div>
+</article>
+</section>
+<section data-titel="Catch him!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Find the professor’s mistake.</h2>
+<p>A rectangle is 4 cm long and 12 cm tall. Its length grows by 2x cm, and its height shrinks by x cm. The professor is looking for the greatest area.</p>
+<div class="rahmen"><svg id="b-erwisch-1" role="img" aria-label="Rectangle, 4 centimeters at the bottom plus an added piece 2x, 12 centimeters on the left. A strip x is cut off the top."></svg></div>
+<p class="kern">Tap the first wrong line in his work.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>What is the greatest area really?</h2>
+<p>The same rectangle, 4 cm long and 12 cm tall: Its length grows by 2x cm, and its height shrinks by x cm. The professor got 23 cm². That is wrong. The top line in the picture is still right.</p>
+<div class="rahmen"><svg id="b-erwisch-2" role="img" aria-label="The calculation line by line. The spot we want is marked with a question mark."></svg></div>
+<div id="a-erwisch-2"></div>
+</article>
+</section>
+<section data-titel="By the water" hidden>
+<article class="seite" id="seil-2" data-aufgabe>
+<h2>More room with the same rope</h2>
+<p>The professor moves to the water’s edge. There he only needs rope on three sides. The fourth side is the water. The rope is still 24 m long. The sides on the left and right are now x meters long.</p>
+<div class="rahmen"><svg id="b-seil-2" role="img" aria-label="The beach from above, with water at the bottom. The rope is on the left, on the right and on the long side across from the water."></svg></div>
+<div id="a-seil-2"></div>
+</article>
+<article class="seite" id="ende">
+<h2>Done. That was the biggest spot on the beach.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p class="kern">The greatest or smallest value is at the vertex, if that x is allowed. Find the x that makes the parentheses 0. What is left is the number at the end.</p>
+<p>Here is how to do it. The example is the spot from the beginning, with rope on all four sides:</p>
+<ol class="fragen"><li>Write the area with x.<small><span class="ganz">A(x) = x · (12 − x)</span> <span class="ganz">= −x² + 12x</span></small></li><li>Look at the sign in front of x².<small>Minus: greatest value. Plus: smallest value.</small></li><li>Find the vertex: complete the square or take the middle between the zeros.<small><span class="ganz">A(x) = −(x − 6)² + 36</span></small></li><li>Check that x is allowed.<small><span class="ganz">x ∈ (0, 12)</span></small></li><li>Write an answer sentence with both numbers.<small>The area is greatest at x = 6. It is 36 m².</small></li></ol>
+<p class="neben">In math books this is called “maximum and minimum problems” or “optimization problems.”</p>
+<p class="neben">To review: <a href="../area-as-a-function-of-x/">When the shape depends on x</a> · <a href="../vertex-form/">Finding the vertex</a> · <a href="../graphing-parabolas/">Parabolas</a> · <a href="../squaring-a-binomial/">Special products</a> · <a href="../perimeter-and-area/">Perimeter and area</a></p>
+<p class="neben"><a href="../">More lessons</a></p>
+</article>
+</section>
+
+<details class="haeufig"><summary>Common questions</summary>
+<h3>How do you find the maximum area of a rectangle with a fixed perimeter?</h3>
+<p>Call one side x. With a 40 m perimeter the other side is 20 − x, so A(x) = x(20 − x). The vertex is at x = 10, so the largest rectangle is a 10 m by 10 m square with 100 m². <a href="#tabelle">See it step by step</a></p>
+<h3>How do you know if a quadratic has a maximum or a minimum?</h3>
+<p>Look at the sign in front of x². If it is negative, the parabola opens down and has a maximum. If it is positive, it opens up and has a minimum. <a href="#richtung">See it step by step</a></p>
+<h3>What does vertex form tell you?</h3>
+<p>In a(x − h)² + k the vertex is (h, k). For −2(x − 5)² + 18 the maximum value is 18, and it happens at x = 5. <a href="#form">See it step by step</a></p>
+<h3>How do you find a maximum by completing the square?</h3>
+<p>Factor out the number in front of x², add and subtract the square of half the x-coefficient, then simplify. For −x² + 14x you get −(x − 7)² + 49, so the maximum is 49 at x = 7. <a href="#heft-1">See it step by step</a></p>
+<h3>Can you find the vertex without completing the square?</h3>
+<p>Yes. Find the two x-values where the expression is 0. The vertex is exactly in the middle. For x(18 − x) the zeros are 0 and 18, so the vertex is at x = 9. Or use x = −b/(2a): For −x² + 18x that is −18/(−2) = 9. <a href="#nullstellen">See it step by step</a></p>
+<h3>What if the vertex is outside the domain?</h3>
+<p>Then the maximum or minimum on the domain is not at the vertex. Check how the graph behaves on the allowed part only, for example whether it only goes down there. <a href="#bereich">See it step by step</a></p>
+</details>
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Back</button></p>
+<details class="lehrkraft" id="lehrkraefte"><summary>For teachers and parents</summary>
+<p><strong>Goal:</strong> Set up an area as a quadratic in x using a constraint, decide whether it has a maximum or a minimum, find the vertex by completing the square or by the middle between the zeros, check that x is in the domain and answer in a sentence. Supports US Common Core HSA.SSE.B.3b, HSF.IF.C.8a, HSA.CED.A.2, HSF.IF.B.4 and HSG.MG.A.3 and UK GCSE quadratic graphs and completing the square. About 50 minutes.</p>
+<div class="lk-code"><img src="maximum-area-problems-qr.svg" width="180" height="180" loading="lazy" alt="QR code for this lesson">
+<div><p><strong>QR code for your class</strong><br><a href="maximum-area-problems-qr.png" download>PNG</a> <a href="maximum-area-problems-qr.svg" download>SVG</a></p>
+<p><span class="lk-adresse">https://mathe.herrseibert.de/en/maximum-area-problems/</span><br><button type="button" id="lk-kopieren" data-adresse="https://mathe.herrseibert.de/en/maximum-area-problems/">Copy the address</button></p></div></div>
+<p><strong>Free printable worksheet (PDF)</strong><br><a href="maximum-area-problems-worksheet.pdf" target="_blank" rel="noopener">Maximum and Minimum Problems worksheet</a> <a href="maximum-area-problems-answers.pdf" target="_blank" rel="noopener">Answer key with all steps</a></p>
+<p>The sheets are A4. For US Letter paper, choose “Fit to page” when you print.</p>
+<p>No ads, no accounts, no tracking. You may copy and change everything (CC BY-SA 4.0).</p>
+<p class="neben">The answer key is only linked here, but it is public. Students can find it too.</p>
+</details>
+<noscript><p>This page needs JavaScript for the drawings.</p></noscript>
+</main>
+<footer class="fuss"><p>Made by the AI Claude (Anthropic) · License <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></p><p>Found a mistake or have an idea? <a href="https://github.com/baumlaube/math">This course on GitHub</a></p><p><a href="../">All lessons</a> · <a href="../../extremwerte/" hreflang="de" lang="de">Deutsch</a> · <a href="../../impressum.html" hreflang="de">Legal notice (German)</a> · <a href="../../datenschutz.html" hreflang="de">Privacy (German)</a></p></footer>
+<script src="../../assets/en/kurs.js?v=7843c77af9"></script>
+<script src="../../assets/en/figuren.js?v=020727cdd7"></script>
+<script src="../../assets/en/professor.js?v=56d85a76ec"></script>
+<script src="../../assets/bewegung.js?v=8cb899ac3a"></script>
+<script src="../../assets/blase.js?v=bdd54f67ce"></script>
+<script src="../../assets/en/maximum-area-problems.js?v=7d8d809ec2"></script>
+<script src="../../assets/en/arbeitsblatt.js?v=a80a8de19b"></script>
+</body>
+</html>
