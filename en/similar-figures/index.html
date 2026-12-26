@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<!-- Built by tools/englisch.py. Do not edit. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Similar Figures, Scale Factor and Dilations</title>
+<meta name="description" content="Learn what similar figures are, how to find the scale factor, draw a dilation and see why area grows by k · k. Practice with help and a free worksheet.">
+<link rel="canonical" href="https://mathe.herrseibert.de/en/similar-figures/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Adds Up">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Similar Figures: When is something the same shape, only bigger?">
+<meta property="og:description" content="Learn what similar figures are, how to find the scale factor, draw a dilation and see why area grows by k · k. Practice with help and a free worksheet.">
+<meta property="og:url" content="https://mathe.herrseibert.de/en/similar-figures/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/en/similar-figures.jpg?v=e86fe203">
+<meta property="og:image:alt" content="When is something the same shape, only bigger? Scene with Professor Thumb from the lesson Similar Figures.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://mathe.herrseibert.de/aehnlichkeit/">
+<link rel="alternate" hreflang="en" href="https://mathe.herrseibert.de/en/similar-figures/">
+<link rel="alternate" hreflang="x-default" href="https://mathe.herrseibert.de/en/similar-figures/">
+<link rel="stylesheet" href="../../assets/lektion.css?v=92acd6f861">
+<link rel="stylesheet" href="../../assets/aehnlichkeit.css?v=3771702e20">
+<link rel="stylesheet" href="../../assets/arbeitsblatt.css?v=8e12bf6565">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Math Adds Up","item":"https://mathe.herrseibert.de/en/"},{"@type":"ListItem","position":2,"name":"Similar Figures","item":"https://mathe.herrseibert.de/en/similar-figures/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Similar Figures","alternateName":["When is something the same shape, only bigger?","Dilations","Scale factor"],"description":"Learn what similar figures are, how to find the scale factor, draw a dilation and see why area grows by k · k. Practice with help and a free worksheet.","url":"https://mathe.herrseibert.de/en/similar-figures/","image":"https://mathe.herrseibert.de/assets/teilen/en/similar-figures.jpg?v=e86fe203","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":["Lesson","Practice problems","Worksheet"],"interactivityType":"active","timeRequired":"PT30M","educationalLevel":"Grades 7-10","typicalAgeRange":"12-16","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.7.G.A.1"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.8.G.A.4"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSG.SRT.A.1"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSG.SRT.A.2"}],"about":{"@type":"Thing","name":"Similar Figures"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","translationOfWork":{"@id":"https://mathe.herrseibert.de/aehnlichkeit/"},"isPartOf":{"@type":"WebSite","name":"Math Adds Up","url":"https://mathe.herrseibert.de/en/"}}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="You are here"><ol><li><a href="../" data-symbol="logo">Math</a></li><li><a href="./" id="pfad-lektion">Similar Figures</a></li><li aria-current="page" id="pfad-hier">The door</li></ol></nav>
+<nav class="schritte" aria-label="Steps"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="The door" hidden>
+<article class="seite film film3d-seite" id="tuer-1" data-aufgabe>
+<h1>Similar figures: When is something the same shape, only bigger?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="t1" class="nur-stab" role="img" aria-label="The wall of a house. On the left is the dog door, 30 centimeters wide and 70 centimeters tall. On the right is an opening in the wall with a blue door in front of it. The door is 210 centimeters tall, and you can change its width."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="What next?" hidden><p>This door won’t open like that. And it is far too wide.<strong>In a moment you’ll make it narrower.</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Replay</button><button type="button" id="film-weiter" data-symbol="arrow-right">Continue</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Watch the film again" title="Watch the film again"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Hide the professor" title="Hide the professor"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Professor Thumb is building a door just like the dog’s door, only bigger.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Make the new blue door narrower until it fits the opening exactly.</p>
+<p class="nur-stab">The professor added 140&nbsp;cm to everything. Now the door is too wide for the opening. It should look like the orange dog door, only bigger.</p>
+<label class="regler nur-stab"><span class="neben">Width of the blue door</span><input type="range" id="breite" min="60" max="170" step="5" value="170"></label>
+<p class="meldung nur-stab" id="breite-text" role="status"></p>
+<p class="neben">The film was made in Germany. In it, “<span lang="de">hoch</span>” means “tall”; “<span lang="de">breit</span>” means “wide”; “<span lang="de">Knauf</span>” means “knob”.</p>
+</article>
+<article class="seite" id="tuer-2" data-aufgabe>
+<h2>How does the professor calculate?</h2>
+<p>The dog door is 70 cm tall and 30 cm wide. The new door should be 210 cm tall. That is 140 cm more. The professor’s method is wrong: he adds 140 cm to the width, too.</p>
+<div class="rahmen"><svg id="t2" role="img" aria-label="Two bars. Height: 70 centimeters, plus 140, 210 in all. Width: 30 centimeters, plus 140. We want the total length."></svg></div>
+<div id="a-plus"></div>
+</article>
+<article class="seite" id="tuer-3" data-aufgabe>
+<h2>How many dog doors tall is the new door?</h2>
+<p>The professor added 140 cm to everything. That did not work. Let’s compare in a different way: with dog doors.</p>
+<div class="rahmen"><svg id="t3" role="img" aria-label="On the left is the dog door, 70 centimeters tall. On the right is the outline of the new door, 210 centimeters tall."></svg></div>
+<div id="a-hoch"></div>
+</article>
+<article class="seite" id="tuer-4" data-aufgabe>
+<h2>How wide does the new door have to be?</h2>
+<p>The new door is 3 times as tall as the dog door.</p>
+<div class="rahmen"><svg id="t4" role="img" aria-label="On the left is the dog door, 30 centimeters wide. On the right is the outline of the new door. In its left side, 3 dog doors are stacked on top of each other. We want the width of the new door."></svg></div>
+<div id="a-breit"></div>
+</article>
+</section>
+
+<section data-titel="The rule" hidden>
+<article class="seite" id="regel-1" data-aufgabe>
+<h2>Which photo is enlarged correctly?</h2>
+<p>On the left is the original photo. Two new pictures were made from it. Both are 20 cm tall.</p>
+<div class="rahmen"><svg id="g1" role="img" aria-label="A photo of a dog, 4 centimeters wide and 10 tall. Picture A is 14 wide and 20 tall. Picture B is 8 wide and 20 tall."></svg></div>
+<div id="a-foto"></div>
+</article>
+<article class="seite" id="regel-2" data-aufgabe>
+<h2>What happens to the angles?</h2>
+<p>The orange triangle was enlarged. All lengths were multiplied by 2. That gave the blue one.</p>
+<div class="rahmen"><svg id="g2" role="img" aria-label="A small triangle with a 50 degree angle at the bottom left. Next to it is the same triangle, enlarged. We want the angle at the bottom left."></svg></div>
+<div id="a-winkel"></div>
+</article>
+<article class="seite" id="regel-3">
+<h2>Same shape, only bigger or smaller: that is called “similar.”</h2>
+<div class="rahmen"><svg id="g3" role="img" aria-label="Left: dog door and new door, all lengths times 3, similar. Right: dog door and the door that is too wide, 140 centimeters added to everything, not similar."></svg></div>
+<p>In everyday talk, “similar” means “looks about the same.” In math it has to match exactly.</p>
+<div class="merke"><p>If you multiply all lengths by the same number, the new figure is similar to the old one.</p></div>
+<p class="kern">It gets bigger or smaller, but the angles stay the same and the sides stay in proportion. Matching sides are called corresponding sides.</p>
+<p class="neben">For four-sided figures, equal angles are not enough: the door that is too wide also has four right angles. Still, it looks different. Triangles are special: two pairs of equal angles are enough (AA similarity).</p>
+</article>
+</section>
+
+<section data-titel="Calculating" hidden>
+<article class="seite" id="rechnen-1" data-aufgabe>
+<h2>Times what?</h2>
+<p>A photo gets enlarged. Before, it is 5 cm wide, after, 20 cm.</p>
+<div class="rahmen"><svg id="r1" role="img" aria-label="A photo is 5 centimeters wide. Enlarged, it is 20 centimeters wide. We want to know times what."></svg></div>
+<div id="a-k"></div>
+</article>
+<article class="seite" id="rechnen-2">
+<h2>How to find a new length</h2>
+<p>This is how you write it down. A photo gets enlarged. We want the new height x. The number on the arrow is the scale factor k.</p>
+<div class="rahmen"><svg id="r2" role="img" aria-label="A photo is 8 centimeters wide and 6 tall. Enlarged, it is 12 centimeters wide. The new height is called x."></svg></div>
+<div class="tafel" id="heft-1"></div>
+</article>
+<article class="seite" id="rechnen-3" data-aufgabe>
+<h2>Your turn: the new height</h2>
+<p>This photo gets enlarged. The dog should look exactly the same as before.</p>
+<div class="rahmen"><svg id="r3" role="img" aria-label="A photo is 6 centimeters wide and 4 tall. Enlarged, it is 15 centimeters wide. We want the new height."></svg></div>
+<div id="a-neu"></div>
+</article>
+<article class="seite" id="rechnen-4" data-aufgabe>
+<h2>Backward: how tall was it before?</h2>
+<p>A photo was turned into a poster. The scale factor was k = 4. The poster is 36 cm tall.</p>
+<div class="rahmen"><svg id="r4" role="img" aria-label="A poster is 36 centimeters tall. The scale factor was 4. We want the height of the original photo. A second arrow points from the poster back to the photo."></svg></div>
+<div id="a-alt"></div>
+</article>
+<article class="seite" id="rechnen-5" data-aufgabe>
+<h2>Can it get smaller, too?</h2>
+<p>Yes. To shrink a picture, you also multiply all lengths by one number. That number is less than 1. For example, times 0.5 makes everything half as long.</p>
+<p>This picture is 20 cm wide before and 5 cm wide after.</p>
+<div class="rahmen"><svg id="r5" role="img" aria-label="A picture is 20 centimeters wide. Shrunk, it is 5 centimeters wide. We want the scale factor."></svg></div>
+<div id="a-klein"></div>
+</article>
+</section>
+
+<section data-titel="Drawing" hidden>
+<article class="seite" id="zeichnen-1" data-aufgabe>
+<h2>Dilations: enlarging from a point</h2>
+<p>Here is how it works with a ruler: from a point Z, you draw lines through every corner. For k = 3, you multiply each distance from Z by 3. That is where the new corner goes.</p>
+<p>The new corner that goes with A is called A′. You read it “A prime.”</p>
+<div class="rahmen"><svg id="z1" role="img" aria-label="On the left is a point Z. A line goes from it through A. From Z to A it is 4 centimeters. Farther along the line is A prime. We want the length from Z to A prime."></svg></div>
+<div id="a-z1"></div>
+</article>
+<article class="seite" id="zeichnen-2" data-aufgabe>
+<h2>Enlarge a triangle on paper with k = 2.</h2>
+<div class="rahmen"><svg id="z2" role="img" aria-labelledby="bau-text"></svg></div>
+<p class="kern" id="bau-titel"></p>
+<p id="bau-text" role="status"></p>
+<div class="knoepfe" id="bau-knoepfe"><button type="button" id="bau-zurueck">One step back</button><button type="button" class="haupt" id="bau-weiter">Next step</button></div>
+<div id="a-bau"></div>
+</article>
+<article class="seite" id="zeichnen-3" data-aufgabe>
+<h2>What is the scale factor?</h2>
+<p>The blue triangle is the orange one, enlarged from the point Z.</p>
+<div class="rahmen"><svg id="z3" role="img" aria-label="Z, A and A prime are on one line. From Z to A it is 2 centimeters, from A to A prime 6 centimeters."></svg></div>
+<div id="a-z3"></div>
+</article>
+</section>
+
+<section data-titel="Area" hidden>
+<article class="seite" id="flaeche-1" data-aufgabe>
+<h2>How many dog doors fit inside?</h2>
+<p>The new door is 3 times as tall and 3 times as wide as the dog door.</p>
+<div class="rahmen"><svg id="f1" role="img" aria-label="On the left is the dog door, 30 by 70 centimeters. On the right is the outline of the new door, 90 by 210 centimeters."></svg></div>
+<div id="a-f1"></div>
+</article>
+<article class="seite" id="flaeche-2" data-aufgabe>
+<h2>How much paint do you need?</h2>
+<p>You are painting a sign. You need exactly 3 tubes of paint for it. The new sign is twice as wide and twice as tall. You put the paint on just as thick.</p>
+<div class="rahmen"><svg id="f2" role="img" aria-label="A small sign needs 3 tubes of paint. For the big sign, the lengths are multiplied by 2. We want the number of tubes."></svg></div>
+<div id="a-f2"></div>
+</article>
+<article class="seite" id="flaeche-3">
+<h2>Area grows by a factor of k².</h2>
+<div class="rahmen"><svg id="f3" role="img" aria-label="One sign. Times 2 in width: 2 signs side by side. Times 2 in height, too: 4 signs."></svg></div>
+<p>With k = 2, a sign first gets twice as wide. Then it also gets twice as tall. So you multiply the area by 2 and then by 2 again.</p>
+<div class="merke"><p>Lengths times k</p><p>Area times k², which means times k · k</p></div>
+<p>For the new door, k = 3. That is why 3 · 3 = 9 dog doors fit inside.</p>
+</article>
+</section>
+
+<section data-titel="Scale" hidden>
+<article class="seite" id="massstab-1" data-aufgabe>
+<h2>How long is the wall in real life?</h2>
+<p>A floor plan shows a room, only smaller. It says: scale 1 : 50. That means 1 cm on the plan is 50 cm in real life.</p>
+<div class="rahmen"><svg id="m1" role="img" aria-label="Floor plan of a room. The bottom wall is 7 centimeters long on the plan. We want the real length."></svg></div>
+<div id="a-m1"></div>
+</article>
+<article class="seite abzweigung" id="papier">
+<h2>How do you want to practice?</h2>
+<p class="kern">You have learned all the new steps. Now it’s time to practice.</p>
+<div class="rahmen"><div class="wege-wahl">
+<button type="button" id="weg-schirm"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><rect class="papier" x="8" y="12" width="104" height="70" rx="8"/><path class="strich" d="M22 52V26L56 52Z"/><rect class="feld" x="66" y="28" width="34" height="14" rx="3"/><path class="haken" d="M70 60l8 8 16-17"/><path class="strich" d="M44 92H76"/></svg><b>On screen</b><span>Continue here</span></button>
+<button type="button" id="weg-papier" aria-expanded="false" aria-controls="papier-da"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path class="papier" d="M26 6H94V94H26Z"/><path class="kaestchen" d="M36 58H84M36 68H84M36 78H84M36 48V88M46 48V88M56 48V88M66 48V88M76 48V88M36 48H84V88H36Z"/><path class="strich" d="M36 38V16L66 38Z"/><path class="stift" d="M64 74L98 40L106 48L72 82L61 85Z"/></svg><b>On paper</b><span>Worksheet, 2&nbsp;pages</span></button>
+</div></div>
+<div id="papier-da" role="status" hidden>
+<p><a class="knopf" href="similar-figures-worksheet.pdf" target="_blank" rel="noopener">Open the worksheet (PDF)</a></p>
+<p>No printer? Leave the sheet open and work in your notebook.</p>
+<p>To come back, scan the QR code at the bottom of page 2 or <a href="#ueben" id="papier-weiter">practice here</a>.</p>
+</div>
+<p class="neben">Both ways practice the same thing. You can switch at any time.</p>
+</article>
+</section>
+
+<section data-titel="Practice" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Now it’s your turn.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">Your goal: 3 correct answers.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">New problem</button></div>
+</article>
+</section>
+
+<section data-titel="Catch him!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Find the professor’s mistake.</h2>
+<p>The professor has a poster of his dog. He wants a small picture of it where the dog looks exactly the same. He works out how tall the small picture will be.</p>
+<div class="rahmen"><svg id="e1" role="img" aria-label="A poster is 60 centimeters wide and 80 centimeters tall. Shrunk, it is 15 centimeters wide. We want the new height."></svg></div>
+<p class="kern">Tap the first wrong line in his work.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>How tall will the small picture really be?</h2>
+<p>The poster is 60 cm wide and 80 cm tall. The small picture will be 15 cm wide. The dog should look exactly the same as on the poster. The professor worked out a height of 35 cm. That is wrong. Work it out correctly.</p>
+<div class="rahmen"><svg id="e2" role="img" aria-label="A poster is 60 centimeters wide and 80 centimeters tall. Shrunk, it is 15 centimeters wide. We want the new height."></svg></div>
+<div id="a-erwisch"></div>
+</article>
+<article class="seite" id="ende">
+<h2>You did it. The new door fits.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p class="kern">Same shape, only bigger: multiply all lengths by the same number. Don’t add the same amount to everything.</p>
+<p>With the same idea you can measure a tree without climbing it: <a href="../triangle-proportionality-theorem/">How tall is the tree?</a></p>
+<p class="neben"><a href="../">More lessons</a></p>
+</article>
+</section>
+
+<details class="haeufig"><summary>Common questions</summary>
+<h3>What are similar figures?</h3>
+<p>Two figures are similar if you can get one from the other by multiplying all lengths by the same number. The angles stay the same. A 2 cm by 3 cm rectangle is similar to an 8 cm by 12 cm rectangle, because 2 · 4 = 8 and 3 · 4 = 12. <a href="#regel-3">See it step by step</a></p>
+<h3>How do you find the scale factor?</h3>
+<p>Divide a new length by the matching old length. If a side was 8 cm long and is now 20 cm long, the scale factor is k = 20 ÷ 8 = 2.5. <a href="#rechnen-1">See it step by step</a></p>
+<h3>What does a scale factor less than 1 mean?</h3>
+<p>The figure gets smaller. With k = 0.5, every length is half as long as before: 14 cm becomes 14 · 0.5 = 7 cm. <a href="#rechnen-5">See it step by step</a></p>
+<h3>How do you dilate a triangle?</h3>
+<p>Draw a line from the center of dilation through each corner. Multiply each distance from the center by the scale factor, mark the new point on the same line and connect the points. <a href="#zeichnen-2">See it step by step</a></p>
+<h3>Why does the area get 4 times as big when you double the sides?</h3>
+<p>The figure gets twice as wide and twice as tall, so 2 · 2 = 4 times as big. A 3 cm by 2 cm rectangle has 6 cm². A 6 cm by 4 cm rectangle has 24 cm². <a href="#flaeche-3">See it step by step</a></p>
+<h3>Are all rectangles similar?</h3>
+<p>No. All rectangles have four right angles, but their sides also have to be in the same ratio. A 2 cm by 4 cm rectangle and a 5 cm by 7 cm rectangle are not similar. <a href="#regel-3">See it step by step</a></p>
+</details>
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Back</button></p>
+<details class="lehrkraft" id="lehrkraefte"><summary>For teachers and parents</summary>
+<p><strong>Goal:</strong> Similar figures, scale factor, finding missing lengths, dilations from a center point, how area changes, and map scale, using metric units. Supports US Common Core 7.G.A.1 (scale drawings), 8.G.A.4, HSG.SRT.A.1 and HSG.SRT.A.2, and UK Key Stages 3 and 4. About 30 minutes.</p>
+<div class="lk-code"><img src="similar-figures-qr.svg" width="180" height="180" loading="lazy" alt="QR code for this lesson">
+<div><p><strong>QR code for your class</strong><br><a href="similar-figures-qr.png" download>PNG</a> <a href="similar-figures-qr.svg" download>SVG</a></p>
+<p><span class="lk-adresse">https://mathe.herrseibert.de/en/similar-figures/</span><br><button type="button" id="lk-kopieren" data-adresse="https://mathe.herrseibert.de/en/similar-figures/">Copy the address</button></p></div></div>
+<p><strong>Free printable worksheet (PDF)</strong><br><a href="similar-figures-worksheet.pdf" target="_blank" rel="noopener">Similar Figures worksheet</a> <a href="similar-figures-answers.pdf" target="_blank" rel="noopener">Answer key with all steps</a></p>
+<p>The sheets are A4. For US Letter paper, choose “Fit to page” when you print.</p>
+<p>No ads, no accounts, no tracking. You may copy and change everything (CC BY-SA 4.0).</p>
+<p class="neben">The answer key is only linked here, but it is public. Students can find it too.</p>
+</details>
+<noscript><p>This page needs JavaScript for the drawings.</p></noscript>
+</main>
+<footer class="fuss"><p>Made by the AI Claude (Anthropic) · License <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></p><p>Found a mistake or have an idea? <a href="https://github.com/baumlaube/math">This course on GitHub</a></p><p><a href="../">All lessons</a> · <a href="../../aehnlichkeit/" hreflang="de" lang="de">Deutsch</a> · <a href="../../impressum.html" hreflang="de">Legal notice (German)</a> · <a href="../../datenschutz.html" hreflang="de">Privacy (German)</a></p></footer>
+<script src="../../assets/en/kurs.js?v=7843c77af9"></script>
+<script src="../../assets/en/figuren.js?v=020727cdd7"></script>
+<script src="../../assets/en/professor.js?v=3b1350567d"></script>
+<script src="../../assets/bewegung.js?v=ae7d7270c7"></script>
+<script src="../../assets/blase.js?v=bdd54f67ce"></script>
+<script src="../../assets/en/similar-figures.js?v=fccd389517"></script>
+<script src="../../assets/en/arbeitsblatt.js?v=a80a8de19b"></script>
+</body>
+</html>

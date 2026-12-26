@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<!-- Built by tools/englisch.py. Do not edit. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triangle Proportionality Theorem: Side Splitter</title>
+<meta name="description" content="Learn the triangle proportionality (side splitter) theorem with shadows: similar triangles, parallel lines, find x and y. Practice and a free worksheet.">
+<link rel="canonical" href="https://mathe.herrseibert.de/en/triangle-proportionality-theorem/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Adds Up">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Triangle Proportionality Theorem: How tall is the tree?">
+<meta property="og:description" content="Learn the triangle proportionality (side splitter) theorem with shadows: similar triangles, parallel lines, find x and y. Practice and a free worksheet.">
+<meta property="og:url" content="https://mathe.herrseibert.de/en/triangle-proportionality-theorem/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/en/triangle-proportionality-theorem.jpg?v=763c96f5">
+<meta property="og:image:alt" content="How tall is the tree? Scene with Professor Thumb from the lesson Triangle Proportionality Theorem.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://mathe.herrseibert.de/strahlensaetze/">
+<link rel="alternate" hreflang="en" href="https://mathe.herrseibert.de/en/triangle-proportionality-theorem/">
+<link rel="alternate" hreflang="x-default" href="https://mathe.herrseibert.de/en/triangle-proportionality-theorem/">
+<link rel="stylesheet" href="../../assets/lektion.css?v=92acd6f861">
+<link rel="stylesheet" href="../../assets/arbeitsblatt.css?v=8e12bf6565">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Math Adds Up","item":"https://mathe.herrseibert.de/en/"},{"@type":"ListItem","position":2,"name":"Triangle Proportionality Theorem","item":"https://mathe.herrseibert.de/en/triangle-proportionality-theorem/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Triangle Proportionality Theorem","alternateName":["How tall is the tree?","Side splitter theorem","Intercept theorem"],"description":"Learn the triangle proportionality (side splitter) theorem with shadows: similar triangles, parallel lines, find x and y. Practice and a free worksheet.","url":"https://mathe.herrseibert.de/en/triangle-proportionality-theorem/","image":"https://mathe.herrseibert.de/assets/teilen/en/triangle-proportionality-theorem.jpg?v=763c96f5","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":["Lesson","Practice problems","Worksheet"],"interactivityType":"active","timeRequired":"PT30M","educationalLevel":"Grades 8-10","typicalAgeRange":"13-15","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.8.G.A.5"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSG.SRT.B.4"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSG.SRT.B.5"}],"about":{"@type":"Thing","name":"Triangle Proportionality Theorem"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","translationOfWork":{"@id":"https://mathe.herrseibert.de/strahlensaetze/"},"isPartOf":{"@type":"WebSite","name":"Math Adds Up","url":"https://mathe.herrseibert.de/en/"}}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="You are here"><ol><li><a href="../" data-symbol="logo">Math</a></li><li><a href="./" id="pfad-lektion">Triangle Proportionality Theorem</a></li><li aria-current="page" id="pfad-hier">Shadow</li></ol></nav>
+<nav class="schritte" aria-label="Steps"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Shadow" hidden>
+<article class="seite film film3d-seite" id="schatten-1" data-aufgabe>
+<h1>Triangle proportionality theorem: How tall is the tree?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="s1" class="nur-stab" role="img" aria-label="A tree and a stick cast shadows to the left."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="What next?" hidden><p>Professor Thumb failed.<strong>You can do better!</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Replay</button><button type="button" id="film-weiter" data-symbol="arrow-right">Continue</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Watch again" title="Watch again"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Hide the professor" title="Hide the professor"></button></div></div>
+<p class="blase nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Professor Thumb walks backward until the tree looks as tall as his thumb.</p>
+<p class="kern nur-stab" id="film-auftrag" tabindex="-1">Slide the stick until both shadows end at the same point.</p>
+<label class="regler nur-stab"><span class="neben">Move the stick</span><input type="range" id="stab" min="1.5" max="11" step="0.5" value="2"></label>
+<p class="meldung nur-stab" id="stab-text" role="status"></p>
+</article>
+<article class="seite" id="schatten-2" data-aufgabe>
+<h2>Look at the stick, the tree and the shadows from the side.</h2>
+<div class="rahmen mit-ecke"><svg id="s1b" role="img" aria-label="Tree, stick and their shadows. The picture turns to a side view."></svg><div class="ecke"><button type="button" class="rund" id="drehen" data-symbol="arrow-clockwise" aria-label="Turn again" title="Turn again"></button></div></div>
+<p id="nach-drehen" class="kern" role="status" hidden>Two triangles, a small one and a big one. The small one sits inside the big one. Both start at the tip of the shadow.</p>
+</article>
+</section>
+
+<section data-titel="The tree" hidden>
+<article class="seite" id="baum-1" data-aufgabe>
+<h2>How long is the tree’s shadow?</h2>
+<div class="rahmen"><svg id="s2-1" role="img" aria-label="On the ground from left to right: the tip of the shadow, after 5 meters the stick, 2 meters tall, after 15 more meters the tree."></svg></div>
+<div id="a-schatten"></div>
+</article>
+<article class="seite" id="baum-2" data-aufgabe>
+<h2>How tall is the lamppost?</h2>
+<div class="rahmen"><svg id="s2-2" role="img" aria-label="The tip of the shadow is on the far left. After 5 meters there is the stick, 2 meters tall. 10 meters from the tip of the shadow is a lamppost. We want its height. Behind it is the tree."></svg></div>
+<p class="kern">All shadows end at the same point.</p>
+<div id="a-zehn"></div>
+</article>
+<article class="seite" id="baum-3" data-aufgabe>
+<h2>How tall is the tree?</h2>
+<div class="rahmen"><svg id="s2-3" role="img" aria-label="On the ground from left to right: the tip of the shadow, after 5 meters the stick, 2 meters tall, after 15 more meters the tree."></svg></div>
+<div id="a-baum"></div>
+</article>
+<article class="seite" id="baum-4">
+<h2>The tree is 8 m tall.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-rettung"></div></div>
+<p class="blase links" id="blase-rettung" role="status" hidden></p>
+<p class="kern">You measured it without climbing up.</p>
+</article>
+</section>
+
+<section data-titel="Calculating" hidden>
+<article class="seite" id="rechnen-1" data-aufgabe>
+<h2>Way 1: Compare the shadows.</h2>
+<p>The tree is 8 m tall. You can work that out in two ways.</p>
+<div class="rahmen"><svg id="s3-1" role="img" aria-label="The stick is 2 meters tall, its shadow is 5 meters long. The tree’s shadow is 20 meters long."></svg></div>
+<div id="a-oft"></div>
+</article>
+<article class="seite" id="rechnen-1b" data-aufgabe>
+<h2>What does that mean for the height?</h2>
+<div class="rahmen"><svg id="s3-1b" role="img" aria-label="The stick is 2 meters tall, its shadow is 5 meters long. The tree’s shadow is 20 meters long. We want the height of the tree."></svg></div>
+<p class="kern">The tree’s shadow is 4 times as long as the stick’s shadow.</p>
+<div id="a-hoch"></div>
+</article>
+<article class="seite" id="rechnen-2" data-aufgabe>
+<h2>Way 2: Start with just 1 m of shadow</h2>
+<p>This also gets you to the height of the tree.</p>
+<div class="rahmen"><svg id="s3-m" role="img" aria-label="Only the small triangle: the stick’s shadow is 5 meters long and split into five pieces of 1 meter each. At the end is the stick, 2 meters tall. We want the height that goes with 1 meter of shadow."></svg></div>
+<p class="kern">5 m of shadow goes with 2 m of height. That is the stick.</p>
+<div id="a-meter"></div>
+</article>
+<article class="seite" id="rechnen-2b" data-aufgabe>
+<h2>Now the whole shadow</h2>
+<div class="rahmen"><svg id="s3-2" role="img" aria-label="On the ground from left to right: the tip of the shadow, after 5 meters the stick, 2 meters tall, after 15 more meters the tree. The whole shadow is 20 meters long. We want the height of the tree."></svg></div>
+<p class="kern">You just worked out: each meter of shadow goes with 0.4 m of height.</p>
+<div id="a-zwanzig"></div>
+</article>
+<article class="seite" id="rechnen-3" data-aufgabe>
+<h2>Multiply or divide?</h2>
+<div class="rahmen"><svg id="s3-3" role="img" aria-label="The stick is 2 meters tall, its shadow is 5 meters long. The tree’s shadow is 20 meters long. We want the height of the tree."></svg></div>
+<div class="teile"><span class="teil t-klein"><b>5 m</b><small>stick’s shadow</small></span><span class="op">÷</span><span class="teil t-klein"><b>2 m</b><small>stick</small></span><span class="op">=</span><span class="teil "><b>2.5</b><small>times as long</small></span></div>
+<p class="kern">The shadow is 2.5 times as long as the stick. It is the same for the tree.</p>
+<div id="a-mal"></div>
+</article>
+<article class="seite" id="rechnen-4">
+<h2>Check yourself!</h2>
+<p>When you find heights from shadows, it is easy to make a mistake. At the end, ask yourself two questions:</p>
+<div class="rahmen"><ol class="tafel fragen"><li>Did I measure the whole length from the tip of the shadow?<small>The distance between the tree and the stick is not enough.</small></li><li>Do both changes go the same way?<small>If the stick is shorter than its shadow, then the tree must also be shorter than its shadow.</small></li></ol></div>
+</article>
+<article class="seite" id="rechnen-5" data-aufgabe>
+<h2>Your turn: a flagpole</h2>
+<div class="rahmen"><ul class="tafel werte"><li>Stick <b>1.5 m</b></li><li>Stick’s shadow <b>2 m</b></li><li>From stick to pole <b>8 m</b></li></ul></div>
+<p>Both shadows end at the same point.</p>
+<p class="kern">First make a sketch on paper.</p>
+<div id="a-mast"></div>
+</article>
+<article class="seite" id="rechnen-dach" data-aufgabe>
+<h2>Does this work without shadows, too?</h2>
+<div class="rahmen"><svg id="s3-d" role="img" aria-label="The roof of a house from the front. It starts at the left edge at height zero and rises evenly. After 5 meters the ridge is 1 meter high. We want the height of the sloping roof after 1 meter."></svg></div>
+<p class="kern">5 m from the left edge of the roof, the ridge is 1 m high.</p>
+<div id="a-dach"></div>
+</article>
+<article class="seite" id="rechnen-6" data-aufgabe>
+<h2>Does the tree have to stand straight?</h2>
+<div class="rahmen"><svg id="s4" role="img" aria-label="A small and a big triangle. You can tilt the stick and the tree."></svg></div>
+<label class="regler"><span class="neben">Tilt</span><input type="range" id="kippen" min="60" max="120" value="90"></label>
+<fieldset class="wahl"><legend>What should tilt?</legend><label><input type="radio" name="was" value="beide" checked> both</label><label><input type="radio" name="was" value="baum"> only the tree</label></fieldset>
+<div class="messwerte" id="kipp-werte"></div>
+<div id="a-schief"></div>
+</article>
+</section>
+
+<section data-titel="Letters" hidden>
+<article class="seite" id="buchstaben-1" data-aufgabe>
+<h2>Math books use letters</h2>
+<p>This is the picture with the stick, the tree and the shadow again.</p>
+<div class="rahmen"><svg id="s5-1" role="img" aria-label="A figure with letters: Z on the left, A and C at the bottom, B and D at the top. AB is the stick, CD is the tree."></svg></div>
+<div id="a-buch1"></div>
+</article>
+<article class="seite" id="buchstaben-2" data-aufgabe>
+<h2>Find the tree</h2>
+<div class="rahmen"><svg id="s5-2" role="img" aria-label="A figure with letters: Z on the left, A and C at the bottom, B and D at the top. AB is the stick, CD is the tree."></svg></div>
+<div id="a-buch2"></div>
+</article>
+<article class="seite" id="buchstaben-3" data-aufgabe>
+<h2>Find the shadow</h2>
+<div class="rahmen"><svg id="s5-3" role="img" aria-label="A figure with letters: Z on the left, A and C at the bottom, B and D at the top. AB is the stick, CD is the tree."></svg></div>
+<div id="a-buch3"></div>
+</article>
+<article class="seite" id="buchstaben-4">
+<h2>The one rule</h2>
+<div class="rahmen"><svg id="s5-4" role="img" aria-label="A figure with letters: Z on the left, A and C at the bottom, B and D at the top. AB is the stick, CD is the tree."></svg></div>
+<div class="merke"><p>The big triangle is the small one, only enlarged.</p><p>Along the lines, always measure from Z.</p></div>
+<p class="rechnung">ZC = 5 + 15 = 20</p>
+<p class="rechnung">ZC ÷ ZA = 20 ÷ 5 = <strong>4</strong>. So CD is also 4 times as long as AB: 4 · 2 = 8.</p>
+<p class="kern">This works only if AB and CD are <button type="button" class="wort" data-wort="parallel">parallel</button>: AB ∥ CD.</p>
+</article>
+</section>
+
+<section data-titel="x and y" hidden>
+<article class="seite" id="xy-0" data-aufgabe>
+<h2>Which triangle is the big one?</h2>
+<div class="rahmen"><svg id="s6-0" role="img" aria-label="The big triangle ZCD is outlined in blue. The small triangle ZAB sits inside it. ZA is 4, AC is 8. We want ZC."></svg></div>
+<p class="kern">Everything outlined in blue: it goes from Z to C to D. The small one sits inside.</p>
+<p class="neben">AB and CD are parallel.</p>
+<div id="a-zc"></div>
+</article>
+<article class="seite" id="xy-1" data-aufgabe>
+<h2>How many times as long?</h2>
+<div class="rahmen"><svg id="s6-1" role="img" aria-label="The big triangle ZCD is outlined in blue. ZA is 4, ZC is 12."></svg></div>
+<p class="kern">Compare the bottom sides of the two triangles.</p>
+<p class="neben">AB and CD are parallel.</p>
+<div id="a-k"></div>
+</article>
+<article class="seite" id="xy-2" data-aufgabe>
+<h2>Now x</h2>
+<div class="rahmen"><svg id="s6-2" role="img" aria-label="AB is 2. CD is called x, and we want it."></svg></div>
+<p class="kern">ZC is 3 times as long as ZA.</p>
+<p class="neben">AB and CD are parallel.</p>
+<div id="a-x"></div>
+</article>
+<article class="seite" id="xy-3" data-aufgabe>
+<h2>Now y</h2>
+<div class="rahmen"><svg id="s6-3" role="img" aria-label="ZB is 5. The piece from B to D is called y, and we want it."></svg></div>
+<p class="kern">ZC is 3 times as long as ZA.</p>
+<p class="neben">AB and CD are parallel.</p>
+<div id="a-y"></div>
+</article>
+<article class="seite" id="xy-4" data-aufgabe>
+<h2>Build the equation for x.</h2>
+<div class="rahmen"><svg id="s6-4" role="img" aria-label="ZA is 4, AC is 8, AB is 2, ZB is 5. We want x for CD and y for BD."></svg></div>
+<p class="neben">AB and CD are parallel.</p>
+<p>Divide long by short. The left and right sides must come out the same.</p>
+<div id="a-bruch"></div>
+<p class="neben"><button type="button" class="wort" data-wort="Striche">What do the bars mean?</button></p>
+</article>
+<article class="seite" id="xy-5">
+<h2>How to write down x</h2>
+<div class="rahmen"><svg id="s6-5" role="img" aria-label="ZA is 4, AC is 8, AB is 2. CD is called x."></svg></div>
+<div class="tafel" id="heft-x"></div>
+</article>
+<article class="seite" id="xy-6">
+<h2>How to write down y</h2>
+<div class="rahmen"><svg id="s6-6" role="img" aria-label="ZA is 4, AC is 8, ZB is 5. The piece from B to D is called y."></svg></div>
+<div class="tafel" id="heft-y"></div>
+</article>
+<article class="seite" id="xy-7">
+<h2>Triangle proportionality theorem</h2>
+<p>In math, a rule that has been proved is called a theorem. You just used one without knowing its name: the triangle proportionality theorem, also called the side splitter theorem. In Europe it is known as the intercept theorem.</p>
+<div class="rahmen"><svg id="s6-7" role="img" aria-label="The two rays through Z are highlighted."></svg></div>
+<p class="kern">The triangle proportionality theorem compares only line segments on the two rays.</p>
+<p>The two lines that start at Z are called rays.</p>
+<p>Divide long by short, and you get the same number on both rays:</p>
+<p class="rechnung" id="satz-1"></p>
+<p class="neben">That is how you found y.</p>
+<p>Many US textbooks compare the two pieces of each side instead:</p>
+<p class="rechnung"><span class="bruch"><i>ZA</i><i>AC</i></span> = <span class="bruch"><i>ZB</i><i>BD</i></span>, here <span class="bruch"><i>4</i><i>8</i></span> = <span class="bruch"><i>5</i><i>10</i></span></p>
+<p><strong>Careful:</strong> The parallel sides are not in the ratio of the pieces. AB is 2 and CD is 6, and <span class="bruch"><i>2</i><i>6</i></span> is not <span class="bruch"><i>4</i><i>8</i></span>.</p>
+</article>
+<article class="seite" id="xy-8">
+<h2>The parallel sides</h2>
+<div class="rahmen"><svg id="s6-8" role="img" aria-label="The parallel segments AB and CD and one ray are highlighted."></svg></div>
+<p class="kern">For the parallel segments AB and CD, use similar triangles: △ZAB ~ △ZCD (AA similarity).</p>
+<p class="rechnung" id="satz-2"></p>
+<p class="neben">That is how you found x. The sign ~ means “is similar to.” In similar triangles, all corresponding sides have the same ratio.</p>
+<p>Both rules work only if AB and CD are parallel.</p>
+</article>
+<article class="seite" id="xy-9" data-aufgabe>
+<h2>Which rule fits?</h2>
+<div class="rahmen"><svg id="s6-9" role="img" aria-label="ZA is 3, AC is 6, CD is 12. We want AB."></svg></div>
+<p class="neben">AB and CD are parallel.</p>
+<div id="a-satz"></div>
+</article>
+<article class="seite abzweigung" id="papier">
+<h2>How do you want to practice?</h2>
+<p class="kern">You have learned all the new steps. Now it’s time to practice.</p>
+<div class="rahmen"><div class="wege-wahl">
+<button type="button" id="weg-schirm"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><rect class="papier" x="8" y="12" width="104" height="70" rx="8"/><path class="strich" d="M22 52V26L56 52Z"/><rect class="feld" x="66" y="28" width="34" height="14" rx="3"/><path class="haken" d="M70 60l8 8 16-17"/><path class="strich" d="M44 92H76"/></svg><b>On screen</b><span>Continue here</span></button>
+<button type="button" id="weg-papier" aria-expanded="false" aria-controls="papier-da"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path class="papier" d="M26 6H94V94H26Z"/><path class="kaestchen" d="M36 58H84M36 68H84M36 78H84M36 48V88M46 48V88M56 48V88M66 48V88M76 48V88M36 48H84V88H36Z"/><path class="strich" d="M36 38V16L66 38Z"/><path class="stift" d="M64 74L98 40L106 48L72 82L61 85Z"/></svg><b>On paper</b><span>Worksheet, 2&nbsp;pages</span></button>
+</div></div>
+<div id="papier-da" role="status" hidden>
+<p><a class="knopf" href="triangle-proportionality-theorem-worksheet.pdf" target="_blank" rel="noopener">Open the worksheet (PDF)</a></p>
+<p>No printer? Leave the sheet open and work in your notebook.</p>
+<p>To come back, scan the QR code at the bottom of page 2 or <a href="#ueben" id="papier-weiter">practice here</a>.</p>
+</div>
+<p class="neben">Both ways practice the same thing. You can switch at any time.</p>
+</article>
+</section>
+
+<section data-titel="Practice" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Now it’s your turn.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">Your goal: 3 correct answers.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">New problem</button></div>
+</article>
+</section>
+
+<section data-titel="Catch him!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Find the professor’s mistake.</h2>
+<p>The professor works out how tall a fir tree is. Its shadow and the stick’s shadow end at the same point.</p>
+<div class="rahmen"><svg id="e0" role="img" aria-label="The stick is 2 meters tall, its shadow 3 meters long. From the stick to the fir tree it is 12 meters. Both shadows end at the same point. We want the height of the fir tree."></svg></div>
+<p class="kern">Tap the first wrong line in his work.</p>
+<ol id="zeilen"></ol>
+<p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>How tall is the fir tree really?</h2>
+<p>The professor got 22.5 m for the fir tree. That is wrong. Work it out correctly.</p>
+<div class="rahmen"><svg id="e00" role="img" aria-label="The stick is 2 meters tall, its shadow 3 meters long. From the stick to the fir tree it is 12 meters. We want the height of the fir tree."></svg></div>
+<div id="a-erwisch"></div>
+</article>
+<article class="seite" id="ende">
+<h2>You did it.</h2>
+<div class="rahmen szene"><div class="bild" id="szene-ende"></div></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p class="kern">Now you can measure things you can’t reach.</p>
+<p>Even when the professor sights over his thumb, one of these rules is at work. Z is his eye.</p>
+<p class="neben">Behind the arrow there is an extra drawing activity. It is optional. Math books also show a <a href="../similar-triangles-crossing-lines/">figure that looks like an X</a>.</p>
+</article>
+</section>
+
+<section data-titel="Extra" hidden>
+<article class="seite" id="extra-1" data-aufgabe>
+<h2>Draw the triangle figure yourself.</h2>
+<div class="rahmen papier"><svg id="s6" role="img" aria-labelledby="bau-text"></svg></div>
+<p class="kern" id="bau-text" role="status"></p>
+<div class="knoepfe"><button type="button" id="bau-zurueck">One step back</button><button type="button" class="haupt" id="bau-weiter">Next step</button></div>
+<div id="a-papier" hidden></div>
+<fieldset class="wahl neben"><legend>What do you have?</legend><label><input type="radio" name="papier" value="geo" checked> <span>Triangle protractor</span></label><label><input type="radio" name="papier" value="karo"> <span>Ruler and graph paper</span></label></fieldset>
+</article>
+</section>
+<details class="haeufig"><summary>Common questions</summary>
+<h3>What is the triangle proportionality theorem?</h3>
+<p>If a line is parallel to one side of a triangle and crosses the other two sides, it divides those two sides in the same ratio. For example, if it cuts one side into 6 cm and 9 cm, it can cut the other into 8 cm and 12 cm, because 6/9 = 8/12. It is also called the side splitter theorem. <a href="#xy-7">See it step by step</a></p>
+<h3>How do you find the height of a tree using its shadow?</h3>
+<p>Measure the tree’s shadow and a stick’s shadow at the same time. If the tree’s shadow is 6 times as long, the tree is 6 times as tall as the stick. With a 1.5 m stick that is 6 · 1.5 = 9 m. <a href="#rechnen-1b">See it step by step</a></p>
+<h3>When can you use the side splitter theorem?</h3>
+<p>You need two rays from one point Z and two parallel lines that cross both rays. If the lines are not parallel, the calculation does not work. <a href="#xy-8">See it step by step</a></p>
+<h3>Do you use the whole side or just the small piece?</h3>
+<p>On the two sides that are cut, both work: ZA/AC = ZB/BD and ZC/ZA = ZD/ZB. For the parallel sides, always use the whole length from Z. If ZA = 3 cm and AC = 6 cm, then ZC = 9 cm. 9 ÷ 3 = 3, so CD is 3 times as long as AB, not 2 times. <a href="#buchstaben-4">See it step by step</a></p>
+<h3>How do you solve for x with similar triangles?</h3>
+<p>Divide long by short on both sides. If CD ÷ AB = ZC ÷ ZA and AB = 2, ZA = 4, ZC = 12, then x ÷ 2 = 3, so x = 6. <a href="#xy-5">See it step by step</a></p>
+<h3>Do you need a right angle for these rules?</h3>
+<p>No. The two lines only have to be parallel. So the stick and the tree may both be slanted, as long as they are equally slanted. <a href="#rechnen-6">See it step by step</a></p>
+</details>
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Back</button></p>
+<details class="lehrkraft" id="lehrkraefte"><summary>For teachers and parents</summary>
+<p><strong>Goal:</strong> Find heights from shadows, then lengths with the triangle proportionality (side splitter) theorem and similar triangles, also when the short segment is wanted. Supports US Common Core 8.G.A.5 (AA similarity), HSG.SRT.B.5 and the triangle theorem named in HSG.SRT.B.4, which is used here but not formally proved. Fits UK Key Stage 4. About 30 minutes.</p>
+<div class="lk-code"><img src="triangle-proportionality-theorem-qr.svg" width="180" height="180" loading="lazy" alt="QR code for this lesson">
+<div><p><strong>QR code for your class</strong><br><a href="triangle-proportionality-theorem-qr.png" download>PNG</a> <a href="triangle-proportionality-theorem-qr.svg" download>SVG</a></p>
+<p><span class="lk-adresse">https://mathe.herrseibert.de/en/triangle-proportionality-theorem/</span><br><button type="button" id="lk-kopieren" data-adresse="https://mathe.herrseibert.de/en/triangle-proportionality-theorem/">Copy the address</button></p></div></div>
+<p><strong>Free printable worksheet (PDF)</strong><br><a href="triangle-proportionality-theorem-worksheet.pdf" target="_blank" rel="noopener">Triangle Proportionality Theorem worksheet</a> <a href="triangle-proportionality-theorem-answers.pdf" target="_blank" rel="noopener">Answer key with all steps</a></p>
+<p>The sheets are A4. For US Letter paper, choose “Fit to page” when you print.</p>
+<p>No ads, no accounts, no tracking. You may copy and change everything (CC BY-SA 4.0).</p>
+<p class="neben">The answer key is only linked here, but it is public. Students can find it too.</p>
+</details>
+<noscript><p>This page needs JavaScript for the drawings.</p></noscript>
+</main>
+<footer class="fuss"><p>Made by the AI Claude (Anthropic) · License <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></p><p>Found a mistake or have an idea? <a href="https://github.com/baumlaube/math">This course on GitHub</a></p><p><a href="../">All lessons</a> · <a href="../../strahlensaetze/" hreflang="de" lang="de">Deutsch</a> · <a href="../../impressum.html" hreflang="de">Legal notice (German)</a> · <a href="../../datenschutz.html" hreflang="de">Privacy (German)</a></p></footer>
+<script src="../../assets/en/kurs.js?v=7843c77af9"></script>
+<script src="../../assets/en/figuren.js?v=020727cdd7"></script>
+<script src="../../assets/en/professor.js?v=3b1350567d"></script>
+<script src="../../assets/bewegung.js?v=ae7d7270c7"></script>
+<script src="../../assets/en/triangle-proportionality-theorem.js?v=1af952c462"></script>
+<script src="../../assets/en/arbeitsblatt.js?v=a80a8de19b"></script>
+</body>
+</html>
