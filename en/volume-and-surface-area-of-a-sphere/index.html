@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<!-- Built by tools/englisch.py. Do not edit. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volume and Surface Area of a Sphere: Lesson + Practice</title>
+<meta name="description" content="Peel an orange to see that SA = 4πr², pour water to see the volume of a sphere, then practice with step-by-step help and a free worksheet.">
+<link rel="canonical" href="https://mathe.herrseibert.de/en/volume-and-surface-area-of-a-sphere/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Adds Up">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Spheres: How much leather does a soccer ball need?">
+<meta property="og:description" content="Peel an orange to see that SA = 4πr², pour water to see the volume of a sphere, then practice with step-by-step help and a free worksheet.">
+<meta property="og:url" content="https://mathe.herrseibert.de/en/volume-and-surface-area-of-a-sphere/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/en/volume-and-surface-area-of-a-sphere.jpg?v=18bc76e9">
+<meta property="og:image:alt" content="How much leather does a soccer ball need? Scene with Professor Thumb from the lesson Spheres.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://mathe.herrseibert.de/kugel/">
+<link rel="alternate" hreflang="en" href="https://mathe.herrseibert.de/en/volume-and-surface-area-of-a-sphere/">
+<link rel="alternate" hreflang="x-default" href="https://mathe.herrseibert.de/en/volume-and-surface-area-of-a-sphere/">
+<link rel="stylesheet" href="../../assets/lektion.css?v=92acd6f861">
+<link rel="stylesheet" href="../../assets/kugel.css?v=46e22bde9e">
+<link rel="stylesheet" href="../../assets/arbeitsblatt.css?v=8e12bf6565">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Math Adds Up","item":"https://mathe.herrseibert.de/en/"},{"@type":"ListItem","position":2,"name":"Spheres","item":"https://mathe.herrseibert.de/en/volume-and-surface-area-of-a-sphere/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Spheres","alternateName":["How much leather does a soccer ball need?","Volume of a sphere","Surface area of a sphere"],"description":"Peel an orange to see that SA = 4πr², pour water to see the volume of a sphere, then practice with step-by-step help and a free worksheet.","url":"https://mathe.herrseibert.de/en/volume-and-surface-area-of-a-sphere/","image":"https://mathe.herrseibert.de/assets/teilen/en/volume-and-surface-area-of-a-sphere.jpg?v=18bc76e9","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":["Lesson","Practice problems","Worksheet"],"interactivityType":"active","timeRequired":"PT35M","educationalLevel":"Grade 8","typicalAgeRange":"13-15","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.8.G.C.9"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSG.GMD.A.3"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.HSG.MG.A.2"}],"about":{"@type":"Thing","name":"Spheres"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","translationOfWork":{"@id":"https://mathe.herrseibert.de/kugel/"},"isPartOf":{"@type":"WebSite","name":"Math Adds Up","url":"https://mathe.herrseibert.de/en/"}}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="You are here"><ol><li><a href="../" data-symbol="logo">Math</a></li><li><a href="./" id="pfad-lektion">Spheres</a></li><li aria-current="page" id="pfad-hier">Leather</li></ol></nav>
+<nav class="schritte" aria-label="Steps"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Leather" hidden>
+<article class="seite film film3d-seite" id="ball-1" data-aufgabe>
+<h1>Volume and surface area of a sphere: How much leather does a soccer ball need?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film hell" id="film-bild"></div>
+<svg id="t1" class="nur-stab" role="img" aria-label="On the left, two flat circles of leather. An arrow points to the giant ball. The leather of the two circles is on its left and right sides, and the middle is bare. There is a question mark there."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="What next?" hidden><p>Two circles of leather were not enough.<strong>How many circles do you need?</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Replay</button><button type="button" id="film-weiter" data-symbol="arrow-right">Continue</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Watch the film again" title="Watch the film again"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Hide the professor" title="Hide the professor"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">Professor Thumb is covering a giant soccer ball with leather. He has cut out two circles, each as wide as the ball.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Professor Thumb cut two flat circles out of leather, each as wide as his giant ball. He glues them on again, one on the left and one on the right, this time without string. So the leather of two circles is on the ball. The middle of the ball is still bare.</p>
+<div class="nur-stab" id="a-t1"></div>
+</article>
+</section>
+<section data-titel="Peel" hidden>
+<article class="seite" id="orange-1" data-aufgabe>
+<h2>How many circles does the orange peel fill?</h2>
+<div class="rahmen"><svg id="o1" role="img" aria-label="On the left, an orange. Next to it, six empty circles. Each circle is as wide as the orange."></svg></div>
+<p>Each circle is as wide as the orange, so it has the same radius. You put the peel into the circles in small pieces, one circle after the other.</p><p class="kern">Move the slider until all the peel is off. How many circles get filled?</p>
+<label class="regler"><span class="neben">Peel the orange</span><input type="range" id="schaeler" min="0" max="1" step="0.01" value="0"></label>
+<p class="meldung" id="o1-text" role="status"></p><div id="a-o1"></div>
+</article>
+<article class="seite" id="orange-2" data-aufgabe>
+<h2>How big is the whole peel?</h2>
+<div class="rahmen"><svg id="o2" role="img" aria-label="On the left, the peeled orange. Next to it, four circles filled with orange peel. One circle says 50 square centimeters."></svg></div>
+<p>The peel of the orange is in the circles. All the circles are the same size. One is about 50 cm².</p><div id="a-o2"></div>
+</article>
+<article class="seite" id="regel-o">
+<h2>How to write it down: surface area</h2>
+<div class="rahmen"><svg id="r1" role="img" aria-label="A sphere with a radius of 7 centimeters. Next to it, four circles with the same radius."></svg></div>
+<p>The orange is almost a sphere, and its peel is its surface. This is true for every sphere: the surface area is as big as four circles with the same radius.</p><div class="merke satz"><p id="satz-o"></p></div><p><strong>Example: r = 7 cm</strong></p><div class="tafel" id="heft-o"></div><p><strong>Has this been proven?</strong> The orange is only an experiment. With a real orange, it works out roughly. It can be proven that it is exactly four circles for every sphere. We will skip the proof here.</p>
+</article>
+<article class="seite" id="fussball-1" data-aufgabe>
+<h2>How much leather is on the outside of a soccer ball?</h2>
+<div class="rahmen"><svg id="f1" role="img" aria-label="A soccer ball. The diameter is 22 centimeters. We want the surface area."></svg></div>
+<p>A real soccer ball has a diameter of about 22 cm. We want its surface area. We don’t count the seams.</p><div id="a-f1"></div><p class="neben">Use 3.14 or the π key. Both are correct.</p>
+</article>
+</section>
+<section data-titel="Pouring" hidden>
+<article class="seite" id="umfuell-1" data-aufgabe>
+<h2>How many cones fill the hemisphere?</h2>
+<div class="rahmen"><svg id="u1" role="img" aria-label="On the left, a full cone standing on its tip. On the right, an empty hemisphere. Both have the same width at the top and the same depth. The depth is as long as the radius r."></svg></div>
+<p>Now the question is how much fits inside a sphere. A <strong>hemisphere</strong> is half a sphere, shaped like a bowl here. The cone is just as wide at the top and just as deep. For both, the depth is as long as the radius.</p><div id="a-u1"></div>
+</article>
+<article class="seite" id="umfuell-2" data-aufgabe>
+<h2>How much fits into the half sphere and into the whole sphere?</h2>
+<div class="rahmen"><svg id="u2" role="img" aria-label="A cone, a hemisphere and a sphere, all filled with water. The cone holds 100 cubic centimeters."></svg></div>
+<p>The cone, the hemisphere and the sphere have the same radius. The cone is as deep as the hemisphere. When you poured, two cones filled the hemisphere exactly. The cone holds 100 cm³.</p><div id="a-u2"></div>
+</article>
+<article class="seite" id="umfuell-3" data-aufgabe>
+<h2>Does the water from the sphere fit into the cylinder?</h2>
+<div class="rahmen"><svg id="u3" role="img" aria-label="On the left, a full cone with 100 cubic centimeters. In the middle, an empty cylinder that is as tall as its radius r. On the right, a full sphere with 400 cubic centimeters."></svg></div>
+<p>All three have the same radius. The cone and the cylinder are equally tall, as tall as the radius is long. The cone holds 100 cm³, the sphere holds 400 cm³.</p><div id="a-u3"></div>
+</article>
+</section>
+<section data-titel="Volume" hidden>
+<article class="seite" id="hoch-1" data-aufgabe>
+<h2>First: r³</h2>
+<div class="rahmen"><svg id="h1" role="img" aria-label="A cube that is 4 centimeters long, 4 centimeters wide and 4 centimeters tall."></svg></div>
+<p>You read r³ as “r cubed.” It is short for <span class="nowrap">r × r × r</span>. That is the volume of a cube that is as long, as wide and as tall as the radius of the sphere. Here the radius of the sphere is 4 cm.</p><div id="a-h1"></div>
+</article>
+<article class="seite" id="regel-v">
+<h2>How to write it down: volume</h2>
+<div class="rahmen"><svg id="r2" role="img" aria-label="On the left, a cylinder split into three equal parts. On the right, a sphere. Four of these parts fill it."></svg></div>
+<p>The cylinder has the same radius as the sphere and is as tall as that radius. So its volume is <span class="nowrap">πr² × r = πr³.</span></p><p>We split it into three equal parts. Each part is one third. The sphere holds four of these parts, so four thirds of the cylinder:</p><div class="merke satz"><p id="satz-v"></p></div><p><strong>Example: r = 6 cm</strong></p><div class="tafel" id="heft-v"></div><p><strong>Has this been proven?</strong> Pouring water is an experiment, not a proof. But the rule is exact, and it works for every sphere. We will skip the proof here.</p>
+</article>
+<article class="seite" id="melone-1" data-aufgabe>
+<h2>What is the volume of the melon?</h2>
+<div class="rahmen"><svg id="m1" role="img" aria-label="A perfectly round melon. The diameter is 18 centimeters. We want the volume."></svg></div>
+<p>This small watermelon is almost exactly a sphere. Its diameter is 18 cm. The rind counts too.</p><div id="a-m1"></div><p class="neben">Use 3.14 or the π key. Both are correct.</p>
+</article>
+</section>
+<section data-titel="Everyday life" hidden>
+<article class="seite" id="sorten-1" data-aufgabe>
+<h2>Around the outside or on the inside?</h2>
+<div class="rahmen"><svg id="s1" role="img" aria-label="Two spheres. On the left, it is about the skin only, in square centimeters. On the right, it is about the inside, in cubic centimeters."></svg></div>
+<p class="kern">What do you have to find? Tap your answer in each row.</p><ol class="sorten" id="sorten"></ol><p class="meldung" id="sorten-text" role="status"></p>
+</article>
+<article class="seite" id="doppelt-1" data-aufgabe>
+<h2>Twice the radius: how many times as much?</h2>
+<div class="rahmen"><svg id="d1" role="img" aria-label="A small ball with a radius of 10 centimeters and a big ball with a radius of 20 centimeters."></svg></div>
+<p>The small ball has a radius of 10 cm, the big one 20 cm. So the radius is twice as long. Both balls are spheres.</p><div id="a-d1"></div>
+</article>
+<article class="seite" id="kuppel-1" data-aufgabe>
+<h2>How much metal does the dome need?</h2>
+<div class="rahmen"><svg id="k1" class="hell" role="img" aria-label="An observatory. On top of a round building sits a dome shaped like half a sphere. It is 12 meters wide at the bottom."></svg></div>
+<p>An observatory is a building with a big telescope. Its roof is half a sphere. It is called a dome. At the bottom it is 12 m wide. Only the outside of the dome gets covered with sheet metal.</p><div id="a-k1"></div><p class="neben">Use 3.14 or the π key. Both are correct.</p>
+</article>
+<article class="seite" id="hohl-1" data-aufgabe>
+<h2>How much chocolate is in the hollow ball?</h2>
+<div class="rahmen"><svg id="z1" class="hell" role="img" aria-label="A hollow chocolate ball, cut through the middle. The radius is 5 centimeters on the outside. The wall is 1 centimeter thick. We want the radius on the inside."></svg></div>
+<p>A chocolate ball is empty inside. A ball like this is called a <strong>hollow sphere</strong>. In the picture it is cut in half. The radius is 5 cm on the outside, and the wall is 1 cm thick all around.</p><div id="a-z1"></div><p class="neben">Use 3.14 or the π key. Both are correct.</p>
+</article>
+<article class="seite" id="hohl-2" data-aufgabe>
+<h2>How much does the chocolate weigh?</h2>
+<div class="rahmen"><svg id="z2" class="hell" role="img" aria-label="On the left, a chocolate cube of 1 cubic centimeter that weighs 1.3 grams. On the right, the hollow ball with 255 cubic centimeters of chocolate. We want its weight."></svg></div>
+<p>The hollow ball contains about 255 cm³ of chocolate. 1 cm³ of chocolate weighs 1.3 g. Word problems often say it like this: <strong>density</strong> <span class="nowrap">1.3 <span class="bruch"><i>g</i><i>cm³</i></span>.</span></p><div id="a-z2"></div>
+</article>
+<article class="seite" id="hohl-3" data-aufgabe>
+<h2>How heavy is the hollow steel ball?</h2>
+<div class="rahmen"><svg id="z3" class="hell" role="img" aria-label="A hollow steel ball, cut through the middle. It is 20 centimeters wide on the outside. The wall is 2 centimeters thick."></svg></div>
+<p>A hollow steel ball is 20 cm wide on the outside. The wall is 2 cm thick all around. 1 cm³ of steel weighs 7.9 g.</p><div id="a-z3"></div><p class="neben">Use 3.14 or the π key. Both are correct.</p>
+</article>
+</section>
+<section data-titel="Working backward" hidden>
+<article class="seite" id="rueck-1">
+<h2>How to write it down: finding the radius</h2>
+<div class="rahmen"><svg id="q1" role="img" aria-label="A sphere. The surface area is 5,024 square centimeters. We want the radius."></svg></div>
+<p>A sphere has a surface area of 5,024 cm². How long is its radius?</p><div class="tafel" id="heft-q"></div>
+</article>
+<article class="seite" id="rueck-2" data-aufgabe>
+<h2>What is the radius of the holiday ornament?</h2>
+<div class="rahmen"><svg id="q2" role="img" aria-label="A holiday ornament. The surface area is 314 square centimeters. We want the radius."></svg></div>
+<p>A holiday ornament is painted all around the outside. The paint covers 314 cm². That is its whole surface area.</p><div id="a-q2"></div><p class="neben">Use 3.14 or the π key. Both are correct.</p>
+</article>
+<article class="seite abzweigung" id="papier">
+<h2>How do you want to practice?</h2>
+<p class="kern">You have learned all the new steps. Now it’s time to practice.</p>
+<div class="rahmen"><div class="wege-wahl">
+<button type="button" id="weg-schirm"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><rect class="papier" x="8" y="12" width="104" height="70" rx="8"/><path class="strich" d="M22 52V26L56 52Z"/><rect class="feld" x="66" y="28" width="34" height="14" rx="3"/><path class="haken" d="M70 60l8 8 16-17"/><path class="strich" d="M44 92H76"/></svg><b>On screen</b><span>Continue here</span></button>
+<button type="button" id="weg-papier" aria-expanded="false" aria-controls="papier-da"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path class="papier" d="M26 6H94V94H26Z"/><path class="kaestchen" d="M36 58H84M36 68H84M36 78H84M36 48V88M46 48V88M56 48V88M66 48V88M76 48V88M36 48H84V88H36Z"/><path class="strich" d="M36 38V16L66 38Z"/><path class="stift" d="M64 74L98 40L106 48L72 82L61 85Z"/></svg><b>On paper</b><span>Worksheet, 3&nbsp;pages</span></button>
+</div></div>
+<div id="papier-da" role="status" hidden>
+<p><a class="knopf" href="volume-and-surface-area-of-a-sphere-worksheet.pdf" target="_blank" rel="noopener">Open the worksheet (PDF)</a></p>
+<p>No printer? Leave the sheet open and work in your notebook.</p>
+<p>To come back, scan the QR code at the bottom of page 3 or <a href="#ueben" id="papier-weiter">practice here</a>.</p>
+</div>
+<p class="neben">Both ways practice the same thing. You can switch at any time.</p>
+</article>
+</section>
+<section data-titel="Practice" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Now it’s your turn.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">Your goal: 3 correct answers.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">New problem</button></div>
+<p class="neben">Use 3.14 or the π key. Both are correct.</p>
+</article>
+</section>
+<section data-titel="Catch him!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Find the professor’s mistake.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="A beach ball. The diameter is 30 centimeters."></svg></div>
+<p>A beach ball has a diameter of 30 cm. The professor calculates how much air fits inside.</p><p class="kern">Tap the first wrong line in his work.</p><ol id="zeilen"></ol><p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>How much air is really in the ball?</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="The same beach ball. The diameter is 30 centimeters. We want the volume."></svg></div>
+<p>The beach ball has a diameter of 30 cm. The professor got 188 cm³. That is wrong. Work it out correctly.</p><div id="a-erwisch"></div><p class="neben">Use 3.14 or the π key. Both are correct.</p>
+</article>
+</section>
+<section data-titel="Ball" hidden>
+<article class="seite" id="ende" data-aufgabe>
+<h2>How much leather is still missing on the giant ball?</h2>
+<div class="rahmen"><svg id="x1" class="hell" role="img" aria-label="The giant ball, 100 centimeters wide. The leather of two circles is already on it, and the middle is bare. Professor Thumb stands next to it."></svg></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p>The professor’s giant ball has a diameter of 100 cm. The leather of two circles is already on it. Each circle had the same radius as the ball. We don’t count the seams.</p><div id="a-ende"></div><p class="neben">Use 3.14 or the π key. Both are correct.</p>
+<div id="ende-merke" hidden><p>For a sphere, all you need is the radius:</p>
+<p class="kern"><span class="nowrap">SA = 4πr²</span> &nbsp; around the outside, in cm²<br><span class="nowrap">V = <span class="bruch"><i>4</i><i>3</i></span>πr³</span> &nbsp; on the inside, in cm³</p>
+<p>If you know the diameter, cut it in half first.</p></div>
+<p class="neben"><a href="../">More lessons</a></p>
+</article>
+</section>
+
+<details class="haeufig"><summary>Common questions</summary>
+<h3>How do you find the surface area of a sphere?</h3>
+<p>Use SA = 4πr²: four circles with the same radius as the sphere. With r = 5 cm: 4 × 3.14 × 25 = 314 cm². <a href="#regel-o">See it step by step</a></p>
+<h3>How do you find the volume of a sphere?</h3>
+<p>Use V = 4/3 πr³: multiply r × r × r, then by π, then by 4, and divide by 3. With r = 3 cm: 4 × 3.14 × 27 ÷ 3 = 113.04, so about 113 cm³. <a href="#regel-v">See it step by step</a></p>
+<h3>What is the difference between surface area and volume of a sphere?</h3>
+<p>Surface area is the skin around the outside and is measured in square units, with r². Volume is the space inside and is measured in cubic units, with r³. <a href="#sorten-1">See it step by step</a></p>
+<h3>What happens to the volume if you double the radius of a sphere?</h3>
+<p>The volume becomes 8 times as big, because 2 × 2 × 2 = 8. The surface area only becomes 4 times as big. <a href="#doppelt-1">See it step by step</a></p>
+<h3>How do you find the radius of a sphere from its surface area?</h3>
+<p>Divide by 4, divide by π and take the square root. With SA = 452.16 cm²: 452.16 ÷ 4 = 113.04, ÷ 3.14 = 36, so r = 6 cm. <a href="#rueck-1">See it step by step</a></p>
+<h3>How do you find the volume of a hemisphere?</h3>
+<p>Find the volume of the whole sphere and take half. With r = 6 cm: 4/3 × 3.14 × 216 ≈ 904, and half of that is about 452 cm³. <a href="#umfuell-1">See it step by step</a></p>
+</details>
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Back</button></p>
+<details class="lehrkraft" id="lehrkraefte"><summary>For teachers and parents</summary>
+<p><strong>Goal:</strong> Find the surface area and volume of spheres and hemispheres, find the radius from the surface area, and work with hollow spheres and density. Supports US Common Core 8.G.C.9, HSG-GMD.A.3 and HSG-MG.A.2, and UK GCSE. About 35 minutes.</p>
+<div class="lk-code"><img src="volume-and-surface-area-of-a-sphere-qr.svg" width="180" height="180" loading="lazy" alt="QR code for this lesson">
+<div><p><strong>QR code for your class</strong><br><a href="volume-and-surface-area-of-a-sphere-qr.png" download>PNG</a> <a href="volume-and-surface-area-of-a-sphere-qr.svg" download>SVG</a></p>
+<p><span class="lk-adresse">https://mathe.herrseibert.de/en/volume-and-surface-area-of-a-sphere/</span><br><button type="button" id="lk-kopieren" data-adresse="https://mathe.herrseibert.de/en/volume-and-surface-area-of-a-sphere/">Copy the address</button></p></div></div>
+<p><strong>Free printable worksheet (PDF)</strong><br><a href="volume-and-surface-area-of-a-sphere-worksheet.pdf" target="_blank" rel="noopener">Spheres worksheet</a> <a href="volume-and-surface-area-of-a-sphere-answers.pdf" target="_blank" rel="noopener">Answer key with all steps</a></p>
+<p>The sheets are A4. For US Letter paper, choose “Fit to page” when you print.</p>
+<p>No ads, no accounts, no tracking. You may copy and change everything (CC BY-SA 4.0).</p>
+<p class="neben">The answer key is only linked here, but it is public. Students can find it too.</p>
+</details>
+<noscript><p>This page needs JavaScript for the drawings.</p></noscript>
+</main>
+<footer class="fuss"><p>Made by the AI Claude (Anthropic) · License <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></p><p>Found a mistake or have an idea? <a href="https://github.com/baumlaube/math">This course on GitHub</a></p><p><a href="../">All lessons</a> · <a href="../../kugel/" hreflang="de" lang="de">Deutsch</a> · <a href="../../impressum.html" hreflang="de">Legal notice (German)</a> · <a href="../../datenschutz.html" hreflang="de">Privacy (German)</a></p></footer>
+<script src="../../assets/en/kurs.js?v=7843c77af9"></script>
+<script src="../../assets/en/figuren.js?v=020727cdd7"></script>
+<script src="../../assets/en/professor.js?v=b381d0269d"></script>
+<script src="../../assets/bewegung.js?v=ae7d7270c7"></script>
+<script src="../../assets/en/volume-and-surface-area-of-a-sphere.js?v=56b94cb498"></script>
+<script src="../../assets/en/arbeitsblatt.js?v=a80a8de19b"></script>
+</body>
+</html>

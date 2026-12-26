@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<!-- Built by tools/englisch.py. Do not edit. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volume of a Cylinder and Prism: Surface Area + Practice</title>
+<meta name="description" content="Learn V = Bh and V = πr²h by sliding shapes, and surface area by unrolling a can label. Practice with step-by-step help and a free worksheet.">
+<link rel="canonical" href="https://mathe.herrseibert.de/en/volume-of-a-cylinder/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math Adds Up">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Prisms and Cylinders: How much fits into the wide tube?">
+<meta property="og:description" content="Learn V = Bh and V = πr²h by sliding shapes, and surface area by unrolling a can label. Practice with step-by-step help and a free worksheet.">
+<meta property="og:url" content="https://mathe.herrseibert.de/en/volume-of-a-cylinder/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen/en/volume-of-a-cylinder.jpg?v=9f4cc829">
+<meta property="og:image:alt" content="How much fits into the wide tube? Scene with Professor Thumb from the lesson Prisms and Cylinders.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de" href="https://mathe.herrseibert.de/zylinder/">
+<link rel="alternate" hreflang="en" href="https://mathe.herrseibert.de/en/volume-of-a-cylinder/">
+<link rel="alternate" hreflang="x-default" href="https://mathe.herrseibert.de/en/volume-of-a-cylinder/">
+<link rel="stylesheet" href="../../assets/lektion.css?v=92acd6f861">
+<link rel="stylesheet" href="../../assets/zylinder.css?v=d9af2f7255">
+<link rel="stylesheet" href="../../assets/arbeitsblatt.css?v=8e12bf6565">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Math Adds Up","item":"https://mathe.herrseibert.de/en/"},{"@type":"ListItem","position":2,"name":"Prisms and Cylinders","item":"https://mathe.herrseibert.de/en/volume-of-a-cylinder/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Prisms and Cylinders","alternateName":["How much fits into the wide tube?","Volume of a prism","Surface area of a cylinder"],"description":"Learn V = Bh and V = πr²h by sliding shapes, and surface area by unrolling a can label. Practice with step-by-step help and a free worksheet.","url":"https://mathe.herrseibert.de/en/volume-of-a-cylinder/","image":"https://mathe.herrseibert.de/assets/teilen/en/volume-of-a-cylinder.jpg?v=9f4cc829","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":["Lesson","Practice problems","Worksheet"],"interactivityType":"active","timeRequired":"PT35M","educationalLevel":"Grade 8","typicalAgeRange":"13-15","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.8.G.C.9"},{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"Common Core State Standards","targetName":"CCSS.MATH.CONTENT.7.G.B.6"}],"about":{"@type":"Thing","name":"Prisms and Cylinders"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","translationOfWork":{"@id":"https://mathe.herrseibert.de/zylinder/"},"isPartOf":{"@type":"WebSite","name":"Math Adds Up","url":"https://mathe.herrseibert.de/en/"}}</script>
+</head>
+<body class="anfang">
+<header class="kopf">
+<nav class="pfad" aria-label="You are here"><ol><li><a href="../" data-symbol="logo">Math</a></li><li><a href="./" id="pfad-lektion">Prisms and Cylinders</a></li><li aria-current="page" id="pfad-hier">Popcorn</li></ol></nav>
+<nav class="schritte" aria-label="Steps"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Popcorn" hidden>
+<article class="seite film film3d-seite" id="dose-1" data-aufgabe>
+<h1>Volume of a cylinder: How much fits into the wide tube?</h1>
+<div class="rahmen wechsel"><div class="bild nur-film" id="film-bild"></div>
+<svg id="t1" class="nur-stab hell" role="img" aria-label="Two clear tubes. The tall, narrow tube is empty. In the short, wide tube, the popcorn comes up halfway."></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="What next?" hidden><p>“The same” was wrong: more fits into the wide tube.<strong>How much fits in it?</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Replay</button><button type="button" id="film-weiter" data-symbol="arrow-right">Continue</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Watch again" title="Watch again"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Hide the professor" title="Hide the professor"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">At the movies, Professor Thumb fills two tubes with popcorn.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Two identical sheets, one tall tube and one wide tube. The tall one was full. Its popcorn fills the wide tube only halfway.</p>
+<div class="nur-stab" id="a-t1"></div>
+<p class="neben nur-stab">At the end of the lesson, you will figure out how much popcorn fits into the wide tube. First you will learn how to find that for round solids and for solids with flat sides.</p>
+<p class="neben">The film was made in Germany. In it, “<span lang="de">weniger</span>” means “less”; “<span lang="de">mehr</span>” means “more”; “<span lang="de">? Liter</span>” means “? liters”.</p>
+</article>
+</section>
+<section data-titel="Sliding" hidden>
+<article class="seite" id="wuerfel-1" data-aufgabe>
+<h2>How many cubes fit into the box?</h2>
+<div class="rahmen"><svg id="w1" role="img" aria-label="A box that is 5 centimeters long, 3 centimeters wide and 4 centimeters tall. There is one layer of small cubes at the bottom."></svg></div>
+<p>Each small cube is 1 cm long, 1 cm wide and 1 cm tall. Its size is <span class="nowrap">1 cm³</span>. We say “cubic centimeter.”</p><p>The <strong>volume</strong> V tells you how many cm³ fit into the box.</p><div id="a-w1"></div>
+</article>
+<article class="seite" id="schieben-1" data-aufgabe>
+<h2>Slide a flat shape</h2>
+<div class="rahmen"><svg id="s0" role="img" aria-label="A rectangle is pushed straight back. This forms a box."></svg></div>
+<p>Here a rectangle slides straight back. It stays the same size the whole way. Every place it passed through is now part of the solid: a box.</p><p>You can slide other flat shapes like this too, for example a circle or a triangle.</p>
+<div class="rahmen"><svg id="s1" role="img" aria-label="Three solids: a can, a tent and an ice cream cone. The cone is pointed at the bottom."></svg></div>
+<div id="a-s1"></div>
+</article>
+<article class="seite" id="schieben-2" data-aufgabe>
+<h2>Which face was slid to make the tent?</h2>
+<div class="rahmen"><svg id="s2" role="img" aria-label="A tent. A is the floor, B is the triangle in front, C is the slanted side of the tent."></svg></div>
+<p id="s2-text">You get the tent when you slide one of its faces straight along. The floor A is pulled down in the picture so you can see it. Tap A, B or C below: the picture shows what you get.</p><div id="a-s2"></div><div id="a-s2h" hidden></div>
+</article>
+</section>
+<section data-titel="Volume" hidden>
+<article class="seite" id="volumen-1" data-aufgabe>
+<h2>How big is the triangle in front?</h2>
+<div class="rahmen"><svg id="v1" role="img" aria-label="The triangle of the tent, seen from the front. It is 6 meters wide and its height is 4 meters. A dashed rectangle goes around it."></svg></div>
+<p>This is the tent seen straight from the front. The <strong class="a">base</strong> is the face that gets slid, even if it is in front and not at the bottom. Here it is the triangle. Its area is called <strong class="a">B</strong>. A dashed rectangle goes around the triangle.</p><div id="a-v1"></div>
+</article>
+<article class="seite" id="volumen-2" data-aufgabe>
+<h2>How much air is in the tent?</h2>
+<div class="rahmen"><svg id="v2" role="img" aria-label="The tent is cut into slices, each 1 meter thick. One slice is pulled up and out. The whole tent is 10 meters long. The area of the base is 12 square meters."></svg></div>
+<p>We cut the tent into slices, like a loaf of bread. Each slice is 1 m thick, and one is pulled out. The area of the triangle is 12 m². So one slice holds <span class="nowrap">12 m³</span> of air.</p><p class="neben">1 m³ is a cube that is 1 m long, 1 m wide and 1 m tall. We say “cubic meter.”</p><div id="a-v2"></div>
+</article>
+<article class="seite" id="volumen-3">
+<h2>How to write it down: prism</h2>
+<div class="rahmen"><svg id="v3" role="img" aria-label="A box lying on its side with a triangle in front. The triangle is 6 centimeters wide and its height is 5 centimeters. The solid is 20 centimeters long."></svg></div>
+<div class="merke satz"><p>V = <span class="a">B</span><span class="h">h</span></p></div><p><strong class="a">B</strong> is the area of the base, the face that gets slid.<br><strong class="h">h</strong> is the height of the solid: how far the base is slid.</p><p>A <strong>prism</strong> is the solid you get when you slide a flat shape with straight sides in a straight line. A box is a prism. What is the volume of this one?</p><div class="tafel" id="heft-v"></div>
+</article>
+<article class="seite" id="volumen-4" data-aufgabe>
+<h2>How much space is under the roof?</h2>
+<div class="rahmen"><svg id="v4" role="img" aria-label="A house. The front of the attic is a triangle that is 10 meters wide and 3 meters tall. The house is 12 meters long."></svg></div>
+<p>The attic is a prism. The front is a triangle, 10 m wide and 3 m tall. The house is 12 m long.</p><div id="a-v4"></div>
+</article>
+</section>
+<section data-titel="Cylinder" hidden>
+<article class="seite" id="zylinder-1" data-aufgabe>
+<h2>What about the can?</h2>
+<div class="rahmen"><svg id="z1" role="img" aria-label="A can with a radius of 3 centimeters and a height of 10 centimeters. We want the volume."></svg></div>
+<p>You also get a can by sliding. So V = Bh works here too. The radius is 3 cm and the height is 10 cm.</p><div id="a-z1"></div>
+</article>
+<article class="seite" id="zylinder-2">
+<h2>How to write it down: cylinder</h2>
+<div class="rahmen"><svg id="z2" role="img" aria-label="The same can. Radius 3 centimeters, height 10 centimeters."></svg></div>
+<div class="merke satz"><p>V = <span class="a">πr²</span><span class="h">h</span></p></div><div class="tafel" id="heft-z"></div><p class="neben">Do you only know the diameter? Then cut it in half first.</p>
+</article>
+<article class="seite" id="zylinder-3" data-aufgabe>
+<h2>How much fits into the glass?</h2>
+<div class="rahmen"><svg id="z3" role="img" aria-label="A round glass. Inside, the radius is 4 centimeters and the height is 12 centimeters."></svg></div>
+<p>The glass is just as wide at the top as at the bottom. Inside, the radius is 4 cm and the height is 12 cm. You fill it to the rim.</p><div id="a-z3"></div>
+<p class="neben">Use 3.14 or the π key. Both are correct.</p>
+</article>
+<article class="seite" id="doppelt-1" data-aufgabe>
+<h2>Twice as tall or twice the radius?</h2>
+<div class="rahmen"><svg id="d1" role="img" aria-label="Three round glasses. The small one: radius 5, height 10 centimeters. The tall one: radius 5, height 20. The wide one: radius 10, height 10."></svg></div>
+<p>The tall glass is twice as tall as the small one and just as wide. So the small one fits into it 2 times. The wide glass is as tall as the small one, but it has twice the radius.</p><div id="a-d1"></div>
+</article>
+</section>
+<section data-titel="Liters" hidden>
+<article class="seite" id="liter-1" data-aufgabe>
+<h2>How much is one liter?</h2>
+<div class="rahmen"><svg id="l1" role="img" aria-label="A large cube that is 10 centimeters long, wide and tall. In the corner there is a small cube with 1 centimeter edges."></svg></div>
+<p>Inside, this large cube is 10 cm long, 10 cm wide and 10 cm tall. It holds exactly <strong>1 liter</strong> of water.</p><div id="a-l1"></div>
+</article>
+<article class="seite" id="rueck-1">
+<h2>How to write it down: finding the height</h2>
+<div class="rahmen"><svg id="r1" role="img" aria-label="A round pot with a radius of 10 centimeters and a volume of 2,512 cubic centimeters. We want the height."></svg></div>
+<p>A round pot holds 2,512 cm³. Inside, the radius is 10 cm. How tall is the pot on the inside?</p><div class="tafel" id="heft-r"></div><p>How many liters is that? 1,000 cm³ is 1 liter. The pot holds 2,512 cm³, so about 2.5 liters.</p>
+</article>
+<article class="seite" id="rueck-2" data-aufgabe>
+<h2>How tall does the pitcher have to be?</h2>
+<div class="rahmen"><svg id="r2" role="img" aria-label="A round pitcher with a radius of 5 centimeters and a volume of 1,000 cubic centimeters. We want the height."></svg></div>
+<p>A round pitcher should hold exactly 1 liter, which is 1,000 cm³. It is just as wide at the top as at the bottom. Inside, the radius is 5 cm.</p><div id="a-r2"></div>
+<p class="neben">Use 3.14 or the π key. Both are correct.</p>
+</article>
+</section>
+<section data-titel="Surface area" hidden>
+<article class="seite" id="mantel-1" data-aufgabe>
+<h2>How much paper is the label?</h2>
+<div class="rahmen"><svg id="m1" class="hell" role="img" aria-label="A can with a label. The radius is 5 centimeters and the height is 10 centimeters."></svg></div>
+<p id="m1-text">The radius of the can is 5 cm and its height is 10 cm. The label goes around exactly once and is as tall as the can. You cut it straight down and lay it flat. Then it is a rectangle.</p><div id="a-m1"></div>
+<p class="neben">Use 3.14 or the π key. Both are correct.</p>
+</article>
+<article class="seite" id="ober-1">
+<h2>How to write it down: surface area</h2>
+<div class="rahmen"><svg id="o1" role="img" aria-label="A can opened up flat: two circles and a rectangle between them. The radius is 3 centimeters and the height is 10 centimeters."></svg></div>
+<p>This can is opened up flat. Its radius is 3 cm and its height is 10 cm.</p><p>The area of the whole outside of the can is called the <strong>surface area SA</strong>. The outside is made up of the bottom, the top and the rectangle that goes around. The area of this rectangle is called the <strong class="u">lateral area LA</strong>.</p><div class="merke satz"><p>SA = 2<span class="a">B</span> + <span class="u">LA</span></p></div><div class="tafel" id="heft-o"></div><p class="neben">This works for the tent too: B is the area of the triangle in front and in back. The lateral area is then the area of three rectangles: the two slanted sides and the floor.</p>
+</article>
+<article class="seite" id="ober-2" data-aufgabe>
+<h2>How much metal does the cookie tin need?</h2>
+<div class="rahmen"><svg id="o2" role="img" aria-label="A flat, round cookie tin with a radius of 10 centimeters and a height of 8 centimeters."></svg></div>
+<p id="o2-text">A round cookie tin has a bottom, a lid and a side made of metal. The radius is 10 cm and the height is 8 cm.</p><div id="a-o2"></div>
+<p class="neben">Use 3.14 or the π key. Both are correct.</p>
+</article>
+<article class="seite abzweigung" id="papier">
+<h2>How do you want to practice?</h2>
+<p class="kern">You have learned all the new steps. Now it’s time to practice.</p>
+<div class="rahmen"><div class="wege-wahl">
+<button type="button" id="weg-schirm"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><rect class="papier" x="8" y="12" width="104" height="70" rx="8"/><path class="strich" d="M22 52V26L56 52Z"/><rect class="feld" x="66" y="28" width="34" height="14" rx="3"/><path class="haken" d="M70 60l8 8 16-17"/><path class="strich" d="M44 92H76"/></svg><b>On screen</b><span>Continue here</span></button>
+<button type="button" id="weg-papier" aria-expanded="false" aria-controls="papier-da"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path class="papier" d="M26 6H94V94H26Z"/><path class="kaestchen" d="M36 58H84M36 68H84M36 78H84M36 48V88M46 48V88M56 48V88M66 48V88M76 48V88M36 48H84V88H36Z"/><path class="strich" d="M36 38V16L66 38Z"/><path class="stift" d="M64 74L98 40L106 48L72 82L61 85Z"/></svg><b>On paper</b><span>Worksheet, 2&nbsp;pages</span></button>
+</div></div>
+<div id="papier-da" role="status" hidden>
+<p><a class="knopf" href="volume-of-a-cylinder-worksheet.pdf" target="_blank" rel="noopener">Open the worksheet (PDF)</a></p>
+<p>No printer? Leave the sheet open and work in your notebook.</p>
+<p>To come back, scan the QR code at the bottom of page 2 or <a href="#ueben" id="papier-weiter">practice here</a>.</p>
+</div>
+<p class="neben">Both ways practice the same thing. You can switch at any time.</p>
+</article>
+</section>
+<section data-titel="Practice" hidden>
+<article class="seite" id="ueben" data-aufgabe>
+<h2>Now it’s your turn.</h2>
+<div class="rahmen"><svg id="s7" role="img"></svg></div>
+<p id="ueb-gegeben"></p>
+<div id="a-ueben"></div>
+<p class="neben" id="ueb-stand" role="status">Your goal: 3 correct answers.</p>
+<div class="knoepfe"><button type="button" id="ueb-neu" data-symbol="shuffle">New problem</button></div>
+<p class="neben" id="ueb-pi">Use 3.14 or the π key. Both are correct.</p>
+</article>
+</section>
+<section data-titel="Catch him!" hidden>
+<article class="seite" id="erwisch-1" data-aufgabe>
+<h2>Find the professor’s mistake.</h2>
+<div class="rahmen"><svg id="e1" role="img" aria-label="A tent. The triangle in front is 4 meters wide and 3 meters tall. The tent is 5 meters long."></svg></div>
+<p>The front of a tent is 4 m wide and 3 m tall. The tent is 5 m long. The professor calculates how many cubic meters of air fit inside.</p><p class="kern">Tap the first wrong line in his work.</p><ol id="zeilen"></ol><p class="meldung" id="zeilen-text" role="status"></p>
+</article>
+<article class="seite" id="erwisch-2" data-aufgabe>
+<h2>How much air really fits into the tent?</h2>
+<div class="rahmen"><svg id="e2" role="img" aria-label="The same tent: 4 meters wide in front, 3 meters tall, 5 meters long."></svg></div>
+<p>The front of the tent is 4 m wide and 3 m tall. The tent is 5 m long. The professor got 60 m³. That is wrong. Work it out correctly.</p><div id="a-erwisch"></div>
+</article>
+</section>
+<section data-titel="Tube" hidden>
+<article class="seite" id="ende" data-aufgabe>
+<h2>Volume of a cylinder: How much fits into the wide tube?</h2>
+<div class="rahmen"><svg id="x1" class="hell" role="img" aria-label="The wide tube from the movies. It is 32 centimeters wide and 50 centimeters tall. We want to know how many liters fit inside."></svg></div>
+<p class="blase links" id="blase-ende" role="status" hidden></p>
+<p>Now you can answer the question from the beginning. The wide tube is a cylinder. 32 cm is its diameter.</p>
+<div id="a-ende"></div>
+<p class="neben">Use 3.14 or the π key. Both are correct.</p>
+<div id="ende-merke" hidden><p>Why does the wide tube hold twice as much as the tall one? It is twice as wide, and the radius counts twice. That would be <span class="nowrap">4 times</span> as much. But it is only half as tall. So it holds just <span class="nowrap">2 times</span> as much.</p><p>What do the can and the tent have in common? You get both by sliding a flat shape straight along. So you use the same formulas for both:</p>
+<p class="kern"><span class="nowrap">V = <span class="a">B</span><span class="h">h</span></span><br><span class="nowrap">SA = 2<span class="a">B</span> + <span class="u">LA</span></span></p>
+<p>Always look for the face that was slid first. It is not always at the bottom.</p></div>
+<p class="neben"><a href="../">More lessons</a></p>
+</article>
+</section>
+
+<details class="haeufig"><summary>Common questions</summary>
+<h3>How do you find the volume of a cylinder?</h3>
+<p>Find the area of the circle and multiply by the height: V = πr²h. With r = 2 cm and h = 7 cm: 3.14 × 4 × 7 = 87.92, so about 87.9 cm³. <a href="#zylinder-2">See it step by step</a></p>
+<h3>How do you find the surface area of a cylinder?</h3>
+<p>Add the two circles and the side rectangle. With r = 5 cm and h = 8 cm: 2 × 78.5 = 157 for the circles and 31.4 × 8 = 251.2 for the side, so 408.2 cm². <a href="#ober-1">See it step by step</a></p>
+<h3>What is the lateral area of a cylinder?</h3>
+<p>It is the side only, without top and bottom. Unrolled, it is a rectangle: circumference times height. With r = 3 cm and h = 12 cm: 18.84 × 12 ≈ 226.1 cm². <a href="#mantel-1">See it step by step</a></p>
+<h3>How do you find the volume of a triangular prism?</h3>
+<p>Find the area of the triangle, then multiply by the length of the prism. A triangle 8 cm wide and 5 cm tall has 20 cm². With a length of 11 cm, V = 220 cm³. <a href="#volumen-3">See it step by step</a></p>
+<h3>What happens to the volume if you double the radius of a cylinder?</h3>
+<p>It becomes 4 times as big, because the radius is squared. With h = 10 cm, r = 3 cm gives 282.6 cm³ and r = 6 cm gives 1,130.4 cm³. <a href="#doppelt-1">See it step by step</a></p>
+<h3>How many cubic centimeters are in a liter?</h3>
+<p>1 liter is 1,000 cm³. That is a cube 10 cm long, wide and tall. So 750 cm³ is 0.75 liters. <a href="#liter-1">See it step by step</a></p>
+</details>
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Back</button></p>
+<details class="lehrkraft" id="lehrkraefte"><summary>For teachers and parents</summary>
+<p><strong>Goal:</strong> Find the volume of prisms and cylinders, find the lateral and surface area of cylinders, and work backward to a missing height. Supports US Common Core 7.G.B.6 and 8.G.C.9, and UK Key Stage 3 and GCSE. About 35 minutes.</p>
+<div class="lk-code"><img src="volume-of-a-cylinder-qr.svg" width="180" height="180" loading="lazy" alt="QR code for this lesson">
+<div><p><strong>QR code for your class</strong><br><a href="volume-of-a-cylinder-qr.png" download>PNG</a> <a href="volume-of-a-cylinder-qr.svg" download>SVG</a></p>
+<p><span class="lk-adresse">https://mathe.herrseibert.de/en/volume-of-a-cylinder/</span><br><button type="button" id="lk-kopieren" data-adresse="https://mathe.herrseibert.de/en/volume-of-a-cylinder/">Copy the address</button></p></div></div>
+<p><strong>Free printable worksheet (PDF)</strong><br><a href="volume-of-a-cylinder-worksheet.pdf" target="_blank" rel="noopener">Prisms and Cylinders worksheet</a> <a href="volume-of-a-cylinder-answers.pdf" target="_blank" rel="noopener">Answer key with all steps</a></p>
+<p>The sheets are A4. For US Letter paper, choose “Fit to page” when you print.</p>
+<p>No ads, no accounts, no tracking. You may copy and change everything (CC BY-SA 4.0).</p>
+<p class="neben">The answer key is only linked here, but it is public. Students can find it too.</p>
+</details>
+<noscript><p>This page needs JavaScript for the drawings.</p></noscript>
+</main>
+<footer class="fuss"><p>Made by the AI Claude (Anthropic) · License <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></p><p>Found a mistake or have an idea? <a href="https://github.com/baumlaube/math">This course on GitHub</a></p><p><a href="../">All lessons</a> · <a href="../../zylinder/" hreflang="de" lang="de">Deutsch</a> · <a href="../../impressum.html" hreflang="de">Legal notice (German)</a> · <a href="../../datenschutz.html" hreflang="de">Privacy (German)</a></p></footer>
+<script src="../../assets/en/kurs.js?v=7843c77af9"></script>
+<script src="../../assets/en/figuren.js?v=020727cdd7"></script>
+<script src="../../assets/en/professor.js?v=b381d0269d"></script>
+<script src="../../assets/bewegung.js?v=ae7d7270c7"></script>
+<script src="../../assets/blase.js?v=bdd54f67ce"></script>
+<script src="../../assets/en/volume-of-a-cylinder.js?v=3445f7235c"></script>
+<script src="../../assets/en/arbeitsblatt.js?v=a80a8de19b"></script>
+</body>
+</html>
