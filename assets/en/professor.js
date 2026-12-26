@@ -222,6 +222,15 @@ const ERZAEHLT = {
   "zwei-unbekannte-1": [[0, "Ice cream only comes with lemonade here."], [3.2, "How much is an ice cream? And a lemonade?"], [6.4, "The receipt only shows the total price."], [9.5, "The same button tells him nothing new."], [12.9, "The child presses the other button."], [16.2, "How do 2 receipts give you the prices?"]],
   "zylinder-1": [[0, "Two equal sheets, two tubes: Do they hold the same?"], [3.5, "He thinks: Same sheet, so the same amount of popcorn."], [7, "He fills the tall tube and pours it into the wide one."], [10.5, "All the popcorn is in. The wide one is not full!"], [13, "“The same” is wrong: The wide tube holds more."], [16, "How many liters fit into the wide tube?"]]
 };
+const MIT_TON = ["mehrmals-ziehen-1", "minuszahlen-1"];
+let tonAn = false;
+function tonKnopf(rahmen, v) {
+  rahmen.querySelector(".ton")?.remove();
+  const b = document.createElement("button"), englisch = document.documentElement.lang === "en"; b.type = "button"; b.className = "rund ton";
+  const zeigen = () => { v.muted = !tonAn; b.dataset.symbol = tonAn ? "ton-an" : "ton-aus"; b.title = englisch ? (tonAn ? "Turn sound off" : "Turn sound on") : tonAn ? "Ton ausschalten" : "Ton einschalten"; b.setAttribute("aria-label", b.title); symboleSetzen(b.parentNode); };
+  b.onclick = () => { tonAn = !tonAn; zeigen(); };
+  rahmen.querySelector(".ecke").append(b); zeigen();
+}
 function szeneFilm(name, text) {
   const saetze = ERZAEHLT[name] || [], sprache = 1;
   return function (ziel, blase, fertig = () => {}) {
@@ -233,13 +242,14 @@ function szeneFilm(name, text) {
     if (ruhig) return schluss();
     ziel.innerHTML = `<video class="film3d" width="780" height="520" muted playsinline preload="auto" poster="${ort}-anfang.jpg" role="img" aria-label="${text}"></video>`;
     const v = ziel.firstChild; v.muted = true;
+    if (MIT_TON.includes(name)) tonKnopf(ziel.closest(".rahmen"), v);
     if (saetze.length) { sage(0); ziel.append(satz); }
     let weg = false; const notfall = () => { if (weg || alt()) return; weg = true; v.onended = v.ontimeupdate = null; v.pause(); schluss(); };
     [["mp4", "video/mp4"], ["webm", "video/webm"]].forEach(([e, t], i, a) => { const q = document.createElement("source"); q.type = t; q.src = `${ort}.${e}`; if (i === a.length - 1) q.onerror = notfall; v.append(q); });
     v.ontimeupdate = () => { if (alt()) return v.pause(); sage(v.currentTime); };
     v.onended = () => setTimeout(() => { if (!alt()) fertig(); }, 1500);
     setTimeout(() => { if (!v.currentTime && !document.hidden) notfall(); }, 6000);
-    const p = v.play(); if (p) p.catch(e => { if (e.name === "NotAllowedError") notfall(); });
+    const p = v.play(); if (p) p.catch(e => { if (e.name !== "NotAllowedError") return; if (v.muted) return notfall(); v.muted = true; v.play().catch(notfall); });
   };
 }
 function filmBuehne(s, szene) {

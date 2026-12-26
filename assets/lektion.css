@@ -202,6 +202,8 @@ body .haeufig+.lehrkraft{margin-top:0;border-top:0}
 .film.film3d-seite .rahmen .ecke{top:auto;bottom:.4rem;left:.4rem;right:auto}
 .film.film3d-seite .rahmen .pfeil.nur-film{top:auto;bottom:.4rem;left:auto;right:.4rem;transform:none}
 .film.film3d-seite .rahmen:has(.zwischen:not([hidden])){padding-bottom:0}
+.seite:not(.film) .ton,.ohne-prof .ton,.rahmen:has(.zwischen:not([hidden])) .ton{display:none}
+@media (max-width:23rem){.rahmen:has(.ton) .pfeil.nur-film span{font-size:0}} /* sehr schmal: nur das Zeichen, sonst liegen die Knöpfe übereinander */
 .film3d-seite .zwischen{position:static;background:#1c1a17}
 
 /* Auftrag ohne Eingabefeld: Kasten wie bei Aufgaben, Klasse setzt kurs.js */

@@ -8,7 +8,7 @@ let jetzt = -1;
 const sprachlink = document.querySelector(".sprachwahl a"), andereSprache = sprachlink?.getAttribute("href");
 { const m = location.hash.match(/^#([\w-]+)!([\d.]*)$/); if (m) history.replaceState({ fertig: m[2].split(".").filter(Boolean).map(Number) }, "", "#" + m[1]); }
 const sprachlinkStellen = () => { if (sprachlink) sprachlink.href = `${andereSprache}#${seiten[jetzt].id}!${seiten.flatMap((x, i) => fertig.has(x) ? [i] : []).join(".")}`; };
-const SYMBOLE = document.currentScript.src.replace(/en\/[^/]*$/, "") + "symbole.svg?v=a6fb6584e6#";
+const SYMBOLE = document.currentScript.src.replace(/en\/[^/]*$/, "") + "symbole.svg?v=e889ab4c22#";
 const symbol = n => `<svg class="symbol" aria-hidden="true"><use href="${SYMBOLE}${n}"/></svg>`;
 const symboleSetzen = (wo = document) => wo.querySelectorAll("[data-symbol]").forEach(e => { e.querySelector(".symbol")?.remove(); e.insertAdjacentHTML("afterbegin", symbol(e.dataset.symbol)); });
 function pfeil(bereit) {

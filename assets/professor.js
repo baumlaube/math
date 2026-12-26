@@ -261,6 +261,16 @@ const ERZAEHLT = {
   "zwei-unbekannte-1": [[0, "Eis gibt es hier nur mit Limo.", "Ice cream only comes with lemonade here."], [3.2, "Was kostet ein Eis? Was kostet eine Limo?", "How much is an ice cream? And a lemonade?"], [6.4, "Der Zettel zeigt nur den Preis für alles.", "The receipt only shows the total price."], [9.5, "Dieselbe Taste sagt ihm nichts Neues.", "The same button tells him nothing new."], [12.9, "Das Kind drückt die andere Taste.", "The child presses the other button."], [16.2, "Wie findet man die Preise aus 2 Zetteln?", "How do 2 receipts give you the prices?"]],
   "zylinder-1": [[0, "Zwei gleiche Blätter, zwei Rollen: Passt gleich viel hinein?", "Two equal sheets, two tubes: Do they hold the same?"], [3.5, "Er denkt: Gleiches Blatt, also gleich viel Popcorn.", "He thinks: Same sheet, so the same amount of popcorn."], [7, "Er füllt die hohe Rolle und schüttet sie in die breite.", "He fills the tall tube and pours it into the wide one."], [10.5, "Alles Popcorn ist drin. Die breite ist nicht voll!", "All the popcorn is in. The wide one is not full!"], [13, "„Gleich viel“ ist falsch: In die breite Rolle passt mehr.", "“The same” is wrong: The wide tube holds more."], [16, "Wie viele Liter passen in die breite Rolle?", "How many litres fit into the wide tube?"]]
 };
+/* Filme mit ein paar Geräuschen (entwurf/3d/toene). Sie starten stumm, der Knopf unter dem Film schaltet den Ton ein. Nichts Wichtiges ist nur zu hören. */
+const MIT_TON = ["mehrmals-ziehen-1", "minuszahlen-1"];
+let tonAn = false;
+function tonKnopf(rahmen, v) {
+  rahmen.querySelector(".ton")?.remove(); // nach „Noch mal“ gehört der Knopf zum neuen Film
+  const b = document.createElement("button"), englisch = document.documentElement.lang === "en"; b.type = "button"; b.className = "rund ton";
+  const zeigen = () => { v.muted = !tonAn; b.dataset.symbol = tonAn ? "ton-an" : "ton-aus" /* zeigt, wie es gerade ist */; b.title = englisch ? (tonAn ? "Turn sound off" : "Turn sound on") : tonAn ? "Ton ausschalten" : "Ton einschalten"; b.setAttribute("aria-label", b.title); symboleSetzen(b.parentNode); };
+  b.onclick = () => { tonAn = !tonAn; zeigen(); };
+  rahmen.querySelector(".ecke").append(b); zeigen();
+}
 function szeneFilm(name, text) {
   const saetze = ERZAEHLT[name] || [], sprache = document.documentElement.lang === "en" ? 2 : 1;
   return function (ziel, blase, fertig = () => {}) {
@@ -272,13 +282,14 @@ function szeneFilm(name, text) {
     if (ruhig) return schluss();
     ziel.innerHTML = `<video class="film3d" width="780" height="520" muted playsinline preload="auto" poster="${ort}-anfang.jpg" role="img" aria-label="${text}"></video>`;
     const v = ziel.firstChild; v.muted = true;
+    if (MIT_TON.includes(name)) tonKnopf(ziel.closest(".rahmen"), v);
     if (saetze.length) { sage(0); ziel.append(satz); }
     let weg = false; const notfall = () => { if (weg || alt()) return; weg = true; v.onended = v.ontimeupdate = null; v.pause(); schluss(); };
     [["mp4", "video/mp4"], ["webm", "video/webm"]].forEach(([e, t], i, a) => { const q = document.createElement("source"); q.type = t; q.src = `${ort}.${e}`; if (i === a.length - 1) q.onerror = notfall; v.append(q); });
     v.ontimeupdate = () => { if (alt()) return v.pause(); sage(v.currentTime); };
     v.onended = () => setTimeout(() => { if (!alt()) fertig(); }, 1500);
     setTimeout(() => { if (!v.currentTime && !document.hidden) notfall(); }, 6000); // lädt nicht
-    const p = v.play(); if (p) p.catch(e => { if (e.name === "NotAllowedError") notfall(); });
+    const p = v.play(); if (p) p.catch(e => { if (e.name !== "NotAllowedError") return; if (v.muted) return notfall(); v.muted = true; v.play().catch(notfall); }); // Ton verboten: dann eben stumm
   };
 }
 

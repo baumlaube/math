@@ -13,7 +13,7 @@ const sprachlink = document.querySelector(".sprachwahl a"), andereSprache = spra
 { const m = location.hash.match(/^#([\w-]+)!([\d.]*)$/); if (m) history.replaceState({ fertig: m[2].split(".").filter(Boolean).map(Number) }, "", "#" + m[1]); }
 const sprachlinkStellen = () => { if (sprachlink) sprachlink.href = `${andereSprache}#${seiten[jetzt].id}!${seiten.flatMap((x, i) => fertig.has(x) ? [i] : []).join(".")}`; };
 
-const SYMBOLE = document.currentScript.src.replace(/[^/]*$/, "") + "symbole.svg?v=a6fb6584e6#"; // Nummer setzt tools/symbole.py
+const SYMBOLE = document.currentScript.src.replace(/[^/]*$/, "") + "symbole.svg?v=e889ab4c22#"; // Nummer setzt tools/symbole.py
 const symbol = n => `<svg class="symbol" aria-hidden="true"><use href="${SYMBOLE}${n}"/></svg>`;
 /* data-symbol="x" setzt das Symbol vor den Text; ohne Text trägt aria-label die Bedeutung. */
 const symboleSetzen = (wo = document) => wo.querySelectorAll("[data-symbol]").forEach(e => { e.querySelector(".symbol")?.remove(); e.insertAdjacentHTML("afterbegin", symbol(e.dataset.symbol)); });
