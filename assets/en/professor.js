@@ -259,7 +259,7 @@ const FILMZIEL = {
 };
 const FILMLANGSAM = ["plus-minus-1", "einmaleins-1", "geteilt-1"];
 const filmLesezeit = (satz, name) => satz ? 600 + satz.trim().split(/\s+/).length * (FILMLANGSAM.includes(name) ? 750 : 500) : 0;
-const MIT_TON = ["mehrmals-ziehen-1", "minuszahlen-1", "zinseszins-1"];
+const MIT_TON = ["mehrmals-ziehen-1", "minuszahlen-1", "zinseszins-1", "plus-minus-1", "einmaleins-1", "geteilt-1", "grosse-zahlen-1", "kommazahlen-1"];
 let filmTonAn = false;
 function filmTonKnopf(rahmen, v) {
   rahmen.querySelector(".ton")?.remove();
