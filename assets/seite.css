@@ -275,3 +275,6 @@ body .quellen a{padding-block:.3rem}
 .blattkarte strong{display:block;margin-top:.5rem;line-height:1.25;hyphens:auto}
 .blattkarte:hover strong{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.15em}
 .hin{display:inline-flex;align-items:center;min-height:2.75rem;margin-top:auto}
+.stufenlinks{display:flex;align-items:center;gap:.3rem}
+.stufenlinks a{display:grid;place-items:center;min-width:2.75rem;min-height:2.75rem;padding:0;border:2px solid var(--land);border-radius:.4rem;font-weight:700;text-decoration:none}
+.stufenlinks{flex-wrap:wrap}

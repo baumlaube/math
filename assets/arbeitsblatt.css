@@ -45,3 +45,11 @@ body:not(.anfang,.schluss) .blatt-kasten,body:not(.anfang) .nur-anfang,body:not(
 .blatt-wege{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.2rem}
 .blatt-wege a:not(.knopf){display:inline-flex;align-items:center;min-height:2.75rem}
 @media (max-width:30rem){.blatt-kasten{grid-template-columns:7.2rem 1fr;align-items:start;padding:.8rem;gap:.9rem}.blatt-kasten p{line-height:1.4}}
+/* Mehrere Blätter je Lektion, nach Stufen */
+.blatt-kasten.mit-stufen{grid-template-columns:1fr}
+.stufenwand{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;list-style:none;margin:1rem 0;padding:0}
+.stufenwand a{display:block;color:var(--text);text-decoration:none;line-height:1.3}
+.stufenwand img{display:block;width:100%;height:auto;margin-bottom:.5rem;border:1px solid var(--leise);border-radius:.3rem;background:#fff;box-shadow:3px 4px 0 var(--linie)}
+.stufenwand b{display:block;color:var(--akzent);text-decoration:underline;text-underline-offset:.15em}
+.stufenwand span{font-size:1rem;color:var(--leise)}
+@media (max-width:40rem){.stufenwand{grid-template-columns:1fr 1fr}}
