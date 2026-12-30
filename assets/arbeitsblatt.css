@@ -34,3 +34,14 @@ body:not(.anfang) .lehrkraft{display:none}
 .wege-wahl a div{min-width:0}
 .wege-wahl a b,.wege-wahl a span{display:block}
 .wege-wahl .kopfzeile{fill:var(--linie)}.wege-wahl .gitter{fill:none;stroke:var(--leise);stroke-width:2}.wege-wahl .zelle{fill:none;stroke:var(--akzent);stroke-width:4}
+/* Das Blatt mit Vorschaubild (tools/blattwerbung.py): auf der ersten und der letzten Seite, dazu an der Weggabelung */
+body:not(.anfang,.schluss) .blatt-kasten,body:not(.anfang) .nur-anfang,body:not(.schluss) .nur-schluss{display:none}
+.blatt-kasten{display:grid;grid-template-columns:minmax(6.5rem,11rem) 1fr;gap:1rem 1.3rem;align-items:center;margin-top:2.2rem;padding:1rem;border:3px solid var(--linie);border-radius:.8rem;background:var(--papier)}
+.blatt-kasten h2{margin:0 0 .4rem;font-size:clamp(1.25rem,5vw,1.5rem);line-height:1.2;hyphens:auto}
+.blatt-kasten p{margin:.4rem 0}
+.blatt-bild{display:block}
+.blatt-bild img{display:block;width:100%;height:auto;border:1px solid var(--leise);border-radius:.3rem;background:#fff;box-shadow:3px 4px 0 var(--linie)}
+#papier-da .blatt-bild{max-width:13rem;margin:1rem 0}
+.blatt-wege{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.2rem}
+.blatt-wege a:not(.knopf){display:inline-flex;align-items:center;min-height:2.75rem}
+@media (max-width:30rem){.blatt-kasten{grid-template-columns:7.2rem 1fr;align-items:start;padding:.8rem;gap:.9rem}.blatt-kasten p{line-height:1.4}}

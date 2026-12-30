@@ -264,3 +264,14 @@ body .quellen a{padding-block:.3rem}
 .landseite .sprachwahl{max-width:46rem;margin:0 auto -2.9rem;padding:.7rem 1rem 0;position:relative;pointer-events:none}.landseite .sprachwahl a{pointer-events:auto}.stufenseite{--land:var(--akzent)}
 @media (max-width:430px){.landseite .sprachwahl span{font-size:0}.landseite .sprachwahl span:after{content:attr(data-kurz);font-size:1rem}}
 @media (max-width:430px){.landseite .logo img{height:2.25rem}}
+
+/* Arbeitsblätter mit Vorschaubild: Übersicht (tools/blattwerbung.py) */
+.blattseite :is(main,footer),.blattseite .pfad,.blattseite .sprachwahl{max-width:62rem}
+.blaetterwand{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(9.5rem,46%),1fr));gap:1.6rem 1rem;list-style:none;margin:0;padding:0}
+.blaetterwand li{display:flex;flex-direction:column}
+.blaetterwand p{margin:.2rem 0;line-height:1.35}
+.blattkarte{color:var(--text);text-decoration:none}
+.blattkarte img{display:block;width:100%;height:auto;background:#fff;border:3px solid var(--land);border-radius:.3rem}
+.blattkarte strong{display:block;margin-top:.5rem;line-height:1.25;hyphens:auto}
+.blattkarte:hover strong{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.15em}
+.hin{display:inline-flex;align-items:center;min-height:2.75rem;margin-top:auto}

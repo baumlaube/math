@@ -62,7 +62,7 @@ function zeige(n, merken = true) {
   if (n < 0 || n >= seiten.length) return;
   jetzt = n; const s = seiten[n], r = regVon(s);
   register.forEach((x, i) => { x.hidden = i !== r; }); seiten.forEach(x => { x.hidden = x !== s; });
-  document.body.classList.toggle("anfang", n === 0);
+  document.body.classList.toggle("anfang", n === 0); document.body.classList.toggle("schluss", n === seiten.length - 1);
   if (!("aufgabe" in s.dataset)) fertig.add(s);
   s.querySelectorAll(".pfeil").forEach(b => stellen(b, fertig.has(s)));
   leiste();
