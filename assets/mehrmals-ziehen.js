@@ -326,7 +326,7 @@ function pfadeTippen(ziel, svg, zahlen, passt, zwei, { zwischen, dann }) {
     if (!an.size) return hinweis("<p>Tipp zuerst einen Pfad im Baum an. Nochmal antippen nimmt ihn wieder weg.</p>");
     if (falsch !== undefined || an.size < passt.length) { if (++daneben >= 2) mehr(); return hinweis(`<p>${falsch !== undefined ? `Bei ${namen[falsch]} haben beide Kugeln dieselbe Farbe. Du willst von jeder Farbe eine.` : `${namen[[...an][0]]} passt. Es gibt aber noch einen zweiten Pfad. Welche Farbe zuerst kommt, ist egal.`}</p>${hilfe()}`); }
     svg.setAttribute("role", "img"); zwischen(); chance(ziel, { ...zwei, frage: "Schritt 2 von 2: " + zwei.frage, dann });
-    ziel.querySelector(".aufgabe").insertAdjacentHTML("afterbegin", '<p class="war"><strong>Richtig.</strong> Rot–Blau und Blau–Rot passen. Darum brauchst du beide Pfade.</p>'); inSicht(ziel); ziel.querySelector("input").focus({ preventScroll: true });
+    ziel.querySelector(".aufgabe").insertAdjacentHTML("afterbegin", '<p class="war"><strong>Richtig.</strong> Rot–Blau und Blau–Rot passen. Diese zwei Ergebnisse bilden zusammen das <strong>Ereignis</strong> „von jeder Farbe eine“. Darum brauchst du beide Pfade.</p>'); inSicht(ziel); ziel.querySelector("input").focus({ preventScroll: true });
   };
   male();
 }
@@ -361,7 +361,7 @@ beimZeigen["socken-1"] = einmal(filmBuehne($("socken-1"), szeneFilm("mehrmals-zi
 /* ---------- 2 Alle Fälle ---------- */
 zettelBild($("f1"), null); vierZettel($("f2")); tabelle($("f3"));
 anzahl($("a-f1"), { frage: "Wie viele verschiedene Zettel sind möglich? Der Zettel „erst rot, dann blau“ ist einer davon.", einheit: "Zettel", wert: 4,
-  ok: "Rot–Rot, Rot–Blau, Blau–Rot und Blau–Blau. Rot–Blau und Blau–Rot sind zwei verschiedene Zettel: Es kommt darauf an, was zuerst kam.", dann: () => zeigen("f1", 3200, zettelBild),
+  ok: "Rot–Rot, Rot–Blau, Blau–Rot und Blau–Blau. Rot–Blau und Blau–Rot sind zwei verschiedene Zettel: Es kommt darauf an, was zuerst kam. Alle 4 zusammen heißen <strong>Ergebnismenge</strong>.", dann: () => zeigen("f1", 3200, zettelBild),
   fehler: [{ wert: 3, text: "Fast. Hast du „erst rot, dann blau“ und „erst blau, dann rot“ zusammen nur einmal gezählt? Das sind zwei verschiedene Zettel." }, { wert: 2, text: "2 Farben gibt es bei jedem Zug. Auf dem Zettel stehen aber zwei Züge hintereinander." }, { wert: 1, text: "Das ist der Beispielzettel. Was kann noch herauskommen?" }],
   sonst: "Fang so an: Zuerst kommt Rot. Was kann danach kommen? Dann dasselbe mit Blau zuerst.", hilfen: ["Zuerst Rot: Danach kann Rot oder Blau kommen. Das sind 2 Zettel.", "Zuerst Blau: Danach kann auch Rot oder Blau kommen. Noch 2 Zettel.", "2 + 2 = 4."] });
 chance($("a-f2"), { frage: "Wie wahrscheinlich ist es, dass beide Kugeln rot sind?", wert: .25,

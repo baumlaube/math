@@ -241,6 +241,16 @@ folge($("a-apfel-1"), [
   { frage: "Der Nettoverkaufspreis ist 35 €. Was kostet die Kiste im Laden?", einheit: "€", wert: 37.45, ok: "7 % von 35 € sind 2,45 €. 35 € + 2,45 € = 37,45 €.", fehler: [[41.65, "Du hast 19 % genommen. Für Äpfel gelten 7 %."], [2.45, "Das ist nur die Steuer. Zähl die 35 € dazu."], [42, "7 % sind nicht 7 €."], [34.4, "Du hast alle Prozente zusammengezählt: 72 % von 20 €. Rechne Zeile für Zeile."]], sonst: "Rechne 7 % von 35 € aus und zähl sie dazu.", hilfen: ["7 % von 35 €: 35 € · 0,07 = 2,45 €.", "35 € + 2,45 € = 37,45 €."] }],
   { ende: 37.45, zeig: i => zeichneTreppe($("b-apfel-1"), ware(AP, { texte: ["20 €", ["? €", "28 €"][+(i > 0)], ["", "? €", "35 €", "35 €"][i], ["", "", "? €", "37,45 €"][i]], neu: i ? ["z" + i] : [] })) });
 
+/* ---------- 9b Brutto, netto, Tara beim Gewicht ---------- */
+function waage(da) {
+  const svg = $("b-tara-1"), add = neuBild(svg, 268), B = 680, T = B * .2; name(svg, `Balken für brutto 15 kg. Darunter derselbe Balken in zwei Teilen: Tara ${da ? "3 kg" : "20 %"} und netto ${da ? "12 kg" : "gesucht"}.`);
+  text(add, 20, 26, "brutto", 34, "", "start"); text(add, 700, 26, "15 kg", 36, "", "end"); add(kasten(20, 48, B, 46, { fill: SUM, stroke: TX, "stroke-width": 2.5 }));
+  add(kasten(20, 116, T, 46, { fill: ST, stroke: TX, "stroke-width": 2.5 })); add(kasten(20 + T, 116, B - T, 46, da ? { fill: GUT, stroke: TX, "stroke-width": 2.5 } : { fill: ZZ, "fill-opacity": .08, stroke: ZZ, "stroke-width": 3, "stroke-dasharray": "9 7" }));
+  text(add, 20 + T / 2, 190, "Tara", 34); text(add, 20 + T / 2, 236, da ? "3 kg" : "20 %", 36); text(add, 20 + (B + T) / 2, 190, "netto", 34); text(add, 20 + (B + T) / 2, 236, da ? "12 kg" : "? kg", 36, da ? "" : "t-z");
+}
+folge($("a-tara-1"), [{ frage: "Wie groß ist das Nettogewicht?", einheit: "kg", wert: 12, ok: "20 % von 15 kg sind 3 kg. So viel wiegt die leere Kiste. 15 kg − 3 kg = 12 kg.", fehler: [[3, "3 kg ist die Tara, also die leere Kiste. Zieh sie vom Bruttogewicht ab."], [18, "Du hast die Tara dazugezählt. In den 15 kg ist die Kiste aber schon dabei. Zieh sie ab."], [15, "15 kg wiegt alles zusammen. Zieh die Kiste ab."], [12.5, "Du hast durch 1,2 geteilt. Die 20 % gelten aber für die ganzen 15 kg. Rechne 20 % von 15 kg aus und zieh sie ab."], [14.8, "20 % sind nicht 0,2 kg. Rechne 20 % von 15 kg aus."]], sonst: "Rechne 20 % von 15 kg aus. So viel wiegt die Kiste. Zieh sie von den 15 kg ab.", hilfen: ["20 % von 15 kg: 15 kg · 0,2 = 3 kg. So schwer ist die leere Kiste.", "15 kg − 3 kg = 12 kg."] }],
+  { zeig: i => waage(i === 1) });
+
 /* ---------- 10 Rabatt und Skonto ---------- */
 const RB = (r, z, b, neu = []) => ({ ab: true, zeilen: [{ n: "Listenpreis", v: 400, t: "400 €" }, { n: "mit Rabatt", v: 360, t: r }, { n: "mit Skonto", v: 352.8, t: b }], schritte: [{ n: "− 10 % Rabatt", t: z ? "40 €" : "", f: ST }, { n: "− 2 % Skonto", t: z || "", f: ST }], neu });
 folge($("a-rabatt-1"), [

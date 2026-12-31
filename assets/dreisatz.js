@@ -293,6 +293,15 @@ function tippTafel(k) {
 }
 zweiTafeln();
 
+/* ---------- 14b Proportionalitätsfaktor ---------- */
+function nussTafel(da = false) {
+  const add = leer($("q1b"), 262), X = 60, W = [170, 170, 260], Y = i => 6 + i * 62; $("q1b").setAttribute("aria-label", `Nüsse: 2 kg kosten 18 Euro, 4 kg kosten 36 Euro, 5 kg kosten 45 Euro. Preis geteilt durch Menge ist ${da ? "in jeder Zeile 9" : "gesucht"}.`);
+  add(rechteck(X, 6, 600, 62, { fill: "var(--linie)", opacity: .45 })); add(rechteck(X, 6, 600, 248, { fill: "none", stroke: LEISE, "stroke-width": 4, rx: 4 })); for (const x of [X + W[0], X + W[0] + W[1]]) add(linie([x, 6], [x, 254], { stroke: LEISE, "stroke-width": 3 }));
+  [["Nüsse", "Preis", "Preis : Menge"], ...[[2, 18], [4, 36], [5, 45]].map(([a, b]) => [a + NB + "kg", eur(b), da ? "9" : "?"])].forEach((z, i) => { if (i) add(linie([X, Y(i)], [X + 600, Y(i)], { stroke: LEISE, "stroke-width": i > 1 ? 1.5 : 3 })); let x = X; z.forEach((t, k) => { add(schrift([x + W[k] / 2, Y(i) + 32], t, k === 0 ? "t-klein" : k === 1 ? "t-gross" : !i ? "" : da ? "t-gut" : "t-z")); x += W[k]; }); });
+}
+nussTafel(); aufgabe($("a-faktor"), { frage: "Der Preis für Nüsse ist proportional zur Menge. Wie groß ist der Proportionalitätsfaktor?", einheit: "€ pro kg", wert: 9, tol: .001, ok: "18 : 2 = 9, 36 : 4 = 9 und 45 : 5 = 9. 1 kg Nüsse kostet immer 9 €.", dann: () => { nussTafel(true); $("faktor-merke").hidden = false; },
+  fehler: [F(18, "18 € kosten 2 kg zusammen. Teile den Preis durch die Menge."), F(36, "36 € kosten 4 kg zusammen. Teile den Preis durch die Menge."), F(45, "45 € kosten 5 kg zusammen. Teile den Preis durch die Menge."), F(16, "Du hast 18 − 2 gerechnet. Hier wird geteilt: Preis durch Menge."), F(2 / 18, "Du hast die Menge durch den Preis geteilt. Teile umgekehrt: Preis durch Menge."), F(.11, "Du hast die Menge durch den Preis geteilt. Teile umgekehrt: Preis durch Menge."), F(4, "4 war es bei den Kirschen. Nimm eine Zeile aus der Tabelle mit den Nüssen.")], sonst: "Nimm eine Zeile aus der Tabelle. Teile dort den Preis durch die Menge.", hilfen: ["Nimm die erste Zeile: 2 kg kosten 18 €. Teile den Preis durch die Menge.", "18 : 2 = 9. In den anderen Zeilen kommt auch 9 heraus."] });
+
 /* ---------- 15 Proportional: Graph ---------- */
 const GR = [["A", x => 12 + 34 * x, "Bei A kosten 0 kg schon etwas. Wer nichts kauft, zahlt aber nichts."], ["B", x => 40 * x, null], ["C", x => 200 * (1 - (1 - x / 5) ** 2.2), "Bei C wird der Graph immer flacher. Dann würde jedes weitere Kilo weniger kosten als das davor. Es kostet aber immer 4 €."]];
 GR[0][1] = x => 70 + 26 * x;

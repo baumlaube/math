@@ -257,7 +257,12 @@ auswahl($("a-gedaechtnis"), { frage: "Is a six more likely now?", antworten: [
   ["Yes, it is due now", false, "How would the number cube know what happened before? It has the same 6 sides every time."],
   ["No, now it is even less likely", false, "It is a regular number cube. 5 rolls without a six happen often."],
   ["No, it is just as likely as always", true, `Chance has no memory. The computer checked: it looked at 1,000 times when 5 rolls in a row had no six. On the next roll, a six came up ${nachgeprueft()} times. That is about 17% again.<br>And the professor’s tickets? At the start, 20 of 100 tickets are winners, so 20%. After four losing tickets it is 20 of 96, about 21%. That is almost the same. Four losers don’t turn the fifth ticket into a winner.`]] });
-seitenBild($("g1")); seitenBild($("g2"), [5, 6]);
+seitenBild($("g1")); seitenBild($("g2"), [5, 6]); seitenBild($("g2b"));
+auswahl($("a-ereignis"), { frage: "Which outcomes belong to the event “even number”?", antworten: [
+  ["{2, 4}", false, "2 and 4 are even. But one number is still missing. Go through all six sides."],
+  ["{1, 3, 5}", false, "Those are the odd numbers. You can divide an even number by 2 with nothing left over."],
+  ["{2, 4, 6}", true, "2, 4 and 6 are even. That is 3 out of 6 outcomes."],
+  ["{1, 2, 3, 4, 5, 6}", false, "That is the whole sample space. Take only the even numbers."]], dann: () => seitenBild($("g2b"), [2, 4, 6]) });
 anzahl($("a-seiten"), { frage: "You want to roll a 5 or a 6. On how many sides does that happen?", einheit: "sides", wert: 2, auch: 1 / 3,
   ok: "On the 5 and on the 6. That is 2 of the 6 sides.", dann: () => seitenBild($("g1"), [5, 6]),
   fehler: [{ wert: 11, text: "You added 5 + 6. But we count the sides, not the dots on them." }, { wert: 6, text: "The whole number cube has 6 sides. On how many of them do you get a 5 or a 6?" }, { wert: 1, text: "You only need one of them to come up. But two sides work: the 5 and also the 6." }],

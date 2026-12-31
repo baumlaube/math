@@ -265,6 +265,11 @@ faecher(); zettelFrage(); FACH.forEach((name, i) => { const b = document.createE
   zettel++; faecher(); if (zettel < 6) { sag("m2-text", `Ja. 1 Ganzes sind ${n}/${n}, und ${z}/${n} ist ${r === 0 ? "weniger" : r === 1 ? "genauso viel" : "mehr"}.`, "ok"); zettelFrage(); return; }
   $("m2-auftrag").hidden = $("faecher").hidden = true; sag("m2-text", "<strong>Alles richtig sortiert.</strong> Vergleiche oben mit unten: Ist der Zähler kleiner als der Nenner, ist der Bruch weniger als 1. Sind beide gleich, ist er genau 1. Ist der Zähler größer, ist er mehr als 1.", "ok", true); danach("m2", 2900, faecher); }; $("faecher").append(b); });
 
+/* Zwei Fächer mit Namen. Nach der Antwort kommt der richtige Bruch dazu. */
+function echtBild(neu = false) { const add = leer($("m2b"), 290);
+  [["echter Bruch", "weniger als 1", [[2, 9], [7, 8], ...(neu ? [[9, 10]] : [])]], ["unechter Bruch", "genau 1 oder mehr", [[6, 6], [5, 4]]]].forEach(([name, was, l], i) => { const x = 10 + i * 356; add(rechteck(x, 8, 344, 274, { rx: 10, fill: "none", stroke: LEISE, "stroke-width": 3 })); add(gross(schrift([x + 172, 44], name), 34)); add(schrift([x + 172, 92], was)); l.forEach((b, j) => zBruch(add, [x + 172 + (j - (l.length - 1) / 2) * 106, 196], ...b, { g: 44 })); }); }
+echtBild(); wahl($("a-echt"), { frage: "Welcher Bruch ist ein echter Bruch?", antworten: [["5/2", false, "2/2 sind schon 1 Ganzes. 5/2 ist mehr als 1, also ein unechter Bruch. Such einen, der weniger als 1 ist."], ["4/4", false, "4/4 ist genau 1 Ganzes. Das gehört schon zu den unechten Brüchen. Such einen, der weniger als 1 ist."], ["9/10", true, "1 Ganzes sind 10/10. 9/10 ist weniger als 1. Der Zähler ist kleiner als der Nenner."], ["7/3", false, "3/3 sind schon 1 Ganzes. 7/3 ist mehr als 1, also ein unechter Bruch. Such einen, der weniger als 1 ist."]], dann: () => echtBild(true) });
+
 /* 3 runde Pizzen, 4 Teller. Stück q von Pizza p kommt auf Teller q. */
 const WO = [[[30, 40], [54, 64]], [[48, 30]], [[52, 26], [40, 62]], [[34, 52], [57, 22]]]; // Wurst je Viertel: Abstand und Winkel, unregelmäßig, damit nichts das Vierteln vorsagt
 function verteilen(t = null) { const add = leer($("m3"), t === null ? 410 : 480), PX = [130, 360, 590], TX = [94, 271, 448, 625], r = 74, py = 92, ty = 312;

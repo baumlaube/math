@@ -279,7 +279,7 @@ function pfadeTippen(ziel, svg, zahlen, passt, zwei, { zwischen, dann }) {
     if (!an.size) return hinweis("<p>First tap a path in the tree. Tap it again to remove it.</p>");
     if (falsch !== undefined || an.size < passt.length) { if (++daneben >= 2) mehr(); return hinweis(`<p>${falsch !== undefined ? `On ${namen[falsch]}, both marbles have the same color. You want one of each color.` : `${namen[[...an][0]]} works. But there is a second path too. It does not matter which color comes first.`}</p>${hilfe()}`); }
     svg.setAttribute("role", "img"); zwischen(); chance(ziel, { ...zwei, frage: "Step 2 of 2: " + zwei.frage, dann });
-    ziel.querySelector(".aufgabe").insertAdjacentHTML("afterbegin", '<p class="war"><strong>Correct.</strong> Red–Blue and Blue–Red work. That is why you need both paths.</p>'); inSicht(ziel); ziel.querySelector("input").focus({ preventScroll: true });
+    ziel.querySelector(".aufgabe").insertAdjacentHTML("afterbegin", '<p class="war"><strong>Correct.</strong> Red–Blue and Blue–Red both fit. Together, these two outcomes make up the <strong>event</strong> “one of each color.” That is why you need both paths.</p>'); inSicht(ziel); ziel.querySelector("input").focus({ preventScroll: true });
   };
   male();
 }
@@ -308,7 +308,7 @@ $("ziehen").onclick = () => {
 beimZeigen["socken-1"] = einmal(filmBuehne($("socken-1"), szeneFilm("mehrmals-ziehen-1", FILMTEXT)));
 zettelBild($("f1"), null); vierZettel($("f2")); tabelle($("f3"));
 anzahl($("a-f1"), { frage: "How many different slips are possible? The slip “first red, then blue” is one of them.", einheit: "slips", wert: 4,
-  ok: "Red–Red, Red–Blue, Blue–Red and Blue–Blue. Red–Blue and Blue–Red are two different slips: it matters what came first.", dann: () => zeigen("f1", 3200, zettelBild),
+  ok: "Red–Red, Red–Blue, Blue–Red and Blue–Blue. Red–Blue and Blue–Red are two different slips: it matters which color came first. All 4 together are called the <strong>sample space</strong>.", dann: () => zeigen("f1", 3200, zettelBild),
   fehler: [{ wert: 3, text: "Almost. Did you count “first red, then blue” and “first blue, then red” only once? Those are two different slips." }, { wert: 2, text: "There are 2 colors on each draw. But the slip shows two draws in a row." }, { wert: 1, text: "That is the example slip. What else can come out?" }],
   sonst: "Start like this: red comes first. What can come after it? Then do the same with blue first.", hilfen: ["Red first: then red or blue can come. That is 2 slips.", "Blue first: then red or blue can come too. 2 more slips.", "2 + 2 = 4."] });
 chance($("a-f2"), { frage: "How likely is it that both marbles are red?", wert: .25,

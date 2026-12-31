@@ -293,7 +293,12 @@ auswahl($("a-gedaechtnis"), { frage: "Kommt die Sechs jetzt eher?", antworten: [
   ["Nein, sie kommt genauso leicht wie immer", true, `Der Zufall hat kein Gedächtnis. Der Computer hat es geprüft: 1000-mal kam erst 5-mal keine Sechs. Beim nächsten Wurf kam dann ${nachgeprueft()}-mal eine Sechs. Das sind wieder ungefähr 17 %.<br>Und die Lose vom Professor? Am Anfang sind 20 von 100 Losen Gewinne, also 20 %. Nach vier Nieten sind es 20 von 96, also rund 21 %. Das ist fast gleich. Vier Nieten machen das fünfte Los nicht zum Gewinn.`]] });
 
 /* ---------- 3 Die Regel ---------- */
-seitenBild($("g1")); seitenBild($("g2"), [5, 6]);
+seitenBild($("g1")); seitenBild($("g2"), [5, 6]); seitenBild($("g2b"));
+auswahl($("a-ereignis"), { frage: "Welche Ergebnisse gehören zum Ereignis „gerade Zahl“?", antworten: [
+  ["{2; 4}", false, "2 und 4 sind gerade. Es fehlt aber noch eine Zahl. Geh alle sechs Seiten durch."],
+  ["{1; 3; 5}", false, "Das sind die ungeraden Zahlen. Gerade Zahlen kannst du ohne Rest durch 2 teilen."],
+  ["{2; 4; 6}", true, "2, 4 und 6 sind gerade. Das sind 3 von 6 Ergebnissen. Statt Ergebnismenge sagen manche Bücher Ergebnisraum."],
+  ["{1; 2; 3; 4; 5; 6}", false, "Das ist die ganze Ergebnismenge. Nimm nur die geraden Zahlen."]], dann: () => seitenBild($("g2b"), [2, 4, 6]) });
 anzahl($("a-seiten"), { frage: "Du willst eine 5 oder eine 6 würfeln. Bei wie vielen Seiten klappt das?", einheit: "Seiten", wert: 2, auch: 1 / 3,
   ok: "Bei der 5 und bei der 6. Das sind 2 von 6 Seiten.", dann: () => seitenBild($("g1"), [5, 6]),
   fehler: [{ wert: 11, text: "Du hast 5 + 6 gerechnet. Gezählt werden aber die Seiten, nicht die Punkte darauf." }, { wert: 6, text: "6 Seiten hat der ganze Würfel. Bei wie vielen davon hast du eine 5 oder eine 6?" }, { wert: 1, text: "Eine Seite reicht dir. Aber beide passen: die 5 und auch die 6." }],
