@@ -294,6 +294,40 @@ $("heft-2").innerHTML = heftSchritte([
   ["Probe, linke Seite: Setz 4 für x ein. 5 · 4 = 20, und 20 + 2 = 22.", "5 · 4 + 2 = 22"],
   ["Probe, rechte Seite: 3 · 4 = 12, und 12 + 10 = 22. Beide Seiten sind gleich. Also stimmt x = 4.", "3 · 4 + 10 = 22"]]);
 
+/* Heft mit Tinte. zeilen von oben: [links, rechts], null = unter der Tinte, "?" = gesucht. tun: was hinter dem Strich steht. zurueck: Gegenteil am Pfeil nach oben, leer = noch kein Pfeil.
+   trocken: so weit ist die Tinte in Zeile 0 schon weg (0 bis 1) */
+function tintenheft(svg, { zeilen, tun, zurueck = [], trocken = 0, sag }) {
+  const n = zeilen.length, Y = i => 62 + i * 104, H = Y(n - 1) + 58, add = e => (svg.append(e), e); svg.setAttribute("viewBox", `0 0 720 ${H}`); svg.replaceChildren(); svg.setAttribute("aria-label", sag);
+  const gl = (x, y, t, kl, anker) => { const e = add(schrift([x, y], t, kl, anker)); e.classList.add("gl"); return e; };
+  const klecks = (x, y, rx, ry, frage, deck = 1) => { const ps = Array.from({ length: 48 }, (_, i) => { const w = i * Math.PI / 24, k = 1 + .07 * Math.sin(5 * w + x) + .05 * Math.sin(9 * w + y); return [x + rx * k * Math.cos(w), y + ry * k * Math.sin(w)]; }); const g = add(el("g", { opacity: deck }));
+    g.append(el("polygon", { points: punkte(ps), fill: "#27457a" }), el("circle", { cx: x + rx + 20, cy: y + ry * .5, r: 7, fill: "#27457a" }), ...(rx > 60 ? [el("circle", { cx: x - rx - 16, cy: y - ry * .4, r: 5, fill: "#27457a" })] : [])); if (frage) { const e = schrift([x, y + 2], "?"); e.classList.add("gl"); e.style.cssText = "fill:#fff;stroke:none"; g.append(e); } };
+  add(el("rect", { x: 12, y: 6, width: 696, height: H - 12, rx: 8, fill: "var(--papier)", stroke: "var(--leise)", "stroke-width": 3 })); for (let i = 0; i < n; i++) add(linie([30, Y(i) + 34], [690, Y(i) + 34], { stroke: "var(--leise)", "stroke-width": 1.5, opacity: .5 }));
+  zeilen.forEach(([l, r], i) => {
+    const y = Y(i); if (tun[i]) gl(560, y, "| " + tun[i], "t-klein", "start");
+    if (l !== null && l !== "?") { gl(322, y, l, "t-z", "end"); gl(350, y, "="); if (r !== "?") gl(378, y, r, "t-gross", "start"); }
+    if (l === null || l === "?") klecks(370, y, 138, 36, l === "?"); else if (r === "?") klecks(428, y, 38, 34, true); else if (i === 0 && trocken < 1) klecks(370, y, 138, 36, false, 1 - trocken);
+    if (zurueck[i]) { const a = Y(i + 1) - 18, b = y + 18; add(el("path", { d: `M58 ${a}Q30 ${(a + b) / 2} 58 ${b}M58 ${b}l-19 7M58 ${b}l2 20`, fill: "none", stroke: "var(--klein)", "stroke-width": 5, "stroke-linecap": "round" })); gl(72, (a + b) / 2, zurueck[i], "t-klein", "start"); }
+  });
+}
+{ const svg = $("b-tinte"), z = $("a-tinte"), T = ["− 5", ": 3"], EINS = "Heft mit drei Zeilen. Unten steht x = 6. In der Mitte steht 3x = und dann Tinte, dahinter: geteilt durch 3. Die oberste Zeile ist unter der Tinte, dahinter steht: minus 5.";
+  const weiter = (ja, los) => { los(); z.insertAdjacentHTML("afterbegin", `<p class="gut">${ja}</p>`); z.querySelector("input,.auswahl button").focus({ preventScroll: true }); inSicht(z); };
+  const drei = (o = {}) => tintenheft(svg, { zeilen: [["?", ""], ["2x", "10"], ["x", "5"]], tun: ["− 3x", ": 2"], sag: "Heft mit drei Zeilen. Unten steht x = 5, darüber 2x = 10 und geteilt durch 2. Die oberste Zeile ist unter der Tinte, dahinter steht: minus 3x. Gesucht ist die oberste Gleichung.", ...o });
+  const dritte = () => { drei(); $("tinte-text").innerHTML = `Das ist ein anderes Heft. Hier kannst du die unteren zwei Zeilen noch lesen. Nur die oberste Gleichung ist unter der Tinte. Hinter dem Strich <b class="um" style="margin:0">|</b> steht, was auf beiden Seiten getan wurde.`;
+    auswahl(z, { frage: "Schritt 3 von 3: Von der obersten Gleichung wurde auf beiden Seiten 3x weggenommen. Danach stand da: 2x = 10. Welche Gleichung stand ganz oben?", antworten: [
+      ["5x = 10", false, "Links hast du 3x dazugelegt. Rechts fehlen sie. Leg auf beiden Seiten 3x dazu."],
+      ["2x = 3x + 10", false, "Rechts hast du 3x dazugelegt. Links fehlen sie. Leg auf beiden Seiten 3x dazu."],
+      ["5x = 3x + 10", true, "Das Gegenteil von − 3x ist + 3x. Links: 2x + 3x = 5x. Rechts kommen 3x zu den 10 dazu. Probe mit x = 5: Links ist 5 · 5 = 25, rechts ist 3 · 5 + 10 = 25."],
+      ["5x = 13x", false, "Links stimmt. Rechts darfst du 3x und 10 nicht zusammenzählen: 3x sind drei Kisten, 10 sind Blöcke. Lass beide einzeln stehen."]],
+      dann: () => { $("tinte-merke").hidden = false; bewegung(svg, 2600, t => drei({ zeilen: [["5x", "3x + 10"], ["2x", "10"], ["x", "5"]], zurueck: [t > 500 ? "+ 3x" : "", "· 2"], trocken: weich(t, 1100, 1200), sag: "Die Tinte ist weg. Oben steht 5x = 3x + 10, darunter 2x = 10, unten x = 5." }), 28); } }); };
+  const zweite = () => { tintenheft(svg, { zeilen: [["3x + 5", "?"], ["3x", "18"], ["x", "6"]], tun: T, zurueck: ["", "· 3"], sag: "In der Mitte steht jetzt 3x = 18. Oben steht 3x + 5 = und dann Tinte, dahinter: minus 5. Gesucht ist die Zahl rechts oben." });
+    aufgabe(z, { frage: "Schritt 2 von 3: Links oben stand 3x + 5. Welche Zahl stand rechts oben?", einheit: "", wert: 23, tol: .04, offen: true, ok: "", dann: () => weiter("Richtig: 18 + 5 = 23. Oben stand 3x + 5 = 23. Probe mit x = 6: 3 · 6 + 5 = 23.", dritte),
+      fehler: [{ wert: 13, text: "Du hast noch einmal 5 weggenommen. Nach oben geht es umgekehrt. Was ist das Gegenteil von − 5?" }, { wert: 18, text: "18 steht eine Zeile tiefer. Dort sind die 5 schon weg. Mach das rückgängig." }, { wert: 11, text: "Du hast mit der 6 aus der untersten Zeile gerechnet. Geh nur eine Zeile nach oben: Fang bei der 18 an." }, { wert: 90, text: "Du hast mal 5 gerechnet. Dort steht aber − 5. Das Gegenteil von minus ist plus." }, { wert: 5, text: "5 wurde weggenommen. Gesucht ist die Zahl, die vorher rechts stand." }],
+      sonst: "Fang bei der 18 an. Was musst du tun, damit − 5 rückgängig gemacht ist?", hilfen: ["Auf beiden Seiten wurden 5 weggenommen. Danach stand rechts 18.", "Leg die 5 wieder dazu: 18 + 5.", "18 + 5 = 23."] }); };
+  tintenheft(svg, { zeilen: [[null, null], ["3x", "?"], ["x", "6"]], tun: T, sag: EINS + " Gesucht ist die Zahl in der Mitte." });
+  aufgabe(z, { frage: "Schritt 1 von 3: Fang unten an und geh eine Zeile nach oben. Welche Zahl stand dort unter der Tinte?", einheit: "", wert: 18, tol: .04, offen: true, ok: "", dann: () => weiter("Richtig: 6 · 3 = 18. In der Mitte stand 3x = 18.", zweite),
+    fehler: [{ wert: 2, text: "Du hast noch einmal durch 3 geteilt. Nach oben geht es umgekehrt. Was ist das Gegenteil von : 3?" }, { wert: 9, text: "Du hast 6 + 3 gerechnet. Dort steht aber : 3. Das Gegenteil von geteilt ist mal." }, { wert: 3, text: "Durch 3 wurde geteilt. Gesucht ist die Zahl, die vorher rechts stand." }, { wert: 6, text: "6 steht schon in der untersten Zeile. Aus 3x wurde x. Rechts wurde auch durch 3 geteilt. Welche Zahl stand vorher da?" }, { wert: 23, text: "Das ist schon die Zahl ganz oben. Gesucht ist zuerst die Zahl in der Mitte." }],
+    sonst: "Beide Seiten wurden durch 3 geteilt, danach stand rechts 6. Welche Zahl stand vorher da?", hilfen: ["In der Mitte wurde durch 3 geteilt. Das Gegenteil ist mal 3.", "Rechts stand nach dem Teilen 6. Rechne 6 · 3.", "6 · 3 = 18."] }); }
+
 /* ---------- 5 Im Alltag ---------- */
 function karte(svg, zeilen, summe) {
   const h = 50 + zeilen.length * 58 + (summe ? 78 : 0); svg.setAttribute("viewBox", `0 0 720 ${h}`); svg.replaceChildren(); const add = e => svg.append(e);

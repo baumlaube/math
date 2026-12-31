@@ -246,6 +246,39 @@ folge($("a-teller-1"), [{ frage: "Wie viele Pfannkuchen bekommt jeder?", einheit
     s("Drei Haltestellen: Wo steigen die meisten Leute ein? Tipp ein Diagramm an, das gut passt.", [0, 1], "Säulen und Balken passen beide. Man vergleicht, was höher oder länger ist. Bei langen Namen sind Balken praktisch, denn dann passt der Name daneben.", ["", "", "Eine Linie verbindet Punkte, zum Beispiel Uhrzeiten nacheinander. Zwischen zwei Haltestellen gibt es aber nichts zu verbinden.", "Damit sieht man die Teile vom Ganzen. Welche Haltestelle vorne liegt, sieht man woanders leichter."], ["Du willst vergleichen: Was ist am größten?", "Bei Säulen siehst du die höchste, bei Balken den längsten. Tipp eines von beiden an."])],
     { zeig: i => { an = i === 3 ? an : []; mal(i < 3); } }); }
 
+/* Rechenfrage zum Diagramm: erst eine passende auswählen, dann selbst eine bauen, dann sie ausrechnen */
+{ const svg = $("b-rechenfrage"), D = [["Mo", 150, "Montag"], ["Di", 250, "Dienstag"], ["Mi", 300, "Mittwoch"], ["Do", 50, "Donnerstag"], ["Fr", 200, "Freitag"]], tag = i => D[i][2]; let an = [], mehr = null, tippen = null;
+  const bild = (t = -1) => { saeulen(svg, { titel: "Besucher im Freibad", yName: "Leute", bis: 340, linie: 50, daten: D.map(([n, w], i) => [n, w, an.includes(i) ? ORANGE : BLAU]), mehr: k => { const { add, X, b, u } = k;
+      if (tippen) D.forEach((_, i) => { add(kasten(X(i) - b / 2 - 9, 104, b + 18, u - 100, { fill: LILA, "fill-opacity": .07, stroke: LILA, "stroke-width": an.includes(i) ? 6 : 3, "stroke-dasharray": an.includes(i) ? "none" : "9 7", rx: 8 })); add(tippbar(kasten(X(i) - b / 2 - 9, 104, b + 18, u - 60, { fill: "#fff", "fill-opacity": 0 }), tag(i), () => tippen(i))); });
+      if (t >= 0) { an.forEach((i, j) => ablesen(k, i, D[i][1], weich(t, 300 + j * 900, 800))); if (t > 2100) wort(add, [400, 80], rechnung(), 34, "t-z"); } } });
+    svg.setAttribute("aria-label", "Säulendiagramm: Besucher im Freibad von Montag bis Freitag. Links stehen die Zahlen 0, 100, 200 und 300. Dazwischen liegt immer noch eine Linie. " + (t >= 0 ? `Abgelesen: ${an.map(i => `${tag(i)} ${D[i][1]}`).join(", ")}. ${rechnung()}` : "Die höchste Säule ist der Mittwoch, die niedrigste der Donnerstag.")); };
+  const zahlen = () => an.map(i => D[i][1]), rechnung = () => { const [a, b] = zahlen(); return `${a} ${mehr ? "−" : "+"} ${b} = ${mehr ? a - b : a + b}`; };
+  const frage = () => { const [a, b] = an.map(tag), p = "…"; return mehr === null ? "Wie viele Leute …?" : mehr ? `Wie viele Leute kamen am ${a || p} mehr als am ${b || p}?` : `Wie viele Leute kamen am ${a || p} und am ${b || p} zusammen?`; };
+  const S = [
+    { frage: "Eine von diesen Fragen kannst du mit dem Diagramm beantworten. Welche?", ok: "Nach Mittwoch und Montag kannst du fragen: Beide Tage und die Zahl der Leute stehen im Diagramm.", antworten: [
+      ["Wie viel Euro kostet der Eintritt?", false, "Preise stehen nicht im Diagramm. Schau auf die Achsen: Unten stehen Tage, links steht die Zahl der Leute."],
+      ["Warum kamen am Donnerstag so wenige Leute?", false, "Du siehst, dass es wenige waren. Den Grund zeigt das Diagramm nicht. Such eine Frage, die nur Tage und Zahlen braucht."],
+      ["Wie viele Leute kamen am Mittwoch mehr als am Montag?", true, "Beide Tage stehen unten, die Zahl der Leute liest du links ab. Mehr brauchst du nicht."],
+      ["Wie viele Kinder kamen am Freitag?", false, "Das Diagramm zählt alle Leute zusammen. Wie viele davon Kinder sind, steht nicht da. Such eine Frage nach allen Leuten."]] },
+    { frage: "Jetzt stellst du selbst eine Rechenfrage. Tipp im Bild zwei Tage an. Wähl dann, was du wissen willst.", ok: "Deine Frage passt. Alles, was du dafür brauchst, steht im Diagramm.",
+      mehr: `<div class="knoepfe" id="rf-art"><button type="button" aria-pressed="false">Wie viele zusammen?</button><button type="button" aria-pressed="false">Wie viele mehr?</button></div><p>Deine Frage: <strong id="rf-satz"></strong></p><div class="knoepfe"><button type="button" class="haupt">${symbol("check")}Diese Frage nehmen</button></div>`,
+      hilfen: ["Tipp im Bild auf zwei Säulen, zum Beispiel auf Di und Fr. Sie werden orange.", "Tipp dann auf „Wie viele zusammen?“ und danach auf „Diese Frage nehmen“."],
+      tun: (melde, fertig, box) => {
+        const art = [...box.querySelectorAll("#rf-art button")], neu = () => { if (mehr && an.length === 2) an.sort((a, b) => D[b][1] - D[a][1]); box.querySelector("#rf-satz").textContent = frage(); art.forEach((b, i) => { b.setAttribute("aria-pressed", mehr === null ? "false" : String(mehr === !!i)); b.style.borderColor = mehr === !!i ? "var(--akzent)" : ""; b.style.borderWidth = mehr === !!i ? "3px" : ""; }); bild(); const aus = box.querySelector(".antwort"); aus.className = "antwort"; aus.innerHTML = ""; };
+        tippen = i => { an = an.includes(i) ? an.filter(k => k !== i) : [...an.slice(-1), i]; neu(); svg.querySelectorAll("[role=button]")[i]?.focus({ preventScroll: true }); }; art.forEach((b, i) => { b.onclick = () => { mehr = !!i; neu(); }; }); neu();
+        box.querySelector(".haupt").onclick = () => {
+          if (an.length < 2) return melde(an.length ? `Du hast erst den ${tag(an[0])} gewählt. Tipp im Bild noch einen Tag an.` : "Tipp zuerst im Bild zwei Säulen an.");
+          if (mehr === null) return melde("Wähl noch aus: „Wie viele zusammen?“ oder „Wie viele mehr?“");
+          if (mehr && an.includes(0) && an.includes(2)) return melde("Diese Frage stand schon oben. Tipp im Bild einen anderen Tag an.");
+          const [a, b] = zahlen(), [A, B] = an.map(tag), w = mehr ? a - b : a + b; tippen = null;
+          Object.assign(S[2], { frage: "Rechne deine Frage aus: " + frage(), wert: w, ok: `Am ${A} waren es ${a} Leute, am ${B} ${b}. ${rechnung()}.`, hilfen: [`Lies beide Säulen ab. Von Linie zu Linie sind es 50 Leute.`, `Am ${A} waren es ${a} Leute, am ${B} waren es ${b}.`, `${rechnung()}.`],
+            sonst: `Lies beide Säulen ab. Von Linie zu Linie sind es 50 Leute. ${mehr ? "Zieh dann ab." : "Zähl dann zusammen."}`,
+            fehler: [{ wert: mehr ? a + b : Math.abs(a - b), text: mehr ? "Du hast zusammengezählt. „Wie viele mehr“ fragt nach dem Unterschied. Zieh ab." : "Du hast abgezogen. „Zusammen“ heißt: Zähl beide Tage zusammen." }, { wert: a, text: `So viele Leute kamen am ${A}. Was ist mit dem ${B}?` }, { wert: b, text: `So viele Leute kamen am ${B}. Was ist mit dem ${A}?` }, { wert: w / 50, text: "Du hast die Linien gezählt. Jede Linie steht für 50 Leute." }] });
+          art[0].parentNode.remove(); box.querySelector(".haupt").parentNode.remove(); fertig(); };
+      } },
+    { frage: "", einheit: "Leute", wert: 0, ok: "", sonst: "", hilfen: [] }];
+  folge($("a-rechenfrage"), S, { zeig: i => i < 3 ? bild() : spiel(svg, 2600, bild) }); }
+
 /* ---------- 3 Durchschnitt ---------- */
 { const svg = $("b-tuerme"), N = ["Ada", "Ben", "Cem", "Dana"], T = [2, 7, 3, 4]; let hand = null, busy = false, zu = false, ende = () => {}, sagen = () => {};
   const mal = (extra = [], fokus = -1) => { const k = tuerme(svg, { namen: N, hoch: T, zahlen: T.map((v, i) => v + (hand === i && !busy ? 0 : 0) + " €"), extra: hand !== null && !extra.length ? [[180 * (hand + .5), 24]] : extra, linieBei: zu ? 4 : null, mehr: ({ add, X, b }) => { if (!zu) N.forEach((n, i) => { const r = tippbar(add(kasten(X(i) - 82, 6, 164, 318, { fill: "#fff", "fill-opacity": 0, rx: 10, ...(hand === i ? { stroke: LILA, "stroke-width": 4 } : {}) })), `${n}: ${T[i]} Euro`, () => tipp(i)); if (i === fokus) r.focus({ preventScroll: true }); }); } }); return k; };

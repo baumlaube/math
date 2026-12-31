@@ -264,6 +264,37 @@ $("heft-2").innerHTML = heftSchritte([
   ["Now x is alone.", "x = 4"],
   ["Check, left side: put 4 in for x. 5 · 4 = 20, and 20 + 2 = 22.", "5 · 4 + 2 = 22"],
   ["Check, right side: 3 · 4 = 12, and 12 + 10 = 22. Both sides are equal. So x = 4 is right.", "3 · 4 + 10 = 22"]]);
+function tintenheft(svg, { zeilen, tun, zurueck = [], trocken = 0, sag }) {
+  const n = zeilen.length, Y = i => 62 + i * 104, H = Y(n - 1) + 58, add = e => (svg.append(e), e); svg.setAttribute("viewBox", `0 0 720 ${H}`); svg.replaceChildren(); svg.setAttribute("aria-label", sag);
+  const gl = (x, y, t, kl, anker) => { const e = add(schrift([x, y], t, kl, anker)); e.classList.add("gl"); return e; };
+  const klecks = (x, y, rx, ry, frage, deck = 1) => { const ps = Array.from({ length: 48 }, (_, i) => { const w = i * Math.PI / 24, k = 1 + .07 * Math.sin(5 * w + x) + .05 * Math.sin(9 * w + y); return [x + rx * k * Math.cos(w), y + ry * k * Math.sin(w)]; }); const g = add(el("g", { opacity: deck }));
+    g.append(el("polygon", { points: punkte(ps), fill: "#27457a" }), el("circle", { cx: x + rx + 20, cy: y + ry * .5, r: 7, fill: "#27457a" }), ...(rx > 60 ? [el("circle", { cx: x - rx - 16, cy: y - ry * .4, r: 5, fill: "#27457a" })] : [])); if (frage) { const e = schrift([x, y + 2], "?"); e.classList.add("gl"); e.style.cssText = "fill:#fff;stroke:none"; g.append(e); } };
+  add(el("rect", { x: 12, y: 6, width: 696, height: H - 12, rx: 8, fill: "var(--papier)", stroke: "var(--leise)", "stroke-width": 3 })); for (let i = 0; i < n; i++) add(linie([30, Y(i) + 34], [690, Y(i) + 34], { stroke: "var(--leise)", "stroke-width": 1.5, opacity: .5 }));
+  zeilen.forEach(([l, r], i) => {
+    const y = Y(i); if (tun[i]) gl(560, y, "| " + tun[i], "t-klein", "start");
+    if (l !== null && l !== "?") { gl(322, y, l, "t-z", "end"); gl(350, y, "="); if (r !== "?") gl(378, y, r, "t-gross", "start"); }
+    if (l === null || l === "?") klecks(370, y, 138, 36, l === "?"); else if (r === "?") klecks(428, y, 38, 34, true); else if (i === 0 && trocken < 1) klecks(370, y, 138, 36, false, 1 - trocken);
+    if (zurueck[i]) { const a = Y(i + 1) - 18, b = y + 18; add(el("path", { d: `M58 ${a}Q30 ${(a + b) / 2} 58 ${b}M58 ${b}l-19 7M58 ${b}l2 20`, fill: "none", stroke: "var(--klein)", "stroke-width": 5, "stroke-linecap": "round" })); gl(72, (a + b) / 2, zurueck[i], "t-klein", "start"); }
+  });
+}
+{ const svg = $("b-tinte"), z = $("a-tinte"), T = ["− 5", "÷ 3"], EINS = "A notebook with three lines. At the bottom it says x = 6. In the middle it says 3x = and then ink, followed by: divided by 3. The top line is under the ink, followed by: minus 5.";
+  const weiter = (ja, los) => { los(); z.insertAdjacentHTML("afterbegin", `<p class="gut">${ja}</p>`); z.querySelector("input,.auswahl button").focus({ preventScroll: true }); inSicht(z); };
+  const drei = (o = {}) => tintenheft(svg, { zeilen: [["?", ""], ["2x", "10"], ["x", "5"]], tun: ["− 3x", "÷ 2"], sag: "A notebook with three lines. At the bottom it says x = 5, above it 2x = 10 and divided by 2. The top line is under the ink, followed by: minus 3x. We are looking for the top equation.", ...o });
+  const dritte = () => { drei(); $("tinte-text").innerHTML = `This is a different notebook. Here you can still read the bottom two lines. Only the top equation is under the ink. After the line <b class="um" style="margin:0">|</b> you see what was done to both sides.`;
+    auswahl(z, { frage: "Step 3 of 3: 3x was taken away from both sides of the top equation. After that it said: 2x = 10. Which equation was at the very top?", antworten: [
+      ["5x = 10", false, "You added 3x on the left. It is missing on the right. Add 3x to both sides."],
+      ["2x = 3x + 10", false, "You added 3x on the right. It is missing on the left. Add 3x to both sides."],
+      ["5x = 3x + 10", true, "The opposite of − 3x is + 3x. Left: 2x + 3x = 5x. On the right, 3x joins the 10. Check with x = 5: The left side is 5 · 5 = 25, the right side is 3 · 5 + 10 = 25."],
+      ["5x = 13x", false, "The left side is right. On the right you can’t add 3x and 10 together: 3x is three boxes, 10 is blocks. Leave them separate."]],
+      dann: () => { $("tinte-merke").hidden = false; bewegung(svg, 2600, t => drei({ zeilen: [["5x", "3x + 10"], ["2x", "10"], ["x", "5"]], zurueck: [t > 500 ? "+ 3x" : "", "· 2"], trocken: weich(t, 1100, 1200), sag: "The ink is gone. The top says 5x = 3x + 10, below it 2x = 10, at the bottom x = 5." }), 28); } }); };
+  const zweite = () => { tintenheft(svg, { zeilen: [["3x + 5", "?"], ["3x", "18"], ["x", "6"]], tun: T, zurueck: ["", "· 3"], sag: "The middle now says 3x = 18. The top says 3x + 5 = and then ink, followed by: minus 5. We are looking for the number at the top right." });
+    aufgabe(z, { frage: "Step 2 of 3: The top left said 3x + 5. What number was at the top right?", einheit: "", wert: 23, tol: .04, offen: true, ok: "", dann: () => weiter("Correct: 18 + 5 = 23. The top line was 3x + 5 = 23. Check with x = 6: 3 · 6 + 5 = 23.", dritte),
+      fehler: [{ wert: 13, text: "You took away 5 again. Going up works the other way around. What is the opposite of − 5?" }, { wert: 18, text: "18 is one line further down. There the 5 is already gone. Undo that." }, { wert: 11, text: "You used the 6 from the bottom line. Go up just one line: Start with the 18." }, { wert: 90, text: "You multiplied by 5. But it says − 5. The opposite of minus is plus." }, { wert: 5, text: "5 was taken away. We are looking for the number that was on the right before that." }],
+      sonst: "Start with the 18. What do you have to do to undo − 5?", hilfen: ["5 was taken away from both sides. After that, the right side was 18.", "Put the 5 back: 18 + 5.", "18 + 5 = 23."] }); };
+  tintenheft(svg, { zeilen: [[null, null], ["3x", "?"], ["x", "6"]], tun: T, sag: EINS + " We are looking for the number in the middle." });
+  aufgabe(z, { frage: "Step 1 of 3: Start at the bottom and go up one line. What number was there under the ink?", einheit: "", wert: 18, tol: .04, offen: true, ok: "", dann: () => weiter("Correct: 6 · 3 = 18. The middle line was 3x = 18.", zweite),
+    fehler: [{ wert: 2, text: "You divided by 3 again. Going up works the other way around. What is the opposite of ÷ 3?" }, { wert: 9, text: "You worked out 6 + 3. But it says ÷ 3. The opposite of dividing is multiplying." }, { wert: 3, text: "It was divided by 3. We are looking for the number that was on the right before that." }, { wert: 6, text: "6 is already in the bottom line. 3x became x. The right side was divided by 3, too. What number was there before?" }, { wert: 23, text: "That is already the number at the very top. First we are looking for the number in the middle." }],
+    sonst: "Both sides were divided by 3, and then the right side was 6. What number was there before?", hilfen: ["The middle line was divided by 3. The opposite is times 3.", "After dividing, the right side was 6. Work out 6 · 3.", "6 · 3 = 18."] }); }
 function karte(svg, zeilen, summe) {
   const h = 50 + zeilen.length * 58 + (summe ? 78 : 0); svg.setAttribute("viewBox", `0 0 720 ${h}`); svg.replaceChildren(); const add = e => svg.append(e);
   add(el("rect", { x: 70, y: 12, width: 580, height: h - 24, rx: 8, fill: "var(--papier)", stroke: "var(--leise)", "stroke-width": 3 }));
