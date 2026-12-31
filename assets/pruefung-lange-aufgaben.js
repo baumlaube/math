@@ -3,13 +3,13 @@
    Aufgaben stehen in pruefung-lange-aufgaben-liste.js. aufgabe(), lies() und heftSchritte() kommen aus kurs.js, starten() wird hier nicht gebraucht.
    Gespeichert wird nichts. Zahlen und Stelle liegen in history.state, damit „Zurück“ (auch aus einer Lektion) wieder an dieselbe Stelle führt. */
 aufgabe.durchgang = "Schritt für Schritt:"; // in der Prüfungsübung sachlicher als in den Lektionen
-const ZWEIGE = { MS: ["Mittelschule", "10. Klasse, M‑Zug"], R2: ["Realschule, Gruppe II und III", "Alle Zweige außer dem Mathe‑Zweig"], R1: ["Realschule, Gruppe I", "Der Mathe‑Zweig"] };
+const ZWEIGE = { QA: ["Quali", "9. Klasse, Mittelschule", "quali"], MS: ["Mittelschule", "10. Klasse, M‑Zug", "mittelschule"], R2: ["Realschule, Gruppe II und III", "Alle Zweige außer dem Mathe‑Zweig", "realschule-2"], R1: ["Realschule, Gruppe I", "Der Mathe‑Zweig", "realschule-1"] };
 let auf = null, a = null, stand = null; // Aufgabe, gebaute Aufgabe mit Zahlen, { w: Zahlen, s: Seite, folge: Reihenfolge der Schritte, hilfe: Schritte mit Hilfe }
 const zeigeTeil = id => { ["wahl", "runde"].forEach(x => { $(x).hidden = x !== id; }); scrollTo(0, 0); const h = $(id).querySelector("h1"); h.tabIndex = -1; h.focus({ preventScroll: true }); };
 const gehe = (neu, ersetzen) => { stand = { ...stand, ...neu }; history[ersetzen ? "replaceState" : "pushState"](stand, "", "#" + auf.id); zeichne(); };
 const schrittId = () => stand.folge[stand.s - 2], erledigt = () => stand.folge.slice(0, Math.max(0, stand.s - 2)), letzteSeite = () => stand.folge.length + 2;
 
-$("liste").innerHTML = Object.entries(ZWEIGE).map(([z, [name, wer]]) => { const da = TEILB.LISTE.filter(t => t.zweig === z); return da.length ? `<h2>${name}</h2><p class="neben">${wer}</p><div class="zweige">${da.map(t => `<button type="button" data-id="${t.id}"><b>${t.k}</b>${t.thema}</button>`).join("")}</div>` : ""; }).join("");
+$("liste").innerHTML = Object.entries(ZWEIGE).map(([z, [name, wer, anker]]) => { const da = TEILB.LISTE.filter(t => t.zweig === z); return da.length ? `<h2 id="${anker}">${name}</h2><p class="neben">${wer}</p><div class="zweige">${da.map(t => `<button type="button" data-id="${t.id}"><b>${t.k}</b>${t.thema}</button>`).join("")}</div>` : ""; }).join("");
 
 const aufgabenText = () => a.text + `<ol class="fragen">${a.fragen.map(([b, f]) => `<li><b>${b})</b><span>${f}</span></li>`).join("")}</ol>` + (a.rundung ? `<p>${a.rundung}</p>` : "");
 const weiterBereit = t => { const w = $("weiter"); w.hidden = false; w.lastChild.textContent = t; };
@@ -72,11 +72,11 @@ function loesung() {
     + (wo.length ? `<h2>Das kannst du noch üben</h2><p>Hier hast du Hilfe geholt oder mehrmals probiert:</p><ul>${wo.map(l => `<li>${lektionLink(l).replace("Lektion dazu: ", "")}</li>`).join("")}</ul>` : "");
 }
 
-/* Adresse: ohne # die Auswahl, #schleimpilz usw. eine Aufgabe */
+/* Adresse: ohne # die Auswahl, #schleimpilz usw. eine Aufgabe, #quali usw. die Auswahl an dieser Überschrift */
 let zuletzt = "";
 function beginne(ersetzen) { let w; do w = auf.zahlen(); while (JSON.stringify(w) === zuletzt); zuletzt = JSON.stringify(w); a = auf.bau(w); stand = { w, s: 0, folge: a.schritte.map(x => x.id), hilfe: [] }; gehe({}, ersetzen); }
 function lesen() {
-  auf = TEILB.LISTE.find(t => t.id === location.hash.slice(1)); if (!auf) { $("pfad-hier").hidden = true; return zeigeTeil("wahl"); }
+  auf = TEILB.LISTE.find(t => t.id === location.hash.slice(1)); if (!auf) { $("pfad-hier").hidden = true; zeigeTeil("wahl"); const h = location.hash && document.getElementById(location.hash.slice(1)); if (h?.tagName === "H2") h.scrollIntoView(); return; }
   if (!history.state?.w) return beginne(true);
   stand = history.state; a = auf.bau(stand.w); zeichne();
 }

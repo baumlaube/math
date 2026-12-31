@@ -19,7 +19,7 @@ function stellen(b, bereit) { b.classList.toggle("bereit", bereit); b.innerHTML 
   if (!bereit && b.classList.contains("nur-film")) b.insertAdjacentHTML("afterbegin", "<span>Skip</span>"); }
 const inSicht = (() => {
   const alle = [...document.querySelectorAll(".seite .rahmen")], fest = r => r.classList.contains("klebt") && r.offsetHeight > 0 && getComputedStyle(r).position === "sticky", wollen = new Set(); let bald = false, gesehen = null;
-  const offeneFrage = () => [...seiten[jetzt].querySelectorAll(".aufgabe:not(.geloest) > p")].find(e => e.getClientRects().length && e.textContent.trim());
+  const offeneFrage = () => [...(seiten[jetzt] ?? document).querySelectorAll(".aufgabe:not(.geloest) > p")].find(e => e.getClientRects().length && e.textContent.trim());
   const mass = r => { const h = r.classList.contains("klebt") ? r.offsetHeight : 0; if (!h && r.classList.contains("klebt")) return;
     r.classList.toggle("zu-hoch", h > .55 * innerHeight || h > 0 && innerHeight - h < 280); if (!h && r.classList.contains("weicht")) r.classList.remove("weicht");
     r.parentElement.style.setProperty("--klebt", Math.max(0, ...alle.filter(x => x.parentElement === r.parentElement && fest(x)).map(x => x.offsetHeight + 14)) + "px"); };
