@@ -301,7 +301,7 @@ const FILMZIEL = {
 const FILMLANGSAM = ["plus-minus-1", "einmaleins-1", "geteilt-1"];
 const filmLesezeit = (satz, name) => satz ? 600 + satz.trim().split(/\s+/).length * (FILMLANGSAM.includes(name) ? 750 : 500) : 0;
 /* Filme mit ein paar Geräuschen (entwurf/3d/toene). Sie starten stumm, der Knopf unter dem Film schaltet den Ton ein. Nichts Wichtiges ist nur zu hören. */
-const MIT_TON = ["mehrmals-ziehen-1", "minuszahlen-1", "zinseszins-1", "plus-minus-1", "einmaleins-1", "geteilt-1", "grosse-zahlen-1", "kommazahlen-1", "gleichungen-1", "klammern-1", "quader-1", "zufall-zaehlen-1", "durchschnitt-1"];
+const MIT_TON = ["mehrmals-ziehen-1", "minuszahlen-1", "zinseszins-1", "plus-minus-1", "einmaleins-1", "geteilt-1", "grosse-zahlen-1", "kommazahlen-1", "gleichungen-1", "klammern-1", "quader-1", "zufall-zaehlen-1", "durchschnitt-1", "pythagoras-1", "dreisatz-1", "prozent-1", "primzahlen-1"];
 let filmTonAn = false;
 function filmTonKnopf(rahmen, v) {
   rahmen.querySelector(".ton")?.remove(); // nach „Noch mal“ gehört der Knopf zum neuen Film
