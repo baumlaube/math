@@ -82,7 +82,7 @@ function ganzeForm(s) {
    frei: Der Wert zählt, jede gleichwertige Schreibweise ist richtig, auch ausgeschrieben. Sonst muss vorn eine Zahl zwischen 1 und 10 stehen.
    fehler: [{ m, e, text }], m weglassen heißt: vorn stimmt es. gefuehrt: erst nur das vordere Feld zeigen. */
 let fig = {};
-function kurzform(ziel, { frage, frage2, einheit = "", m, e, ok, fehler = [], vorn, sonst, hilfen = [], dann, offen: ueb = false, frei = false, gefuehrt = false }) {
+function kurzform(ziel, { frage, frage2, einheit = "", m, e, ok, fehler = [], vorn, sonst, hilfen = [], zwischen, dann, offen: ueb = false, frei = false, gefuehrt = false }) {
   const wert = m * 10 ** e; let versuche = 0, stufe = 0, zu = false, steht = null; ziel.hidden = false; if (ueb) fig = { l: m };
   const bauen = () => {
     ziel.innerHTML = `<div id="${ziel.id}-hoch"><div class="aufgabe kurzform"><p>${H(steht !== null && frage2 || frage)}</p><form class="eingabe"><span class="feld">${steht !== null ? `<span>${ZB(steht)}</span>` : `<input type="text" inputmode="text" autocomplete="off" class="vorn" aria-label="Zahl vor dem Malzeichen">`}<span class="mal10">· 10</span><input type="text" inputmode="text" autocomplete="off" class="hoch" aria-label="Hochzahl"></span><span>${einheit}</span>
@@ -100,6 +100,7 @@ function kurzform(ziel, { frage, frage2, einheit = "", m, e, ok, fehler = [], vo
       const ganz = f1 && ganzeForm(f1.value), M = steht ?? (ganz ? ganz[0] : lies(glatt(f1.value))), roh = f2.value.trim().replace(/^(10)?\s*\^\s*/, "").replace(/^\((.*)\)$/, "$1"), E = ganz ? ganz[1] : roh === "" ? null : lies(roh);
       if (isNaN(M)) return hinweis("Tipp vorn eine Zahl ein, zum Beispiel 2,5.");
       if (E !== null && !Number.isInteger(E)) return hinweis("Die Hochzahl ist eine ganze Zahl, zum Beispiel 3 oder −2.");
+      if (zwischen && steht === null && gleich(M, zwischen.m) && (E === null || gleich(M * 10 ** E, wert))) return hinweis(zwischen.text);
       if (E === null) {
         if (gleich(M, m)) { steht = m; if (ueb) fig = { l: e }; bauen(); const a = ziel.querySelector(".antwort"); a.className = "antwort ok"; a.innerHTML = `<p><strong>${ZB(m)} stimmt.</strong> Jetzt fehlt noch die Hochzahl.</p>`; ziel.querySelector(".hoch").focus({ preventScroll: true }); return; }
         if (gleich(M, wert)) return frei ? richtig() : hinweis("Das ist die ausgeschriebene Zahl. Schreib sie kurz: vorn eine Zahl zwischen 1 und 10, dann die Hochzahl.");
@@ -352,6 +353,28 @@ rechne($("a-zehner"), { frage: "40 · 10^5 = 4 · 10^{?}<br>Welche Hochzahl steh
 
 { const add = leeren($("h2"), 130); $("h2").setAttribute("aria-label", "2 mal 10 hoch 9, geteilt durch 5 mal 10 hoch 3, gleich Fragezeichen mal 10 hoch Fragezeichen"); add(term([360, 72], "(2 · 10^9) : (5 · 10^3) = ?", { g: 52 })); }
 $("heft-2").innerHTML = heftSchritte([["Teile die Zahlen vorn.", "2 : 5 = 0,4"], ["Teile die Zehnerpotenzen. Oben steht die 10 neunmal, unten dreimal. Drei davon kürzen sich weg. Darum ziehst du die Hochzahlen ab, 9 − 3 = 6.", "10^9 : 10^3 = 10^6"], ["Setz beides zusammen.", "0,4 · 10^6"], ["Vorn soll eine Zahl zwischen 1 und 10 stehen. 0,4 ist zu klein. Mach vorn 10‑mal so viel und die Hochzahl um 1 kleiner.", "= 4 · 10^5"]].map(z => z.map(H)));
+
+/* Zwei Städte als Balken. st: so viele Schritte sind gelöst. Ein Kästchen sind 10^5 Einwohner. */
+function staedte(st, t = 1e6) {
+  const add = leeren($("r3"), 316, st ? oben(t) : 14), x = 38, b = 28, h = 54, u = weich(t, 300, 1300), balken = (n, x0, y, f, deck, teile) => { add(el("rect", { x: x0, y, width: n * b, height: h, fill: f, "fill-opacity": deck, stroke: f, "stroke-width": 4 })); for (let i = 1; i < teile * n; i++) add(linie([x0 + i * b, y], [x0 + i * b, y + h], { stroke: f, "stroke-width": 2 })); };
+  const an = st < 2 ? 0 : st === 2 ? u : 1, ab = st === 3 ? u : 0, kx = x + 20 * b * an - 3 * b * ab, ky = 146 + (44 - 146) * an;
+  add(term([x, 20], `große Stadt: ${st ? "20 · 10^5" : "2 · 10^6"}`, { g: 36, anker: "start" })); balken(20, x, 44, HOCH, .2, st ? st === 1 ? Math.min(1, Math.max(0, t / 1200)) : 1 : 0); balken(3, kx, ky, GRUND, ab ? .75 : .4, st ? 1 : 0);
+  if (st < 2) add(term([x + 3 * b + 20, 176], "kleine Stadt: 3 · 10^5", { g: 36, anker: "start" })); else if (an === 1) add(gr(schrift([Math.min(kx + 1.5 * b, 560), 126], ab ? "kleine Stadt weg" : "kleine Stadt dazu", ""), 32));
+  if (!st) return void add(term([360, 256], "2 · 10^6 = ? · 10^5", { g: 48 })); const fertig = t > 1700;
+  add(term([x, 236], `zusammen: ${st > 2 || st === 2 && fertig ? "23 · 10^5 = 2,3 · 10^6" : "?"}`, { g: 40, anker: "start" })); if (st > 2 || st === 2 && fertig) add(term([x, 290], `Unterschied: ${st > 2 && fertig ? "17 · 10^5 = 1,7 · 10^6" : "?"}`, { g: 40, anker: "start" }));
+}
+offen("r3", "Zwei Balken. Große Stadt: 2 mal 10 hoch 6 Einwohner. Kleine Stadt: 3 mal 10 hoch 5 Einwohner. Gesucht ist, wie viel mal 10 hoch 5 die große Stadt hat.", () => staedte(0));
+const stadtBild = (st, sag) => laeuft("r3", 2000, t => staedte(st, t), sag, 92);
+rechne($("a-plus1"), { frage: "Schritt 1 von 3: 2 · 10^6 = ? · 10^5<br>Welche Zahl steht statt „?“", einheit: "", offen: true, wert: 20, dann: () => { $("a-plus2").hidden = false; stadtBild(1, "Der Balken der großen Stadt hat 20 Kästchen, jedes steht für 10 hoch 5 Einwohner. Die kleine Stadt hat 3 Kästchen.")(); },
+  ok: "10^6 ist 10‑mal so viel wie 10^5. Darum steht vorn 10‑mal so viel: 20.", fehler: [HF(2, "10^5 ist 10‑mal kleiner als 10^6. Zum Ausgleich muss die Zahl vorn größer werden."), HF(.2, "Falsche Richtung: 10^5 ist kleiner als 10^6. Also muss die Zahl vorn größer werden."), HF(200, "Ein Schritt zu viel. Von 10^6 zu 10^5 ist es nur einmal geteilt durch 10."), HF(12, "Du hast 10 dazugezählt. Nimm die 2 mal 10.")],
+  sonst: "Wie oft passt 10^5 in 10^6? So viel Mal größer wird die Zahl vorn.", hilfen: ["10^6 = 10 · 10^5.", "Also ist 2 · 10^6 = 2 · 10 · 10^5.", "2 · 10 = 20."] });
+kurzform($("a-plus2"), { frage: "Schritt 2 von 3: Wie viele Einwohner haben beide Städte zusammen? Schreib vorn eine Zahl zwischen 1 und 10.", einheit: "", offen: true, m: 2.3, e: 6, zwischen: { m: 23, text: "23 · 10^5 stimmt. Vorn soll aber eine Zahl zwischen 1 und 10 stehen. Teile 23 durch 10 und mach die Hochzahl um 1 größer." }, dann: () => { $("a-plus3").hidden = false; stadtBild(2, "Beide Balken hängen aneinander: 23 Kästchen. Das sind 2,3 mal 10 hoch 6 Einwohner. Gesucht ist noch der Unterschied.")(); },
+  ok: "20 · 10^5 + 3 · 10^5 = 23 · 10^5. Umgeschrieben: 2,3 · 10^6.", fehler: [{ m: 5, text: "Du hast 2 + 3 gerechnet. Die Zehnerpotenzen sind aber verschieden. Nimm 20 · 10^5 und 3 · 10^5." }, { e: 11, text: "Du hast die Hochzahlen zusammengezählt. Das machst du nur beim Malnehmen." }, { e: 5, text: "Es sind 23 · 10^5. Wird vorn aus 23 eine 2,3, dann wird die Hochzahl um 1 größer." }, { e: 4, text: "Falsche Richtung: Vorn wird die Zahl kleiner, also muss die Hochzahl größer werden." }, { m: 23, e: 10, text: "Vorn stimmt 23. Die Hochzahlen zählst du bei Plus nicht zusammen, 10^5 bleibt." }, { m: 23, e: 6, text: "Es sind 23 Stück von 10^5, nicht von 10^6." }],
+  vorn: "Zähl die Kästchen zusammen: 20 · 10^5 + 3 · 10^5.", sonst: "Rechne zuerst 20 · 10^5 + 3 · 10^5. Schreib das Ergebnis dann um.", hilfen: ["Beide Zahlen haben jetzt 10^5. Rechne nur vorn: 20 + 3 = 23.", "Das sind 23 · 10^5.", "23 = 2,3 · 10. Also 2,3 · 10^6."] });
+kurzform($("a-plus3"), { frage: "Schritt 3 von 3: Wie viele Einwohner hat die große Stadt mehr als die kleine? Schreib vorn eine Zahl zwischen 1 und 10.", einheit: "", m: 1.7, e: 6, zwischen: { m: 17, text: "17 · 10^5 stimmt. Vorn soll aber eine Zahl zwischen 1 und 10 stehen. Teile 17 durch 10 und mach die Hochzahl um 1 größer." }, dann: () => { $("plus-merke").hidden = false; stadtBild(3, "Vom Balken der großen Stadt sind 3 Kästchen weggenommen. 17 Kästchen bleiben, das sind 1,7 mal 10 hoch 6 Einwohner.")(); },
+  ok: "20 · 10^5 − 3 · 10^5 = 17 · 10^5. Umgeschrieben: 1,7 · 10^6.", fehler: [{ m: 2.3, text: "Du hast zusammengezählt. Gefragt ist der Unterschied, also zieh ab." }, { m: 1, text: "Du hast 3 − 2 gerechnet. Die Zehnerpotenzen sind aber verschieden. Nimm 20 · 10^5 und 3 · 10^5." }, { e: 1, text: "Du hast die Hochzahlen abgezogen. Das machst du nur beim Teilen." }, { e: 5, text: "Es sind 17 · 10^5. Wird vorn aus 17 eine 1,7, dann wird die Hochzahl um 1 größer." }],
+  vorn: "Zieh die Kästchen ab: 20 · 10^5 − 3 · 10^5.", sonst: "Rechne zuerst 20 · 10^5 − 3 · 10^5. Schreib das Ergebnis dann um.", hilfen: ["Rechne nur vorn: 20 − 3 = 17.", "Das sind 17 · 10^5.", "17 = 1,7 · 10. Also 1,7 · 10^6."] });
+$("a-plus2").hidden = $("a-plus3").hidden = true;
 
 /* ---------- 6 Im Alltag ---------- */
 function fotos(t) {

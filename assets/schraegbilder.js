@@ -291,6 +291,23 @@ function falten(t) {
 fragen("a-n1", [{ frage: "Aus welchem Netz wird ein geschlossener Würfel?", dann: () => bewegung($("n1"), 4000, falten), antworten: [
   ["Netz 1", false, "In der Mitte stoßen vier Quadrate an einem Punkt zusammen. So kannst du sie nicht hochklappen, ohne zu schneiden."], ["Netz 2", true, "Die Reihe aus vier Quadraten läuft einmal rund um den Würfel. Von den beiden übrigen wird eins der Deckel und eins der Boden."], ["Netz 3", false, "Die Reihe läuft einmal rundherum. Die beiden übrigen Quadrate sind aber auf derselben Seite. Sie liegen dann übereinander, und unten ist ein Loch."]] }]);
 
+/* Würfelbau: BAU[z][x] = so viele Würfel übereinander, z von vorn nach hinten. u: 0 = Schrägbild, 1 = genau von rechts. ANSICHT: Höhen von links nach rechts */
+const BAU = [[1, 1], [1, 2], [3, 2]], ANSICHT = [[3, 2], [3, 2, 1], [1, 2, 3]];
+function wuerfelbau(t) {
+  const B = bild($("n2"), 500), u = weich(t, 500, 2200), c = Math.cos(u * Math.PI / 2), s = Math.sin(u * Math.PI / 2), m = 66, P = ([x, y, z]) => [190 + 20 * u + (x * c + z * (.36 * c + s)) * m, 306 - (y + z * .36 * c) * m];
+  const flaeche = (ps, f, d) => { for (const a of [{ fill: "var(--papier)" }, { fill: f, "fill-opacity": d }]) B.add(el("polygon", { points: punkte(ps.map(P)), stroke: TINTE, "stroke-width": 4, "stroke-linejoin": "round", ...a })); };
+  for (let z = 2; z >= 0; z--) for (let x = 0; x < 2; x++) for (let y = 0; y < BAU[z][x]; y++) {
+    if (c > .02) { flaeche([[x, y, z], [x + 1, y, z], [x + 1, y + 1, z], [x, y + 1, z]], BREIT, .12); flaeche([[x, y + 1, z], [x + 1, y + 1, z], [x + 1, y + 1, z + 1], [x, y + 1, z + 1]], TINTE, .03); }
+    flaeche([[x + 1, y, z], [x + 1, y, z + 1], [x + 1, y + 1, z + 1], [x + 1, y + 1, z]], TIEF, .3);
+  }
+  if (!u) { B.strich([510, 200], [420, 200], TIEF, 6); B.strich([420, 200], [440, 186], TIEF, 6); B.strich([420, 200], [440, 214], TIEF, 6); B.text([524, 200], "von rechts", "t-z", "start"); B.text([256, 334], "vorn"); }
+  else if (u === 1) { B.text([210 + .5 * m, 334], "vorn"); B.text([210 + 2.5 * m, 334], "hinten"); B.text([450, 200], "von rechts", "t-z", "start"); }
+  ANSICHT.forEach((h, i) => { const e = 34, x0 = [70, 296, 540][i], da = u === 1; h.forEach((n, k) => { for (let y = 0; y < n; y++) B.add(el("rect", { x: x0 + k * e, y: 422 - (y + 1) * e + 34, width: e, height: e, fill: da && i === 2 ? GRUEN : TINTE, "fill-opacity": da && i === 2 ? .3 : .08, stroke: da && i === 2 ? GRUEN : TINTE, "stroke-width": da && i === 2 ? 5 : 3, opacity: da && i < 2 ? .35 : 1 })); }); B.text([x0 + h.length * e / 2, 482], `Bild ${i + 1}`); });
+}
+wuerfelbau(-1);
+fragen("a-n2", [{ frage: "Welches Bild zeigt die Ansicht von rechts?", dann: () => bewegung($("n2"), 2900, wuerfelbau), antworten: [
+  ["Bild 1", false, "Bild 1 ist die Ansicht von vorn: links 3 hoch, rechts 2 hoch. Geh in Gedanken um die Ecke und schau von rechts."], ["Bild 2", false, "Bild 2 ist die Ansicht von links. Von rechts gesehen ist das Vordere auf deiner linken Seite. Wie hoch ist der Bau dort?"], ["Bild 3", true, "Von rechts gesehen ist vorn auf deiner linken Seite. Dort ist der Bau 1 hoch, in der Mitte 2 und hinten 3. Der höchste Turm steht weiter weg. Er ragt aber über die anderen hinaus."]] }]);
+
 {
   const V = [[1, 1], [7, 1], [4, 6]], H = V.map(([c, r]) => [c + 2, r + 2]), N = "DEF", Z = (n, wo, linien, o) => ({ von: V[n], ziel: H[n], linien, frage: `Die Kante beginnt am lila Punkt ${wo}. Tipp an, wo sie hinten endet.`, fehler: (dc, dr) => nachHinten(4, dc, dr), hilfen: hintenHilfe(4), ...o });
   punkteSetzen("a-p1", $("p1"), { sp: 11, ze: 9, wort: "Kante", grund: (B, G) => B.add(el("polygon", { points: punkte(V.map(p => G(...p))), fill: HOCH, "fill-opacity": .18, stroke: TINTE, "stroke-width": 5, "stroke-linejoin": "round" })),

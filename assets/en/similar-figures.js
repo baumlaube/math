@@ -298,6 +298,26 @@ aufgabe($("a-f2"), { frage: "How many tubes do you need for the new sign?", einh
   ok: "The old sign fits 2 times side by side and 2 times on top of each other, so 4 times in all. 3 · 4 = 12.",
   fehler: [{ wert: 6, text: "You multiplied by 2. That works for lengths. But the paint depends on the area. How many times does the old sign fit into the new one?" }, { wert: 4, text: "The old sign fits in 4 times. For each of those you need 3 tubes." }, { wert: 5, text: "You added 2. How many times does the old sign fit into the new one?" }, { wert: 36, text: "Only the scale factor gets squared: 2 · 2. You count the 3 tubes only once." }],
   sonst: "How many times does the old sign fit into the new one?", hilfen: ["This is how the old signs fit into the new one:" + VIER + "2 side by side and 2 on top of each other.", "2 · 2 = 4. The area is 4 times as big.", "3 tubes for each one: 3 · 4 = 12."] });
+function futter(n = 0, L = "? liters") {
+  const add = leeren($("f4"), 404), m = 62, y0 = 334, kiste = (x0, a, b, c, l, f, deck = 1) => {
+    const P = (x, y, z) => [x0 + (a + x * l + (c + z * l) * .36) * m, y0 - (b + y * l + (c + z * l) * .36) * m], F = (ps, i) => add(el("polygon", { points: punkte(ps.map(p => P(...p))), fill: f ? f[i] : "none", "fill-opacity": deck, stroke: f && deck === 1 ? "#24221f" : NEU, "stroke-width": f && deck === 1 ? 3 : 5, "stroke-linejoin": "round" }));
+    if (deck < 1) for (const e of [[0, 0, 0], [1, 0, 1], [0, 1, 1]]) add(linie(P(0, 0, 1), P(...e), { stroke: NEU, "stroke-width": 3, "stroke-dasharray": "9 8" }));
+    F([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], 0); F([[0, 1, 0], [1, 1, 0], [1, 1, 1], [0, 1, 1]], 1); F([[1, 0, 0], [1, 0, 1], [1, 1, 1], [1, 1, 0]], 2); };
+  const HOLZ = ["#e8a262", "#f6d3b0", "#c97a38"]; kiste(56, 0, 0, 0, 1, HOLZ); add(schrift([100, y0 + 36], "2 liters", "t-klein")); pfeilchen(add, 190, 330, 240, "Lengths", "times 3");
+  if (n < 27) kiste(390, 0, 0, 0, 3, [NEU, NEU, NEU], .08); let i = 0; for (let b = 0; b < 3; b++) for (let c = 2; c >= 0; c--) for (let a = 0; a < 3; a++) if (i++ < n) kiste(390, a, b, c, 1, HOLZ);
+  if (n) kiste(390, 0, 0, 0, 3, null); add(schrift([486, y0 + 36], L, /\?/.test(L) ? "t-z" : "t-gross")); if (n) add(schrift([190, 142], n === 1 ? "1 small box" : `${n} small boxes`, "t-klein"));
+}
+futter();
+aufgabe($("a-f4"), { frage: "Step 1 of 2: How many small boxes together are as big as the big one?", einheit: "boxes", wert: 27, offen: true, dann: () => { bewegung($("f4"), 4300, t => futter(Math.min(27, Math.max(0, Math.floor((t - 200) / 140))))); weiterFutter(); },
+  ok: "3 side by side, 3 from front to back and 3 on top of each other: 3 · 3 · 3 = 27.",
+  fehler: [{ wert: 3, text: "3 small boxes are only one row. There are more behind them and on top of them." }, { wert: 9, text: "9 small boxes are only one layer. How many layers are there on top of each other?" }, { wert: 6, text: "You worked out 3 + 3. One layer has 3 rows of 3 boxes. Then there are the layers on top." }, { wert: 18, text: "That is only 2 layers. But the big box is 3 layers tall." }, { wert: 54, text: "54 is already the number of liters. This step asks for the number of small boxes first." }],
+  sonst: "How many small boxes are in the bottom layer? And how many layers are there?", hilfen: ["There are 3 small boxes in one row.", "3 rows, one behind the other, make one layer: 3 · 3 = 9.", "3 layers on top of each other: 9 · 3 = 27."] });
+function weiterFutter() {
+  aufgabe($("a-f5"), { frage: "Step 2 of 2: Each small box holds 2 liters. How many liters does the big one hold?", einheit: "liters", wert: 54, dann: () => { futter(27, "54 liters"); $("volumen-merke").hidden = false; },
+    ok: "27 · 2 = 54. The lengths are only 3 times as long. But the box holds 27 times as much, because it grows in three directions.",
+    fehler: [{ wert: 6, text: "You multiplied by 3. That works for lengths. But 27 small boxes fit in the big one." }, { wert: 18, text: "You multiplied by 9. That is only one layer. There are 27 small boxes." }, { wert: 27, text: "27 is the number of small boxes. Each one holds 2 liters." }, { wert: 29, text: "You added 2. Each of the 27 boxes holds 2 liters, so multiply by 2." }, { wert: 216, text: "Only the scale factor is used three times: 3 · 3 · 3. You multiply by the 2 liters just once." }],
+    sonst: "Each of the 27 small boxes holds 2 liters.", hilfen: ["27 small boxes with 2 liters each.", "27 · 2 = 54."] });
+}
 zimmerplan($("m1"), "?");
 aufgabe($("a-m1"), { frage: "On the plan, the bottom wall is 7 cm long. How many centimeters long is it in real life?", einheit: "cm", wert: 350, dann: () => zimmerplan($("m1"), "350 cm"),
   ok: "7 · 50 = 350. That is 3.5 m. So the real room is the plan enlarged with k = 50.",

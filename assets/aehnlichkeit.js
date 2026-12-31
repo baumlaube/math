@@ -335,6 +335,28 @@ aufgabe($("a-f2"), { frage: "Wie viele Tuben brauchst du für das neue Schild?",
   fehler: [{ wert: 6, text: "Du hast mal 2 genommen. Das gilt für die Längen. Die Farbe hängt aber von der Fläche ab. Wie oft passt das alte Schild in das neue?" }, { wert: 4, text: "4‑mal passt das alte Schild hinein. Für jedes davon brauchst du 3 Tuben." }, { wert: 5, text: "Du hast 2 dazugezählt. Wie oft passt das alte Schild in das neue?" }, { wert: 36, text: "Quadriert wird nur der Streckfaktor: 2 · 2. Die 3 Tuben nimmst du nur einmal." }],
   sonst: "Wie oft passt das alte Schild in das neue?", hilfen: ["So liegen die alten Schilder im neuen:" + VIER + "2 nebeneinander und 2 übereinander.", "2 · 2 = 4. Die Fläche ist 4‑mal so groß.", "Für jedes Stück 3 Tuben: 3 · 4 = 12."] });
 
+/* Kleine Kiste und große Kiste, alle Längen mal 3. n: so viele kleine Kisten liegen schon in der großen. */
+function futter(n = 0, L = "? Liter") {
+  const add = leeren($("f4"), 404), m = 62, y0 = 334, kiste = (x0, a, b, c, l, f, deck = 1) => { // a, b, c: Lage nach rechts, oben, hinten in kleinen Kisten, l: Kantenlänge
+    const P = (x, y, z) => [x0 + (a + x * l + (c + z * l) * .36) * m, y0 - (b + y * l + (c + z * l) * .36) * m], F = (ps, i) => add(el("polygon", { points: punkte(ps.map(p => P(...p))), fill: f ? f[i] : "none", "fill-opacity": deck, stroke: f && deck === 1 ? "#24221f" : NEU, "stroke-width": f && deck === 1 ? 3 : 5, "stroke-linejoin": "round" }));
+    if (deck < 1) for (const e of [[0, 0, 0], [1, 0, 1], [0, 1, 1]]) add(linie(P(0, 0, 1), P(...e), { stroke: NEU, "stroke-width": 3, "stroke-dasharray": "9 8" }));
+    F([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], 0); F([[0, 1, 0], [1, 1, 0], [1, 1, 1], [0, 1, 1]], 1); F([[1, 0, 0], [1, 0, 1], [1, 1, 1], [1, 1, 0]], 2); };
+  const HOLZ = ["#e8a262", "#f6d3b0", "#c97a38"]; kiste(56, 0, 0, 0, 1, HOLZ); add(schrift([100, y0 + 36], "2 Liter", "t-klein")); pfeilchen(add, 190, 330, 240, "Längen", "mal 3");
+  if (n < 27) kiste(390, 0, 0, 0, 3, [NEU, NEU, NEU], .08); let i = 0; for (let b = 0; b < 3; b++) for (let c = 2; c >= 0; c--) for (let a = 0; a < 3; a++) if (i++ < n) kiste(390, a, b, c, 1, HOLZ);
+  if (n) kiste(390, 0, 0, 0, 3, null); add(schrift([486, y0 + 36], L, /\?/.test(L) ? "t-z" : "t-gross")); if (n) add(schrift([190, 142], n === 1 ? "1 kleine Kiste" : `${n} kleine Kisten`, "t-klein"));
+}
+futter();
+aufgabe($("a-f4"), { frage: "Schritt 1 von 2: Wie viele kleine Kisten sind zusammen so groß wie die große?", einheit: "Kisten", wert: 27, offen: true, dann: () => { bewegung($("f4"), 4300, t => futter(Math.min(27, Math.max(0, Math.floor((t - 200) / 140))))); weiterFutter(); },
+  ok: "3 nebeneinander, 3 hintereinander und 3 übereinander: 3 · 3 · 3 = 27.",
+  fehler: [{ wert: 3, text: "3 kleine Kisten sind erst eine Reihe. Es stehen auch welche dahinter und darüber." }, { wert: 9, text: "9 kleine Kisten sind erst eine Schicht. Wie viele Schichten liegen übereinander?" }, { wert: 6, text: "Du hast 3 + 3 gerechnet. In einer Schicht sind es 3 Reihen mit je 3 Kisten. Dann kommen noch die Schichten darüber." }, { wert: 18, text: "Das sind erst 2 Schichten. Die große Kiste ist aber 3 Schichten hoch." }, { wert: 54, text: "54 sind schon die Liter. Gefragt ist hier zuerst die Zahl der kleinen Kisten." }],
+  sonst: "Wie viele kleine Kisten stehen in der untersten Schicht? Und wie viele Schichten sind es?", hilfen: ["In einer Reihe stehen 3 kleine Kisten.", "3 Reihen hintereinander sind eine Schicht: 3 · 3 = 9.", "3 Schichten übereinander: 9 · 3 = 27."] });
+function weiterFutter() {
+  aufgabe($("a-f5"), { frage: "Schritt 2 von 2: In jede kleine Kiste passen 2 Liter. Wie viele Liter passen in die große?", einheit: "Liter", wert: 54, dann: () => { futter(27, "54 Liter"); $("volumen-merke").hidden = false; },
+    ok: "27 · 2 = 54. Die Längen sind nur 3‑mal so lang. Es passt aber 27‑mal so viel hinein, denn die Kiste wächst in drei Richtungen.",
+    fehler: [{ wert: 6, text: "Du hast mal 3 genommen. Das gilt für die Längen. In die große Kiste passen aber 27 kleine." }, { wert: 18, text: "Du hast mal 9 genommen. Das ist erst eine Schicht. Es sind 27 kleine Kisten." }, { wert: 27, text: "27 ist die Zahl der kleinen Kisten. In jede passen 2 Liter." }, { wert: 29, text: "Du hast 2 dazugezählt. In jede der 27 Kisten passen 2 Liter, also mal 2." }, { wert: 216, text: "Nur den Streckfaktor nimmst du dreimal: 3 · 3 · 3. Die 2 Liter nimmst du nur einmal." }],
+    sonst: "In jede der 27 kleinen Kisten passen 2 Liter.", hilfen: ["27 kleine Kisten mit je 2 Litern.", "27 · 2 = 54."] });
+}
+
 /* ---------- 6 Maßstab ---------- */
 zimmerplan($("m1"), "?");
 aufgabe($("a-m1"), { frage: "Im Plan ist die untere Wand 7 cm lang. Wie viele Zentimeter ist sie in echt lang?", einheit: "cm", wert: 350, dann: () => zimmerplan($("m1"), "350 cm"),
