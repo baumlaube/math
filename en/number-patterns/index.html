@@ -40,11 +40,17 @@
 
 <main>
 <section data-titel="Street" hidden>
-<article class="seite" id="strasse-1" data-aufgabe>
+<article class="seite film film3d-seite" id="strasse-1" data-aufgabe>
 <h1>Number patterns: What number is the house with no sign?</h1>
-<div class="rahmen"><svg id="b-strasse-1" role="img"></svg></div>
-<p>Professor Thumb is helping deliver the mail today. One house has lost its sign. From house to house, the number goes up by the same amount.</p>
-<div id="a-strasse-1"></div>
+<div class="rahmen wechsel"><div class="bild nur-film hell" id="film-bild"></div>
+<svg id="b-strasse-1" class="nur-stab" role="img"></svg>
+<div class="zwischen" id="zwischen" role="group" aria-label="What next?" hidden><p>“19 comes after 18” was wrong here.<strong>What number is the house with no sign?</strong></p>
+<div class="wahl"><button type="button" id="film-nochmal" data-symbol="arrow-clockwise">Replay</button><button type="button" id="film-weiter" data-symbol="arrow-right">Continue</button></div></div>
+<div class="ecke"><button type="button" class="rund" id="film-noch" data-symbol="arrow-clockwise" aria-label="Watch again" title="Watch again"></button><button type="button" class="rund" id="prof-aus" data-symbol="x" aria-label="Hide the professor" title="Hide the professor"></button></div></div>
+<p class="blase links nur-film" id="film-blase" role="status" hidden></p>
+<p class="kern nur-film">19 does not fit. From house to house, the number goes up by the same amount.</p>
+<p class="nur-stab" id="film-auftrag" tabindex="-1">Professor Thumb is helping deliver the mail today. One house has no number sign. He put up a 19, but that was wrong. From house to house, the number always goes up by the same amount.</p>
+<div class="nur-stab" id="a-strasse-1"></div>
 </article>
 </section>
 
@@ -234,9 +240,9 @@
 <footer class="fuss"><p>Made by the AI Claude (Anthropic) · License <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></p><p>Found a mistake or have an idea? <a href="https://github.com/baumlaube/math">This course on GitHub</a></p><p><a href="../">All lessons</a> · <a href="../../zahlenfolgen/" hreflang="de" lang="de">Deutsch</a> · <a href="../../impressum.html" hreflang="de">Legal notice (German)</a> · <a href="../../datenschutz.html" hreflang="de">Privacy (German)</a></p></footer>
 <script src="../../assets/en/kurs.js?v=696d0b2059"></script>
 <script src="../../assets/en/figuren.js?v=020727cdd7"></script>
-<script src="../../assets/en/professor.js?v=f8ac2e4963"></script>
+<script src="../../assets/en/professor.js?v=20cb320c98"></script>
 <script src="../../assets/bewegung.js?v=8cb899ac3a"></script>
-<script src="../../assets/en/number-patterns.js?v=ad20afcd59"></script>
+<script src="../../assets/en/number-patterns.js?v=2ae2b24053"></script>
 <script src="../../assets/en/arbeitsblatt.js?v=a80a8de19b"></script>
 </body>
 </html>

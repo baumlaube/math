@@ -103,6 +103,9 @@ function strasse(svg, { t = -1, haltung = ["steht", { arm: [40, 78], gesicht: "p
     fehler: [{ wert: 19, text: "19 kommt beim Zählen gleich nach 18. Schau aber, wie es von 14 zu 16 weitergeht. Dort fehlt die 15." }, { wert: 21, text: "Von 18 zu 21 wären es 3 mehr. Schau, wie viel es von 14 zu 16 mehr wird." }, { wert: 24, text: "24 käme erst nach der 22. Gesucht ist das Haus zwischen 18 und 22." }, { wert: 2, text: "2 ist das, was von Haus zu Haus dazukommt. Gesucht ist die Hausnummer." }, { wert: 4, text: "Es ist das 4. Haus im Bild. Gesucht ist aber seine Hausnummer." }],
     sonst: "Schau auf zwei Schilder nebeneinander. Wie viel wird es von einem Haus zum nächsten mehr?", hilfen: ["Von 14 zu 16 kommen 2 dazu, von 16 zu 18 auch.", "18 + 2 = 20."] }]); }
 
+const FILMTEXT = "Fünf Häuser stehen nebeneinander. Vier haben die Nummern 14, 16, 18 und 22, das vierte Haus hat kein Schild. Professor Daumen denkt: Nach 18 kommt 19. Er klebt einen Zettel mit 19 an das Haus und setzt sich auf sein Paket. Der Karton knickt ein. Darin steckt das richtige Schild, die Zahl sieht man nicht. Die 19 wird durchgestrichen. Bögen von Haus zu Haus zeigen: Es kommt immer gleich viel dazu.";
+beimZeigen["strasse-1"] = einmal(filmBuehne($("strasse-1"), szeneFilm("zahlenfolgen-1", FILMTEXT)));
+
 /* ---------- Gleich viel ---------- */
 { const s = $("b-gleich-1"), z = [7, 12, 17, 22];
   reihe($("a-gleich-1"), [...zweiTeile(s, z, ["+", 5], { frage: "Wie viel kommt jedes Mal dazu?", ok: "12 − 7 = 5, 17 − 12 = 5 und 22 − 17 = 5. Es ist jedes Mal gleich viel. Darüber schreibt man + 5.",
