@@ -1,0 +1,27 @@
+/* Seite „Warum stimmt das immer?“: Bilder in Handybreite gezeichnet (360 breit), am PC nicht größer als nötig */
+.warum main .rahmen svg:not(.symbol){max-width:32rem;margin-inline:auto}
+.warum .rahmen svg text{font-size:17px;stroke-width:4px}
+.warum .rahmen svg .gross{font-size:22px}.warum .rahmen svg .kl{font-size:14.5px}.warum .rahmen svg .mini{font-size:12.5px}
+.warum .rahmen svg .auf{stroke:none;fill:var(--papier)}
+.t-gut{fill:var(--gut)!important}
+/* Kasten unter dem Bild: ein Satz je Stand, darunter der Knopf für den nächsten. Die Höhe bleibt, damit der Knopf nicht springt */
+.stand{margin:0}.stand .satz{margin:0;min-height:5.6rem;font-size:1.25rem;line-height:1.4;font-weight:600}
+.stand.mit-pfeil .satz{min-height:0}
+.stand.ok{margin:.4rem 0}
+.schrittknopf{min-height:3.6rem}
+.warum .rechnung{text-align:center;font-weight:700;font-size:1.45rem;min-height:2.6rem;margin:.3rem 0}
+.rechnung .kl{font-size:1.1rem;font-weight:400}
+.zahlenwahl{display:grid;grid-template-columns:repeat(6,minmax(0,4.5rem));gap:.4rem}.zahlenwahl button{padding-inline:.1rem;font-size:1.25rem;font-weight:700;border-style:dashed;border-color:var(--z)}
+.zahlenwahl .nein{border-style:solid;border-color:var(--linie);color:var(--leise)}
+.griff{touch-action:none;cursor:grab}
+.griff:focus-visible{outline:none}.griff:focus-visible .ring{stroke:var(--text);stroke-width:5}
+/* Auswahl der drei Fragen */
+#start .pfeil{display:none}
+#start .rahmen{grid-template-columns:1fr;border:0;background:none;overflow:visible}
+.dreifragen{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.dreifragen a{display:grid;grid-template-columns:6.5rem 1fr;gap:.9rem;align-items:center;padding:.6rem .8rem;border:2px solid var(--linie);border-radius:.8rem;background:var(--papier);color:var(--text);font-size:1.2rem;line-height:1.3;font-weight:700;text-decoration:none}
+.dreifragen a:hover{border-color:var(--akzent);text-decoration:underline}
+/* Oben stehen die Namen, auch am Handy. Ohne Nummern: Die Reihenfolge ist egal */
+.warum .schritte b{display:none}
+@media (max-width:51.99rem){.warum .schritte .name{display:inline}.warum .schritte li{flex:auto}.warum .schritte button{font-size:clamp(.8rem,3.7vw,1rem);padding-inline:.1rem}}
+.warum .heft small{font-size:1rem;font-weight:400}

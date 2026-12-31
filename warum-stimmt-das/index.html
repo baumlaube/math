@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beweise einfach erklärt: Warum stimmt das immer?</title>
+<meta name="description" content="Warum ergibt 1 + 3 + 5 + 7 ein Quadrat? Gibt es unendlich viele Primzahlen? Und der Satz des Thales: drei Beweise in Bildern, Schritt für Schritt.">
+<link rel="canonical" href="https://mathe.herrseibert.de/warum-stimmt-das/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mathe geht auf">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Warum stimmt das immer? Drei Beweise in Bildern">
+<meta property="og:description" content="Warum ergibt 1 + 3 + 5 + 7 ein Quadrat? Gibt es unendlich viele Primzahlen? Und der Satz des Thales: drei Beweise in Bildern, Schritt für Schritt.">
+<meta property="og:url" content="https://mathe.herrseibert.de/warum-stimmt-das/">
+<meta property="og:image" content="https://mathe.herrseibert.de/assets/teilen-seiten/warum-stimmt-das.jpg?v=84a56e21">
+<meta property="og:image:alt" content="Professor Daumen schiebt lächelnd seine Brille hoch. Daneben steht: Warum stimmt das immer? Drei Beweise in Bildern.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/lektion.css?v=cd6193ab93">
+<link rel="stylesheet" href="../assets/warum-stimmt-das.css?v=0e7f841ab8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mathe","item":"https://mathe.herrseibert.de/"},{"@type":"ListItem","position":2,"name":"Warum stimmt das immer?","item":"https://mathe.herrseibert.de/warum-stimmt-das/"}]}</script>
+</head>
+<body class="warum">
+<header class="kopf">
+<nav class="pfad" aria-label="Du bist hier"><ol><li><a href="../" data-symbol="logo">Mathe</a></li><li><a href="./" id="pfad-lektion">Warum stimmt das immer?</a></li><li aria-current="page" id="pfad-hier">Auswahl</li></ol></nav>
+<nav class="schritte" aria-label="Die drei Fragen"><ol id="nav"></ol></nav>
+<div class="punkte" id="punkte" role="img"></div>
+</header>
+
+<main>
+<section data-titel="Auswahl" hidden>
+<article class="seite" id="start">
+<h1>Warum stimmt das immer?</h1>
+<p>Für alle, die es genau wissen wollen. Ein <b>Beweis</b> zeigt, warum etwas in jedem Fall stimmt, nicht nur in ein paar Beispielen.</p>
+<p class="kern">Such dir eine Frage aus.</p>
+<div class="rahmen"><ul class="dreifragen">
+<li><a href="#ungerade"><svg id="k1" aria-hidden="true"></svg><span>Ergeben 1 + 3 + 5 + 7 … immer ein Quadrat?</span></a></li>
+<li><a href="#primzahlen"><svg id="k2" aria-hidden="true"></svg><span>Gibt es eine größte Primzahl?</span></a></li>
+<li><a href="#thales"><svg id="k3" aria-hidden="true"></svg><span>Ist der Winkel im Halbkreis immer 90°?</span></a></li>
+</ul></div>
+<p class="neben">Alles hier ist freiwillig. Es gibt keinen Test.</p>
+</article>
+</section>
+
+<section data-titel="Ungerade" hidden>
+<article class="seite" id="ungerade" data-aufgabe>
+<h2>Ergeben 1 + 3 + 5 + 7 … immer ein Quadrat?</h2>
+<div class="rahmen"><svg id="b-u1" role="img"></svg></div>
+<p class="rechnung" id="u1-rechnung" role="status"></p>
+<p class="kern">Leg die nächsten ungeraden Zahlen dazu, mindestens bis zur 7.</p>
+<p class="knoepfe"><button type="button" class="haupt" id="u1-dazu"></button><button type="button" id="u1-weg">Wegnehmen</button></p>
+<div class="antwort" id="u1-fertig" role="status"></div>
+</article>
+<article class="seite" id="ungerade-2" data-aufgabe>
+<h2>Stimmt es auch bei der nächsten Zahl?</h2>
+<p>Bei den Plättchen kam bisher jedes Mal ein Quadrat heraus. Reicht das? Der Professor hat bei anderen Zahlen auch eine Regel gefunden:</p>
+<div class="rahmen"><svg id="b-u2" role="img"></svg></div>
+<div id="a-u2"></div>
+</article>
+<article class="seite" id="ungerade-3" data-aufgabe>
+<h2>Warum passt die nächste ungerade Zahl immer?</h2>
+<div class="rahmen"><svg id="b-u3" role="img"></svg></div>
+</article>
+<article class="seite" id="ungerade-4">
+<h2>Der Beweis für dein Heft</h2>
+<div class="rahmen"><svg id="b-u4" role="img"></svg></div>
+<div class="tafel" id="u4-heft"></div>
+</article>
+<article class="seite" id="ungerade-5">
+<h2>Das weißt du jetzt sicher</h2>
+<div class="rahmen"><svg id="b-u5" role="img"></svg></div>
+<div class="merke"><p>Addierst du die ungeraden Zahlen der Reihe nach ab 1, kommt immer eine Quadratzahl heraus. Egal, wie weit du gehst.</p></div>
+<p class="neben"><a href="../wurzeln/">Zur Lektion Quadratzahlen und Wurzeln</a></p>
+</article>
+</section>
+
+<section data-titel="Primzahlen" hidden>
+<article class="seite" id="primzahlen" data-aufgabe>
+<h2>Gibt es eine größte Primzahl?</h2>
+<p>Eine Primzahl hat genau zwei Teiler: 1 und sich selbst.</p>
+<div class="rahmen"><svg id="b-p1" role="img"></svg></div>
+<p class="kern" id="p1-auftrag"></p>
+<div class="knoepfe zahlenwahl" id="p1-wahl"></div>
+<div class="antwort" id="p1-text" role="status"></div>
+</article>
+<article class="seite" id="primzahlen-2" data-aufgabe>
+<h2>Kommt nach 113 noch eine Primzahl?</h2>
+<div class="rahmen"><svg id="b-p2" role="img"></svg></div>
+</article>
+<article class="seite" id="primzahlen-3" data-aufgabe>
+<h2>Warum fehlt in jeder Liste eine Primzahl?</h2>
+<div class="rahmen"><svg id="b-p3" role="img"></svg></div>
+</article>
+<article class="seite" id="primzahlen-4" data-aufgabe>
+<h2>Ist „alle mal, plus 1“ immer selbst eine Primzahl?</h2>
+<div class="rahmen"><svg id="b-p4" role="img"></svg></div>
+</article>
+<article class="seite" id="primzahlen-5">
+<h2>Der Beweis für dein Heft</h2>
+<div class="rahmen"><svg id="b-p5" role="img"></svg></div>
+<div class="tafel" id="p5-heft"></div>
+<div class="merke"><p>Das weißt du jetzt sicher: Es gibt unendlich viele Primzahlen. Eine größte gibt es nicht.</p></div>
+<p class="neben">Die Idee steht schon in einem Buch von Euklid, rund 2300 Jahre alt. <a href="../primzahlen/">Zur Lektion Teiler und Primzahlen</a></p>
+</article>
+</section>
+
+<section data-titel="Thales" hidden>
+<article class="seite" id="thales" data-aufgabe>
+<h2>Ist der Winkel im Halbkreis immer 90°?</h2>
+<div class="rahmen"><svg id="b-t1" role="group" aria-label="Ein Halbkreis über der Strecke AB. Der Punkt C auf dem Halbkreis ist mit A und B verbunden."></svg></div>
+<p class="kern">Zieh den Punkt C auf dem Halbkreis an drei andere Stellen. Oder nimm die Pfeile.</p>
+<p class="knoepfe"><button type="button" id="t1-links" data-symbol="arrow-left">nach links</button><button type="button" id="t1-rechts" data-symbol="arrow-right">nach rechts</button></p>
+<div class="antwort" id="t1-text" role="status"></div>
+</article>
+<article class="seite" id="thales-2" data-aufgabe>
+<h2>Stimmt es auch an der nächsten Stelle?</h2>
+<div class="rahmen"><svg id="b-t2" role="img"></svg></div>
+</article>
+<article class="seite" id="thales-3" data-aufgabe>
+<h2>Warum sind es bei C immer 90°?</h2>
+<div class="rahmen"><svg id="b-t3" role="img"></svg></div>
+</article>
+<article class="seite" id="thales-4">
+<h2>Der Beweis für dein Heft</h2>
+<div class="rahmen"><svg id="b-t4" role="img"></svg></div>
+<div class="tafel" id="t4-heft"></div>
+</article>
+<article class="seite" id="thales-5">
+<h2>Das weißt du jetzt sicher</h2>
+<div class="rahmen"><svg id="b-t5" role="img"></svg></div>
+<div class="merke"><p>Liegt C auf dem Halbkreis über AB, ist der Winkel bei C genau 90°. Nur A und B selbst zählen nicht.</p></div>
+<p>Das ist der <b>Satz des Thales</b>.</p>
+<p class="neben"><a href="../ortslinien/#thales-1">Zur Lektion mit dem Thaleskreis</a> · <a href="#start">Noch eine Frage aussuchen</a></p>
+</article>
+</section>
+<p class="zurueck"><button type="button" id="zurueck" data-symbol="arrow-left">Zurück</button></p>
+<noscript><p>Diese Seite braucht JavaScript für die Zeichnungen.</p></noscript>
+</main>
+<footer class="fuss"><p>Von der KI Claude (Anthropic) erstellt · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a></p><p>Fehler gefunden oder eine Idee? <a href="https://github.com/baumlaube/math">Kurs auf GitHub</a></p><p><a href="../">Startseite</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></footer>
+<script src="../assets/kurs.js?v=e70d93c888"></script>
+<script src="../assets/figuren.js?v=b357c52ff3"></script>
+<script src="../assets/professor.js?v=ee3011d4e4"></script>
+<script src="../assets/bewegung.js?v=8cb899ac3a"></script>
+<script src="../assets/warum-stimmt-das.js?v=6329d122c5"></script>
+</body>
+</html>
