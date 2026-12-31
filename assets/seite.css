@@ -127,13 +127,17 @@ summary:hover .weg{text-decoration:underline;text-underline-offset:.15em}
 .zurueck a,.links a{display:inline-flex;align-items:center;min-height:2.75rem;gap:.35rem;padding-block:0}
 .zurueck{margin-top:1.5rem}
 
-/* Für Lehrkräfte: ganz unten auf der Startseite, zugeklappt */
+/* Für Lehrkräfte: ganz unten auf der Startseite. Zugeklappt leise, aufgeklappt eine richtige Überschrift */
 .lehrkraft{max-width:46rem;margin-top:3rem;border-block:2px solid var(--linie)}
 .lehrkraft summary{color:var(--leise)}
-.lehrkraft h3{margin:1.4rem 0 .2rem;font-size:1.2rem}
-.lehrkraft ul{list-style:none;margin:0 0 1rem;padding:0}
-.lehrkraft li{display:flex;flex-wrap:wrap;align-items:center;gap:0 .8rem}
-.lehrkraft li a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:700}
+.lehrkraft[open] summary{color:var(--text);font-size:clamp(1.45rem,5.2vw,1.9rem);line-height:1.2;font-weight:700}
+#unterricht{scroll-margin-top:6rem}
+.lehrwege{list-style:none;display:grid;gap:.8rem;margin:1.2rem 0 1.5rem;padding:0}
+.lehrwege li{position:relative;padding:.7rem 1.2rem .8rem;border:3px solid var(--akzent);border-radius:.7rem}
+.lehrwege a{display:block;font-size:1.35rem;font-weight:700;text-decoration:none}
+.lehrwege a:after{content:"";position:absolute;inset:0;border-radius:.5rem}
+.lehrwege li:hover a{text-decoration:underline}
+.lehrwege span{display:block;line-height:1.4}
 
 footer{margin-top:2rem;border-top:1px solid var(--linie);color:var(--leise);font-size:1rem}
 footer p{margin:.4rem 0}
@@ -278,3 +282,29 @@ body .quellen a{padding-block:.3rem}
 .stufenlinks{display:flex;align-items:center;gap:.3rem}
 .stufenlinks a{display:grid;place-items:center;min-width:2.75rem;min-height:2.75rem;padding:0;border:2px solid var(--land);border-radius:.4rem;font-weight:700;text-decoration:none}
 .stufenlinks{flex-wrap:wrap}
+/* Lehrplan für Lehrkräfte (tools/lehrplan.py) */
+.lehrplanseite{--land:var(--akzent)}
+.wahl fieldset{margin:0;padding:0;border:0}
+.wahl legend{padding:0;font-weight:700}
+.wahl p{display:flex;flex-wrap:wrap;gap:.6rem;margin:.4rem 0}
+.wahl button{min-width:3rem;min-height:3rem;padding:.4rem 1.1rem;border:3px solid var(--akzent);border-radius:.7rem;background:var(--papier);color:var(--akzent);font:inherit;font-weight:700;cursor:pointer}
+.wahl button[aria-pressed=true]{background:var(--akzent);color:var(--bg)}
+.wahl [data-klasse]{text-align:center;min-width:2.8rem;padding-inline:.6rem}
+.wahl fieldset+fieldset p,.wahl p{margin:.3rem 0 1rem}
+.wahl [hidden],.plan[hidden],.hinweise[hidden]{display:none}
+.plan{scroll-margin-top:1rem}
+.plan h3{margin:1.8em 0 .3em;font-size:1.35rem;line-height:1.3}
+.plan h4{margin:1.2em 0 .2em;font-size:1.125rem}
+.original{display:inline-block;font-size:1rem;font-weight:400;padding-block:.6rem;margin-left:.4rem;white-space:nowrap}
+.lp{list-style:none;margin:.3rem 0;padding:0}
+.lp li{position:relative;padding:.6rem 0 .6rem 2.1rem;border-top:1px solid var(--linie);line-height:1.4}
+.lp li:before{content:"";position:absolute;left:.1rem;top:.75rem;width:1.15rem;height:1.15rem;border:3px solid var(--akzent);border-radius:50%}
+.lp .ja:before{background:var(--akzent)}
+.lp .teils:before{background:linear-gradient(90deg,var(--akzent) 50%,transparent 50%)}
+.lp .nein:before{border-color:var(--leise)}
+.punkt{display:block}
+.wohin{display:flex;flex-wrap:wrap;gap:0 1.2rem}
+.wohin a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:700}
+.fehlt{display:block;color:var(--leise);font-size:1rem}
+.zeichen{margin-top:1.4rem}.zeichen li{border:0;padding-block:.2rem}.zeichen li:before{top:.35rem}.hinweise+.plan h2,.plan h2{margin-top:1em}
+@media print{.lehrplanseite .wahl,.lehrplanseite .pfad,.lehrplanseite .zurueck,.lehrplanseite footer{display:none}.lp li{break-inside:avoid}.lp li:before{print-color-adjust:exact;-webkit-print-color-adjust:exact}.wohin a{min-height:0}}
