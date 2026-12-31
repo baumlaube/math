@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/arbeitsblaetter/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/binome/</loc>
@@ -70,7 +70,7 @@
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/einmaleins/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/en/adding-and-subtracting/</loc>
@@ -206,7 +206,7 @@
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/en/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/en/intersection-of-parabola-and-line/</loc>
@@ -226,7 +226,7 @@
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/en/lessons-by-grade/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/en/locus-of-points/</loc>
@@ -269,8 +269,12 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
+    <loc>https://mathe.herrseibert.de/en/number-patterns/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
     <loc>https://mathe.herrseibert.de/en/numbers/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/en/order-of-operations/</loc>
@@ -458,7 +462,7 @@
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/en/worksheets/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/extremwerte/</loc>
@@ -498,7 +502,7 @@
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/grosse-zahlen/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/hoehensatz/</loc>
@@ -786,7 +790,11 @@
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/zahlen/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://mathe.herrseibert.de/zahlenfolgen/</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://mathe.herrseibert.de/zehnerpotenzen/</loc>

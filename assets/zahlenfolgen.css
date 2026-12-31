@@ -1,0 +1,19 @@
+/* Zahlenfolgen. Farben: Schritt orange, das Gesuchte lila, das Fertige grün. Der Wiederholknopf steht unter dem Bild, damit er keine Zahl verdeckt. */
+.seite .rahmen>.ecke:not(.weitertippen){position:static!important;grid-column:1/-1;justify-self:start;margin:0 .5rem .4rem}
+.seite .rahmen>svg{grid-row:1;grid-column:1}.seite .rahmen>.pfeil{grid-row:1;grid-column:2}
+.beispiele{padding-left:1.2rem}.beispiele li+li{margin-top:.3rem}
+.eingabe.regel input{width:9rem}
+#gross-1 .eingabe input{width:11rem}#ueben .eingabe input{width:10rem}
+#ueben .rahmen>.pfeil{grid-row:2;grid-column:1/-1;justify-self:end;margin:0 .4rem .4rem}#ueben .rahmen>.pfeil:not(.bereit){display:none!important}
+.nochmal{margin:.8rem 0 0}
+.bau{display:flex;flex-wrap:wrap;align-items:end;gap:.8rem 1rem;margin:0;font-size:1.125rem}
+.bau label,.bau fieldset{display:grid;gap:.2rem;margin:0;padding:0;border:0;font-size:1rem}
+.bau button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem}
+.bau legend{padding:0;margin-bottom:.2rem}
+.bau input{width:6rem;min-height:2.75rem;padding:.3rem .6rem;border:2px solid var(--leise);border-radius:.6rem;background:var(--papier);font-size:1.25rem}
+.bau input.gut-so{border-color:var(--gut)}.bau input.daneben{border-color:var(--falsch)}
+.zeichenwahl{display:flex;gap:.3rem}.zeichenwahl button{min-width:2.9rem;padding:.3rem;font-size:1.4rem;font-weight:700;line-height:1}
+.zeichenwahl [aria-pressed=true]{background:var(--akzent);border-color:var(--akzent);color:var(--bg)}
+#a-bauen-1 .bau.zwei input{width:7.5rem}
+.antwort .haupt.weiter{margin-top:.3rem}
+#heft .neben{display:inline-block;font-weight:400;font-size:1rem;line-height:1.4}
