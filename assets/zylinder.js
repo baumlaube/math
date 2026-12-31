@@ -389,6 +389,38 @@ schritte($("a-o2"), [{ frage: "Wie groß ist ein Kreis, also der Deckel?" + " Ru
     dann: () => bewegung($("o2"), 3600, t => { const u = weich(t, 500, 2400); keks(u, u === 1 ? { r: null, G: "314 cm²", M: "502,4 cm²", h: "8 cm" } : { h: u ? null : "8 cm", r: u ? null : "10 cm" }); }), ok: "O ≈ 2 · 314 + 502,4 = 1130,4." + taste(p => p * 360, "cm²") + " Schau ins Bild: Aufgeklappt sind es zwei Kreise und ein Rechteck.",
     fehler: [...O2V, { wert: 1318.8, tol: 3, text: "Du hast den Mantel zweimal genommen. Zweimal gibt es nur den Kreis." }] }]);
 
+/* Tortenschachtel: Dreieck mit 10, 13 und 13 cm, 12 cm hoch, Körperhöhe 8 cm. x nach rechts, y nach oben, z zum Betrachter.
+   auf: 0 = flaches Netz, 1 = zugeklappt. Die Dreiecke klappen an der 10-cm-Kante nach vorn, die äußeren Rechtecke auch, bis sie sich vorne treffen. */
+const TORTE = { b: 10, hd: 12, s: 13, h: 8 };
+function torte(add, auf, x, y, m) {
+  const { b, hd, s, h } = TORTE, w = auf * Math.PI / 2, v = auf * (Math.PI - Math.acos(b / 2 / s)), c = Math.cos(w), d = Math.sin(w), C = s * Math.cos(v), D = s * Math.sin(v), az = -.5 * auf, he = .5 * auf;
+  const sicht = ([X, Y, Z]) => { X -= b / 2; Y -= h / 2; Z -= hd / 2 * auf; const r = X * Math.cos(az) + Z * Math.sin(az), q = Z * Math.cos(az) - X * Math.sin(az); return [x + r * m, y - (Y * Math.cos(he) - q * Math.sin(he)) * m, q * Math.cos(he) + Y * Math.sin(he)]; };
+  const F = [[[[0, h, 0], [b, h, 0], [b / 2, h + hd * c, hd * d]], GM], [[[0, 0, 0], [b, 0, 0], [b / 2, -hd * c, hd * d]], GM], [[[0, 0, 0], [b, 0, 0], [b, h, 0], [0, h, 0]], MM], [[[b, 0, 0], [b + C, 0, D], [b + C, h, D], [b, h, 0]], MM], [[[0, 0, 0], [-C, 0, D], [-C, h, D], [0, h, 0]], MM]].map(([ps, f]) => ({ ps: ps.map(sicht), f })), tief = q => q.ps.reduce((a, p) => a + p[2], 0) / q.ps.length;
+  for (const q of F.sort((a, e) => tief(a) - tief(e))) add(vieleck(q.ps, { fill: q.f, stroke: TEXT, "stroke-width": 4 }));
+}
+/* st: so viele Schritte sind gelöst */
+function tortenNetz(st, auf = 0) {
+  const add = leer($("o3"), 530), m = 15, x = 398, y = 268, b = 5 * m, h = 4 * m, k = 13 * m, z = (p, t, kl = "", anker) => add(schrift(p, t, kl, anker));
+  if (auf) return torte(add, auf, 360, 268, m * (1 + .5 * auf));
+  torte(add, 1, 140, 104, 11); torte(add, 0, x, y, m);
+  add(linie([x, y - h], [x, y - h - 12 * m], { stroke: HD, "stroke-width": 6 })); add(zug([[x + 22, y - h], [x + 22, y - h - 22], [x, y - h - 22]], { stroke: TEXT, "stroke-width": 3 })); add(linie([x + 7, y - h - 74], [x + 78, y - h - 112], { stroke: HD, "stroke-width": 2.5 })); z([x + 86, y - h - 118], "12 cm", "t-hd", "start");
+  mass(add, [x - b - k, y + h], [x - b - k, y - h], "8 cm", [-16, 0], "t-h", HK);
+  for (const [dx, t] of [[-b - k / 2, "13 cm"], [0, "10 cm"], [b + k / 2, "13 cm"]]) z([x + dx, y + h - 24], t);
+  z([x + 112, y - h - 62], "Deckel:", "", "start"); z([x + 112, y - h - 26], st ? "60 cm²" : "? cm²", st ? "t-fl" : "t-z", "start"); z([x + 66, y + h + 74], st ? "Boden: 60 cm²" : "Boden", st ? "t-fl" : "", "start");
+  if (st === 1) { add(el("rect", { x: x - b - k, y: y - h, width: 2 * (b + k), height: 2 * h, fill: "none", stroke: LILA, "stroke-width": 9, "stroke-linejoin": "round" })); z([30, y + h + 74], "alle drei: ? cm²", "t-z", "start"); } if (st > 1) [-b - k / 2, 0, b + k / 2].forEach((dx, i) => z([x + dx, y - 18], i === 1 ? "80 cm²" : "104 cm²", "t-z"));
+  if (st > 1) z([30, y + h + 74], "O = " + (st > 2 ? "408 cm²" : "? cm²"), st > 2 ? "" : "t-z", "start");
+}
+const TN = ["Gesucht ist die Fläche von einem Dreieck.", "Ein Dreieck hat 60 Quadratzentimeter. Gesucht ist die Fläche der drei Rechtecke zusammen.", "Die Rechtecke haben 104, 80 und 104 Quadratzentimeter. Gesucht ist die ganze Oberfläche.", "Die ganze Oberfläche ist 408 Quadratzentimeter."], tortenStand = i => { tortenNetz(i); $("o3").setAttribute("aria-label", `Eine Schachtel für ein Stück Torte und ihr Netz. In der Mitte liegen drei Rechtecke nebeneinander, 13, 10 und 13 Zentimeter breit und 8 Zentimeter hoch. Oben und unten hängt am mittleren Rechteck ein Dreieck, 12 Zentimeter hoch. ${TN[i]}`); };
+const O3V = [{ wert: 480, text: "Du hast 60 · 8 gerechnet. Das ist das Volumen, also wie viel hineinpasst. Für die Pappe zählst du die Flächen zusammen." }];
+tortenStand(0);
+schritte($("a-o3"), [{ frage: "Wie groß ist ein Dreieck, zum Beispiel der Deckel?", einheit: "cm²", wert: 60, tol: .01, nach: () => tortenStand(1), sonst: "Fläche vom Dreieck: Grundseite mal Höhe, geteilt durch 2. Die Grundseite ist die Kante am mittleren Rechteck.", hilfen: ["Die Grundseite ist 10 cm lang. Die Höhe ist die rote Linie, 12 cm.", "10 · 12 = 120. Davon die Hälfte: 60."],
+    fehler: [{ wert: 120, text: "120 cm² hat das ganze Rechteck mit 10 cm und 12 cm. Das Dreieck ist die Hälfte davon." }, { wert: 65, text: "Du hast mit 13 cm gerechnet. Das ist eine schräge Seite. Nimm die Höhe, die rote Linie." }, { wert: 78, text: "Du hast mit 13 cm gerechnet. Die rote Höhe steht auf der Kante mit 10 cm." }, { wert: 40, text: "8 cm ist die Höhe der Schachtel. Nimm die Höhe vom Dreieck, die rote Linie." }, { wert: 22, text: "Du hast 10 + 12 gerechnet. Für die Fläche nimmst du mal und teilst durch 2." }, ...O3V] },
+  { frage: "Außen herum sind drei Rechtecke. Wie groß sind alle drei zusammen?", einheit: "cm²", wert: 288, tol: .01, nach: () => tortenStand(2), sonst: "Rechne jedes Rechteck aus: Breite mal 8 cm. Zähl dann alle drei zusammen.", hilfen: ["Alle drei Rechtecke sind 8 cm hoch. Sie sind 13 cm, 10 cm und 13 cm breit.", "13 · 8 = 104, 10 · 8 = 80 und noch einmal 13 · 8 = 104.", "104 + 80 + 104 = 288."],
+    fehler: [{ wert: 104, text: "104 cm² hat ein äußeres Rechteck. Es kommen noch zwei dazu." }, { wert: 80, text: "80 cm² hat nur das mittlere Rechteck. Links und rechts ist noch je eins." }, { wert: 184, text: "Das sind erst zwei Rechtecke. Links und rechts ist je eins mit 13 cm Breite." }, { wert: 240, text: "Du hast dreimal 10 cm genommen. Die äußeren Rechtecke sind aber 13 cm breit." }, { wert: 312, text: "Du hast dreimal 13 cm genommen. Das mittlere Rechteck ist aber nur 10 cm breit." }, { wert: 36, text: "36 cm sind alle drei Breiten zusammen. Jetzt noch mal 8 cm Höhe." }, { wert: 208, text: "Das sind nur die zwei äußeren. Das mittlere Rechteck fehlt noch." }, ...O3V] },
+  { frage: "Wie viel Pappe braucht die ganze Schachtel?", einheit: "cm²", wert: 408, tol: .01, sonst: "Zähl alle fünf Flächen im Netz zusammen: Boden, Deckel und drei Rechtecke.", hilfen: ["Boden und Deckel sind zwei gleiche Dreiecke: 2 · 60 = 120.", "Dazu die drei Rechtecke: 120 + 288 = 408."],
+    dann: () => danach("o3", 7600, t => { const u = weich(t, 1000, 2000) - weich(t, 5200, 2000); if (u > 0) tortenNetz(3, u); else tortenStand(3); }, 94), ok: "O = 2 · G + M = 2 · 60 + 288 = 408 cm². Das sind zwei Dreiecke und drei Rechtecke.",
+    fehler: [{ wert: 348, text: "Du hast nur ein Dreieck gezählt. Die Schachtel hat aber Boden und Deckel." }, { wert: 120, text: "120 cm² sind Boden und Deckel. Die drei Rechtecke fehlen noch." }, { wert: 528, text: "120 cm² haben schon beide Dreiecke zusammen. Du hast sie zweimal genommen." }, { wert: 696, text: "Du hast die drei Rechtecke zweimal genommen. Zweimal gibt es nur das Dreieck." }, { wert: 636, text: "Du hast die drei Rechtecke zweimal genommen. Zweimal gibt es nur das Dreieck." }, ...O3V] }]);
+
 /* ---------- 7 Üben ---------- */
 /* P = Prisma, Volumen. Z = Zylinder mit Radius, D = mit Durchmesser. H = Höhe gesucht (rückwärts). M = Etikett, O = Oberfläche */
 const PLAN = [["P", true], ["H", true], ["Z", false], ["M", true], ["D", false]], DREI = [[4, 5], [6, 3], [6, 5], [8, 5], [6, 7], [10, 3], [8, 3], [10, 7], [12, 5]];
