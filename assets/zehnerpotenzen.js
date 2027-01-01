@@ -5,7 +5,7 @@
 const GRUND = "var(--klein)", HOCH = "var(--gross)", LILA = "var(--z)", TXT = "var(--text)", NB = "\u00a0";
 const HM = /\^(\{[^}]*\}|[\da-z?])/g, ohne = s => s.replace(/[{}]/g, "");
 /* Kurze Ketten, Tausendergruppen und Zahlen mit Einheit brechen nicht um */
-const fest = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, "$1" + NB).replace(/[^\s<>]+(?: [·:] [^\s<>]+)+/g, k => k.split(/ [·:] /).length < 4 ? k.replace(/ ([·:]) /g, `${NB}$1${NB}`) : k).replace(/(\d|\}) (mm|cm|km|m|g|s|€|GB|MB)(?![a-zäöü])/g, "$1" + NB + "$2");
+const fest = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, "$1" + NB).replace(/[^\s<>]+(?: [·:] [^\s<>]+)+/g, k => k.split(/ [·:] /).length < 4 ? k.replace(/ ([·:]) /g, `${NB}$1${NB}`) : k).replace(/(\d|\}) (mm|cm|km|µm|nm|m|g|s|€|PB|TB|GB|MB|kB)(?![a-zäöü])/g, "$1" + NB + "$2");
 const H = s => typeof s === "string" ? fest(s).replace(HM, (_, e) => `<sup>${ohne(e)}</sup>`) : s;
 const leeren = (svg, h, oben = 14) => { svg.setAttribute("viewBox", `0 ${-oben} 720 ${h + oben}`); svg.replaceChildren(); return e => (svg.append(e), e); };
 /* Nach der Antwort oben Platz für den Wiederholknopf */
@@ -397,6 +397,42 @@ kurzform($("a-fotos2"), { frage: "Schritt 2 von 2: Wie viele Fotos passen noch a
   vorn: "Teile zuerst nur die Zahlen vorn: 8 : 4.", sonst: "Teile die Zahlen vorn und die Zehnerpotenzen getrennt.", hilfen: ["Teile die Zahlen vorn: 8 : 4 = 2.", "Teile die Zehnerpotenzen: 10^9 : 10^6. Zieh die Hochzahlen ab: 9 − 6 = 3.", "2 · 10^3 = 2000."] });
 $("a-fotos2").hidden = true;
 
+function peta(t) {
+  const add = leeren($("t3"), 344, oben(t)), da = t < 0 ? 0 : weich(t, 300, 1800);
+  const platte = (x, y, b, op = 1) => { const g = add(el("g", { transform: `translate(${x} ${y}) scale(${b / 100})`, opacity: op })); g.append(el("rect", { x: 2, y: 2, width: 96, height: 66, rx: 8, fill: "#b9bdc9", stroke: "#24221f", "stroke-width": 4 }), el("circle", { cx: 40, cy: 35, r: 24, fill: "#eef1f5", stroke: "#24221f", "stroke-width": 3 }), el("circle", { cx: 40, cy: 35, r: 6, fill: "#24221f" }), el("path", { d: "M84 56L52 40", stroke: "#24221f", "stroke-width": 5, "stroke-linecap": "round" })); };
+  if (t < 0) {
+    add(el("rect", { x: 24, y: 20, width: 300, height: 190, rx: 14, fill: "#2b2f36" })); add(el("path", { d: "M148 72L216 115L148 158Z", fill: "#f6b800", stroke: "#fff", "stroke-width": 4, "stroke-linejoin": "round" })); add(gr(schrift([174, 252], "alle Filme: 2 PB"), 40));
+    platte(430, 50, 190); add(gr(schrift([526, 252], "1 Festplatte: 4 TB"), 40)); return void add(gr(schrift([360, 308], "Wie viele Festplatten?", "t-z"), 44));
+  }
+  for (let i = 0; i < Math.floor(50 * da); i++) platte(20 + (i % 10) * 42, 20 + Math.floor(i / 10) * 40, 38);
+  add(gr(schrift([576, 76], ZB(Math.round(50 * da) * 10), "t-gross"), 64)); add(gr(schrift([576, 136], "Festplatten"), 40)); if (t > 2200) { add(term([576, 196], "= 5 · 10^2", { g: 46 })); add(gr(schrift([230, 262], "Jede im Bild steht für 10."), 36)); }
+}
+offen("t3", "Alle Filme brauchen 2 PB. Auf eine Festplatte passen 4 TB. Wie viele Festplatten sind das?", peta);
+rechne($("a-peta1"), { frage: "Schritt 1 von 2: Wie viele Terabyte sind 1 Petabyte?", einheit: "TB", wert: 1000, zeichen: true, offen: true, dann: () => { $("a-peta2").hidden = false; }, ok: "10^{15} : 10^{12} = 10^3 = 1000. Von einer Vorsilbe zur nächsten sind es hier immer 1000-mal so viel.",
+  fehler: [HF(3, "3 ist der Unterschied der Hochzahlen. Gesucht ist 10^3."), HF(.001, "Umgekehrt. Peta ist größer als Tera, also sind es viele Terabyte."), HF(100, "15 − 12 = 3. Also drei Nullen, nicht zwei."), HF(2000, "Das gilt für 2 Petabyte. Gefragt ist erst nach 1 Petabyte.")], sonst: "Teile 10^{15} durch 10^{12}.", hilfen: ["1 PB sind 10^{15} Byte, 1 TB sind 10^{12} Byte.", "10^{15} : 10^{12}. Zieh die Hochzahlen ab: 15 − 12 = 3.", "10^3 = 1000."] });
+kurzform($("a-peta2"), { frage: "Schritt 2 von 2: Wie viele Festplatten mit 4 TB braucht der Videodienst für 2 PB? Du darfst die Zahl auch ausschreiben, dann bleibt das kleine Feld leer.", einheit: "Festplatten", m: 5, e: 2, frei: true, dann: laeuft("t3", 2600, peta, "Immer mehr Festplatten erscheinen. Es sind 500, also 5 mal 10 hoch 2.", 92),
+  ok: "2 PB = 2000 TB. Dann 2000 : 4 = 500. Mit Zehnerpotenzen: (2 · 10^{15}) : (4 · 10^{12}) = 0,5 · 10^3 = 5 · 10^2.",
+  fehler: [{ e: 3, text: "Fast. 2 : 4 ist 0,5 und nicht 5." }, { m: 2, text: "Du hast 4 : 2 gerechnet. Die 2 PB werden aufgeteilt, also 2 : 4." }, { m: .5, text: "0,5 stimmt vorn. Prüf die Hochzahl: 15 − 12 = 3." }, { m: 8, text: "Du hast malgenommen. Die Filme werden aber auf Festplatten verteilt, also teilst du." }],
+  vorn: "Wandle zuerst um: 2 PB sind 2000 TB. Dann teile durch 4.", sonst: "Wandle zuerst um: 2 PB = 2000 TB. Wie oft passen 4 TB hinein?", hilfen: ["2 PB = 2 · 1000 TB = 2000 TB.", "Auf eine Festplatte passen 4 TB. Also 2000 : 4.", "2000 : 4 = 500. Kurz: 5 · 10^2."] });
+$("a-peta2").hidden = true;
+
+function nano(t) {
+  const add = leeren($("t4"), 330, oben(t)), da = t < 0 ? 0 : weich(t, 300, 1800), virus = (x, y, r) => { for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; add(el("path", { d: `M${x} ${y}L${x + Math.cos(a) * r * 1.5} ${y + Math.sin(a) * r * 1.5}`, stroke: "#2f7465", "stroke-width": r * .28, "stroke-linecap": "round" })); } add(el("circle", { cx: x, cy: y, r, fill: "#55ab97", stroke: "#24221f", "stroke-width": Math.min(3, r * .2) })); };
+  add(el("rect", { x: 30, y: 84, width: 420, height: 130, fill: "#8a5a34", stroke: "#24221f", "stroke-width": 3 })); for (const x of [30, 450]) add(linie([x, 30], [x, 78], { stroke: TXT, "stroke-width": 3 })); add(linie([30, 54], [450, 54], { stroke: TXT, "stroke-width": 3 }));
+  add(gr(schrift([240, 26], "Haar: 70 µm"), 32));
+  if (t < 0) { virus(590, 118, 34); add(gr(schrift([590, 206], "1 Virus: 100 nm"), 32)); add(gr(schrift([590, 244], "stark vergrößert"), 28)); return void add(gr(schrift([300, 296], "Wie viele nebeneinander?", "t-z"), 44)); }
+  for (let i = 0; i < Math.floor(70 * da); i++) add(el("circle", { cx: 33 + i * 6, cy: 149, r: 2.7, fill: "#7fe0c6" }));
+  add(gr(schrift([590, 110], ZB(Math.round(70 * da) * 10), "t-gross"), 64)); add(gr(schrift([590, 168], "Viren"), 40)); if (t > 2200) { add(term([590, 226], "= 7 · 10^2", { g: 46 })); add(gr(schrift([240, 262], "Jeder Punkt steht für 10."), 36)); }
+}
+offen("t4", "Ein Haar ist 70 Mikrometer dick. Ein Virus ist 100 Nanometer breit. Wie viele Viren passen nebeneinander auf das Haar?", nano);
+rechne($("a-nano1"), { frage: "Schritt 1 von 2: Wie viele Nanometer sind 1 Mikrometer?", einheit: "nm", wert: 1000, zeichen: true, offen: true, dann: () => { $("a-nano2").hidden = false; }, ok: "10^{−6} : 10^{−9} = 10^3 = 1000. Auch hier sind es von einer Vorsilbe zur nächsten 1000.",
+  fehler: [HF(3, "3 ist der Unterschied der Hochzahlen. Gesucht ist 10^3."), HF(.001, "Umgekehrt. Ein Nanometer ist kleiner, also passen viele in einen Mikrometer."), HF(-1000, "Das Minus gehört nur zu den Hochzahlen. Es passen 1000 Stück hinein."), HF(100, "Von −9 bis −6 sind es 3 Schritte. Also drei Nullen, nicht zwei.")], sonst: "Von 10^{−9} bis 10^{−6} sind es 3 Schritte, jeder mal 10.", hilfen: ["1 nm sind 10^{−9} m, 1 µm sind 10^{−6} m.", "Von −9 bis −6 sind es 3 Schritte. Jeder Schritt heißt mal 10.", "10 · 10 · 10 = 1000."] });
+kurzform($("a-nano2"), { frage: "Schritt 2 von 2: Wie viele Viren mit 100 nm passen nebeneinander auf 70 µm? Du darfst die Zahl auch ausschreiben, dann bleibt das kleine Feld leer.", einheit: "Viren", m: 7, e: 2, frei: true, dann: laeuft("t4", 2600, nano, "Punkt für Punkt füllt sich das Haar. Es sind 700 Viren, also 7 mal 10 hoch 2.", 92),
+  ok: "70 µm = 70 000 nm. Dann 70 000 : 100 = 700. Kurz: 7 · 10^2. Viren sieht man deshalb auch im Lichtmikroskop meistens nicht.",
+  fehler: [{ e: 4, text: "70 000 nm stimmt für das Haar. Teile noch durch die 100 nm von einem Virus." }, { e: 3, text: "Eine Null zu viel. 70 000 : 100 streicht zwei Nullen." }, { e: 1, text: "Eine Null zu wenig. 70 000 : 100 streicht nur zwei Nullen." }, { e: -1, text: "Du hast 70 durch 100 geteilt. Die Einheiten sind aber verschieden. Wandle zuerst 70 µm in Nanometer um." }],
+  vorn: "Wandle zuerst um: 70 µm sind 70 000 nm. Dann teile durch 100.", sonst: "Wandle zuerst um: 70 µm = 70 000 nm. Wie oft passen 100 nm hinein?", hilfen: ["70 µm = 70 · 1000 nm = 70 000 nm.", "Ein Virus braucht 100 nm. Also 70 000 : 100.", "70 000 : 100 = 700. Kurz: 7 · 10^2."] });
+$("a-nano2").hidden = true;
+
 function licht(t) {
   const add = leeren($("t2"), 316, oben(t)), u = t < 0 ? 0 : weich(t, 300, 2600); sonneErde(add, 100); pfeile(add, 128, 642, 172);
   add(linie([120, 100], [648, 100], { stroke: "var(--linie)", "stroke-width": 3, "stroke-dasharray": "3 12" })); if (t >= 0) add(linie([120, 100], [120 + 528 * u, 100], { stroke: "#e39a00", "stroke-width": 8 }));
@@ -416,7 +452,7 @@ kurzform($("a-licht2"), { frage: "Schritt 2 von 2: Wie viele Sekunden braucht da
 $("a-licht2").hidden = true;
 
 /* ---------- 7 Üben ---------- */
-const PLAN = ["gross", "rueck", "klein"], ARTEN = ["gross", "klein", "rueck", "rueck", "norm", "mal", "teil", "anzeige"];
+const PLAN = ["gross", "rueck", "klein"], ARTEN = ["gross", "klein", "rueck", "rueck", "norm", "mal", "teil", "anzeige", "vorsilbe", "vorsilbe"];
 const SCHON = [4.5, 1.5, 7.2, 7.5, 2.5, 6.2]; // stehen schon auf den Seiten davor
 let richtig = 0, nr = 0, letzte = "";
 const zwischen = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -434,6 +470,14 @@ function neueAufgabe(art) {
       fehler: [{ e: g ? e - 1 : e + 1, text: g ? `Hast du die Nullen gezählt? Das Komma muss von ganz hinten bis hinter die ${z}.` : `Hast du die Nullen hinter dem Komma gezählt? Das Komma muss auch noch über die ${z} springen.` }, { e: g ? e + 1 : e - 1, text: `Ein Sprung zu viel. Das Komma soll direkt hinter der ${z} stehen bleiben.` }],
       vorn: `Setz das Komma direkt hinter die ${z}. Dann liegt die Zahl zwischen 1 und 10.`, sonst: `Zähl die Stellen, die das Komma wandert, bis es hinter der ${z} steht.`,
       hilfen: [`Vorn steht ${ZB(m)}, das liegt zwischen 1 und 10.`, `Zähl die Sprünge vom Komma${g ? ", von ganz hinten" : ""} bis hinter die ${z}.`, g ? `Es sind ${n} Sprünge, und die Zahl ist größer als 10. Also ${KF(m, e)}.` : `Es sind ${n} Sprünge, und die Zahl ist kleiner als 1. Also ${KF(m, e)}.`] };
+  }
+  if (art === "vorsilbe") {
+    const [kurz, name, e, ein] = wuerfel([["MB", "Mega", 6, "Byte"], ["GB", "Giga", 9, "Byte"], ["TB", "Tera", 12, "Byte"], ["PB", "Peta", 15, "Byte"], ["mm", "Milli", -3, "m"], ["µm", "Mikro", -6, "m"], ["nm", "Nano", -9, "m"]]), m = vorne(), wort = ein === "m" ? "Meter" : "Byte";
+    return { m, e, form: true, q: `${ZB(m)} ${kurz} = ? · 10^? ${ein}`, fertig: `${ZB(m)} ${kurz} = ${KF(m, e)} ${ein}`, wie: `${name} heißt: mal ${e < 0 ? "10 hoch −" + -e : "10 hoch " + e}`, frage: `Schreib ${ZB(m)} ${kurz} in ${wort}, mit einer Zehnerpotenz.`,
+      ok: `${kurz[0]} steht für ${name}, und ${name} heißt mal ${PZ(e)}. Also ${ZB(m)} ${kurz} = ${KF(m, e)} ${ein}.`,
+      fehler: [{ e: -e, text: e > 0 ? `${name} macht die Zahl groß. Die Hochzahl ist also größer als 0.` : `${name} macht die Zahl winzig. Die Hochzahl hat also ein Minus.` }, { e: e + 3, text: `Das ist eine Vorsilbe zu weit oben. ${kurz[0]} steht für ${name}.` }, { e: e - 3, text: `Das ist eine Vorsilbe zu weit unten. ${kurz[0]} steht für ${name}.` }],
+      vorn: `Vorn bleibt ${ZB(m)} stehen. Die Vorsilbe wird zur Zehnerpotenz.`, sonst: `${kurz[0]} steht für ${name}. Welche Zehnerpotenz gehört dazu?`,
+      hilfen: [`${kurz[0]} steht für ${name}.`, e > 0 ? "Die Reihe geht in Dreierschritten: Kilo 10^3, Mega 10^6, Giga 10^9, Tera 10^{12}, Peta 10^{15}." : "Die Reihe geht in Dreierschritten: Milli 10^{−3}, Mikro 10^{−6}, Nano 10^{−9}.", `${name} heißt mal ${PZ(e)}. Also ${KF(m, e)} ${ein}.`] };
   }
   if (art === "rueck" || art === "anzeige") {
     const m = vorne(), e = Math.random() < .5 ? zwischen(3, 6) : -zwischen(2, 4), l = +(m * 10 ** e).toPrecision(8), n = Math.abs(e), g = e > 0, A = art === "anzeige", s = A ? `${m}E${String(e).replace("-", "−")}` : KF(m, e);

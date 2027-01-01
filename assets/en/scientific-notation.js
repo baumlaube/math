@@ -2,7 +2,7 @@
 "use strict";
 const GRUND = "var(--klein)", HOCH = "var(--gross)", LILA = "var(--z)", TXT = "var(--text)", NB = "\u00a0";
 const HM = /\^(\{[^}]*\}|[\da-z?])/g, ohne = s => s.replace(/[{}]/g, "");
-const fest = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, "$1" + NB).replace(/[^\s<>]+(?: [×÷] [^\s<>]+)+/g, k => k.split(/ [×÷] /).length < 4 ? k.replace(/ ([×÷]) /g, `${NB}$1${NB}`) : k).replace(/(\d|\}) (mm|cm|km|m|g|s|€|GB|MB)(?![a-zäöü])/g, "$1" + NB + "$2");
+const fest = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, "$1" + NB).replace(/[^\s<>]+(?: [×÷] [^\s<>]+)+/g, k => k.split(/ [×÷] /).length < 4 ? k.replace(/ ([×÷]) /g, `${NB}$1${NB}`) : k).replace(/(\d|\}) (mm|cm|km|µm|nm|m|g|s|€|PB|TB|GB|MB|kB)(?![a-zäöü])/g, "$1" + NB + "$2");
 const H = s => typeof s === "string" ? fest(s).replace(HM, (_, e) => `<sup>${ohne(e)}</sup>`) : s;
 const leeren = (svg, h, oben = 14) => { svg.setAttribute("viewBox", `0 ${-oben} 720 ${h + oben}`); svg.replaceChildren(); return e => (svg.append(e), e); };
 const oben = t => t < 0 || ruhig ? 14 : 78;
@@ -343,6 +343,40 @@ kurzform($("a-fotos2"), { frage: "Step 2 of 2: How many more photos fit on the p
   fehler: [{ e: 15, text: "You added the exponents. When you divide, you subtract them." }, { e: -3, text: "Subtract in the right order: 9 − 6." }, { m: 4, text: "You worked out 8 − 4. Here you divide." }, { m: 32, text: "You worked out 8 × 4. Here you divide." }],
   vorn: "First divide just the numbers in front: 8 ÷ 4.", sonst: "Divide the numbers in front and the powers of ten separately.", hilfen: ["Divide the numbers in front: 8 ÷ 4 = 2.", "Divide the powers of ten: 10^9 ÷ 10^6. Subtract the exponents: 9 − 6 = 3.", "2 × 10^3 = 2000."] });
 $("a-fotos2").hidden = true;
+function peta(t) {
+  const add = leeren($("t3"), 344, oben(t)), da = t < 0 ? 0 : weich(t, 300, 1800);
+  const platte = (x, y, b, op = 1) => { const g = add(el("g", { transform: `translate(${x} ${y}) scale(${b / 100})`, opacity: op })); g.append(el("rect", { x: 2, y: 2, width: 96, height: 66, rx: 8, fill: "#b9bdc9", stroke: "#24221f", "stroke-width": 4 }), el("circle", { cx: 40, cy: 35, r: 24, fill: "#eef1f5", stroke: "#24221f", "stroke-width": 3 }), el("circle", { cx: 40, cy: 35, r: 6, fill: "#24221f" }), el("path", { d: "M84 56L52 40", stroke: "#24221f", "stroke-width": 5, "stroke-linecap": "round" })); };
+  if (t < 0) {
+    add(el("rect", { x: 24, y: 20, width: 300, height: 190, rx: 14, fill: "#2b2f36" })); add(el("path", { d: "M148 72L216 115L148 158Z", fill: "#f6b800", stroke: "#fff", "stroke-width": 4, "stroke-linejoin": "round" })); add(gr(schrift([174, 252], "all movies: 2 PB"), 40));
+    platte(430, 50, 190); add(gr(schrift([526, 252], "1 hard drive: 4 TB"), 40)); return void add(gr(schrift([360, 308], "How many hard drives?", "t-z"), 44));
+  }
+  for (let i = 0; i < Math.floor(50 * da); i++) platte(20 + (i % 10) * 42, 20 + Math.floor(i / 10) * 40, 38);
+  add(gr(schrift([576, 76], ZB(Math.round(50 * da) * 10), "t-gross"), 64)); add(gr(schrift([576, 136], "hard drives"), 40)); if (t > 2200) { add(term([576, 196], "= 5 × 10^2", { g: 46 })); add(gr(schrift([230, 262], "Each one here stands for 10."), 36)); }
+}
+offen("t3", "All the movies need 2 PB. One hard drive holds 4 TB. How many hard drives is that?", peta);
+rechne($("a-peta1"), { frage: "Step 1 of 2: How many terabytes are in 1 petabyte?", einheit: "TB", wert: 1000, zeichen: true, offen: true, dann: () => { $("a-peta2").hidden = false; }, ok: "10^{15} ÷ 10^{12} = 10^3 = 1,000. Here, each prefix is 1,000 times as big as the one before.",
+  fehler: [HF(3, "3 is the difference of the exponents. You are looking for 10^3."), HF(.001, "It is the other way around. Peta is bigger than tera, so it is many terabytes."), HF(100, "15 − 12 = 3. So three zeros, not two."), HF(2000, "That is true for 2 petabytes. The question is about 1 petabyte first.")], sonst: "Divide 10^{15} by 10^{12}.", hilfen: ["1 PB is 10^{15} bytes, and 1 TB is 10^{12} bytes.", "10^{15} ÷ 10^{12}. Subtract the exponents: 15 − 12 = 3.", "10^3 = 1000."] });
+kurzform($("a-peta2"), { frage: "Step 2 of 2: How many 4 TB hard drives does the video service need for 2 PB? You may also write the number out. Then leave the small box empty.", einheit: "hard drives", m: 5, e: 2, frei: true, dann: laeuft("t3", 2600, peta, "More and more hard drives appear. There are 500, which is 5 times 10 to the 2nd power.", 92),
+  ok: "2 PB = 2,000 TB. Then 2,000 ÷ 4 = 500. With powers of ten: (2 × 10^{15}) ÷ (4 × 10^{12}) = 0.5 × 10^3 = 5 × 10^2.",
+  fehler: [{ e: 3, text: "Almost. 2 ÷ 4 is 0.5, not 5." }, { m: 2, text: "You worked out 4 ÷ 2. The 2 PB are split up, so it is 2 ÷ 4." }, { m: .5, text: "0.5 is right for the front. Check the exponent: 15 − 12 = 3." }, { m: 8, text: "You multiplied. But the movies are spread over hard drives, so you divide." }],
+  vorn: "Convert first: 2 PB is 2,000 TB. Then divide by 4.", sonst: "Convert first: 2 PB = 2,000 TB. How many times does 4 TB fit into that?", hilfen: ["2 PB = 2 × 1,000 TB = 2,000 TB.", "One hard drive holds 4 TB. So 2,000 ÷ 4.", "2 000 ÷ 4 = 500. In short: 5 × 10^2."] });
+$("a-peta2").hidden = true;
+function nano(t) {
+  const add = leeren($("t4"), 330, oben(t)), da = t < 0 ? 0 : weich(t, 300, 1800), virus = (x, y, r) => { for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; add(el("path", { d: `M${x} ${y}L${x + Math.cos(a) * r * 1.5} ${y + Math.sin(a) * r * 1.5}`, stroke: "#2f7465", "stroke-width": r * .28, "stroke-linecap": "round" })); } add(el("circle", { cx: x, cy: y, r, fill: "#55ab97", stroke: "#24221f", "stroke-width": Math.min(3, r * .2) })); };
+  add(el("rect", { x: 30, y: 84, width: 420, height: 130, fill: "#8a5a34", stroke: "#24221f", "stroke-width": 3 })); for (const x of [30, 450]) add(linie([x, 30], [x, 78], { stroke: TXT, "stroke-width": 3 })); add(linie([30, 54], [450, 54], { stroke: TXT, "stroke-width": 3 }));
+  add(gr(schrift([240, 26], "hair: 70 µm"), 32));
+  if (t < 0) { virus(590, 118, 34); add(gr(schrift([590, 206], "1 virus: 100 nm"), 32)); add(gr(schrift([590, 244], "greatly enlarged"), 28)); return void add(gr(schrift([300, 296], "How many side by side?", "t-z"), 44)); }
+  for (let i = 0; i < Math.floor(70 * da); i++) add(el("circle", { cx: 33 + i * 6, cy: 149, r: 2.7, fill: "#7fe0c6" }));
+  add(gr(schrift([590, 110], ZB(Math.round(70 * da) * 10), "t-gross"), 64)); add(gr(schrift([590, 168], "viruses"), 40)); if (t > 2200) { add(term([590, 226], "= 7 × 10^2", { g: 46 })); add(gr(schrift([240, 262], "Each dot stands for 10."), 36)); }
+}
+offen("t4", "A hair is 70 micrometers thick. A virus is 100 nanometers wide. How many viruses fit side by side across the hair?", nano);
+rechne($("a-nano1"), { frage: "Step 1 of 2: How many nanometers are in 1 micrometer?", einheit: "nm", wert: 1000, zeichen: true, offen: true, dann: () => { $("a-nano2").hidden = false; }, ok: "10^{−6} ÷ 10^{−9} = 10^3 = 1,000. Here, too, it is 1,000 from one prefix to the next.",
+  fehler: [HF(3, "3 is the difference of the exponents. You are looking for 10^3."), HF(.001, "It is the other way around. A nanometer is smaller, so many of them fit into one micrometer."), HF(-1000, "The minus sign belongs only to the exponents. 1,000 of them fit."), HF(100, "From −9 to −6 is 3 steps. So three zeros, not two.")], sonst: "From 10^{−9} to 10^{−6} is 3 steps, each one times 10.", hilfen: ["1 nm is 10^{−9} m, and 1 µm is 10^{−6} m.", "From −9 to −6 is 3 steps. Each step means times 10.", "10 × 10 × 10 = 1000."] });
+kurzform($("a-nano2"), { frage: "Step 2 of 2: How many 100 nm viruses fit side by side across 70 µm? You may also write the number out. Then leave the small box empty.", einheit: "viruses", m: 7, e: 2, frei: true, dann: laeuft("t4", 2600, nano, "Dot by dot, the hair fills up. There are 700 viruses, which is 7 times 10 to the 2nd power.", 92),
+  ok: "70 µm = 70,000 nm. Then 70,000 ÷ 100 = 700. In short: 7 × 10^2. That is why you usually cannot see viruses even with a light microscope.",
+  fehler: [{ e: 4, text: "70,000 nm is right for the hair. Now divide by the 100 nm of one virus." }, { e: 3, text: "One zero too many. 70 000 ÷ 100 removes two zeros." }, { e: 1, text: "One zero too few. 70 000 ÷ 100 removes only two zeros." }, { e: -1, text: "You divided 70 by 100. But the units are different. First convert 70 µm to nanometers." }],
+  vorn: "Convert first: 70 µm is 70,000 nm. Then divide by 100.", sonst: "Convert first: 70 µm = 70,000 nm. How many times does 100 nm fit into that?", hilfen: ["70 µm = 70 × 1,000 nm = 70,000 nm.", "One virus takes up 100 nm. So 70,000 ÷ 100.", "70 000 ÷ 100 = 700. In short: 7 × 10^2."] });
+$("a-nano2").hidden = true;
 function licht(t) {
   const add = leeren($("t2"), 316, oben(t)), u = t < 0 ? 0 : weich(t, 300, 2600); sonneErde(add, 100); pfeile(add, 128, 642, 172);
   add(linie([120, 100], [648, 100], { stroke: "var(--linie)", "stroke-width": 3, "stroke-dasharray": "3 12" })); if (t >= 0) add(linie([120, 100], [120 + 528 * u, 100], { stroke: "#e39a00", "stroke-width": 8 }));
@@ -360,7 +394,7 @@ kurzform($("a-licht2"), { frage: "Step 2 of 2: About how many seconds does the l
   fehler: [{ e: 3, text: "Almost. 1.5 ÷ 3 is 0.5 and not 5." }, { m: 2, text: "You worked out 3 ÷ 1.5. The distance goes first: 1.5 ÷ 3." }, { m: .5, text: "0.5 in front is right. Check the exponent: When you divide, you subtract, 8 − 5." }, { e: 13, text: "You added the exponents. When you divide, you subtract them." }, { e: 4, text: "1.5 ÷ 3 is 0.5. If 0.5 in front becomes 5, the exponent gets smaller, not bigger." }],
   vorn: "First divide just the numbers in front: 1.5 ÷ 3. Then type the exponent, too.", sonst: "Divide the numbers in front and the powers of ten separately.", hilfen: ["Divide the numbers in front: 1.5 ÷ 3 = 0.5.", "Divide the powers of ten: 10^8 ÷ 10^5 = 10^3, because 8 − 5 = 3.", "0.5 × 10^3 = 0.5 × 1,000 = 500. Or in short: 5 × 10^2."] });
 $("a-licht2").hidden = true;
-const PLAN = ["gross", "rueck", "klein"], ARTEN = ["gross", "klein", "rueck", "rueck", "norm", "mal", "teil", "anzeige"];
+const PLAN = ["gross", "rueck", "klein"], ARTEN = ["gross", "klein", "rueck", "rueck", "norm", "mal", "teil", "anzeige", "vorsilbe", "vorsilbe"];
 const SCHON = [4.5, 1.5, 7.2, 7.5, 2.5, 6.2];
 let richtig = 0, nr = 0, letzte = "";
 const zwischen = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -377,6 +411,14 @@ function neueAufgabe(art) {
       fehler: [{ e: g ? e - 1 : e + 1, text: g ? `Did you count the zeros? The decimal point has to move from the very end to right after the ${z}.` : `Did you count the zeros after the decimal point? The decimal point also has to jump past the ${z}.` }, { e: g ? e + 1 : e - 1, text: `One jump too many. The decimal point should stop right after the ${z}.` }],
       vorn: `Put the decimal point right after the ${z}. Then the number is between 1 and 10.`, sonst: `Count the places the decimal point moves until it is after the ${z}.`,
       hilfen: [`The number in front is ${ZB(m)}, which is between 1 and 10.`, `Count the jumps of the decimal point${g ? ", from the very end" : ""} to right after the ${z}.`, g ? `There are ${n} jumps, and the number is greater than 10. So ${KF(m, e)}.` : `There are ${n} jumps, and the number is less than 1. So ${KF(m, e)}.`] };
+  }
+  if (art === "vorsilbe") {
+    const [kurz, name, e, ein] = wuerfel([["MB", "mega", 6, "bytes"], ["GB", "giga", 9, "bytes"], ["TB", "tera", 12, "bytes"], ["PB", "peta", 15, "bytes"], ["mm", "milli", -3, "m"], ["µm", "micro", -6, "m"], ["nm", "nano", -9, "m"]]), m = vorne(), wort = ein === "m" ? "meters" : "bytes";
+    return { m, e, form: true, q: `${ZB(m)} ${kurz} = ? × 10^? ${ein}`, fertig: `${ZB(m)} ${kurz} = ${KF(m, e)} ${ein}`, wie: `${name} means: times ${e < 0 ? "10 to the −" + -e : "10 to the " + e}`, frage: `Write ${ZB(m)} ${kurz} in ${wort}, using a power of ten.`,
+      ok: `${kurz[0]} stands for ${name}, and ${name} means times ${PZ(e)}. So ${ZB(m)} ${kurz} = ${KF(m, e)} ${ein}.`,
+      fehler: [{ e: -e, text: e > 0 ? `The prefix ${name} makes the number big. So the exponent is greater than 0.` : `The prefix ${name} makes the number tiny. So the exponent has a minus sign.` }, { e: e + 3, text: `That is one prefix too high. ${kurz[0]} stands for ${name}.` }, { e: e - 3, text: `That is one prefix too low. ${kurz[0]} stands for ${name}.` }],
+      vorn: `${ZB(m)} stays in front. The prefix turns into the power of ten.`, sonst: `${kurz[0]} stands for ${name}. Which power of ten goes with it?`,
+      hilfen: [`${kurz[0]} stands for ${name}.`, e > 0 ? "The prefixes go in steps of three: kilo 10^3, mega 10^6, giga 10^9, tera 10^{12}, peta 10^{15}." : "The prefixes go in steps of three: milli 10^{−3}, micro 10^{−6}, nano 10^{−9}.", `${name} means times ${PZ(e)}. So ${KF(m, e)} ${ein}.`] };
   }
   if (art === "rueck" || art === "anzeige") {
     const m = vorne(), e = Math.random() < .5 ? zwischen(3, 6) : -zwischen(2, 4), l = +(m * 10 ** e).toPrecision(8), n = Math.abs(e), g = e > 0, A = art === "anzeige", s = A ? `${m}E${String(e).replace("-", "−")}` : KF(m, e);
