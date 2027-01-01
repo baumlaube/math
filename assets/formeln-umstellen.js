@@ -144,7 +144,7 @@ function hof(svg, { r, rot = 1, voll, prof = null, winkel = 0, text = "", soll =
 }
 const REST = 1 - Math.PI * 2.3 ** 2 / 50; // was nach dem zu kleinen Kreis auf „Erwisch ihn“ im Eimer bleibt
 /* Film: Der leere Eimer. Drehbuch: entwurf/drehbuecher/formeln-umstellen.md, Szene: entwurf/3d/szenen/formeln-umstellen. Nie zu sehen: die richtige Länge */
-const KINOTEXT = "Eine Zirkusmanege mit einem vollen Eimer grüner Farbe. Der Eimer reicht für 28 Quadratmeter. Professor Daumen will einen Kreis streichen, der den Eimer genau leer macht. Er nimmt 1,7 Meter Schnur und läuft damit um einen Pfosten. Der Kreis ist fertig, aber im Eimer sind noch gut zwei Drittel der Farbe. Er merkt es nicht, setzt sich den Eimer als Hut auf und wird ganz grün. Offen bleibt: Wie lang muss die Schnur für 28 Quadratmeter sein?";
+const KINOTEXT = "Eine Zirkusmanege mit einem vollen Eimer grüner Farbe. Der Eimer reicht für 28 Quadratmeter. Professor Daumen will einen Kreis streichen, der den Eimer genau leer macht. Er rechnet: Wurzel aus 28, dann geteilt durch Pi, das macht 1,7 Meter. Er nimmt 1,7 Meter Schnur und läuft damit um einen Pfosten. Der Kreis ist fertig, aber im Eimer sind noch gut zwei Drittel der Farbe. Er merkt es nicht, setzt sich den Eimer als Hut auf und wird ganz grün. Am Ende ist seine Rechnung rot durchgestrichen. Offen bleibt: Wie lang muss die Schnur für 28 Quadratmeter sein?";
 
 /* ---------- Aufgabenteile ----------
    Eine Seite besteht aus Teilen, die nacheinander erscheinen. Ein Teil ist eine Funktion (ziel, k) und ruft am Ende k.fertig(antwort) auf. */
