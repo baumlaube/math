@@ -282,12 +282,13 @@ function szeneFilm(name, text) {
     let steht = ""; const sage = t => { const n = saetze.reduce((m, x) => x[0] <= t + .05 ? x[sprache] : m, ""); if (steht !== n) { steht = satz.textContent = n; satz.classList.remove("neu"); void satz.offsetWidth; if (n) satz.classList.add("neu"); } };
     const seite = ziel.closest(".seite"), kern = seite.querySelector(".kern.nur-film");
     const schluss = () => { seite.classList.remove("film-laeuft"); satz.classList.remove("film-ziel"); ziel.innerHTML = `<img class="film3d" src="${/\/(drehen-1|einheiten-1|einmaleins-1|geraden-1|geradengleichung-1|geteilt-1|grosse-zahlen-1|hoehensatz-1|hoehere-wurzeln-1|koerper-zusammen-1|konstruieren-1|kreisteile-1|logarithmus-1|massstab-1|mehrmals-ziehen-1|parabeln-1|plus-minus-1|potenzen-1|potenzfunktionen-1|preise-1|prozent-sehen-1|punkt-vor-strich-1|quader-1|quadratische-gleichungen-1|sinussatz-1|spiegeln-1|ungleichungen-1|verschieben-1|vierecke-1|wachstum-1|x-beidseitig-1|x-figur-1|x-quadrat-1|zehnerpotenzen-1|zinsen-1|zinseszins-1|zylinder-1)$/.test(ort) ? ort.replace("/filme/", "/filme/en/") : ort}-ende.jpg" width="780" height="520" alt="${text}">`; if (saetze.length) { sage(1e9); ziel.append(satz); } fertig(); };
+    const rahmen = ziel.closest(".rahmen"), sprung = rahmen.querySelector(".pfeil.nur-film"); rahmen.querySelector(".film-ab")?.remove();
     blase.hidden = true;
     if (ruhig) return schluss();
     seite.classList.add("film-laeuft");
     ziel.innerHTML = `<video class="film3d" width="780" height="520" muted playsinline preload="auto" poster="${ort}-anfang.jpg" role="img" aria-label="${text}"></video>`;
     const v = ziel.firstChild, ton = MIT_TON.includes(name); v.muted = true;
-    if (ton) filmTonKnopf(ziel.closest(".rahmen"), v);
+    if (ton) filmTonKnopf(rahmen, v);
     let weg = false; const notfall = () => { if (weg || alt()) return; weg = true; v.onended = v.ontimeupdate = null; v.pause(); schluss(); };
     [["mp4", "video/mp4"], ["webm", "video/webm"]].forEach(([e, t], i, a) => { const q = document.createElement("source"); q.type = t; q.src = `${ort}.${e}`; if (i === a.length - 1) q.onerror = notfall; v.append(q); });
     const spiele = () => { const p = v.play(); if (p) p.catch(e => { if (e.name !== "NotAllowedError") return; if (v.muted) return notfall(); v.muted = true; v.play().catch(notfall); }); };
@@ -316,7 +317,7 @@ function szeneFilm(name, text) {
       setTimeout(() => { if (alt()) return; seite.classList.remove("film-laeuft"); fertig(); }, Math.max(1500, bis - performance.now()));
     };
     const film = () => {
-      satz.classList.remove("film-ziel"); satz.setAttribute("aria-hidden", "true"); ziel.querySelector(".film-ab")?.remove();
+      satz.classList.remove("film-ziel"); satz.setAttribute("aria-hidden", "true"); rahmen.querySelector(".film-ab")?.remove();
       ziel.onclick = () => { if (haelt) weiter(); };
       setTimeout(() => { if (!v.currentTime && !document.hidden) notfall(); }, 6000);
       if (saetze.length) { beginne(0); v.ontimeupdate = takt; bildtakt(); }
@@ -327,7 +328,7 @@ function szeneFilm(name, text) {
     satz.innerHTML = `<span>${(vorab || kern.innerHTML).split(/(?<=[a-zäöüß²³€%°0-9][.?!]) (?=[A-ZÄÖÜ0-9])/).map(z => `<span class="film-zeile">${z}</span>`).join(" ")}</span>`;
     const dauer = Math.max(4000, filmLesezeit(satz.textContent, name) + 800);
     satz.removeAttribute("aria-hidden"); satz.classList.add("film-ziel"); satz.style.setProperty("--dauer", dauer + "ms"); ziel.append(satz);
-    const ab = document.createElement("button"); ab.type = "button"; ab.className = "film-ab"; ab.dataset.symbol = "abspielen"; ab.textContent = document.documentElement.lang === "en" ? "Start" : "Film ab"; ziel.append(ab); symboleSetzen(ziel);
+    const ab = document.createElement("button"); ab.type = "button"; ab.className = "film-ab"; ab.dataset.symbol = "abspielen"; ab.textContent = document.documentElement.lang === "en" ? "Start" : "Film ab"; sprung.before(ab); symboleSetzen(rahmen); ab.style.right = `calc(.9rem + ${sprung.offsetWidth}px)`;
     const uhr = setTimeout(() => { if (!alt()) film(); }, dauer);
     ab.onclick = () => { clearTimeout(uhr); film(); };
   };

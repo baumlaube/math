@@ -202,11 +202,12 @@ body .haeufig+.lehrkraft{margin-top:0;border-top:0}
 .film-satz.film-ziel{position:relative;font-size:1.45rem;padding:.8rem .8rem 1.1rem}
 .film-satz.film-ziel:after{content:"";position:absolute;left:0;bottom:0;height:.35rem;width:100%;background:#ffd34d;transform-origin:left;animation:film-ziel var(--dauer) linear both}
 @keyframes film-ziel{from{transform:scaleX(0)}}
-.bild:has(>.film-ab){position:relative}
 .film-ziel .film-zeile{display:block}.film-ziel .film-zeile+.film-zeile{margin-top:.3rem}
 @media (min-width:52rem){.film-satz.film-ziel{font-size:1.25rem}.film-ziel .film-zeile{display:inline}}
 .film-ab .symbol.symbol{width:1.2rem;height:1.2rem;flex:none}
-.film-ab.film-ab{position:absolute;top:.6rem;left:.6rem;width:auto;height:auto;white-space:nowrap;margin:0;font-weight:700;background:#fff;color:#24221f;border-color:#24221f}
+/* „Film ab“ steht in der Knopfleiste links neben „Überspringen“ und ist der auffälligere Knopf. Was man erst im Film braucht, erscheint erst dann */
+.film-ab.film-ab{position:absolute;bottom:.4rem;width:auto;height:2.75rem;white-space:nowrap;margin:0;font-weight:700;background:#ffd34d;color:#24221f;border-color:#24221f}
+.seite:not(.film) .film-ab,.film .rahmen:has(.film-ab) :is(#film-noch,#prof-aus){display:none}
 @keyframes satz-neu{from{opacity:.2}to{opacity:1}}
 .film.film3d-seite .rahmen{padding-bottom:3.6rem;position:relative}
 .film.film3d-seite .rahmen .ecke{top:auto;bottom:.4rem;left:.4rem;right:auto}
