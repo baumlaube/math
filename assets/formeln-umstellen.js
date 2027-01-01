@@ -144,7 +144,7 @@ function hof(svg, { r, rot = 1, voll, prof = null, winkel = 0, text = "", soll =
 }
 const REST = 1 - Math.PI * 2.3 ** 2 / 50; // was nach dem zu kleinen Kreis auf „Erwisch ihn“ im Eimer bleibt
 /* Film: Der leere Eimer. Drehbuch: entwurf/drehbuecher/formeln-umstellen.md, Szene: entwurf/3d/szenen/formeln-umstellen. Nie zu sehen: die richtige Länge */
-const KINOTEXT = "Eine Zirkusmanege mit einem vollen Eimer grüner Farbe. Der Eimer reicht für 28 Quadratmeter. Professor Daumen fragt sich, wie lang die Schnur für den Kreis sein muss. An der Tafel rechnet er rückwärts: erst Wurzel, dann durch Pi. Er bekommt 1,7 Meter. Mit dieser Schnur streicht er einen Kreis. Der Kreis ist klein, im Eimer sind noch gut zwei Drittel der Farbe. Er denkt aber, der Eimer ist leer. Er setzt sich den Eimer als Hut auf und wird ganz grün. An der Tafel sind die 1,7 Meter rot durchgestrichen: Er hat in der falschen Reihenfolge zurückgerechnet. Offen bleibt: Wie lang muss die Schnur für 28 Quadratmeter sein?";
+const KINOTEXT = "Eine Zirkusmanege mit einem vollen Eimer grüner Farbe. Der Eimer reicht für 28 Quadratmeter. Professor Daumen will einen Kreis streichen, der den Eimer genau leer macht. Er nimmt 1,7 Meter Schnur und läuft damit um einen Pfosten. Der Kreis ist fertig, aber im Eimer sind noch gut zwei Drittel der Farbe. Er merkt es nicht, setzt sich den Eimer als Hut auf und wird ganz grün. Offen bleibt: Wie lang muss die Schnur für 28 Quadratmeter sein?";
 
 /* ---------- Aufgabenteile ----------
    Eine Seite besteht aus Teilen, die nacheinander erscheinen. Ein Teil ist eine Funktion (ziel, k) und ruft am Ende k.fertig(antwort) auf. */
@@ -468,7 +468,7 @@ beimZeigen.ueben = einmal(ueben);
 window.pruefLoesung = () => soll; // für tools/pruefen.mjs
 
 /* ---------- 10 Erwisch ihn ---------- */
-const FELD = { m: 60, fuer: 50 }; // größerer Eimer als im Film, dort war die Reihenfolge schon verraten
+const FELD = { m: 60, fuer: 50 }; // größerer Eimer als im Film
 hof($("e1"), { ...FELD, r: 2.3, voll: REST, prof: ["stolz", 540, 330], text: "2,3\u00a0m" });
 erwisch([["Der Eimer reicht für 50\u00a0m². Also ist A = 50.", "Diese Zeile stimmt. 50\u00a0m² ist die Fläche vom Kreis."], ["Für den Kreis gilt A = π · r². Also 50 = π · r².", "Diese Zeile stimmt. Das ist die richtige Formel mit A = 50."], ["Ich ziehe die Wurzel. Dann gilt √50 = π · r.", null], ["√50 ≈ 7,1, und 7,1 : π ≈ 2,3. Also 2,3\u00a0m Schnur.", "2,3\u00a0m ist falsch, ja. Aber schon vorher stimmt eine Zeile nicht."]],
   { richtig: { 3: "Ich teile zuerst durch π: 50 : π = r². Erst dann ziehe ich die Wurzel.", 4: "" }, tipp: "Was kam in der Formel zuletzt dazu und muss zuerst weg?", ok: "Er hat die Wurzel zu früh gezogen. Aus r² ist r geworden, aber π steht noch ganz da. Zuerst muss π weg, dann kommt die Wurzel." });

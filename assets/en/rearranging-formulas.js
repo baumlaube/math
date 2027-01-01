@@ -130,7 +130,7 @@ function hof(svg, { r, rot = 1, voll, prof = null, winkel = 0, text = "", soll =
   if (text) t(x + Math.max(R / 2, 62) + 12, y - 27, text, /\?/.test(text) ? "#8a1660" : "#24221f"); t(713, ey + 31, `full: ${fuer}\u00a0m²`, "#24221f", "end");
 }
 const REST = 1 - Math.PI * 2.3 ** 2 / 50;
-const KINOTEXT = "A circus ring with a full bucket of green paint. The bucket is enough for 28 square meters. Professor Thumb wonders how long the string for the circle has to be. He works backward on the board: first the square root, then divide by pi. He gets 1.7 meters. With this string he paints a circle. The circle is small, and more than two thirds of the paint is still in the bucket. But he thinks the bucket is empty. He puts the bucket on his head like a hat and turns green all over. On the board, the 1.7 meters are crossed out in red: he worked backward in the wrong order. The open question: how long does the string have to be for 28 square meters?";
+const KINOTEXT = "A circus ring with a full bucket of green paint. The bucket is enough for 28 square meters. Professor Thumb wants to paint a circle that uses up the bucket exactly. He takes 1.7 meters of string and walks around a post with it. The circle is done, but more than two thirds of the paint is still in the bucket. He does not notice, puts the bucket on his head like a hat and turns green all over. The open question: how long does the string have to be for 28 square meters?";
 function kette(id, teile) {
   const ziel = $(id), n = teile.length;
   const los = i => {
